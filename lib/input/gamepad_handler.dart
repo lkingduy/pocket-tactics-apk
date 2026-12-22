@@ -15,6 +15,9 @@ enum GameInputAction {
   cycleZoneOrSpeed, // R1 / E
   pauseMenu, // Start / P
   startCombat, // Select / F
+  zoomIn, // R2 / = / +
+  zoomOut, // L2 / -
+  resetCamera, // Thumbstick / 0
 }
 
 /// Maps physical Retroid Pocket 4 Pro Android gamepad KeyEvents and desktop keyboard keys.
@@ -63,6 +66,20 @@ class GamepadHandler {
     if (key == LogicalKeyboardKey.gameButtonRight1 ||
         key == LogicalKeyboardKey.keyE) {
       return GameInputAction.cycleZoneOrSpeed;
+    }
+    if (key == LogicalKeyboardKey.gameButtonRight2 ||
+        key == LogicalKeyboardKey.equal ||
+        key == LogicalKeyboardKey.numpadAdd) {
+      return GameInputAction.zoomIn;
+    }
+    if (key == LogicalKeyboardKey.gameButtonLeft2 ||
+        key == LogicalKeyboardKey.minus ||
+        key == LogicalKeyboardKey.numpadSubtract) {
+      return GameInputAction.zoomOut;
+    }
+    if (key == LogicalKeyboardKey.gameButtonThumbRight ||
+        key == LogicalKeyboardKey.digit0) {
+      return GameInputAction.resetCamera;
     }
     if (key == LogicalKeyboardKey.gameButtonStart ||
         key == LogicalKeyboardKey.keyP) {

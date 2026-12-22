@@ -1,0 +1,31 @@
+{
+  "style_guide": {
+    "sprite_size": "96x96 RGBA transparent (bottom-aligned)",
+    "portrait_size": "96x96 RGB themed-gradient bust frame",
+    "background_chroma": "#FF00FF flat magenta (no grid lines, no text, no shadows)",
+    "art_style": "16-bit chibi pixel art with crisp dark outlines, vivid cel-shaded pixel clusters, zero blur, three-quarter view"
+  },
+  "completed_batches": [
+    {
+      "batch": "01",
+      "ids": ["s1_jinx", "s1_ahri", "s1_yasuo", "s1_garen"],
+      "colors": ["#EC4899", "#F43F5E", "#38BDF8", "#EAB308"]
+    }
+  ],
+  "pending_batches": [
+    {"batch": "02", "ids": ["s1_camille", "s1_darius", "s1_elise", "s1_fiora"], "colors": ["#06B6D4", "#B91C1C", "#DC2626", "#E2E8F0"]},
+    {"batch": "03", "ids": ["s1_graves", "s1_kassadin", "s1_khazix", "s1_mordekaiser"], "colors": ["#D97706", "#7C3AED", "#9333EA", "#14B8A6"]},
+    {"batch": "04", "ids": ["s1_nidalee", "s1_tristana", "s1_vayne", "s1_warwick"], "colors": ["#84CC16", "#F59E0B", "#94A3B8", "#22C55E"]},
+    {"batch": "05", "ids": ["s1_blitzcrank", "s1_braum", "s1_jayce", "s1_lissandra"], "colors": ["#FACC15", "#38BDF8", "#3B82F6", "#60A5FA"]},
+    {"batch": "06", "ids": ["s1_lucian", "s1_lulu", "s1_pyke", "s1_reksai"], "colors": ["#FEF08A", "#A855F7", "#0D9488", "#9333EA"]},
+    {"batch": "07", "ids": ["s1_shen", "s1_twisted_fate", "s1_varus", "s1_zed"], "colors": ["#14B8A6", "#2563EB", "#EF4444", "#475569"]},
+    {"batch": "08", "ids": ["s1_aatrox", "s1_ashe", "s1_evelynn", "s1_gangplank"], "colors": ["#B91C1C", "#38BDF8", "#EC4899", "#F59E0B"]},
+    {"batch": "09", "ids": ["s1_katarina", "s1_kennen", "s1_morgana", "s1_poppy"], "colors": ["#DC2626", "#F59E0B", "#A855F7", "#60A5FA"]},
+    {"batch": "10", "ids": ["s1_rengar", "s1_shyvana", "s1_veigar", "s1_vi"], "colors": ["#D97706", "#F97316", "#7C3AED", "#EC4899"]},
+    {"batch": "11", "ids": ["s1_volibear", "s1_akali", "s1_aurelion_sol", "s1_brand"], "colors": ["#38BDF8", "#10B981", "#6366F1", "#F97316"]},
+    {"batch": "12", "ids": ["s1_chogath", "s1_draven", "s1_gnar", "s1_kindred"], "colors": ["#9333EA", "#DC2626", "#F59E0B", "#E2E8F0"]},
+    {"batch": "13", "ids": ["s1_leona", "s1_sejuani", "s1_anivia", "s1_kaisa"], "colors": ["#FACC15", "#38BDF8", "#67E8F9", "#C084FC"]},
+    {"batch": "14", "ids": ["s1_karthus", "s1_kayle", "s1_miss_fortune", "s1_pantheon"], "colors": ["#6366F1", "#FEF08A", "#EF4444", "#F59E0B"]},
+    {"batch": "15", "ids": ["s1_swain"], "colors": ["#B91C1C"]}
+  ]
+}

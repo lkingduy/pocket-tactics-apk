@@ -1,6 +1,8 @@
 import 'package:flutter/painting.dart';
 import 'set_definition.dart';
 
+enum UnitAnimState { idle, walk, attack, cast, hit, death }
+
 class CombatUnit {
   final String uid;
   final String championId;
@@ -152,8 +154,13 @@ class CombatUnit {
   double moveCooldown;
   double hitFlash;
   double castFlash;
+  double castAnim; // 0..1 spell cast animation pulse
   double attackAnim; // 0..1 swing pulse
   double hopHeight; // visual jump offset while moving
+  double walkPhase; // continuous cycle for walk bounce & lean
+  double deathProgress; // 0..1 collapse/fade animation when dead
+  double recoilOffsetX; // hit knockback kick
+  UnitAnimState animState;
   bool onSpotlight; // Set 10 spotlight hex
   double lungeOffsetX;
   double lungeOffsetY;
@@ -295,8 +302,13 @@ class CombatUnit {
     this.moveCooldown = 0.0,
     this.hitFlash = 0,
     this.castFlash = 0,
+    this.castAnim = 0,
     this.attackAnim = 0,
     this.hopHeight = 0,
+    this.walkPhase = 0,
+    this.deathProgress = 0,
+    this.recoilOffsetX = 0,
+    this.animState = UnitAnimState.idle,
     this.onSpotlight = false,
     this.lungeOffsetX = 0,
     this.lungeOffsetY = 0,

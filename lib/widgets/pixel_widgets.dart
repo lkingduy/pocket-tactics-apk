@@ -192,12 +192,16 @@ class PixelButton extends StatelessWidget {
                 Icon(icon, size: fontSize + 2, color: textColor),
                 const SizedBox(width: 4),
               ],
-              Text(
-                label,
-                style: TextStyle(
-                  color: enabled ? textColor : PixelTheme.textMuted,
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.w800,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: enabled ? textColor : PixelTheme.textMuted,
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],
@@ -375,8 +379,9 @@ void showControlsDialog(BuildContext context) {
     ('L1 / Q', 'Mua Kinh nghiệm (XP 4g)'),
     ('R1 / E', 'Chuyển khu vực điều khiển (hoặc tăng tốc 1x/2x khi đánh)'),
     ('Select / F', 'Bắt đầu giao tranh ngay (CHIẾN!)'),
+    ('L2 / R2 / - / +', 'Thu nhỏ / Phóng to bàn cờ (0 hoặc nhấn đúp để reset)'),
     ('Start / P', 'Mở menu Tạm dừng / Lưu trận / Bảng ghép đồ'),
-    ('Cảm ứng', 'Kéo-thả hoặc Chạm-chọn trực tiếp mọi ô và cửa hàng'),
+    ('Cảm ứng', 'Kéo-thả tướng/đồ, 2 ngón pinch-zoom & pan, chạm đúp reset zoom'),
   ];
 
   showDialog<void>(

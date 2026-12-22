@@ -1,0 +1,440 @@
+import 'package:material_ui/material_ui.dart';
+import '../../engine/synergy_calculator.dart';
+import '../../models/player_state.dart';
+import '../../models/set_definition.dart';
+import '../pixel_widgets.dart';
+import 'champion_card.dart';
+import 'trait_icon.dart';
+
+/// Shows a rich TFT-style Trait Detail popup listing:
+/// - Trait icon, name, description
+/// - All synergy tier breakpoints (highlighting currently active tier)
+/// - ALL champions in the current set belonging to that trait, sorted by cost,
+///   highlighting which ones the player currently owns (board / bench).
+void showTraitDetailDialog({
+  required BuildContext context,
+  required SetDefinition set,
+  required TraitDefinition trait,
+  PlayerState? player,
+  ActiveTrait? activeTrait,
+  void Function(ChampionDefinition champ)? onChampionTap,
+}) {
+  // Collect champions belonging to this trait (native or via player's bonusTraitId/emblem)
+  final ownedBoardIds = <String>{};
+  final ownedBenchIds = <String>{};
+  final bonusHolderIds = <String>{};
+
+  if (player != null) {
+    for (final u in player.boardUnits) {
+      ownedBoardIds.add(u.championId);
+      if (u.bonusTraitId == trait.id ||
+          SynergyCalculator.effectiveTraitsOf(u, set).contains(trait.id)) {
+        final c = set.getChampion(u.championId);
+        if (c != null && !c.traits.contains(trait.id)) {
+          bonusHolderIds.add(u.championId);
+        }
+      }
+    }
+    for (final u in player.benchUnits) {
+      ownedBenchIds.add(u.championId);
+    }
+  }
+
+  final champs = set.champions
+      .where((c) => c.traits.contains(trait.id) || bonusHolderIds.contains(c.id))
+      .toList()
+    ..sort((a, b) {
+      final byCost = a.cost.compareTo(b.cost);
+      if (byCost != 0) return byCost;
+      return a.name.compareTo(b.name);
+    });
+
+  final currentCount = activeTrait?.count ?? 0;
+
+  showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      backgroundColor: PixelTheme.panel,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: trait.color, width: 2.0),
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520, maxHeight: 420),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Header
+              Row(
+                children: [
+                  TraitIcon(
+                    trait: trait,
+                    size: 36,
+                    showHexFrame: true,
+                    frameFill: trait.color.withValues(alpha: 0.16),
+                    frameColor: trait.color,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                trait.name,
+                                style: TextStyle(
+                                  color: trait.color,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                            if (trait.teamWide) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: trait.color.withValues(alpha: 0.18),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  'Toàn đội',
+                                  style: TextStyle(
+                                    color: trait.color,
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        if (player != null)
+                          Text(
+                            'Đang kích hoạt: $currentCount tướng trên bàn • Tổng ${champs.length} tướng thuộc hệ',
+                            style: const TextStyle(
+                              color: PixelTheme.textMuted,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon: const Icon(Icons.close, color: Colors.white70),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        trait.description,
+                        style: const TextStyle(
+                          color: PixelTheme.textPrimary,
+                          fontSize: 12,
+                          height: 1.3,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      // Tiers list
+                      for (final tier in trait.tiers)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: activeTrait?.activeTier?.count == tier.count
+                                ? trait.color.withValues(alpha: 0.22)
+                                : PixelTheme.bg,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: activeTrait?.activeTier?.count == tier.count
+                                  ? trait.color
+                                  : PixelTheme.border,
+                              width: activeTrait?.activeTier?.count == tier.count
+                                  ? 1.5
+                                  : 0.8,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 24,
+                                height: 22,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: currentCount >= tier.count
+                                      ? _tierColor(tier.tier)
+                                      : PixelTheme.panelLight,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  '${tier.count}',
+                                  style: TextStyle(
+                                    color: currentCount >= tier.count
+                                        ? Colors.black
+                                        : PixelTheme.textMuted,
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  tier.label,
+                                  style: TextStyle(
+                                    color: currentCount >= tier.count
+                                        ? PixelTheme.textPrimary
+                                        : PixelTheme.textMuted,
+                                    fontSize: 11.5,
+                                    fontWeight:
+                                        activeTrait?.activeTier?.count ==
+                                                tier.count
+                                            ? FontWeight.w800
+                                            : FontWeight.normal,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 2,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            'TƯỚNG THUỘC ${trait.name.toUpperCase()} (${champs.length})',
+                            style: const TextStyle(
+                              color: PixelTheme.gold,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.4,
+                            ),
+                          ),
+                          if (player != null)
+                            const Text(
+                              '✔ Đã có • Mờ: Chưa có',
+                              style: TextStyle(
+                                color: PixelTheme.textMuted,
+                                fontSize: 9.5,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      // Champions grid
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final champ in champs)
+                            _TraitChampionTile(
+                              champion: champ,
+                              onBoard: ownedBoardIds.contains(champ.id),
+                              onBench: ownedBenchIds.contains(champ.id),
+                              hasAnyPlayerContext: player != null,
+                              isEmblemBonus: bonusHolderIds.contains(champ.id),
+                              onTap: () {
+                                if (onChampionTap != null) {
+                                  Navigator.of(ctx).pop();
+                                  onChampionTap(champ);
+                                } else {
+                                  showChampionDetailDialog(
+                                    context: context,
+                                    set: set,
+                                    champion: champ,
+                                    readOnly: true,
+                                    onTraitTap: (t) => showTraitDetailDialog(
+                                      context: context,
+                                      set: set,
+                                      trait: t,
+                                      player: player,
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerRight,
+                child: PixelButton(
+                  label: 'Đóng',
+                  fontSize: 12,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 18, vertical: 9),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Color _tierColor(String tier) => switch (tier) {
+      'prismatic' => const Color(0xFFC084FC),
+      'gold' => const Color(0xFFFACC15),
+      'silver' => const Color(0xFFCBD5E1),
+      'bronze' => const Color(0xFFD97706),
+      _ => PixelTheme.textMuted,
+    };
+
+class _TraitChampionTile extends StatelessWidget {
+  final ChampionDefinition champion;
+  final bool onBoard;
+  final bool onBench;
+  final bool hasAnyPlayerContext;
+  final bool isEmblemBonus;
+  final VoidCallback onTap;
+
+  const _TraitChampionTile({
+    required this.champion,
+    required this.onBoard,
+    required this.onBench,
+    required this.hasAnyPlayerContext,
+    required this.isEmblemBonus,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final owned = onBoard || onBench;
+    final costColor = PixelTheme.costColor(champion.shopTier);
+    final dimmed = hasAnyPlayerContext && !owned;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Opacity(
+        opacity: dimmed ? 0.45 : 1.0,
+        child: Container(
+          width: 78,
+          decoration: BoxDecoration(
+            color: PixelTheme.bg,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: onBoard
+                  ? PixelTheme.gold
+                  : owned
+                      ? PixelTheme.green
+                      : costColor,
+              width: owned ? 2.2 : 1.3,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 78,
+                height: 62,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    PixelUnitIcon(champion: champion, size: 68),
+                    if (owned)
+                      Positioned(
+                        top: 2,
+                        right: 2,
+                        child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: onBoard ? PixelTheme.gold : PixelTheme.green,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.check,
+                            size: 11,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    if (isEmblemBonus)
+                      Positioned(
+                        top: 2,
+                        left: 2,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 3, vertical: 1),
+                          decoration: BoxDecoration(
+                            color: PixelTheme.purple,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                          child: const Text(
+                            'ẤN',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 7.5,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ),
+                    Positioned(
+                      bottom: 2,
+                      right: 2,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 0.5),
+                        decoration: BoxDecoration(
+                          color: const Color(0xDD0A0E17),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Text(
+                          '${champion.cost}g',
+                          style: TextStyle(
+                            color: PixelTheme.gold,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
+                color: Color.lerp(costColor, Colors.black, 0.65),
+                child: Text(
+                  champion.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

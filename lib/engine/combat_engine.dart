@@ -723,7 +723,17 @@ class CombatEngine {
   }
 
   void tick(double dt) {
-    if (finished) return;
+    if (finished) {
+      // Keep advancing death fade/tumble animation for the final slain unit
+      for (final u in units) {
+        if (!u.alive && u.deathProgress < 1.0) {
+          u.animState = UnitAnimState.death;
+          u.deathProgress = min(1.0, u.deathProgress + dt * 1.65);
+          u.hitFlash = max(0, u.hitFlash - dt * 5.0);
+        }
+      }
+      return;
+    }
     elapsed += dt;
     if (!isOvertime && elapsed >= overtimeThreshold) {
       isOvertime = true;
@@ -783,17 +793,42 @@ class CombatEngine {
 
     // Update animations & timers
     for (final u in units) {
+      if (!u.alive) {
+        u.animState = UnitAnimState.death;
+        u.deathProgress = min(1.0, u.deathProgress + dt * 1.65);
+        u.hitFlash = max(0, u.hitFlash - dt * 5.0);
+        continue;
+      }
+
       final dr = u.row - u.visualRow;
       final dc = u.col - u.visualCol;
       u.visualRow += dr * (1.0 - exp(-dt * 12.0));
       u.visualCol += dc * (1.0 - exp(-dt * 12.0));
       final moveDist = sqrt(dr * dr + dc * dc);
+      if (moveDist > 0.03) {
+        u.walkPhase += dt * 14.0;
+      }
       u.hopHeight = (moveDist * 14.0).clamp(0.0, 10.0);
       u.hitFlash = max(0, u.hitFlash - dt * 5.0);
-      u.castFlash = max(0, u.castFlash - dt * 3.0);
-      u.attackAnim = max(0, u.attackAnim - dt * 5.5);
+      u.castFlash = max(0, u.castFlash - dt * 2.4);
+      u.castAnim = max(0, u.castAnim - dt * 2.2);
+      u.attackAnim = max(0, u.attackAnim - dt * 4.8);
       u.lungeOffsetX *= exp(-dt * 14.0);
       u.lungeOffsetY *= exp(-dt * 14.0);
+      u.recoilOffsetX *= exp(-dt * 16.0);
+
+      // Derive active animation state by priority
+      if (u.castAnim > 0.15) {
+        u.animState = UnitAnimState.cast;
+      } else if (u.attackAnim > 0.12) {
+        u.animState = UnitAnimState.attack;
+      } else if (u.hitFlash > 0.45) {
+        u.animState = UnitAnimState.hit;
+      } else if (moveDist > 0.04) {
+        u.animState = UnitAnimState.walk;
+      } else {
+        u.animState = UnitAnimState.idle;
+      }
 
       // Decrement status timers
       if (u.stunTimer > 0) u.stunTimer = max(0, u.stunTimer - dt);
@@ -1196,6 +1231,7 @@ class CombatEngine {
     attacker.attackCount++;
     attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
     attacker.attackAnim = 1.0;
+    attacker.animState = UnitAnimState.attack;
 
     if (attacker.hasGuinsoo) attacker.guinsooStacks++;
     if (attacker.hasTitans && attacker.titanStacks < 25) {
@@ -1324,7 +1360,9 @@ class CombatEngine {
 
   void _castAbility(CombatUnit caster, CombatUnit primaryTarget) {
     caster.castFlash = 1.0;
-    caster.attackAnim = 1.0;
+    caster.castAnim = 1.0;
+    caster.attackAnim = 0.85;
+    caster.animState = UnitAnimState.cast;
     caster.castCount++;
 
     // Ionic Spark enemy punish!
@@ -1832,6 +1870,10 @@ class CombatEngine {
 
     target.hp -= dmg;
     target.hitFlash = isDot ? 0.25 : 1.0;
+    if (!isDot && attacker != null) {
+      final pushDir = target.visualCol >= attacker.visualCol ? 1.0 : -1.0;
+      target.recoilOffsetX = pushDir * (isCrit ? 6.5 : 3.5);
+    }
     target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
 
     // HP-threshold item & trait procs
@@ -1903,6 +1945,8 @@ class CombatEngine {
     if (target.hp <= 0) {
       target.hp = 0;
       target.alive = false;
+      target.animState = UnitAnimState.death;
+      target.deathProgress = 0.0;
       target.lastDeathRow = target.visualRow;
       target.lastDeathCol = target.visualCol;
 

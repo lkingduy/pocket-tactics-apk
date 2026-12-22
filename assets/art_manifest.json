@@ -16,8 +16,8 @@
     "chibi": "assets/sprites/v3_fiora.png"
   },
   "s1_garen": {
-    "portrait": "assets/portraits/paladin_gold.png",
-    "chibi": "assets/sprites/paladin_gold.png"
+    "portrait": "assets/portraits/v4_s1_garen.png",
+    "chibi": "assets/sprites/v4_s1_garen.png"
   },
   "s1_graves": {
     "portrait": "assets/portraits/v3_graves.png",
@@ -52,8 +52,8 @@
     "chibi": "assets/sprites/v3_warwick.png"
   },
   "s1_ahri": {
-    "portrait": "assets/portraits/ahri_kitsune.png",
-    "chibi": "assets/sprites/ahri_kitsune.png"
+    "portrait": "assets/portraits/v4_s1_ahri.png",
+    "chibi": "assets/sprites/v4_s1_ahri.png"
   },
   "s1_blitzcrank": {
     "portrait": "assets/portraits/v3_blitzcrank.png",
@@ -180,8 +180,8 @@
     "chibi": "assets/sprites/v3_gnar.png"
   },
   "s1_jinx": {
-    "portrait": "assets/portraits/jinx_cyber.png",
-    "chibi": "assets/sprites/v3_jinx.png"
+    "portrait": "assets/portraits/v4_s1_jinx.png",
+    "chibi": "assets/sprites/v4_s1_jinx.png"
   },
   "s1_kindred": {
     "portrait": "assets/portraits/v3_kindred.png",
@@ -224,8 +224,8 @@
     "chibi": "assets/sprites/v3_swain.png"
   },
   "s1_yasuo": {
-    "portrait": "assets/portraits/yasuo_wind.png",
-    "chibi": "assets/sprites/v3_yasuo.png"
+    "portrait": "assets/portraits/v4_s1_yasuo.png",
+    "chibi": "assets/sprites/v4_s1_yasuo.png"
   },
   "s4_diana": {
     "portrait": "assets/portraits/v3_diana.png",

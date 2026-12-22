@@ -12,6 +12,7 @@ import '../models/set_definition.dart';
 import '../models/tactician.dart';
 import '../models/unit_instance.dart';
 import '../services/pixel_asset_cache.dart';
+import '../widgets/game/board_camera.dart';
 import 'pixel_sprites.dart';
 
 class BoardPainter extends CustomPainter {
@@ -35,6 +36,7 @@ class BoardPainter extends CustomPainter {
   final List<TacticianDamageBolt> damageBolts;
   final List<VisualEffect> planningEffects;
   final double animTime;
+  final BoardCamera? camera;
 
   BoardPainter({
     required this.set,
@@ -57,6 +59,7 @@ class BoardPainter extends CustomPainter {
     this.damageBolts = const [],
     this.planningEffects = const [],
     this.animTime = 0,
+    this.camera,
   });
 
   bool _isSpotlight(int r, int c) =>
@@ -68,6 +71,10 @@ class BoardPainter extends CustomPainter {
     final clip = RRect.fromRectAndRadius(rect, const Radius.circular(10));
     canvas.save();
     canvas.clipRRect(clip);
+
+    // Apply zoom/pan camera transform so arena, hexes, units & VFX move together
+    canvas.save();
+    camera?.applyToCanvas(canvas);
 
     // 1. Arena Backdrop
     final arenaImg = PixelAssetCache.instance.getArena(set.id);
@@ -84,7 +91,7 @@ class BoardPainter extends CustomPainter {
         Paint()
           ..shader = RadialGradient(
             radius: 0.9,
-            colors: const [Color(0x28060A12), Color(0x66060A12)],
+            colors: const [Color(0x22060A12), Color(0x55060A12)],
           ).createShader(rect),
       );
     } else {
@@ -103,12 +110,6 @@ class BoardPainter extends CustomPainter {
 
     // 2. Ambient particles
     _paintAmbientParticles(canvas, size);
-
-    // 3. 5 Gold Interest Orbs on left (human) and right (enemy) pillars!
-    _paintInterestOrbs(canvas, size, viewedPlayer, isLeft: true);
-    if (enemyPlayer != null) {
-      _paintInterestOrbs(canvas, size, enemyPlayer!, isLeft: false);
-    }
 
     final layout = HexGrid.computeLayout(size);
     final highlightPlayerSide = !isCombat &&
@@ -242,13 +243,21 @@ class BoardPainter extends CustomPainter {
       }
     }
 
-    canvas.restore();
+    canvas.restore(); // End camera transform
+
+    // 11. Screen-pinned Gold Interest Orbs along arena edges
+    _paintInterestOrbs(canvas, size, viewedPlayer, isLeft: true);
+    if (enemyPlayer != null) {
+      _paintInterestOrbs(canvas, size, enemyPlayer!, isLeft: false);
+    }
+
+    canvas.restore(); // End clip
     canvas.drawRRect(
       clip,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.8
-        ..color = set.primaryColor.withValues(alpha: 0.6),
+        ..strokeWidth = 1.6
+        ..color = set.primaryColor.withValues(alpha: 0.55),
     );
   }
 
@@ -539,12 +548,17 @@ class BoardPainter extends CustomPainter {
         );
       }
 
-      final bob = math.sin(animTime * 3.2 + i * 1.1) * 1.8;
+      // Subtle breathing idle animation during planning
+      final phase = animTime * 3.2 + i * 1.1;
+      final bob = math.sin(phase) * 1.8;
+      final breatheY = 1.0 + math.sin(phase) * 0.035;
+      final breatheX = 1.0 - math.sin(phase) * 0.025;
+      final depthScale = 0.94 + (u.boardRow! / (HexGrid.rows - 1)) * 0.10;
       _drawUnitToken(
         canvas,
         center: center + Offset(0, bob),
         championId: champ.id,
-        radius: layout.radius,
+        radius: layout.radius * depthScale,
         archetype: champ.spriteArchetype,
         primary: champ.primary,
         secondary: champ.secondary,
@@ -558,24 +572,101 @@ class BoardPainter extends CustomPainter {
         manaRatio: champ.startMana / math.max(1, champ.maxMana),
         itemIds: u.itemIds,
         flipX: isScouting,
+        squashX: breatheX,
+        squashY: breatheY,
       );
     }
   }
 
   void _paintCombatUnits(Canvas canvas, HexLayout layout, CombatEngine engine) {
-    final sorted = engine.units.where((u) => u.alive).toList()
-      ..sort((a, b) => a.visualRow.compareTo(b.visualRow));
-    for (int i = 0; i < sorted.length; i++) {
-      final u = sorted[i];
-      final bob = math.sin(animTime * 4.5 + i * 1.3) * 1.5;
-      final center = layout.centerOfFloat(u.visualRow, u.visualCol) +
-          Offset(u.lungeOffsetX, u.lungeOffsetY + bob - u.hopHeight - u.knockupHeight);
+    // Draw dying units underneath living ones so collapse fades naturally
+    final dying = engine.units
+        .where((u) => !u.alive && u.deathProgress < 1.0)
+        .toList()
+      ..sort((a, b) => a.lastDeathRow.compareTo(b.lastDeathRow));
+    for (final u in dying) {
+      final t = u.deathProgress.clamp(0.0, 1.0);
+      final depthScale = 0.94 + (u.lastDeathRow / (HexGrid.rows - 1)) * 0.10;
+      final center = layout.centerOfFloat(u.lastDeathRow, u.lastDeathCol) +
+          Offset(0, t * 8.0);
       _drawUnitToken(
         canvas,
         center: center,
         championId: u.championId,
         pveSpriteKey: u.pveSpriteKey,
-        radius: layout.radius * u.modelScale,
+        radius: layout.radius * u.modelScale * depthScale,
+        archetype: u.spriteArchetype,
+        primary: u.primaryColor,
+        secondary: u.secondaryColor,
+        accent: u.accentColor,
+        starLevel: u.starLevel,
+        isChosen: u.isChosen,
+        isDragon: u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE),
+        team: u.team,
+        hpRatio: 0,
+        shieldRatio: 0,
+        manaRatio: 0,
+        itemIds: const [],
+        flipX: !u.facingRight,
+        hitFlash: u.hitFlash,
+        deathProgress: t,
+        animState: UnitAnimState.death,
+      );
+    }
+
+    final sorted = engine.units.where((u) => u.alive).toList()
+      ..sort((a, b) => a.visualRow.compareTo(b.visualRow));
+    for (int i = 0; i < sorted.length; i++) {
+      final u = sorted[i];
+      final depthScale = 0.94 + (u.visualRow / (HexGrid.rows - 1)) * 0.10;
+      final phase = animTime * 4.0 + i * 1.3;
+
+      double bob = 0;
+      double squashX = 1.0;
+      double squashY = 1.0;
+      double tilt = 0.0;
+      final dir = u.facingRight ? 1.0 : -1.0;
+
+      switch (u.animState) {
+        case UnitAnimState.walk:
+          final hop = math.sin(u.walkPhase).abs();
+          bob = -hop * 6.0;
+          tilt = math.sin(u.walkPhase) * 0.16;
+          squashX = 1.0 - hop * 0.08 + (1.0 - hop) * 0.06;
+          squashY = 1.0 + hop * 0.08 - (1.0 - hop) * 0.05;
+        case UnitAnimState.attack:
+          final swing = math.sin(u.attackAnim * math.pi);
+          tilt = dir * swing * 0.24;
+          squashX = 1.0 + swing * 0.13;
+          squashY = 1.0 - swing * 0.08;
+        case UnitAnimState.cast:
+          final castP = math.sin(u.castAnim * math.pi);
+          bob = -castP * 9.0;
+          squashX = 1.0 + castP * 0.16;
+          squashY = 1.0 + castP * 0.18;
+        case UnitAnimState.hit:
+          tilt = -dir * u.hitFlash * 0.18;
+          squashX = 1.0 + u.hitFlash * 0.10;
+          squashY = 1.0 - u.hitFlash * 0.10;
+        case UnitAnimState.death:
+          break;
+        case UnitAnimState.idle:
+          bob = math.sin(phase) * 1.5;
+          squashY = 1.0 + math.sin(phase) * 0.04;
+          squashX = 1.0 - math.sin(phase) * 0.03;
+      }
+
+      final center = layout.centerOfFloat(u.visualRow, u.visualCol) +
+          Offset(
+            u.lungeOffsetX + u.recoilOffsetX,
+            u.lungeOffsetY + bob - u.hopHeight - u.knockupHeight,
+          );
+      _drawUnitToken(
+        canvas,
+        center: center,
+        championId: u.championId,
+        pveSpriteKey: u.pveSpriteKey,
+        radius: layout.radius * u.modelScale * depthScale,
         archetype: u.spriteArchetype,
         primary: u.primaryColor,
         secondary: u.secondaryColor,
@@ -592,7 +683,12 @@ class BoardPainter extends CustomPainter {
         flipX: !u.facingRight,
         hitFlash: u.hitFlash,
         castFlash: u.castFlash,
+        castAnim: u.castAnim,
         attackAnim: u.attackAnim,
+        squashX: squashX,
+        squashY: squashY,
+        tiltRad: tilt,
+        animState: u.animState,
         isBurning: u.burnTimer > 0,
         isStunned: u.stunTimer > 0,
         isFrozen: u.freezeTimer > 0,
@@ -626,7 +722,13 @@ class BoardPainter extends CustomPainter {
     bool flipX = false,
     double hitFlash = 0,
     double castFlash = 0,
+    double castAnim = 0,
     double attackAnim = 0,
+    double squashX = 1.0,
+    double squashY = 1.0,
+    double tiltRad = 0.0,
+    double deathProgress = 0.0,
+    UnitAnimState animState = UnitAnimState.idle,
     bool isBurning = false,
     bool isStunned = false,
     bool isFrozen = false,
@@ -636,49 +738,86 @@ class BoardPainter extends CustomPainter {
     bool onSpotlight = false,
   }) {
     final starScale = isDragon ? 1.56 : (starLevel == 3 ? 1.44 : starLevel == 2 ? 1.32 : 1.24);
-    final pulse = 1.0 + attackAnim * 0.14;
+    final pulse = 1.0 + attackAnim * 0.12 + castAnim * 0.08;
     final drawSize = radius * starScale * pulse;
+    final isDead = animState == UnitAnimState.death;
+    final alpha = isDead ? (1.0 - deathProgress).clamp(0.0, 1.0) : 1.0;
 
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.15, height: radius * 0.34),
-      Paint()..color = const Color(0x99000000),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.22, height: radius * 0.38),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = isChosen || onSpotlight ? 2.4 : 1.6
-        ..color = isChosen
-            ? const Color(0xFFFBBF24)
-            : onSpotlight
-                ? const Color(0xFFE879F9)
-                : (team == 0
-                    ? const Color(0xFF38BDF8).withValues(alpha: 0.85)
-                    : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
-    );
+    // Ground shadow & team ring
+    if (!isDead) {
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.15, height: radius * 0.34),
+        Paint()..color = const Color(0x99000000),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.22, height: radius * 0.38),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = isChosen || onSpotlight ? 2.4 : 1.6
+          ..color = isChosen
+              ? const Color(0xFFFBBF24)
+              : onSpotlight
+                  ? const Color(0xFFE879F9)
+                  : (team == 0
+                      ? const Color(0xFF38BDF8).withValues(alpha: 0.85)
+                      : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
+      );
+    }
+
+    // Expanding cast aura ring under feet
+    if (!isDead && castAnim > 0.08) {
+      final auraR = radius * (0.75 + (1.0 - castAnim) * 0.85);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(center.dx, center.dy + radius * 0.42),
+          width: auraR * 2.1,
+          height: auraR * 0.72,
+        ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3.0 * castAnim
+          ..color = accent.withValues(alpha: castAnim * 0.85),
+      );
+    }
 
     final ui.Image? sprite = pveSpriteKey != null
         ? PixelAssetCache.instance.getPve(pveSpriteKey)
         : PixelAssetCache.instance.getChibi(championId);
 
+    // Apply anchored bottom-pivot animation transform (squash, stretch, tilt, flip, death tumble)
+    final pivot = Offset(center.dx, center.dy + radius * 0.42);
+    canvas.save();
+    canvas.translate(pivot.dx, pivot.dy);
+    if (isDead) {
+      final fallDir = flipX ? -1.0 : 1.0;
+      canvas.rotate(fallDir * deathProgress * (math.pi * 0.48));
+      canvas.scale(1.0, (1.0 - deathProgress * 0.25).clamp(0.4, 1.0));
+    } else {
+      if (tiltRad != 0.0) canvas.rotate(tiltRad);
+      canvas.scale(flipX ? -squashX : squashX, squashY);
+    }
+    canvas.translate(-pivot.dx, -pivot.dy);
+
     if (sprite != null) {
-      final dst = Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.02), width: drawSize * 1.18, height: drawSize * 1.18);
-      canvas.save();
-      if (flipX) {
-        canvas.translate(dst.center.dx, dst.center.dy);
-        canvas.scale(-1, 1);
-        canvas.translate(-dst.center.dx, -dst.center.dy);
-      }
+      final dst = Rect.fromCenter(
+        center: Offset(center.dx, center.dy + radius * 0.02),
+        width: drawSize * 1.18,
+        height: drawSize * 1.18,
+      );
       final paint = Paint()..filterQuality = FilterQuality.none;
-      if (isStealthed) paint.color = const Color(0x66FFFFFF);
+      if (isDead) {
+        paint.color = Color.fromRGBO(255, 255, 255, alpha * 0.85);
+      } else if (isStealthed) {
+        paint.color = const Color(0x66FFFFFF);
+      }
       if (hitFlash > 0.15) {
         paint.colorFilter = ColorFilter.mode(
-          const Color(0xAAFFFFFF).withValues(alpha: hitFlash * 0.65),
+          const Color(0xCCFFFFFF).withValues(alpha: (hitFlash * 0.65).clamp(0.0, 1.0)),
           BlendMode.srcATop,
         );
       } else if (castFlash > 0.15) {
         paint.colorFilter = ColorFilter.mode(
-          const Color(0x88FDE047).withValues(alpha: castFlash * 0.55),
+          const Color(0x99FDE047).withValues(alpha: (castFlash * 0.55).clamp(0.0, 1.0)),
           BlendMode.srcATop,
         );
       }
@@ -688,7 +827,6 @@ class BoardPainter extends CustomPainter {
         dst,
         paint,
       );
-      canvas.restore();
     } else {
       PixelSprites.drawUnit(
         canvas,
@@ -697,10 +835,44 @@ class BoardPainter extends CustomPainter {
         primary: primary,
         secondary: secondary,
         accent: accent,
-        flipX: flipX,
+        flipX: false, // handled by canvas transform
         hitFlash: hitFlash,
         castFlash: castFlash,
       );
+    }
+    canvas.restore();
+
+    // Attack slash arc flare
+    if (!isDead && attackAnim > 0.35 && animState == UnitAnimState.attack) {
+      final dir = flipX ? -1.0 : 1.0;
+      final slashA = flipX ? math.pi * 0.65 : -math.pi * 0.35;
+      canvas.drawArc(
+        Rect.fromCircle(
+          center: center + Offset(dir * radius * 0.32, 0),
+          radius: radius * 0.68,
+        ),
+        slashA,
+        math.pi * 0.72,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3.2 * attackAnim
+          ..strokeCap = StrokeCap.round
+          ..color = accent.withValues(alpha: (attackAnim - 0.25).clamp(0.0, 0.9)),
+      );
+    }
+
+    // Death pixel dust puff
+    if (isDead) {
+      for (int k = 0; k < 5; k++) {
+        final px = center.dx + (k - 2) * radius * 0.22;
+        final py = center.dy - deathProgress * radius * (0.4 + (k % 2) * 0.3);
+        canvas.drawRect(
+          Rect.fromCenter(center: Offset(px, py), width: 4.5, height: 4.5),
+          Paint()..color = const Color(0xFFCBD5E1).withValues(alpha: alpha * 0.7),
+        );
+      }
+      return; // Skip HP bar / stars / items for dying corpse
     }
 
     // Status / CC Visual Overlays!

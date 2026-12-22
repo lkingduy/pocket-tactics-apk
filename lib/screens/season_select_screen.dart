@@ -6,6 +6,8 @@ import '../models/player_state.dart';
 import '../models/set_definition.dart';
 import '../services/pixel_asset_cache.dart';
 import '../services/set_repository.dart';
+import '../widgets/game/trait_detail_dialog.dart';
+import '../widgets/game/trait_icon.dart';
 import '../widgets/pixel_widgets.dart';
 import 'game_screen.dart';
 
@@ -389,19 +391,34 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                       runSpacing: 4,
                                       children: [
                                         for (final t in selected.traits)
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: t.color.withValues(alpha: 0.18),
-                                              borderRadius: BorderRadius.circular(4),
-                                              border: Border.all(color: t.color.withValues(alpha: 0.65)),
+                                          InkWell(
+                                            onTap: () => showTraitDetailDialog(
+                                              context: context,
+                                              set: selected,
+                                              trait: t,
                                             ),
-                                            child: Text(
-                                              t.name,
-                                              style: TextStyle(
-                                                color: t.color,
-                                                fontSize: 9.5,
-                                                fontWeight: FontWeight.bold,
+                                            borderRadius: BorderRadius.circular(5),
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                                              decoration: BoxDecoration(
+                                                color: t.color.withValues(alpha: 0.18),
+                                                borderRadius: BorderRadius.circular(5),
+                                                border: Border.all(color: t.color.withValues(alpha: 0.7)),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  TraitIcon(trait: t, size: 13),
+                                                  const SizedBox(width: 4),
+                                                  Text(
+                                                    t.name,
+                                                    style: TextStyle(
+                                                      color: t.color,
+                                                      fontSize: 10,
+                                                      fontWeight: FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
                                           ),
