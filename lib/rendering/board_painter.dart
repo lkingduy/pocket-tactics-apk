@@ -4,36 +4,58 @@ import 'package:flutter/rendering.dart';
 import '../data/items_data.dart';
 import '../engine/combat_engine.dart';
 import '../engine/hex_grid.dart';
+import '../engine/shop_manager.dart';
 import '../models/combat_state.dart';
+import '../models/loot_orb.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
+import '../models/tactician.dart';
+import '../models/unit_instance.dart';
 import '../services/pixel_asset_cache.dart';
 import 'pixel_sprites.dart';
 
 class BoardPainter extends CustomPainter {
   final SetDefinition set;
   final PlayerState viewedPlayer;
+  final PlayerState? enemyPlayer;
   final CombatEngine? combat;
   final bool isCombat;
   final bool isScouting;
   final String? selectedUnitId;
+  final String? selectedItemId;
   final bool itemEquipMode;
   final HexCoord? cursorHex;
   final HexCoord? hoverHex;
+  final Offset? dragPointer;
+  final UnitInstance? draggingUnit;
   final List<List<int>> spotlightHexes;
+  final TacticianEntity? humanTactician;
+  final TacticianEntity? enemyTactician;
+  final List<LootOrb> lootOrbs;
+  final List<TacticianDamageBolt> damageBolts;
+  final List<VisualEffect> planningEffects;
   final double animTime;
 
   BoardPainter({
     required this.set,
     required this.viewedPlayer,
+    this.enemyPlayer,
     required this.combat,
     required this.isCombat,
     required this.isScouting,
     this.selectedUnitId,
+    this.selectedItemId,
     this.itemEquipMode = false,
     this.cursorHex,
     this.hoverHex,
+    this.dragPointer,
+    this.draggingUnit,
     this.spotlightHexes = const [],
+    this.humanTactician,
+    this.enemyTactician,
+    this.lootOrbs = const [],
+    this.damageBolts = const [],
+    this.planningEffects = const [],
     this.animTime = 0,
   });
 
@@ -47,7 +69,7 @@ class BoardPainter extends CustomPainter {
     canvas.save();
     canvas.clipRRect(clip);
 
-    // 1. Commercial 16-bit Pixel Art Arena Backdrop!
+    // 1. Arena Backdrop
     final arenaImg = PixelAssetCache.instance.getArena(set.id);
     if (arenaImg != null) {
       paintImage(
@@ -57,16 +79,12 @@ class BoardPainter extends CustomPainter {
         fit: BoxFit.cover,
         filterQuality: FilterQuality.none,
       );
-      // Light center readability scrim so hex units pop razor-sharp
       canvas.drawRect(
         rect,
         Paint()
           ..shader = RadialGradient(
             radius: 0.9,
-            colors: [
-              const Color(0x28060A12),
-              const Color(0x66060A12),
-            ],
+            colors: const [Color(0x28060A12), Color(0x66060A12)],
           ).createShader(rect),
       );
     } else {
@@ -83,15 +101,32 @@ class BoardPainter extends CustomPainter {
       );
     }
 
-    // 2. Ambient animated pixel particles per season (sakura / sparks / embers / lights)
+    // 2. Ambient particles
     _paintAmbientParticles(canvas, size);
+
+    // 3. 5 Gold Interest Orbs on left (human) and right (enemy) pillars!
+    _paintInterestOrbs(canvas, size, viewedPlayer, isLeft: true);
+    if (enemyPlayer != null) {
+      _paintInterestOrbs(canvas, size, enemyPlayer!, isLeft: false);
+    }
 
     final layout = HexGrid.computeLayout(size);
     final highlightPlayerSide = !isCombat &&
         !isScouting &&
-        (selectedUnitId != null || hoverHex != null);
+        (selectedUnitId != null || hoverHex != null || draggingUnit != null);
 
-    // 3. Translucent beveled pixel hex grid!
+    // Compute attack range preview hexes if a player unit is selected during planning
+    HexCoord? rangeOrigin;
+    int rangeRadius = 0;
+    if (!isCombat && selectedUnitId != null) {
+      final sel = viewedPlayer.findUnitById(selectedUnitId!);
+      if (sel != null && sel.isOnBoard) {
+        rangeOrigin = HexCoord(sel.boardRow!, sel.boardCol!);
+        rangeRadius = set.getChampion(sel.championId)?.range ?? 1;
+      }
+    }
+
+    // 4. Translucent beveled pixel hex grid
     for (int r = 0; r < HexGrid.rows; r++) {
       for (int c = 0; c < HexGrid.cols; c++) {
         final center = layout.centerOf(r.toDouble(), c.toDouble());
@@ -103,14 +138,17 @@ class BoardPainter extends CustomPainter {
             ? set.tileAColor.withValues(alpha: (r + c).isEven ? 0.34 : 0.24)
             : const Color(0xFF080D16).withValues(alpha: (r + c).isEven ? 0.38 : 0.28);
 
+        if (rangeOrigin != null &&
+            HexGrid.hexDistance(rangeOrigin.row, rangeOrigin.col, r, c) <= rangeRadius &&
+            HexGrid.hexDistance(rangeOrigin.row, rangeOrigin.col, r, c) > 0) {
+          fill = Color.lerp(fill, const Color(0xFF38BDF8), 0.22)!;
+        }
         if (highlightPlayerSide && isPlayer) {
-          fill = Color.lerp(fill, set.primaryColor, 0.25)!;
+          fill = Color.lerp(fill, set.primaryColor, 0.22)!;
         }
         if (hoverHex?.row == r && hoverHex?.col == c && isPlayer) {
-          fill = const Color(0x66FACC15);
+          fill = const Color(0x77FACC15);
         }
-
-        // Set 10 glowing Spotlight Hex pulse!
         if (isSpot) {
           final pulse = 0.5 + 0.5 * math.sin(animTime * 3.8 + c);
           fill = Color.lerp(const Color(0x55E879F9), const Color(0x6622D3EE), pulse)!;
@@ -118,35 +156,20 @@ class BoardPainter extends CustomPainter {
 
         canvas.drawPath(path, Paint()..color = fill);
 
-        // Bevel outline
         final stroke = isSpot
             ? Color.lerp(const Color(0xFFE879F9), const Color(0xFF22D3EE),
                 0.5 + 0.5 * math.sin(animTime * 4))!
             : (r == HexGrid.playerMinRow)
                 ? set.primaryColor.withValues(alpha: 0.55)
-                : set.borderColor.withValues(alpha: isPlayer ? 0.55 : 0.3);
+                : set.borderColor.withValues(alpha: isPlayer ? 0.52 : 0.28);
 
         canvas.drawPath(
           path,
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = isSpot ? 2.4 : 1.15
+            ..strokeWidth = isSpot ? 2.4 : 1.1
             ..color = stroke,
         );
-
-        if (isSpot) {
-          final spotStar = TextPainter(
-            text: const TextSpan(
-              text: '♪',
-              style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 10),
-            ),
-            textDirection: TextDirection.ltr,
-          )..layout();
-          spotStar.paint(
-            canvas,
-            Offset(center.dx - spotStar.width / 2, center.dy - spotStar.height / 2),
-          );
-        }
 
         if (cursorHex?.row == r && cursorHex?.col == c) {
           canvas.drawPath(
@@ -160,17 +183,65 @@ class BoardPainter extends CustomPainter {
       }
     }
 
-    // 4. Units, VFX, projectiles, floating text
+    // 5. Loot Orbs on arena floor!
+    _paintLootOrbs(canvas, size);
+
+    // 6. Units, VFX, Projectiles, Floating Text
     if (isCombat && combat != null) {
       _paintCombatUnits(canvas, layout, combat!);
-      _paintEffects(canvas, layout, combat!);
+      _paintEffects(canvas, layout, combat!.effects);
       _paintProjectiles(canvas, layout, combat!);
       _paintFloatingText(canvas, layout, combat!);
     } else {
       _paintPlanningUnits(canvas, layout);
     }
 
-    // Crisp outer pixel border
+    // 7. Planning / Star-merge / Orb-pop / Elimination VFX
+    _paintEffects(canvas, layout, planningEffects);
+
+    // 8. Tacticians (Linh Thú) + Walk destination ring
+    if (!isScouting && humanTactician != null) {
+      _paintTactician(canvas, size, humanTactician!, isHuman: true);
+    }
+    if (!isScouting && enemyTactician != null && isCombat) {
+      _paintTactician(canvas, size, enemyTactician!, isHuman: false);
+    }
+
+    // 9. Curved Tactician Damage Bolts!
+    _paintDamageBolts(canvas, size);
+
+    // 10. Dragged Unit Ghost & Live Item Craft Preview Tooltip
+    if (draggingUnit != null && dragPointer != null) {
+      final champ = set.getChampion(draggingUnit!.championId);
+      if (champ != null) {
+        _drawUnitToken(
+          canvas,
+          center: dragPointer!,
+          championId: champ.id,
+          radius: layout.radius * 1.12,
+          archetype: champ.spriteArchetype,
+          primary: champ.primary,
+          secondary: champ.secondary,
+          accent: champ.accent,
+          starLevel: draggingUnit!.starLevel,
+          isChosen: draggingUnit!.isChosen,
+          isDragon: champ.isDragon,
+          team: 0,
+          hpRatio: 1.0,
+          shieldRatio: 0,
+          manaRatio: 0,
+          itemIds: draggingUnit!.itemIds,
+        );
+      }
+    }
+
+    if (selectedItemId != null && hoverHex != null && !isCombat && !isScouting) {
+      final target = viewedPlayer.unitAtBoard(hoverHex!.row, hoverHex!.col);
+      if (target != null) {
+        _paintCraftPreview(canvas, layout, target, selectedItemId!);
+      }
+    }
+
     canvas.restore();
     canvas.drawRRect(
       clip,
@@ -181,13 +252,240 @@ class BoardPainter extends CustomPainter {
     );
   }
 
+  void _paintInterestOrbs(Canvas canvas, Size size, PlayerState p, {required bool isLeft}) {
+    final cap = p.interestCap.clamp(5, 7);
+    final lit = p.currentInterest;
+    final x = isLeft ? 16.0 : size.width - 16.0;
+    final spacing = 19.0;
+    final startY = isLeft ? size.height * 0.56 : size.height * 0.16;
+
+    for (int i = 0; i < cap; i++) {
+      final y = startY + i * spacing;
+      final isLit = i < lit;
+      final r = 5.8;
+      canvas.drawCircle(
+        Offset(x, y),
+        r + 2.0,
+        Paint()..color = const Color(0xAA0A0E17),
+      );
+      if (isLit) {
+        final pulse = 0.75 + 0.25 * math.sin(animTime * 4 + i);
+        canvas.drawCircle(
+          Offset(x, y),
+          r + 1.5,
+          Paint()..color = const Color(0xFFFACC15).withValues(alpha: 0.35 * pulse),
+        );
+        canvas.drawCircle(
+          Offset(x, y),
+          r,
+          Paint()..color = const Color(0xFFFACC15),
+        );
+        canvas.drawCircle(
+          Offset(x - 1.5, y - 1.5),
+          r * 0.35,
+          Paint()..color = const Color(0xFFFEF9C3),
+        );
+      } else {
+        canvas.drawCircle(
+          Offset(x, y),
+          r * 0.85,
+          Paint()..color = const Color(0xFF334155),
+        );
+      }
+      canvas.drawCircle(
+        Offset(x, y),
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.0
+          ..color = isLit ? const Color(0xFFFEF08A) : const Color(0xFF475569),
+      );
+    }
+  }
+
+  void _paintLootOrbs(Canvas canvas, Size size) {
+    for (final orb in lootOrbs) {
+      if (orb.collected) continue;
+      final bob = math.sin(animTime * 4.2 + orb.x * 10) * 3.0;
+      final pos = Offset(orb.x * size.width, orb.y * size.height + bob);
+      final auraColor = switch (orb.tier) {
+        OrbTier.gray => const Color(0xFFCBD5E1),
+        OrbTier.blue => const Color(0xFF38BDF8),
+        OrbTier.gold => const Color(0xFFFACC15),
+        OrbTier.prismatic => const Color(0xFFE879F9),
+      };
+      canvas.drawCircle(
+        pos,
+        15 + math.sin(animTime * 5) * 2.5,
+        Paint()..color = auraColor.withValues(alpha: 0.28),
+      );
+      final img = PixelAssetCache.instance.getOrb(orb.tier);
+      if (img != null) {
+        final rect = Rect.fromCenter(center: pos, width: 24, height: 24);
+        canvas.drawImageRect(
+          img,
+          Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+          rect,
+          Paint()..filterQuality = FilterQuality.none,
+        );
+      } else {
+        canvas.drawCircle(pos, 8, Paint()..color = auraColor);
+      }
+    }
+  }
+
+  void _paintTactician(Canvas canvas, Size size, TacticianEntity t, {required bool isHuman}) {
+    final pos = Offset(t.x * size.width, t.y * size.height);
+    if (isHuman && t.animState == TacticianAnimState.walk) {
+      final dest = Offset(t.targetX * size.width, t.targetY * size.height);
+      canvas.drawCircle(
+        dest,
+        7.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = const Color(0xAA22C55E),
+      );
+    }
+
+    final hop = t.animState == TacticianAnimState.walk
+        ? math.sin(t.walkCycle).abs() * 3.8
+        : t.animState == TacticianAnimState.celebrate
+            ? math.sin(animTime * 14).abs() * 6.0
+            : math.sin(animTime * 3.0) * 1.4;
+    final sz = math.min(size.width, size.height) * 0.145;
+
+    // Shadow & ring
+    canvas.drawOval(
+      Rect.fromCenter(center: pos + Offset(0, sz * 0.36), width: sz * 0.72, height: sz * 0.24),
+      Paint()..color = const Color(0x99000000),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: pos + Offset(0, sz * 0.36), width: sz * 0.84, height: sz * 0.30),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.8
+        ..color = isHuman ? const Color(0xFFFACC15) : const Color(0xFFF43F5E),
+    );
+
+    final img = PixelAssetCache.instance.getTactician(t.tacticianId);
+    if (img != null && t.animState != TacticianAnimState.eliminated) {
+      final dst = Rect.fromCenter(center: pos + Offset(0, -hop), width: sz, height: sz);
+      canvas.save();
+      if (!t.facingRight) {
+        canvas.translate(dst.center.dx, dst.center.dy);
+        canvas.scale(-1, 1);
+        canvas.translate(-dst.center.dx, -dst.center.dy);
+      }
+      final paint = Paint()..filterQuality = FilterQuality.none;
+      if (t.hitFlash > 0.1) {
+        paint.colorFilter = ColorFilter.mode(
+          const Color(0xCCEF4444).withValues(alpha: t.hitFlash * 0.75),
+          BlendMode.srcATop,
+        );
+      }
+      canvas.drawImageRect(
+        img,
+        Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+        dst,
+        paint,
+      );
+      canvas.restore();
+    }
+
+    // HP Bar above Tactician
+    const bw = 42.0;
+    const bh = 5.0;
+    final bTop = pos.dy - sz * 0.56;
+    canvas.drawRect(
+      Rect.fromLTWH(pos.dx - bw / 2 - 1, bTop - 1, bw + 2, bh + 2),
+      Paint()..color = const Color(0xDD0A0E17),
+    );
+    final hpRatio = (t.displayHp / math.max(1, t.maxHp)).clamp(0.0, 1.0);
+    canvas.drawRect(
+      Rect.fromLTWH(pos.dx - bw / 2, bTop, bw * hpRatio, bh),
+      Paint()..color = isHuman ? const Color(0xFF22C55E) : const Color(0xFFEF4444),
+    );
+    final tp = TextPainter(
+      text: TextSpan(
+        text: '${t.displayHp}',
+        style: TextStyle(
+          color: isHuman ? const Color(0xFFFACC15) : const Color(0xFFFCA5A5),
+          fontSize: 8.5,
+          fontWeight: FontWeight.w900,
+          shadows: const [Shadow(color: Color(0xFF000000), blurRadius: 3)],
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, Offset(pos.dx - tp.width / 2, bTop - 11));
+  }
+
+  void _paintDamageBolts(Canvas canvas, Size size) {
+    for (final bolt in damageBolts) {
+      if (bolt.progress < 0) continue;
+      final t = bolt.progress.clamp(0.0, 1.0);
+      final cur = bolt.pointAt(t, size);
+      final prev = bolt.pointAt((t - 0.14).clamp(0.0, 1.0), size);
+      canvas.drawLine(
+        prev,
+        cur,
+        Paint()
+          ..color = bolt.color.withValues(alpha: 0.75)
+          ..strokeWidth = bolt.isTacticianBolt ? 6.0 : 3.5
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawCircle(
+        cur,
+        bolt.isTacticianBolt ? 7.5 : 5.0,
+        Paint()..color = const Color(0xFFFFFFFF),
+      );
+      canvas.drawCircle(
+        cur,
+        bolt.isTacticianBolt ? 10.5 : 7.0,
+        Paint()..color = bolt.color.withValues(alpha: 0.45),
+      );
+    }
+  }
+
+  void _paintCraftPreview(Canvas canvas, HexLayout layout, UnitInstance target, String itemId) {
+    final (result, canEquip) = ShopManager.previewEquipResult(target, itemId);
+    if (!canEquip || result == null) return;
+    final center = layout.centerOf(target.boardRow!.toDouble(), target.boardCol!.toDouble());
+    final label = ItemsData.displayNameFor(result.id, set);
+    final tp = TextPainter(
+      text: TextSpan(
+        text: '→ $label',
+        style: const TextStyle(color: Color(0xFFFACC15), fontSize: 10, fontWeight: FontWeight.w900),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final box = Rect.fromCenter(
+      center: center + Offset(0, -layout.radius * 1.35),
+      width: tp.width + 14,
+      height: tp.height + 8,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, const Radius.circular(5)),
+      Paint()..color = const Color(0xEE0A0E17),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, const Radius.circular(5)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = const Color(0xFFFACC15),
+    );
+    tp.paint(canvas, Offset(box.left + 7, box.top + 4));
+  }
+
   void _paintAmbientParticles(Canvas canvas, Size size) {
     final pColor = switch (set.mechanic) {
-      SetMechanic.chosen => const Color(0xFFF9A8D4), // sakura petals
-      SetMechanic.augments => const Color(0xFF67E8F9), // hextech sparks
-      SetMechanic.dragons => const Color(0xFFFB923C), // magma embers
-      SetMechanic.headliner => const Color(0xFFE879F9), // stage lights
-      _ => const Color(0xFFFDE047), // torch embers
+      SetMechanic.chosen => const Color(0xFFF9A8D4),
+      SetMechanic.augments => const Color(0xFF67E8F9),
+      SetMechanic.dragons => const Color(0xFFFB923C),
+      SetMechanic.headliner => const Color(0xFFE879F9),
+      _ => const Color(0xFFFDE047),
     };
     final paint = Paint()..isAntiAlias = false;
     for (int i = 0; i < 16; i++) {
@@ -197,7 +495,7 @@ class BoardPainter extends CustomPainter {
       final y = ((seed * 11 + animTime * (set.mechanic == SetMechanic.dragons ? -speed : speed)) %
               size.height)
           .abs();
-      final alpha = 0.25 + 0.35 * (0.5 + 0.5 * math.sin(animTime * 2.5 + i));
+      final alpha = 0.22 + 0.32 * (0.5 + 0.5 * math.sin(animTime * 2.5 + i));
       paint.color = pColor.withValues(alpha: alpha);
       final sz = (i % 3 == 0) ? 3.5 : 2.2;
       canvas.drawRect(Rect.fromLTWH(x, y, sz, sz), paint);
@@ -208,6 +506,7 @@ class BoardPainter extends CustomPainter {
     final board = viewedPlayer.boardUnits;
     for (int i = 0; i < board.length; i++) {
       final u = board[i];
+      if (u == draggingUnit) continue;
       final champ = set.getChampion(u.championId);
       if (champ == null) continue;
       final center = layout.centerOf(u.boardRow!.toDouble(), u.boardCol!.toDouble());
@@ -263,40 +562,43 @@ class BoardPainter extends CustomPainter {
     }
   }
 
-  void _paintCombatUnits(
-    Canvas canvas,
-    HexLayout layout,
-    CombatEngine engine,
-  ) {
+  void _paintCombatUnits(Canvas canvas, HexLayout layout, CombatEngine engine) {
     final sorted = engine.units.where((u) => u.alive).toList()
       ..sort((a, b) => a.visualRow.compareTo(b.visualRow));
     for (int i = 0; i < sorted.length; i++) {
       final u = sorted[i];
       final bob = math.sin(animTime * 4.5 + i * 1.3) * 1.5;
       final center = layout.centerOfFloat(u.visualRow, u.visualCol) +
-          Offset(u.lungeOffsetX, u.lungeOffsetY + bob - u.hopHeight);
+          Offset(u.lungeOffsetX, u.lungeOffsetY + bob - u.hopHeight - u.knockupHeight);
       _drawUnitToken(
         canvas,
         center: center,
         championId: u.championId,
-        radius: layout.radius,
+        pveSpriteKey: u.pveSpriteKey,
+        radius: layout.radius * u.modelScale,
         archetype: u.spriteArchetype,
         primary: u.primaryColor,
         secondary: u.secondaryColor,
         accent: u.accentColor,
         starLevel: u.starLevel,
         isChosen: u.isChosen,
-        isDragon: u.spriteArchetype == 'dragon' && !u.isPvE,
+        isDragon: u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE),
         team: u.team,
         hpRatio: (u.hp / math.max(1, u.maxHp)).clamp(0.0, 1.0),
         shieldRatio: (u.shield / math.max(1, u.maxHp)).clamp(0.0, 1.0),
         manaRatio: (u.mana / math.max(1, u.maxMana)).clamp(0.0, 1.0),
         itemIds: u.itemIds,
+        thiefTempItems: u.thiefTempItems,
         flipX: !u.facingRight,
         hitFlash: u.hitFlash,
         castFlash: u.castFlash,
         attackAnim: u.attackAnim,
         isBurning: u.burnTimer > 0,
+        isStunned: u.stunTimer > 0,
+        isFrozen: u.freezeTimer > 0,
+        isStealthed: u.isUntargetable,
+        isSundered: u.sunderTimer > 0,
+        isShredded: u.shredTimer > 0,
         onSpotlight: u.onSpotlight,
       );
     }
@@ -306,6 +608,7 @@ class BoardPainter extends CustomPainter {
     Canvas canvas, {
     required Offset center,
     required String championId,
+    String? pveSpriteKey,
     required double radius,
     required String archetype,
     required Color primary,
@@ -319,34 +622,29 @@ class BoardPainter extends CustomPainter {
     required double shieldRatio,
     required double manaRatio,
     required List<String> itemIds,
+    List<String> thiefTempItems = const [],
     bool flipX = false,
     double hitFlash = 0,
     double castFlash = 0,
     double attackAnim = 0,
     bool isBurning = false,
+    bool isStunned = false,
+    bool isFrozen = false,
+    bool isStealthed = false,
+    bool isSundered = false,
+    bool isShredded = false,
     bool onSpotlight = false,
   }) {
     final starScale = isDragon ? 1.56 : (starLevel == 3 ? 1.44 : starLevel == 2 ? 1.32 : 1.24);
     final pulse = 1.0 + attackAnim * 0.14;
     final drawSize = radius * starScale * pulse;
 
-    // Ground drop shadow
     canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(center.dx, center.dy + radius * 0.46),
-        width: radius * 1.15,
-        height: radius * 0.34,
-      ),
+      Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.15, height: radius * 0.34),
       Paint()..color = const Color(0x99000000),
     );
-
-    // Team pedestal ring
     canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(center.dx, center.dy + radius * 0.46),
-        width: radius * 1.22,
-        height: radius * 0.38,
-      ),
+      Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.22, height: radius * 0.38),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = isChosen || onSpotlight ? 2.4 : 1.6
@@ -359,16 +657,12 @@ class BoardPainter extends CustomPainter {
                     : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
     );
 
-    // Priority 1: Full-body transparent commercial chibi sprite!
-    final ui.Image? chibi = PixelAssetCache.instance.getChibi(championId);
-    final ui.Image? portrait = PixelAssetCache.instance.getPortrait(championId);
+    final ui.Image? sprite = pveSpriteKey != null
+        ? PixelAssetCache.instance.getPve(pveSpriteKey)
+        : PixelAssetCache.instance.getChibi(championId);
 
-    if (chibi != null) {
-      final dst = Rect.fromCenter(
-        center: Offset(center.dx, center.dy + radius * 0.02),
-        width: drawSize * 1.18,
-        height: drawSize * 1.18,
-      );
+    if (sprite != null) {
+      final dst = Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.02), width: drawSize * 1.18, height: drawSize * 1.18);
       canvas.save();
       if (flipX) {
         canvas.translate(dst.center.dx, dst.center.dy);
@@ -376,6 +670,7 @@ class BoardPainter extends CustomPainter {
         canvas.translate(-dst.center.dx, -dst.center.dy);
       }
       final paint = Paint()..filterQuality = FilterQuality.none;
+      if (isStealthed) paint.color = const Color(0x66FFFFFF);
       if (hitFlash > 0.15) {
         paint.colorFilter = ColorFilter.mode(
           const Color(0xAAFFFFFF).withValues(alpha: hitFlash * 0.65),
@@ -388,53 +683,13 @@ class BoardPainter extends CustomPainter {
         );
       }
       canvas.drawImageRect(
-        chibi,
-        Rect.fromLTWH(0, 0, chibi.width.toDouble(), chibi.height.toDouble()),
+        sprite,
+        Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble()),
         dst,
         paint,
       );
       canvas.restore();
-    } else if (portrait != null) {
-      // Priority 2: Gorgeous framed hexagonal Tactics-RPG Portrait Token!
-      final tokenR = radius * (isDragon ? 0.72 : 0.62) * pulse;
-      final tokenPath = _octagonPath(center + Offset(0, -radius * 0.02), tokenR);
-      canvas.save();
-      canvas.clipPath(tokenPath);
-      final dst = Rect.fromCenter(
-        center: center + Offset(0, -radius * 0.02),
-        width: tokenR * 2.1,
-        height: tokenR * 2.1,
-      );
-      final paint = Paint()..filterQuality = FilterQuality.none;
-      if (hitFlash > 0.15) {
-        paint.colorFilter = ColorFilter.mode(
-          const Color(0xAAFFFFFF).withValues(alpha: hitFlash * 0.6),
-          BlendMode.srcATop,
-        );
-      }
-      canvas.drawImageRect(
-        portrait,
-        Rect.fromLTWH(0, 0, portrait.width.toDouble(), portrait.height.toDouble()),
-        dst,
-        paint,
-      );
-      canvas.restore();
-
-      // Metallic rim frame around portrait medallion
-      final rimColor = switch (starLevel) {
-        3 => const Color(0xFFFACC15),
-        2 => const Color(0xFFE2E8F0),
-        _ => team == 0 ? primary : const Color(0xFFF43F5E),
-      };
-      canvas.drawPath(
-        tokenPath,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = isChosen ? 2.8 : 2.0
-          ..color = isChosen ? const Color(0xFFFBBF24) : rimColor,
-      );
     } else {
-      // Fallback for custom JSON sets without bundled art
       PixelSprites.drawUnit(
         canvas,
         Rect.fromCenter(center: center, width: drawSize, height: drawSize),
@@ -448,11 +703,46 @@ class BoardPainter extends CustomPainter {
       );
     }
 
+    // Status / CC Visual Overlays!
+    if (isFrozen) {
+      canvas.drawRect(
+        Rect.fromCenter(center: center, width: drawSize * 0.92, height: drawSize * 0.92),
+        Paint()..color = const Color(0x5567E8F9),
+      );
+      canvas.drawRect(
+        Rect.fromCenter(center: center, width: drawSize * 0.92, height: drawSize * 0.92),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = const Color(0xFFCCFBF1),
+      );
+    }
+    if (isStunned) {
+      for (int i = 0; i < 3; i++) {
+        final a = animTime * 7 + i * (2 * math.pi / 3);
+        final sx = center.dx + math.cos(a) * radius * 0.42;
+        final sy = center.dy - radius * 0.96 + math.sin(a) * 3.5;
+        canvas.drawRect(
+          Rect.fromCenter(center: Offset(sx, sy), width: 4.5, height: 4.5),
+          Paint()..color = const Color(0xFFFDE047),
+        );
+      }
+    }
     if (isBurning) {
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: Offset(center.dx + radius * 0.42, center.dy - radius * 0.18 + math.sin(animTime * 16) * 2),
+          width: 6,
+          height: 8,
+        ),
+        Paint()..color = const Color(0xFFF97316),
+      );
+    }
+    if (isSundered || isShredded) {
       canvas.drawCircle(
-        Offset(center.dx + radius * 0.42, center.dy - radius * 0.18),
-        radius * 0.16,
-        Paint()..color = const Color(0xFFF97316).withValues(alpha: 0.9),
+        Offset(center.dx - radius * 0.44, center.dy - radius * 0.25),
+        4.0,
+        Paint()..color = isSundered ? const Color(0xFFEF4444) : const Color(0xFF38BDF8),
       );
     }
 
@@ -466,32 +756,24 @@ class BoardPainter extends CustomPainter {
       Rect.fromLTWH(barLeft - 1.2, barTop - 1.2, barW + 2.4, barH + 5.8),
       Paint()..color = const Color(0xFF0A0D14),
     );
-    final hpColor = team == 0
-        ? const Color(0xFF22C55E)
-        : const Color(0xFFEF4444);
     canvas.drawRect(
       Rect.fromLTWH(barLeft, barTop, barW * hpRatio, barH),
-      Paint()..color = hpColor,
+      Paint()..color = team == 0 ? const Color(0xFF22C55E) : const Color(0xFFEF4444),
     );
     if (shieldRatio > 0) {
-      final sw = (barW * shieldRatio).clamp(0.0, barW);
       canvas.drawRect(
-        Rect.fromLTWH(barLeft, barTop, sw, barH),
-        Paint()..color = const Color(0xFFF1F5F9).withValues(alpha: 0.88),
+        Rect.fromLTWH(barLeft, barTop, (barW * shieldRatio).clamp(0.0, barW), barH),
+        Paint()..color = const Color(0xFFF1F5F9).withValues(alpha: 0.90),
       );
     }
-    // Bar tick marks
     for (int t = 1; t < 4; t++) {
       final tx = barLeft + barW * (t / 4.0);
       canvas.drawLine(
         Offset(tx, barTop),
         Offset(tx, barTop + barH),
-        Paint()
-          ..color = const Color(0x55000000)
-          ..strokeWidth = 0.8,
+        Paint()..color = const Color(0x55000000)..strokeWidth = 0.8,
       );
     }
-    // Mana bar
     canvas.drawRect(
       Rect.fromLTWH(barLeft, barTop + barH + 1.2, barW * manaRatio, 2.8),
       Paint()..color = const Color(0xFF38BDF8),
@@ -515,109 +797,157 @@ class BoardPainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    starPainter.paint(
-      canvas,
-      Offset(center.dx - starPainter.width / 2, barTop - starPainter.height - 1),
-    );
+    starPainter.paint(canvas, Offset(center.dx - starPainter.width / 2, barTop - starPainter.height - 1));
 
-    // Equipped 16x16 pixel item icons!
-    if (itemIds.isNotEmpty) {
-      final pipSize = math.max(9.0, radius * 0.32);
-      final totalW = itemIds.take(3).length * (pipSize + 1.5);
+    // Equipped 16x16 pixel item icons (including Thief's Gloves temp items!)
+    final allIcons = [...itemIds.take(3), ...thiefTempItems.take(2)];
+    if (allIcons.isNotEmpty) {
+      final pipSize = math.max(8.5, radius * 0.30);
+      final totalW = allIcons.length * (pipSize + 1.2);
       final startX = center.dx - totalW / 2;
       final py = center.dy + radius * 0.50;
-      for (int i = 0; i < itemIds.length && i < 3; i++) {
-        final iid = itemIds[i];
-        final px = startX + i * (pipSize + 1.5);
-        final rect = Rect.fromLTWH(px, py, pipSize, pipSize);
-        canvas.drawRect(
-          rect.inflate(1),
-          Paint()..color = const Color(0xDD000000),
-        );
-        final ui.Image? itemImg = PixelAssetCache.instance.getItem(iid);
+      for (int i = 0; i < allIcons.length; i++) {
+        final iid = allIcons[i];
+        final isTemp = i >= itemIds.take(3).length;
+        final rect = Rect.fromLTWH(startX + i * (pipSize + 1.2), py, pipSize, pipSize);
+        canvas.drawRect(rect.inflate(0.8), Paint()..color = const Color(0xDD000000));
+        final itemImg = PixelAssetCache.instance.getItem(iid);
         if (itemImg != null) {
           canvas.drawImageRect(
             itemImg,
             Rect.fromLTWH(0, 0, itemImg.width.toDouble(), itemImg.height.toDouble()),
             rect,
-            Paint()..filterQuality = FilterQuality.none,
+            Paint()
+              ..filterQuality = FilterQuality.none
+              ..color = isTemp ? const Color(0xBBFFFFFF) : const Color(0xFFFFFFFF),
           );
-        } else {
-          final item = ItemsData.byId(iid);
-          if (item != null) {
-            canvas.drawRect(rect, Paint()..color = item.color);
-          }
         }
       }
     }
   }
 
-  Path _octagonPath(Offset center, double r) {
-    final path = Path();
-    for (int i = 0; i < 8; i++) {
-      final angle = (45 * i - 22.5) * math.pi / 180.0;
-      final x = center.dx + r * math.cos(angle);
-      final y = center.dy + r * math.sin(angle);
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    path.close();
-    return path;
-  }
-
-  void _paintEffects(Canvas canvas, HexLayout layout, CombatEngine engine) {
-    for (final fx in engine.effects) {
+  void _paintEffects(Canvas canvas, HexLayout layout, List<VisualEffect> list) {
+    for (final fx in list) {
       final center = layout.centerOfFloat(fx.row, fx.col);
       final alpha = (1.0 - fx.t).clamp(0.0, 1.0);
       final r = layout.radius * fx.radiusHex * (0.4 + fx.t * 0.95);
-      final paint = Paint()
-        ..color = fx.color.withValues(alpha: alpha * 0.68)
-        ..style = fx.type == VfxType.burst
-            ? PaintingStyle.fill
-            : PaintingStyle.stroke
-        ..strokeWidth = 3.5;
-      canvas.drawCircle(center, r, paint);
+
+      switch (fx.type) {
+        case VfxType.spinSlash:
+          final startA = fx.t * math.pi * 4;
+          for (int k = 0; k < 2; k++) {
+            canvas.drawArc(
+              Rect.fromCircle(center: center, radius: r),
+              startA + k * math.pi,
+              math.pi * 0.72,
+              false,
+              Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 4.5
+                ..color = fx.color.withValues(alpha: alpha * 0.85),
+            );
+          }
+        case VfxType.laserBeam:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          canvas.drawLine(from, to, Paint()..color = fx.color.withValues(alpha: alpha * 0.45)..strokeWidth = 14);
+          canvas.drawLine(from, to, Paint()..color = fx.color.withValues(alpha: alpha * 0.9)..strokeWidth = 7);
+          canvas.drawLine(from, to, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: alpha)..strokeWidth = 2.5);
+        case VfxType.meteor:
+          // Target reticle + falling orb
+          canvas.drawCircle(center, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = fx.color.withValues(alpha: alpha * 0.85));
+          final fallY = center.dy - (1.0 - fx.t) * 140;
+          if (fx.t < 0.7) {
+            canvas.drawCircle(Offset(center.dx, fallY), 12, Paint()..color = const Color(0xFFEF4444));
+            canvas.drawCircle(Offset(center.dx, fallY), 7, Paint()..color = const Color(0xFFFEF08A));
+          } else {
+            canvas.drawCircle(center, r * 1.15, Paint()..color = fx.color.withValues(alpha: alpha * 0.65));
+          }
+        case VfxType.lightningArc:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row - 2, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          final path = Path()..moveTo(from.dx, from.dy);
+          const segs = 5;
+          for (int i = 1; i < segs; i++) {
+            final pt = Offset.lerp(from, to, i / segs)!;
+            final jitter = math.sin(i * 19 + animTime * 40) * 10;
+            path.lineTo(pt.dx + jitter, pt.dy);
+          }
+          path.lineTo(to.dx, to.dy);
+          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 4.0..color = fx.color.withValues(alpha: alpha));
+          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.6..color = const Color(0xFFFFFFFF).withValues(alpha: alpha));
+        case VfxType.iceNova:
+          canvas.drawPath(
+            layout.hexPath(center, scale: fx.radiusHex * (0.5 + fx.t * 0.8)),
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 3.5..color = const Color(0xFF67E8F9).withValues(alpha: alpha),
+          );
+        case VfxType.knockupCrack:
+          for (int k = 0; k < 6; k++) {
+            final ang = k * (math.pi / 3);
+            canvas.drawLine(
+              center,
+              center + Offset(math.cos(ang) * r, math.sin(ang) * r * 0.7),
+              Paint()..strokeWidth = 2.6..color = const Color(0xFFFACC15).withValues(alpha: alpha),
+            );
+          }
+        case VfxType.dashTrail:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          canvas.drawLine(from, to, Paint()..strokeWidth = 6.0..color = fx.color.withValues(alpha: alpha * 0.6));
+        case VfxType.starMerge:
+          // Vertical golden pillar + expanding star particles!
+          canvas.drawRect(
+            Rect.fromLTWH(center.dx - 16 * (1 - fx.t * 0.5), center.dy - 90, 32 * (1 - fx.t * 0.5), 110),
+            Paint()..color = fx.color.withValues(alpha: alpha * 0.5),
+          );
+          for (int k = 0; k < 8; k++) {
+            final ang = k * (math.pi / 4) + fx.t * 2;
+            final px = center.dx + math.cos(ang) * r;
+            final py = center.dy + math.sin(ang) * r * 0.6;
+            canvas.drawRect(Rect.fromCenter(center: Offset(px, py), width: 5, height: 5), Paint()..color = fx.color.withValues(alpha: alpha));
+          }
+        case VfxType.orbPop:
+        case VfxType.eliminationBoom:
+        case VfxType.goldSpark:
+          canvas.drawCircle(center, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 3.5..color = fx.color.withValues(alpha: alpha));
+          for (int k = 0; k < 6; k++) {
+            final ang = k * (math.pi / 3);
+            canvas.drawRect(
+              Rect.fromCenter(center: center + Offset(math.cos(ang) * r, math.sin(ang) * r), width: 5, height: 5),
+              Paint()..color = fx.color.withValues(alpha: alpha),
+            );
+          }
+        default:
+          canvas.drawCircle(
+            center,
+            r,
+            Paint()
+              ..color = fx.color.withValues(alpha: alpha * 0.68)
+              ..style = fx.type == VfxType.burst ? PaintingStyle.fill : PaintingStyle.stroke
+              ..strokeWidth = 3.5,
+          );
+      }
     }
   }
 
-  void _paintProjectiles(
-    Canvas canvas,
-    HexLayout layout,
-    CombatEngine engine,
-  ) {
+  void _paintProjectiles(Canvas canvas, HexLayout layout, CombatEngine engine) {
     for (final p in engine.projectiles) {
       final from = layout.centerOfFloat(p.fromRow, p.fromCol);
       final to = layout.centerOfFloat(p.toRow, p.toCol);
       final pos = Offset.lerp(from, to, p.progress.clamp(0.0, 1.0))!;
       final prevPos = Offset.lerp(from, to, (p.progress - 0.14).clamp(0.0, 1.0))!;
-      // Glowing trail line
       canvas.drawLine(
         prevPos,
         pos,
-        Paint()
-          ..color = p.color.withValues(alpha: 0.55)
-          ..strokeWidth = p.isSpell ? 4.0 : 2.2,
+        Paint()..color = p.color.withValues(alpha: 0.55)..strokeWidth = p.isSpell ? 4.0 : 2.2,
       );
       final sz = p.isSpell ? 7.5 : 4.8;
-      canvas.drawRect(
-        Rect.fromCenter(center: pos, width: sz * 1.4, height: sz * 1.4),
-        Paint()..color = const Color(0xBB000000),
-      );
-      canvas.drawRect(
-        Rect.fromCenter(center: pos, width: sz, height: sz),
-        Paint()..color = p.color,
-      );
+      canvas.drawRect(Rect.fromCenter(center: pos, width: sz * 1.4, height: sz * 1.4), Paint()..color = const Color(0xBB000000));
+      canvas.drawRect(Rect.fromCenter(center: pos, width: sz, height: sz), Paint()..color = p.color);
     }
   }
 
-  void _paintFloatingText(
-    Canvas canvas,
-    HexLayout layout,
-    CombatEngine engine,
-  ) {
+  void _paintFloatingText(Canvas canvas, HexLayout layout, CombatEngine engine) {
     for (final ft in engine.floatingTexts) {
       final base = layout.centerOfFloat(ft.row, ft.col);
       final yOffset = -ft.t * layout.radius * 1.15;
@@ -629,20 +959,12 @@ class BoardPainter extends CustomPainter {
             color: ft.color.withValues(alpha: alpha),
             fontSize: ft.isBig ? 14 : 11,
             fontWeight: FontWeight.w900,
-            shadows: [
-              Shadow(
-                color: const Color(0xFF000000).withValues(alpha: alpha),
-                blurRadius: 3,
-              ),
-            ],
+            shadows: [Shadow(color: const Color(0xFF000000).withValues(alpha: alpha), blurRadius: 3)],
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      tp.paint(
-        canvas,
-        Offset(base.dx - tp.width / 2, base.dy - layout.radius * 0.7 + yOffset),
-      );
+      tp.paint(canvas, Offset(base.dx - tp.width / 2, base.dy - layout.radius * 0.7 + yOffset));
     }
   }
 

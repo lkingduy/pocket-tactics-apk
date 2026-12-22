@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../data/tacticians_data.dart';
 import '../engine/game_controller.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
@@ -24,24 +25,30 @@ class SeasonSelectScreen extends StatefulWidget {
 
 class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
   static const _diffKey = 'pocket_tactics_bot_difficulty_v2';
+  static const _tactKey = 'pocket_tactics_tactician_v3';
   late List<SetDefinition> _sets;
   int _selectedIndex = 0;
   BotDifficulty _difficulty = BotDifficulty.hard;
+  String _tacticianId = TacticiansData.defaultTacticianId;
   bool _starting = false;
 
   @override
   void initState() {
     super.initState();
     _sets = List<SetDefinition>.from(widget.initialSets);
-    _loadDifficulty();
+    _loadPrefs();
   }
 
-  Future<void> _loadDifficulty() async {
+  Future<void> _loadPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(_diffKey);
+    final savedTact = prefs.getString(_tactKey);
     if (!mounted) return;
     setState(() {
       _difficulty = BotDifficulty.fromString(saved);
+      if (savedTact != null && savedTact.isNotEmpty) {
+        _tacticianId = savedTact;
+      }
     });
   }
 
@@ -49,6 +56,12 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
     setState(() => _difficulty = diff);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_diffKey, diff.name);
+  }
+
+  Future<void> _setTactician(String id) async {
+    setState(() => _tacticianId = id);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_tactKey, id);
   }
 
   Future<void> _reloadSets() async {
@@ -68,7 +81,11 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
     setState(() => _starting = true);
     await PixelAssetCache.instance.preloadForSet(setDef);
     if (!mounted) return;
-    final controller = GameController.newMatch(setDef, difficulty: _difficulty);
+    final controller = GameController.newMatch(
+      setDef,
+      difficulty: _difficulty,
+      tacticianId: _tacticianId,
+    );
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => GameScreen(controller: controller)),
     );
@@ -440,6 +457,66 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                       ),
                                     ),
                                     const SizedBox(height: 8),
+                                    // Tactician Selector Strip (6 pixel Little Legends!)
+                                    Row(
+                                      children: [
+                                        const Text(
+                                          'LINH THÚ:',
+                                          style: TextStyle(
+                                            color: PixelTheme.textMuted,
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Expanded(
+                                          child: SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              children: [
+                                                for (final t in TacticiansData.all)
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(right: 5),
+                                                    child: InkWell(
+                                                      onTap: () => _setTactician(t.id),
+                                                      borderRadius: BorderRadius.circular(6),
+                                                      child: Container(
+                                                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                                                        decoration: BoxDecoration(
+                                                          color: _tacticianId == t.id
+                                                              ? t.primaryColor.withValues(alpha: 0.25)
+                                                              : PixelTheme.bg,
+                                                          borderRadius: BorderRadius.circular(6),
+                                                          border: Border.all(
+                                                            color: _tacticianId == t.id ? t.accentColor : PixelTheme.border,
+                                                            width: _tacticianId == t.id ? 2.0 : 1.0,
+                                                          ),
+                                                        ),
+                                                        child: Row(
+                                                          mainAxisSize: MainAxisSize.min,
+                                                          children: [
+                                                            PixelTacticianIcon(tacticianId: t.id, size: 22),
+                                                            const SizedBox(width: 4),
+                                                            Text(
+                                                              t.name.split(' ').first,
+                                                              style: TextStyle(
+                                                                color: _tacticianId == t.id ? t.accentColor : PixelTheme.textPrimary,
+                                                                fontSize: 8.8,
+                                                                fontWeight: FontWeight.w800,
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 6),
                                     // Difficulty Selector + Start Button Row
                                     Row(
                                       children: [
@@ -477,10 +554,12 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                     ),
                                     const SizedBox(height: 3),
                                     Text(
-                                      _difficulty.description,
+                                      '${selected.champions.length} tướng • ${selected.traits.length} tộc/hệ • ${_difficulty.description}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         color: PixelTheme.textMuted,
-                                        fontSize: 9.5,
+                                        fontSize: 9.2,
                                       ),
                                     ),
                                   ],

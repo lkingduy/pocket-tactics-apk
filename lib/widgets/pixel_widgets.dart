@@ -95,8 +95,9 @@ class PixelItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final assetName = item.isEmblem ? 'emblem_gold' : item.id;
     return Image.asset(
-      'assets/items/${item.id}.png',
+      'assets/items/$assetName.png',
       width: size,
       height: size,
       fit: BoxFit.contain,
@@ -106,6 +107,30 @@ class PixelItemIcon extends StatelessWidget {
         height: size,
         color: item.color,
       ),
+    );
+  }
+}
+
+/// Crisp pixel Tactician avatar widget.
+class PixelTacticianIcon extends StatelessWidget {
+  final String tacticianId;
+  final double size;
+
+  const PixelTacticianIcon({
+    super.key,
+    required this.tacticianId,
+    this.size = 28,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/tacticians/$tacticianId.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.none,
+      errorBuilder: (_, _, _) => Icon(Icons.pets, size: size * 0.7, color: PixelTheme.gold),
     );
   }
 }
@@ -211,7 +236,7 @@ void showItemRecipesDialog(BuildContext context) {
                         const Icon(Icons.auto_fix_high, color: PixelTheme.gold, size: 18),
                         const SizedBox(width: 6),
                         const Text(
-                          'BẢNG GHÉP TRANG BỊ (36 CÔNG THỨC)',
+                          'BẢNG GHÉP TRANG BỊ (36 + XẺNG VÀNG)',
                           style: TextStyle(
                             color: PixelTheme.gold,
                             fontWeight: FontWeight.w900,

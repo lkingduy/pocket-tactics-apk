@@ -1,11 +1,13 @@
 import 'dart:math';
 import '../data/items_data.dart';
+import '../models/item.dart';
 import '../models/match_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
 import '../models/unit_instance.dart';
 
 class ShopManager {
+  /// Authentic TFT pool sizes by shopTier (1..5).
   static const Map<int, int> poolSizeByCost = {
     1: 29,
     2: 22,
@@ -14,7 +16,7 @@ class ShopManager {
     5: 10,
   };
 
-  /// XP required to advance from level L to L+1.
+  /// Authentic TFT XP required to advance from level L to L+1 (up to Level 10).
   static const Map<int, int> xpToNextLevel = {
     1: 2,
     2: 2,
@@ -22,11 +24,12 @@ class ShopManager {
     4: 10,
     5: 20,
     6: 36,
-    7: 56,
-    8: 80,
+    7: 48,
+    8: 72,
+    9: 84,
   };
 
-  /// Shop odds (%) for Costs [1, 2, 3, 4, 5] at Levels 1..9.
+  /// Authentic TFT Shop odds (%) for shopTiers [1, 2, 3, 4, 5] at Levels 1..10.
   static const Map<int, List<int>> shopOddsByLevel = {
     1: [100, 0, 0, 0, 0],
     2: [100, 0, 0, 0, 0],
@@ -34,9 +37,10 @@ class ShopManager {
     4: [55, 30, 15, 0, 0],
     5: [45, 33, 20, 2, 0],
     6: [30, 40, 25, 5, 0],
-    7: [20, 32, 33, 14, 1],
-    8: [16, 22, 32, 24, 6],
-    9: [10, 15, 25, 32, 18],
+    7: [19, 30, 40, 10, 1],
+    8: [18, 27, 32, 20, 3],
+    9: [10, 20, 25, 35, 10],
+    10: [5, 10, 20, 40, 25],
   };
 
   static const List<String> _chosenStats = ['hp', 'ad', 'ap', 'mana'];
@@ -44,7 +48,7 @@ class ShopManager {
   static Map<String, int> createInitialPool(SetDefinition set) {
     final pool = <String, int>{};
     for (final c in set.champions) {
-      pool[c.id] = poolSizeByCost[c.cost] ?? 18;
+      pool[c.id] = poolSizeByCost[c.shopTier] ?? 18;
     }
     return pool;
   }
@@ -70,8 +74,8 @@ class ShopManager {
     return gainedLevels;
   }
 
-  static int _rollCost(int level, Random rng) {
-    final odds = shopOddsByLevel[level.clamp(1, 9)]!;
+  static int _rollTier(int level, Random rng) {
+    final odds = shopOddsByLevel[level.clamp(1, PlayerState.maxLevel)]!;
     final roll = rng.nextInt(100);
     int acc = 0;
     for (int i = 0; i < 5; i++) {
@@ -110,23 +114,21 @@ class ShopManager {
     Map<String, int> pool,
     Random rng,
   ) {
-    final byCost = <int, List<ChampionDefinition>>{};
+    final byTier = <int, List<ChampionDefinition>>{};
     for (final c in set.champions) {
-      byCost.putIfAbsent(c.cost, () => []).add(c);
+      byTier.putIfAbsent(c.shopTier, () => []).add(c);
     }
 
     player.shopsSinceSpecial++;
     int specialSlotIndex = -1;
 
     if (set.mechanic == SetMechanic.chosen) {
-      // Set 4 Chosen: Guaranteed at least every 2nd shop when player has no Chosen!
       if (!player.hasChosenUnit &&
           (player.shopsSinceSpecial >= 2 || rng.nextDouble() < 0.65)) {
         specialSlotIndex = rng.nextInt(5);
         player.shopsSinceSpecial = 0;
       }
     } else if (set.mechanic == SetMechanic.headliner) {
-      // Set 10 Headliner: EVERY shop when player has no Headliner, every 4th shop otherwise!
       if (!player.hasChosenUnit || player.shopsSinceSpecial >= 4) {
         specialSlotIndex = rng.nextInt(5);
         player.shopsSinceSpecial = 0;
@@ -135,13 +137,12 @@ class ShopManager {
 
     final slots = <ShopSlot>[];
     for (int i = 0; i < 5; i++) {
-      final cost = _rollCost(player.level, rng);
-      var candidates = (byCost[cost] ?? const [])
+      final tier = _rollTier(player.level, rng);
+      var candidates = (byTier[tier] ?? const [])
           .where((c) => (pool[c.id] ?? 0) > 0)
           .toList();
       if (candidates.isEmpty) {
-        candidates =
-            set.champions.where((c) => (pool[c.id] ?? 0) > 0).toList();
+        candidates = set.champions.where((c) => (pool[c.id] ?? 0) > 0).toList();
       }
       if (candidates.isEmpty) {
         slots.add(const ShopSlot());
@@ -153,14 +154,12 @@ class ShopManager {
       final bonusTrait = isSpecial && pick.traits.isNotEmpty
           ? pick.traits[rng.nextInt(pick.traits.length)]
           : null;
-      final chosenType =
-          isSpecial && set.mechanic == SetMechanic.chosen
-              ? _chosenStats[rng.nextInt(_chosenStats.length)]
-              : null;
-      final headlinerDesc =
-          isSpecial && set.mechanic == SetMechanic.headliner
-              ? _headlinerEffectFor(pick)
-              : null;
+      final chosenType = isSpecial && set.mechanic == SetMechanic.chosen
+          ? _chosenStats[rng.nextInt(_chosenStats.length)]
+          : null;
+      final headlinerDesc = isSpecial && set.mechanic == SetMechanic.headliner
+          ? _headlinerEffectFor(pick)
+          : null;
 
       slots.add(ShopSlot(
         championId: pick.id,
@@ -174,13 +173,11 @@ class ShopManager {
     return slots;
   }
 
-  /// Counts how many copies of [championId] exist at 1-star to highlight shop upgrades.
   static int countCopies(PlayerState player, String championId, int star) =>
       player.units
           .where((u) => u.championId == championId && u.starLevel == star)
           .length;
 
-  /// Returns 2 or 3 if buying [slot] will immediately merge into a higher star, else 0.
   static int predictedMergeStar(PlayerState player, ShopSlot slot) {
     if (slot.isEmpty || slot.championId == null) return 0;
     final cid = slot.championId!;
@@ -194,13 +191,14 @@ class ShopManager {
     return 0;
   }
 
-  /// Attempts to buy shop slot [slotIndex]. Returns true if successful.
+  /// Buys a shop slot. Returns the merged star level (2 or 3) via [onMerged] callback if merged.
   static bool buySlot(
     MatchState match,
     PlayerState player,
     SetDefinition set,
-    int slotIndex,
-  ) {
+    int slotIndex, {
+    void Function(UnitInstance mergedUnit, int newStar)? onMerged,
+  }) {
     if (slotIndex < 0 || slotIndex >= player.shop.length) return false;
     final slot = player.shop[slotIndex];
     if (slot.isEmpty) return false;
@@ -212,9 +210,7 @@ class ShopManager {
     final poolNeed = slot.isChosen ? 3 : 1;
     if ((match.poolCounts[champ.id] ?? 0) < poolNeed) return false;
 
-    // Headliner/Chosen replacement rule: if buying a special while already owning one, replace old only if empty bench? Allow buying if bench has space & auto-demote? Keep authentic TFT rule: can buy only if player sells old OR has no special.
     if (slot.isChosen && player.hasChosenUnit) {
-      // Allow in Set 10 Headliner if player wants to swap later: auto-clear old flag.
       if (set.mechanic == SetMechanic.headliner) {
         for (final old in player.units) {
           if (old.isChosen) {
@@ -230,7 +226,9 @@ class ShopManager {
 
     final benchSlot = player.firstEmptyBenchSlot();
     final sameOneStars = countCopies(player, champ.id, 1);
-    final canAutoMergeImmediately = !slot.isChosen && sameOneStars >= 2;
+    final sameTwoStars = countCopies(player, champ.id, 2);
+    final canAutoMergeImmediately =
+        slot.isChosen ? sameTwoStars >= 2 : sameOneStars >= 2;
     if (benchSlot == null && !canAutoMergeImmediately) return false;
 
     player.gold -= slot.cost;
@@ -250,13 +248,26 @@ class ShopManager {
     player.units.add(unit);
     player.shop[slotIndex] = slot.copyWith(purchased: true);
 
-    tryAutoCombine(player, champ.id);
+    final (mergedStar, keeper) = tryAutoCombineWithKeeper(player, champ.id);
+    if (mergedStar >= 2 && keeper != null) {
+      onMerged?.call(keeper, mergedStar);
+    }
     return true;
   }
 
   /// Combines 3 copies of same star level into next star level (up to 3★).
   static bool tryAutoCombine(PlayerState player, String championId) {
-    bool mergedAny = false;
+    final (star, _) = tryAutoCombineWithKeeper(player, championId);
+    return star >= 2;
+  }
+
+  /// Returns (highestMergedStar, keeperUnit). (0, null) if no merge happened.
+  static (int, UnitInstance?) tryAutoCombineWithKeeper(
+    PlayerState player,
+    String championId,
+  ) {
+    int highestStar = 0;
+    UnitInstance? lastKeeper;
     for (int star = 1; star <= 2; star++) {
       while (true) {
         final copies = player.units
@@ -289,10 +300,11 @@ class ShopManager {
 
         player.units.remove(sac1);
         player.units.remove(sac2);
-        mergedAny = true;
+        highestStar = max(highestStar, keeper.starLevel);
+        lastKeeper = keeper;
       }
     }
-    return mergedAny;
+    return (highestStar, lastKeeper);
   }
 
   static int sellValue(UnitInstance unit, SetDefinition set) {
@@ -323,12 +335,12 @@ class ShopManager {
     player.units.remove(unit);
   }
 
-  /// Uses a Champion Duplicator consumable to clone a 1★ copy of [target].
   static bool useDuplicator(
     MatchState match,
     PlayerState player,
-    UnitInstance target,
-  ) {
+    UnitInstance target, {
+    void Function(UnitInstance mergedUnit, int newStar)? onMerged,
+  }) {
     if (player.duplicators <= 0) return false;
     final benchSlot = player.firstEmptyBenchSlot();
     final canAutoMerge = countCopies(player, target.championId, 1) >= 2;
@@ -341,17 +353,73 @@ class ShopManager {
       starLevel: 1,
       benchIndex: benchSlot,
     ));
-    tryAutoCombine(player, target.championId);
+    final (mergedStar, keeper) =
+        tryAutoCombineWithKeeper(player, target.championId);
+    if (mergedStar >= 2 && keeper != null) {
+      onMerged?.call(keeper, mergedStar);
+    }
     return true;
   }
 
-  /// Uses a Magnetic Remover consumable to pop all items off [target] into bag.
   static bool useRemover(PlayerState player, UnitInstance target) {
     if (player.removers <= 0 || target.itemIds.isEmpty) return false;
     player.removers--;
     player.itemBag.addAll(target.itemIds);
     target.itemIds.clear();
     return true;
+  }
+
+  /// Uses a Reforger to pop all non-Crown items off [target] and reroll them into
+  /// different items of the same tier (component -> component, completed -> completed).
+  static bool useReforger(
+    PlayerState player,
+    UnitInstance target,
+    Random rng,
+  ) {
+    if (player.reforgers <= 0 || target.itemIds.isEmpty) return false;
+    player.reforgers--;
+    final stdComps = ItemsData.standardComponentIds;
+    final combined = ItemsData.combinedItems.map((i) => i.id).toList();
+    for (final id in List<String>.from(target.itemIds)) {
+      final def = ItemsData.byId(id);
+      if (def == null || def.isCrown) {
+        player.itemBag.add(id);
+      } else if (def.isComponent && id != 'spatula') {
+        final pool = stdComps.where((c) => c != id).toList();
+        player.itemBag.add(pool[rng.nextInt(pool.length)]);
+      } else if (def.isEmblem) {
+        final pool = ItemsData.emblems
+            .map((e) => e.id)
+            .where((e) => e != id)
+            .toList();
+        player.itemBag.add(pool[rng.nextInt(pool.length)]);
+      } else {
+        final pool = combined.where((c) => c != id).toList();
+        player.itemBag.add(pool[rng.nextInt(pool.length)]);
+      }
+    }
+    target.itemIds.clear();
+    return true;
+  }
+
+  /// Live craft preview when dragging/hovering [itemId] over [unit].
+  static (ItemDefinition? result, bool canEquip) previewEquipResult(
+    UnitInstance unit,
+    String itemId,
+  ) {
+    final item = ItemsData.byId(itemId);
+    if (item == null) return (null, false);
+    if (item.isComponent) {
+      final compIdx = unit.itemIds.indexWhere(
+        (id) => ItemsData.byId(id)?.isComponent ?? false,
+      );
+      if (compIdx != -1) {
+        final combined = ItemsData.combineItems(unit.itemIds[compIdx], itemId);
+        if (combined != null) return (combined, true);
+      }
+    }
+    if (unit.itemIds.length < 3) return (item, true);
+    return (null, false);
   }
 
   static bool equipItemOnUnit(

@@ -1,442 +1,1166 @@
 {
+  "s1_camille": {
+    "portrait": "assets/portraits/camille_silver.png",
+    "chibi": "assets/sprites/v3_camille.png"
+  },
+  "s1_darius": {
+    "portrait": "assets/portraits/warlord_crimson.png",
+    "chibi": "assets/sprites/warlord_crimson.png"
+  },
+  "s1_elise": {
+    "portrait": "assets/portraits/v3_elise.png",
+    "chibi": "assets/sprites/v3_elise.png"
+  },
+  "s1_fiora": {
+    "portrait": "assets/portraits/v3_fiora.png",
+    "chibi": "assets/sprites/v3_fiora.png"
+  },
   "s1_garen": {
     "portrait": "assets/portraits/paladin_gold.png",
     "chibi": "assets/sprites/paladin_gold.png"
   },
-  "s1_vayne": {
-    "portrait": "assets/portraits/ashe_frost.png",
-    "chibi": null
+  "s1_graves": {
+    "portrait": "assets/portraits/v3_graves.png",
+    "chibi": "assets/sprites/v3_graves.png"
   },
   "s1_kassadin": {
     "portrait": "assets/portraits/galaxy_mage.png",
     "chibi": "assets/sprites/galaxy_mage.png"
   },
   "s1_khazix": {
-    "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+    "portrait": "assets/portraits/void_bug.png",
+    "chibi": "assets/sprites/v3_khazix.png"
+  },
+  "s1_mordekaiser": {
+    "portrait": "assets/portraits/undead_knight.png",
+    "chibi": "assets/sprites/undead_knight.png"
+  },
+  "s1_nidalee": {
+    "portrait": "assets/portraits/v3_nidalee.png",
+    "chibi": "assets/sprites/v3_nidalee.png"
+  },
+  "s1_tristana": {
+    "portrait": "assets/portraits/v3_tristana.png",
+    "chibi": "assets/sprites/v3_tristana.png"
+  },
+  "s1_vayne": {
+    "portrait": "assets/portraits/v3_vayne.png",
+    "chibi": "assets/sprites/v3_vayne.png"
   },
   "s1_warwick": {
     "portrait": "assets/portraits/warwick_frost.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_warwick.png"
   },
-  "s1_lucian": {
-    "portrait": "assets/portraits/jhin_mask.png",
-    "chibi": null
+  "s1_ahri": {
+    "portrait": "assets/portraits/ahri_kitsune.png",
+    "chibi": "assets/sprites/ahri_kitsune.png"
   },
-  "s1_lissandra": {
-    "portrait": "assets/portraits/lissandra_ice.png",
-    "chibi": "assets/sprites/lissandra_ice.png"
+  "s1_blitzcrank": {
+    "portrait": "assets/portraits/v3_blitzcrank.png",
+    "chibi": "assets/sprites/v3_blitzcrank.png"
   },
   "s1_braum": {
     "portrait": "assets/portraits/braum_ice.png",
     "chibi": "assets/sprites/braum_ice.png"
   },
+  "s1_jayce": {
+    "portrait": "assets/portraits/jayce_hex.png",
+    "chibi": "assets/sprites/v3_jayce.png"
+  },
+  "s1_lissandra": {
+    "portrait": "assets/portraits/lissandra_ice.png",
+    "chibi": "assets/sprites/lissandra_ice.png"
+  },
+  "s1_lucian": {
+    "portrait": "assets/portraits/v3_lucian.png",
+    "chibi": "assets/sprites/v3_lucian.png"
+  },
+  "s1_lulu": {
+    "portrait": "assets/portraits/nature_elf.png",
+    "chibi": "assets/sprites/nature_elf.png"
+  },
+  "s1_pyke": {
+    "portrait": "assets/portraits/v3_pyke.png",
+    "chibi": "assets/sprites/v3_pyke.png"
+  },
+  "s1_reksai": {
+    "portrait": "assets/portraits/v3_reksai.png",
+    "chibi": "assets/sprites/v3_reksai.png"
+  },
+  "s1_shen": {
+    "portrait": "assets/portraits/emerald_tank.png",
+    "chibi": "assets/sprites/v3_shen.png"
+  },
+  "s1_twisted_fate": {
+    "portrait": "assets/portraits/v3_twisted_fate.png",
+    "chibi": "assets/sprites/v3_twisted_fate.png"
+  },
   "s1_varus": {
     "portrait": "assets/portraits/varus_demon.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_varus.png"
   },
   "s1_zed": {
     "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_zed.png"
+  },
+  "s1_aatrox": {
+    "portrait": "assets/portraits/aatrox_demon.png",
+    "chibi": "assets/sprites/v3_aatrox.png"
   },
   "s1_ashe": {
     "portrait": "assets/portraits/ashe_frost.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_ashe.png"
+  },
+  "s1_evelynn": {
+    "portrait": "assets/portraits/v3_evelynn.png",
+    "chibi": "assets/sprites/v3_evelynn.png"
+  },
+  "s1_gangplank": {
+    "portrait": "assets/portraits/v3_gangplank.png",
+    "chibi": "assets/sprites/v3_gangplank.png"
+  },
+  "s1_katarina": {
+    "portrait": "assets/portraits/kat_hood.png",
+    "chibi": "assets/sprites/v3_katarina.png"
+  },
+  "s1_kennen": {
+    "portrait": "assets/portraits/v3_kennen.png",
+    "chibi": "assets/sprites/v3_kennen.png"
   },
   "s1_morgana": {
     "portrait": "assets/portraits/morgana_angel.png",
     "chibi": "assets/sprites/morgana_angel.png"
   },
-  "s1_evelynn": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+  "s1_poppy": {
+    "portrait": "assets/portraits/v3_poppy.png",
+    "chibi": "assets/sprites/v3_poppy.png"
   },
-  "s1_aatrox": {
-    "portrait": "assets/portraits/aatrox_demon.png",
-    "chibi": null
+  "s1_rengar": {
+    "portrait": "assets/portraits/v3_rengar.png",
+    "chibi": "assets/sprites/v3_rengar.png"
+  },
+  "s1_shyvana": {
+    "portrait": "assets/portraits/dragon_fire.png",
+    "chibi": "assets/pve/mech_dragon.png"
+  },
+  "s1_veigar": {
+    "portrait": "assets/portraits/veigar_dark.png",
+    "chibi": "assets/sprites/veigar_dark.png"
+  },
+  "s1_vi": {
+    "portrait": "assets/portraits/vi_brawler.png",
+    "chibi": "assets/sprites/vi_brawler.png"
   },
   "s1_volibear": {
     "portrait": "assets/portraits/voli_bear.png",
-    "chibi": null
+    "chibi": "assets/pve/mech_bear.png"
   },
-  "s1_chogath": {
-    "portrait": "assets/portraits/void_bug.png",
-    "chibi": null
+  "s1_akali": {
+    "portrait": "assets/portraits/akali_neon.png",
+    "chibi": "assets/sprites/v3_akali.png"
   },
-  "s1_aurelion": {
+  "s1_aurelion_sol": {
     "portrait": "assets/portraits/dragon_astral.png",
-    "chibi": null
+    "chibi": "assets/pve/mech_dragon.png"
   },
   "s1_brand": {
     "portrait": "assets/portraits/brand_fire.png",
     "chibi": "assets/sprites/brand_fire.png"
   },
+  "s1_chogath": {
+    "portrait": "assets/portraits/rock_demon.png",
+    "chibi": "assets/sprites/v3_chogath.png"
+  },
+  "s1_draven": {
+    "portrait": "assets/portraits/v3_draven.png",
+    "chibi": "assets/sprites/v3_draven.png"
+  },
+  "s1_gnar": {
+    "portrait": "assets/portraits/v3_gnar.png",
+    "chibi": "assets/sprites/v3_gnar.png"
+  },
+  "s1_jinx": {
+    "portrait": "assets/portraits/jinx_cyber.png",
+    "chibi": "assets/sprites/v3_jinx.png"
+  },
+  "s1_kindred": {
+    "portrait": "assets/portraits/v3_kindred.png",
+    "chibi": "assets/sprites/v3_kindred.png"
+  },
   "s1_leona": {
     "portrait": "assets/portraits/leona_sun.png",
     "chibi": "assets/sprites/leona_sun.png"
   },
-  "s1_kayle": {
-    "portrait": "assets/portraits/lux_light.png",
-    "chibi": "assets/sprites/lux_light.png"
+  "s1_sejuani": {
+    "portrait": "assets/portraits/iron_jugg.png",
+    "chibi": "assets/sprites/iron_jugg.png"
   },
-  "s1_karthus": {
-    "portrait": "assets/portraits/galaxy_mage.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+  "s1_anivia": {
+    "portrait": "assets/portraits/v3_anivia.png",
+    "chibi": "assets/sprites/v3_anivia.png"
   },
   "s1_kaisa": {
-    "portrait": "assets/portraits/jinx_cyber.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_kaisa.png",
+    "chibi": "assets/sprites/v3_kaisa.png"
+  },
+  "s1_karthus": {
+    "portrait": "assets/portraits/v3_karthus.png",
+    "chibi": "assets/sprites/v3_karthus.png"
+  },
+  "s1_kayle": {
+    "portrait": "assets/portraits/v3_kayle.png",
+    "chibi": "assets/sprites/v3_kayle.png"
+  },
+  "s1_miss_fortune": {
+    "portrait": "assets/portraits/v3_miss_fortune.png",
+    "chibi": "assets/sprites/v3_miss_fortune.png"
+  },
+  "s1_pantheon": {
+    "portrait": "assets/portraits/v3_pantheon.png",
+    "chibi": "assets/sprites/v3_pantheon.png"
+  },
+  "s1_swain": {
+    "portrait": "assets/portraits/v3_swain.png",
+    "chibi": "assets/sprites/v3_swain.png"
+  },
+  "s1_yasuo": {
+    "portrait": "assets/portraits/yasuo_wind.png",
+    "chibi": "assets/sprites/v3_yasuo.png"
+  },
+  "s4_diana": {
+    "portrait": "assets/portraits/v3_diana.png",
+    "chibi": "assets/sprites/v3_diana.png"
+  },
+  "s4_elise": {
+    "portrait": "assets/portraits/v3_elise.png",
+    "chibi": "assets/sprites/v3_elise.png"
+  },
+  "s4_fiora": {
+    "portrait": "assets/portraits/v3_fiora.png",
+    "chibi": "assets/sprites/v3_fiora.png"
   },
   "s4_garen": {
     "portrait": "assets/portraits/paladin_gold.png",
     "chibi": "assets/sprites/paladin_gold.png"
   },
+  "s4_lissandra": {
+    "portrait": "assets/portraits/lissandra_ice.png",
+    "chibi": "assets/sprites/lissandra_ice.png"
+  },
   "s4_maokai": {
     "portrait": "assets/portraits/treant_forest.png",
     "chibi": "assets/sprites/treant_forest.png"
   },
+  "s4_nami": {
+    "portrait": "assets/portraits/v3_nami.png",
+    "chibi": "assets/sprites/v3_nami.png"
+  },
   "s4_nidalee": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_nidalee.png",
+    "chibi": "assets/sprites/v3_nidalee.png"
   },
-  "s4_fiora": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+  "s4_tahm_kench": {
+    "portrait": "assets/portraits/v3_tahm_kench.png",
+    "chibi": "assets/sprites/v3_tahm_kench.png"
   },
-  "s4_diana": {
-    "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+  "s4_twisted_fate": {
+    "portrait": "assets/portraits/v3_twisted_fate.png",
+    "chibi": "assets/sprites/v3_twisted_fate.png"
   },
-  "s4_teemo": {
-    "portrait": "assets/portraits/teemo_scout.png",
-    "chibi": null
+  "s4_vayne": {
+    "portrait": "assets/portraits/v3_vayne.png",
+    "chibi": "assets/sprites/v3_vayne.png"
+  },
+  "s4_wukong": {
+    "portrait": "assets/portraits/v3_wukong.png",
+    "chibi": "assets/sprites/v3_wukong.png"
+  },
+  "s4_yasuo": {
+    "portrait": "assets/portraits/yasuo_wind.png",
+    "chibi": "assets/sprites/v3_yasuo.png"
+  },
+  "s4_annie": {
+    "portrait": "assets/portraits/v3_annie.png",
+    "chibi": "assets/sprites/v3_annie.png"
+  },
+  "s4_aphelios": {
+    "portrait": "assets/portraits/v3_aphelios.png",
+    "chibi": "assets/sprites/v3_aphelios.png"
+  },
+  "s4_hecarim": {
+    "portrait": "assets/portraits/v3_hecarim.png",
+    "chibi": "assets/sprites/v3_hecarim.png"
+  },
+  "s4_janna": {
+    "portrait": "assets/portraits/v3_janna.png",
+    "chibi": "assets/sprites/v3_janna.png"
+  },
+  "s4_jarvan": {
+    "portrait": "assets/portraits/v3_jarvan.png",
+    "chibi": "assets/sprites/v3_jarvan.png"
+  },
+  "s4_jax": {
+    "portrait": "assets/portraits/v3_jax.png",
+    "chibi": "assets/sprites/v3_jax.png"
   },
   "s4_lulu": {
     "portrait": "assets/portraits/nature_elf.png",
     "chibi": "assets/sprites/nature_elf.png"
   },
-  "s4_hecarim": {
-    "portrait": "assets/portraits/voli_bear.png",
-    "chibi": null
-  },
-  "s4_janna": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
-  },
   "s4_pyke": {
-    "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_pyke.png",
+    "chibi": "assets/sprites/v3_pyke.png"
   },
-  "s4_ahri": {
-    "portrait": "assets/portraits/ahri_kitsune.png",
-    "chibi": "assets/sprites/ahri_kitsune.png"
+  "s4_sylas": {
+    "portrait": "assets/portraits/v3_sylas.png",
+    "chibi": "assets/sprites/v3_sylas.png"
+  },
+  "s4_teemo": {
+    "portrait": "assets/portraits/teemo_scout.png",
+    "chibi": "assets/sprites/v3_teemo.png"
+  },
+  "s4_thresh": {
+    "portrait": "assets/portraits/v3_thresh.png",
+    "chibi": "assets/sprites/v3_thresh.png"
+  },
+  "s4_vi": {
+    "portrait": "assets/portraits/vi_brawler.png",
+    "chibi": "assets/sprites/vi_brawler.png"
+  },
+  "s4_zed": {
+    "portrait": "assets/portraits/zed_shadow.png",
+    "chibi": "assets/sprites/v3_zed.png"
+  },
+  "s4_akali": {
+    "portrait": "assets/portraits/akali_neon.png",
+    "chibi": "assets/sprites/v3_akali.png"
+  },
+  "s4_evelynn": {
+    "portrait": "assets/portraits/v3_evelynn.png",
+    "chibi": "assets/sprites/v3_evelynn.png"
+  },
+  "s4_irelia": {
+    "portrait": "assets/portraits/v3_irelia.png",
+    "chibi": "assets/sprites/v3_irelia.png"
+  },
+  "s4_jinx": {
+    "portrait": "assets/portraits/jinx_cyber.png",
+    "chibi": "assets/sprites/v3_jinx.png"
+  },
+  "s4_kalista": {
+    "portrait": "assets/portraits/v3_kalista.png",
+    "chibi": "assets/sprites/v3_kalista.png"
   },
   "s4_katarina": {
     "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_katarina.png"
+  },
+  "s4_kennen": {
+    "portrait": "assets/portraits/v3_kennen.png",
+    "chibi": "assets/sprites/v3_kennen.png"
+  },
+  "s4_kindred": {
+    "portrait": "assets/portraits/v3_kindred.png",
+    "chibi": "assets/sprites/v3_kindred.png"
+  },
+  "s4_lux": {
+    "portrait": "assets/portraits/lux_light.png",
+    "chibi": "assets/sprites/lux_light.png"
+  },
+  "s4_nunu": {
+    "portrait": "assets/portraits/v3_nunu.png",
+    "chibi": "assets/sprites/v3_nunu.png"
   },
   "s4_veigar": {
     "portrait": "assets/portraits/veigar_dark.png",
     "chibi": "assets/sprites/veigar_dark.png"
   },
-  "s4_irelia": {
-    "portrait": "assets/portraits/yasuo_wind.png",
-    "chibi": null
+  "s4_xin_zhao": {
+    "portrait": "assets/portraits/v3_xin_zhao.png",
+    "chibi": "assets/sprites/v3_xin_zhao.png"
   },
   "s4_yuumi": {
-    "portrait": "assets/portraits/sona_idol.png",
-    "chibi": "assets/sprites/sona_idol.png"
+    "portrait": "assets/portraits/v3_yuumi.png",
+    "chibi": "assets/sprites/v3_yuumi.png"
   },
-  "s4_jhin": {
-    "portrait": "assets/portraits/jhin_mask.png",
-    "chibi": null
+  "s4_aatrox": {
+    "portrait": "assets/portraits/aatrox_demon.png",
+    "chibi": "assets/sprites/v3_aatrox.png"
   },
-  "s4_talon": {
-    "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+  "s4_ahri": {
+    "portrait": "assets/portraits/ahri_kitsune.png",
+    "chibi": "assets/sprites/ahri_kitsune.png"
   },
   "s4_ashe": {
     "portrait": "assets/portraits/ashe_frost.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_ashe.png"
+  },
+  "s4_cassiopeia": {
+    "portrait": "assets/portraits/v3_cassiopeia.png",
+    "chibi": "assets/sprites/v3_cassiopeia.png"
+  },
+  "s4_jhin": {
+    "portrait": "assets/portraits/jhin_mask.png",
+    "chibi": "assets/sprites/v3_jhin.png"
+  },
+  "s4_morgana": {
+    "portrait": "assets/portraits/morgana_angel.png",
+    "chibi": "assets/sprites/morgana_angel.png"
+  },
+  "s4_riven": {
+    "portrait": "assets/portraits/v3_riven.png",
+    "chibi": "assets/sprites/v3_riven.png"
   },
   "s4_sejuani": {
     "portrait": "assets/portraits/iron_jugg.png",
     "chibi": "assets/sprites/iron_jugg.png"
   },
-  "s4_yone": {
-    "portrait": "assets/portraits/yone_silver.png",
-    "chibi": null
+  "s4_shen": {
+    "portrait": "assets/portraits/emerald_tank.png",
+    "chibi": "assets/sprites/v3_shen.png"
+  },
+  "s4_talon": {
+    "portrait": "assets/portraits/v3_talon.png",
+    "chibi": "assets/sprites/v3_talon.png"
+  },
+  "s4_warwick": {
+    "portrait": "assets/portraits/warwick_frost.png",
+    "chibi": "assets/sprites/v3_warwick.png"
   },
   "s4_azir": {
-    "portrait": "assets/portraits/brand_fire.png",
-    "chibi": "assets/sprites/brand_fire.png"
+    "portrait": "assets/portraits/v3_azir.png",
+    "chibi": "assets/pve/sand_soldier.png"
+  },
+  "s4_ezreal": {
+    "portrait": "assets/portraits/ezreal_arcane.png",
+    "chibi": "assets/sprites/v3_ezreal.png"
+  },
+  "s4_kayn": {
+    "portrait": "assets/portraits/v3_kayn.png",
+    "chibi": "assets/sprites/v3_kayn.png"
+  },
+  "s4_lee_sin": {
+    "portrait": "assets/portraits/v3_lee_sin.png",
+    "chibi": "assets/sprites/v3_lee_sin.png"
   },
   "s4_lillia": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "portrait": "assets/portraits/v3_lillia.png",
+    "chibi": "assets/sprites/v3_lillia.png"
   },
-  "s6_ezreal": {
-    "portrait": "assets/portraits/ezreal_arcane.png",
-    "chibi": null
+  "s4_sett": {
+    "portrait": "assets/portraits/v3_sett.png",
+    "chibi": "assets/sprites/v3_sett.png"
+  },
+  "s4_yone": {
+    "portrait": "assets/portraits/yone_silver.png",
+    "chibi": "assets/sprites/v3_yone.png"
+  },
+  "s4_zilean": {
+    "portrait": "assets/portraits/v3_zilean.png",
+    "chibi": "assets/sprites/v3_zilean.png"
+  },
+  "s6_caitlyn": {
+    "portrait": "assets/portraits/v3_caitlyn.png",
+    "chibi": "assets/sprites/v3_caitlyn.png"
   },
   "s6_camille": {
     "portrait": "assets/portraits/camille_silver.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_camille.png"
   },
-  "s6_singed": {
-    "portrait": "assets/portraits/zac_slime.png",
-    "chibi": null
+  "s6_darius": {
+    "portrait": "assets/portraits/warlord_crimson.png",
+    "chibi": "assets/sprites/warlord_crimson.png"
+  },
+  "s6_ezreal": {
+    "portrait": "assets/portraits/ezreal_arcane.png",
+    "chibi": "assets/sprites/v3_ezreal.png"
+  },
+  "s6_garen": {
+    "portrait": "assets/portraits/paladin_gold.png",
+    "chibi": "assets/sprites/paladin_gold.png"
+  },
+  "s6_graves": {
+    "portrait": "assets/portraits/v3_graves.png",
+    "chibi": "assets/sprites/v3_graves.png"
+  },
+  "s6_illaoi": {
+    "portrait": "assets/portraits/v3_illaoi.png",
+    "chibi": "assets/sprites/v3_illaoi.png"
   },
   "s6_kassadin": {
     "portrait": "assets/portraits/galaxy_mage.png",
     "chibi": "assets/sprites/galaxy_mage.png"
   },
-  "s6_caitlyn": {
-    "portrait": "assets/portraits/ashe_frost.png",
-    "chibi": null
+  "s6_poppy": {
+    "portrait": "assets/portraits/v3_poppy.png",
+    "chibi": "assets/sprites/v3_poppy.png"
+  },
+  "s6_singed": {
+    "portrait": "assets/portraits/v3_singed.png",
+    "chibi": "assets/sprites/v3_singed.png"
+  },
+  "s6_twisted_fate": {
+    "portrait": "assets/portraits/v3_twisted_fate.png",
+    "chibi": "assets/sprites/v3_twisted_fate.png"
+  },
+  "s6_twitch": {
+    "portrait": "assets/portraits/v3_twitch.png",
+    "chibi": "assets/sprites/v3_twitch.png"
+  },
+  "s6_ziggs": {
+    "portrait": "assets/portraits/v3_ziggs.png",
+    "chibi": "assets/sprites/v3_ziggs.png"
+  },
+  "s6_blitzcrank": {
+    "portrait": "assets/portraits/v3_blitzcrank.png",
+    "chibi": "assets/sprites/v3_blitzcrank.png"
+  },
+  "s6_katarina": {
+    "portrait": "assets/portraits/kat_hood.png",
+    "chibi": "assets/sprites/v3_katarina.png"
+  },
+  "s6_kogmaw": {
+    "portrait": "assets/portraits/v3_kogmaw.png",
+    "chibi": "assets/sprites/v3_kogmaw.png"
+  },
+  "s6_lulu": {
+    "portrait": "assets/portraits/nature_elf.png",
+    "chibi": "assets/sprites/nature_elf.png"
+  },
+  "s6_quinn": {
+    "portrait": "assets/portraits/v3_quinn.png",
+    "chibi": "assets/sprites/v3_quinn.png"
+  },
+  "s6_swain": {
+    "portrait": "assets/portraits/v3_swain.png",
+    "chibi": "assets/sprites/v3_swain.png"
+  },
+  "s6_talon": {
+    "portrait": "assets/portraits/v3_talon.png",
+    "chibi": "assets/sprites/v3_talon.png"
+  },
+  "s6_tristana": {
+    "portrait": "assets/portraits/v3_tristana.png",
+    "chibi": "assets/sprites/v3_tristana.png"
+  },
+  "s6_trundle": {
+    "portrait": "assets/portraits/v3_trundle.png",
+    "chibi": "assets/sprites/v3_trundle.png"
   },
   "s6_vi": {
     "portrait": "assets/portraits/vi_brawler.png",
     "chibi": "assets/sprites/vi_brawler.png"
   },
-  "s6_katarina": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
-  },
-  "s6_kogmaw": {
-    "portrait": "assets/portraits/void_bug.png",
-    "chibi": null
-  },
   "s6_warwick": {
     "portrait": "assets/portraits/warwick_frost.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_warwick.png"
   },
-  "s6_swain": {
-    "portrait": "assets/portraits/brand_fire.png",
-    "chibi": "assets/sprites/brand_fire.png"
+  "s6_zilean": {
+    "portrait": "assets/portraits/v3_zilean.png",
+    "chibi": "assets/sprites/v3_zilean.png"
   },
-  "s6_heimer": {
-    "portrait": "assets/portraits/jayce_hex.png",
-    "chibi": null
+  "s6_zyra": {
+    "portrait": "assets/portraits/v3_zyra.png",
+    "chibi": "assets/sprites/v3_zyra.png"
   },
-  "s6_malzahar": {
-    "portrait": "assets/portraits/galaxy_mage.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+  "s6_chogath": {
+    "portrait": "assets/portraits/rock_demon.png",
+    "chibi": "assets/sprites/v3_chogath.png"
   },
-  "s6_vex": {
-    "portrait": "assets/portraits/olaf_viking.png",
-    "chibi": "assets/sprites/olaf_viking.png"
+  "s6_ekko": {
+    "portrait": "assets/portraits/v3_ekko.png",
+    "chibi": "assets/sprites/v3_ekko.png"
+  },
+  "s6_gangplank": {
+    "portrait": "assets/portraits/v3_gangplank.png",
+    "chibi": "assets/sprites/v3_gangplank.png"
+  },
+  "s6_heimerdinger": {
+    "portrait": "assets/portraits/v3_heimerdinger.png",
+    "chibi": "assets/pve/turret.png"
   },
   "s6_leona": {
     "portrait": "assets/portraits/leona_sun.png",
     "chibi": "assets/sprites/leona_sun.png"
   },
+  "s6_lissandra": {
+    "portrait": "assets/portraits/lissandra_ice.png",
+    "chibi": "assets/sprites/lissandra_ice.png"
+  },
+  "s6_malzahar": {
+    "portrait": "assets/portraits/v3_malzahar.png",
+    "chibi": "assets/sprites/v3_malzahar.png"
+  },
+  "s6_miss_fortune": {
+    "portrait": "assets/portraits/v3_miss_fortune.png",
+    "chibi": "assets/sprites/v3_miss_fortune.png"
+  },
+  "s6_samira": {
+    "portrait": "assets/portraits/v3_samira.png",
+    "chibi": "assets/sprites/v3_samira.png"
+  },
+  "s6_shaco": {
+    "portrait": "assets/portraits/v3_shaco.png",
+    "chibi": "assets/sprites/v3_shaco.png"
+  },
+  "s6_taric": {
+    "portrait": "assets/portraits/v3_taric.png",
+    "chibi": "assets/sprites/v3_taric.png"
+  },
+  "s6_vex": {
+    "portrait": "assets/portraits/v3_vex.png",
+    "chibi": "assets/sprites/v3_vex.png"
+  },
   "s6_zac": {
     "portrait": "assets/portraits/zac_slime.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_zac.png"
+  },
+  "s6_braum": {
+    "portrait": "assets/portraits/braum_ice.png",
+    "chibi": "assets/sprites/braum_ice.png"
+  },
+  "s6_drmundo": {
+    "portrait": "assets/portraits/v3_drmundo.png",
+    "chibi": "assets/sprites/v3_drmundo.png"
+  },
+  "s6_fiora": {
+    "portrait": "assets/portraits/v3_fiora.png",
+    "chibi": "assets/sprites/v3_fiora.png"
+  },
+  "s6_janna": {
+    "portrait": "assets/portraits/v3_janna.png",
+    "chibi": "assets/sprites/v3_janna.png"
   },
   "s6_jhin": {
     "portrait": "assets/portraits/jhin_mask.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_jhin.png"
   },
   "s6_lux": {
     "portrait": "assets/portraits/lux_light.png",
     "chibi": "assets/sprites/lux_light.png"
   },
-  "s6_urgot": {
-    "portrait": "assets/portraits/jayce_hex.png",
-    "chibi": null
+  "s6_orianna": {
+    "portrait": "assets/portraits/v3_orianna.png",
+    "chibi": "assets/sprites/v3_orianna.png"
   },
-  "s6_fiora": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+  "s6_seraphine": {
+    "portrait": "assets/portraits/v3_seraphine.png",
+    "chibi": "assets/sprites/v3_seraphine.png"
+  },
+  "s6_sion": {
+    "portrait": "assets/portraits/v3_sion.png",
+    "chibi": "assets/sprites/v3_sion.png"
+  },
+  "s6_urgot": {
+    "portrait": "assets/portraits/v3_urgot.png",
+    "chibi": "assets/sprites/v3_urgot.png"
+  },
+  "s6_yone": {
+    "portrait": "assets/portraits/yone_silver.png",
+    "chibi": "assets/sprites/v3_yone.png"
+  },
+  "s6_akali": {
+    "portrait": "assets/portraits/akali_neon.png",
+    "chibi": "assets/sprites/v3_akali.png"
+  },
+  "s6_galio": {
+    "portrait": "assets/portraits/v3_galio.png",
+    "chibi": "assets/sprites/v3_galio.png"
   },
   "s6_jayce": {
     "portrait": "assets/portraits/jayce_hex.png",
-    "chibi": null
-  },
-  "s6_viktor": {
-    "portrait": "assets/portraits/viktor_cyborg.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_jayce.png"
   },
   "s6_jinx": {
     "portrait": "assets/portraits/jinx_cyber.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_jinx.png"
   },
-  "s7_karma": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+  "s6_kaisa": {
+    "portrait": "assets/portraits/v3_kaisa.png",
+    "chibi": "assets/sprites/v3_kaisa.png"
+  },
+  "s6_tahm_kench": {
+    "portrait": "assets/portraits/v3_tahm_kench.png",
+    "chibi": "assets/sprites/v3_tahm_kench.png"
+  },
+  "s6_viktor": {
+    "portrait": "assets/portraits/viktor_cyborg.png",
+    "chibi": "assets/sprites/v3_viktor.png"
+  },
+  "s6_yuumi": {
+    "portrait": "assets/portraits/v3_yuumi.png",
+    "chibi": "assets/sprites/v3_yuumi.png"
+  },
+  "s7_aatrox": {
+    "portrait": "assets/portraits/aatrox_demon.png",
+    "chibi": "assets/sprites/v3_aatrox.png"
   },
   "s7_ezreal": {
     "portrait": "assets/portraits/ezreal_arcane.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_ezreal.png"
+  },
+  "s7_heimerdinger": {
+    "portrait": "assets/portraits/v3_heimerdinger.png",
+    "chibi": "assets/pve/turret.png"
+  },
+  "s7_karma": {
+    "portrait": "assets/portraits/v3_karma.png",
+    "chibi": "assets/sprites/v3_karma.png"
+  },
+  "s7_leona": {
+    "portrait": "assets/portraits/leona_sun.png",
+    "chibi": "assets/sprites/leona_sun.png"
   },
   "s7_nidalee": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_nidalee.png",
+    "chibi": "assets/sprites/v3_nidalee.png"
+  },
+  "s7_sejuani": {
+    "portrait": "assets/portraits/iron_jugg.png",
+    "chibi": "assets/sprites/iron_jugg.png"
+  },
+  "s7_senna": {
+    "portrait": "assets/portraits/v3_senna.png",
+    "chibi": "assets/sprites/v3_senna.png"
+  },
+  "s7_sett": {
+    "portrait": "assets/portraits/v3_sett.png",
+    "chibi": "assets/sprites/v3_sett.png"
   },
   "s7_skarner": {
     "portrait": "assets/portraits/skarner_crystal.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_skarner.png"
   },
-  "s7_sett": {
-    "portrait": "assets/portraits/vi_brawler.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+  "s7_tahm_kench": {
+    "portrait": "assets/portraits/v3_tahm_kench.png",
+    "chibi": "assets/sprites/v3_tahm_kench.png"
+  },
+  "s7_taric": {
+    "portrait": "assets/portraits/v3_taric.png",
+    "chibi": "assets/sprites/v3_taric.png"
+  },
+  "s7_vladimir": {
+    "portrait": "assets/portraits/v3_vladimir.png",
+    "chibi": "assets/sprites/v3_vladimir.png"
   },
   "s7_ashe": {
     "portrait": "assets/portraits/ashe_frost.png",
-    "chibi": null
-  },
-  "s7_gnar": {
-    "portrait": "assets/portraits/void_bug.png",
-    "chibi": null
-  },
-  "s7_nami": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
-  },
-  "s7_shen": {
-    "portrait": "assets/portraits/emerald_tank.png",
-    "chibi": null
-  },
-  "s7_qiyana": {
-    "portrait": "assets/portraits/akali_neon.png",
-    "chibi": null
-  },
-  "s7_varus": {
-    "portrait": "assets/portraits/varus_demon.png",
-    "chibi": null
-  },
-  "s7_leesin": {
-    "portrait": "assets/portraits/yasuo_wind.png",
-    "chibi": null
-  },
-  "s7_ryze": {
-    "portrait": "assets/portraits/galaxy_mage.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+    "chibi": "assets/sprites/v3_ashe.png"
   },
   "s7_braum": {
     "portrait": "assets/portraits/braum_ice.png",
     "chibi": "assets/sprites/braum_ice.png"
   },
+  "s7_gnar": {
+    "portrait": "assets/portraits/v3_gnar.png",
+    "chibi": "assets/sprites/v3_gnar.png"
+  },
+  "s7_jinx": {
+    "portrait": "assets/portraits/jinx_cyber.png",
+    "chibi": "assets/sprites/v3_jinx.png"
+  },
+  "s7_kayn": {
+    "portrait": "assets/portraits/v3_kayn.png",
+    "chibi": "assets/sprites/v3_kayn.png"
+  },
+  "s7_lillia": {
+    "portrait": "assets/portraits/v3_lillia.png",
+    "chibi": "assets/sprites/v3_lillia.png"
+  },
+  "s7_nami": {
+    "portrait": "assets/portraits/v3_nami.png",
+    "chibi": "assets/sprites/v3_nami.png"
+  },
+  "s7_qiyana": {
+    "portrait": "assets/portraits/v3_qiyana.png",
+    "chibi": "assets/sprites/v3_qiyana.png"
+  },
+  "s7_shen": {
+    "portrait": "assets/portraits/emerald_tank.png",
+    "chibi": "assets/sprites/v3_shen.png"
+  },
+  "s7_thresh": {
+    "portrait": "assets/portraits/v3_thresh.png",
+    "chibi": "assets/sprites/v3_thresh.png"
+  },
+  "s7_tristana": {
+    "portrait": "assets/portraits/v3_tristana.png",
+    "chibi": "assets/sprites/v3_tristana.png"
+  },
+  "s7_twitch": {
+    "portrait": "assets/portraits/v3_twitch.png",
+    "chibi": "assets/sprites/v3_twitch.png"
+  },
+  "s7_yone": {
+    "portrait": "assets/portraits/yone_silver.png",
+    "chibi": "assets/sprites/v3_yone.png"
+  },
+  "s7_anivia": {
+    "portrait": "assets/portraits/v3_anivia.png",
+    "chibi": "assets/sprites/v3_anivia.png"
+  },
+  "s7_diana": {
+    "portrait": "assets/portraits/v3_diana.png",
+    "chibi": "assets/sprites/v3_diana.png"
+  },
+  "s7_elise": {
+    "portrait": "assets/portraits/v3_elise.png",
+    "chibi": "assets/sprites/v3_elise.png"
+  },
+  "s7_illaoi": {
+    "portrait": "assets/portraits/v3_illaoi.png",
+    "chibi": "assets/sprites/v3_illaoi.png"
+  },
+  "s7_lee_sin": {
+    "portrait": "assets/portraits/v3_lee_sin.png",
+    "chibi": "assets/sprites/v3_lee_sin.png"
+  },
+  "s7_lulu": {
+    "portrait": "assets/portraits/nature_elf.png",
+    "chibi": "assets/sprites/nature_elf.png"
+  },
+  "s7_nunu": {
+    "portrait": "assets/portraits/v3_nunu.png",
+    "chibi": "assets/sprites/v3_nunu.png"
+  },
   "s7_olaf": {
     "portrait": "assets/portraits/olaf_viking.png",
     "chibi": "assets/sprites/olaf_viking.png"
   },
-  "s7_shiohyu": {
-    "portrait": "assets/portraits/dragon_jade.png",
-    "chibi": null
+  "s7_ryze": {
+    "portrait": "assets/portraits/v3_ryze.png",
+    "chibi": "assets/sprites/v3_ryze.png"
+  },
+  "s7_swain": {
+    "portrait": "assets/portraits/v3_swain.png",
+    "chibi": "assets/sprites/v3_swain.png"
+  },
+  "s7_sylas": {
+    "portrait": "assets/portraits/v3_sylas.png",
+    "chibi": "assets/sprites/v3_sylas.png"
+  },
+  "s7_varus": {
+    "portrait": "assets/portraits/varus_demon.png",
+    "chibi": "assets/sprites/v3_varus.png"
+  },
+  "s7_volibear": {
+    "portrait": "assets/portraits/voli_bear.png",
+    "chibi": "assets/pve/mech_bear.png"
+  },
+  "s7_corki": {
+    "portrait": "assets/portraits/v3_corki.png",
+    "chibi": "assets/sprites/v3_corki.png"
+  },
+  "s7_hecarim": {
+    "portrait": "assets/portraits/v3_hecarim.png",
+    "chibi": "assets/sprites/v3_hecarim.png"
+  },
+  "s7_neeko": {
+    "portrait": "assets/portraits/v3_neeko.png",
+    "chibi": "assets/sprites/v3_neeko.png"
+  },
+  "s7_ornn": {
+    "portrait": "assets/portraits/v3_ornn.png",
+    "chibi": "assets/sprites/v3_ornn.png"
+  },
+  "s7_sona": {
+    "portrait": "assets/portraits/sona_idol.png",
+    "chibi": "assets/sprites/sona_idol.png"
+  },
+  "s7_talon": {
+    "portrait": "assets/portraits/v3_talon.png",
+    "chibi": "assets/sprites/v3_talon.png"
+  },
+  "s7_xayah": {
+    "portrait": "assets/portraits/v3_xayah.png",
+    "chibi": "assets/sprites/v3_xayah.png"
   },
   "s7_daeja": {
     "portrait": "assets/portraits/dragon_storm.png",
-    "chibi": null
+    "chibi": "assets/tacticians/aoshin.png"
   },
-  "s7_xayah": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+  "s7_idas": {
+    "portrait": "assets/portraits/dragon_jade.png",
+    "chibi": "assets/pve/mech_dragon.png"
   },
-  "s7_neeko": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+  "s7_shi_oh_yu": {
+    "portrait": "assets/portraits/dragon_jade.png",
+    "chibi": "assets/pve/jade_statue.png"
   },
-  "s7_aurelion": {
+  "s7_syfen": {
     "portrait": "assets/portraits/dragon_astral.png",
-    "chibi": null
+    "chibi": "assets/pve/elder_dragon.png"
+  },
+  "s7_bard": {
+    "portrait": "assets/portraits/v3_bard.png",
+    "chibi": "assets/sprites/v3_bard.png"
+  },
+  "s7_pyke": {
+    "portrait": "assets/portraits/v3_pyke.png",
+    "chibi": "assets/sprites/v3_pyke.png"
+  },
+  "s7_soraka": {
+    "portrait": "assets/portraits/v3_soraka.png",
+    "chibi": "assets/sprites/v3_soraka.png"
+  },
+  "s7_yasuo": {
+    "portrait": "assets/portraits/yasuo_wind.png",
+    "chibi": "assets/sprites/v3_yasuo.png"
+  },
+  "s7_zoe": {
+    "portrait": "assets/portraits/v3_zoe.png",
+    "chibi": "assets/sprites/v3_zoe.png"
+  },
+  "s7_ao_shin": {
+    "portrait": "assets/portraits/dragon_storm.png",
+    "chibi": "assets/tacticians/aoshin.png"
+  },
+  "s7_aurelion_sol": {
+    "portrait": "assets/portraits/dragon_astral.png",
+    "chibi": "assets/pve/mech_dragon.png"
   },
   "s7_shyvana": {
     "portrait": "assets/portraits/dragon_fire.png",
-    "chibi": null
+    "chibi": "assets/pve/mech_dragon.png"
   },
-  "s7_soraka": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+  "s10_annie": {
+    "portrait": "assets/portraits/v3_annie.png",
+    "chibi": "assets/sprites/v3_annie.png"
+  },
+  "s10_corki": {
+    "portrait": "assets/portraits/v3_corki.png",
+    "chibi": "assets/sprites/v3_corki.png"
   },
   "s10_evelynn": {
-    "portrait": "assets/portraits/kat_hood.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_evelynn.png",
+    "chibi": "assets/sprites/v3_evelynn.png"
+  },
+  "s10_jinx": {
+    "portrait": "assets/portraits/jinx_cyber.png",
+    "chibi": "assets/sprites/v3_jinx.png"
+  },
+  "s10_ksante": {
+    "portrait": "assets/portraits/pink_paladin.png",
+    "chibi": "assets/sprites/v3_ksante.png"
+  },
+  "s10_kennen": {
+    "portrait": "assets/portraits/v3_kennen.png",
+    "chibi": "assets/sprites/v3_kennen.png"
   },
   "s10_lillia": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "portrait": "assets/portraits/v3_lillia.png",
+    "chibi": "assets/sprites/v3_lillia.png"
+  },
+  "s10_nami": {
+    "portrait": "assets/portraits/v3_nami.png",
+    "chibi": "assets/sprites/v3_nami.png"
   },
   "s10_olaf": {
     "portrait": "assets/portraits/olaf_viking.png",
     "chibi": "assets/sprites/olaf_viking.png"
   },
+  "s10_tahm_kench": {
+    "portrait": "assets/portraits/v3_tahm_kench.png",
+    "chibi": "assets/sprites/v3_tahm_kench.png"
+  },
+  "s10_taric": {
+    "portrait": "assets/portraits/v3_taric.png",
+    "chibi": "assets/sprites/v3_taric.png"
+  },
+  "s10_vi": {
+    "portrait": "assets/portraits/vi_brawler.png",
+    "chibi": "assets/sprites/vi_brawler.png"
+  },
   "s10_yasuo": {
     "portrait": "assets/portraits/yasuo_wind.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_yasuo.png"
   },
-  "s10_ksante": {
-    "portrait": "assets/portraits/pink_paladin.png",
-    "chibi": null
+  "s10_aphelios": {
+    "portrait": "assets/portraits/v3_aphelios.png",
+    "chibi": "assets/sprites/v3_aphelios.png"
+  },
+  "s10_bard": {
+    "portrait": "assets/portraits/v3_bard.png",
+    "chibi": "assets/sprites/v3_bard.png"
+  },
+  "s10_garen": {
+    "portrait": "assets/portraits/paladin_gold.png",
+    "chibi": "assets/sprites/paladin_gold.png"
+  },
+  "s10_gnar": {
+    "portrait": "assets/portraits/v3_gnar.png",
+    "chibi": "assets/sprites/v3_gnar.png"
+  },
+  "s10_gragas": {
+    "portrait": "assets/portraits/v3_gragas.png",
+    "chibi": "assets/sprites/v3_gragas.png"
+  },
+  "s10_jax": {
+    "portrait": "assets/portraits/v3_jax.png",
+    "chibi": "assets/sprites/v3_jax.png"
   },
   "s10_kaisa": {
-    "portrait": "assets/portraits/jinx_cyber.png",
-    "chibi": null
+    "portrait": "assets/portraits/v3_kaisa.png",
+    "chibi": "assets/sprites/v3_kaisa.png"
   },
-  "s10_seraphine": {
-    "portrait": "assets/portraits/sona_idol.png",
-    "chibi": "assets/sprites/sona_idol.png"
+  "s10_katarina": {
+    "portrait": "assets/portraits/kat_hood.png",
+    "chibi": "assets/sprites/v3_katarina.png"
   },
   "s10_kayle": {
+    "portrait": "assets/portraits/v3_kayle.png",
+    "chibi": "assets/sprites/v3_kayle.png"
+  },
+  "s10_pantheon": {
+    "portrait": "assets/portraits/v3_pantheon.png",
+    "chibi": "assets/sprites/v3_pantheon.png"
+  },
+  "s10_senna": {
+    "portrait": "assets/portraits/v3_senna.png",
+    "chibi": "assets/sprites/v3_senna.png"
+  },
+  "s10_seraphine": {
+    "portrait": "assets/portraits/v3_seraphine.png",
+    "chibi": "assets/sprites/v3_seraphine.png"
+  },
+  "s10_twitch": {
+    "portrait": "assets/portraits/v3_twitch.png",
+    "chibi": "assets/sprites/v3_twitch.png"
+  },
+  "s10_amumu": {
+    "portrait": "assets/portraits/v3_amumu.png",
+    "chibi": "assets/sprites/v3_amumu.png"
+  },
+  "s10_ekko": {
+    "portrait": "assets/portraits/v3_ekko.png",
+    "chibi": "assets/sprites/v3_ekko.png"
+  },
+  "s10_lulu": {
+    "portrait": "assets/portraits/nature_elf.png",
+    "chibi": "assets/sprites/nature_elf.png"
+  },
+  "s10_lux": {
     "portrait": "assets/portraits/lux_light.png",
     "chibi": "assets/sprites/lux_light.png"
   },
-  "s10_senna": {
-    "portrait": "assets/portraits/jhin_mask.png",
-    "chibi": null
-  },
-  "s10_aphelios": {
-    "portrait": "assets/portraits/jhin_mask.png",
-    "chibi": null
-  },
-  "s10_neeko": {
-    "portrait": "assets/portraits/nature_elf.png",
-    "chibi": "assets/sprites/nature_elf.png"
+  "s10_miss_fortune": {
+    "portrait": "assets/portraits/v3_miss_fortune.png",
+    "chibi": "assets/sprites/v3_miss_fortune.png"
   },
   "s10_mordekaiser": {
     "portrait": "assets/portraits/undead_knight.png",
     "chibi": "assets/sprites/undead_knight.png"
   },
-  "s10_ekko": {
-    "portrait": "assets/portraits/zed_shadow.png",
-    "chibi": null
+  "s10_neeko": {
+    "portrait": "assets/portraits/v3_neeko.png",
+    "chibi": "assets/sprites/v3_neeko.png"
+  },
+  "s10_riven": {
+    "portrait": "assets/portraits/v3_riven.png",
+    "chibi": "assets/sprites/v3_riven.png"
+  },
+  "s10_samira": {
+    "portrait": "assets/portraits/v3_samira.png",
+    "chibi": "assets/sprites/v3_samira.png"
+  },
+  "s10_sett": {
+    "portrait": "assets/portraits/v3_sett.png",
+    "chibi": "assets/sprites/v3_sett.png"
+  },
+  "s10_urgot": {
+    "portrait": "assets/portraits/v3_urgot.png",
+    "chibi": "assets/sprites/v3_urgot.png"
+  },
+  "s10_vex": {
+    "portrait": "assets/portraits/v3_vex.png",
+    "chibi": "assets/sprites/v3_vex.png"
   },
   "s10_yone": {
     "portrait": "assets/portraits/yone_silver.png",
-    "chibi": null
-  },
-  "s10_sett": {
-    "portrait": "assets/portraits/vi_brawler.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+    "chibi": "assets/sprites/v3_yone.png"
   },
   "s10_ahri": {
     "portrait": "assets/portraits/ahri_kitsune.png",
     "chibi": "assets/sprites/ahri_kitsune.png"
   },
-  "s10_akali": {
-    "portrait": "assets/portraits/akali_neon.png",
-    "chibi": null
+  "s10_akali_kda": {
+    "portrait": "assets/portraits/v3_akali_kda.png",
+    "chibi": "assets/sprites/v3_akali_kda.png"
   },
-  "s10_karthus": {
-    "portrait": "assets/portraits/galaxy_mage.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+  "s10_akali_td": {
+    "portrait": "assets/portraits/v3_akali_td.png",
+    "chibi": "assets/sprites/v3_akali_td.png"
+  },
+  "s10_blitzcrank": {
+    "portrait": "assets/portraits/v3_blitzcrank.png",
+    "chibi": "assets/sprites/v3_blitzcrank.png"
+  },
+  "s10_caitlyn": {
+    "portrait": "assets/portraits/v3_caitlyn.png",
+    "chibi": "assets/sprites/v3_caitlyn.png"
   },
   "s10_ezreal": {
     "portrait": "assets/portraits/ezreal_arcane.png",
-    "chibi": null
+    "chibi": "assets/sprites/v3_ezreal.png"
+  },
+  "s10_karthus": {
+    "portrait": "assets/portraits/v3_karthus.png",
+    "chibi": "assets/sprites/v3_karthus.png"
+  },
+  "s10_poppy": {
+    "portrait": "assets/portraits/v3_poppy.png",
+    "chibi": "assets/sprites/v3_poppy.png"
+  },
+  "s10_thresh": {
+    "portrait": "assets/portraits/v3_thresh.png",
+    "chibi": "assets/sprites/v3_thresh.png"
+  },
+  "s10_twisted_fate": {
+    "portrait": "assets/portraits/v3_twisted_fate.png",
+    "chibi": "assets/sprites/v3_twisted_fate.png"
+  },
+  "s10_viego": {
+    "portrait": "assets/portraits/v3_viego.png",
+    "chibi": "assets/sprites/v3_viego.png"
+  },
+  "s10_zac": {
+    "portrait": "assets/portraits/zac_slime.png",
+    "chibi": "assets/sprites/v3_zac.png"
+  },
+  "s10_zed": {
+    "portrait": "assets/portraits/zed_shadow.png",
+    "chibi": "assets/sprites/v3_zed.png"
+  },
+  "s10_illaoi": {
+    "portrait": "assets/portraits/v3_illaoi.png",
+    "chibi": "assets/sprites/v3_illaoi.png"
+  },
+  "s10_jhin": {
+    "portrait": "assets/portraits/jhin_mask.png",
+    "chibi": "assets/sprites/v3_jhin.png"
+  },
+  "s10_kayn": {
+    "portrait": "assets/portraits/v3_kayn.png",
+    "chibi": "assets/sprites/v3_kayn.png"
+  },
+  "s10_lucian": {
+    "portrait": "assets/portraits/v3_lucian.png",
+    "chibi": "assets/sprites/v3_lucian.png"
+  },
+  "s10_qiyana": {
+    "portrait": "assets/portraits/v3_qiyana.png",
+    "chibi": "assets/sprites/v3_qiyana.png"
   },
   "s10_sona": {
     "portrait": "assets/portraits/sona_idol.png",
     "chibi": "assets/sprites/sona_idol.png"
   },
-  "s10_kayn": {
-    "portrait": "assets/portraits/varus_demon.png",
-    "chibi": null
-  },
   "s10_yorick": {
-    "portrait": "assets/portraits/undead_knight.png",
-    "chibi": "assets/sprites/undead_knight.png"
+    "portrait": "assets/portraits/v3_yorick.png",
+    "chibi": "assets/pve/ghoul.png"
+  },
+  "s10_ziggs": {
+    "portrait": "assets/portraits/v3_ziggs.png",
+    "chibi": "assets/sprites/v3_ziggs.png"
   }
 }

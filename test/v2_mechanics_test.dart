@@ -53,6 +53,8 @@ void main() {
     expect(gc.match.offeredPortalIds.length, 3);
     gc.pickPortal(gc.match.offeredPortalIds.first);
     expect(gc.match.activePortalId, isNotNull);
+    expect(gc.match.phase, MatchPhase.carousel);
+    gc.finishCarouselNow();
     expect(gc.match.phase, MatchPhase.planning);
 
     // Force augment phase & test reroll

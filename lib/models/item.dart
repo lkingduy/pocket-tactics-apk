@@ -7,12 +7,15 @@ class ItemDefinition {
   final String shortName;
   final String description;
   final bool isComponent;
+  final bool isEmblem;
+  final bool isCrown;
+  final String? emblemComponent; // e.g. 'sword' -> resolves season trait dynamically
   final String colorHex;
   final String accentHex;
   final String iconKey;
   final List<String> recipe; // 2 component IDs if combined
   final StatBonus stats;
-  final String? passiveKey; // e.g. burn, giantSlayer, shieldStart, manaStart, spellCrit, revive
+  final String? passiveKey;
 
   const ItemDefinition({
     required this.id,
@@ -20,6 +23,9 @@ class ItemDefinition {
     required this.shortName,
     required this.description,
     required this.isComponent,
+    this.isEmblem = false,
+    this.isCrown = false,
+    this.emblemComponent,
     required this.colorHex,
     required this.accentHex,
     required this.iconKey,

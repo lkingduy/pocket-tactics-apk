@@ -35,6 +35,27 @@ enum SetMechanic {
       };
 }
 
+/// Crowd control types supported by the combat engine.
+enum CcType {
+  none,
+  stun,
+  knockup,
+  freeze,
+  chill,
+  taunt;
+
+  static CcType fromString(String value) {
+    return switch (value) {
+      'stun' => CcType.stun,
+      'knockup' => CcType.knockup,
+      'freeze' => CcType.freeze,
+      'chill' => CcType.chill,
+      'taunt' => CcType.taunt,
+      _ => CcType.none,
+    };
+  }
+}
+
 /// Ability execution archetypes used by the combat engine.
 enum AbilityType {
   singleNuke,
@@ -43,7 +64,16 @@ enum AbilityType {
   shieldBuff,
   healTeam,
   assassinStrike,
-  multiShot;
+  multiShot,
+  spinWhirlwind,
+  laserBeam,
+  meteorStrike,
+  knockupSlam,
+  dashStrike,
+  chainLightning,
+  summonUnit,
+  empowerBuff,
+  executeStrike;
 
   static AbilityType fromString(String value) {
     return switch (value) {
@@ -53,6 +83,15 @@ enum AbilityType {
       'healTeam' => AbilityType.healTeam,
       'assassinStrike' => AbilityType.assassinStrike,
       'multiShot' => AbilityType.multiShot,
+      'spinWhirlwind' => AbilityType.spinWhirlwind,
+      'laserBeam' => AbilityType.laserBeam,
+      'meteorStrike' => AbilityType.meteorStrike,
+      'knockupSlam' => AbilityType.knockupSlam,
+      'dashStrike' => AbilityType.dashStrike,
+      'chainLightning' => AbilityType.chainLightning,
+      'summonUnit' => AbilityType.summonUnit,
+      'empowerBuff' => AbilityType.empowerBuff,
+      'executeStrike' => AbilityType.executeStrike,
       _ => AbilityType.singleNuke,
     };
   }
@@ -186,6 +225,9 @@ class TraitDefinition {
   final String description;
   final String colorHex;
   final bool isOrigin;
+  final bool teamWide;
+  final String? mechanicKey;
+  final String? emblemComponent;
   final List<TraitTier> tiers;
 
   const TraitDefinition({
@@ -194,6 +236,9 @@ class TraitDefinition {
     required this.description,
     required this.colorHex,
     required this.isOrigin,
+    this.teamWide = false,
+    this.mechanicKey,
+    this.emblemComponent,
     required this.tiers,
   });
 
@@ -211,6 +256,9 @@ class TraitDefinition {
       description: (json['description'] as String?) ?? '',
       colorHex: (json['color'] as String?) ?? '#7EC8E3',
       isOrigin: (json['isOrigin'] as bool?) ?? true,
+      teamWide: (json['teamWide'] as bool?) ?? false,
+      mechanicKey: json['mechanicKey'] as String?,
+      emblemComponent: json['emblemComponent'] as String?,
       tiers: tiers,
     );
   }
@@ -221,6 +269,9 @@ class TraitDefinition {
         'description': description,
         'color': colorHex,
         'isOrigin': isOrigin,
+        if (teamWide) 'teamWide': teamWide,
+        if (mechanicKey != null) 'mechanicKey': mechanicKey,
+        if (emblemComponent != null) 'emblemComponent': emblemComponent,
         'tiers': tiers.map((t) => t.toJson()).toList(),
       };
 }
@@ -232,6 +283,16 @@ class AbilityDefinition {
   final double power; // base value at 1-star (scales 1.0 / 1.55 / 2.4)
   final bool isMagic;
   final int radius; // for AoE or target count for multiShot
+  final CcType ccType;
+  final double ccDuration;
+  final bool sunder;
+  final bool shred;
+  final bool wound;
+  final bool isTrueDamage;
+  final double shieldPower;
+  final double asBuff;
+  final String? summonId;
+  final String vfxStyle;
 
   const AbilityDefinition({
     required this.name,
@@ -240,6 +301,16 @@ class AbilityDefinition {
     required this.power,
     this.isMagic = true,
     this.radius = 1,
+    this.ccType = CcType.none,
+    this.ccDuration = 0,
+    this.sunder = false,
+    this.shred = false,
+    this.wound = false,
+    this.isTrueDamage = false,
+    this.shieldPower = 0,
+    this.asBuff = 0,
+    this.summonId,
+    this.vfxStyle = 'default',
   });
 
   factory AbilityDefinition.fromJson(Map<String, dynamic> json) {
@@ -250,6 +321,16 @@ class AbilityDefinition {
       power: (json['power'] as num?)?.toDouble() ?? 160,
       isMagic: (json['isMagic'] as bool?) ?? true,
       radius: (json['radius'] as num?)?.toInt() ?? 1,
+      ccType: CcType.fromString((json['ccType'] as String?) ?? 'none'),
+      ccDuration: (json['ccDuration'] as num?)?.toDouble() ?? 0,
+      sunder: (json['sunder'] as bool?) ?? false,
+      shred: (json['shred'] as bool?) ?? false,
+      wound: (json['wound'] as bool?) ?? false,
+      isTrueDamage: (json['isTrueDamage'] as bool?) ?? false,
+      shieldPower: (json['shieldPower'] as num?)?.toDouble() ?? 0,
+      asBuff: (json['asBuff'] as num?)?.toDouble() ?? 0,
+      summonId: json['summonId'] as String?,
+      vfxStyle: (json['vfxStyle'] as String?) ?? 'default',
     );
   }
 
@@ -260,13 +341,24 @@ class AbilityDefinition {
         'power': power,
         'isMagic': isMagic,
         'radius': radius,
+        if (ccType != CcType.none) 'ccType': ccType.name,
+        if (ccDuration > 0) 'ccDuration': ccDuration,
+        if (sunder) 'sunder': sunder,
+        if (shred) 'shred': shred,
+        if (wound) 'wound': wound,
+        if (isTrueDamage) 'isTrueDamage': isTrueDamage,
+        if (shieldPower > 0) 'shieldPower': shieldPower,
+        if (asBuff > 0) 'asBuff': asBuff,
+        if (summonId != null) 'summonId': summonId,
+        if (vfxStyle != 'default') 'vfxStyle': vfxStyle,
       };
 }
 
 class ChampionDefinition {
   final String id;
   final String name;
-  final int cost;
+  final int cost; // 1..10 (Set 7 Dragons are 8 or 10)
+  final int shopTier; // 1..5 shop odds bucket
   final List<String> traits;
   final int hp;
   final int ad;
@@ -276,7 +368,7 @@ class ChampionDefinition {
   final int mr;
   final int startMana;
   final int maxMana;
-  final int slots; // 1 normally, 2 for Dragons in Set 7
+  final int slots; // 1 normally, 2 for Dragons/Colossus
   final int traitBonusCount; // 1 normally, 3 for Dragon origin in Set 7
   final String spriteArchetype;
   final String primaryColor;
@@ -288,6 +380,7 @@ class ChampionDefinition {
     required this.id,
     required this.name,
     required this.cost,
+    int? shopTier,
     required this.traits,
     required this.hp,
     required this.ad,
@@ -304,7 +397,7 @@ class ChampionDefinition {
     required this.secondaryColor,
     required this.accentColor,
     required this.ability,
-  });
+  }) : shopTier = shopTier ?? (cost > 5 ? 5 : (cost < 1 ? 1 : cost));
 
   Color get primary => parseHexColor(primaryColor);
   Color get secondary => parseHexColor(secondaryColor);
@@ -313,10 +406,15 @@ class ChampionDefinition {
   bool get isAssassinLike => ability.type == AbilityType.assassinStrike;
 
   factory ChampionDefinition.fromJson(Map<String, dynamic> json) {
+    final parsedCost = (json['cost'] as num).toInt().clamp(1, 10);
+    final parsedShopTier = ((json['shopTier'] as num?)?.toInt() ??
+            (parsedCost >= 8 ? (parsedCost == 8 ? 4 : 5) : parsedCost))
+        .clamp(1, 5);
     return ChampionDefinition(
       id: json['id'] as String,
       name: json['name'] as String,
-      cost: (json['cost'] as num).toInt().clamp(1, 5),
+      cost: parsedCost,
+      shopTier: parsedShopTier,
       traits: (json['traits'] as List<dynamic>).cast<String>(),
       hp: (json['hp'] as num).toInt(),
       ad: (json['ad'] as num).toInt(),
@@ -342,6 +440,7 @@ class ChampionDefinition {
         'id': id,
         'name': name,
         'cost': cost,
+        'shopTier': shopTier,
         'traits': traits,
         'hp': hp,
         'ad': ad,
@@ -411,6 +510,16 @@ class SetDefinition {
 
   ChampionDefinition? getChampion(String id) => championsById[id];
   TraitDefinition? getTrait(String id) => traitsById[id];
+
+  /// Maps a generic Spatula emblem item ID (e.g. 'emblem_sword') to this season's Trait.
+  TraitDefinition? emblemTraitFor(String itemId) {
+    if (!itemId.startsWith('emblem_')) return null;
+    final comp = itemId.substring('emblem_'.length);
+    for (final t in traits) {
+      if (t.emblemComponent == comp) return t;
+    }
+    return traits.isNotEmpty ? traits.first : null;
+  }
 
   factory SetDefinition.fromJson(Map<String, dynamic> json,
       {bool isCustom = false}) {

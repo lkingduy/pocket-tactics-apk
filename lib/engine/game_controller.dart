@@ -1,16 +1,23 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
 import '../data/augments_data.dart';
 import '../data/items_data.dart';
+import '../data/tacticians_data.dart';
 import '../models/augment.dart';
+import '../models/carousel_state.dart';
+import '../models/combat_state.dart';
+import '../models/loot_orb.dart';
 import '../models/match_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
+import '../models/tactician.dart';
 import '../models/unit_instance.dart';
 import '../services/pixel_asset_cache.dart';
 import '../services/storage_service.dart';
 import 'bot_ai.dart';
+import 'carousel_engine.dart';
 import 'combat_engine.dart';
 import 'hex_grid.dart';
 import 'shop_manager.dart';
@@ -22,6 +29,16 @@ class GameController extends ChangeNotifier {
   final Random _rng = Random();
 
   CombatEngine? activeCombat;
+  CarouselEngine? activeCarousel;
+  List<DamageMeterEntry> lastDamageMeter = [];
+
+  // Tacticians, Loot Orbs, Damage Bolts & Planning VFX
+  late TacticianEntity humanTactician;
+  TacticianEntity? enemyTactician;
+  final List<LootOrb> lootOrbs = [];
+  final List<TacticianDamageBolt> damageBolts = [];
+  final List<VisualEffect> planningEffects = [];
+
   String? scoutedPlayerId; // null = viewing own board
   String? selectedUnitId;
   String? selectedItemId;
@@ -29,14 +46,29 @@ class GameController extends ChangeNotifier {
   String? roundResultBanner;
   bool roundResultIsWin = false;
   double _toastTimer = 0;
-  double planningTimer = 35.0;
-  bool autoTimerEnabled = false;
+  double planningTimer = 30.0;
+  bool autoTimerEnabled = false; // Manual CHIẾN! default per user preference
   bool _postCombatDelay = false;
   bool _roundResolved = false;
   double _postCombatTimer = 0;
+  int _boltSerial = 1;
+  int _orbSerial = 1;
 
   GameController({required this.set, required this.match}) {
     scoutedPlayerId = null;
+    humanTactician = TacticianEntity(
+      playerId: match.human.id,
+      tacticianId: match.human.tacticianId,
+      name: match.human.name,
+      x: 0.14,
+      y: 0.84,
+      displayHp: match.human.hp,
+      maxHp: 100,
+    );
+    _syncEnemyTactician();
+    if (match.phase == MatchPhase.carousel) {
+      _openCarousel();
+    }
   }
 
   static const List<(String, String, BotStyle)> _botProfiles = [
@@ -52,6 +84,7 @@ class GameController extends ChangeNotifier {
   factory GameController.newMatch(
     SetDefinition set, {
     BotDifficulty difficulty = BotDifficulty.hard,
+    String tacticianId = TacticiansData.defaultTacticianId,
   }) {
     final rng = Random();
     final players = <PlayerState>[
@@ -60,9 +93,10 @@ class GameController extends ChangeNotifier {
         name: 'Bạn',
         isHuman: true,
         avatarColorHex: '#FACC15',
+        tacticianId: tacticianId,
         hp: 100,
-        gold: 4,
-        level: 2,
+        gold: 0,
+        level: 1,
         xp: 0,
       ),
     ];
@@ -74,15 +108,15 @@ class GameController extends ChangeNotifier {
         isHuman: false,
         avatarColorHex: color,
         botStyle: style,
+        tacticianId: TacticiansData.botTacticianFor(i, tacticianId),
         hp: 100,
-        gold: 4,
-        level: 2,
+        gold: 0,
+        level: 1,
         xp: 0,
       ));
     }
 
     final pool = ShopManager.createInitialPool(set);
-    // Set 10: Generate 3 glowing Spotlight Hexes on player half (rows 4..7)
     final spotlights = <List<int>>[];
     if (set.mechanic == SetMechanic.headliner) {
       final used = <String>{};
@@ -105,39 +139,23 @@ class GameController extends ChangeNotifier {
       spotlightHexes: spotlights,
     );
 
-    final starters = set.champions.where((c) => c.cost == 1).toList();
+    // Authentic TFT opening: everyone starts Stage 1-1 at Level 1 before Carousel!
     for (final p in players) {
-      if (starters.isNotEmpty) {
-        final pick = starters[rng.nextInt(starters.length)];
-        match.poolCounts[pick.id] = max(0, (match.poolCounts[pick.id] ?? 1) - 1);
-        p.units.add(UnitInstance(
-          id: match.allocateUnitId(),
-          championId: pick.id,
-          starLevel: 1,
-          boardRow: HexGrid.playerMinRow,
-          boardCol: 3,
-        ));
-      }
-      p.itemBag.add(
-        ItemsData.componentIds[rng.nextInt(ItemsData.componentIds.length)],
-      );
       p.shop = ShopManager.rollShop(p, set, match.poolCounts, rng);
     }
 
     final controller = GameController(set: set, match: match);
     controller._assignRoundOpponent();
-    for (final bot in match.players.where((p) => !p.isHuman)) {
-      BotAI.runPlanningTurn(match, bot, set, rng);
-    }
 
-    // Trigger opening seasonal event!
-    if (set.mechanic == SetMechanic.classic) {
-      controller._openCarousel();
-    } else if (set.mechanic == SetMechanic.augments) {
+    // Set 6 picks Hextech Portal first, then enters 1-1 Carousel.
+    // All other seasons open 1-1 Interactive Carousel immediately!
+    if (set.mechanic == SetMechanic.augments) {
       final portals = List<HextechPortal>.from(AugmentsData.hextechPortals)
         ..shuffle(rng);
       match.offeredPortalIds = portals.take(3).map((e) => e.id).toList();
       match.phase = MatchPhase.portalSelect;
+    } else {
+      controller._openCarousel();
     }
 
     unawaited(PixelAssetCache.instance.preloadForSet(set));
@@ -168,12 +186,6 @@ class GameController extends ChangeNotifier {
           (match.stage == 3 && match.round == 2) ||
           (match.stage == 4 && match.round == 2));
 
-  bool get _isSet1CarouselRound =>
-      set.mechanic == SetMechanic.classic &&
-      ((match.stage == 2 && match.round == 4) ||
-          (match.stage == 3 && match.round == 4) ||
-          (match.stage == 4 && match.round == 4));
-
   bool get _isSet4LanternRound =>
       set.mechanic == SetMechanic.chosen &&
       ((match.stage == 2 && match.round == 5) ||
@@ -201,14 +213,61 @@ class GameController extends ChangeNotifier {
     showToast('Tốc độ: ${match.combatSpeed.toInt()}x');
   }
 
+  void toggleAutoTimer() {
+    autoTimerEnabled = !autoTimerEnabled;
+    planningTimer = 30.0;
+    showToast(autoTimerEnabled ? 'Bật hẹn giờ 30s/vòng' : 'Tắt hẹn giờ (tự bấm CHIẾN)');
+  }
+
   void toggleShopLock() {
     human.shopLocked = !human.shopLocked;
     notifyListeners();
   }
 
+  void moveHumanTacticianTo(double nx, double ny) {
+    humanTactician.moveTo(nx, ny);
+    notifyListeners();
+  }
+
+  void _syncEnemyTactician() {
+    final opp = match.isPvERound ? null : _getCurrentOpponent();
+    if (opp != null) {
+      enemyTactician = TacticianEntity(
+        playerId: opp.id,
+        tacticianId: opp.tacticianId,
+        name: opp.name,
+        x: 0.86,
+        y: 0.16,
+        facingRight: false,
+        displayHp: opp.hp,
+        maxHp: 100,
+      );
+    } else {
+      enemyTactician = null;
+    }
+  }
+
+  void _spawnMergeVfx(UnitInstance keeper, int newStar) {
+    final r = (keeper.boardRow ?? 5).toDouble();
+    final c = (keeper.boardCol ?? 3).toDouble();
+    planningEffects.add(VisualEffect(
+      type: VfxType.starMerge,
+      row: r,
+      col: c,
+      radiusHex: newStar == 3 ? 1.8 : 1.25,
+      color: newStar == 3 ? const Color(0xFFFACC15) : const Color(0xFFE2E8F0),
+      duration: 0.85,
+    ));
+    final name = set.getChampion(keeper.championId)?.name ?? 'Tướng';
+    showToast('LÊN ${'★' * newStar} $name!');
+  }
+
+  // ==========================================================
+  // Shop, Leveling, Unit & Item Management
+  // ==========================================================
   bool buyXp() {
     if (human.level >= PlayerState.maxLevel) {
-      showToast('Đã đạt cấp tối đa!');
+      showToast('Đã đạt cấp tối đa (Lv.10)!');
       return false;
     }
     if (human.gold < 4) {
@@ -232,19 +291,37 @@ class GameController extends ChangeNotifier {
       human.gold -= 2;
     }
     human.shop = ShopManager.rollShop(human, set, match.poolCounts, _rng);
+    // Set 7 Astral bonus every 5 rolls
+    if (set.mechanic == SetMechanic.dragons) {
+      human.astralRolls++;
+      final astralActive = SynergyCalculator.calculate(human.boardUnits, set)
+          .isTraitActive('astral');
+      if (astralActive && human.astralRolls % 5 == 0) {
+        human.gold += 3;
+        showToast('THƯỢNG LONG! +3 Vàng thưởng');
+      }
+    }
     notifyListeners();
     return true;
   }
 
   bool buyShopSlot(int index) {
     if (isScouting) scoutedPlayerId = null;
-    final ok = ShopManager.buySlot(match, human, set, index);
+    final ok = ShopManager.buySlot(
+      match,
+      human,
+      set,
+      index,
+      onMerged: _spawnMergeVfx,
+    );
     if (!ok) {
       final slot = (index >= 0 && index < human.shop.length)
           ? human.shop[index]
           : null;
       if (slot == null || slot.isEmpty) return false;
-      if (slot.isChosen && human.hasChosenUnit && set.mechanic == SetMechanic.chosen) {
+      if (slot.isChosen &&
+          human.hasChosenUnit &&
+          set.mechanic == SetMechanic.chosen) {
         showToast('Bán tướng Tinh Anh cũ trước khi mua mới!');
       } else if (human.gold < slot.cost) {
         showToast('Không đủ vàng (${slot.cost}g)!');
@@ -261,10 +338,8 @@ class GameController extends ChangeNotifier {
     if (selectedItemId != null && unitId != null) {
       final unit = human.findUnitById(unitId);
       if (unit != null) {
-        final itemName = ItemsData.byId(selectedItemId!)?.name ?? 'Trang bị';
-        final ok = ShopManager.equipItemOnUnit(human, unit, selectedItemId!);
+        equipItemOnUnit(unit, selectedItemId!);
         selectedItemId = null;
-        showToast(ok ? 'Đã trang bị $itemName!' : 'Tướng đã đầy 3 trang bị!');
         return;
       }
     }
@@ -272,25 +347,49 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool equipItemOnUnit(UnitInstance unit, String itemId) {
+    final (preview, canEquip) = ShopManager.previewEquipResult(unit, itemId);
+    final ok = ShopManager.equipItemOnUnit(human, unit, itemId);
+    if (ok && preview != null) {
+      showToast('Đã trang bị ${ItemsData.displayNameFor(preview.id, set)}!');
+    } else if (!canEquip) {
+      showToast('Tướng đã đầy 3 trang bị!');
+    }
+    notifyListeners();
+    return ok;
+  }
+
   void selectItem(String? itemId) {
     selectedItemId = selectedItemId == itemId ? null : itemId;
     if (selectedItemId != null) {
       selectedUnitId = null;
-      final item = ItemsData.byId(selectedItemId!);
-      showToast('Chọn tướng để gắn ${item?.shortName ?? ''}');
+      final name = ItemsData.displayNameFor(selectedItemId!, set);
+      showToast('Chọn/kéo lên tướng để gắn $name');
     } else {
       notifyListeners();
     }
   }
 
   void useDuplicatorOn(UnitInstance unit) {
-    final ok = ShopManager.useDuplicator(match, human, unit);
-    showToast(ok ? 'Đã nhân bản ${set.getChampion(unit.championId)?.name ?? ''}!' : 'Hàng chờ đầy hoặc hết Máy Nhân Bản!');
+    final ok = ShopManager.useDuplicator(
+      match,
+      human,
+      unit,
+      onMerged: _spawnMergeVfx,
+    );
+    showToast(ok
+        ? 'Đã nhân bản ${set.getChampion(unit.championId)?.name ?? ''}!'
+        : 'Hàng chờ đầy hoặc hết Máy Nhân Bản!');
   }
 
   void useRemoverOn(UnitInstance unit) {
     final ok = ShopManager.useRemover(human, unit);
-    showToast(ok ? 'Đã gỡ toàn bộ trang bị về túi!' : 'Không thể gỡ đồ!');
+    showToast(ok ? 'Đã gỡ toàn bộ trang bị về kệ!' : 'Không thể gỡ đồ!');
+  }
+
+  void useReforgerOn(UnitInstance unit) {
+    final ok = ShopManager.useReforger(human, unit, _rng);
+    showToast(ok ? 'Đã rèn lại toàn bộ trang bị!' : 'Không thể rèn lại!');
   }
 
   bool moveUnitToBoard(UnitInstance unit, int row, int col) {
@@ -358,7 +457,7 @@ class GameController extends ChangeNotifier {
       final unitSlots = set.getChampion(unit.championId)?.slots ?? 1;
       final used = ShopManager.usedTeamSlots(human, set);
       if (used - unitSlots + occSlots > human.maxTeamSlots) {
-        showToast('Không đủ ô để hoán đổi Long Thần!');
+        showToast('Không đủ ô để hoán đổi tướng 2 ô!');
         return false;
       }
     }
@@ -387,27 +486,165 @@ class GameController extends ChangeNotifier {
   }
 
   // ==========================================================
+  // Interactive Rotating Carousel (ALL 5 Seasons!)
+  // ==========================================================
+  void _openCarousel() {
+    activeCarousel = CarouselEngine.create(
+      stage: match.stage,
+      round: match.round,
+      set: set,
+      players: match.players,
+      rng: _rng,
+      onPick: _onCarouselActorPicked,
+    );
+    match.phase = MatchPhase.carousel;
+    notifyListeners();
+  }
+
+  void _onCarouselActorPicked(CarouselActor actor, CarouselSlot slot) {
+    final p = match.findPlayer(actor.playerId);
+    if (p == null) return;
+    final cid = slot.championId;
+    final iid = slot.itemId;
+    match.poolCounts[cid] = max(0, (match.poolCounts[cid] ?? 1) - 1);
+
+    if (p.boardUnits.isEmpty && match.stage == 1) {
+      // Stage 1-1 opening pick deploys directly to player's board like TFT!
+      p.units.add(UnitInstance(
+        id: match.allocateUnitId(),
+        championId: cid,
+        starLevel: 1,
+        itemIds: [iid],
+        boardRow: HexGrid.playerMinRow + 1,
+        boardCol: 3,
+      ));
+    } else {
+      final bench = p.firstEmptyBenchSlot();
+      p.units.add(UnitInstance(
+        id: match.allocateUnitId(),
+        championId: cid,
+        starLevel: 1,
+        itemIds: [iid],
+        benchIndex: bench,
+      ));
+      if (bench == null) {
+        p.itemBag.add(iid);
+      }
+      final (merged, keeper) = ShopManager.tryAutoCombineWithKeeper(p, cid);
+      if (p.isHuman && merged >= 2 && keeper != null) {
+        _spawnMergeVfx(keeper, merged);
+      }
+    }
+
+    if (p.isHuman) {
+      final cName = set.getChampion(cid)?.name ?? cid;
+      final iName = ItemsData.displayNameFor(iid, set);
+      showToast('Đã chọn $cName + $iName từ Vòng Đi Chợ!');
+    }
+  }
+
+  void setCarouselTarget(double nx, double ny) {
+    activeCarousel?.setHumanTarget(nx, ny);
+    notifyListeners();
+  }
+
+  void steerCarousel(double dx, double dy) {
+    activeCarousel?.steerHumanByVector(dx, dy, 0.05);
+    notifyListeners();
+  }
+
+  void targetCarouselSlot(int slotIndex) {
+    activeCarousel?.targetSlotForHuman(slotIndex);
+    notifyListeners();
+  }
+
+  /// Instantly finishes the active Carousel (used by skip button or headless tests).
+  void finishCarouselNow() {
+    if (match.phase != MatchPhase.carousel) return;
+    activeCarousel?.forceFinish();
+    _exitCarouselToPlanning();
+  }
+
+  /// Legacy test/fallback helper: picks a specific carousel slot index directly.
+  void pickCarouselOffer(int index) {
+    if (match.phase != MatchPhase.carousel) return;
+    if (activeCarousel != null) {
+      final h = activeCarousel!.state.humanActor;
+      final slot = activeCarousel!.state.slots
+          .where((s) => s.index == index && !s.isTaken)
+          .firstOrNull;
+      if (h != null && slot != null && !h.hasPicked) {
+        slot.takenByPlayerId = h.playerId;
+        h.pickedSlotIndex = slot.index;
+        h.pickedChampionId = slot.championId;
+        h.pickedItemId = slot.itemId;
+        _onCarouselActorPicked(h, slot);
+      }
+      activeCarousel!.forceFinish();
+    }
+    _exitCarouselToPlanning();
+  }
+
+  void _exitCarouselToPlanning() {
+    activeCarousel = null;
+    match.carouselOffers.clear();
+    if (match.stage == 1 && match.round == 1) {
+      // Transition cleanly from 1-1 Carousel -> 1-2 PvE Minions!
+      match.round = 2;
+      for (final p in match.alivePlayers) {
+        p.gold += 2;
+        p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng);
+      }
+      for (final bot in match.players.where((p) => !p.isHuman && p.alive)) {
+        BotAI.runPlanningTurn(match, bot, set, _rng);
+      }
+      _assignRoundOpponent();
+      match.phase = MatchPhase.planning;
+      unawaited(StorageService.saveMatch(match));
+      notifyListeners();
+    } else {
+      // Mid-game X-4 Carousel completed -> advance directly to X-5 PvP!
+      match.round++;
+      for (final p in match.alivePlayers) {
+        final baseIncome = 5;
+        final portalGold = match.activePortalId == 'gold_portal' ? 3 : 0;
+        p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold;
+        ShopManager.addXp(p, match.activePortalId == 'xp_portal' ? 4 : 2);
+        if (!p.shopLocked) {
+          p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng);
+        } else {
+          p.shopLocked = false;
+        }
+      }
+      for (final bot in match.players.where((p) => !p.isHuman && p.alive)) {
+        BotAI.runPlanningTurn(match, bot, set, _rng);
+      }
+      _assignRoundOpponent();
+      match.phase = MatchPhase.planning;
+      unawaited(StorageService.saveMatch(match));
+      notifyListeners();
+    }
+  }
+
+  // ==========================================================
   // Seasonal Mechanics Actions
   // ==========================================================
-
-  // Set 6: Hextech Portal Select
   void pickPortal(String portalId) {
     if (match.phase != MatchPhase.portalSelect) return;
     match.activePortalId = portalId;
     final p = AugmentsData.portalById(portalId);
     if (portalId == 'item_portal') {
       for (final pl in match.alivePlayers) {
-        pl.itemBag.add(ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)]);
-        pl.itemBag.add(ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)]);
+        pl.itemBag.add(
+            ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)]);
       }
     }
     match.offeredPortalIds.clear();
-    match.phase = MatchPhase.planning;
-    unawaited(StorageService.saveMatch(match));
-    showToast('Đã mở cổng: ${p?.name ?? portalId}');
+    // Authentic TFT Set 6: Portal Select -> 1-1 Carousel!
+    _openCarousel();
+    showToast('Cổng ${p?.name ?? portalId} • Vào Vòng Đi Chợ 1-1!');
   }
 
-  // Set 6: Augment Select + 1x Free Reroll
   void pickAugment(String augmentId) {
     if (match.phase != MatchPhase.augmentSelect) return;
     final aug = AugmentsData.byId(augmentId);
@@ -454,9 +691,8 @@ class GameController extends ChangeNotifier {
         p.gold += 12;
       case AugmentEffectType.bonusComponents:
         for (int i = 0; i < aug.value.round(); i++) {
-          p.itemBag.add(
-            ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)],
-          );
+          p.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
         }
       case AugmentEffectType.bonusInterestCap:
         p.bonusInterestCap += aug.value.round();
@@ -465,105 +701,27 @@ class GameController extends ChangeNotifier {
         p.freeRerolls += aug.value.round();
       case AugmentEffectType.hpRegenPlayer:
         p.hp = (p.hp + aug.value.round()).clamp(1, 100);
+        if (p.isHuman) humanTactician.displayHp = p.hp;
       case AugmentEffectType.combatStats:
         break;
     }
   }
 
-  // Set 1: Carousel Draft
-  void _openCarousel() {
-    final targetCost = match.stage == 1
-        ? 2
-        : match.stage == 2
-            ? 3
-            : match.stage == 3
-                ? 4
-                : 5;
-    final pool = set.champions.where((c) => c.cost <= targetCost && c.cost >= max(1, targetCost - 2)).toList()
-      ..shuffle(_rng);
-    match.carouselOffers = List.generate(6, (i) {
-      final champ = pool[i % pool.length];
-      final item = ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)];
-      return {
-        'championId': champ.id,
-        'itemId': item,
-        'taken': false,
-        'takenBy': null,
-      };
-    });
-    match.phase = MatchPhase.carousel;
-  }
-
-  void pickCarouselOffer(int index) {
-    if (match.phase != MatchPhase.carousel) return;
-    if (index < 0 || index >= match.carouselOffers.length) return;
-    final offer = match.carouselOffers[index];
-    if (offer['taken'] == true) return;
-
-    final cid = offer['championId'] as String;
-    final iid = offer['itemId'] as String;
-    offer['taken'] = true;
-    offer['takenBy'] = human.name;
-
-    final bench = human.firstEmptyBenchSlot();
-    final unit = UnitInstance(
-      id: match.allocateUnitId(),
-      championId: cid,
-      starLevel: 1,
-      itemIds: [iid],
-      benchIndex: bench,
-    );
-    human.units.add(unit);
-    ShopManager.tryAutoCombine(human, cid);
-    if (bench == null) human.itemBag.add(iid);
-
-    // Bots pick remaining items randomly.
-    final remaining = match.carouselOffers.where((o) => o['taken'] != true).toList();
-    final bots = match.players.where((p) => !p.isHuman && p.alive).toList()
-      ..sort((a, b) => a.hp.compareTo(b.hp));
-    for (int i = 0; i < remaining.length && i < bots.length; i++) {
-      final o = remaining[i];
-      o['taken'] = true;
-      o['takenBy'] = bots[i].name;
-      bots[i].itemBag.add(o['itemId'] as String);
-    }
-
-    match.carouselOffers.clear();
-    match.phase = MatchPhase.planning;
-    showToast('Đã chọn ${set.getChampion(cid)?.name ?? ''} từ Đi Chợ!');
-  }
-
-  // Set 7: Treasure Dragon (Xoay Rương 1g)
   void _openTreasureDragon() {
     _rollTreasureOffers();
     match.phase = MatchPhase.treasureDragon;
   }
 
   void _rollTreasureOffers() {
-    final completed = ItemsData.combinedItems..shuffle(_rng);
-    final c1 = ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)];
-    final c2 = ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)];
+    final completed = List.of(ItemsData.combinedItems)..shuffle(_rng);
+    final c1 = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
+    final c2 = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
     final goldAmt = match.stage >= 4 ? 14 : 9;
     final isDupe = _rng.nextBool();
     match.treasureOffers = [
-      {
-        'type': 'item',
-        'id': completed.first.id,
-        'value': 1,
-        'label': completed.first.name,
-      },
-      {
-        'type': 'item',
-        'id': c1,
-        'value': 1,
-        'label': ItemsData.byId(c1)?.name ?? c1,
-      },
-      {
-        'type': 'item',
-        'id': c2,
-        'value': 1,
-        'label': ItemsData.byId(c2)?.name ?? c2,
-      },
+      {'type': 'item', 'id': completed.first.id, 'value': 1, 'label': completed.first.name},
+      {'type': 'item', 'id': c1, 'value': 1, 'label': ItemsData.byId(c1)?.name ?? c1},
+      {'type': 'item', 'id': c2, 'value': 1, 'label': ItemsData.byId(c2)?.name ?? c2},
       {
         'type': isDupe ? 'duplicator' : 'gold',
         'id': isDupe ? 'duplicator' : 'gold',
@@ -596,17 +754,16 @@ class GameController extends ChangeNotifier {
         human.duplicators += 1;
       }
     }
-    // Give bots comparable Treasure Dragon loot so difficulty stays authentic.
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       b.gold += match.stage >= 4 ? 10 : 6;
-      b.itemBag.add(ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)]);
+      b.itemBag.add(ItemsData.standardComponentIds[
+          _rng.nextInt(ItemsData.standardComponentIds.length)]);
     }
     match.treasureOffers.clear();
     match.phase = MatchPhase.planning;
     showToast('Đã nhận trọn bộ báu vật Rồng Kho Báu!');
   }
 
-  // Set 10: Heartsteel Cashout / Raise the Stakes
   void resolveHeartsteelCashout({required bool cashout}) {
     if (match.phase != MatchPhase.heartsteelCashout) return;
     if (cashout) {
@@ -632,22 +789,155 @@ class GameController extends ChangeNotifier {
   }
 
   // ==========================================================
-  // Combat Loop & IMMEDIATE Bot HP Deduction
+  // Loot Orbs (PvE drops collected by Tactician!)
   // ==========================================================
+  void _spawnPvELootOrbs() {
+    final stage = match.stage;
+    final round = match.round;
+    final orbsCount = stage == 1
+        ? (round <= 2 ? 1 : 2)
+        : (stage >= 4 ? 3 : 2);
+    for (int i = 0; i < orbsCount; i++) {
+      final roll = _rng.nextDouble();
+      final tier = stage >= 4 && roll > 0.72
+          ? OrbTier.prismatic
+          : roll > 0.55
+              ? OrbTier.gold
+              : roll > 0.25
+                  ? OrbTier.blue
+                  : OrbTier.gray;
+      int gold = 0;
+      final items = <String>[];
+      int dupes = 0;
+      int removers = 0;
+      int reforgers = 0;
+      String label;
+
+      switch (tier) {
+        case OrbTier.gray:
+          if (_rng.nextBool()) {
+            gold = 2 + _rng.nextInt(3);
+            label = '+${gold}g';
+          } else {
+            final cid = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
+            items.add(cid);
+            label = ItemsData.byId(cid)?.shortName ?? cid;
+          }
+        case OrbTier.blue:
+          gold = 3;
+          final cid = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
+          items.add(cid);
+          if (_rng.nextDouble() < 0.35) removers = 1;
+          label = '+${gold}g & ${ItemsData.byId(cid)?.shortName ?? ''}';
+        case OrbTier.gold:
+          gold = 6;
+          if (_rng.nextDouble() < 0.55) {
+            final cid = _rng.nextDouble() < 0.25
+                ? 'spatula'
+                : ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
+            items.add(cid);
+            label = '+6g & ${ItemsData.byId(cid)?.shortName ?? ''}';
+          } else {
+            dupes = 1;
+            reforgers = 1;
+            label = '+6g, Nhân Bản & Búa Rèn';
+          }
+        case OrbTier.prismatic:
+          gold = 8;
+          final c = ItemsData.combinedItems[_rng.nextInt(ItemsData.combinedItems.length)];
+          items.add(c.id);
+          dupes = 1;
+          label = '+8g, ${c.shortName} & Nhân Bản';
+      }
+
+      lootOrbs.add(LootOrb(
+        id: 'orb_${_orbSerial++}',
+        tier: tier,
+        x: 0.28 + (i * 0.22) + (_rng.nextDouble() - 0.5) * 0.08,
+        y: 0.42 + (_rng.nextDouble() - 0.5) * 0.14,
+        gold: gold,
+        itemIds: items,
+        duplicators: dupes,
+        removers: removers,
+        reforgers: reforgers,
+        summaryLabel: label,
+      ));
+    }
+  }
+
+  void collectOrb(LootOrb orb) {
+    if (orb.collected) return;
+    orb.collected = true;
+    human.gold += orb.gold;
+    human.itemBag.addAll(orb.itemIds);
+    human.duplicators += orb.duplicators;
+    human.removers += orb.removers;
+    human.reforgers += orb.reforgers;
+    planningEffects.add(VisualEffect(
+      type: VfxType.orbPop,
+      row: (orb.y * HexGrid.rows).clamp(0.5, 7.5),
+      col: (orb.x * HexGrid.cols).clamp(0.5, 6.5),
+      radiusHex: 0.9,
+      color: switch (orb.tier) {
+        OrbTier.gray => const Color(0xFFCBD5E1),
+        OrbTier.blue => const Color(0xFF38BDF8),
+        OrbTier.gold => const Color(0xFFFACC15),
+        OrbTier.prismatic => const Color(0xFFE879F9),
+      },
+      duration: 0.5,
+    ));
+    showToast('Nhặt Hộp Kho Báu: ${orb.summaryLabel}');
+  }
+
+  void _autoCollectAllOrbs() {
+    for (final orb in lootOrbs) {
+      if (!orb.collected) collectOrb(orb);
+    }
+    lootOrbs.removeWhere((o) => o.collected);
+  }
+
+  // ==========================================================
+  // Combat Loop, Auto-Deploy & Tactician Damage Bolts!
+  // ==========================================================
+  void _autoDeployIfUnderCap() {
+    while (ShopManager.usedTeamSlots(human, set) < human.maxTeamSlots &&
+        human.benchUnits.isNotEmpty) {
+      final candidate = human.benchUnits.first;
+      final slots = set.getChampion(candidate.championId)?.slots ?? 1;
+      if (ShopManager.usedTeamSlots(human, set) + slots > human.maxTeamSlots) {
+        break;
+      }
+      HexCoord? free;
+      outer:
+      for (int r = HexGrid.playerMinRow; r <= HexGrid.playerMaxRow; r++) {
+        for (int c = 0; c < HexGrid.cols; c++) {
+          if (human.unitAtBoard(r, c) == null) {
+            free = HexCoord(r, c);
+            break outer;
+          }
+        }
+      }
+      if (free == null) break;
+      candidate.boardRow = free.row;
+      candidate.boardCol = free.col;
+      candidate.benchIndex = null;
+    }
+  }
+
   void startCombatNow() {
     if (match.phase != MatchPhase.planning) return;
+    _autoCollectAllOrbs();
+    _autoDeployIfUnderCap();
     scoutedPlayerId = null;
     selectedUnitId = null;
     selectedItemId = null;
-
-    if (human.boardUnits.isEmpty && human.benchUnits.isNotEmpty) {
-      moveUnitToBoard(human.benchUnits.first, HexGrid.playerMinRow, 3);
-    }
+    damageBolts.clear();
 
     match.phase = MatchPhase.combat;
     _postCombatDelay = false;
     _roundResolved = false;
     roundResultBanner = null;
+    _syncEnemyTactician();
 
     if (match.isPvERound) {
       activeCombat = CombatEngine(
@@ -655,6 +945,7 @@ class GameController extends ChangeNotifier {
         player: human,
         pveStage: match.stage,
         pveRound: match.round,
+        stage: match.stage,
         spotlightHexes: match.spotlightHexes,
       );
     } else {
@@ -663,10 +954,33 @@ class GameController extends ChangeNotifier {
         set: set,
         player: human,
         enemyPlayer: opponent,
+        stage: match.stage,
         spotlightHexes: match.spotlightHexes,
       );
     }
     notifyListeners();
+  }
+
+  void _stepTacticianEntity(TacticianEntity t, double dt) {
+    if (t.hitFlash > 0) t.hitFlash = max(0, t.hitFlash - dt * 3.5);
+    if (t.stateTimer > 0) {
+      t.stateTimer -= dt;
+      if (t.stateTimer <= 0 && t.animState != TacticianAnimState.eliminated) {
+        t.animState = TacticianAnimState.idle;
+      }
+    }
+    final dx = t.targetX - t.x;
+    final dy = t.targetY - t.y;
+    final dist = sqrt(dx * dx + dy * dy);
+    if (dist > 0.008 && t.animState != TacticianAnimState.eliminated) {
+      final step = min(dist, 0.36 * dt);
+      t.x += (dx / dist) * step;
+      t.y += (dy / dist) * step;
+      t.walkCycle += dt * 11.0;
+      t.facingRight = dx >= 0;
+    } else if (t.animState == TacticianAnimState.walk) {
+      t.animState = TacticianAnimState.idle;
+    }
   }
 
   void stepFrame(double rawDt) {
@@ -679,6 +993,35 @@ class GameController extends ChangeNotifier {
       }
     }
 
+    // Animate planning effects & loot orbs
+    for (final fx in planningEffects) {
+      fx.age += dt;
+    }
+    planningEffects.removeWhere((fx) => fx.done);
+    for (final orb in lootOrbs) {
+      orb.age += dt;
+    }
+
+    // Update Tacticians & check Loot Orb collection!
+    _stepTacticianEntity(humanTactician, dt);
+    if (enemyTactician != null) _stepTacticianEntity(enemyTactician!, dt);
+    for (final orb in lootOrbs) {
+      if (orb.collected) continue;
+      final d = sqrt(pow(orb.x - humanTactician.x, 2) + pow(orb.y - humanTactician.y, 2));
+      if (d <= 0.088) collectOrb(orb);
+    }
+
+    // Interactive Carousel tick!
+    if (match.phase == MatchPhase.carousel && activeCarousel != null) {
+      activeCarousel!.tick(dt);
+      if (activeCarousel!.state.finished) {
+        _exitCarouselToPlanning();
+      } else {
+        notifyListeners();
+      }
+      return;
+    }
+
     if (match.phase == MatchPhase.planning && autoTimerEnabled) {
       planningTimer -= dt;
       if (planningTimer <= 0) {
@@ -688,11 +1031,40 @@ class GameController extends ChangeNotifier {
     }
 
     if (match.phase == MatchPhase.combat && activeCombat != null) {
+      // Animate flying Tactician damage bolts!
+      for (final bolt in damageBolts) {
+        bolt.progress += dt * 1.65;
+        if (bolt.progress >= 1.0 && !bolt.impacted) {
+          bolt.impacted = true;
+          final tgt = (bolt.targetPlayerId == human.id)
+              ? humanTactician
+              : enemyTactician;
+          if (tgt != null) {
+            tgt.displayHp = max(0, tgt.displayHp - bolt.damage);
+            tgt.hitFlash = 1.0;
+            tgt.animState = tgt.displayHp <= 0
+                ? TacticianAnimState.eliminated
+                : TacticianAnimState.hurt;
+            tgt.stateTimer = 0.55;
+            planningEffects.add(VisualEffect(
+              type: tgt.displayHp <= 0 ? VfxType.eliminationBoom : VfxType.burst,
+              row: tgt.y * HexGrid.rows,
+              col: tgt.x * HexGrid.cols,
+              radiusHex: tgt.displayHp <= 0 ? 1.8 : 0.75,
+              color: bolt.color,
+              duration: tgt.displayHp <= 0 ? 0.9 : 0.35,
+            ));
+          }
+        }
+      }
+      damageBolts.removeWhere((b) => b.done);
+
       if (_postCombatDelay) {
         _postCombatTimer -= dt;
-        if (_postCombatTimer <= 0) {
+        if (_postCombatTimer <= 0 && damageBolts.isEmpty) {
           _advanceToNextPlanningRound();
         }
+        notifyListeners();
         return;
       }
 
@@ -701,56 +1073,111 @@ class GameController extends ChangeNotifier {
         _roundResolved = true;
         _resolveRoundDamageImmediately();
         _postCombatDelay = true;
-        _postCombatTimer = 1.45;
+        _postCombatTimer = damageBolts.isNotEmpty ? 1.65 : 1.15;
       }
       notifyListeners();
     }
   }
 
-  /// IMMEDIATELY deducts HP from BOTH human and ALL bots right when combat ends!
+  void _spawnTacticianDamageBolts({
+    required int winnerTeam,
+    required int totalDamage,
+    required PlayerState loser,
+    required TacticianEntity winnerTact,
+    required TacticianEntity loserTact,
+  }) {
+    if (totalDamage <= 0 || activeCombat == null) return;
+    final survivors = activeCombat!.units
+        .where((u) => u.alive && u.team == winnerTeam && u.pveSpriteKey != 'jade_statue')
+        .toList();
+    final sources = <(double, double, bool)>[
+      for (final s in survivors)
+        ((s.visualCol + 0.5) / HexGrid.cols, (s.visualRow + 0.5) / HexGrid.rows, false),
+      (winnerTact.x, winnerTact.y, true),
+    ];
+
+    int remaining = totalDamage;
+    for (int i = 0; i < sources.length && remaining > 0; i++) {
+      final (fx, fy, isTact) = sources[i];
+      final chunk = (i == sources.length - 1)
+          ? remaining
+          : max(1, totalDamage ~/ sources.length);
+      remaining -= chunk;
+      final mx = (fx + loserTact.x) * 0.5;
+      final my = min(fy, loserTact.y) - 0.14 - (i % 3) * 0.04;
+      damageBolts.add(TacticianDamageBolt(
+        id: 'bolt_${_boltSerial++}',
+        fromX: fx,
+        fromY: fy,
+        toX: loserTact.x,
+        toY: loserTact.y,
+        ctrlX: mx,
+        ctrlY: my,
+        delay: i * 0.11,
+        damage: chunk,
+        targetPlayerId: loser.id,
+        color: isTact ? const Color(0xFFFACC15) : const Color(0xFF38BDF8),
+        isTacticianBolt: isTact,
+      ));
+    }
+  }
+
   void _resolveRoundDamageImmediately() {
     final res = activeCombat!.result!;
+    lastDamageMeter = activeCombat!.liveDamageMeter;
     final isPvE = match.isPvERound;
     match.roundFeed.clear();
 
-    // Reset previous round delta flags.
     for (final p in match.players) {
       p.lastHpDelta = 0;
       p.lastRoundResult = null;
     }
 
-    // 1. Resolve human outcome.
     if (isPvE) {
-      final goldDrop = match.stage == 1 ? 3 : 5;
-      human.gold += goldDrop;
-      final itemDrops = (match.stage == 1 && match.round == 1)
-          ? 1
-          : (match.stage >= 2 ? 2 : 1);
-      for (int i = 0; i < itemDrops; i++) {
-        human.itemBag.add(
-          ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)],
-        );
-      }
+      _spawnPvELootOrbs();
       if (res.winnerTeam == 1) {
-        final dmg = max(2, res.damageToLoser ~/ 2);
+        final dmg = res.damageToLoser;
         _damagePlayer(human, dmg);
+        match.stageResults[match.stageLabel] = 'L';
+        human.roundHistory.add('L');
+        humanTactician.animState = TacticianAnimState.hurt;
+        humanTactician.hitFlash = 1.0;
+        humanTactician.displayHp = human.hp;
         roundResultBanner = 'THẤT BẠI PvE! Bạn -$dmg HP';
         roundResultIsWin = false;
       } else {
         human.lastRoundResult = 'W';
-        roundResultBanner = 'THẮNG QUÁI! +${goldDrop}g & Trang bị';
+        match.stageResults[match.stageLabel] = 'W';
+        human.roundHistory.add('W');
+        humanTactician.animState = TacticianAnimState.celebrate;
+        humanTactician.stateTimer = 1.4;
+        roundResultBanner = 'THẮNG QUÁI! Nhặt Hộp Kho Báu!';
         roundResultIsWin = true;
       }
     } else {
       final opp = _getCurrentOpponent();
-      final totalDmg = res.damageToLoser + match.stage;
+      final totalDmg = res.damageToLoser;
       if (res.winnerTeam == 0) {
         human.winStreak++;
         human.lossStreak = 0;
         human.lastRoundResult = 'W';
+        human.warlordWins++;
         human.gold += 1;
+        match.stageResults[match.stageLabel] = 'W';
+        human.roundHistory.add('W');
+        humanTactician.animState = TacticianAnimState.celebrate;
+        humanTactician.stateTimer = 1.4;
         if (opp != null) {
           _damagePlayer(opp, totalDmg);
+          if (enemyTactician != null) {
+            _spawnTacticianDamageBolts(
+              winnerTeam: 0,
+              totalDamage: totalDmg,
+              loser: opp,
+              winnerTact: humanTactician,
+              loserTact: enemyTactician!,
+            );
+          }
           match.roundFeed.add('Bạn thắng ${opp.name} (-$totalDmg HP)');
           roundResultBanner = 'CHIẾN THẮNG! ${opp.name} -$totalDmg HP';
         } else {
@@ -760,24 +1187,33 @@ class GameController extends ChangeNotifier {
       } else {
         human.lossStreak++;
         human.winStreak = 0;
+        match.stageResults[match.stageLabel] = 'L';
+        human.roundHistory.add('L');
         _damagePlayer(human, totalDmg);
-        if (opp != null) {
+        if (opp != null && enemyTactician != null) {
+          _spawnTacticianDamageBolts(
+            winnerTeam: 1,
+            totalDamage: totalDmg,
+            loser: human,
+            winnerTact: enemyTactician!,
+            loserTact: humanTactician,
+          );
           opp.winStreak++;
           opp.lossStreak = 0;
           opp.lastRoundResult = 'W';
+          opp.warlordWins++;
           match.roundFeed.add('${opp.name} thắng Bạn (-$totalDmg HP)');
           roundResultBanner = 'THẤT BẠI! Bạn -$totalDmg HP';
         } else {
+          humanTactician.displayHp = human.hp;
           roundResultBanner = 'THẤT BẠI! -$totalDmg HP';
         }
         roundResultIsWin = false;
       }
 
-      // Set 10 Heartsteel stacking!
       if (set.mechanic == SetMechanic.headliner) {
         final hsActive = SynergyCalculator.calculate(human.boardUnits, set)
-            .traits
-            .any((t) => t.trait.id == 'heartsteel' && t.isActive);
+            .isTraitActive('heartsteel');
         if (hsActive) {
           final base = res.winnerTeam == 0 ? 12 : 26;
           final mult = human.heartsteelRaisedStakes ? 2 : 1;
@@ -787,7 +1223,7 @@ class GameController extends ChangeNotifier {
       }
     }
 
-    // 2. Resolve ALL bots simultaneously (with Ghost Board if odd count!)
+    // Resolve ALL bots simultaneously (Ghost Board when odd!)
     if (isPvE) {
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         final sim = CombatEngine(
@@ -795,18 +1231,17 @@ class GameController extends ChangeNotifier {
           player: b,
           pveStage: match.stage,
           pveRound: match.round,
+          stage: match.stage,
           spotlightHexes: match.spotlightHexes,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
         b.gold += match.stage == 1 ? 3 : 5;
-        b.itemBag.add(
-          ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)],
-        );
+        b.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
         if (simRes.winnerTeam == 1) {
-          final dmg = max(2, simRes.damageToLoser ~/ 2);
-          _damagePlayer(b, dmg);
-          match.roundFeed.add('${b.name} thua quái (-$dmg HP)');
+          _damagePlayer(b, simRes.damageToLoser);
+          match.roundFeed.add('${b.name} thua quái (-${simRes.damageToLoser} HP)');
         }
       }
     } else {
@@ -822,15 +1257,17 @@ class GameController extends ChangeNotifier {
           set: set,
           player: a,
           enemyPlayer: b,
+          stage: match.stage,
           spotlightHexes: match.spotlightHexes,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
-        final dmg = simRes.damageToLoser + match.stage;
+        final dmg = simRes.damageToLoser;
         if (simRes.winnerTeam == 0) {
           a.winStreak++;
           a.lossStreak = 0;
           a.lastRoundResult = 'W';
+          a.warlordWins++;
           a.gold += 1;
           _damagePlayer(b, dmg);
           match.roundFeed.add('${a.name} thắng ${b.name} (-$dmg HP)');
@@ -838,28 +1275,30 @@ class GameController extends ChangeNotifier {
           b.winStreak++;
           b.lossStreak = 0;
           b.lastRoundResult = 'W';
+          b.warlordWins++;
           b.gold += 1;
           _damagePlayer(a, dmg);
           match.roundFeed.add('${b.name} thắng ${a.name} (-$dmg HP)');
         }
       }
 
-      // Ghost Board for the odd remaining bot so NO alive bot skips a round!
       if (bots.length.isOdd) {
         final loneBot = bots.last;
-        final ghostPool = match.alivePlayers.where((p) => p.id != loneBot.id).toList();
+        final ghostPool =
+            match.alivePlayers.where((p) => p.id != loneBot.id).toList();
         if (ghostPool.isNotEmpty) {
           final ghost = ghostPool[_rng.nextInt(ghostPool.length)];
           final sim = CombatEngine(
             set: set,
             player: loneBot,
             enemyPlayer: ghost,
+            stage: match.stage,
             spotlightHexes: match.spotlightHexes,
             seed: _rng.nextInt(1 << 20),
           );
           final simRes = sim.runToCompletion();
           if (simRes.winnerTeam == 1) {
-            final dmg = simRes.damageToLoser + match.stage;
+            final dmg = simRes.damageToLoser;
             _damagePlayer(loneBot, dmg);
             match.roundFeed.add('${loneBot.name} thua bóng ma ${ghost.name} (-$dmg HP)');
           } else {
@@ -873,19 +1312,27 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Headless full round helper used by automated tests to verify 8-player simulation.
+  /// Headless full round helper used by automated tests.
   void resolveRoundHeadlessForTest() {
+    if (match.phase == MatchPhase.carousel) {
+      finishCarouselNow();
+      return;
+    }
     if (match.phase != MatchPhase.planning) return;
     startCombatNow();
     activeCombat!.runToCompletion();
     _roundResolved = true;
     _resolveRoundDamageImmediately();
+    damageBolts.clear();
+    humanTactician.displayHp = human.hp;
+    _autoCollectAllOrbs();
     _advanceToNextPlanningRound();
   }
 
   void _advanceToNextPlanningRound() {
     activeCombat = null;
     roundResultBanner = null;
+    humanTactician.displayHp = human.hp;
 
     if (!human.alive || match.alivePlayers.length <= 1) {
       match.phase = MatchPhase.gameOver;
@@ -904,17 +1351,16 @@ class GameController extends ChangeNotifier {
     }
     final enteredNewStage = match.stage > prevStage;
 
-    // Income, Portal bonuses, passive XP, free rerolls, shop refresh.
+    // Income, Portals, passive XP (+2 per round), free rerolls, shop refresh
     for (final p in match.alivePlayers) {
-      final baseIncome = match.stage == 1 && match.round <= 2 ? 3 : 5;
+      final baseIncome = match.stage == 1 ? match.round : 5;
       final portalGold = match.activePortalId == 'gold_portal' ? 3 : 0;
       p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold;
       ShopManager.addXp(p, match.activePortalId == 'xp_portal' ? 4 : 2);
 
       if (enteredNewStage && match.activePortalId == 'item_portal') {
-        p.itemBag.add(
-          ItemsData.componentIds[_rng.nextInt(ItemsData.componentIds.length)],
-        );
+        p.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
       }
 
       for (final aid in p.augmentIds) {
@@ -931,27 +1377,28 @@ class GameController extends ChangeNotifier {
       }
     }
 
-    // Bot AI planning turns using match.difficulty!
     for (final bot in match.players.where((p) => !p.isHuman && p.alive)) {
       BotAI.runPlanningTurn(match, bot, set, _rng);
     }
 
     _assignRoundOpponent();
-    planningTimer = 35.0;
+    _syncEnemyTactician();
+    planningTimer = 30.0;
 
-    // Trigger seasonal event overlays cleanly!
-    if (_isSet1CarouselRound) {
+    // ALL 5 SEASONS get interactive Carousel at X-4!
+    if (match.isCarouselRound) {
       _openCarousel();
     } else if (_isSet4LanternRound) {
       human.gold += 5;
       human.duplicators += 1;
       human.removers += 1;
+      human.reforgers += 1;
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         b.gold += 5;
         b.duplicators += 1;
       }
       match.phase = MatchPhase.planning;
-      showToast('LỒNG ĐÈN MAY MẮN! +5g, +1 Máy Nhân Bản & +1 Nam Châm Gỡ Đồ!');
+      showToast('LỒNG ĐÈN MAY MẮN! +5g, +1 Nhân Bản, Gỡ Đồ & Búa Rèn!');
     } else if (_isSet6AugmentRound) {
       final tier = (match.stage == 2 && match.activePortalId == 'prismatic_portal')
           ? AugmentTier.prismatic
@@ -1008,7 +1455,7 @@ class GameController extends ChangeNotifier {
     if (match.isPvERound) {
       match.currentOpponentId = null;
       match.currentPvEName = match.stage == 1
-          ? 'Quái Vòng ${match.stage}-${match.round}'
+          ? 'Quái ${match.stageLabel}'
           : match.stage == 2
               ? 'Bãi Đá Krugs'
               : match.stage == 3
@@ -1017,12 +1464,20 @@ class GameController extends ChangeNotifier {
                       ? 'Chim Biến Dị'
                       : 'Rồng Ngàn Tuổi';
     } else {
-      final aliveBots =
-          match.players.where((p) => !p.isHuman && p.alive).toList();
+      final aliveBots = match.players.where((p) => !p.isHuman && p.alive).toList();
       if (aliveBots.isNotEmpty) {
-        final pick = aliveBots[_rng.nextInt(aliveBots.length)];
+        // Avoid repeating recent 2 opponents when enough bots are alive
+        var pool = aliveBots
+            .where((b) => !match.recentOpponentIds.contains(b.id))
+            .toList();
+        if (pool.isEmpty) pool = aliveBots;
+        final pick = pool[_rng.nextInt(pool.length)];
         match.currentOpponentId = pick.id;
         match.currentPvEName = null;
+        match.recentOpponentIds.add(pick.id);
+        while (match.recentOpponentIds.length > 2) {
+          match.recentOpponentIds.removeAt(0);
+        }
       }
     }
   }

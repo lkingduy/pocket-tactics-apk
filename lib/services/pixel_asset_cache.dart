@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import '../data/items_data.dart';
+import '../data/tacticians_data.dart';
+import '../models/loot_orb.dart';
 import '../models/set_definition.dart';
 
 class ArtEntry {
@@ -10,17 +12,36 @@ class ArtEntry {
   const ArtEntry({required this.portraitPath, this.chibiPath});
 }
 
-/// Caches decoded dart:ui images for zero-jank 60fps CustomPainter rendering.
+/// Path-deduplicated dart:ui image cache for zero-jank 60fps CustomPainter rendering.
 class PixelAssetCache {
   static final PixelAssetCache instance = PixelAssetCache._();
   PixelAssetCache._();
 
+  static const List<String> _pveKeys = [
+    'minion_melee',
+    'minion_caster',
+    'krug',
+    'wolf',
+    'raptor',
+    'elder_dragon',
+    'jade_statue',
+    'sand_soldier',
+    'turret',
+    'mech_bear',
+    'ghoul',
+    'mech_dragon',
+  ];
+
   bool _manifestLoaded = false;
   final Map<String, ArtEntry> _manifest = {};
+  final Map<String, ui.Image> _byPath = {};
   final Map<String, ui.Image> _portraits = {};
   final Map<String, ui.Image> _sprites = {};
   final Map<String, ui.Image> _items = {};
   final Map<String, ui.Image> _arenas = {};
+  final Map<String, ui.Image> _tacticians = {};
+  final Map<String, ui.Image> _pve = {};
+  final Map<String, ui.Image> _orbs = {};
 
   Future<void> ensureManifest() async {
     if (_manifestLoaded) return;
@@ -60,52 +81,84 @@ class PixelAssetCache {
 
   String? chibiPathFor(String championId) => _manifest[championId]?.chibiPath;
 
-  Future<ui.Image?> _decodeAsset(String path) async {
+  Future<ui.Image?> _decodePath(String path) async {
+    if (_byPath.containsKey(path)) return _byPath[path];
     try {
       final data = await rootBundle.load(path);
       final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
       final frame = await codec.getNextFrame();
+      _byPath[path] = frame.image;
       return frame.image;
     } catch (_) {
       return null;
     }
   }
 
-  /// Loads arena, portraits, chibi sprites for [set], plus all item icons.
+  /// Loads arena, carousel arena, portraits, chibis, tacticians, PvE, orbs & item icons.
   Future<void> preloadForSet(SetDefinition set) async {
     await ensureManifest();
 
-    if (!_arenas.containsKey(set.id)) {
-      final arena = await _decodeAsset('assets/arenas/${set.id}.png');
-      if (arena != null) _arenas[set.id] = arena;
-    }
-
     final futures = <Future<void>>[];
+
+    if (!_arenas.containsKey(set.id)) {
+      futures.add(_decodePath('assets/arenas/${set.id}.png').then((img) {
+        if (img != null) _arenas[set.id] = img;
+      }));
+    }
+    if (!_arenas.containsKey('carousel')) {
+      futures.add(_decodePath('assets/arenas/carousel_arena.png').then((img) {
+        if (img != null) _arenas['carousel'] = img;
+      }));
+    }
 
     for (final c in set.champions) {
       final pPath = portraitPathFor(c.id, fallbackArchetype: c.spriteArchetype);
       if (!_portraits.containsKey(c.id)) {
-        futures.add(_decodeAsset(pPath).then((img) {
+        futures.add(_decodePath(pPath).then((img) {
           if (img != null) _portraits[c.id] = img;
         }));
       }
       final cPath = chibiPathFor(c.id);
       if (cPath != null && !_sprites.containsKey(c.id)) {
-        futures.add(_decodeAsset(cPath).then((img) {
+        futures.add(_decodePath(cPath).then((img) {
           if (img != null) _sprites[c.id] = img;
         }));
       }
     }
 
-    // Global item icons (only loaded once).
+    if (_tacticians.isEmpty) {
+      for (final t in TacticiansData.all) {
+        futures.add(_decodePath(t.assetPath).then((img) {
+          if (img != null) _tacticians[t.id] = img;
+        }));
+      }
+    }
+
+    if (_pve.isEmpty) {
+      for (final key in _pveKeys) {
+        futures.add(_decodePath('assets/pve/$key.png').then((img) {
+          if (img != null) _pve[key] = img;
+        }));
+      }
+    }
+
+    if (_orbs.isEmpty) {
+      for (final tier in OrbTier.values) {
+        futures.add(_decodePath('assets/items/orb_${tier.name}.png').then((img) {
+          if (img != null) _orbs[tier.name] = img;
+        }));
+      }
+    }
+
     if (_items.isEmpty) {
       for (final item in ItemsData.allItems) {
-        futures.add(_decodeAsset('assets/items/${item.id}.png').then((img) {
+        final assetName = item.isEmblem ? 'emblem_gold' : item.id;
+        futures.add(_decodePath('assets/items/$assetName.png').then((img) {
           if (img != null) _items[item.id] = img;
         }));
       }
-      for (final extra in const ['duplicator', 'remover']) {
-        futures.add(_decodeAsset('assets/items/$extra.png').then((img) {
+      for (final extra in const ['duplicator', 'remover', 'reforger', 'emblem_gold', 'spatula', 'tacticians_crown']) {
+        futures.add(_decodePath('assets/items/$extra.png').then((img) {
           if (img != null) _items[extra] = img;
         }));
       }
@@ -116,6 +169,12 @@ class PixelAssetCache {
 
   ui.Image? getPortrait(String championId) => _portraits[championId];
   ui.Image? getChibi(String championId) => _sprites[championId];
-  ui.Image? getItem(String itemId) => _items[itemId];
+  ui.Image? getItem(String itemId) =>
+      _items[itemId] ?? (itemId.startsWith('emblem_') ? _items['emblem_gold'] : null);
   ui.Image? getArena(String setId) => _arenas[setId];
+  ui.Image? getCarouselArena() => _arenas['carousel'];
+  ui.Image? getTactician(String tacticianId) =>
+      _tacticians[tacticianId] ?? _tacticians['pengu'];
+  ui.Image? getPve(String key) => _pve[key];
+  ui.Image? getOrb(OrbTier tier) => _orbs[tier.name];
 }

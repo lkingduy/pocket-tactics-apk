@@ -139,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                 ),
                                 child: const Text(
-                                  'V2.0 • OFFLINE PIXEL AUTO-BATTLER',
+                                  'V3.0 • CHUẨN TFT MOBILE PIXEL',
                                   style: TextStyle(
                                     color: PixelTheme.gold,
                                     fontSize: 10,
@@ -172,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '${_sets.length} Mùa giải khác biệt • Bot 3 mức độ (Dễ / Khó / Rất Khó)\nChân dung 16-bit • Cảm ứng & Tay cầm RP4 Pro',
+                                '${_sets.length} Mùa gốc (291 Tướng) • Linh Thú • Vòng Đi Chợ\n36+ Đồ & Xẻng Vàng • Lv.10 • Bảng Sát Thương • Tay cầm',
                                 style: const TextStyle(
                                   color: Color(0xFFDCE5F2),
                                   fontSize: 11.5,

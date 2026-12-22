@@ -20,7 +20,7 @@ enum BotDifficulty {
   String get description => switch (this) {
         BotDifficulty.easy => 'Bot đánh thư giãn, ít xoay bài, phù hợp tập đội hình & lên 3★.',
         BotDifficulty.hard => 'Bot giữ lợi tức chuẩn TFT, lên cấp đúng nhịp & ghép tộc/hệ tốt.',
-        BotDifficulty.veryHard => 'Bot meta Thách Đấu: Fast-8/9, ghép đồ chuẩn BIS & xếp bài khắc chế.',
+        BotDifficulty.veryHard => 'Bot meta Thách Đấu: Fast-8/9/10, ghép đồ chuẩn BIS & khắc chế.',
       };
 
   static BotDifficulty fromString(String? value) => switch (value) {
@@ -86,13 +86,15 @@ enum BotStyle { aggro, econ, reroll, flex }
 
 class PlayerState {
   static const int maxBenchSize = 9;
-  static const int maxLevel = 9;
+  static const int maxLevel = 10;
+  static const int maxItemBagSize = 10;
 
   final String id;
   final String name;
   final bool isHuman;
   final String avatarColorHex;
   final BotStyle botStyle;
+  final String tacticianId;
 
   int hp;
   int gold;
@@ -107,13 +109,17 @@ class PlayerState {
   int eliminationOrder; // 0 if alive; higher = survived longer
 
   // Round feedback & seasonal consumables
-  int lastHpDelta; // negative when took damage last round (e.g. -11)
+  int lastHpDelta;
   String? lastRoundResult; // 'W' or 'L'
-  int duplicators; // Set 4 Lucky Lantern / Set 7 Treasure Dragon
-  int removers; // Set 4 Lucky Lantern / Set 7 Treasure Dragon
-  int shopsSinceSpecial; // Guarantees Chosen (Set 4) / Headliner (Set 10)
-  int heartsteelHearts; // Set 10 Heartsteel stack
-  int heartsteelRounds; // Set 10 counter toward 4-round cashout
+  List<String> roundHistory; // stage history entries: 'W','L','P'
+  int duplicators;
+  int removers;
+  int reforgers;
+  int shopsSinceSpecial;
+  int warlordWins; // Set 4 Warlord scaling
+  int astralRolls; // Set 7 Astral shop tracker
+  int heartsteelHearts;
+  int heartsteelRounds;
   bool heartsteelRaisedStakes;
 
   final List<UnitInstance> units;
@@ -128,6 +134,7 @@ class PlayerState {
     required this.isHuman,
     required this.avatarColorHex,
     this.botStyle = BotStyle.flex,
+    this.tacticianId = 'pengu',
     this.hp = 100,
     this.gold = 2,
     this.level = 1,
@@ -141,9 +148,13 @@ class PlayerState {
     this.eliminationOrder = 0,
     this.lastHpDelta = 0,
     this.lastRoundResult,
+    List<String>? roundHistory,
     this.duplicators = 0,
     this.removers = 0,
+    this.reforgers = 0,
     this.shopsSinceSpecial = 0,
+    this.warlordWins = 0,
+    this.astralRolls = 0,
     this.heartsteelHearts = 0,
     this.heartsteelRounds = 0,
     this.heartsteelRaisedStakes = false,
@@ -152,12 +163,22 @@ class PlayerState {
     List<String>? augmentIds,
     List<ShopSlot>? shop,
     this.shopLocked = false,
-  })  : units = units ?? [],
+  })  : roundHistory = roundHistory ?? [],
+        units = units ?? [],
         itemBag = itemBag ?? [],
         augmentIds = augmentIds ?? [],
         shop = shop ?? List.generate(5, (_) => const ShopSlot());
 
-  int get maxTeamSlots => level + bonusMaxUnits;
+  /// Counts Tactician's Crowns owned (in item bag or equipped on any unit).
+  int get tacticianCrowns {
+    int count = itemBag.where((id) => id == 'tacticians_crown').length;
+    for (final u in units) {
+      count += u.itemIds.where((id) => id == 'tacticians_crown').length;
+    }
+    return count;
+  }
+
+  int get maxTeamSlots => level + bonusMaxUnits + tacticianCrowns;
 
   List<UnitInstance> get boardUnits => units.where((u) => u.isOnBoard).toList();
   List<UnitInstance> get benchUnits => units.where((u) => u.isOnBench).toList();
@@ -198,8 +219,8 @@ class PlayerState {
 
   int get streakBonus {
     final s = winStreak > lossStreak ? winStreak : lossStreak;
-    if (s >= 5) return 3;
-    if (s >= 4) return 2;
+    if (s >= 6) return 3;
+    if (s >= 5) return 2;
     if (s >= 2) return 1;
     return 0;
   }
@@ -210,6 +231,7 @@ class PlayerState {
         'isHuman': isHuman,
         'avatarColorHex': avatarColorHex,
         'botStyle': botStyle.name,
+        'tacticianId': tacticianId,
         'hp': hp,
         'gold': gold,
         'level': level,
@@ -223,9 +245,13 @@ class PlayerState {
         'eliminationOrder': eliminationOrder,
         'lastHpDelta': lastHpDelta,
         'lastRoundResult': lastRoundResult,
+        'roundHistory': roundHistory,
         'duplicators': duplicators,
         'removers': removers,
+        'reforgers': reforgers,
         'shopsSinceSpecial': shopsSinceSpecial,
+        'warlordWins': warlordWins,
+        'astralRolls': astralRolls,
         'heartsteelHearts': heartsteelHearts,
         'heartsteelRounds': heartsteelRounds,
         'heartsteelRaisedStakes': heartsteelRaisedStakes,
@@ -245,6 +271,7 @@ class PlayerState {
           (e) => e.name == json['botStyle'],
           orElse: () => BotStyle.flex,
         ),
+        tacticianId: (json['tacticianId'] as String?) ?? 'pengu',
         hp: (json['hp'] as num?)?.toInt() ?? 100,
         gold: (json['gold'] as num?)?.toInt() ?? 0,
         level: (json['level'] as num?)?.toInt() ?? 1,
@@ -258,9 +285,13 @@ class PlayerState {
         eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
         lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
         lastRoundResult: json['lastRoundResult'] as String?,
+        roundHistory: (json['roundHistory'] as List<dynamic>? ?? const []).cast<String>(),
         duplicators: (json['duplicators'] as num?)?.toInt() ?? 0,
         removers: (json['removers'] as num?)?.toInt() ?? 0,
+        reforgers: (json['reforgers'] as num?)?.toInt() ?? 0,
         shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
+        warlordWins: (json['warlordWins'] as num?)?.toInt() ?? 0,
+        astralRolls: (json['astralRolls'] as num?)?.toInt() ?? 0,
         heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
         heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
         heartsteelRaisedStakes:

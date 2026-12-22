@@ -1,31 +1,33 @@
-# Pocket Tactics v2.0 (Offline Pixel Auto-Battler)
+# Pocket Tactics v3.0 (Chuẩn TFT Mobile • 16-bit Pixel Art)
 
-Game cờ nhân phẩm (phong cách TFT) đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu riêng cho màn hình ngang 4.7" và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
+Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile) 100%** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v2.0.0)
-Tải trực tiếp file [`releases/pocket-tactics-v2.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v2.0.0.apk) (phiên bản `v2.0.0`, ~54 MB).
+## Tải file APK mới nhất (v3.0.0)
+Tải trực tiếp file [`releases/pocket-tactics-v3.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.0.0.apk) (phiên bản `v3.0.0`).
 
-> Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của Retroid Pocket 4 Pro không cần đăng nhập → tải về → mở file → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+> Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
 
-## Điểm mới ở bản v2.0
-- **Đồ họa 16-bit Pixel Art nâng cấp toàn diện**:
-  - 5 sân đấu Pixel Art thiết kế riêng theo từng mùa + ảnh bìa Trang chủ 16-bit.
-  - 45 chân dung tướng sắc nét (`FilterQuality.none`) cho thẻ bài Cửa hàng, Hàng chờ và Bảng thông tin.
-  - 18 sprite chibi tách nền sắc nét trên bàn cờ + huy hiệu khung bát giác cho các tướng còn lại.
-  - 46 icon trang bị 16×16 (8 mảnh gốc, 36 đồ ghép, Máy Nhân Bản & Nam Châm Gỡ Đồ).
-  - Animation 60fps: nhún thở, nhảy di chuyển giữa các ô lục giác, giật lùi khi đánh, vệt đạn phép, hạt không khí theo mùa.
-- **Thẻ bài Cửa hàng chuẩn TFT**: Khung kim loại theo giá tiền (1–5g), hiển thị Tộc/Hệ và **cảnh báo vàng `NÂNG 2★!` / `NÂNG 3★!`** khi mua sẽ ghép sao ngay.
-- **Sửa triệt để trừ máu Bot**:
-  - Trừ máu tức thì ngay khi kết thúc giao tranh kèm banner lớn (`CHIẾN THẮNG! LinhKaito -11 HP`) và số **`-X`** đỏ nổi bật trên bảng xếp hạng.
-  - Bổ sung **Bóng Ma (Ghost Board)** khi số người còn sống lẻ và mô phỏng giao tranh PvE cho Bot.
-- **5 Cơ chế Mùa giải khác biệt hoàn toàn**:
-  1. **Mùa 1: Nguyên Bản** — **Vòng Đi Chợ (Carousel)** ở `1-1`, `2-4`, `3-4`, `4-4`.
-  2. **Mùa 4: Định Mệnh** — **Tinh Anh 2★ đảm bảo** (chỉ số thưởng riêng) + **Lồng Đèn May Mắn** rơi Máy Nhân Bản & Nam Châm Gỡ Đồ.
-  3. **Mùa 6: Công Nghệ** — **Cổng Dịch Chuyển Hextech** ở `1-1` + **24 Lõi Công Nghệ** (có **Đổi Lõi miễn phí 1 lần**).
-  4. **Mùa 7: Vùng Đất Rồng** — **Long Thần 2 ô (+3 Tộc)** + **Đền Rồng Kho Báu** (`2-7`, `4-7` cho xoay rương `1g`).
-  5. **Mùa 10: Siêu Sao** — **Siêu Sao (Headliner)** + **3 Ô Sân Khấu phát sáng** (+18%/+36%) + **Nổ Hũ Heartsteel** / Cược Gấp Đôi.
-- **3 Độ khó Bot**: Chọn **Dễ / Khó / Rất Khó** ngay tại màn hình **Chọn Mùa**.
+## Điểm mới ở bản v3.0 (Nâng cấp chuẩn TFT Mobile)
+- **Đúng số lượng tướng gốc TFT ở cả 5 mùa (291 Tướng)**:
+  - **Mùa 1: Nguyên Bản**: 57 tướng, 24 tộc/hệ.
+  - **Mùa 4: Định Mệnh**: 58 tướng, 26 tộc/hệ (Tinh Anh Chosen + Lồng Đèn May Mắn).
+  - **Mùa 6: Công Nghệ**: 58 tướng, 27 tộc/hệ (Cổng Hextech + 24 Lõi Công Nghệ + Khổng Lồ 2 ô).
+  - **Mùa 7: Vùng Đất Rồng**: 58 tướng, 28 tộc/hệ (7 Long Thần 8g/10g chiếm 2 ô, +3 Tộc + Đền Rồng Kho Báu).
+  - **Mùa 10: Siêu Sao**: 60 tướng (gồm 2 Akali K/DA & True Damage), 30 tộc/hệ (Siêu Sao + Ô Sân Khấu + Heartsteel).
+- **100% Chibi Pixel Toàn Thân**: 291/291 tướng đều có full-body chibi RGBA & chân dung pixel sắc nét, thêm sprite pixel riêng cho quái PvE (`Lính`, `Krug`, `Sói`, `Chim Biến Dị`, `Rồng Ngàn Tuổi`) và đơn vị triệu hồi (`Tượng Ngọc`, `Lính Cát`, `Ụ Súng`, `Gấu Máy`, `Ma Sương`, `Rồng Máy`).
+- **6 Linh Thú (Tacticians) chọn trước trận**: *Pengu Hiệp Sĩ, Choncc, Ao Shin, Shisa, Dango, Poro* — tự do chạy trên bàn cờ để **nhặt Hộp Kho Báu (Xám/Xanh/Vàng/Kim Cương)**.
+- **Mất máu Linh Thú chuẩn TFT**: Đúng công thức Stage + Số tướng sống sót, hiệu ứng **tia năng lượng bay theo đường cong** từ tướng thắng sang Linh Thú thua và trừ máu theo từng nhịp + hiệu ứng bị loại.
+- **Vòng Đi Chợ xoay tròn tương tác cho TẤT CẢ các mùa** (`1-1`, `2-4`, `3-4`, `4-4`, `5-4`, `6-4`): 9 tướng kèm đồ xoay vòng, 8 Linh Thú trong lồng thả theo thứ tự **máu thấp ra trước**, tự điều khiển Linh Thú chạy vào lấy đồ!
+- **36/36 nội tại Trang bị + Xẻng Vàng**: *Cuồng Đao Guinsoo, Quyền Năng Khổng Lồ (25 stack hóa to), Dao Điện Statikk, Cuồng Cung Runaan, Áo Choàng Bóng Tối (tàng hình rũ mục tiêu), Huyết Kiếm, Sterak, Lời Thề, Áo Choàng Lửa, Nỏ Sét, Giáp Gai, Vuốt Rồng, Thú Tượng, Chuộc Tội, Thủy Ngân, Găng Đạo Tặc (rút 2 đồ ngẫu nhiên), Vương Miện Chiến Thuật (+1 ô), 8 Ấn Tộc/Hệ theo mùa & Búa Rèn (Reforger)*.
+- **Hệ thống Chiến đấu & Khống chế đầy đủ**: 16 kiểu kỹ năng, CC (`Choáng`, `Hất tung`, `Đóng băng`, `Làm chậm`, `Khiêu khích`, `Giảm Giáp/KP`, `Vết thương sâu`, `Thiêu đốt`), VFX pixel đa tầng (laser, thiên thạch, sét chuỗi, xoay kiếm, băng tinh, nứt đất, cột vàng nâng sao 2★/3★).
+- **UI/UX chuẩn TFT Mobile**:
+  - **Cấp độ tối đa Lv.10** + **Bảng tỉ lệ % ra tướng** ngay trên 5 thẻ Shop.
+  - **Thanh Stage Tracker** (`1-1`..`1-4`, `X-1`..`X-7`) hiển thị Thắng/Thua/Đi Chợ/Quái.
+  - **5 cục vàng lợi tức** phát sáng 2 bên sân đấu + **Kệ Đồ bên trái** hỗ trợ kéo-thả kèm **Preview món ghép ngay trên đầu tướng**.
+  - **Kéo-thả tướng** mượt giữa Bàn cờ ↔ Hàng chờ, kéo xuống Shop để **Bán tướng ngay**.
+  - **Tab Bảng Sát Thương** (Vật lý cam / Phép xanh dương / Chuẩn trắng) chuyển nhanh với bảng Xếp Hạng.
+  - Mặc định tự bấm `CHIẾN!` (có tùy chọn bật hẹn giờ 30s trong Menu Tạm dừng).
 
 ## Điều khiển trên Retroid Pocket 4 Pro
-- **Cảm ứng**: Kéo-thả hoặc chạm chọn tướng trên bàn cờ, hàng chờ, shop, túi đồ.
-- **Tay cầm vật lý**: `D-Pad` di chuyển • `A` chọn/đặt/mua • `B` hủy • `X` đổi shop/rương/lõi • `Y` xem chi tiết/bán/nhân bản • `L1` mua XP • `R1` chuyển khu vực / tua tốc `1x/2x` • `Select` vào trận ngay • `Start` tạm dừng & bảng ghép đồ.
+- **Cảm ứng**: Kéo-thả hoặc chạm chọn tướng/trang bị, chạm sàn trống để điều khiển Linh Thú nhặt Hộp Kho Báu hoặc chạy Đi Chợ.
+- **Tay cầm vật lý**: `D-Pad` di chuyển (và lái Linh Thú khi Đi Chợ) • `A` chọn/đặt/mua • `B` hủy • `X` đổi shop/rương/lõi • `Y` xem chi tiết/bán/nhân bản/gỡ đồ/rèn lại • `L1` mua XP • `R1` chuyển khu vực / tua tốc `1x/2x` • `Select` vào trận ngay • `Start` tạm dừng.

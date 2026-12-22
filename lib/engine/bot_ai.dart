@@ -20,25 +20,25 @@ class BotAI {
     if (!bot.alive) return;
     final diff = match.difficulty;
 
-    // 1. Leveling & Econ curve tailored to Difficulty!
+    // 1. Leveling & Econ curve tailored to Difficulty (up to Level 10!).
     final (targetLevel, goldReserve, maxRolls) = switch (diff) {
       BotDifficulty.easy => (
-          (match.stage + 1).clamp(2, 6),
+          (match.stage + 1).clamp(2, 7),
           0,
           1,
         ),
       BotDifficulty.hard => (
           switch (bot.botStyle) {
-            BotStyle.aggro => (match.stage + 3).clamp(3, 8),
-            BotStyle.econ => (match.stage + 2).clamp(3, 8),
-            BotStyle.reroll => (match.stage + 2).clamp(3, 7),
-            BotStyle.flex => (match.stage + 2).clamp(3, 8),
+            BotStyle.aggro => (match.stage + 3).clamp(3, 9),
+            BotStyle.econ => (match.stage + 2).clamp(3, 9),
+            BotStyle.reroll => (match.stage + 2).clamp(3, 8),
+            BotStyle.flex => (match.stage + 2).clamp(3, 9),
           },
           bot.botStyle == BotStyle.econ ? 30 : 18,
           bot.botStyle == BotStyle.reroll ? 3 : 2,
         ),
       BotDifficulty.veryHard => (
-          (match.stage + 3).clamp(4, 9),
+          (match.stage + 3).clamp(4, 10),
           match.stage >= 4 ? 10 : 28,
           bot.hp < 40 ? 6 : 4,
         ),

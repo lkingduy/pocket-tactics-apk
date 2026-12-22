@@ -1,0 +1,248 @@
+import 'dart:math' as math;
+import '../data/items_data.dart';
+import '../models/carousel_state.dart';
+import '../models/player_state.dart';
+import '../models/set_definition.dart';
+
+class CarouselEngine {
+  static const double ringRadius = 0.24;
+  static const double outerBarrierRadius = 0.42;
+  static const double rotationSpeed = 0.56; // rad/s
+  static const double moveSpeed = 0.36; // normalized units / s
+  static const double pickupRadius = 0.068;
+
+  final CarouselState state;
+  final SetDefinition set;
+  final math.Random _rng;
+  final void Function(CarouselActor actor, CarouselSlot slot)? onPick;
+
+  CarouselEngine({
+    required this.state,
+    required this.set,
+    math.Random? rng,
+    this.onPick,
+  }) : _rng = rng ?? math.Random();
+
+  factory CarouselEngine.create({
+    required int stage,
+    required int round,
+    required SetDefinition set,
+    required List<PlayerState> players,
+    required math.Random rng,
+    void Function(CarouselActor actor, CarouselSlot slot)? onPick,
+  }) {
+    // 1. Build 9-slot authentic TFT Carousel pool
+    final List<ChampionDefinition> champPool;
+    final List<String> itemPool;
+    if (stage == 1) {
+      champPool = set.champions.where((c) => c.shopTier == 1).toList();
+      itemPool = List<String>.from(ItemsData.standardComponentIds);
+    } else if (stage == 2) {
+      champPool = set.champions
+          .where((c) => c.shopTier >= 1 && c.shopTier <= 3)
+          .toList();
+      itemPool = [
+        ...ItemsData.standardComponentIds,
+        if (rng.nextDouble() < 0.45) 'spatula',
+      ];
+    } else if (stage == 3) {
+      champPool = set.champions
+          .where((c) => c.shopTier >= 2 && c.shopTier <= 4)
+          .toList();
+      itemPool = [
+        ...ItemsData.standardComponentIds,
+        if (rng.nextDouble() < 0.55) 'spatula',
+      ];
+    } else {
+      champPool = set.champions
+          .where((c) => c.shopTier >= 3 && c.shopTier <= 5)
+          .toList();
+      itemPool = [
+        ...ItemsData.combinedItems.map((e) => e.id),
+        'spatula',
+        'tacticians_crown',
+      ];
+    }
+    champPool.shuffle(rng);
+    itemPool.shuffle(rng);
+
+    final slots = List<CarouselSlot>.generate(9, (i) {
+      final champ = champPool[i % champPool.length];
+      final item = itemPool[i % itemPool.length];
+      return CarouselSlot(
+        index: i,
+        championId: champ.id,
+        itemId: item,
+        baseAngle: i * (2 * math.pi / 9),
+      );
+    });
+
+    // 2. Sort alive players lowest HP first for authentic TFT barrier release order!
+    final alive = players.where((p) => p.alive).toList()
+      ..sort((a, b) {
+        final cmp = a.hp.compareTo(b.hp);
+        if (cmp != 0) return cmp;
+        return a.isHuman ? -1 : 1;
+      });
+
+    final actors = <CarouselActor>[];
+    for (int i = 0; i < alive.length; i++) {
+      final p = alive[i];
+      final homeAngle = i * (2 * math.pi / alive.length) - math.pi / 2;
+      final hx = 0.5 + math.cos(homeAngle) * outerBarrierRadius;
+      final hy = 0.5 + math.sin(homeAngle) * outerBarrierRadius * 0.90;
+      // Stage 1-1: all 8 release together! Stage 2-4+: pairs every 2.8s lowest HP first.
+      final releaseAt = stage == 1 ? 1.0 : 1.0 + (i ~/ 2) * 2.8;
+      actors.add(CarouselActor(
+        playerId: p.id,
+        name: p.name,
+        tacticianId: p.tacticianId,
+        hp: p.hp,
+        hpRank: i,
+        isHuman: p.isHuman,
+        homeAngle: homeAngle,
+        releaseAt: releaseAt,
+        x: hx,
+        y: hy,
+      ));
+    }
+
+    return CarouselEngine(
+      state: CarouselState(
+        stage: stage,
+        round: round,
+        slots: slots,
+        actors: actors,
+      ),
+      set: set,
+      rng: rng,
+      onPick: onPick,
+    );
+  }
+
+  void setHumanTarget(double nx, double ny) {
+    final h = state.humanActor;
+    if (h == null || h.hasPicked || !h.released) return;
+    h.targetX = nx.clamp(0.10, 0.90);
+    h.targetY = ny.clamp(0.10, 0.90);
+    if ((h.targetX - h.x).abs() > 0.004) {
+      h.facingRight = h.targetX >= h.x;
+    }
+  }
+
+  void steerHumanByVector(double dx, double dy, double dt) {
+    final h = state.humanActor;
+    if (h == null || h.hasPicked || !h.released) return;
+    setHumanTarget(h.x + dx * 0.14, h.y + dy * 0.14);
+  }
+
+  /// Direct click-to-pick fallback on a slot (if human is released).
+  void targetSlotForHuman(int slotIndex) {
+    final h = state.humanActor;
+    if (h == null || h.hasPicked || !h.released) return;
+    final slot = state.slots.where((s) => s.index == slotIndex && !s.isTaken).firstOrNull;
+    if (slot == null) return;
+    final (sx, sy) = slot.positionAt(state.rotationAngle, radius: ringRadius);
+    setHumanTarget(sx, sy);
+  }
+
+  void tick(double dt) {
+    if (state.finished) return;
+    state.elapsed += dt;
+    state.rotationAngle = (state.rotationAngle + rotationSpeed * dt) % (2 * math.pi);
+
+    for (final a in state.actors) {
+      if (!a.released && state.elapsed >= a.releaseAt) {
+        a.released = true;
+      }
+      if (!a.released || a.hasPicked) continue;
+
+      if (!a.isHuman) {
+        final targetSlot = _pickBestBotSlot(a);
+        if (targetSlot != null) {
+          final (sx, sy) = targetSlot.positionAt(state.rotationAngle, radius: ringRadius);
+          a.targetX = sx;
+          a.targetY = sy;
+        }
+      }
+
+      final dx = a.targetX - a.x;
+      final dy = a.targetY - a.y;
+      final dist = math.sqrt(dx * dx + dy * dy);
+      if (dist > 0.004) {
+        final step = math.min(dist, moveSpeed * dt);
+        a.x += (dx / dist) * step;
+        a.y += (dy / dist) * step;
+        a.facingRight = dx >= 0;
+        a.walkCycle += dt * 10.0;
+      }
+
+      // Check collision with any untaken rotating slot
+      for (final slot in state.slots) {
+        if (slot.isTaken) continue;
+        final (sx, sy) = slot.positionAt(state.rotationAngle, radius: ringRadius);
+        final d = math.sqrt((sx - a.x) * (sx - a.x) + (sy - a.y) * (sy - a.y));
+        if (d <= pickupRadius) {
+          _assignPick(a, slot);
+          break;
+        }
+      }
+    }
+
+    // Finish cleanly once human picked (short delay) OR everyone picked OR timeout
+    final humanPicked = state.humanActor?.hasPicked ?? true;
+    final allPicked = state.actors.every((a) => a.hasPicked);
+    if (allPicked || state.elapsed >= CarouselState.maxDuration) {
+      forceFinish();
+    } else if (humanPicked) {
+      state.postHumanTimer += dt;
+      if (state.postHumanTimer >= 1.2) {
+        forceFinish();
+      }
+    }
+  }
+
+  CarouselSlot? _pickBestBotSlot(CarouselActor actor) {
+    final open = state.slots.where((s) => !s.isTaken).toList();
+    if (open.isEmpty) return null;
+    CarouselSlot best = open.first;
+    double bestScore = -1e9;
+    for (final s in open) {
+      final (sx, sy) = s.positionAt(state.rotationAngle, radius: ringRadius);
+      final dist = math.sqrt((sx - actor.x) * (sx - actor.x) + (sy - actor.y) * (sy - actor.y));
+      final champCost = set.getChampion(s.championId)?.cost ?? 1;
+      final itemBonus = s.itemId == 'tacticians_crown'
+          ? 20.0
+          : s.itemId == 'spatula'
+              ? 12.0
+              : (ItemsData.byId(s.itemId)?.isComponent == false ? 10.0 : 0.0);
+      final score = champCost * 2.5 + itemBonus - dist * 18.0;
+      if (score > bestScore) {
+        bestScore = score;
+        best = s;
+      }
+    }
+    return best;
+  }
+
+  void _assignPick(CarouselActor actor, CarouselSlot slot) {
+    slot.takenByPlayerId = actor.playerId;
+    actor.pickedSlotIndex = slot.index;
+    actor.pickedChampionId = slot.championId;
+    actor.pickedItemId = slot.itemId;
+    onPick?.call(actor, slot);
+  }
+
+  /// Auto-assigns remaining unpicked actors to untaken slots and marks finished.
+  void forceFinish() {
+    if (state.finished) return;
+    final remainingSlots = state.slots.where((s) => !s.isTaken).toList()..shuffle(_rng);
+    int idx = 0;
+    for (final a in state.actors) {
+      if (!a.hasPicked && idx < remainingSlots.length) {
+        _assignPick(a, remainingSlots[idx++]);
+      }
+    }
+    state.finished = true;
+  }
+}

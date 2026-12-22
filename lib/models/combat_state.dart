@@ -9,12 +9,17 @@ class CombatUnit {
   final int starLevel;
   final bool isChosen;
   final bool isPvE;
+  final bool isSummon;
+  final String? pveSpriteKey;
+  final int cost;
+  final List<String> traits;
   final String spriteArchetype;
   final Color primaryColor;
   final Color secondaryColor;
   final Color accentColor;
   final AbilityDefinition ability;
   final List<String> itemIds;
+  final List<String> thiefTempItems;
 
   // Grid & smooth visual position
   int row;
@@ -28,6 +33,7 @@ class CombatUnit {
   double shield;
   double ad;
   double ap; // 100 base = 1.0x multiplier
+  double baseAttackSpeed;
   double attackSpeed;
   int range;
   double armor;
@@ -36,6 +42,7 @@ class CombatUnit {
   double maxMana;
   double lifesteal;
   double critChance;
+  double critDamage; // 1.40 base (TFT 140%)
   double manaPerSec;
   double damageAmp;
   double damageReduction;
@@ -46,10 +53,101 @@ class CombatUnit {
   bool hasSpellCrit;
   bool hasRevive;
   bool reviveUsed;
+  bool hasGuinsoo;
+  bool hasTitans;
+  bool hasArchangels;
+  bool hasShojin;
+  bool hasBlueBuff;
+  bool hasNashors;
+  bool hasStatikk;
+  bool hasRunaans;
+  bool hasLastWhisper;
+  bool hasGunblade;
+  bool hasBloodthirster;
+  bool hasSteraks;
+  bool hasEdgeOfNight;
+  bool hasProtectorsVow;
+  bool hasCrownguard;
+  bool hasSunfire;
+  bool hasIonicSpark;
+  bool hasEvenshroud;
+  bool hasBramble;
+  bool hasDragonsClaw;
+  bool hasGargoyle;
+  bool hasRedemption;
+  bool hasQuicksilver;
+  bool hasSteadfast;
+  bool hasGuardbreaker;
+
+  // Item stack counters & timers
+  int guinsooStacks;
+  int titanStacks;
+  double archangelTimer;
+  int attackCount;
+  double sunfireTimer;
+  double redemptionTimer;
+  double dclawTimer;
+  double brambleCd;
+  double qssTickTimer;
+  bool edgeOfNightTriggered;
+  bool btShieldTriggered;
+  bool sterakTriggered;
+  bool vowTriggered;
+  bool crownguardTriggered;
+  double crownguardTimer;
+  double nashorTimer;
+  double guardbreakerTimer;
+  double modelScale;
+  double bonusArmorTemp;
+  double bonusMrTemp;
+
+  // Status / CC timers
+  double stunTimer;
+  double knockupTimer;
+  double knockupHeight;
+  double freezeTimer;
+  double chillTimer;
+  String? tauntTargetId;
+  double tauntTimer;
+  double untargetableTimer;
+  double sunderTimer;
+  double shredTimer;
+  double woundTimer;
   double burnTimer;
   double burnTickAcc;
+  double asBuffTimer;
+  double asBuffAmount;
+  double ccImmuneTimer;
+  double spinTimer;
+  double spinTickAcc;
 
-  // State timers
+  // Trait combat fields
+  int castCount;
+  double elderwoodTimer;
+  int elderwoodStacks;
+  bool chemtechTriggered;
+  double chemtechHoTTimer;
+  double challengerBuffTimer;
+  double rangerTimer;
+  bool rangerSurgeActive;
+  double rangerSurgeTimer;
+  int demonManaBurnChance;
+  int glacialFreezeChance;
+  double trueDamageRatio;
+  int pentakillTakedowns;
+  double jadeHealTimer;
+  bool isMageDoubleCast;
+  bool spiritBuffSent;
+  bool krugEnraged;
+
+  // Damage meter stats
+  double physDamageDealt;
+  double magicDamageDealt;
+  double trueDamageDealt;
+  double damageBlocked;
+  double healingDone;
+
+  // State timers & animation
   double attackCooldown;
   double moveCooldown;
   double hitFlash;
@@ -63,6 +161,8 @@ class CombatUnit {
   bool jumped;
   bool alive;
   String? targetId;
+  double lastDeathRow;
+  double lastDeathCol;
 
   CombatUnit({
     required this.uid,
@@ -72,12 +172,17 @@ class CombatUnit {
     required this.starLevel,
     required this.isChosen,
     this.isPvE = false,
+    this.isSummon = false,
+    this.pveSpriteKey,
+    this.cost = 1,
+    List<String>? traits,
     required this.spriteArchetype,
     required this.primaryColor,
     required this.secondaryColor,
     required this.accentColor,
     required this.ability,
     required this.itemIds,
+    List<String>? thiefTempItems,
     required this.row,
     required this.col,
     required this.maxHp,
@@ -92,6 +197,7 @@ class CombatUnit {
     this.shield = 0,
     this.lifesteal = 0,
     this.critChance = 0.25,
+    this.critDamage = 1.40,
     this.manaPerSec = 0,
     this.damageAmp = 0,
     this.damageReduction = 0,
@@ -100,8 +206,91 @@ class CombatUnit {
     this.hasSpellCrit = false,
     this.hasRevive = false,
     this.reviveUsed = false,
+    this.hasGuinsoo = false,
+    this.hasTitans = false,
+    this.hasArchangels = false,
+    this.hasShojin = false,
+    this.hasBlueBuff = false,
+    this.hasNashors = false,
+    this.hasStatikk = false,
+    this.hasRunaans = false,
+    this.hasLastWhisper = false,
+    this.hasGunblade = false,
+    this.hasBloodthirster = false,
+    this.hasSteraks = false,
+    this.hasEdgeOfNight = false,
+    this.hasProtectorsVow = false,
+    this.hasCrownguard = false,
+    this.hasSunfire = false,
+    this.hasIonicSpark = false,
+    this.hasEvenshroud = false,
+    this.hasBramble = false,
+    this.hasDragonsClaw = false,
+    this.hasGargoyle = false,
+    this.hasRedemption = false,
+    this.hasQuicksilver = false,
+    this.hasSteadfast = false,
+    this.hasGuardbreaker = false,
+    this.guinsooStacks = 0,
+    this.titanStacks = 0,
+    this.archangelTimer = 0,
+    this.attackCount = 0,
+    this.sunfireTimer = 0.8,
+    this.redemptionTimer = 2.5,
+    this.dclawTimer = 2.0,
+    this.brambleCd = 0,
+    this.qssTickTimer = 2.0,
+    this.edgeOfNightTriggered = false,
+    this.btShieldTriggered = false,
+    this.sterakTriggered = false,
+    this.vowTriggered = false,
+    this.crownguardTriggered = false,
+    this.crownguardTimer = 8.0,
+    this.nashorTimer = 0,
+    this.guardbreakerTimer = 0,
+    this.modelScale = 1.0,
+    this.bonusArmorTemp = 0,
+    this.bonusMrTemp = 0,
+    this.stunTimer = 0,
+    this.knockupTimer = 0,
+    this.knockupHeight = 0,
+    this.freezeTimer = 0,
+    this.chillTimer = 0,
+    this.tauntTargetId,
+    this.tauntTimer = 0,
+    this.untargetableTimer = 0,
+    this.sunderTimer = 0,
+    this.shredTimer = 0,
+    this.woundTimer = 0,
     this.burnTimer = 0,
     this.burnTickAcc = 0,
+    this.asBuffTimer = 0,
+    this.asBuffAmount = 0,
+    this.ccImmuneTimer = 0,
+    this.spinTimer = 0,
+    this.spinTickAcc = 0,
+    this.castCount = 0,
+    this.elderwoodTimer = 2.0,
+    this.elderwoodStacks = 0,
+    this.chemtechTriggered = false,
+    this.chemtechHoTTimer = 0,
+    this.challengerBuffTimer = 0,
+    this.rangerTimer = 3.0,
+    this.rangerSurgeActive = false,
+    this.rangerSurgeTimer = 0,
+    this.demonManaBurnChance = 0,
+    this.glacialFreezeChance = 0,
+    this.trueDamageRatio = 0,
+    this.pentakillTakedowns = 0,
+    this.jadeHealTimer = 2.0,
+    this.isMageDoubleCast = false,
+    this.spiritBuffSent = false,
+    this.krugEnraged = false,
+    this.physDamageDealt = 0,
+    this.magicDamageDealt = 0,
+    this.trueDamageDealt = 0,
+    this.damageBlocked = 0,
+    this.healingDone = 0,
     this.attackCooldown = 0.2,
     this.moveCooldown = 0.0,
     this.hitFlash = 0,
@@ -115,9 +304,55 @@ class CombatUnit {
     this.jumped = false,
     this.alive = true,
     this.targetId,
-  })  : hp = maxHp,
+  })  : traits = traits ?? const [],
+        thiefTempItems = thiefTempItems ?? [],
+        baseAttackSpeed = attackSpeed,
+        hp = maxHp,
         visualRow = row.toDouble(),
-        visualCol = col.toDouble();
+        visualCol = col.toDouble(),
+        lastDeathRow = row.toDouble(),
+        lastDeathCol = col.toDouble();
+
+  bool get isStunned => stunTimer > 0 || knockupTimer > 0 || freezeTimer > 0;
+  bool get isUntargetable => untargetableTimer > 0;
+  double get totalDamageDealt => physDamageDealt + magicDamageDealt + trueDamageDealt;
+  double get effectiveAttackSpeed {
+    double asMult = 1.0 + guinsooStacks * 0.05;
+    if (nashorTimer > 0) asMult += 0.40;
+    if (asBuffTimer > 0) asMult += asBuffAmount;
+    if (challengerBuffTimer > 0) asMult += 0.55;
+    if (rangerSurgeActive) asMult += 0.65;
+    if (chillTimer > 0) asMult *= 0.70;
+    return (baseAttackSpeed * asMult).clamp(0.35, 5.0);
+  }
+}
+
+class DamageMeterEntry {
+  final String unitId;
+  final String championId;
+  final String name;
+  final int team;
+  final int starLevel;
+  final double physDamage;
+  final double magicDamage;
+  final double trueDamage;
+  final double blocked;
+  final double healed;
+
+  const DamageMeterEntry({
+    required this.unitId,
+    required this.championId,
+    required this.name,
+    required this.team,
+    required this.starLevel,
+    required this.physDamage,
+    required this.magicDamage,
+    required this.trueDamage,
+    required this.blocked,
+    required this.healed,
+  });
+
+  double get totalDamage => physDamage + magicDamage + trueDamage;
 }
 
 class Projectile {
@@ -146,12 +381,32 @@ class Projectile {
   });
 }
 
-enum VfxType { ring, burst, heal, shield }
+enum VfxType {
+  ring,
+  burst,
+  heal,
+  shield,
+  spinSlash,
+  laserBeam,
+  meteor,
+  lightningArc,
+  iceNova,
+  knockupCrack,
+  dashTrail,
+  starMerge,
+  orbPop,
+  eliminationBoom,
+  goldSpark,
+}
 
 class VisualEffect {
   final VfxType type;
   final double row;
   final double col;
+  final double? fromRow;
+  final double? fromCol;
+  final double? toRow;
+  final double? toCol;
   final double radiusHex;
   final Color color;
   double age;
@@ -161,6 +416,10 @@ class VisualEffect {
     required this.type,
     required this.row,
     required this.col,
+    this.fromRow,
+    this.fromCol,
+    this.toRow,
+    this.toCol,
     required this.radiusHex,
     required this.color,
     this.age = 0,
