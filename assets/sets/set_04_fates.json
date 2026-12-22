@@ -1,0 +1,908 @@
+{
+  "id": "set_04_fates",
+  "seasonNumber": 4,
+  "name": "Mùa 4: Định Mệnh",
+  "subtitle": "Cơ chế Tinh Anh (Chosen) kinh điển",
+  "description": "Các tướng Tinh Anh xuất hiện sẵn ở cấp 2★ trong cửa hàng, cộng thêm +1 mốc Tộc/Hệ và chỉ số vượt trội.",
+  "mechanic": "chosen",
+  "mechanicDescription": "Tướng Tinh Anh (viền vàng sáng) xuất hiện 2★ ngay trong shop và tính +2 vào 1 Tộc/Hệ!",
+  "themePrimary": "#F43F5E",
+  "themeSecondary": "#3B0764",
+  "boardTileA": "#2C1D2E",
+  "boardTileB": "#221626",
+  "boardBorder": "#9D174D",
+  "traits": [
+    {
+      "id": "spirit",
+      "name": "Linh Hồn",
+      "description": "Tăng Tốc đánh và Mana/s cho toàn đội.",
+      "color": "#F472B6",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+22% TĐ",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.22
+          }
+        },
+        {
+          "count": 4,
+          "label": "+50% TĐ, +3 Mana/s",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.5,
+            "manaPerSec": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "elderwood",
+      "name": "Thần Rừng",
+      "description": "Tăng Máu, Giáp và Kháng phép theo thời gian.",
+      "color": "#10B981",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+200 Máu, +18 Giáp/KP",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 200,
+            "armor": 18,
+            "mr": 18
+          }
+        },
+        {
+          "count": 4,
+          "label": "+420 Máu, +38 Giáp/KP",
+          "tier": "gold",
+          "bonus": {
+            "hp": 420,
+            "armor": 38,
+            "mr": 38
+          }
+        },
+        {
+          "count": 6,
+          "label": "+720 Máu, +65 Giáp/KP, +20 SMPT",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 720,
+            "armor": 65,
+            "mr": 65,
+            "ap": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "warlord",
+      "name": "Chiến Tướng",
+      "description": "Tăng Máu và SMPT mạnh mẽ.",
+      "color": "#DC2626",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+220 Máu, +18 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220,
+            "ap": 18
+          }
+        },
+        {
+          "count": 4,
+          "label": "+460 Máu, +42 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "hp": 460,
+            "ap": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "enlightened",
+      "name": "Khai Sáng",
+      "description": "Tăng mạnh hồi Mana mỗi giây.",
+      "color": "#FBBF24",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+3 Mana/s",
+          "tier": "bronze",
+          "bonus": {
+            "manaPerSec": 3
+          }
+        },
+        {
+          "count": 4,
+          "label": "+7 Mana/s, +20 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "manaPerSec": 7,
+            "ap": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "vanguard",
+      "name": "Tiên Phong",
+      "description": "Tăng Giáp cực lớn cho hàng trước.",
+      "color": "#94A3B8",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+30 Giáp",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 30
+          }
+        },
+        {
+          "count": 4,
+          "label": "+70 Giáp, +12% Giảm ST",
+          "tier": "gold",
+          "bonus": {
+            "armor": 70,
+            "damageReduction": 0.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Pháp Sư",
+      "description": "Tăng Sức mạnh phép thuật và khuếch đại ST.",
+      "color": "#6366F1",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+25 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 25
+          }
+        },
+        {
+          "count": 4,
+          "label": "+60 SMPT, +15% ST",
+          "tier": "gold",
+          "bonus": {
+            "ap": 60,
+            "damageAmp": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Thiện Xạ",
+      "description": "Tăng Tốc đánh và SMCK.",
+      "color": "#F97316",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+18 SMCK, +18% TĐ",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 18,
+            "attackSpeed": 0.18
+          }
+        },
+        {
+          "count": 4,
+          "label": "+40 SMCK, +40% TĐ",
+          "tier": "gold",
+          "bonus": {
+            "ad": 40,
+            "attackSpeed": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "name": "Sát Thủ",
+      "description": "Tăng Chí mạng và SMCK khi nhảy hàng sau.",
+      "color": "#EC4899",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+25% CM, +18 SMCK",
+          "tier": "bronze",
+          "bonus": {
+            "critChance": 0.25,
+            "ad": 18
+          }
+        },
+        {
+          "count": 4,
+          "label": "+55% CM, +40 SMCK",
+          "tier": "gold",
+          "bonus": {
+            "critChance": 0.55,
+            "ad": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "adept",
+      "name": "Đại Sư",
+      "description": "Giảm ST nhận vào và tăng Khiên đầu trận.",
+      "color": "#38BDF8",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+180 Khiên, Giảm 10% ST",
+          "tier": "bronze",
+          "bonus": {
+            "shield": 180,
+            "damageReduction": 0.1
+          }
+        },
+        {
+          "count": 4,
+          "label": "+400 Khiên, Giảm 22% ST",
+          "tier": "gold",
+          "bonus": {
+            "shield": 400,
+            "damageReduction": 0.22
+          }
+        }
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "id": "s4_garen",
+      "name": "Garen",
+      "cost": 1,
+      "traits": [
+        "warlord",
+        "vanguard"
+      ],
+      "hp": 670,
+      "ad": 48,
+      "attackSpeed": 0.64,
+      "range": 1,
+      "armor": 38,
+      "mr": 30,
+      "startMana": 30,
+      "maxMana": 85,
+      "spriteArchetype": "knight",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#FBBF24",
+      "accentColor": "#FEF3C7",
+      "ability": {
+        "name": "Phán Quyết",
+        "type": "aoeBlast",
+        "description": "Xoay kiếm gây ST quanh mình",
+        "power": 165,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_maokai",
+      "name": "Maokai",
+      "cost": 1,
+      "traits": [
+        "elderwood",
+        "vanguard"
+      ],
+      "hp": 700,
+      "ad": 46,
+      "attackSpeed": 0.6,
+      "range": 1,
+      "armor": 38,
+      "mr": 34,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "tank",
+      "primaryColor": "#15803D",
+      "secondaryColor": "#451A03",
+      "accentColor": "#86EFAC",
+      "ability": {
+        "name": "Nện Đát",
+        "type": "shieldBuff",
+        "description": "Tạo khiên gỗ tự bảo vệ",
+        "power": 240,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_nidalee",
+      "name": "Nidalee",
+      "cost": 1,
+      "traits": [
+        "warlord",
+        "sharpshooter"
+      ],
+      "hp": 520,
+      "ad": 52,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 10,
+      "maxMana": 65,
+      "spriteArchetype": "archer",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#7C2D12",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Phóng Lao",
+        "type": "lineShot",
+        "description": "Ném lao xuyên cực đau",
+        "power": 200,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_fiora",
+      "name": "Fiora",
+      "cost": 1,
+      "traits": [
+        "enlightened",
+        "adept"
+      ],
+      "hp": 600,
+      "ad": 52,
+      "attackSpeed": 0.78,
+      "range": 1,
+      "armor": 30,
+      "mr": 28,
+      "startMana": 15,
+      "maxMana": 65,
+      "spriteArchetype": "knight",
+      "primaryColor": "#F8FAFC",
+      "secondaryColor": "#B45309",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Phản Đòn",
+        "type": "shieldBuff",
+        "description": "Tạo khiên và đâm trả",
+        "power": 210,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_diana",
+      "name": "Diana",
+      "cost": 1,
+      "traits": [
+        "spirit",
+        "assassin"
+      ],
+      "hp": 570,
+      "ad": 54,
+      "attackSpeed": 0.8,
+      "range": 1,
+      "armor": 26,
+      "mr": 26,
+      "startMana": 15,
+      "maxMana": 65,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#4A044E",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Thác Bạc",
+        "type": "shieldBuff",
+        "description": "Tạo khiên và gây ST",
+        "power": 220,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_teemo",
+      "name": "Teemo",
+      "cost": 2,
+      "traits": [
+        "spirit",
+        "sharpshooter"
+      ],
+      "hp": 580,
+      "ad": 54,
+      "attackSpeed": 0.82,
+      "range": 4,
+      "armor": 22,
+      "mr": 22,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "archer",
+      "primaryColor": "#F472B6",
+      "secondaryColor": "#365314",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Phi Tiêu Độc",
+        "type": "aoeBlast",
+        "description": "Bắn mây độc diện rộng",
+        "power": 210,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_lulu",
+      "name": "Lulu",
+      "cost": 2,
+      "traits": [
+        "elderwood",
+        "mage"
+      ],
+      "hp": 600,
+      "ad": 46,
+      "attackSpeed": 0.7,
+      "range": 3,
+      "armor": 25,
+      "mr": 28,
+      "startMana": 30,
+      "maxMana": 80,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#7E22CE",
+      "accentColor": "#FEF08A",
+      "ability": {
+        "name": "Khổng Lồ Hóa",
+        "type": "healTeam",
+        "description": "Hồi máu & bảo vệ đồng minh",
+        "power": 210,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_hecarim",
+      "name": "Hecarim",
+      "cost": 2,
+      "traits": [
+        "elderwood",
+        "vanguard"
+      ],
+      "hp": 820,
+      "ad": 52,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 44,
+      "mr": 38,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "tank",
+      "primaryColor": "#059669",
+      "secondaryColor": "#064E3B",
+      "accentColor": "#34D399",
+      "ability": {
+        "name": "Nhiếp Hồn",
+        "type": "aoeBlast",
+        "description": "Hút sinh lực quanh mình",
+        "power": 210,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_janna",
+      "name": "Janna",
+      "cost": 2,
+      "traits": [
+        "enlightened",
+        "mage"
+      ],
+      "hp": 570,
+      "ad": 46,
+      "attackSpeed": 0.74,
+      "range": 4,
+      "armor": 24,
+      "mr": 28,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#FDE047",
+      "secondaryColor": "#E0F2FE",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Gió Tây",
+        "type": "healTeam",
+        "description": "Hồi máu và buff khiên nhóm",
+        "power": 220,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_pyke",
+      "name": "Pyke",
+      "cost": 2,
+      "traits": [
+        "warlord",
+        "assassin"
+      ],
+      "hp": 630,
+      "ad": 64,
+      "attackSpeed": 0.84,
+      "range": 1,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#991B1B",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#22D3EE",
+      "ability": {
+        "name": "Dòng Nước Ma Quái",
+        "type": "assassinStrike",
+        "description": "Lướt ra sau chém mục tiêu",
+        "power": 240,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_ahri",
+      "name": "Ahri",
+      "cost": 3,
+      "traits": [
+        "spirit",
+        "mage"
+      ],
+      "hp": 660,
+      "ad": 52,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 26,
+      "mr": 28,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "idol",
+      "primaryColor": "#F472B6",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#C084FC",
+      "ability": {
+        "name": "Quả Cầu Linh Hồn",
+        "type": "aoeBlast",
+        "description": "Nổ quả cầu phép khổng lồ",
+        "power": 310,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_katarina",
+      "name": "Katarina",
+      "cost": 3,
+      "traits": [
+        "warlord",
+        "assassin"
+      ],
+      "hp": 700,
+      "ad": 66,
+      "attackSpeed": 0.86,
+      "range": 1,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 30,
+      "maxMana": 75,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#18181B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bông Sen Tử Thần",
+        "type": "aoeBlast",
+        "description": "Phi dao khắp xung quanh",
+        "power": 290,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_veigar",
+      "name": "Veigar",
+      "cost": 3,
+      "traits": [
+        "elderwood",
+        "mage"
+      ],
+      "hp": 630,
+      "ad": 50,
+      "attackSpeed": 0.72,
+      "range": 4,
+      "armor": 24,
+      "mr": 28,
+      "startMana": 15,
+      "maxMana": 65,
+      "spriteArchetype": "mage",
+      "primaryColor": "#4C1D95",
+      "secondaryColor": "#10B981",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Vụ Nổ Vũ Trụ",
+        "type": "singleNuke",
+        "description": "Sét phép hủy diệt 1 mục tiêu",
+        "power": 360,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_irelia",
+      "name": "Irelia",
+      "cost": 3,
+      "traits": [
+        "enlightened",
+        "adept"
+      ],
+      "hp": 820,
+      "ad": 64,
+      "attackSpeed": 0.8,
+      "range": 1,
+      "armor": 40,
+      "mr": 36,
+      "startMana": 25,
+      "maxMana": 80,
+      "spriteArchetype": "knight",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#F59E0B",
+      "ability": {
+        "name": "Vũ Điệu Kiếm",
+        "type": "multiShot",
+        "description": "Phóng 3 lưỡi kiếm ánh sáng",
+        "power": 220,
+        "isMagic": true,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s4_yuumi",
+      "name": "Yuumi",
+      "cost": 3,
+      "traits": [
+        "spirit",
+        "adept"
+      ],
+      "hp": 650,
+      "ad": 48,
+      "attackSpeed": 0.75,
+      "range": 3,
+      "armor": 28,
+      "mr": 30,
+      "startMana": 25,
+      "maxMana": 70,
+      "spriteArchetype": "idol",
+      "primaryColor": "#F9A8D4",
+      "secondaryColor": "#312E81",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Tăng Tốc!",
+        "type": "healTeam",
+        "description": "Hồi máu mạnh cho đồng minh",
+        "power": 290,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_jhin",
+      "name": "Jhin",
+      "cost": 4,
+      "traits": [
+        "warlord",
+        "sharpshooter"
+      ],
+      "hp": 760,
+      "ad": 86,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 10,
+      "maxMana": 60,
+      "spriteArchetype": "archer",
+      "primaryColor": "#B91C1C",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#FBBF24",
+      "ability": {
+        "name": "Sân Khấu Tử Thần",
+        "type": "singleNuke",
+        "description": "Viên đạn thứ 4 chí mạng",
+        "power": 460,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_talon",
+      "name": "Talon",
+      "cost": 4,
+      "traits": [
+        "enlightened",
+        "assassin"
+      ],
+      "hp": 780,
+      "ad": 84,
+      "attackSpeed": 0.9,
+      "range": 1,
+      "armor": 32,
+      "mr": 32,
+      "startMana": 20,
+      "maxMana": 65,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Sát Thủ Vô Hình",
+        "type": "assassinStrike",
+        "description": "Lao chém chí mạng hàng sau",
+        "power": 430,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_ashe",
+      "name": "Ashe",
+      "cost": 4,
+      "traits": [
+        "elderwood",
+        "sharpshooter"
+      ],
+      "hp": 760,
+      "ad": 80,
+      "attackSpeed": 0.92,
+      "range": 4,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 15,
+      "maxMana": 70,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#064E3B",
+      "accentColor": "#6EE7B7",
+      "ability": {
+        "name": "Thợ Săn Tập Trung",
+        "type": "multiShot",
+        "description": "Bắn loạt 3 mũi tên rừng xanh",
+        "power": 300,
+        "isMagic": false,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s4_sejuani",
+      "name": "Sejuani",
+      "cost": 4,
+      "traits": [
+        "elderwood",
+        "vanguard"
+      ],
+      "hp": 1080,
+      "ad": 62,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 56,
+      "mr": 48,
+      "startMana": 40,
+      "maxMana": 105,
+      "spriteArchetype": "tank",
+      "primaryColor": "#0D9488",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Pháo Hoa Băng",
+        "type": "aoeBlast",
+        "description": "Nổ băng diện rộng",
+        "power": 340,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s4_yone",
+      "name": "Yone",
+      "cost": 5,
+      "traits": [
+        "enlightened",
+        "adept"
+      ],
+      "hp": 1020,
+      "ad": 86,
+      "attackSpeed": 0.92,
+      "range": 1,
+      "armor": 46,
+      "mr": 42,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#F8FAFC",
+      "secondaryColor": "#991B1B",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Đoạt Mệnh",
+        "type": "lineShot",
+        "description": "Lướt chém đường dài hủy diệt",
+        "power": 420,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s4_azir",
+      "name": "Azir",
+      "cost": 5,
+      "traits": [
+        "warlord",
+        "sharpshooter"
+      ],
+      "hp": 940,
+      "ad": 76,
+      "attackSpeed": 0.88,
+      "range": 4,
+      "armor": 34,
+      "mr": 36,
+      "startMana": 40,
+      "maxMana": 100,
+      "spriteArchetype": "mage",
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#7F1D1D",
+      "accentColor": "#FEF08A",
+      "ability": {
+        "name": "Phân Chia Thiên Hạ",
+        "type": "multiShot",
+        "description": "Lính cát đâm 4 mục tiêu",
+        "power": 330,
+        "isMagic": true,
+        "radius": 4
+      }
+    },
+    {
+      "id": "s4_lillia",
+      "name": "Lillia",
+      "cost": 5,
+      "traits": [
+        "elderwood",
+        "mage"
+      ],
+      "hp": 920,
+      "ad": 64,
+      "attackSpeed": 0.8,
+      "range": 3,
+      "armor": 36,
+      "mr": 40,
+      "startMana": 40,
+      "maxMana": 95,
+      "spriteArchetype": "idol",
+      "primaryColor": "#34D399",
+      "secondaryColor": "#F472B6",
+      "accentColor": "#FEF08A",
+      "ability": {
+        "name": "Khúc Hát Ru Rừng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện siêu rộng",
+        "power": 410,
+        "isMagic": true,
+        "radius": 3
+      }
+    }
+  ]
+}

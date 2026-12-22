@@ -1,0 +1,916 @@
+{
+  "id": "set_01_classic",
+  "seasonNumber": 1,
+  "name": "Mùa 1: Nguyên Bản",
+  "subtitle": "Kỷ nguyên khai mở bàn cờ lục giác",
+  "description": "Đội hình kinh điển với Quý Tộc, Hư Không, Sát Thủ, Phù Thủy và Rồng Cổ Đại. Lối chơi thuần chiến thuật, dễ làm quen.",
+  "mechanic": "classic",
+  "mechanicDescription": "Không có biến số ngẫu nhiên – thuần kỹ năng ghép đội hình, quản lý lợi tức và xếp bài.",
+  "themePrimary": "#EAB308",
+  "themeSecondary": "#1E293B",
+  "boardTileA": "#23303D",
+  "boardTileB": "#1B2530",
+  "boardBorder": "#475569",
+  "traits": [
+    {
+      "id": "noble",
+      "name": "Quý Tộc",
+      "description": "Tăng Giáp, Kháng phép và Hút máu cho đồng minh.",
+      "color": "#FACC15",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+22 Giáp/KP",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 22,
+            "mr": 22
+          }
+        },
+        {
+          "count": 4,
+          "label": "+45 Giáp/KP, +14% HM",
+          "tier": "gold",
+          "bonus": {
+            "armor": 45,
+            "mr": 45,
+            "lifesteal": 0.14
+          }
+        },
+        {
+          "count": 6,
+          "label": "+75 Giáp/KP, +28% HM, +220 Khiên",
+          "tier": "prismatic",
+          "bonus": {
+            "armor": 75,
+            "mr": 75,
+            "lifesteal": 0.28,
+            "shield": 220
+          }
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "name": "Hư Không",
+      "description": "Tăng sát thương và xuyên giáp bằng sát thương khuếch đại.",
+      "color": "#A855F7",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+14% ST",
+          "tier": "bronze",
+          "bonus": {
+            "damageAmp": 0.14
+          }
+        },
+        {
+          "count": 4,
+          "label": "+30% ST, +20 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "damageAmp": 0.3,
+            "ap": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "glacial",
+      "name": "Băng Quốc",
+      "description": "Tăng Máu tối đa và Khiên mở đầu trận.",
+      "color": "#38BDF8",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+200 Máu, +140 Khiên",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 200,
+            "shield": 140
+          }
+        },
+        {
+          "count": 4,
+          "label": "+450 Máu, +280 Khiên",
+          "tier": "gold",
+          "bonus": {
+            "hp": 450,
+            "shield": 280
+          }
+        }
+      ]
+    },
+    {
+      "id": "demon",
+      "name": "Ác Quỷ",
+      "description": "Hút máu và hồi năng lượng liên tục.",
+      "color": "#EF4444",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+14% HM, +2 Mana/s",
+          "tier": "bronze",
+          "bonus": {
+            "lifesteal": 0.14,
+            "manaPerSec": 2
+          }
+        },
+        {
+          "count": 4,
+          "label": "+28% HM, +5 Mana/s",
+          "tier": "gold",
+          "bonus": {
+            "lifesteal": 0.28,
+            "manaPerSec": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "knight",
+      "name": "Hiệp Sĩ",
+      "description": "Giảm sát thương nhận vào và tăng Giáp.",
+      "color": "#94A3B8",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "Giảm 10% ST, +15 Giáp",
+          "tier": "bronze",
+          "bonus": {
+            "damageReduction": 0.1,
+            "armor": 15
+          }
+        },
+        {
+          "count": 4,
+          "label": "Giảm 22% ST, +35 Giáp",
+          "tier": "gold",
+          "bonus": {
+            "damageReduction": 0.22,
+            "armor": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "sorcerer",
+      "name": "Phù Thủy",
+      "description": "Tăng Sức mạnh phép thuật và Mana/s.",
+      "color": "#6366F1",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+25 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 25
+          }
+        },
+        {
+          "count": 4,
+          "label": "+55 SMPT, +3 Mana/s",
+          "tier": "gold",
+          "bonus": {
+            "ap": 55,
+            "manaPerSec": 3
+          }
+        },
+        {
+          "count": 6,
+          "label": "+95 SMPT, +6 Mana/s",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 95,
+            "manaPerSec": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "name": "Sát Thủ",
+      "description": "Nhảy ra hàng sau và tăng Chí mạng.",
+      "color": "#F43F5E",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+25% CM, +15 SMCK",
+          "tier": "bronze",
+          "bonus": {
+            "critChance": 0.25,
+            "ad": 15
+          }
+        },
+        {
+          "count": 4,
+          "label": "+50% CM, +35 SMCK",
+          "tier": "gold",
+          "bonus": {
+            "critChance": 0.5,
+            "ad": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Cung Thủ",
+      "description": "Tăng Tốc đánh cho cả đội.",
+      "color": "#22C55E",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+20% TĐ",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.2
+          }
+        },
+        {
+          "count": 4,
+          "label": "+48% TĐ, +10 SMCK",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.48,
+            "ad": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "brawler",
+      "name": "Đấu Sĩ",
+      "description": "Tăng mạnh lượng Máu tối đa.",
+      "color": "#F97316",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+260 Máu",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 260
+          }
+        },
+        {
+          "count": 4,
+          "label": "+620 Máu",
+          "tier": "gold",
+          "bonus": {
+            "hp": 620
+          }
+        }
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "id": "s1_garen",
+      "name": "Garen",
+      "cost": 1,
+      "traits": [
+        "noble",
+        "knight"
+      ],
+      "hp": 650,
+      "ad": 48,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 35,
+      "mr": 30,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "knight",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#EAB308",
+      "accentColor": "#F8FAFC",
+      "ability": {
+        "name": "Phán Quyết",
+        "type": "aoeBlast",
+        "description": "Xoay kiếm gây ST xung quanh",
+        "power": 160,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_vayne",
+      "name": "Vayne",
+      "cost": 1,
+      "traits": [
+        "noble",
+        "ranger"
+      ],
+      "hp": 500,
+      "ad": 50,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 0,
+      "maxMana": 70,
+      "spriteArchetype": "archer",
+      "primaryColor": "#E2E8F0",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#EF4444",
+      "ability": {
+        "name": "Mũi Tên Bạc",
+        "type": "singleNuke",
+        "description": "Bắn mũi tên chí mạng cực đau",
+        "power": 190,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_kassadin",
+      "name": "Kassadin",
+      "cost": 1,
+      "traits": [
+        "void",
+        "sorcerer"
+      ],
+      "hp": 560,
+      "ad": 46,
+      "attackSpeed": 0.7,
+      "range": 1,
+      "armor": 28,
+      "mr": 32,
+      "startMana": 20,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#7E22CE",
+      "secondaryColor": "#1E1B4B",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Lưỡi Kiếm Hư Không",
+        "type": "shieldBuff",
+        "description": "Tạo khiên phép bản thân",
+        "power": 220,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_khazix",
+      "name": "Kha'Zix",
+      "cost": 1,
+      "traits": [
+        "void",
+        "assassin"
+      ],
+      "hp": 540,
+      "ad": 56,
+      "attackSpeed": 0.8,
+      "range": 1,
+      "armor": 22,
+      "mr": 22,
+      "startMana": 10,
+      "maxMana": 65,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#9333EA",
+      "secondaryColor": "#312E81",
+      "accentColor": "#F43F5E",
+      "ability": {
+        "name": "Nếm Mùi Sợ Hãi",
+        "type": "assassinStrike",
+        "description": "Lao vào mục tiêu yếu máu nhất",
+        "power": 210,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_warwick",
+      "name": "Warwick",
+      "cost": 1,
+      "traits": [
+        "glacial",
+        "brawler"
+      ],
+      "hp": 680,
+      "ad": 50,
+      "attackSpeed": 0.68,
+      "range": 1,
+      "armor": 30,
+      "mr": 28,
+      "startMana": 30,
+      "maxMana": 85,
+      "spriteArchetype": "monster",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#334155",
+      "accentColor": "#EF4444",
+      "ability": {
+        "name": "Khóa Chết",
+        "type": "singleNuke",
+        "description": "Cắn xé mục tiêu và hồi máu",
+        "power": 170,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_lucian",
+      "name": "Lucian",
+      "cost": 2,
+      "traits": [
+        "noble",
+        "ranger"
+      ],
+      "hp": 600,
+      "ad": 58,
+      "attackSpeed": 0.82,
+      "range": 4,
+      "armor": 24,
+      "mr": 24,
+      "startMana": 15,
+      "maxMana": 60,
+      "spriteArchetype": "archer",
+      "primaryColor": "#F8FAFC",
+      "secondaryColor": "#475569",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Truy Cùng Diệt Tận",
+        "type": "multiShot",
+        "description": "Bắn 2 phát đạn ánh sáng",
+        "power": 175,
+        "isMagic": false,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s1_lissandra",
+      "name": "Lissandra",
+      "cost": 2,
+      "traits": [
+        "glacial",
+        "sorcerer"
+      ],
+      "hp": 590,
+      "ad": 46,
+      "attackSpeed": 0.7,
+      "range": 3,
+      "armor": 25,
+      "mr": 28,
+      "startMana": 30,
+      "maxMana": 80,
+      "spriteArchetype": "mage",
+      "primaryColor": "#0EA5E9",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#BAE6FD",
+      "ability": {
+        "name": "Hầm Mộ Hàn Băng",
+        "type": "aoeBlast",
+        "description": "Nổ băng gây ST diện rộng",
+        "power": 210,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_braum",
+      "name": "Braum",
+      "cost": 2,
+      "traits": [
+        "glacial",
+        "knight"
+      ],
+      "hp": 800,
+      "ad": 48,
+      "attackSpeed": 0.6,
+      "range": 1,
+      "armor": 45,
+      "mr": 38,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "tank",
+      "primaryColor": "#0284C7",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Tối Kiên Cường",
+        "type": "shieldBuff",
+        "description": "Dựng khiên băng cực dày",
+        "power": 310,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_varus",
+      "name": "Varus",
+      "cost": 2,
+      "traits": [
+        "demon",
+        "ranger"
+      ],
+      "hp": 580,
+      "ad": 58,
+      "attackSpeed": 0.8,
+      "range": 4,
+      "armor": 22,
+      "mr": 22,
+      "startMana": 20,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#450A0A",
+      "accentColor": "#FBBF24",
+      "ability": {
+        "name": "Mũi Tên Xuyên Phá",
+        "type": "lineShot",
+        "description": "Bắn xuyên qua kẻ địch",
+        "power": 230,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_zed",
+      "name": "Zed",
+      "cost": 2,
+      "traits": [
+        "demon",
+        "assassin"
+      ],
+      "hp": 620,
+      "ad": 66,
+      "attackSpeed": 0.85,
+      "range": 1,
+      "armor": 26,
+      "mr": 26,
+      "startMana": 15,
+      "maxMana": 65,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#991B1B",
+      "secondaryColor": "#18181B",
+      "accentColor": "#F87171",
+      "ability": {
+        "name": "Phi Tiêu Sắc Lẻm",
+        "type": "assassinStrike",
+        "description": "Kết liễu mục tiêu hàng sau",
+        "power": 250,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_ashe",
+      "name": "Ashe",
+      "cost": 3,
+      "traits": [
+        "glacial",
+        "ranger"
+      ],
+      "hp": 660,
+      "ad": 66,
+      "attackSpeed": 0.88,
+      "range": 4,
+      "armor": 25,
+      "mr": 25,
+      "startMana": 20,
+      "maxMana": 80,
+      "spriteArchetype": "archer",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#1E3A8A",
+      "accentColor": "#E0F2FE",
+      "ability": {
+        "name": "Đại Băng Tiễn",
+        "type": "lineShot",
+        "description": "Bắn mũi tên băng khổng lồ",
+        "power": 280,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_morgana",
+      "name": "Morgana",
+      "cost": 3,
+      "traits": [
+        "demon",
+        "sorcerer"
+      ],
+      "hp": 700,
+      "ad": 52,
+      "attackSpeed": 0.72,
+      "range": 2,
+      "armor": 30,
+      "mr": 32,
+      "startMana": 40,
+      "maxMana": 90,
+      "spriteArchetype": "mage",
+      "primaryColor": "#7F1D1D",
+      "secondaryColor": "#3B0764",
+      "accentColor": "#F43F5E",
+      "ability": {
+        "name": "Trói Hồn",
+        "type": "aoeBlast",
+        "description": "Gây ST bóng tối xung quanh",
+        "power": 270,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s1_evelynn",
+      "name": "Evelynn",
+      "cost": 3,
+      "traits": [
+        "demon",
+        "assassin"
+      ],
+      "hp": 690,
+      "ad": 68,
+      "attackSpeed": 0.84,
+      "range": 1,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 25,
+      "maxMana": 70,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#BE123C",
+      "secondaryColor": "#27272A",
+      "accentColor": "#F472B6",
+      "ability": {
+        "name": "Hắc Ám Bùng Nổ",
+        "type": "aoeBlast",
+        "description": "Quét lưỡi hái quanh bản thân",
+        "power": 280,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_aatrox",
+      "name": "Aatrox",
+      "cost": 3,
+      "traits": [
+        "demon",
+        "brawler"
+      ],
+      "hp": 860,
+      "ad": 68,
+      "attackSpeed": 0.72,
+      "range": 1,
+      "armor": 40,
+      "mr": 35,
+      "startMana": 30,
+      "maxMana": 85,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#1C1917",
+      "accentColor": "#FB923C",
+      "ability": {
+        "name": "Quỷ Kiếm Darkin",
+        "type": "aoeBlast",
+        "description": "Giáng kiếm gây ST lớn",
+        "power": 300,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_volibear",
+      "name": "Volibear",
+      "cost": 3,
+      "traits": [
+        "glacial",
+        "brawler"
+      ],
+      "hp": 890,
+      "ad": 65,
+      "attackSpeed": 0.7,
+      "range": 1,
+      "armor": 42,
+      "mr": 38,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#60A5FA",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Vuốt Sấm Sét",
+        "type": "multiShot",
+        "description": "Giật sét lên 3 kẻ địch",
+        "power": 220,
+        "isMagic": true,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s1_chogath",
+      "name": "Cho'Gath",
+      "cost": 4,
+      "traits": [
+        "void",
+        "brawler"
+      ],
+      "hp": 1080,
+      "ad": 70,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 48,
+      "mr": 42,
+      "startMana": 45,
+      "maxMana": 110,
+      "spriteArchetype": "monster",
+      "primaryColor": "#9333EA",
+      "secondaryColor": "#1E1B4B",
+      "accentColor": "#F43F5E",
+      "ability": {
+        "name": "Rạn Nứt",
+        "type": "aoeBlast",
+        "description": "Chấn động diện rộng hất tung",
+        "power": 370,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s1_aurelion",
+      "name": "Aurelion Sol",
+      "cost": 4,
+      "traits": [
+        "noble",
+        "sorcerer"
+      ],
+      "hp": 780,
+      "ad": 58,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 28,
+      "mr": 32,
+      "startMana": 30,
+      "maxMana": 95,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#FACC15",
+      "accentColor": "#E0F2FE",
+      "ability": {
+        "name": "Sóng Ánh Sáng",
+        "type": "lineShot",
+        "description": "Phun chùm tia sao băng",
+        "power": 390,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_brand",
+      "name": "Brand",
+      "cost": 4,
+      "traits": [
+        "demon",
+        "sorcerer"
+      ],
+      "hp": 760,
+      "ad": 56,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 28,
+      "mr": 30,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "mage",
+      "primaryColor": "#EA580C",
+      "secondaryColor": "#431407",
+      "accentColor": "#FEF08A",
+      "ability": {
+        "name": "Bão Lửa",
+        "type": "multiShot",
+        "description": "Quả cầu lửa nảy 3 mục tiêu",
+        "power": 290,
+        "isMagic": true,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s1_leona",
+      "name": "Leona",
+      "cost": 4,
+      "traits": [
+        "noble",
+        "knight"
+      ],
+      "hp": 1050,
+      "ad": 64,
+      "attackSpeed": 0.66,
+      "range": 1,
+      "armor": 56,
+      "mr": 48,
+      "startMana": 40,
+      "maxMana": 100,
+      "spriteArchetype": "tank",
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#FEF3C7",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Thái Dương Hạ San",
+        "type": "shieldBuff",
+        "description": "Khiên mặt trời & giảm ST",
+        "power": 450,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s1_kayle",
+      "name": "Kayle",
+      "cost": 5,
+      "traits": [
+        "noble",
+        "knight"
+      ],
+      "hp": 980,
+      "ad": 76,
+      "attackSpeed": 0.9,
+      "range": 3,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 40,
+      "maxMana": 95,
+      "spriteArchetype": "knight",
+      "primaryColor": "#FACC15",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Thần Linh Định Đoạt",
+        "type": "healTeam",
+        "description": "Hồi máu và tạo khiên toàn đội",
+        "power": 340,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s1_karthus",
+      "name": "Karthus",
+      "cost": 5,
+      "traits": [
+        "void",
+        "sorcerer"
+      ],
+      "hp": 900,
+      "ad": 62,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 32,
+      "mr": 35,
+      "startMana": 50,
+      "maxMana": 110,
+      "spriteArchetype": "mage",
+      "primaryColor": "#581C87",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#22D3EE",
+      "ability": {
+        "name": "Khúc Cầu Hồn",
+        "type": "multiShot",
+        "description": "Giáng tia phép lên 4 kẻ địch",
+        "power": 360,
+        "isMagic": true,
+        "radius": 4
+      }
+    },
+    {
+      "id": "s1_kaisa",
+      "name": "Kai'Sa",
+      "cost": 5,
+      "traits": [
+        "void",
+        "assassin",
+        "ranger"
+      ],
+      "hp": 920,
+      "ad": 82,
+      "attackSpeed": 1.05,
+      "range": 3,
+      "armor": 34,
+      "mr": 34,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#18181B",
+      "accentColor": "#F472B6",
+      "ability": {
+        "name": "Cơn Mưa Icathia",
+        "type": "multiShot",
+        "description": "Bắn 4 tên lửa hư không",
+        "power": 290,
+        "isMagic": true,
+        "radius": 4
+      }
+    }
+  ]
+}

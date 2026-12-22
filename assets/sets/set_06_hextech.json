@@ -1,0 +1,898 @@
+{
+  "id": "set_06_hextech",
+  "seasonNumber": 6,
+  "name": "Mùa 6: Công Nghệ",
+  "subtitle": "Lõi Công Nghệ (Hextech Augments)",
+  "description": "Mùa đầu tiên ra mắt Lõi Nâng Cấp (Bạc, Vàng, Kim Cương) ở vòng 2-1, 3-2, 4-2 giúp bứt phá lối chơi.",
+  "mechanic": "augments",
+  "mechanicDescription": "Chọn Lõi Công Nghệ ở vòng 2-1, 3-2 và 4-2 (tất cả mùa đều có Lõi, Mùa 6 tập trung tối ưu cơ chế Hextech!).",
+  "themePrimary": "#06B6D4",
+  "themeSecondary": "#0F172A",
+  "boardTileA": "#1A2E3B",
+  "boardTileB": "#13232E",
+  "boardBorder": "#0891B2",
+  "traits": [
+    {
+      "id": "hextech",
+      "name": "Công Nghệ",
+      "description": "Tạo Khiên năng lượng và tăng Tốc đánh.",
+      "color": "#06B6D4",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+180 Khiên, +15% TĐ",
+          "tier": "bronze",
+          "bonus": {
+            "shield": 180,
+            "attackSpeed": 0.15
+          }
+        },
+        {
+          "count": 4,
+          "label": "+380 Khiên, +35% TĐ",
+          "tier": "gold",
+          "bonus": {
+            "shield": 380,
+            "attackSpeed": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "Học Viện",
+      "description": "Tăng SMCK và SMPT cho toàn đội.",
+      "color": "#3B82F6",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+15 SMCK, +20 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 15,
+            "ap": 20
+          }
+        },
+        {
+          "count": 4,
+          "label": "+35 SMCK, +45 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "ad": 35,
+            "ap": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemtech",
+      "name": "Hóa Kỹ",
+      "description": "Tăng Máu, Hút máu và Tốc đánh.",
+      "color": "#84CC16",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+180 Máu, +12% HM",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 180,
+            "lifesteal": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "+420 Máu, +25% HM, +22% TĐ",
+          "tier": "gold",
+          "bonus": {
+            "hp": 420,
+            "lifesteal": 0.25,
+            "attackSpeed": 0.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutant",
+      "name": "Đột Biến",
+      "description": "Khuếch đại sát thương và hồi Mana.",
+      "color": "#A855F7",
+      "isOrigin": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+14% ST, +2 Mana/s",
+          "tier": "bronze",
+          "bonus": {
+            "damageAmp": 0.14,
+            "manaPerSec": 2
+          }
+        },
+        {
+          "count": 4,
+          "label": "+28% ST, +5 Mana/s",
+          "tier": "gold",
+          "bonus": {
+            "damageAmp": 0.28,
+            "manaPerSec": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "innovator",
+      "name": "Nhà Phát Minh",
+      "description": "Tăng Máu và Giáp nhờ cỗ máy tự động.",
+      "color": "#F59E0B",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+220 Máu, +20 Giáp",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220,
+            "armor": 20
+          }
+        },
+        {
+          "count": 4,
+          "label": "+520 Máu, +45 Giáp",
+          "tier": "gold",
+          "bonus": {
+            "hp": 520,
+            "armor": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcanist",
+      "name": "Pháp Sư",
+      "description": "Tăng mạnh Sức mạnh phép thuật.",
+      "color": "#8B5CF6",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+28 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 28
+          }
+        },
+        {
+          "count": 4,
+          "label": "+65 SMPT, +12% ST",
+          "tier": "gold",
+          "bonus": {
+            "ap": 65,
+            "damageAmp": 0.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenger",
+      "name": "Thách Đấu",
+      "description": "Tăng cực mạnh Tốc đánh.",
+      "color": "#F43F5E",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+24% TĐ",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.24
+          }
+        },
+        {
+          "count": 4,
+          "label": "+58% TĐ, +15% HM",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.58,
+            "lifesteal": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "bodyguard",
+      "name": "Vệ Sĩ",
+      "description": "Tăng Giáp và Khiên mở đầu.",
+      "color": "#64748B",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+35 Giáp, +150 Khiên",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 35,
+            "shield": 150
+          }
+        },
+        {
+          "count": 4,
+          "label": "+75 Giáp, +350 Khiên",
+          "tier": "gold",
+          "bonus": {
+            "armor": 75,
+            "shield": 350
+          }
+        }
+      ]
+    },
+    {
+      "id": "sniper",
+      "name": "Xạ Thủ",
+      "description": "Tăng SMCK và khuếch đại ST.",
+      "color": "#22D3EE",
+      "isOrigin": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+16 SMCK, +12% ST",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 16,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "+38 SMCK, +28% ST",
+          "tier": "gold",
+          "bonus": {
+            "ad": 38,
+            "damageAmp": 0.28
+          }
+        }
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "id": "s6_ezreal",
+      "name": "Ezreal",
+      "cost": 1,
+      "traits": [
+        "academy",
+        "innovator"
+      ],
+      "hp": 520,
+      "ad": 52,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 22,
+      "mr": 22,
+      "startMana": 10,
+      "maxMana": 60,
+      "spriteArchetype": "archer",
+      "primaryColor": "#FBBF24",
+      "secondaryColor": "#1E3A8A",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Phát Bắn Thần Bí",
+        "type": "lineShot",
+        "description": "Bắn tia năng lượng xuyên thẳng",
+        "power": 195,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_camille",
+      "name": "Camille",
+      "cost": 1,
+      "traits": [
+        "hextech",
+        "challenger"
+      ],
+      "hp": 640,
+      "ad": 52,
+      "attackSpeed": 0.75,
+      "range": 1,
+      "armor": 32,
+      "mr": 28,
+      "startMana": 20,
+      "maxMana": 75,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#F8FAFC",
+      "ability": {
+        "name": "Quét Chiến Thuật",
+        "type": "shieldBuff",
+        "description": "Tạo khiên và chém xung quanh",
+        "power": 225,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_singed",
+      "name": "Singed",
+      "cost": 1,
+      "traits": [
+        "chemtech",
+        "innovator"
+      ],
+      "hp": 680,
+      "ad": 46,
+      "attackSpeed": 0.64,
+      "range": 1,
+      "armor": 35,
+      "mr": 32,
+      "startMana": 25,
+      "maxMana": 80,
+      "spriteArchetype": "tank",
+      "primaryColor": "#84CC16",
+      "secondaryColor": "#334155",
+      "accentColor": "#FEF08A",
+      "ability": {
+        "name": "Keo Siêu Dính",
+        "type": "aoeBlast",
+        "description": "Xả khí độc quanh bản thân",
+        "power": 160,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_kassadin",
+      "name": "Kassadin",
+      "cost": 1,
+      "traits": [
+        "mutant",
+        "bodyguard"
+      ],
+      "hp": 660,
+      "ad": 48,
+      "attackSpeed": 0.66,
+      "range": 1,
+      "armor": 36,
+      "mr": 36,
+      "startMana": 20,
+      "maxMana": 75,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#1E1B4B",
+      "accentColor": "#22D3EE",
+      "ability": {
+        "name": "Quả Cầu Hư Không",
+        "type": "shieldBuff",
+        "description": "Tạo khiên kháng phép",
+        "power": 230,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_caitlyn",
+      "name": "Caitlyn",
+      "cost": 1,
+      "traits": [
+        "hextech",
+        "sniper"
+      ],
+      "hp": 500,
+      "ad": 56,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 15,
+      "maxMana": 80,
+      "spriteArchetype": "archer",
+      "primaryColor": "#0EA5E9",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#F59E0B",
+      "ability": {
+        "name": "Bách Phát Bách Trúng",
+        "type": "singleNuke",
+        "description": "Bắn tỉa tầm xa cực đau",
+        "power": 240,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_vi",
+      "name": "Vi",
+      "cost": 2,
+      "traits": [
+        "hextech",
+        "bodyguard"
+      ],
+      "hp": 820,
+      "ad": 56,
+      "attackSpeed": 0.68,
+      "range": 1,
+      "armor": 44,
+      "mr": 38,
+      "startMana": 30,
+      "maxMana": 80,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Cú Đấm Xuyên Thấu",
+        "type": "shieldBuff",
+        "description": "Đấm phá giáp và tạo khiên",
+        "power": 300,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_katarina",
+      "name": "Katarina",
+      "cost": 2,
+      "traits": [
+        "academy",
+        "challenger"
+      ],
+      "hp": 630,
+      "ad": 62,
+      "attackSpeed": 0.84,
+      "range": 1,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 20,
+      "maxMana": 65,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#3B82F6",
+      "secondaryColor": "#1E1B4B",
+      "accentColor": "#F43F5E",
+      "ability": {
+        "name": "Ám Sát",
+        "type": "assassinStrike",
+        "description": "Nhảy ra sau đâm chí mạng",
+        "power": 250,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_kogmaw",
+      "name": "Kog'Maw",
+      "cost": 2,
+      "traits": [
+        "mutant",
+        "sniper"
+      ],
+      "hp": 590,
+      "ad": 56,
+      "attackSpeed": 0.85,
+      "range": 4,
+      "armor": 22,
+      "mr": 22,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "monster",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#84CC16",
+      "ability": {
+        "name": "Pháo Sinh Học",
+        "type": "singleNuke",
+        "description": "Bắn đạn axit theo % máu",
+        "power": 240,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_warwick",
+      "name": "Warwick",
+      "cost": 2,
+      "traits": [
+        "chemtech",
+        "challenger"
+      ],
+      "hp": 760,
+      "ad": 60,
+      "attackSpeed": 0.8,
+      "range": 1,
+      "armor": 34,
+      "mr": 32,
+      "startMana": 20,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#65A30D",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#EF4444",
+      "ability": {
+        "name": "Khát Máu",
+        "type": "shieldBuff",
+        "description": "Tăng khiên và hồi phục",
+        "power": 260,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_swain",
+      "name": "Swain",
+      "cost": 2,
+      "traits": [
+        "academy",
+        "arcanist"
+      ],
+      "hp": 740,
+      "ad": 52,
+      "attackSpeed": 0.68,
+      "range": 2,
+      "armor": 34,
+      "mr": 34,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#DC2626",
+      "secondaryColor": "#1E3A8A",
+      "accentColor": "#FBBF24",
+      "ability": {
+        "name": "Bàn Tay Tử Thần",
+        "type": "aoeBlast",
+        "description": "Hút máu kẻ địch phía trước",
+        "power": 220,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_heimer",
+      "name": "Heimerdinger",
+      "cost": 3,
+      "traits": [
+        "academy",
+        "innovator"
+      ],
+      "hp": 650,
+      "ad": 52,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 26,
+      "mr": 28,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#F59E0B",
+      "secondaryColor": "#1E3A8A",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Tên Lửa Hextech",
+        "type": "multiShot",
+        "description": "Phóng 3 tên lửa chính xác",
+        "power": 240,
+        "isMagic": true,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s6_malzahar",
+      "name": "Malzahar",
+      "cost": 3,
+      "traits": [
+        "mutant",
+        "arcanist"
+      ],
+      "hp": 670,
+      "ad": 50,
+      "attackSpeed": 0.74,
+      "range": 4,
+      "armor": 26,
+      "mr": 30,
+      "startMana": 30,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#7E22CE",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#F472B6",
+      "ability": {
+        "name": "Ám Ảnh Kinh Hoàng",
+        "type": "multiShot",
+        "description": "Lây nhiễm phép lên 3 kẻ địch",
+        "power": 250,
+        "isMagic": true,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s6_vex",
+      "name": "Vex",
+      "cost": 3,
+      "traits": [
+        "mutant",
+        "arcanist"
+      ],
+      "hp": 860,
+      "ad": 50,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 44,
+      "mr": 44,
+      "startMana": 30,
+      "maxMana": 85,
+      "spriteArchetype": "tank",
+      "primaryColor": "#4C1D95",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#38BDF8",
+      "ability": {
+        "name": "Khoảng Không Cá Nhân",
+        "type": "shieldBuff",
+        "description": "Khiên bóng tối siêu dày",
+        "power": 380,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_leona",
+      "name": "Leona",
+      "cost": 3,
+      "traits": [
+        "academy",
+        "bodyguard"
+      ],
+      "hp": 900,
+      "ad": 54,
+      "attackSpeed": 0.62,
+      "range": 1,
+      "armor": 50,
+      "mr": 44,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "tank",
+      "primaryColor": "#FBBF24",
+      "secondaryColor": "#1E3A8A",
+      "accentColor": "#E0F2FE",
+      "ability": {
+        "name": "Nhật Thực",
+        "type": "shieldBuff",
+        "description": "Tăng giáp và khiên ánh sáng",
+        "power": 370,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_zac",
+      "name": "Zac",
+      "cost": 3,
+      "traits": [
+        "chemtech",
+        "bodyguard"
+      ],
+      "hp": 920,
+      "ad": 56,
+      "attackSpeed": 0.64,
+      "range": 1,
+      "armor": 42,
+      "mr": 40,
+      "startMana": 35,
+      "maxMana": 95,
+      "spriteArchetype": "monster",
+      "primaryColor": "#84CC16",
+      "secondaryColor": "#14532D",
+      "accentColor": "#A3E635",
+      "ability": {
+        "name": "Bật Nhảy Hóa Kỹ",
+        "type": "aoeBlast",
+        "description": "Nện mạnh kéo kẻ địch",
+        "power": 280,
+        "isMagic": true,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s6_jhin",
+      "name": "Jhin",
+      "cost": 4,
+      "traits": [
+        "hextech",
+        "sniper"
+      ],
+      "hp": 780,
+      "ad": 88,
+      "attackSpeed": 0.8,
+      "range": 4,
+      "armor": 28,
+      "mr": 28,
+      "startMana": 15,
+      "maxMana": 65,
+      "spriteArchetype": "archer",
+      "primaryColor": "#06B6D4",
+      "secondaryColor": "#0F172A",
+      "accentColor": "#FBBF24",
+      "ability": {
+        "name": "Sân Khấu Hextech",
+        "type": "lineShot",
+        "description": "Bắn 4 viên xuyên táo",
+        "power": 440,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_lux",
+      "name": "Lux",
+      "cost": 4,
+      "traits": [
+        "academy",
+        "arcanist"
+      ],
+      "hp": 760,
+      "ad": 56,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 28,
+      "mr": 30,
+      "startMana": 20,
+      "maxMana": 65,
+      "spriteArchetype": "mage",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Cầu Vồng Tối Thượng",
+        "type": "lineShot",
+        "description": "Tia laser hủy diệt hàng dọc",
+        "power": 420,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_urgot",
+      "name": "Urgot",
+      "cost": 4,
+      "traits": [
+        "chemtech",
+        "challenger"
+      ],
+      "hp": 900,
+      "ad": 76,
+      "attackSpeed": 0.88,
+      "range": 3,
+      "armor": 42,
+      "mr": 36,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#65A30D",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#F97316",
+      "ability": {
+        "name": "Càn Quét",
+        "type": "multiShot",
+        "description": "Xả đạn liên thanh 3 mục tiêu",
+        "power": 290,
+        "isMagic": false,
+        "radius": 3
+      }
+    },
+    {
+      "id": "s6_fiora",
+      "name": "Fiora",
+      "cost": 4,
+      "traits": [
+        "academy",
+        "challenger"
+      ],
+      "hp": 880,
+      "ad": 82,
+      "attackSpeed": 0.94,
+      "range": 1,
+      "armor": 40,
+      "mr": 36,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#60A5FA",
+      "secondaryColor": "#F8FAFC",
+      "accentColor": "#F43F5E",
+      "ability": {
+        "name": "Điệu Van Lưỡi Kiếm",
+        "type": "assassinStrike",
+        "description": "Chém chuẩn liên hoàn",
+        "power": 410,
+        "isMagic": false,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_jayce",
+      "name": "Jayce",
+      "cost": 5,
+      "traits": [
+        "hextech",
+        "innovator"
+      ],
+      "hp": 1060,
+      "ad": 86,
+      "attackSpeed": 0.9,
+      "range": 1,
+      "armor": 50,
+      "mr": 45,
+      "startMana": 30,
+      "maxMana": 85,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#06B6D4",
+      "secondaryColor": "#F59E0B",
+      "accentColor": "#F8FAFC",
+      "ability": {
+        "name": "Cổng Gia Tốc",
+        "type": "aoeBlast",
+        "description": "Nện búa sấm sét diện rộng",
+        "power": 430,
+        "isMagic": false,
+        "radius": 2
+      }
+    },
+    {
+      "id": "s6_viktor",
+      "name": "Viktor",
+      "cost": 5,
+      "traits": [
+        "chemtech",
+        "arcanist"
+      ],
+      "hp": 900,
+      "ad": 60,
+      "attackSpeed": 0.8,
+      "range": 4,
+      "armor": 34,
+      "mr": 38,
+      "startMana": 40,
+      "maxMana": 105,
+      "spriteArchetype": "mecha",
+      "primaryColor": "#A855F7",
+      "secondaryColor": "#14532D",
+      "accentColor": "#84CC16",
+      "ability": {
+        "name": "Tia Chết Chóc",
+        "type": "lineShot",
+        "description": "Cắt ngang chiến trường gây ST cực lớn",
+        "power": 470,
+        "isMagic": true,
+        "radius": 1
+      }
+    },
+    {
+      "id": "s6_jinx",
+      "name": "Jinx",
+      "cost": 5,
+      "traits": [
+        "hextech",
+        "challenger"
+      ],
+      "hp": 920,
+      "ad": 88,
+      "attackSpeed": 1.0,
+      "range": 4,
+      "armor": 34,
+      "mr": 34,
+      "startMana": 35,
+      "maxMana": 90,
+      "spriteArchetype": "archer",
+      "primaryColor": "#EC4899",
+      "secondaryColor": "#06B6D4",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Tên Lửa Đạn Đạo",
+        "type": "aoeBlast",
+        "description": "Nổ tên lửa siêu cấp khắp sân",
+        "power": 460,
+        "isMagic": false,
+        "radius": 3
+      }
+    }
+  ]
+}
