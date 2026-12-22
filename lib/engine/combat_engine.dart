@@ -10,10 +10,11 @@ import 'hex_grid.dart';
 import 'synergy_calculator.dart';
 
 class CombatEngine {
-  static const double overtimeThreshold = 30.0;
-  static const double maxCombatDuration = 50.0;
+  static const double overtimeThreshold = 28.0;
+  static const double maxCombatDuration = 46.0;
 
   final SetDefinition set;
+  final List<List<int>> spotlightHexes;
   final List<CombatUnit> units = [];
   final List<Projectile> projectiles = [];
   final List<VisualEffect> effects = [];
@@ -32,6 +33,7 @@ class CombatEngine {
     PlayerState? enemyPlayer,
     int? pveStage,
     int? pveRound,
+    this.spotlightHexes = const [],
     int seed = 0,
   }) : _rng = seed == 0 ? Random() : Random(seed) {
     _spawnTeam(player, team: 0, mirror: false);
@@ -42,6 +44,9 @@ class CombatEngine {
     }
     _applyOpeningJumps();
   }
+
+  bool _isSpotlight(int row, int col) =>
+      spotlightHexes.any((h) => h.length == 2 && h[0] == row && h[1] == col);
 
   StatBonus _augmentBonus(PlayerState p) {
     var b = const StatBonus();
@@ -92,16 +97,64 @@ class CombatEngine {
         3 => 2.95,
         _ => 1.0,
       };
-      final chosenHp = u.isChosen ? 180.0 : 0.0;
-      final chosenAd = u.isChosen ? 12.0 : 0.0;
-      final chosenAp = u.isChosen ? 22.0 : 0.0;
+
+      // Set 4 Chosen & Set 10 Headliner distinct bonuses!
+      double bonusHp = 0;
+      double bonusAd = 0;
+      double bonusAp = 0;
+      double bonusAspd = 0;
+      double bonusCrit = 0;
+      double bonusManaPerSec = 0;
+      double manaMult = 1.0;
+
+      if (u.isChosen) {
+        bonusHp += 180;
+        if (set.mechanic == SetMechanic.chosen) {
+          switch (u.chosenStatType) {
+            case 'hp':
+              bonusHp += 400;
+            case 'ad':
+              bonusAd += 30;
+            case 'ap':
+              bonusAp += 35;
+            case 'mana':
+              manaMult = 0.75;
+            default:
+              bonusHp += 200;
+          }
+        } else if (set.mechanic == SetMechanic.headliner) {
+          if (champ.range <= 1 && champ.hp >= 760) {
+            bonusHp += 250;
+            bonusAspd += 0.20;
+          } else if (champ.ability.isMagic) {
+            bonusAp += 35;
+            bonusManaPerSec += 3;
+          } else {
+            bonusAd += 30;
+            bonusCrit += 0.20;
+          }
+        }
+      }
+
+      // Set 10 Spotlight Hexes (+18% HP & DMG Amp, doubled to +36% for K/DA or Headliner!)
+      final onSpotlight =
+          set.mechanic == SetMechanic.headliner && _isSpotlight(u.boardRow!, u.boardCol!);
+      double spotlightAmp = 0;
+      double spotlightHpMult = 1.0;
+      if (onSpotlight) {
+        final isKda = champ.traits.contains('kda');
+        final mult = (isKda || u.isChosen) ? 2.0 : 1.0;
+        spotlightAmp = 0.18 * mult;
+        spotlightHpMult = 1.0 + 0.18 * mult;
+      }
 
       final totalBonus = syn.teamBonus + augBonus + itemBonus;
-      final maxHp = (champ.hp * starMult) + totalBonus.hp + chosenHp;
-      final ad = (champ.ad * starMult) + totalBonus.ad + chosenAd;
-      final ap = 100.0 + totalBonus.ap + chosenAp;
-      final aspd =
-          (champ.attackSpeed * (1.0 + totalBonus.attackSpeed)).clamp(0.4, 3.8);
+      final maxHp =
+          ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult;
+      final ad = (champ.ad * starMult) + totalBonus.ad + bonusAd;
+      final ap = 100.0 + totalBonus.ap + bonusAp;
+      final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd))
+          .clamp(0.4, 3.8);
 
       units.add(CombatUnit(
         uid: '${team}_${u.id}',
@@ -110,6 +163,7 @@ class CombatEngine {
         team: team,
         starLevel: u.starLevel,
         isChosen: u.isChosen,
+        onSpotlight: onSpotlight,
         spriteArchetype: champ.spriteArchetype,
         primaryColor: champ.primary,
         secondaryColor: champ.secondary,
@@ -126,12 +180,12 @@ class CombatEngine {
         armor: champ.armor + totalBonus.armor,
         mr: champ.mr + totalBonus.mr,
         mana: champ.startMana.toDouble(),
-        maxMana: champ.maxMana.toDouble(),
+        maxMana: (champ.maxMana * manaMult).clamp(25, 200),
         shield: totalBonus.shield,
         lifesteal: totalBonus.lifesteal.clamp(0.0, 0.75),
-        critChance: (0.25 + totalBonus.critChance).clamp(0.0, 1.0),
-        manaPerSec: totalBonus.manaPerSec,
-        damageAmp: totalBonus.damageAmp,
+        critChance: (0.25 + totalBonus.critChance + bonusCrit).clamp(0.0, 1.0),
+        manaPerSec: totalBonus.manaPerSec + bonusManaPerSec,
+        damageAmp: totalBonus.damageAmp + spotlightAmp,
         damageReduction: totalBonus.damageReduction,
         hasBurn: hasBurn,
         hasGiantSlayer: hasGiantSlayer,
@@ -144,7 +198,6 @@ class CombatEngine {
 
   void _spawnPvEWave(int stage, int round) {
     final configs = <(String, String, int, int, int, int, double, int)>[];
-    // (name, archetype, row, col, hp, ad, aspd, range)
     if (stage == 1 && round == 1) {
       configs.addAll([
         ('Quái Đá', 'monster', 2, 2, 340, 26, 0.65, 1),
@@ -282,12 +335,16 @@ class CombatEngine {
       ));
     }
 
-    // Visual animations decay.
     for (final u in units) {
-      u.visualRow += (u.row - u.visualRow) * (1.0 - exp(-dt * 12.0));
-      u.visualCol += (u.col - u.visualCol) * (1.0 - exp(-dt * 12.0));
+      final dr = u.row - u.visualRow;
+      final dc = u.col - u.visualCol;
+      u.visualRow += dr * (1.0 - exp(-dt * 12.0));
+      u.visualCol += dc * (1.0 - exp(-dt * 12.0));
+      final moveDist = sqrt(dr * dr + dc * dc);
+      u.hopHeight = (moveDist * 14.0).clamp(0.0, 10.0);
       u.hitFlash = max(0, u.hitFlash - dt * 5.0);
       u.castFlash = max(0, u.castFlash - dt * 3.0);
+      u.attackAnim = max(0, u.attackAnim - dt * 5.5);
       u.lungeOffsetX *= exp(-dt * 14.0);
       u.lungeOffsetY *= exp(-dt * 14.0);
     }
@@ -307,13 +364,11 @@ class CombatEngine {
     }
     floatingTexts.removeWhere((ft) => ft.done);
 
-    final speedMult = isOvertime ? 2.4 : 1.0;
+    final speedMult = isOvertime ? 2.6 : 1.0;
 
-    // Update alive units.
     for (final u in units) {
       if (!u.alive) continue;
 
-      // Burn DoT
       if (u.burnTimer > 0) {
         u.burnTimer -= dt;
         u.burnTickAcc += dt;
@@ -325,7 +380,6 @@ class CombatEngine {
         }
       }
 
-      // Passive mana regen
       if (u.manaPerSec > 0) {
         u.mana = min(u.maxMana, u.mana + u.manaPerSec * dt * speedMult);
       }
@@ -337,7 +391,6 @@ class CombatEngine {
 
       final dist = HexGrid.hexDistance(u.row, u.col, target.row, target.col);
 
-      // Cast spell if full mana and within range + 1.
       if (u.mana >= u.maxMana && dist <= u.range + 1) {
         u.mana = 0;
         _castAbility(u, target);
@@ -370,7 +423,6 @@ class CombatEngine {
       }
     }
 
-    // Check combat end.
     final t0Alive = units.where((u) => u.alive && u.team == 0).length;
     final t1Alive = units.where((u) => u.alive && u.team == 1).length;
     if (t0Alive == 0 || t1Alive == 0 || elapsed >= maxCombatDuration) {
@@ -381,7 +433,6 @@ class CombatEngine {
       } else if (t1Alive > 0 && t0Alive == 0) {
         winner = 1;
       } else {
-        // Tiebreaker: total remaining HP ratio.
         final hp0 = units
             .where((u) => u.alive && u.team == 0)
             .fold(0.0, (s, u) => s + u.hp);
@@ -395,6 +446,7 @@ class CombatEngine {
         winnerTeam: winner,
         team0Survivors: t0Alive,
         team1Survivors: t1Alive,
+        // Punchy authentic TFT damage scaling by surviving unit count
         damageToLoser: winner == -1 ? 0 : survivors * 2 + 2,
         isOvertime: isOvertime,
         duration: elapsed,
@@ -420,6 +472,7 @@ class CombatEngine {
 
   void _performAttack(CombatUnit attacker, CombatUnit target) {
     attacker.mana = min(attacker.maxMana, attacker.mana + 10);
+    attacker.attackAnim = 1.0;
     if (attacker.range > 1) {
       projectiles.add(Projectile(
         id: 'p_${_projSerial++}',
@@ -433,8 +486,16 @@ class CombatEngine {
     } else {
       final dc = target.col - attacker.col;
       final dr = target.row - attacker.row;
-      attacker.lungeOffsetX = dc.sign * 8.0;
-      attacker.lungeOffsetY = dr.sign * 8.0;
+      attacker.lungeOffsetX = dc.sign * 10.0;
+      attacker.lungeOffsetY = dr.sign * 10.0;
+      effects.add(VisualEffect(
+        type: VfxType.burst,
+        row: target.visualRow,
+        col: target.visualCol,
+        radiusHex: 0.42,
+        color: attacker.accentColor,
+        duration: 0.22,
+      ));
     }
     _applyDamage(attacker, target, attacker.ad, isMagic: false, canCrit: true);
     if (attacker.hasBurn) {
@@ -444,13 +505,13 @@ class CombatEngine {
 
   void _castAbility(CombatUnit caster, CombatUnit primaryTarget) {
     caster.castFlash = 1.0;
+    caster.attackAnim = 1.0;
     final starScale = switch (caster.starLevel) {
       2 => 1.55,
       3 => 2.40,
       _ => 1.0,
     };
-    final power =
-        caster.ability.power * starScale * (caster.ap / 100.0);
+    final power = caster.ability.power * starScale * (caster.ap / 100.0);
     final isMagic = caster.ability.isMagic;
 
     switch (caster.ability.type) {
@@ -472,7 +533,7 @@ class CombatEngine {
           type: VfxType.burst,
           row: primaryTarget.row.toDouble(),
           col: primaryTarget.col.toDouble(),
-          radiusHex: 0.9,
+          radiusHex: 0.95,
           color: caster.primaryColor,
         ));
 
@@ -526,7 +587,7 @@ class CombatEngine {
           type: VfxType.shield,
           row: caster.row.toDouble(),
           col: caster.col.toDouble(),
-          radiusHex: 0.9,
+          radiusHex: 0.95,
           color: const Color(0xFF38BDF8),
         ));
         floatingTexts.add(FloatingText(
@@ -535,7 +596,6 @@ class CombatEngine {
           col: caster.col.toDouble(),
           color: const Color(0xFF7DD3FC),
         ));
-        // Also deal light splash to adjacent enemy if melee.
         _applyDamage(caster, primaryTarget, power * 0.45,
             isMagic: isMagic, canCrit: false);
 
@@ -553,7 +613,7 @@ class CombatEngine {
             type: VfxType.heal,
             row: ally.row.toDouble(),
             col: ally.col.toDouble(),
-            radiusHex: 0.85,
+            radiusHex: 0.9,
             color: const Color(0xFF34D399),
           ));
           floatingTexts.add(FloatingText(
@@ -574,11 +634,10 @@ class CombatEngine {
           type: VfxType.burst,
           row: target.row.toDouble(),
           col: target.col.toDouble(),
-          radiusHex: 0.8,
+          radiusHex: 0.85,
           color: const Color(0xFFF43F5E),
         ));
-        _applyDamage(caster, target, power,
-            isMagic: isMagic, canCrit: true);
+        _applyDamage(caster, target, power, isMagic: isMagic, canCrit: true);
 
       case AbilityType.multiShot:
         final enemies = units
@@ -635,7 +694,6 @@ class CombatEngine {
     dmg *= mitigation * (1.0 - target.damageReduction);
     dmg = max(1.0, dmg);
 
-    // Shield absorbs first.
     if (target.shield > 0) {
       if (target.shield >= dmg) {
         target.shield -= dmg;
@@ -650,7 +708,6 @@ class CombatEngine {
     target.hitFlash = isDot ? 0.25 : 1.0;
     target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
 
-    // Lifesteal
     if (attacker != null && attacker.lifesteal > 0 && dmg > 0) {
       attacker.hp = min(attacker.maxHp, attacker.hp + dmg * attacker.lifesteal);
     }
@@ -695,7 +752,6 @@ class CombatEngine {
     }
   }
 
-  /// Runs the entire battle synchronously (used for bot-vs-bot matches and unit tests).
   CombatResult runToCompletion() {
     const dt = 1.0 / 30.0;
     int safety = 0;

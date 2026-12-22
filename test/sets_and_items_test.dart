@@ -52,11 +52,29 @@ void main() {
       expect(seenResults.length, 36);
     });
 
-    test('has 18 augments across Silver, Gold, and Prismatic tiers', () {
-      expect(AugmentsData.allAugments.length, 18);
-      expect(AugmentsData.byTier(AugmentTier.silver).length, 6);
-      expect(AugmentsData.byTier(AugmentTier.gold).length, 6);
-      expect(AugmentsData.byTier(AugmentTier.prismatic).length, 6);
+    test('has 24 augments across Silver, Gold, and Prismatic tiers + 4 portals', () {
+      expect(AugmentsData.allAugments.length, 24);
+      expect(AugmentsData.byTier(AugmentTier.silver).length, 8);
+      expect(AugmentsData.byTier(AugmentTier.gold).length, 8);
+      expect(AugmentsData.byTier(AugmentTier.prismatic).length, 8);
+      expect(AugmentsData.hextechPortals.length, 4);
+    });
+
+    test('art_manifest maps all 110 champions to existing portrait PNGs', () {
+      final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
+          as Map<String, dynamic>;
+      expect(manifest.length, 110);
+      for (final entry in manifest.entries) {
+        final m = entry.value as Map<String, dynamic>;
+        expect(File(m['portrait'] as String).existsSync(), isTrue,
+            reason: 'Missing portrait for ${entry.key}');
+        final chibi = m['chibi'] as String?;
+        if (chibi != null) {
+          expect(File(chibi).existsSync(), isTrue,
+              reason: 'Missing chibi for ${entry.key}');
+        }
+      }
+      expect(File('assets/ui/home_banner.png').existsSync(), isTrue);
     });
   });
 }

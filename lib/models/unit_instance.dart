@@ -5,6 +5,8 @@ class UnitInstance {
   final List<String> itemIds; // max 3
   bool isChosen; // also used for Headliner
   String? bonusTraitId;
+  String? chosenStatType; // 'hp', 'ad', 'ap', 'mana'
+  String? headlinerEffectDesc;
   int? boardRow; // 4..7 on own board
   int? boardCol; // 0..6
   int? benchIndex; // 0..8
@@ -16,6 +18,8 @@ class UnitInstance {
     List<String>? itemIds,
     this.isChosen = false,
     this.bonusTraitId,
+    this.chosenStatType,
+    this.headlinerEffectDesc,
     this.boardRow,
     this.boardCol,
     this.benchIndex,
@@ -31,6 +35,8 @@ class UnitInstance {
         itemIds: List<String>.from(itemIds),
         isChosen: isChosen,
         bonusTraitId: bonusTraitId,
+        chosenStatType: chosenStatType,
+        headlinerEffectDesc: headlinerEffectDesc,
         boardRow: boardRow,
         boardCol: boardCol,
         benchIndex: benchIndex,
@@ -43,6 +49,8 @@ class UnitInstance {
         'itemIds': itemIds,
         'isChosen': isChosen,
         'bonusTraitId': bonusTraitId,
+        'chosenStatType': chosenStatType,
+        'headlinerEffectDesc': headlinerEffectDesc,
         'boardRow': boardRow,
         'boardCol': boardCol,
         'benchIndex': benchIndex,
@@ -55,6 +63,8 @@ class UnitInstance {
         itemIds: (json['itemIds'] as List<dynamic>? ?? const []).cast<String>(),
         isChosen: (json['isChosen'] as bool?) ?? false,
         bonusTraitId: json['bonusTraitId'] as String?,
+        chosenStatType: json['chosenStatType'] as String?,
+        headlinerEffectDesc: json['headlinerEffectDesc'] as String?,
         boardRow: (json['boardRow'] as num?)?.toInt(),
         boardCol: (json['boardCol'] as num?)?.toInt(),
         benchIndex: (json['benchIndex'] as num?)?.toInt(),

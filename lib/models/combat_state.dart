@@ -54,6 +54,9 @@ class CombatUnit {
   double moveCooldown;
   double hitFlash;
   double castFlash;
+  double attackAnim; // 0..1 swing pulse
+  double hopHeight; // visual jump offset while moving
+  bool onSpotlight; // Set 10 spotlight hex
   double lungeOffsetX;
   double lungeOffsetY;
   bool facingRight;
@@ -103,6 +106,9 @@ class CombatUnit {
     this.moveCooldown = 0.0,
     this.hitFlash = 0,
     this.castFlash = 0,
+    this.attackAnim = 0,
+    this.hopHeight = 0,
+    this.onSpotlight = false,
     this.lungeOffsetX = 0,
     this.lungeOffsetY = 0,
     this.facingRight = true,

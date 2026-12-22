@@ -39,6 +39,8 @@ class ShopManager {
     9: [10, 15, 25, 32, 18],
   };
 
+  static const List<String> _chosenStats = ['hp', 'ad', 'ap', 'mana'];
+
   static Map<String, int> createInitialPool(SetDefinition set) {
     final pool = <String, int>{};
     for (final c in set.champions) {
@@ -88,6 +90,20 @@ class ShopManager {
     return used;
   }
 
+  static String chosenStatLabel(String? type) => switch (type) {
+        'hp' => '+400 Máu',
+        'ad' => '+30 SMCK',
+        'ap' => '+35 SMPT',
+        'mana' => '-25% Mana',
+        _ => '+200 Máu',
+      };
+
+  static String _headlinerEffectFor(ChampionDefinition champ) {
+    if (champ.range <= 1 && champ.hp >= 760) return '+250 Máu & +20% TĐ';
+    if (champ.ability.isMagic) return '+35 SMPT & +3 Mana/s';
+    return '+30 SMCK & +20% Chí mạng';
+  }
+
   static List<ShopSlot> rollShop(
     PlayerState player,
     SetDefinition set,
@@ -99,11 +115,23 @@ class ShopManager {
       byCost.putIfAbsent(c.cost, () => []).add(c);
     }
 
-    final supportsChosen = set.mechanic == SetMechanic.chosen ||
-        set.mechanic == SetMechanic.headliner;
-    final canOfferChosen =
-        supportsChosen && !player.hasChosenUnit && rng.nextDouble() < 0.42;
-    final chosenSlotIndex = canOfferChosen ? rng.nextInt(5) : -1;
+    player.shopsSinceSpecial++;
+    int specialSlotIndex = -1;
+
+    if (set.mechanic == SetMechanic.chosen) {
+      // Set 4 Chosen: Guaranteed at least every 2nd shop when player has no Chosen!
+      if (!player.hasChosenUnit &&
+          (player.shopsSinceSpecial >= 2 || rng.nextDouble() < 0.65)) {
+        specialSlotIndex = rng.nextInt(5);
+        player.shopsSinceSpecial = 0;
+      }
+    } else if (set.mechanic == SetMechanic.headliner) {
+      // Set 10 Headliner: EVERY shop when player has no Headliner, every 4th shop otherwise!
+      if (!player.hasChosenUnit || player.shopsSinceSpecial >= 4) {
+        specialSlotIndex = rng.nextInt(5);
+        player.shopsSinceSpecial = 0;
+      }
+    }
 
     final slots = <ShopSlot>[];
     for (int i = 0; i < 5; i++) {
@@ -121,18 +149,49 @@ class ShopManager {
       }
 
       final pick = candidates[rng.nextInt(candidates.length)];
-      final isChosen = i == chosenSlotIndex && (pool[pick.id] ?? 0) >= 3;
-      final bonusTrait = isChosen && pick.traits.isNotEmpty
+      final isSpecial = i == specialSlotIndex && (pool[pick.id] ?? 0) >= 3;
+      final bonusTrait = isSpecial && pick.traits.isNotEmpty
           ? pick.traits[rng.nextInt(pick.traits.length)]
           : null;
+      final chosenType =
+          isSpecial && set.mechanic == SetMechanic.chosen
+              ? _chosenStats[rng.nextInt(_chosenStats.length)]
+              : null;
+      final headlinerDesc =
+          isSpecial && set.mechanic == SetMechanic.headliner
+              ? _headlinerEffectFor(pick)
+              : null;
+
       slots.add(ShopSlot(
         championId: pick.id,
-        isChosen: isChosen,
+        isChosen: isSpecial,
         bonusTraitId: bonusTrait,
-        cost: isChosen ? pick.cost * 3 : pick.cost,
+        chosenStatType: chosenType,
+        headlinerEffectDesc: headlinerDesc,
+        cost: isSpecial ? pick.cost * 3 : pick.cost,
       ));
     }
     return slots;
+  }
+
+  /// Counts how many copies of [championId] exist at 1-star to highlight shop upgrades.
+  static int countCopies(PlayerState player, String championId, int star) =>
+      player.units
+          .where((u) => u.championId == championId && u.starLevel == star)
+          .length;
+
+  /// Returns 2 or 3 if buying [slot] will immediately merge into a higher star, else 0.
+  static int predictedMergeStar(PlayerState player, ShopSlot slot) {
+    if (slot.isEmpty || slot.championId == null) return 0;
+    final cid = slot.championId!;
+    if (slot.isChosen) {
+      return countCopies(player, cid, 2) >= 2 ? 3 : 0;
+    }
+    final c1 = countCopies(player, cid, 1);
+    final c2 = countCopies(player, cid, 2);
+    if (c1 >= 2 && c2 >= 2) return 3;
+    if (c1 >= 2) return 2;
+    return 0;
   }
 
   /// Attempts to buy shop slot [slotIndex]. Returns true if successful.
@@ -153,14 +212,30 @@ class ShopManager {
     final poolNeed = slot.isChosen ? 3 : 1;
     if ((match.poolCounts[champ.id] ?? 0) < poolNeed) return false;
 
+    // Headliner/Chosen replacement rule: if buying a special while already owning one, replace old only if empty bench? Allow buying if bench has space & auto-demote? Keep authentic TFT rule: can buy only if player sells old OR has no special.
+    if (slot.isChosen && player.hasChosenUnit) {
+      // Allow in Set 10 Headliner if player wants to swap later: auto-clear old flag.
+      if (set.mechanic == SetMechanic.headliner) {
+        for (final old in player.units) {
+          if (old.isChosen) {
+            old.isChosen = false;
+            old.bonusTraitId = null;
+            old.headlinerEffectDesc = null;
+          }
+        }
+      } else {
+        return false;
+      }
+    }
+
     final benchSlot = player.firstEmptyBenchSlot();
-    final sameOneStars =
-        player.units.where((u) => u.championId == champ.id && u.starLevel == 1).length;
+    final sameOneStars = countCopies(player, champ.id, 1);
     final canAutoMergeImmediately = !slot.isChosen && sameOneStars >= 2;
     if (benchSlot == null && !canAutoMergeImmediately) return false;
 
     player.gold -= slot.cost;
-    match.poolCounts[champ.id] = (match.poolCounts[champ.id] ?? poolNeed) - poolNeed;
+    match.poolCounts[champ.id] =
+        max(0, (match.poolCounts[champ.id] ?? poolNeed) - poolNeed);
 
     final unit = UnitInstance(
       id: match.allocateUnitId(),
@@ -168,6 +243,8 @@ class ShopManager {
       starLevel: slot.isChosen ? 2 : 1,
       isChosen: slot.isChosen,
       bonusTraitId: slot.bonusTraitId,
+      chosenStatType: slot.chosenStatType,
+      headlinerEffectDesc: slot.headlinerEffectDesc,
       benchIndex: benchSlot,
     );
     player.units.add(unit);
@@ -187,7 +264,6 @@ class ShopManager {
             .toList();
         if (copies.length < 3) break;
 
-        // Prefer keeping a unit already on the board or chosen.
         copies.sort((a, b) {
           if (a.isOnBoard && !b.isOnBoard) return -1;
           if (!a.isOnBoard && b.isOnBoard) return 1;
@@ -202,8 +278,10 @@ class ShopManager {
         keeper.starLevel = star + 1;
         keeper.isChosen = keeper.isChosen || sac1.isChosen || sac2.isChosen;
         keeper.bonusTraitId ??= sac1.bonusTraitId ?? sac2.bonusTraitId;
+        keeper.chosenStatType ??= sac1.chosenStatType ?? sac2.chosenStatType;
+        keeper.headlinerEffectDesc ??=
+            sac1.headlinerEffectDesc ?? sac2.headlinerEffectDesc;
 
-        // Merge items safely (max 3), overflow back to bag.
         final incomingItems = [...sac1.itemIds, ...sac2.itemIds];
         for (final itemId in incomingItems) {
           equipItemOnUnit(player, keeper, itemId, fromBag: false);
@@ -217,7 +295,6 @@ class ShopManager {
     return mergedAny;
   }
 
-  /// Returns refund value for selling a unit.
   static int sellValue(UnitInstance unit, SetDefinition set) {
     final champ = set.getChampion(unit.championId);
     final base = champ?.cost ?? 1;
@@ -246,8 +323,37 @@ class ShopManager {
     player.units.remove(unit);
   }
 
-  /// Equips [itemId] onto [unit], auto-combining components if possible.
-  /// Overflow goes back to [player.itemBag].
+  /// Uses a Champion Duplicator consumable to clone a 1★ copy of [target].
+  static bool useDuplicator(
+    MatchState match,
+    PlayerState player,
+    UnitInstance target,
+  ) {
+    if (player.duplicators <= 0) return false;
+    final benchSlot = player.firstEmptyBenchSlot();
+    final canAutoMerge = countCopies(player, target.championId, 1) >= 2;
+    if (benchSlot == null && !canAutoMerge) return false;
+
+    player.duplicators--;
+    player.units.add(UnitInstance(
+      id: match.allocateUnitId(),
+      championId: target.championId,
+      starLevel: 1,
+      benchIndex: benchSlot,
+    ));
+    tryAutoCombine(player, target.championId);
+    return true;
+  }
+
+  /// Uses a Magnetic Remover consumable to pop all items off [target] into bag.
+  static bool useRemover(PlayerState player, UnitInstance target) {
+    if (player.removers <= 0 || target.itemIds.isEmpty) return false;
+    player.removers--;
+    player.itemBag.addAll(target.itemIds);
+    target.itemIds.clear();
+    return true;
+  }
+
   static bool equipItemOnUnit(
     PlayerState player,
     UnitInstance unit,
@@ -258,7 +364,6 @@ class ShopManager {
     if (item == null) return false;
 
     if (item.isComponent) {
-      // Check if unit already holds a component to combine with.
       final compIdx = unit.itemIds.indexWhere(
         (id) => ItemsData.byId(id)?.isComponent ?? false,
       );
@@ -279,7 +384,6 @@ class ShopManager {
       return true;
     }
 
-    // Full: return to bag if not already there.
     if (!fromBag) {
       player.itemBag.add(itemId);
     }

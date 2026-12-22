@@ -1,9 +1,41 @@
 import 'unit_instance.dart';
 
+enum BotDifficulty {
+  easy,
+  hard,
+  veryHard;
+
+  String get displayName => switch (this) {
+        BotDifficulty.easy => 'Dễ',
+        BotDifficulty.hard => 'Khó',
+        BotDifficulty.veryHard => 'Rất Khó',
+      };
+
+  String get shortLabel => switch (this) {
+        BotDifficulty.easy => 'DỄ',
+        BotDifficulty.hard => 'KHÓ',
+        BotDifficulty.veryHard => 'RẤT KHÓ',
+      };
+
+  String get description => switch (this) {
+        BotDifficulty.easy => 'Bot đánh thư giãn, ít xoay bài, phù hợp tập đội hình & lên 3★.',
+        BotDifficulty.hard => 'Bot giữ lợi tức chuẩn TFT, lên cấp đúng nhịp & ghép tộc/hệ tốt.',
+        BotDifficulty.veryHard => 'Bot meta Thách Đấu: Fast-8/9, ghép đồ chuẩn BIS & xếp bài khắc chế.',
+      };
+
+  static BotDifficulty fromString(String? value) => switch (value) {
+        'easy' => BotDifficulty.easy,
+        'veryHard' => BotDifficulty.veryHard,
+        _ => BotDifficulty.hard,
+      };
+}
+
 class ShopSlot {
   final String? championId;
   final bool isChosen;
   final String? bonusTraitId;
+  final String? chosenStatType; // 'hp', 'ad', 'ap', 'mana'
+  final String? headlinerEffectDesc;
   final int cost;
   final bool purchased;
 
@@ -11,6 +43,8 @@ class ShopSlot {
     this.championId,
     this.isChosen = false,
     this.bonusTraitId,
+    this.chosenStatType,
+    this.headlinerEffectDesc,
     this.cost = 0,
     this.purchased = false,
   });
@@ -21,6 +55,8 @@ class ShopSlot {
         championId: championId,
         isChosen: isChosen,
         bonusTraitId: bonusTraitId,
+        chosenStatType: chosenStatType,
+        headlinerEffectDesc: headlinerEffectDesc,
         cost: cost,
         purchased: purchased ?? this.purchased,
       );
@@ -29,6 +65,8 @@ class ShopSlot {
         'championId': championId,
         'isChosen': isChosen,
         'bonusTraitId': bonusTraitId,
+        'chosenStatType': chosenStatType,
+        'headlinerEffectDesc': headlinerEffectDesc,
         'cost': cost,
         'purchased': purchased,
       };
@@ -37,6 +75,8 @@ class ShopSlot {
         championId: json['championId'] as String?,
         isChosen: (json['isChosen'] as bool?) ?? false,
         bonusTraitId: json['bonusTraitId'] as String?,
+        chosenStatType: json['chosenStatType'] as String?,
+        headlinerEffectDesc: json['headlinerEffectDesc'] as String?,
         cost: (json['cost'] as num?)?.toInt() ?? 0,
         purchased: (json['purchased'] as bool?) ?? false,
       );
@@ -66,6 +106,16 @@ class PlayerState {
   bool alive;
   int eliminationOrder; // 0 if alive; higher = survived longer
 
+  // Round feedback & seasonal consumables
+  int lastHpDelta; // negative when took damage last round (e.g. -11)
+  String? lastRoundResult; // 'W' or 'L'
+  int duplicators; // Set 4 Lucky Lantern / Set 7 Treasure Dragon
+  int removers; // Set 4 Lucky Lantern / Set 7 Treasure Dragon
+  int shopsSinceSpecial; // Guarantees Chosen (Set 4) / Headliner (Set 10)
+  int heartsteelHearts; // Set 10 Heartsteel stack
+  int heartsteelRounds; // Set 10 counter toward 4-round cashout
+  bool heartsteelRaisedStakes;
+
   final List<UnitInstance> units;
   final List<String> itemBag;
   final List<String> augmentIds;
@@ -89,6 +139,14 @@ class PlayerState {
     this.bonusInterestCap = 0,
     this.alive = true,
     this.eliminationOrder = 0,
+    this.lastHpDelta = 0,
+    this.lastRoundResult,
+    this.duplicators = 0,
+    this.removers = 0,
+    this.shopsSinceSpecial = 0,
+    this.heartsteelHearts = 0,
+    this.heartsteelRounds = 0,
+    this.heartsteelRaisedStakes = false,
     List<UnitInstance>? units,
     List<String>? itemBag,
     List<String>? augmentIds,
@@ -163,6 +221,14 @@ class PlayerState {
         'bonusInterestCap': bonusInterestCap,
         'alive': alive,
         'eliminationOrder': eliminationOrder,
+        'lastHpDelta': lastHpDelta,
+        'lastRoundResult': lastRoundResult,
+        'duplicators': duplicators,
+        'removers': removers,
+        'shopsSinceSpecial': shopsSinceSpecial,
+        'heartsteelHearts': heartsteelHearts,
+        'heartsteelRounds': heartsteelRounds,
+        'heartsteelRaisedStakes': heartsteelRaisedStakes,
         'units': units.map((u) => u.toJson()).toList(),
         'itemBag': itemBag,
         'augmentIds': augmentIds,
@@ -190,6 +256,15 @@ class PlayerState {
         bonusInterestCap: (json['bonusInterestCap'] as num?)?.toInt() ?? 0,
         alive: (json['alive'] as bool?) ?? true,
         eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
+        lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
+        lastRoundResult: json['lastRoundResult'] as String?,
+        duplicators: (json['duplicators'] as num?)?.toInt() ?? 0,
+        removers: (json['removers'] as num?)?.toInt() ?? 0,
+        shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
+        heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
+        heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
+        heartsteelRaisedStakes:
+            (json['heartsteelRaisedStakes'] as bool?) ?? false,
         units: (json['units'] as List<dynamic>? ?? const [])
             .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
             .toList(),

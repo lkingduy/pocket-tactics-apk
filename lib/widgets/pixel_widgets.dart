@@ -2,18 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import '../data/items_data.dart';
 import '../models/item.dart';
 import '../models/set_definition.dart';
-import '../rendering/pixel_sprites.dart';
+import '../services/pixel_asset_cache.dart';
 
 /// Shared color palette for the retro pixel handheld theme.
 class PixelTheme {
-  static const Color bg = Color(0xFF0B101A);
+  static const Color bg = Color(0xFF0A0E17);
   static const Color panel = Color(0xFF131B2A);
-  static const Color panelLight = Color(0xFF1C273B);
-  static const Color border = Color(0xFF334155);
+  static const Color panelLight = Color(0xFF1D283D);
+  static const Color border = Color(0xFF364866);
   static const Color gold = Color(0xFFFACC15);
   static const Color cyan = Color(0xFF38BDF8);
   static const Color green = Color(0xFF22C55E);
   static const Color red = Color(0xFFEF4444);
+  static const Color purple = Color(0xFFC084FC);
   static const Color textPrimary = Color(0xFFF1F5F9);
   static const Color textMuted = Color(0xFF94A3B8);
 
@@ -25,8 +26,22 @@ class PixelTheme {
         5 => const Color(0xFFF59E0B),
         _ => const Color(0xFF94A3B8),
       };
+
+  static LinearGradient costGradient(int cost) {
+    final c = costColor(cost);
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Color.lerp(c, Colors.white, 0.25)!,
+        c,
+        Color.lerp(c, Colors.black, 0.35)!,
+      ],
+    );
+  }
 }
 
+/// Commercial 16-bit Pixel Portrait Widget (sharp nearest-neighbor rendering).
 class PixelUnitIcon extends StatelessWidget {
   final ChampionDefinition champion;
   final double size;
@@ -41,36 +56,33 @@ class PixelUnitIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size.square(size),
-      painter: _UnitIconPainter(champion, flipX),
+    final path = PixelAssetCache.instance.portraitPathFor(
+      champion.id,
+      fallbackArchetype: champion.spriteArchetype,
+    );
+    Widget img = Image.asset(
+      path,
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      filterQuality: FilterQuality.none,
+      errorBuilder: (_, _, _) => Container(
+        width: size,
+        height: size,
+        color: champion.primary,
+      ),
+    );
+    if (flipX) {
+      img = Transform.scale(scaleX: -1, child: img);
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(4),
+      child: img,
     );
   }
 }
 
-class _UnitIconPainter extends CustomPainter {
-  final ChampionDefinition champion;
-  final bool flipX;
-  const _UnitIconPainter(this.champion, this.flipX);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    PixelSprites.drawUnit(
-      canvas,
-      Offset.zero & size,
-      archetype: champion.spriteArchetype,
-      primary: champion.primary,
-      secondary: champion.secondary,
-      accent: champion.accent,
-      flipX: flipX,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _UnitIconPainter oldDelegate) =>
-      oldDelegate.champion.id != champion.id || oldDelegate.flipX != flipX;
-}
-
+/// Crisp 16x16 Pixel Item Icon Widget.
 class PixelItemIcon extends StatelessWidget {
   final ItemDefinition item;
   final double size;
@@ -83,31 +95,19 @@ class PixelItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size.square(size),
-      painter: _ItemIconPainter(item),
+    return Image.asset(
+      'assets/items/${item.id}.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.none,
+      errorBuilder: (_, _, _) => Container(
+        width: size,
+        height: size,
+        color: item.color,
+      ),
     );
   }
-}
-
-class _ItemIconPainter extends CustomPainter {
-  final ItemDefinition item;
-  const _ItemIconPainter(this.item);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    PixelSprites.drawItem(
-      canvas,
-      Offset.zero & size,
-      iconKey: item.iconKey,
-      primary: item.color,
-      accent: item.accent,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _ItemIconPainter oldDelegate) =>
-      oldDelegate.item.id != item.id;
 }
 
 class PixelButton extends StatelessWidget {
@@ -145,10 +145,19 @@ class PixelButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: enabled
-                  ? Color.lerp(color, Colors.white, 0.28)!
+                  ? Color.lerp(color, Colors.white, 0.34)!
                   : PixelTheme.border,
               width: 1.5,
             ),
+            boxShadow: enabled
+                ? [
+                    BoxShadow(
+                      color: const Color(0x66000000),
+                      offset: const Offset(0, 2),
+                      blurRadius: 0,
+                    ),
+                  ]
+                : null,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -242,7 +251,7 @@ void showItemRecipesDialog(BuildContext context) {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  PixelItemIcon(item: c, size: 16),
+                                  PixelItemIcon(item: c, size: 18),
                                   const SizedBox(width: 4),
                                   Text(
                                     c.shortName,
@@ -281,11 +290,11 @@ void showItemRecipesDialog(BuildContext context) {
                             ),
                             child: Row(
                               children: [
-                                PixelItemIcon(item: sel, size: 16),
+                                PixelItemIcon(item: sel, size: 18),
                                 const Text('+', style: TextStyle(color: Colors.white54, fontSize: 11)),
-                                PixelItemIcon(item: other, size: 16),
+                                PixelItemIcon(item: other, size: 18),
                                 const Text(' → ', style: TextStyle(color: PixelTheme.gold, fontSize: 11)),
-                                PixelItemIcon(item: result, size: 20),
+                                PixelItemIcon(item: result, size: 22),
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Column(
@@ -337,7 +346,7 @@ void showControlsDialog(BuildContext context) {
     ('A / Enter / Space', 'Chọn tướng, đặt tướng, mua shop, gắn trang bị'),
     ('B / Esc / Backspace', 'Hủy chọn / Quay lại'),
     ('X / R', 'Đổi cửa hàng (Reroll 2g)'),
-    ('Y / S', 'Bán tướng đang chọn hoặc xem thông tin'),
+    ('Y / S', 'Xem chi tiết / Bán tướng / Dùng Máy Nhân Bản'),
     ('L1 / Q', 'Mua Kinh nghiệm (XP 4g)'),
     ('R1 / E', 'Chuyển khu vực điều khiển (hoặc tăng tốc 1x/2x khi đánh)'),
     ('Select / F', 'Bắt đầu giao tranh ngay (CHIẾN!)'),
