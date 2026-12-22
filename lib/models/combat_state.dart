@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+import '../data/champion_combat_profiles.dart';
 import 'set_definition.dart';
 
 enum UnitAnimState { idle, walk, attack, cast, hit, death }
@@ -20,6 +21,7 @@ class CombatUnit {
   final Color secondaryColor;
   final Color accentColor;
   final AbilityDefinition ability;
+  final ChampionCombatProfile combatProfile;
   final List<String> itemIds;
   final List<String> thiefTempItems;
 
@@ -160,6 +162,15 @@ class CombatUnit {
   double walkPhase; // continuous cycle for walk bounce & lean
   double deathProgress; // 0..1 collapse/fade animation when dead
   double recoilOffsetX; // hit knockback kick
+  double attackSide; // alternates 1.0 / -1.0 for left-right punches/slashes/daggers
+  double attackTargetRow;
+  double attackTargetCol;
+  double castJumpHeight; // vertical leap height for leapSlam / channelSky
+  double spinAngle; // accumulated radians for spin cast motion
+  double afterimageTimer; // 0..1 fades ghost silhouettes after dash/blink
+  double dashFromRow;
+  double dashFromCol;
+  double castChannelTimer; // sustained recoil/channel glow timer
   UnitAnimState animState;
   bool onSpotlight; // Set 10 spotlight hex
   double lungeOffsetX;
@@ -188,6 +199,7 @@ class CombatUnit {
     required this.secondaryColor,
     required this.accentColor,
     required this.ability,
+    ChampionCombatProfile? combatProfile,
     required this.itemIds,
     List<String>? thiefTempItems,
     required this.row,
@@ -308,6 +320,11 @@ class CombatUnit {
     this.walkPhase = 0,
     this.deathProgress = 0,
     this.recoilOffsetX = 0,
+    this.attackSide = 1.0,
+    this.castJumpHeight = 0,
+    this.spinAngle = 0,
+    this.afterimageTimer = 0,
+    this.castChannelTimer = 0,
     this.animState = UnitAnimState.idle,
     this.onSpotlight = false,
     this.lungeOffsetX = 0,
@@ -318,10 +335,22 @@ class CombatUnit {
     this.targetId,
   })  : traits = traits ?? const [],
         thiefTempItems = thiefTempItems ?? [],
+        combatProfile = combatProfile ??
+            ChampionCombatProfile.resolve(
+              name: name,
+              range: range,
+              spriteArchetype: spriteArchetype,
+              ability: ability,
+              pveSpriteKey: pveSpriteKey,
+            ),
         baseAttackSpeed = attackSpeed,
         hp = maxHp,
         visualRow = row.toDouble(),
         visualCol = col.toDouble(),
+        attackTargetRow = row.toDouble(),
+        attackTargetCol = col.toDouble(),
+        dashFromRow = row.toDouble(),
+        dashFromCol = col.toDouble(),
         lastDeathRow = row.toDouble(),
         lastDeathCol = col.toDouble();
 
@@ -376,6 +405,12 @@ class Projectile {
   final double toCol;
   final Color color;
   final bool isSpell;
+  final ProjectileStyle style;
+  final VfxElement element;
+  final double scale;
+  final bool returning;
+  double spinPhase;
+  final void Function()? onImpact;
   double progress; // 0..1
   final double speed;
 
@@ -388,8 +423,14 @@ class Projectile {
     required this.toCol,
     required this.color,
     this.isSpell = false,
+    this.style = ProjectileStyle.orb,
+    this.element = VfxElement.hextech,
+    this.scale = 1.0,
+    this.returning = false,
+    this.spinPhase = 0.0,
+    this.onImpact,
     this.progress = 0,
-    this.speed = 3.8,
+    this.speed = 6.2,
   });
 }
 
@@ -409,6 +450,27 @@ enum VfxType {
   orbPop,
   eliminationBoom,
   goldSpark,
+  // Style-specific attack & signature ability VFX
+  swordArc,
+  heavyCrack,
+  daggerCross,
+  spearPierce,
+  punchShock,
+  clawRake,
+  muzzleFlash,
+  hookChain,
+  sniperLine,
+  coneBarrage,
+  tornadoWave,
+  executeMark,
+  shadowClone,
+  timeDome,
+  skyPillar,
+  dragonCone,
+  runeCircle,
+  musicPulse,
+  hexShield,
+  groundScorch,
 }
 
 class VisualEffect {
@@ -421,6 +483,8 @@ class VisualEffect {
   final double? toCol;
   final double radiusHex;
   final Color color;
+  final Color? secondaryColor;
+  final double angle;
   double age;
   final double duration;
 
@@ -434,12 +498,24 @@ class VisualEffect {
     this.toCol,
     required this.radiusHex,
     required this.color,
+    this.secondaryColor,
+    this.angle = 0.0,
     this.age = 0,
     this.duration = 0.45,
   });
 
   double get t => (age / duration).clamp(0.0, 1.0);
   bool get done => age >= duration;
+}
+
+class ScheduledCombatAction {
+  double delay;
+  final void Function() action;
+
+  ScheduledCombatAction({
+    required this.delay,
+    required this.action,
+  });
 }
 
 class FloatingText {

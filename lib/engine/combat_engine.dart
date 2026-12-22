@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/painting.dart';
 import '../data/augments_data.dart';
+import '../data/champion_combat_profiles.dart';
 import '../data/items_data.dart';
 import '../models/augment.dart';
 import '../models/combat_state.dart';
@@ -20,6 +21,7 @@ class CombatEngine {
   final List<Projectile> projectiles = [];
   final List<VisualEffect> effects = [];
   final List<FloatingText> floatingTexts = [];
+  final List<ScheduledCombatAction> _scheduledActions = [];
   final List<DamageMeterEntry> lastDamageSnapshot = [];
   final Random _rng;
 
@@ -811,14 +813,34 @@ class CombatEngine {
       u.hopHeight = (moveDist * 14.0).clamp(0.0, 10.0);
       u.hitFlash = max(0, u.hitFlash - dt * 5.0);
       u.castFlash = max(0, u.castFlash - dt * 2.4);
-      u.castAnim = max(0, u.castAnim - dt * 2.2);
+      u.castAnim = max(0, u.castAnim - dt * 2.0);
       u.attackAnim = max(0, u.attackAnim - dt * 4.8);
+      u.afterimageTimer = max(0, u.afterimageTimer - dt * 2.8);
+      u.castChannelTimer = max(0, u.castChannelTimer - dt);
       u.lungeOffsetX *= exp(-dt * 14.0);
       u.lungeOffsetY *= exp(-dt * 14.0);
       u.recoilOffsetX *= exp(-dt * 16.0);
 
+      if (u.spinTimer > 0) {
+        u.spinAngle += dt * 18.0;
+      } else {
+        u.spinAngle *= exp(-dt * 12.0);
+        if (u.spinAngle.abs() < 0.02) u.spinAngle = 0.0;
+      }
+
+      if (u.combatProfile.castMotion == CastMotion.leapSlam && u.castAnim > 0) {
+        u.castJumpHeight = sin(u.castAnim * pi) * 28.0;
+      } else if ((u.combatProfile.castMotion == CastMotion.channelSky ||
+              u.combatProfile.castMotion == CastMotion.sanctuaryPulse) &&
+          u.castAnim > 0) {
+        u.castJumpHeight = sin(u.castAnim * pi) * 12.0;
+      } else {
+        u.castJumpHeight *= exp(-dt * 14.0);
+        if (u.castJumpHeight < 0.2) u.castJumpHeight = 0.0;
+      }
+
       // Derive active animation state by priority
-      if (u.castAnim > 0.15) {
+      if (u.castAnim > 0.12 || u.spinTimer > 0 || u.castChannelTimer > 0) {
         u.animState = UnitAnimState.cast;
       } else if (u.attackAnim > 0.12) {
         u.animState = UnitAnimState.attack;
@@ -858,10 +880,43 @@ class CombatEngine {
       if (u.brambleCd > 0) u.brambleCd = max(0, u.brambleCd - dt);
     }
 
+    // Advance projectiles and trigger synchronized onImpact callbacks cleanly
+    final arrivedProjectiles = <Projectile>[];
     for (final p in projectiles) {
       p.progress += dt * p.speed;
+      p.spinPhase += dt * 16.0;
+      if (p.progress >= 1.0) {
+        arrivedProjectiles.add(p);
+      }
     }
-    projectiles.removeWhere((p) => p.progress >= 1.0);
+    if (arrivedProjectiles.isNotEmpty) {
+      projectiles.removeWhere((p) => p.progress >= 1.0);
+      for (final p in arrivedProjectiles) {
+        if (!finished) {
+          p.onImpact?.call();
+        }
+      }
+    }
+
+    // Tick deterministic scheduled combat actions (multi-wave, sniper lock, meteor landing, etc.)
+    if (_scheduledActions.isNotEmpty) {
+      final ready = <ScheduledCombatAction>[];
+      for (final a in _scheduledActions) {
+        a.delay -= dt;
+        if (a.delay <= 0) {
+          ready.add(a);
+        }
+      }
+      if (ready.isNotEmpty) {
+        _scheduledActions.removeWhere((a) => a.delay <= 0);
+        for (final a in ready) {
+          if (!finished) {
+            a.action();
+          }
+        }
+      }
+    }
+
     for (final fx in effects) {
       fx.age += dt;
     }
@@ -1227,50 +1282,112 @@ class CombatEngine {
     return best;
   }
 
-  void _performAttack(CombatUnit attacker, CombatUnit target) {
-    attacker.attackCount++;
-    attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
-    attacker.attackAnim = 1.0;
-    attacker.animState = UnitAnimState.attack;
+  void _schedule(double delay, void Function() action) {
+    _scheduledActions.add(ScheduledCombatAction(delay: delay, action: action));
+  }
 
-    if (attacker.hasGuinsoo) attacker.guinsooStacks++;
-    if (attacker.hasTitans && attacker.titanStacks < 25) {
-      attacker.titanStacks++;
-      attacker.ad += 2;
-      attacker.ap += 2;
-      if (attacker.titanStacks == 25) {
-        attacker.armor += 25;
-        attacker.mr += 25;
-        attacker.modelScale = 1.25;
+  /// Perpendicular distance from point (pr, pc) to line segment (ar, ac) -> (br, bc).
+  static double _distPointToSegment(
+    double pr,
+    double pc,
+    double ar,
+    double ac,
+    double br,
+    double bc,
+  ) {
+    final vr = br - ar;
+    final vc = bc - ac;
+    final lenSq = vr * vr + vc * vc;
+    if (lenSq < 1e-6) {
+      return sqrt((pr - ar) * (pr - ar) + (pc - ac) * (pc - ac));
+    }
+    final t = (((pr - ar) * vr + (pc - ac) * vc) / lenSq).clamp(0.0, 1.0);
+    final projR = ar + t * vr;
+    final projC = ac + t * vc;
+    return sqrt((pr - projR) * (pr - projR) + (pc - projC) * (pc - projC));
+  }
+
+  static bool _isInCone(
+    CombatUnit origin,
+    double dirAngle,
+    CombatUnit target,
+    double maxRangeHex,
+    double halfAngleRad,
+  ) {
+    final dr = target.visualRow - origin.visualRow;
+    final dc = target.visualCol - origin.visualCol;
+    final d = sqrt(dr * dr + dc * dc);
+    if (d > maxRangeHex) return false;
+    if (d < 0.05) return true;
+    var diff = atan2(dr, dc) - dirAngle;
+    while (diff > pi) {
+      diff -= 2 * pi;
+    }
+    while (diff < -pi) {
+      diff += 2 * pi;
+    }
+    return diff.abs() <= halfAngleRad;
+  }
+
+  HexCoord? _findNearestEmptyAdjacent(
+    int targetRow,
+    int targetCol, {
+    CombatUnit? exclude,
+    int? preferAwayFromRow,
+    int? preferAwayFromCol,
+  }) {
+    final occ = _occupiedSet(exclude: exclude);
+    final candidates = HexGrid.neighbors(targetRow, targetCol)
+        .where((c) => !occ.contains(c))
+        .toList();
+    if (candidates.isEmpty) {
+      // Fall back to radius-2 ring if adjacent hexes are full.
+      for (int r = 0; r < HexGrid.rows; r++) {
+        for (int c = 0; c < HexGrid.cols; c++) {
+          final hc = HexCoord(r, c);
+          if (!occ.contains(hc) && HexGrid.hexDistance(targetRow, targetCol, r, c) <= 2) {
+            candidates.add(hc);
+          }
+        }
       }
     }
-
-    if (attacker.range > 1) {
-      projectiles.add(Projectile(
-        id: 'p_${_projSerial++}',
-        team: attacker.team,
-        fromRow: attacker.visualRow,
-        fromCol: attacker.visualCol,
-        toRow: target.visualRow,
-        toCol: target.visualCol,
-        color: attacker.accentColor,
-      ));
-    } else {
-      final dc = target.col - attacker.col;
-      final dr = target.row - attacker.row;
-      attacker.lungeOffsetX = dc.sign * 10.0;
-      attacker.lungeOffsetY = dr.sign * 10.0;
-      effects.add(VisualEffect(
-        type: VfxType.burst,
-        row: target.visualRow,
-        col: target.visualCol,
-        radiusHex: 0.42,
-        color: attacker.accentColor,
-        duration: 0.22,
-      ));
+    if (candidates.isEmpty) return null;
+    if (preferAwayFromRow != null && preferAwayFromCol != null) {
+      candidates.sort((a, b) =>
+          HexGrid.hexDistance(preferAwayFromRow, preferAwayFromCol, b.row, b.col)
+              .compareTo(HexGrid.hexDistance(
+                  preferAwayFromRow, preferAwayFromCol, a.row, a.col)));
     }
+    return candidates.first;
+  }
 
+  void _spawnElementalHitSpark(CombatUnit target, VfxElement elem, {double radius = 0.42}) {
+    effects.add(VisualEffect(
+      type: elem == VfxElement.ice
+          ? VfxType.iceNova
+          : elem == VfxElement.fire
+              ? VfxType.groundScorch
+              : VfxType.burst,
+      row: target.visualRow,
+      col: target.visualCol,
+      radiusHex: radius,
+      color: elem.primary,
+      secondaryColor: elem.core,
+      duration: 0.24,
+    ));
+  }
+
+  void _applyAttackOnHit(
+    CombatUnit attacker,
+    CombatUnit target, {
+    bool spawnImpactVfx = false,
+  }) {
+    if (!target.alive) return;
+    final elem = attacker.combatProfile.element;
     _applyDamage(attacker, target, attacker.ad, isMagic: false, canCrit: true);
+    if (spawnImpactVfx) {
+      _spawnElementalHitSpark(target, elem, radius: 0.36);
+    }
     if (attacker.hasBurn) {
       target.burnTimer = 4.0;
       target.woundTimer = 4.0;
@@ -1329,17 +1446,26 @@ class CombatEngine {
         ..sort((a, b) => HexGrid.hexDistance(attacker.row, attacker.col, a.row, a.col)
             .compareTo(HexGrid.hexDistance(attacker.row, attacker.col, b.row, b.col)));
       if (alt.isNotEmpty) {
+        final secTarget = alt.first;
         projectiles.add(Projectile(
           id: 'p_${_projSerial++}',
           team: attacker.team,
           fromRow: attacker.visualRow,
           fromCol: attacker.visualCol,
-          toRow: alt.first.visualRow,
-          toCol: alt.first.visualCol,
+          toRow: secTarget.visualRow,
+          toCol: secTarget.visualCol,
           color: const Color(0xFF2DD4BF),
+          style: attacker.combatProfile.projectileStyle,
+          element: VfxElement.wind,
+          scale: 0.85,
+          speed: 7.2,
+          onImpact: () {
+            if (secTarget.alive) {
+              _applyDamage(attacker, secTarget, attacker.ad * 0.55,
+                  isMagic: false, canCrit: false);
+            }
+          },
         ));
-        _applyDamage(attacker, alt.first, attacker.ad * 0.55,
-            isMagic: false, canCrit: false);
       }
     }
 
@@ -1358,12 +1484,230 @@ class CombatEngine {
     }
   }
 
+  void _performAttack(CombatUnit attacker, CombatUnit target) {
+    attacker.attackCount++;
+    attacker.attackSide = -attacker.attackSide;
+    attacker.attackTargetRow = target.visualRow;
+    attacker.attackTargetCol = target.visualCol;
+    attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
+    attacker.attackAnim = 1.0;
+    attacker.animState = UnitAnimState.attack;
+
+    if (attacker.hasGuinsoo) attacker.guinsooStacks++;
+    if (attacker.hasTitans && attacker.titanStacks < 25) {
+      attacker.titanStacks++;
+      attacker.ad += 2;
+      attacker.ap += 2;
+      if (attacker.titanStacks == 25) {
+        attacker.armor += 25;
+        attacker.mr += 25;
+        attacker.modelScale = 1.25;
+      }
+    }
+
+    final profile = attacker.combatProfile;
+    final elem = profile.element;
+    final style = profile.attackStyle;
+    final dr = target.visualRow - attacker.visualRow;
+    final dc = target.visualCol - attacker.visualCol;
+    final ang = atan2(dr, dc);
+    final normLen = max(0.001, sqrt(dr * dr + dc * dc));
+    final dirR = dr / normLen;
+    final dirC = dc / normLen;
+
+    if (attacker.range > 1) {
+      // Ranged crisp recoil & muzzle flash
+      if (style == AttackStyle.gunBullet || style == AttackStyle.bowArrow) {
+        attacker.lungeOffsetX = -dirC * 4.5;
+        attacker.lungeOffsetY = -dirR * 4.0;
+      }
+      if (style == AttackStyle.gunBullet || style == AttackStyle.dragonBreath) {
+        effects.add(VisualEffect(
+          type: VfxType.muzzleFlash,
+          row: attacker.visualRow + dirR * 0.25,
+          col: attacker.visualCol + dirC * 0.25,
+          radiusHex: 0.36,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          angle: ang,
+          duration: 0.14,
+        ));
+      }
+
+      projectiles.add(Projectile(
+        id: 'p_${_projSerial++}',
+        team: attacker.team,
+        fromRow: attacker.visualRow,
+        fromCol: attacker.visualCol,
+        toRow: target.visualRow,
+        toCol: target.visualCol,
+        color: elem.primary,
+        style: profile.projectileStyle,
+        element: elem,
+        scale: style == AttackStyle.dragonBreath ? 1.2 : 1.0,
+        speed: style == AttackStyle.gunBullet
+            ? 7.8
+            : style == AttackStyle.bowArrow
+                ? 6.8
+                : 6.0,
+        onImpact: () {
+          _applyAttackOnHit(attacker, target, spawnImpactVfx: true);
+        },
+      ));
+    } else {
+      // Melee: distinct lunge distance & strike VFX per AttackStyle
+      switch (style) {
+        case AttackStyle.swordSlash:
+          attacker.lungeOffsetX = dirC * 10.0;
+          attacker.lungeOffsetY = dirR * 9.0;
+          effects.add(VisualEffect(
+            type: VfxType.swordArc,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.62,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang + attacker.attackSide * 0.35,
+            duration: 0.22,
+          ));
+        case AttackStyle.heavySlam:
+          attacker.lungeOffsetX = dirC * 8.0;
+          attacker.lungeOffsetY = dirR * 7.5;
+          effects.add(VisualEffect(
+            type: VfxType.heavyCrack,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.68,
+            color: elem.primary,
+            secondaryColor: elem.secondary,
+            angle: ang,
+            duration: 0.28,
+          ));
+        case AttackStyle.twinDagger:
+          attacker.lungeOffsetX = dirC * 12.0;
+          attacker.lungeOffsetY = dirR * 10.5;
+          effects.add(VisualEffect(
+            type: VfxType.daggerCross,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.56,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang + attacker.attackSide * 0.6,
+            duration: 0.19,
+          ));
+        case AttackStyle.spearThrust:
+          attacker.lungeOffsetX = dirC * 14.0;
+          attacker.lungeOffsetY = dirR * 12.5;
+          effects.add(VisualEffect(
+            type: VfxType.spearPierce,
+            row: target.visualRow,
+            col: target.visualCol,
+            fromRow: attacker.visualRow,
+            fromCol: attacker.visualCol,
+            toRow: target.visualRow + dirR * 0.25,
+            toCol: target.visualCol + dirC * 0.25,
+            radiusHex: 0.45,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang,
+            duration: 0.18,
+          ));
+        case AttackStyle.brawlerPunch:
+          attacker.lungeOffsetX = dirC * 11.0 + (-dirR) * attacker.attackSide * 3.0;
+          attacker.lungeOffsetY = dirR * 10.0 + dirC * attacker.attackSide * 3.0;
+          effects.add(VisualEffect(
+            type: VfxType.punchShock,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.50,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang,
+            duration: 0.20,
+          ));
+        case AttackStyle.beastClaw:
+          attacker.lungeOffsetX = dirC * 12.0;
+          attacker.lungeOffsetY = dirR * 11.0;
+          effects.add(VisualEffect(
+            type: VfxType.clawRake,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.58,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang,
+            duration: 0.22,
+          ));
+        default:
+          attacker.lungeOffsetX = dirC * 10.0;
+          attacker.lungeOffsetY = dirR * 9.0;
+          effects.add(VisualEffect(
+            type: VfxType.burst,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.42,
+            color: elem.primary,
+            duration: 0.20,
+          ));
+      }
+      _applyAttackOnHit(attacker, target, spawnImpactVfx: false);
+    }
+  }
+
   void _castAbility(CombatUnit caster, CombatUnit primaryTarget) {
     caster.castFlash = 1.0;
     caster.castAnim = 1.0;
-    caster.attackAnim = 0.85;
+    caster.attackTargetRow = primaryTarget.visualRow;
+    caster.attackTargetCol = primaryTarget.visualCol;
     caster.animState = UnitAnimState.cast;
     caster.castCount++;
+
+    final elem = caster.combatProfile.element;
+    final motion = caster.combatProfile.castMotion;
+
+    // Trigger body-motion ground/body telegraph VFX (no ability-name floating text!)
+    switch (motion) {
+      case CastMotion.channelSky:
+      case CastMotion.channelBeam:
+        caster.castChannelTimer = 0.34;
+        effects.add(VisualEffect(
+          type: VfxType.runeCircle,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 0.92,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.46,
+        ));
+      case CastMotion.channelVolley:
+        caster.castChannelTimer = 0.32;
+      case CastMotion.fortifyRoar:
+        effects.add(VisualEffect(
+          type: VfxType.hexShield,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 0.90,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.42,
+        ));
+      case CastMotion.sanctuaryPulse:
+        effects.add(VisualEffect(
+          type: VfxType.musicPulse,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 1.45,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.48,
+        ));
+      case CastMotion.spin:
+      case CastMotion.leapSlam:
+      case CastMotion.blinkBackstab:
+      case CastMotion.dashThrough:
+        break;
+    }
 
     // Ionic Spark enemy punish!
     for (final e in units.where((x) =>
@@ -1415,7 +1759,11 @@ class CombatEngine {
 
     void applyAbDebuffs(CombatUnit t) {
       if (caster.ability.ccType != CcType.none) {
-        _applyCc(t, caster.ability.ccType, caster.ability.ccDuration > 0 ? caster.ability.ccDuration : 1.5);
+        _applyCc(
+          t,
+          caster.ability.ccType,
+          caster.ability.ccDuration > 0 ? caster.ability.ccDuration : 1.5,
+        );
       }
       if (caster.ability.sunder) t.sunderTimer = 4.0;
       if (caster.ability.shred) t.shredTimer = 4.0;
@@ -1424,6 +1772,850 @@ class CombatEngine {
         if (caster.hasBurn) t.burnTimer = 4.0;
       }
     }
+
+    final handledSignature = _castSignatureAbility(
+      caster,
+      primaryTarget,
+      power: power,
+      starScale: starScale,
+      isMagic: isMagic,
+      isTrue: isTrue,
+      applyAbDebuffs: applyAbDebuffs,
+    );
+
+    if (!handledSignature) {
+      _castFallbackAbility(
+        caster,
+        primaryTarget,
+        power: power,
+        starScale: starScale,
+        isMagic: isMagic,
+        isTrue: isTrue,
+        applyAbDebuffs: applyAbDebuffs,
+      );
+    }
+
+    // Mage double cast!
+    final mageTier = _teamMechanics[caster.team]?['mage'] ?? 0;
+    if (mageTier > 0 && !caster.isMageDoubleCast && caster.traits.contains('mage')) {
+      caster.isMageDoubleCast = true;
+      _castAbility(caster, primaryTarget);
+      caster.isMageDoubleCast = false;
+    }
+  }
+
+  bool _castSignatureAbility(
+    CombatUnit caster,
+    CombatUnit primaryTarget, {
+    required double power,
+    required double starScale,
+    required bool isMagic,
+    required bool isTrue,
+    required void Function(CombatUnit) applyAbDebuffs,
+  }) {
+    final sig = caster.combatProfile.signature;
+    final elem = caster.combatProfile.element;
+    if (sig == SignatureSkill.none) return false;
+
+    switch (sig) {
+      case SignatureSkill.ahriBoomerang:
+        final farEnemies = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)));
+        final endTarget = farEnemies.isNotEmpty ? farEnemies.first : primaryTarget;
+        final fromR = caster.visualRow;
+        final fromC = caster.visualCol;
+        final toR = endTarget.visualRow;
+        final toC = endTarget.visualCol;
+        projectiles.add(Projectile(
+          id: 'p_${_projSerial++}',
+          team: caster.team,
+          fromRow: fromR,
+          fromCol: fromC,
+          toRow: toR,
+          toCol: toC,
+          color: const Color(0xFF38BDF8),
+          isSpell: true,
+          style: ProjectileStyle.boomerang,
+          element: elem,
+          scale: 1.45,
+          speed: 3.8,
+          onImpact: () {
+            for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+              if (_distPointToSegment(e.visualRow, e.visualCol, fromR, fromC, toR, toC) <= 0.95) {
+                _applyDamage(caster, e, power * 0.65,
+                    isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+                applyAbDebuffs(e);
+              }
+            }
+            effects.add(VisualEffect(
+              type: VfxType.musicPulse,
+              row: toR,
+              col: toC,
+              radiusHex: 0.9,
+              color: const Color(0xFF38BDF8),
+              secondaryColor: elem.primary,
+              duration: 0.3,
+            ));
+            // Returning spirit orb back to Ahri!
+            projectiles.add(Projectile(
+              id: 'p_${_projSerial++}',
+              team: caster.team,
+              fromRow: toR,
+              fromCol: toC,
+              toRow: caster.visualRow,
+              toCol: caster.visualCol,
+              color: const Color(0xFFF472B6),
+              isSpell: true,
+              style: ProjectileStyle.boomerang,
+              element: VfxElement.music,
+              scale: 1.45,
+              returning: true,
+              speed: 4.0,
+              onImpact: () {
+                for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+                  if (_distPointToSegment(e.visualRow, e.visualCol, toR, toC,
+                          caster.visualRow, caster.visualCol) <=
+                      0.95) {
+                    _applyDamage(caster, e, power * 0.60,
+                        isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: true);
+                  }
+                }
+              },
+            ));
+          },
+        ));
+        return true;
+
+      case SignatureSkill.hookPull:
+        final enemies = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)));
+        final hooked = enemies.isNotEmpty ? enemies.first : primaryTarget;
+        effects.add(VisualEffect(
+          type: VfxType.hookChain,
+          row: hooked.visualRow,
+          col: hooked.visualCol,
+          fromRow: caster.visualRow,
+          fromCol: caster.visualCol,
+          toRow: hooked.visualRow,
+          toCol: hooked.visualCol,
+          radiusHex: 0.55,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.42,
+        ));
+        _schedule(0.18, () {
+          if (!hooked.alive) return;
+          final pullDest = _findNearestEmptyAdjacent(caster.row, caster.col, exclude: hooked);
+          if (pullDest != null && HexGrid.hexDistance(caster.row, caster.col, hooked.row, hooked.col) > 1) {
+            hooked.dashFromRow = hooked.visualRow;
+            hooked.dashFromCol = hooked.visualCol;
+            hooked.afterimageTimer = 0.7;
+            hooked.row = pullDest.row;
+            hooked.col = pullDest.col;
+          }
+          _applyDamage(caster, hooked, power,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          _applyCc(hooked, CcType.stun, max(1.5, caster.ability.ccDuration));
+          applyAbDebuffs(hooked);
+          effects.add(VisualEffect(
+            type: VfxType.punchShock,
+            row: hooked.row.toDouble(),
+            col: hooked.col.toDouble(),
+            radiusHex: 0.8,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            duration: 0.30,
+          ));
+        });
+        return true;
+
+      case SignatureSkill.leeSinKick:
+        final dr = primaryTarget.row - caster.row;
+        final dc = primaryTarget.col - caster.col;
+        final ang = atan2(dr.toDouble(), dc.toDouble());
+        caster.lungeOffsetX = dc.sign * 14.0;
+        caster.lungeOffsetY = dr.sign * 12.0;
+        effects.add(VisualEffect(
+          type: VfxType.punchShock,
+          row: primaryTarget.visualRow,
+          col: primaryTarget.visualCol,
+          radiusHex: 0.95,
+          color: const Color(0xFFFDE047),
+          secondaryColor: elem.primary,
+          angle: ang,
+          duration: 0.34,
+        ));
+        final pushDest = _findNearestEmptyAdjacent(
+          (primaryTarget.row + dr.sign).clamp(0, HexGrid.rows - 1),
+          (primaryTarget.col + dc.sign).clamp(0, HexGrid.cols - 1),
+          exclude: primaryTarget,
+          preferAwayFromRow: caster.row,
+          preferAwayFromCol: caster.col,
+        );
+        final oldR = primaryTarget.visualRow;
+        final oldC = primaryTarget.visualCol;
+        if (pushDest != null) {
+          primaryTarget.dashFromRow = oldR;
+          primaryTarget.dashFromCol = oldC;
+          primaryTarget.afterimageTimer = 0.85;
+          primaryTarget.row = pushDest.row;
+          primaryTarget.col = pushDest.col;
+          effects.add(VisualEffect(
+            type: VfxType.dashTrail,
+            row: oldR,
+            col: oldC,
+            fromRow: oldR,
+            fromCol: oldC,
+            toRow: pushDest.row.toDouble(),
+            toCol: pushDest.col.toDouble(),
+            radiusHex: 0.65,
+            color: const Color(0xFFFDE047),
+            duration: 0.36,
+          ));
+        }
+        _applyDamage(caster, primaryTarget, power,
+            isMagic: isMagic, canCrit: true, isTrue: isTrue);
+        _applyCc(primaryTarget, CcType.stun, max(1.6, caster.ability.ccDuration));
+        applyAbDebuffs(primaryTarget);
+        return true;
+
+      case SignatureSkill.yasuoTornado:
+        final oldR = caster.visualRow;
+        final oldC = caster.visualCol;
+        final dr = primaryTarget.visualRow - oldR;
+        final dc = primaryTarget.visualCol - oldC;
+        final len = max(0.01, sqrt(dr * dr + dc * dc));
+        final endR = (oldR + (dr / len) * 4.5).clamp(0.0, HexGrid.rows - 1.0);
+        final endC = (oldC + (dc / len) * 4.5).clamp(0.0, HexGrid.cols - 1.0);
+        final step = HexGrid.nextStepToward(
+            caster.row, caster.col, primaryTarget.row, primaryTarget.col, _occupiedSet(exclude: caster));
+        if (step != null) {
+          caster.dashFromRow = oldR;
+          caster.dashFromCol = oldC;
+          caster.afterimageTimer = 0.85;
+          caster.row = step.row;
+          caster.col = step.col;
+        }
+        effects.add(VisualEffect(
+          type: VfxType.tornadoWave,
+          row: oldR,
+          col: oldC,
+          fromRow: oldR,
+          fromCol: oldC,
+          toRow: endR,
+          toCol: endC,
+          radiusHex: 0.95,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          angle: atan2(dr, dc),
+          duration: 0.56,
+        ));
+        for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+          if (_distPointToSegment(e.visualRow, e.visualCol, oldR, oldC, endR, endC) <= 1.05) {
+            _applyDamage(caster, e, power,
+                isMagic: isMagic, canCrit: true, isTrue: isTrue);
+            _applyCc(e, CcType.knockup, max(1.3, caster.ability.ccDuration));
+            applyAbDebuffs(e);
+          }
+        }
+        return true;
+
+      case SignatureSkill.dariusDunk:
+        final t = primaryTarget;
+        final bonusMult = t.hp < t.maxHp * 0.45 ? 1.55 : 1.0;
+        _schedule(0.22, () {
+          if (!t.alive) return;
+          effects.add(VisualEffect(
+            type: VfxType.executeMark,
+            row: t.visualRow,
+            col: t.visualCol,
+            radiusHex: 0.95,
+            color: const Color(0xFFEF4444),
+            secondaryColor: const Color(0xFFFDE047),
+            duration: 0.40,
+          ));
+          effects.add(VisualEffect(
+            type: VfxType.heavyCrack,
+            row: t.visualRow,
+            col: t.visualCol,
+            radiusHex: 1.05,
+            color: const Color(0xFFDC2626),
+            secondaryColor: const Color(0xFF7F1D1D),
+            duration: 0.42,
+          ));
+          final wasAlive = t.alive;
+          _applyDamage(caster, t, power * bonusMult,
+              isMagic: isMagic, canCrit: true, isTrue: isTrue);
+          applyAbDebuffs(t);
+          if (wasAlive && !t.alive && caster.alive) {
+            caster.mana = min(caster.maxMana, caster.mana + caster.maxMana * 0.45);
+          }
+        });
+        return true;
+
+      case SignatureSkill.luxFinalSpark:
+        final fromR = caster.visualRow;
+        final fromC = caster.visualCol;
+        final far = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)));
+        final aim = far.isNotEmpty ? far.first : primaryTarget;
+        final dr = aim.visualRow - fromR;
+        final dc = aim.visualCol - fromC;
+        final len = max(0.01, sqrt(dr * dr + dc * dc));
+        final endR = (fromR + (dr / len) * 7.5).clamp(0.0, HexGrid.rows - 1.0);
+        final endC = (fromC + (dc / len) * 7.5).clamp(0.0, HexGrid.cols - 1.0);
+        effects.add(VisualEffect(
+          type: VfxType.sniperLine,
+          row: fromR,
+          col: fromC,
+          fromRow: fromR,
+          fromCol: fromC,
+          toRow: endR,
+          toCol: endC,
+          radiusHex: 0.35,
+          color: elem.core,
+          secondaryColor: elem.primary,
+          duration: 0.22,
+        ));
+        _schedule(0.18, () {
+          effects.add(VisualEffect(
+            type: VfxType.laserBeam,
+            row: fromR,
+            col: fromC,
+            fromRow: fromR,
+            fromCol: fromC,
+            toRow: endR,
+            toCol: endC,
+            radiusHex: 0.75,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            duration: 0.46,
+          ));
+          for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+            if (_distPointToSegment(e.visualRow, e.visualCol, fromR, fromC, endR, endC) <= 0.95) {
+              _applyDamage(caster, e, power,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
+          }
+        });
+        return true;
+
+      case SignatureSkill.sniperLock:
+        final far = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)));
+        final t = far.isNotEmpty ? far.first : primaryTarget;
+        effects.add(VisualEffect(
+          type: VfxType.sniperLine,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          fromRow: caster.visualRow,
+          fromCol: caster.visualCol,
+          toRow: t.visualRow,
+          toCol: t.visualCol,
+          radiusHex: 0.4,
+          color: const Color(0xFFEF4444),
+          secondaryColor: const Color(0xFFFDE047),
+          duration: 0.26,
+        ));
+        _schedule(0.22, () {
+          if (!t.alive) return;
+          projectiles.add(Projectile(
+            id: 'p_${_projSerial++}',
+            team: caster.team,
+            fromRow: caster.visualRow,
+            fromCol: caster.visualCol,
+            toRow: t.visualRow,
+            toCol: t.visualCol,
+            color: elem.primary,
+            isSpell: true,
+            style: ProjectileStyle.bullet,
+            element: elem,
+            scale: 1.55,
+            speed: 9.2,
+            onImpact: () {
+              if (!t.alive) return;
+              effects.add(VisualEffect(
+                type: VfxType.executeMark,
+                row: t.visualRow,
+                col: t.visualCol,
+                radiusHex: 0.78,
+                color: elem.primary,
+                secondaryColor: elem.core,
+                duration: 0.34,
+              ));
+              _applyDamage(caster, t, power,
+                  isMagic: isMagic, canCrit: true, isTrue: isTrue);
+              applyAbDebuffs(t);
+            },
+          ));
+        });
+        return true;
+
+      case SignatureSkill.jinxRocket:
+        final radius = max(1, caster.ability.radius);
+        final targetR = primaryTarget.visualRow;
+        final targetC = primaryTarget.visualCol;
+        effects.add(VisualEffect(
+          type: VfxType.muzzleFlash,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 0.55,
+          color: const Color(0xFFF97316),
+          secondaryColor: const Color(0xFFFEF08A),
+          angle: atan2(targetR - caster.visualRow, targetC - caster.visualCol),
+          duration: 0.22,
+        ));
+        projectiles.add(Projectile(
+          id: 'p_${_projSerial++}',
+          team: caster.team,
+          fromRow: caster.visualRow,
+          fromCol: caster.visualCol,
+          toRow: targetR,
+          toCol: targetC,
+          color: const Color(0xFFF97316),
+          isSpell: true,
+          style: ProjectileStyle.rocket,
+          element: VfxElement.fire,
+          scale: 1.7,
+          speed: 4.2,
+          onImpact: () {
+            effects.add(VisualEffect(
+              type: VfxType.groundScorch,
+              row: targetR,
+              col: targetC,
+              radiusHex: radius.toDouble() + 0.35,
+              color: const Color(0xFFF97316),
+              secondaryColor: const Color(0xFFDC2626),
+              duration: 0.55,
+            ));
+            effects.add(VisualEffect(
+              type: VfxType.ring,
+              row: targetR,
+              col: targetC,
+              radiusHex: radius.toDouble() + 0.4,
+              color: const Color(0xFFFEF08A),
+              duration: 0.40,
+            ));
+            for (final e in units.where((x) =>
+                x.alive &&
+                x.team != caster.team &&
+                HexGrid.hexDistance(targetR.round(), targetC.round(), x.row, x.col) <= radius)) {
+              _applyDamage(caster, e, power,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
+          },
+        ));
+        return true;
+
+      case SignatureSkill.mfBulletTime:
+        final ang = atan2(
+          primaryTarget.visualRow - caster.visualRow,
+          primaryTarget.visualCol - caster.visualCol,
+        );
+        for (int wave = 0; wave < 3; wave++) {
+          _schedule(wave * 0.18, () {
+            if (!caster.alive) return;
+            effects.add(VisualEffect(
+              type: VfxType.coneBarrage,
+              row: caster.visualRow,
+              col: caster.visualCol,
+              radiusHex: 3.4,
+              color: elem.primary,
+              secondaryColor: elem.core,
+              angle: ang,
+              duration: 0.24,
+            ));
+            for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+              if (_isInCone(caster, ang, e, 4.4, 0.58)) {
+                projectiles.add(Projectile(
+                  id: 'p_${_projSerial++}',
+                  team: caster.team,
+                  fromRow: caster.visualRow,
+                  fromCol: caster.visualCol,
+                  toRow: e.visualRow,
+                  toCol: e.visualCol,
+                  color: elem.primary,
+                  isSpell: true,
+                  style: ProjectileStyle.bullet,
+                  element: elem,
+                  scale: 0.95,
+                  speed: 7.5,
+                ));
+                _applyDamage(caster, e, power * 0.42,
+                    isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+                applyAbDebuffs(e);
+              }
+            }
+          });
+        }
+        return true;
+
+      case SignatureSkill.asheCrystalArrow:
+        final tR = primaryTarget.visualRow;
+        final tC = primaryTarget.visualCol;
+        projectiles.add(Projectile(
+          id: 'p_${_projSerial++}',
+          team: caster.team,
+          fromRow: caster.visualRow,
+          fromCol: caster.visualCol,
+          toRow: tR,
+          toCol: tC,
+          color: const Color(0xFF38BDF8),
+          isSpell: true,
+          style: ProjectileStyle.arrow,
+          element: VfxElement.ice,
+          scale: 1.85,
+          speed: 4.6,
+          onImpact: () {
+            effects.add(VisualEffect(
+              type: VfxType.iceNova,
+              row: tR,
+              col: tC,
+              radiusHex: 1.5,
+              color: const Color(0xFF38BDF8),
+              secondaryColor: const Color(0xFFE0F2FE),
+              duration: 0.48,
+            ));
+            for (final e in units.where((x) =>
+                x.alive &&
+                x.team != caster.team &&
+                HexGrid.hexDistance(tR.round(), tC.round(), x.row, x.col) <= 1)) {
+              _applyDamage(caster, e, power * (e == primaryTarget ? 1.0 : 0.65),
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              _applyCc(e, CcType.freeze, max(1.4, caster.ability.ccDuration));
+              applyAbDebuffs(e);
+            }
+          },
+        ));
+        return true;
+
+      case SignatureSkill.tfThreeCards:
+        const cardColors = [
+          Color(0xFF38BDF8),
+          Color(0xFFEF4444),
+          Color(0xFFFACC15),
+        ];
+        final enemies = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)));
+        if (enemies.isEmpty) return true;
+        for (int i = 0; i < 3; i++) {
+          final target = enemies[i % enemies.length];
+          final cardColor = cardColors[i];
+          projectiles.add(Projectile(
+            id: 'p_${_projSerial++}',
+            team: caster.team,
+            fromRow: caster.visualRow,
+            fromCol: caster.visualCol,
+            toRow: target.visualRow,
+            toCol: target.visualCol,
+            color: cardColor,
+            isSpell: true,
+            style: ProjectileStyle.card,
+            element: i == 0
+                ? VfxElement.ice
+                : i == 1
+                    ? VfxElement.blood
+                    : VfxElement.lightning,
+            scale: 1.35,
+            speed: 5.0 + i * 0.35,
+            onImpact: () {
+              if (!target.alive) return;
+              _applyDamage(caster, target, power * 0.62,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              if (i == 2) _applyCc(target, CcType.stun, 1.0);
+              applyAbDebuffs(target);
+              effects.add(VisualEffect(
+                type: VfxType.burst,
+                row: target.visualRow,
+                col: target.visualCol,
+                radiusHex: 0.5,
+                color: cardColor,
+                duration: 0.22,
+              ));
+            },
+          ));
+        }
+        return true;
+
+      case SignatureSkill.brandBounce:
+        final totalBounces = max(3, caster.ability.radius);
+        final useLightning = elem == VfxElement.lightning;
+        void bounce(CombatUnit from, CombatUnit target, int remaining, Set<String> hit) {
+          if (remaining <= 0 || !target.alive) return;
+          hit.add(target.uid);
+          if (useLightning) {
+            effects.add(VisualEffect(
+              type: VfxType.lightningArc,
+              row: target.visualRow,
+              col: target.visualCol,
+              fromRow: from.visualRow,
+              fromCol: from.visualCol,
+              toRow: target.visualRow,
+              toCol: target.visualCol,
+              radiusHex: 0.6,
+              color: elem.primary,
+              secondaryColor: elem.core,
+              duration: 0.34,
+            ));
+            _schedule(0.10, () {
+              if (!target.alive) return;
+              _applyDamage(caster, target, power * 0.72,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(target);
+              final next = units.where((e) => e.alive && e.team != caster.team && !hit.contains(e.uid)).toList();
+              if (next.isNotEmpty) {
+                next.sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
+                    .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
+                bounce(target, next.first, remaining - 1, hit);
+              }
+            });
+          } else {
+            projectiles.add(Projectile(
+              id: 'p_${_projSerial++}',
+              team: caster.team,
+              fromRow: from.visualRow,
+              fromCol: from.visualCol,
+              toRow: target.visualRow,
+              toCol: target.visualCol,
+              color: elem.primary,
+              isSpell: true,
+              style: ProjectileStyle.fireball,
+              element: elem,
+              scale: 1.35,
+              speed: 5.5,
+              onImpact: () {
+                if (target.alive) {
+                  _applyDamage(caster, target, power * 0.72,
+                      isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+                  applyAbDebuffs(target);
+                  _spawnElementalHitSpark(target, elem, radius: 0.55);
+                }
+                final next = units.where((e) => e.alive && e.team != caster.team && !hit.contains(e.uid)).toList();
+                if (next.isNotEmpty) {
+                  next.sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
+                      .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
+                  bounce(target, next.first, remaining - 1, hit);
+                }
+              },
+            ));
+          }
+        }
+        bounce(caster, primaryTarget, totalBounces, <String>{});
+        return true;
+
+      case SignatureSkill.katarinaLotus:
+        caster.spinTimer = 1.4;
+        caster.spinTickAcc = 0.45;
+        for (int wave = 0; wave < 3; wave++) {
+          _schedule(wave * 0.30, () {
+            if (!caster.alive) return;
+            effects.add(VisualEffect(
+              type: VfxType.spinSlash,
+              row: caster.visualRow,
+              col: caster.visualCol,
+              radiusHex: 1.65,
+              color: const Color(0xFFEF4444),
+              secondaryColor: const Color(0xFFFECACA),
+              duration: 0.34,
+            ));
+            final nearby = units
+                .where((e) =>
+                    e.alive &&
+                    e.team != caster.team &&
+                    HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <= 2)
+                .toList();
+            for (final e in nearby.take(4)) {
+              projectiles.add(Projectile(
+                id: 'p_${_projSerial++}',
+                team: caster.team,
+                fromRow: caster.visualRow,
+                fromCol: caster.visualCol,
+                toRow: e.visualRow,
+                toCol: e.visualCol,
+                color: const Color(0xFFEF4444),
+                isSpell: true,
+                style: ProjectileStyle.blade,
+                element: VfxElement.blood,
+                scale: 1.15,
+                speed: 7.5,
+              ));
+              _applyDamage(caster, e, power * 0.42,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
+          });
+        }
+        return true;
+
+      case SignatureSkill.zedShadow:
+        final weakest = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => a.hp.compareTo(b.hp));
+        final t = weakest.isNotEmpty ? weakest.first : primaryTarget;
+        final oldR = caster.visualRow;
+        final oldC = caster.visualCol;
+        caster.dashFromRow = oldR;
+        caster.dashFromCol = oldC;
+        caster.afterimageTimer = 1.0;
+        effects.add(VisualEffect(
+          type: VfxType.shadowClone,
+          row: oldR,
+          col: oldC,
+          radiusHex: 0.78,
+          color: elem.primary,
+          secondaryColor: elem.secondary,
+          duration: 0.65,
+        ));
+        final backDest = _findNearestEmptyAdjacent(
+          t.row,
+          t.col,
+          exclude: caster,
+          preferAwayFromRow: caster.row,
+          preferAwayFromCol: caster.col,
+        );
+        if (backDest != null && HexGrid.hexDistance(caster.row, caster.col, t.row, t.col) > 1) {
+          caster.row = backDest.row;
+          caster.col = backDest.col;
+        }
+        effects.add(VisualEffect(
+          type: VfxType.daggerCross,
+          row: t.visualRow,
+          col: t.visualCol,
+          radiusHex: 0.95,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.34,
+        ));
+        _applyDamage(caster, t, power, isMagic: isMagic, canCrit: true, isTrue: isTrue);
+        applyAbDebuffs(t);
+        return true;
+
+      case SignatureSkill.ekkoChrono:
+        final radius = max(1, caster.ability.radius);
+        effects.add(VisualEffect(
+          type: VfxType.timeDome,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: radius.toDouble() + 0.55,
+          color: const Color(0xFF22D3EE),
+          secondaryColor: const Color(0xFF818CF8),
+          duration: 0.65,
+        ));
+        if (caster.ability.shieldPower > 0) {
+          caster.shield += caster.ability.shieldPower * starScale;
+        }
+        for (final e in units.where((x) =>
+            x.alive &&
+            x.team != caster.team &&
+            HexGrid.hexDistance(caster.row, caster.col, x.row, x.col) <= radius + 1)) {
+          _applyDamage(caster, e, power,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          _applyCc(e, CcType.chill, 2.2);
+          applyAbDebuffs(e);
+        }
+        return true;
+
+      case SignatureSkill.karthusRequiem:
+        final targets = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => a.hp.compareTo(b.hp));
+        final picked = targets.take(max(3, caster.ability.radius)).toList();
+        _schedule(0.24, () {
+          for (final e in picked) {
+            if (!e.alive) continue;
+            effects.add(VisualEffect(
+              type: VfxType.skyPillar,
+              row: e.visualRow,
+              col: e.visualCol,
+              radiusHex: 0.72,
+              color: elem.primary,
+              secondaryColor: elem.core,
+              duration: 0.52,
+            ));
+            _applyDamage(caster, e, power * 0.78,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            applyAbDebuffs(e);
+          }
+        });
+        return true;
+
+      case SignatureSkill.veigarDarkStar:
+        final weakest = units.where((e) => e.alive && e.team != caster.team).toList()
+          ..sort((a, b) => a.hp.compareTo(b.hp));
+        final t = weakest.isNotEmpty ? weakest.first : primaryTarget;
+        effects.add(VisualEffect(
+          type: VfxType.meteor,
+          row: t.visualRow,
+          col: t.visualCol,
+          radiusHex: 1.15,
+          color: VfxElement.voidElement.primary,
+          secondaryColor: VfxElement.voidElement.secondary,
+          duration: 0.58,
+        ));
+        _schedule(0.28, () {
+          if (!t.alive) return;
+          effects.add(VisualEffect(
+            type: VfxType.executeMark,
+            row: t.visualRow,
+            col: t.visualCol,
+            radiusHex: 0.95,
+            color: VfxElement.voidElement.primary,
+            secondaryColor: VfxElement.voidElement.core,
+            duration: 0.36,
+          ));
+          final execMult = t.hp < t.maxHp * 0.40 ? 1.4 : 1.0;
+          _applyDamage(caster, t, power * execMult,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          applyAbDebuffs(t);
+        });
+        return true;
+
+      case SignatureSkill.dragonSweep:
+        final ang = atan2(
+          primaryTarget.visualRow - caster.visualRow,
+          primaryTarget.visualCol - caster.visualCol,
+        );
+        effects.add(VisualEffect(
+          type: VfxType.dragonCone,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 3.6,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          angle: ang,
+          duration: 0.54,
+        ));
+        for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+          if (_isInCone(caster, ang, e, 4.6, 0.72)) {
+            _applyDamage(caster, e, power,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            if (elem == VfxElement.fire) e.burnTimer = max(e.burnTimer, 3.5);
+            applyAbDebuffs(e);
+          }
+        }
+        return true;
+
+      case SignatureSkill.none:
+        return false;
+    }
+  }
+
+  void _castFallbackAbility(
+    CombatUnit caster,
+    CombatUnit primaryTarget, {
+    required double power,
+    required double starScale,
+    required bool isMagic,
+    required bool isTrue,
+    required void Function(CombatUnit) applyAbDebuffs,
+  }) {
+    final elem = caster.combatProfile.element;
+    final pStyle = caster.combatProfile.projectileStyle;
 
     switch (caster.ability.type) {
       case AbilityType.singleNuke:
@@ -1434,30 +2626,37 @@ class CombatEngine {
           fromCol: caster.visualCol,
           toRow: primaryTarget.visualRow,
           toCol: primaryTarget.visualCol,
-          color: caster.primaryColor,
+          color: elem.primary,
           isSpell: true,
-          speed: 3.4,
-        ));
-        _applyDamage(caster, primaryTarget, power,
-            isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-        applyAbDebuffs(primaryTarget);
-        effects.add(VisualEffect(
-          type: VfxType.burst,
-          row: primaryTarget.visualRow,
-          col: primaryTarget.visualCol,
-          radiusHex: 0.9,
-          color: caster.primaryColor,
+          style: pStyle,
+          element: elem,
+          scale: 1.4,
+          speed: 5.0,
+          onImpact: () {
+            if (!primaryTarget.alive) return;
+            _applyDamage(caster, primaryTarget, power,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            applyAbDebuffs(primaryTarget);
+            _spawnElementalHitSpark(primaryTarget, elem, radius: 0.85);
+          },
         ));
 
       case AbilityType.aoeBlast:
         final radius = max(1, caster.ability.radius);
-        final isIce = caster.ability.vfxStyle == 'ice';
+        final isIce = elem == VfxElement.ice || caster.ability.vfxStyle == 'ice';
+        final isFire = elem == VfxElement.fire || caster.ability.vfxStyle == 'fire';
         effects.add(VisualEffect(
-          type: isIce ? VfxType.iceNova : VfxType.ring,
+          type: isIce
+              ? VfxType.iceNova
+              : isFire
+                  ? VfxType.groundScorch
+                  : VfxType.ring,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
           radiusHex: radius.toDouble() + 0.3,
-          color: caster.primaryColor,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.45,
         ));
         for (final e in units.where((x) =>
             x.alive &&
@@ -1469,36 +2668,49 @@ class CombatEngine {
         }
 
       case AbilityType.lineShot:
-        final targets = units.where((e) => e.alive && e.team != caster.team).toList()
-          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)
-              .compareTo(HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)));
-        for (int i = 0; i < min(3, targets.length); i++) {
-          final t = targets[i];
-          projectiles.add(Projectile(
-            id: 'p_${_projSerial++}',
-            team: caster.team,
-            fromRow: caster.visualRow,
-            fromCol: caster.visualCol,
-            toRow: t.visualRow,
-            toCol: t.visualCol,
-            color: caster.accentColor,
-            isSpell: true,
-            speed: 4.5,
-          ));
-          _applyDamage(caster, t, power * (i == 0 ? 1.0 : 0.72),
-              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-          applyAbDebuffs(t);
-        }
+        final fromR = caster.visualRow;
+        final fromC = caster.visualCol;
+        final dr = primaryTarget.visualRow - fromR;
+        final dc = primaryTarget.visualCol - fromC;
+        final len = max(0.01, sqrt(dr * dr + dc * dc));
+        final endR = (fromR + (dr / len) * 5.2).clamp(0.0, HexGrid.rows - 1.0);
+        final endC = (fromC + (dc / len) * 5.2).clamp(0.0, HexGrid.cols - 1.0);
+        projectiles.add(Projectile(
+          id: 'p_${_projSerial++}',
+          team: caster.team,
+          fromRow: fromR,
+          fromCol: fromC,
+          toRow: endR,
+          toCol: endC,
+          color: elem.primary,
+          isSpell: true,
+          style: pStyle,
+          element: elem,
+          scale: 1.5,
+          speed: 4.8,
+          onImpact: () {
+            for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+              if (_distPointToSegment(e.visualRow, e.visualCol, fromR, fromC, endR, endC) <= 0.9) {
+                _applyDamage(caster, e, power * (e == primaryTarget ? 1.0 : 0.78),
+                    isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+                applyAbDebuffs(e);
+                _spawnElementalHitSpark(e, elem, radius: 0.45);
+              }
+            }
+          },
+        ));
 
       case AbilityType.shieldBuff:
         final shieldVal = (caster.ability.shieldPower > 0 ? caster.ability.shieldPower : power * 0.95) * starScale;
         caster.shield += shieldVal;
         effects.add(VisualEffect(
-          type: VfxType.shield,
+          type: VfxType.hexShield,
           row: caster.visualRow,
           col: caster.visualCol,
-          radiusHex: 0.95,
-          color: const Color(0xFF38BDF8),
+          radiusHex: 0.98,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.48,
         ));
         floatingTexts.add(FloatingText(
           text: '+${shieldVal.round()} K',
@@ -1516,11 +2728,12 @@ class CombatEngine {
         for (final ally in allies.take(max(2, caster.ability.radius))) {
           _healUnit(caster, ally, power * 0.75);
           effects.add(VisualEffect(
-            type: VfxType.heal,
+            type: elem == VfxElement.music ? VfxType.musicPulse : VfxType.heal,
             row: ally.visualRow,
             col: ally.visualCol,
             radiusHex: 0.9,
-            color: const Color(0xFF34D399),
+            color: elem == VfxElement.music ? elem.primary : const Color(0xFF34D399),
+            secondaryColor: elem.core,
           ));
         }
 
@@ -1528,12 +2741,33 @@ class CombatEngine {
         final weakest = units.where((e) => e.alive && e.team != caster.team).toList()
           ..sort((a, b) => a.hp.compareTo(b.hp));
         final t = weakest.isNotEmpty ? weakest.first : primaryTarget;
+        final oldR = caster.visualRow;
+        final oldC = caster.visualCol;
+        caster.dashFromRow = oldR;
+        caster.dashFromCol = oldC;
+        caster.afterimageTimer = 0.9;
         effects.add(VisualEffect(
-          type: VfxType.burst,
+          type: VfxType.shadowClone,
+          row: oldR,
+          col: oldC,
+          radiusHex: 0.7,
+          color: elem.primary,
+          secondaryColor: elem.secondary,
+          duration: 0.45,
+        ));
+        final dest = _findNearestEmptyAdjacent(t.row, t.col, exclude: caster);
+        if (dest != null && HexGrid.hexDistance(caster.row, caster.col, t.row, t.col) > 1) {
+          caster.row = dest.row;
+          caster.col = dest.col;
+        }
+        effects.add(VisualEffect(
+          type: VfxType.daggerCross,
           row: t.visualRow,
           col: t.visualCol,
-          radiusHex: 0.85,
-          color: const Color(0xFFF43F5E),
+          radiusHex: 0.88,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.30,
         ));
         _applyDamage(caster, t, power, isMagic: isMagic, canCrit: true, isTrue: isTrue);
         applyAbDebuffs(t);
@@ -1548,13 +2782,20 @@ class CombatEngine {
             fromCol: caster.visualCol,
             toRow: e.visualRow,
             toCol: e.visualCol,
-            color: caster.accentColor,
+            color: elem.primary,
             isSpell: true,
-            speed: 3.8,
+            style: pStyle,
+            element: elem,
+            scale: 1.25,
+            speed: 5.2,
+            onImpact: () {
+              if (!e.alive) return;
+              _applyDamage(caster, e, power,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+              _spawnElementalHitSpark(e, elem, radius: 0.42);
+            },
           ));
-          _applyDamage(caster, e, power,
-              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-          applyAbDebuffs(e);
         }
 
       case AbilityType.spinWhirlwind:
@@ -1568,66 +2809,105 @@ class CombatEngine {
           row: caster.visualRow,
           col: caster.visualCol,
           radiusHex: 1.35,
-          color: caster.primaryColor,
+          color: elem.primary,
+          secondaryColor: elem.core,
           duration: 0.45,
         ));
 
       case AbilityType.laserBeam:
+        final fromR = caster.visualRow;
+        final fromC = caster.visualCol;
         final far = units.where((e) => e.alive && e.team != caster.team).toList()
           ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)
               .compareTo(HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)));
         final endTarget = far.isNotEmpty ? far.first : primaryTarget;
+        final dr = endTarget.visualRow - fromR;
+        final dc = endTarget.visualCol - fromC;
+        final len = max(0.01, sqrt(dr * dr + dc * dc));
+        final endR = (fromR + (dr / len) * 6.5).clamp(0.0, HexGrid.rows - 1.0);
+        final endC = (fromC + (dc / len) * 6.5).clamp(0.0, HexGrid.cols - 1.0);
         effects.add(VisualEffect(
           type: VfxType.laserBeam,
-          row: caster.visualRow,
-          col: caster.visualCol,
-          fromRow: caster.visualRow,
-          fromCol: caster.visualCol,
-          toRow: endTarget.visualRow,
-          toCol: endTarget.visualCol,
-          radiusHex: 0.5,
-          color: caster.primaryColor,
+          row: fromR,
+          col: fromC,
+          fromRow: fromR,
+          fromCol: fromC,
+          toRow: endR,
+          toCol: endC,
+          radiusHex: 0.55,
+          color: elem.primary,
+          secondaryColor: elem.core,
           duration: 0.45,
         ));
-        for (final e in units.where((x) => x.alive && x.team != caster.team).take(max(2, caster.ability.radius))) {
-          _applyDamage(caster, e, power, isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-          applyAbDebuffs(e);
+        for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+          if (_distPointToSegment(e.visualRow, e.visualCol, fromR, fromC, endR, endC) <= 0.9) {
+            _applyDamage(caster, e, power,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            applyAbDebuffs(e);
+          }
         }
 
       case AbilityType.meteorStrike:
         final radius = max(1, caster.ability.radius);
+        final tR = primaryTarget.visualRow;
+        final tC = primaryTarget.visualCol;
         effects.add(VisualEffect(
           type: VfxType.meteor,
-          row: primaryTarget.visualRow,
-          col: primaryTarget.visualCol,
+          row: tR,
+          col: tC,
           radiusHex: radius.toDouble() + 0.25,
-          color: caster.primaryColor,
+          color: elem.primary,
+          secondaryColor: elem.secondary,
           duration: 0.65,
         ));
-        for (final e in units.where((x) =>
-            x.alive &&
-            x.team != caster.team &&
-            HexGrid.hexDistance(primaryTarget.row, primaryTarget.col, x.row, x.col) <= radius)) {
-          _applyDamage(caster, e, power, isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-          applyAbDebuffs(e);
-        }
+        _schedule(0.28, () {
+          effects.add(VisualEffect(
+            type: elem == VfxElement.ice ? VfxType.iceNova : VfxType.groundScorch,
+            row: tR,
+            col: tC,
+            radiusHex: radius.toDouble() + 0.25,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            duration: 0.36,
+          ));
+          for (final e in units.where((x) =>
+              x.alive &&
+              x.team != caster.team &&
+              HexGrid.hexDistance(tR.round(), tC.round(), x.row, x.col) <= radius)) {
+            _applyDamage(caster, e, power,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            applyAbDebuffs(e);
+          }
+        });
 
       case AbilityType.knockupSlam:
         final radius = max(1, caster.ability.radius);
+        effects.add(VisualEffect(
+          type: VfxType.heavyCrack,
+          row: primaryTarget.visualRow,
+          col: primaryTarget.visualCol,
+          radiusHex: radius.toDouble() + 0.2,
+          color: elem.primary,
+          secondaryColor: elem.secondary,
+          duration: 0.55,
+        ));
         effects.add(VisualEffect(
           type: VfxType.knockupCrack,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
           radiusHex: radius.toDouble() + 0.2,
-          color: const Color(0xFFFACC15),
-          duration: 0.55,
+          color: elem.core,
+          duration: 0.45,
         ));
         for (final e in units.where((x) =>
             x.alive &&
             x.team != caster.team &&
             HexGrid.hexDistance(primaryTarget.row, primaryTarget.col, x.row, x.col) <= radius)) {
-          _applyDamage(caster, e, power, isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
-          _applyCc(e, caster.ability.ccType == CcType.none ? CcType.knockup : caster.ability.ccType,
+          _applyDamage(caster, e, power,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          _applyCc(
+              e,
+              caster.ability.ccType == CcType.none ? CcType.knockup : caster.ability.ccType,
               caster.ability.ccDuration > 0 ? caster.ability.ccDuration : 1.5);
           if (caster.ability.sunder) e.sunderTimer = 4.0;
           if (caster.ability.shred) e.shredTimer = 4.0;
@@ -1637,7 +2917,11 @@ class CombatEngine {
       case AbilityType.dashStrike:
         final oldR = caster.visualRow;
         final oldC = caster.visualCol;
-        final alt = HexGrid.nextStepToward(caster.row, caster.col, primaryTarget.row, primaryTarget.col, _occupiedSet(exclude: caster));
+        caster.dashFromRow = oldR;
+        caster.dashFromCol = oldC;
+        caster.afterimageTimer = 0.8;
+        final alt = HexGrid.nextStepToward(
+            caster.row, caster.col, primaryTarget.row, primaryTarget.col, _occupiedSet(exclude: caster));
         if (alt != null && HexGrid.hexDistance(alt.row, alt.col, primaryTarget.row, primaryTarget.col) >= 1) {
           caster.row = alt.row;
           caster.col = alt.col;
@@ -1651,7 +2935,8 @@ class CombatEngine {
           toRow: caster.row.toDouble(),
           toCol: caster.col.toDouble(),
           radiusHex: 0.65,
-          color: caster.accentColor,
+          color: elem.primary,
+          secondaryColor: elem.core,
           duration: 0.38,
         ));
         if (caster.ability.shieldPower > 0) caster.shield += caster.ability.shieldPower * starScale;
@@ -1677,10 +2962,12 @@ class CombatEngine {
             toRow: e.visualRow,
             toCol: e.visualCol,
             radiusHex: 0.55,
-            color: caster.primaryColor,
+            color: elem.primary,
+            secondaryColor: elem.core,
             duration: 0.38,
           ));
-          _applyDamage(caster, e, power * 0.85, isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          _applyDamage(caster, e, power * 0.85,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
           applyAbDebuffs(e);
           prev = e;
         }
@@ -1702,14 +2989,16 @@ class CombatEngine {
           hp: 340.0 * starScale,
           ad: 40.0 * starScale,
           range: sumKey == 'turret' ? 3 : 1,
-          color: caster.primaryColor,
+          color: elem.primary,
         );
         effects.add(VisualEffect(
-          type: VfxType.goldSpark,
+          type: VfxType.runeCircle,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
-          radiusHex: 1.0,
-          color: caster.accentColor,
+          radiusHex: 1.05,
+          color: elem.primary,
+          secondaryColor: elem.core,
+          duration: 0.55,
         ));
         _applyDamage(caster, primaryTarget, power * 0.6, isMagic: isMagic, canCrit: false);
 
@@ -1718,22 +3007,26 @@ class CombatEngine {
         caster.asBuffTimer = 5.0;
         if (caster.ability.shieldPower > 0) caster.shield += caster.ability.shieldPower * starScale;
         effects.add(VisualEffect(
-          type: VfxType.goldSpark,
+          type: VfxType.runeCircle,
           row: caster.visualRow,
           col: caster.visualCol,
-          radiusHex: 0.9,
+          radiusHex: 0.95,
           color: const Color(0xFFFACC15),
+          secondaryColor: elem.primary,
+          duration: 0.48,
         ));
         _applyDamage(caster, primaryTarget, power, isMagic: isMagic, canCrit: true, isTrue: isTrue);
 
       case AbilityType.executeStrike:
         final bonusMult = primaryTarget.hp < primaryTarget.maxHp * 0.45 ? 1.55 : 1.0;
         effects.add(VisualEffect(
-          type: VfxType.burst,
+          type: VfxType.executeMark,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
           radiusHex: 0.95,
           color: const Color(0xFFF43F5E),
+          secondaryColor: const Color(0xFFFDE047),
+          duration: 0.36,
         ));
         final wasAlive = primaryTarget.alive;
         _applyDamage(caster, primaryTarget, power * bonusMult,
@@ -1742,14 +3035,6 @@ class CombatEngine {
         if (wasAlive && !primaryTarget.alive) {
           caster.mana = min(caster.maxMana, caster.mana + caster.maxMana * 0.45);
         }
-    }
-
-    // Mage double cast!
-    final mageTier = _teamMechanics[caster.team]?['mage'] ?? 0;
-    if (mageTier > 0 && !caster.isMageDoubleCast && caster.traits.contains('mage')) {
-      caster.isMageDoubleCast = true;
-      _castAbility(caster, primaryTarget);
-      caster.isMageDoubleCast = false;
     }
   }
 

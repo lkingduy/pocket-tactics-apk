@@ -1,11 +1,17 @@
-# Pocket Tactics v3.2 (Chuẩn TFT Mobile • 16-bit Pixel Art)
+# Pocket Tactics v3.3 (Chuẩn TFT Mobile • 16-bit Pixel Art)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile) 100%** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v3.2.0)
-Tải trực tiếp file [`releases/pocket-tactics-v3.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.2.0.apk) (phiên bản `v3.2.0`).
+## Tải file APK mới nhất (v3.3.0)
+Tải trực tiếp file [`releases/pocket-tactics-v3.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.3.0.apk) (phiên bản `v3.3.0`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v3.3 (Icon trang bị TFT 32×32 + Combat/Chiêu thức riêng từng tướng)
+- **50/50 icon trang bị chuẩn TFT dạng pixel 32×32**: tải từ Riot Data Dragon `14.24.1`, lượng tử hóa màu sắc nét và đóng khung bevel pixel (viền vàng cho *Xẻng Vàng*, *Vương Miện Chiến Thuật*, *Ấn Tộc/Hệ*).
+- **Hồ sơ chiến đấu riêng cho toàn bộ 291/291 tướng** trên cả 5 mùa: **12 kiểu đánh thường** (cận chiến & đánh xa khác biệt hoàn toàn), **9 động tác tung chiêu** (xoay 2.5D, nhảy bổ, tốc biến bóng mờ, lướt, giật nòng, tụ lực, gầm tạo khiên...), **12 bảng màu nguyên tố VFX**, **10 hình dáng đạn pixel**.
+- **18 chiêu thức đặc trưng (Signature)** cho hơn 30 tướng biểu tượng (*Ahri, Blitzcrank, Thresh, Lee Sin, Yasuo, Yone, Darius, Lux, Caitlyn, Jhin, Jinx, Miss Fortune, Ashe, Twisted Fate, Brand, Ao Shin, Katarina, Zed, Akali, Ekko, Karthus, Veigar, Aurelion Sol, Daeja...*).
+- **Đồng bộ thời điểm va chạm**: sát thương, hit-flash và hiệu ứng nổ kích hoạt đúng lúc đạn/thiên thạch/tia ngắm chạm mục tiêu; bàn cờ gọn sạch, chỉ hiện animation + VFX + số sát thương.
 
 ## Điểm mới ở bản v3.2 (Chân dung tướng chuẩn TFT pixel hóa)
 - **282/291 tướng** đã có chân dung pixel hóa từ ảnh gốc chính thức (Riot Data Dragon), đúng nhận diện từng tướng thật trên thẻ Shop và popup chi tiết (giữ nguyên 4 tướng chibi mới Jinx, Ahri, Yasuo, Garen).

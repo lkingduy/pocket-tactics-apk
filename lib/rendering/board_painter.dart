@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
+import '../data/champion_combat_profiles.dart';
 import '../data/items_data.dart';
 import '../engine/combat_engine.dart';
 import '../engine/hex_grid.dart';
@@ -621,10 +622,52 @@ class BoardPainter extends CustomPainter {
       final depthScale = 0.94 + (u.visualRow / (HexGrid.rows - 1)) * 0.10;
       final phase = animTime * 4.0 + i * 1.3;
 
+      // Render fading dash/blink afterimages behind moving unit
+      if (u.afterimageTimer > 0.05) {
+        final sprite = u.pveSpriteKey != null
+            ? PixelAssetCache.instance.getPve(u.pveSpriteKey!)
+            : PixelAssetCache.instance.getChibi(u.championId);
+        if (sprite != null) {
+          final ghostCol = u.combatProfile.element.primary;
+          final starScale = (u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE))
+              ? 1.56
+              : (u.starLevel == 3 ? 1.44 : u.starLevel == 2 ? 1.32 : 1.24);
+          final gSize = layout.radius * u.modelScale * depthScale * starScale * 1.12;
+          for (int g = 0; g < 2; g++) {
+            final frac = g == 0 ? 0.25 : 0.60;
+            final gr = u.dashFromRow + (u.visualRow - u.dashFromRow) * frac;
+            final gc = u.dashFromCol + (u.visualCol - u.dashFromCol) * frac;
+            final gPos = layout.centerOfFloat(gr, gc);
+            final gAlpha = (u.afterimageTimer * (g == 0 ? 0.28 : 0.44)).clamp(0.0, 0.55);
+            final dst = Rect.fromCenter(center: gPos, width: gSize, height: gSize);
+            canvas.save();
+            if (!u.facingRight) {
+              canvas.translate(gPos.dx, gPos.dy);
+              canvas.scale(-1, 1);
+              canvas.translate(-gPos.dx, -gPos.dy);
+            }
+            canvas.drawImageRect(
+              sprite,
+              Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble()),
+              dst,
+              Paint()
+                ..filterQuality = FilterQuality.none
+                ..colorFilter = ColorFilter.mode(
+                  ghostCol.withValues(alpha: gAlpha),
+                  BlendMode.srcIn,
+                ),
+            );
+            canvas.restore();
+          }
+        }
+      }
+
       double bob = 0;
       double squashX = 1.0;
       double squashY = 1.0;
       double tilt = 0.0;
+      double spinScaleX = 1.0;
+      double extraOffsetX = 0.0;
       final dir = u.facingRight ? 1.0 : -1.0;
 
       switch (u.animState) {
@@ -636,14 +679,112 @@ class BoardPainter extends CustomPainter {
           squashY = 1.0 + hop * 0.08 - (1.0 - hop) * 0.05;
         case UnitAnimState.attack:
           final swing = math.sin(u.attackAnim * math.pi);
-          tilt = dir * swing * 0.24;
-          squashX = 1.0 + swing * 0.13;
-          squashY = 1.0 - swing * 0.08;
+          final side = u.attackSide;
+          switch (u.combatProfile.attackStyle) {
+            case AttackStyle.swordSlash:
+              tilt = dir * swing * 0.28 * side;
+              squashX = 1.0 + swing * 0.16;
+              squashY = 1.0 - swing * 0.08;
+            case AttackStyle.heavySlam:
+              bob = -math.sin(u.attackAnim * math.pi * 0.85) * 9.0;
+              tilt = dir * (u.attackAnim > 0.45 ? -0.22 : 0.34);
+              squashX = 1.0 + (u.attackAnim < 0.45 ? swing * 0.20 : -0.06);
+              squashY = 1.0 + (u.attackAnim >= 0.45 ? 0.14 : -swing * 0.16);
+            case AttackStyle.twinDagger:
+              tilt = dir * swing * 0.32;
+              extraOffsetX = dir * swing * 4.0;
+              squashX = 1.0 + swing * 0.18;
+              squashY = 1.0 - swing * 0.12;
+            case AttackStyle.spearThrust:
+              tilt = dir * swing * 0.14;
+              extraOffsetX = dir * swing * 6.0;
+              squashX = 1.0 + swing * 0.22;
+              squashY = 1.0 - swing * 0.10;
+            case AttackStyle.brawlerPunch:
+              tilt = dir * swing * 0.22 * side;
+              extraOffsetX = dir * swing * 4.5;
+              squashX = 1.0 + swing * 0.14;
+              squashY = 1.0 - swing * 0.06;
+            case AttackStyle.beastClaw:
+              bob = -swing * 5.0;
+              tilt = dir * swing * 0.30;
+              squashX = 1.0 + swing * 0.18;
+              squashY = 1.0 - swing * 0.10;
+            case AttackStyle.bowArrow:
+              // Crisp draw-and-release pullback
+              tilt = -dir * swing * 0.14;
+              squashX = 1.0 - swing * 0.10;
+              squashY = 1.0 + swing * 0.08;
+            case AttackStyle.gunBullet:
+              // Sharp muzzle kickback
+              tilt = -dir * swing * 0.18;
+              extraOffsetX = -dir * swing * 3.5;
+              squashX = 1.0 - swing * 0.08;
+              squashY = 1.0 + swing * 0.06;
+            case AttackStyle.thrownBlade:
+              tilt = dir * swing * 0.26 * side;
+              squashX = 1.0 + swing * 0.10;
+              squashY = 1.0 - swing * 0.06;
+            case AttackStyle.magicOrb:
+              bob = -swing * 4.5;
+              squashX = 1.0 - swing * 0.06;
+              squashY = 1.0 + swing * 0.12;
+            case AttackStyle.musicWave:
+              bob = -swing * 4.0;
+              tilt = math.sin(u.attackAnim * math.pi * 2) * 0.12;
+              squashX = 1.0 + swing * 0.08;
+              squashY = 1.0 + swing * 0.06;
+            case AttackStyle.dragonBreath:
+              bob = -swing * 6.0;
+              tilt = dir * swing * 0.20;
+              squashX = 1.0 + swing * 0.14;
+              squashY = 1.0 + swing * 0.10;
+          }
         case UnitAnimState.cast:
           final castP = math.sin(u.castAnim * math.pi);
-          bob = -castP * 9.0;
-          squashX = 1.0 + castP * 0.16;
-          squashY = 1.0 + castP * 0.18;
+          switch (u.combatProfile.castMotion) {
+            case CastMotion.spin:
+              // 2.5D horizontal spin illusion without flipping sprite upside-down
+              final c = math.cos(u.spinAngle);
+              spinScaleX = c.abs().clamp(0.18, 1.0) * (c < 0 ? -1.0 : 1.0);
+              tilt = math.sin(u.spinAngle) * 0.10;
+              bob = -3.0 - math.sin(u.spinAngle * 2).abs() * 3.0;
+            case CastMotion.leapSlam:
+              // Airborne stretch on ascent, heavy squash near impact
+              final ascending = u.castAnim > 0.4;
+              squashX = ascending ? 0.90 : 1.24;
+              squashY = ascending ? 1.18 : 0.80;
+              tilt = dir * (ascending ? -0.16 : 0.26);
+            case CastMotion.blinkBackstab:
+              tilt = dir * castP * 0.34;
+              squashX = 1.0 + castP * 0.22;
+              squashY = 1.0 - castP * 0.14;
+            case CastMotion.dashThrough:
+              tilt = dir * castP * 0.30;
+              extraOffsetX = dir * castP * 5.0;
+              squashX = 1.0 + castP * 0.20;
+              squashY = 1.0 - castP * 0.10;
+            case CastMotion.channelBeam:
+              extraOffsetX = math.sin(animTime * 48) * 1.4 * castP;
+              tilt = -dir * castP * 0.08;
+              squashX = 1.0 + castP * 0.12;
+              squashY = 1.0 + castP * 0.12;
+            case CastMotion.channelVolley:
+              extraOffsetX = -dir * (0.5 + 0.5 * math.sin(animTime * 36)) * 2.5;
+              tilt = -dir * 0.12 * castP;
+              squashX = 1.0 + castP * 0.08;
+              squashY = 1.0 + castP * 0.08;
+            case CastMotion.channelSky:
+              squashX = 1.0 + castP * 0.14;
+              squashY = 1.0 + castP * 0.18;
+            case CastMotion.fortifyRoar:
+              squashX = 1.0 + castP * 0.20;
+              squashY = 1.0 + castP * 0.20;
+              bob = -castP * 4.0;
+            case CastMotion.sanctuaryPulse:
+              squashX = 1.0 + castP * 0.12;
+              squashY = 1.0 + castP * 0.16;
+          }
         case UnitAnimState.hit:
           tilt = -dir * u.hitFlash * 0.18;
           squashX = 1.0 + u.hitFlash * 0.10;
@@ -656,21 +797,23 @@ class BoardPainter extends CustomPainter {
           squashX = 1.0 - math.sin(phase) * 0.03;
       }
 
-      final center = layout.centerOfFloat(u.visualRow, u.visualCol) +
-          Offset(
-            u.lungeOffsetX + u.recoilOffsetX,
-            u.lungeOffsetY + bob - u.hopHeight - u.knockupHeight,
-          );
+      final totalJump = u.hopHeight + u.knockupHeight + u.castJumpHeight;
+      final shadowPos = layout.centerOfFloat(u.visualRow, u.visualCol) +
+          Offset(u.lungeOffsetX + u.recoilOffsetX, u.lungeOffsetY);
+      final center = shadowPos + Offset(extraOffsetX, bob - totalJump);
+
       _drawUnitToken(
         canvas,
         center: center,
+        shadowCenter: shadowPos,
+        jumpHeight: totalJump,
         championId: u.championId,
         pveSpriteKey: u.pveSpriteKey,
         radius: layout.radius * u.modelScale * depthScale,
         archetype: u.spriteArchetype,
         primary: u.primaryColor,
         secondary: u.secondaryColor,
-        accent: u.accentColor,
+        accent: u.combatProfile.element.primary,
         starLevel: u.starLevel,
         isChosen: u.isChosen,
         isDragon: u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE),
@@ -685,7 +828,7 @@ class BoardPainter extends CustomPainter {
         castFlash: u.castFlash,
         castAnim: u.castAnim,
         attackAnim: u.attackAnim,
-        squashX: squashX,
+        squashX: squashX * spinScaleX,
         squashY: squashY,
         tiltRad: tilt,
         animState: u.animState,
@@ -703,6 +846,8 @@ class BoardPainter extends CustomPainter {
   void _drawUnitToken(
     Canvas canvas, {
     required Offset center,
+    Offset? shadowCenter,
+    double jumpHeight = 0.0,
     required String championId,
     String? pveSpriteKey,
     required double radius,
@@ -738,19 +883,29 @@ class BoardPainter extends CustomPainter {
     bool onSpotlight = false,
   }) {
     final starScale = isDragon ? 1.56 : (starLevel == 3 ? 1.44 : starLevel == 2 ? 1.32 : 1.24);
-    final pulse = 1.0 + attackAnim * 0.12 + castAnim * 0.08;
+    final pulse = 1.0 + attackAnim * 0.06 + castAnim * 0.08;
     final drawSize = radius * starScale * pulse;
     final isDead = animState == UnitAnimState.death;
     final alpha = isDead ? (1.0 - deathProgress).clamp(0.0, 1.0) : 1.0;
 
-    // Ground shadow & team ring
+    // Ground shadow & team ring (shrinks slightly when jumping/knocked up)
     if (!isDead) {
+      final sc = shadowCenter ?? center;
+      final shadowScale = (1.0 - jumpHeight * 0.012).clamp(0.55, 1.0);
       canvas.drawOval(
-        Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.15, height: radius * 0.34),
+        Rect.fromCenter(
+          center: Offset(sc.dx, sc.dy + radius * 0.46),
+          width: radius * 1.15 * shadowScale,
+          height: radius * 0.34 * shadowScale,
+        ),
         Paint()..color = const Color(0x99000000),
       );
       canvas.drawOval(
-        Rect.fromCenter(center: Offset(center.dx, center.dy + radius * 0.46), width: radius * 1.22, height: radius * 0.38),
+        Rect.fromCenter(
+          center: Offset(sc.dx, sc.dy + radius * 0.46),
+          width: radius * 1.22,
+          height: radius * 0.38,
+        ),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = isChosen || onSpotlight ? 2.4 : 1.6
@@ -766,10 +921,11 @@ class BoardPainter extends CustomPainter {
 
     // Expanding cast aura ring under feet
     if (!isDead && castAnim > 0.08) {
+      final sc = shadowCenter ?? center;
       final auraR = radius * (0.75 + (1.0 - castAnim) * 0.85);
       canvas.drawOval(
         Rect.fromCenter(
-          center: Offset(center.dx, center.dy + radius * 0.42),
+          center: Offset(sc.dx, sc.dy + radius * 0.42),
           width: auraR * 2.1,
           height: auraR * 0.72,
         ),
@@ -784,7 +940,7 @@ class BoardPainter extends CustomPainter {
         ? PixelAssetCache.instance.getPve(pveSpriteKey)
         : PixelAssetCache.instance.getChibi(championId);
 
-    // Apply anchored bottom-pivot animation transform (squash, stretch, tilt, flip, death tumble)
+    // Apply anchored bottom-pivot animation transform (squash, stretch, spin, tilt, flip, death tumble)
     final pivot = Offset(center.dx, center.dy + radius * 0.42);
     canvas.save();
     canvas.translate(pivot.dx, pivot.dy);
@@ -817,7 +973,7 @@ class BoardPainter extends CustomPainter {
         );
       } else if (castFlash > 0.15) {
         paint.colorFilter = ColorFilter.mode(
-          const Color(0x99FDE047).withValues(alpha: (castFlash * 0.55).clamp(0.0, 1.0)),
+          accent.withValues(alpha: (castFlash * 0.50).clamp(0.0, 0.85)),
           BlendMode.srcATop,
         );
       }
@@ -841,26 +997,6 @@ class BoardPainter extends CustomPainter {
       );
     }
     canvas.restore();
-
-    // Attack slash arc flare
-    if (!isDead && attackAnim > 0.35 && animState == UnitAnimState.attack) {
-      final dir = flipX ? -1.0 : 1.0;
-      final slashA = flipX ? math.pi * 0.65 : -math.pi * 0.35;
-      canvas.drawArc(
-        Rect.fromCircle(
-          center: center + Offset(dir * radius * 0.32, 0),
-          radius: radius * 0.68,
-        ),
-        slashA,
-        math.pi * 0.72,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3.2 * attackAnim
-          ..strokeCap = StrokeCap.round
-          ..color = accent.withValues(alpha: (attackAnim - 0.25).clamp(0.0, 0.9)),
-      );
-    }
 
     // Death pixel dust puff
     if (isDead) {
@@ -1003,71 +1139,112 @@ class BoardPainter extends CustomPainter {
       final center = layout.centerOfFloat(fx.row, fx.col);
       final alpha = (1.0 - fx.t).clamp(0.0, 1.0);
       final r = layout.radius * fx.radiusHex * (0.4 + fx.t * 0.95);
+      final sec = fx.secondaryColor ?? const Color(0xFFFFFFFF);
 
       switch (fx.type) {
         case VfxType.spinSlash:
-          final startA = fx.t * math.pi * 4;
-          for (int k = 0; k < 2; k++) {
+          final startA = fx.t * math.pi * 5;
+          for (int k = 0; k < 3; k++) {
             canvas.drawArc(
               Rect.fromCircle(center: center, radius: r),
-              startA + k * math.pi,
-              math.pi * 0.72,
+              startA + k * (2 * math.pi / 3),
+              math.pi * 0.48,
               false,
               Paint()
                 ..style = PaintingStyle.stroke
-                ..strokeWidth = 4.5
-                ..color = fx.color.withValues(alpha: alpha * 0.85),
+                ..strokeWidth = 4.6
+                ..color = fx.color.withValues(alpha: alpha * 0.9),
+            );
+            canvas.drawArc(
+              Rect.fromCircle(center: center, radius: r * 0.92),
+              startA + k * (2 * math.pi / 3) + 0.08,
+              math.pi * 0.36,
+              false,
+              Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 1.8
+                ..color = sec.withValues(alpha: alpha),
             );
           }
+
         case VfxType.laserBeam:
           final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
           final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
-          canvas.drawLine(from, to, Paint()..color = fx.color.withValues(alpha: alpha * 0.45)..strokeWidth = 14);
-          canvas.drawLine(from, to, Paint()..color = fx.color.withValues(alpha: alpha * 0.9)..strokeWidth = 7);
-          canvas.drawLine(from, to, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: alpha)..strokeWidth = 2.5);
+          final w = (1.0 - fx.t * 0.45);
+          canvas.drawLine(from, to,
+              Paint()..color = fx.color.withValues(alpha: alpha * 0.38)..strokeWidth = 22 * w..strokeCap = StrokeCap.round);
+          canvas.drawLine(from, to,
+              Paint()..color = fx.color.withValues(alpha: alpha * 0.88)..strokeWidth = 11 * w..strokeCap = StrokeCap.round);
+          canvas.drawLine(from, to,
+              Paint()..color = sec.withValues(alpha: alpha)..strokeWidth = 4.2 * w..strokeCap = StrokeCap.round);
+
         case VfxType.meteor:
-          // Target reticle + falling orb
-          canvas.drawCircle(center, r, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.5..color = fx.color.withValues(alpha: alpha * 0.85));
-          final fallY = center.dy - (1.0 - fx.t) * 140;
-          if (fx.t < 0.7) {
-            canvas.drawCircle(Offset(center.dx, fallY), 12, Paint()..color = const Color(0xFFEF4444));
-            canvas.drawCircle(Offset(center.dx, fallY), 7, Paint()..color = const Color(0xFFFEF08A));
+          canvas.drawCircle(
+            center,
+            layout.radius * fx.radiusHex,
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 2.4..color = fx.color.withValues(alpha: alpha * 0.85),
+          );
+          final fallY = center.dy - (1.0 - (fx.t / 0.65).clamp(0.0, 1.0)) * 155;
+          if (fx.t < 0.65) {
+            // Trail
+            canvas.drawLine(
+              Offset(center.dx, fallY - 26),
+              Offset(center.dx, fallY),
+              Paint()..color = fx.color.withValues(alpha: 0.7)..strokeWidth = 8,
+            );
+            canvas.drawRect(Rect.fromCenter(center: Offset(center.dx, fallY), width: 22, height: 22), Paint()..color = sec);
+            canvas.drawRect(Rect.fromCenter(center: Offset(center.dx, fallY), width: 15, height: 15), Paint()..color = fx.color);
+            canvas.drawRect(Rect.fromCenter(center: Offset(center.dx, fallY), width: 8, height: 8), Paint()..color = const Color(0xFFFFFFFF));
           } else {
-            canvas.drawCircle(center, r * 1.15, Paint()..color = fx.color.withValues(alpha: alpha * 0.65));
+            canvas.drawCircle(center, r * 1.15, Paint()..color = fx.color.withValues(alpha: alpha * 0.68));
+            canvas.drawCircle(center, r * 0.7, Paint()..color = sec.withValues(alpha: alpha * 0.7));
           }
+
         case VfxType.lightningArc:
           final from = layout.centerOfFloat(fx.fromRow ?? fx.row - 2, fx.fromCol ?? fx.col);
           final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
           final path = Path()..moveTo(from.dx, from.dy);
-          const segs = 5;
+          const segs = 6;
           for (int i = 1; i < segs; i++) {
             final pt = Offset.lerp(from, to, i / segs)!;
-            final jitter = math.sin(i * 19 + animTime * 40) * 10;
-            path.lineTo(pt.dx + jitter, pt.dy);
+            final jitter = math.sin(i * 19 + animTime * 45) * 10;
+            path.lineTo(pt.dx + jitter, pt.dy + math.cos(i * 13) * 4);
           }
           path.lineTo(to.dx, to.dy);
-          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 4.0..color = fx.color.withValues(alpha: alpha));
-          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.6..color = const Color(0xFFFFFFFF).withValues(alpha: alpha));
+          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 4.6..color = fx.color.withValues(alpha: alpha));
+          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.8..color = sec.withValues(alpha: alpha));
+
         case VfxType.iceNova:
           canvas.drawPath(
-            layout.hexPath(center, scale: fx.radiusHex * (0.5 + fx.t * 0.8)),
-            Paint()..style = PaintingStyle.stroke..strokeWidth = 3.5..color = const Color(0xFF67E8F9).withValues(alpha: alpha),
+            layout.hexPath(center, scale: fx.radiusHex * (0.45 + fx.t * 0.85)),
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 3.5..color = fx.color.withValues(alpha: alpha),
           );
+          for (int k = 0; k < 6; k++) {
+            final a = k * (math.pi / 3) + 0.2;
+            final shardPos = center + Offset(math.cos(a) * r * 0.78, math.sin(a) * r * 0.56);
+            canvas.drawRect(
+              Rect.fromCenter(center: shardPos, width: 6, height: 6),
+              Paint()..color = sec.withValues(alpha: alpha),
+            );
+          }
+
         case VfxType.knockupCrack:
           for (int k = 0; k < 6; k++) {
             final ang = k * (math.pi / 3);
             canvas.drawLine(
               center,
               center + Offset(math.cos(ang) * r, math.sin(ang) * r * 0.7),
-              Paint()..strokeWidth = 2.6..color = const Color(0xFFFACC15).withValues(alpha: alpha),
+              Paint()..strokeWidth = 2.8..color = fx.color.withValues(alpha: alpha),
             );
           }
+
         case VfxType.dashTrail:
           final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
           final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
-          canvas.drawLine(from, to, Paint()..strokeWidth = 6.0..color = fx.color.withValues(alpha: alpha * 0.6));
+          canvas.drawLine(from, to, Paint()..strokeWidth = 7.0..color = fx.color.withValues(alpha: alpha * 0.55));
+          canvas.drawLine(from, to, Paint()..strokeWidth = 2.4..color = sec.withValues(alpha: alpha * 0.8));
+
         case VfxType.starMerge:
-          // Vertical golden pillar + expanding star particles!
           canvas.drawRect(
             Rect.fromLTWH(center.dx - 16 * (1 - fx.t * 0.5), center.dy - 90, 32 * (1 - fx.t * 0.5), 110),
             Paint()..color = fx.color.withValues(alpha: alpha * 0.5),
@@ -1078,6 +1255,246 @@ class BoardPainter extends CustomPainter {
             final py = center.dy + math.sin(ang) * r * 0.6;
             canvas.drawRect(Rect.fromCenter(center: Offset(px, py), width: 5, height: 5), Paint()..color = fx.color.withValues(alpha: alpha));
           }
+
+        // --- NEW STYLE-SPECIFIC ATTACK & SIGNATURE VFX ---
+        case VfxType.swordArc:
+          final slashR = layout.radius * fx.radiusHex * (0.7 + fx.t * 0.45);
+          canvas.drawArc(
+            Rect.fromCircle(center: center, radius: slashR),
+            fx.angle - math.pi * 0.48,
+            math.pi * 0.96,
+            false,
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 5.5 * alpha..strokeCap = StrokeCap.round..color = fx.color.withValues(alpha: alpha),
+          );
+          canvas.drawArc(
+            Rect.fromCircle(center: center, radius: slashR * 0.90),
+            fx.angle - math.pi * 0.38,
+            math.pi * 0.76,
+            false,
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 2.2 * alpha..color = sec.withValues(alpha: alpha),
+          );
+
+        case VfxType.heavyCrack:
+          final cr = layout.radius * fx.radiusHex * (0.55 + fx.t * 0.55);
+          canvas.drawOval(
+            Rect.fromCenter(center: center, width: cr * 2.0, height: cr * 1.15),
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 3.2 * alpha..color = fx.color.withValues(alpha: alpha * 0.85),
+          );
+          for (int k = 0; k < 7; k++) {
+            final a = k * (2 * math.pi / 7) + fx.angle;
+            final p1 = center + Offset(math.cos(a) * cr * 0.35, math.sin(a) * cr * 0.2);
+            final p2 = center + Offset(math.cos(a + 0.14) * cr * 1.05, math.sin(a + 0.14) * cr * 0.65);
+            canvas.drawLine(p1, p2, Paint()..strokeWidth = 2.6..color = sec.withValues(alpha: alpha));
+          }
+          // Pixel rubble dust chunks
+          for (int k = 0; k < 4; k++) {
+            final a = k * 1.6 + 0.4;
+            final px = center.dx + math.cos(a) * cr * (0.5 + fx.t * 0.6);
+            final py = center.dy - fx.t * 16 + math.sin(a) * 6;
+            canvas.drawRect(Rect.fromCenter(center: Offset(px, py), width: 4.5, height: 4.5), Paint()..color = fx.color.withValues(alpha: alpha));
+          }
+
+        case VfxType.daggerCross:
+          final len = layout.radius * fx.radiusHex * (0.55 + fx.t * 0.5);
+          final p = Paint()..strokeWidth = 4.2 * alpha..strokeCap = StrokeCap.square..color = fx.color.withValues(alpha: alpha);
+          final pc = Paint()..strokeWidth = 1.8 * alpha..color = sec.withValues(alpha: alpha);
+          final d1 = Offset(math.cos(fx.angle + 0.78) * len, math.sin(fx.angle + 0.78) * len);
+          final d2 = Offset(math.cos(fx.angle - 0.78) * len, math.sin(fx.angle - 0.78) * len);
+          canvas.drawLine(center - d1, center + d1, p);
+          canvas.drawLine(center - d1, center + d1, pc);
+          canvas.drawLine(center - d2, center + d2, p);
+          canvas.drawLine(center - d2, center + d2, pc);
+
+        case VfxType.spearPierce:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          canvas.drawLine(from, to, Paint()..strokeWidth = 5.0 * alpha..color = fx.color.withValues(alpha: alpha));
+          canvas.drawLine(from, to, Paint()..strokeWidth = 2.0 * alpha..color = sec.withValues(alpha: alpha));
+          canvas.drawRect(Rect.fromCenter(center: to, width: 7 * alpha + 2, height: 7 * alpha + 2), Paint()..color = sec.withValues(alpha: alpha));
+
+        case VfxType.punchShock:
+          final pr = layout.radius * fx.radiusHex * (0.35 + fx.t * 0.95);
+          canvas.drawCircle(center, pr, Paint()..style = PaintingStyle.stroke..strokeWidth = 4.0 * alpha..color = fx.color.withValues(alpha: alpha));
+          for (int k = 0; k < 5; k++) {
+            final a = fx.angle + (k - 2) * 0.35;
+            final p1 = center + Offset(math.cos(a) * pr * 0.55, math.sin(a) * pr * 0.55);
+            final p2 = center + Offset(math.cos(a) * pr * 1.15, math.sin(a) * pr * 1.15);
+            canvas.drawLine(p1, p2, Paint()..strokeWidth = 2.2..color = sec.withValues(alpha: alpha));
+          }
+
+        case VfxType.clawRake:
+          final len = layout.radius * fx.radiusHex * 0.95;
+          final dir = Offset(math.cos(fx.angle), math.sin(fx.angle));
+          final perp = Offset(-dir.dy, dir.dx);
+          for (int s = -1; s <= 1; s++) {
+            final off = perp * (s * 6.5);
+            canvas.drawLine(
+              center - dir * (len * 0.55) + off,
+              center + dir * (len * 0.65) + off,
+              Paint()..strokeWidth = 3.2 * alpha..color = fx.color.withValues(alpha: alpha),
+            );
+            canvas.drawLine(
+              center - dir * (len * 0.45) + off,
+              center + dir * (len * 0.55) + off,
+              Paint()..strokeWidth = 1.4 * alpha..color = sec.withValues(alpha: alpha),
+            );
+          }
+
+        case VfxType.muzzleFlash:
+          final sz = layout.radius * fx.radiusHex * (1.2 - fx.t * 0.5);
+          canvas.drawRect(Rect.fromCenter(center: center, width: sz * 1.5, height: sz * 0.6), Paint()..color = fx.color.withValues(alpha: alpha));
+          canvas.drawRect(Rect.fromCenter(center: center, width: sz * 0.7, height: sz * 1.4), Paint()..color = fx.color.withValues(alpha: alpha));
+          canvas.drawRect(Rect.fromCenter(center: center, width: sz * 0.65, height: sz * 0.65), Paint()..color = sec.withValues(alpha: alpha));
+
+        case VfxType.hookChain:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          final reach = fx.t < 0.45 ? (fx.t / 0.45) : (1.0 - (fx.t - 0.45) / 0.55).clamp(0.0, 1.0);
+          final tip = Offset.lerp(from, to, reach)!;
+          canvas.drawLine(from, tip, Paint()..strokeWidth = 2.8..color = fx.color.withValues(alpha: 0.9));
+          // Chain links
+          const links = 7;
+          for (int i = 1; i < links; i++) {
+            final pt = Offset.lerp(from, tip, i / links)!;
+            canvas.drawRect(Rect.fromCenter(center: pt, width: 5, height: 5), Paint()..color = sec);
+          }
+          // Claw head
+          canvas.drawRect(Rect.fromCenter(center: tip, width: 11, height: 11), Paint()..color = fx.color);
+          canvas.drawRect(Rect.fromCenter(center: tip, width: 5, height: 5), Paint()..color = sec);
+
+        case VfxType.sniperLine:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          canvas.drawLine(from, to, Paint()..strokeWidth = 2.0..color = fx.color.withValues(alpha: 0.75 + 0.25 * math.sin(animTime * 40)));
+          // Pixel crosshair reticle at target
+          canvas.drawCircle(to, 11 * (1.0 - fx.t * 0.35), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.8..color = fx.color);
+          canvas.drawLine(to + const Offset(-14, 0), to + const Offset(14, 0), Paint()..strokeWidth = 1.4..color = sec);
+          canvas.drawLine(to + const Offset(0, -14), to + const Offset(0, 14), Paint()..strokeWidth = 1.4..color = sec);
+
+        case VfxType.coneBarrage:
+        case VfxType.dragonCone:
+          final isDragon = fx.type == VfxType.dragonCone;
+          final coneLen = layout.radius * fx.radiusHex * (isDragon ? (0.65 + fx.t * 0.5) : 0.95);
+          final halfSpread = isDragon ? 0.62 : 0.50;
+          final path = Path()
+            ..moveTo(center.dx, center.dy)
+            ..lineTo(
+              center.dx + math.cos(fx.angle - halfSpread) * coneLen,
+              center.dy + math.sin(fx.angle - halfSpread) * coneLen,
+            )
+            ..lineTo(
+              center.dx + math.cos(fx.angle + halfSpread) * coneLen,
+              center.dy + math.sin(fx.angle + halfSpread) * coneLen,
+            )
+            ..close();
+          canvas.drawPath(path, Paint()..color = fx.color.withValues(alpha: alpha * (isDragon ? 0.52 : 0.38)));
+          canvas.drawPath(path, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.0..color = sec.withValues(alpha: alpha * 0.85));
+          // Animated spray sparks inside cone
+          for (int k = 0; k < 6; k++) {
+            final frac = ((fx.t * 1.4 + k * 0.17) % 1.0);
+            final a = fx.angle + (k - 2.5) * (halfSpread * 0.36);
+            final sp = center + Offset(math.cos(a) * coneLen * frac, math.sin(a) * coneLen * frac);
+            canvas.drawRect(Rect.fromCenter(center: sp, width: 6, height: 6), Paint()..color = sec.withValues(alpha: alpha));
+          }
+
+        case VfxType.tornadoWave:
+          final from = layout.centerOfFloat(fx.fromRow ?? fx.row, fx.fromCol ?? fx.col);
+          final to = layout.centerOfFloat(fx.toRow ?? fx.row, fx.toCol ?? fx.col);
+          final cur = Offset.lerp(from, to, fx.t)!;
+          for (int ring = 0; ring < 3; ring++) {
+            final ry = cur.dy - ring * 9.0;
+            final rw = layout.radius * (0.45 + ring * 0.28);
+            final wobble = math.sin(animTime * 28 + ring * 1.8) * 5.0;
+            canvas.drawOval(
+              Rect.fromCenter(center: Offset(cur.dx + wobble, ry), width: rw * 2, height: rw * 0.55),
+              Paint()..style = PaintingStyle.stroke..strokeWidth = 3.2..color = (ring.isEven ? fx.color : sec).withValues(alpha: alpha),
+            );
+          }
+
+        case VfxType.executeMark:
+          final er = layout.radius * fx.radiusHex * (0.95 - fx.t * 0.25);
+          final p = Paint()..strokeWidth = 5.0 * alpha..color = fx.color.withValues(alpha: alpha);
+          final pCore = Paint()..strokeWidth = 2.0 * alpha..color = sec.withValues(alpha: alpha);
+          canvas.drawLine(center + Offset(-er, -er), center + Offset(er, er), p);
+          canvas.drawLine(center + Offset(er, -er), center + Offset(-er, er), p);
+          canvas.drawLine(center + Offset(-er * 0.85, -er * 0.85), center + Offset(er * 0.85, er * 0.85), pCore);
+          canvas.drawLine(center + Offset(er * 0.85, -er * 0.85), center + Offset(-er * 0.85, er * 0.85), pCore);
+
+        case VfxType.shadowClone:
+          final sc = layout.radius * fx.radiusHex * 0.9;
+          canvas.drawOval(
+            Rect.fromCenter(center: center + Offset(0, sc * 0.45), width: sc * 1.4, height: sc * 0.45),
+            Paint()..color = sec.withValues(alpha: alpha * 0.75),
+          );
+          canvas.drawRect(Rect.fromCenter(center: center, width: sc * 0.7, height: sc * 1.15), Paint()..color = sec.withValues(alpha: alpha * 0.65));
+          canvas.drawRect(Rect.fromCenter(center: center - Offset(0, sc * 0.5), width: sc * 0.5, height: sc * 0.5), Paint()..color = fx.color.withValues(alpha: alpha * 0.6));
+
+        case VfxType.timeDome:
+          final tr = layout.radius * fx.radiusHex;
+          canvas.drawCircle(center, tr, Paint()..color = fx.color.withValues(alpha: alpha * 0.16));
+          canvas.drawCircle(center, tr, Paint()..style = PaintingStyle.stroke..strokeWidth = 3.0..color = fx.color.withValues(alpha: alpha));
+          // Rotating clock hands
+          final hAng = fx.t * math.pi * 4;
+          canvas.drawLine(center, center + Offset(math.cos(hAng) * tr * 0.75, math.sin(hAng) * tr * 0.75), Paint()..strokeWidth = 2.6..color = sec.withValues(alpha: alpha));
+          canvas.drawLine(center, center + Offset(math.cos(hAng * 0.25) * tr * 0.48, math.sin(hAng * 0.25) * tr * 0.48), Paint()..strokeWidth = 3.2..color = fx.color.withValues(alpha: alpha));
+
+        case VfxType.skyPillar:
+          final pw = layout.radius * 0.78 * (1.0 - fx.t * 0.45);
+          canvas.drawRect(
+            Rect.fromLTWH(center.dx - pw, center.dy - 210, pw * 2, 224),
+            Paint()..color = fx.color.withValues(alpha: alpha * 0.55),
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(center.dx - pw * 0.45, center.dy - 210, pw * 0.9, 224),
+            Paint()..color = sec.withValues(alpha: alpha * 0.9),
+          );
+          canvas.drawOval(
+            Rect.fromCenter(center: center + const Offset(0, 8), width: pw * 2.8, height: pw * 0.9),
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 2.6..color = fx.color.withValues(alpha: alpha),
+          );
+
+        case VfxType.runeCircle:
+          final rr = layout.radius * fx.radiusHex * (0.75 + fx.t * 0.35);
+          canvas.save();
+          canvas.translate(center.dx, center.dy + layout.radius * 0.35);
+          canvas.scale(1.0, 0.48);
+          canvas.rotate(fx.t * math.pi * 1.5);
+          canvas.drawCircle(Offset.zero, rr, Paint()..style = PaintingStyle.stroke..strokeWidth = 2.8..color = fx.color.withValues(alpha: alpha));
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: rr * 1.35, height: rr * 1.35), Paint()..style = PaintingStyle.stroke..strokeWidth = 2.0..color = sec.withValues(alpha: alpha * 0.85));
+          canvas.restore();
+
+        case VfxType.musicPulse:
+          final mr = layout.radius * fx.radiusHex * (0.4 + fx.t * 0.8);
+          canvas.drawCircle(center, mr, Paint()..style = PaintingStyle.stroke..strokeWidth = 3.2..color = fx.color.withValues(alpha: alpha));
+          for (int k = 0; k < 4; k++) {
+            final a = k * (math.pi / 2) + fx.t * 2.4;
+            final np = center + Offset(math.cos(a) * mr, math.sin(a) * mr * 0.7 - fx.t * 14);
+            canvas.drawRect(Rect.fromCenter(center: np, width: 5, height: 7), Paint()..color = sec.withValues(alpha: alpha));
+            canvas.drawRect(Rect.fromLTWH(np.dx + 2, np.dy - 6, 2, 7), Paint()..color = fx.color.withValues(alpha: alpha));
+          }
+
+        case VfxType.hexShield:
+          canvas.drawPath(
+            layout.hexPath(center, scale: fx.radiusHex * (0.85 + fx.t * 0.25)),
+            Paint()..color = fx.color.withValues(alpha: alpha * 0.24),
+          );
+          canvas.drawPath(
+            layout.hexPath(center, scale: fx.radiusHex * (0.85 + fx.t * 0.25)),
+            Paint()..style = PaintingStyle.stroke..strokeWidth = 3.2..color = sec.withValues(alpha: alpha),
+          );
+
+        case VfxType.groundScorch:
+          final sr = layout.radius * fx.radiusHex * (0.55 + fx.t * 0.5);
+          canvas.drawOval(
+            Rect.fromCenter(center: center + const Offset(0, 6), width: sr * 2.1, height: sr * 1.15),
+            Paint()..color = fx.color.withValues(alpha: alpha * 0.45),
+          );
+          for (int k = 0; k < 5; k++) {
+            final a = k * 1.25 + fx.t * 2;
+            final fp = center + Offset(math.cos(a) * sr * 0.65, math.sin(a) * sr * 0.35 - fx.t * 18);
+            canvas.drawRect(Rect.fromCenter(center: fp, width: 5.5, height: 7.5), Paint()..color = sec.withValues(alpha: alpha));
+          }
+
         case VfxType.orbPop:
         case VfxType.eliminationBoom:
         case VfxType.goldSpark:
@@ -1089,6 +1506,7 @@ class BoardPainter extends CustomPainter {
               Paint()..color = fx.color.withValues(alpha: alpha),
             );
           }
+
         default:
           canvas.drawCircle(
             center,
@@ -1106,16 +1524,92 @@ class BoardPainter extends CustomPainter {
     for (final p in engine.projectiles) {
       final from = layout.centerOfFloat(p.fromRow, p.fromCol);
       final to = layout.centerOfFloat(p.toRow, p.toCol);
-      final pos = Offset.lerp(from, to, p.progress.clamp(0.0, 1.0))!;
-      final prevPos = Offset.lerp(from, to, (p.progress - 0.14).clamp(0.0, 1.0))!;
+      final prog = p.progress.clamp(0.0, 1.0);
+      final pos = Offset.lerp(from, to, prog)!;
+      final prevPos = Offset.lerp(from, to, (prog - 0.14).clamp(0.0, 1.0))!;
+      final ang = math.atan2(to.dy - from.dy, to.dx - from.dx);
+      final core = p.element.core;
+      final sc = p.scale;
+
+      // Subtle motion trail
       canvas.drawLine(
         prevPos,
         pos,
-        Paint()..color = p.color.withValues(alpha: 0.55)..strokeWidth = p.isSpell ? 4.0 : 2.2,
+        Paint()
+          ..color = p.color.withValues(alpha: p.isSpell ? 0.55 : 0.42)
+          ..strokeWidth = (p.isSpell ? 4.2 : 2.2) * sc,
       );
-      final sz = p.isSpell ? 7.5 : 4.8;
-      canvas.drawRect(Rect.fromCenter(center: pos, width: sz * 1.4, height: sz * 1.4), Paint()..color = const Color(0xBB000000));
-      canvas.drawRect(Rect.fromCenter(center: pos, width: sz, height: sz), Paint()..color = p.color);
+
+      canvas.save();
+      canvas.translate(pos.dx, pos.dy);
+
+      switch (p.style) {
+        case ProjectileStyle.arrow:
+          canvas.rotate(ang);
+          // Wooden/ice shaft
+          canvas.drawRect(Rect.fromLTWH(-10 * sc, -1.3 * sc, 18 * sc, 2.6 * sc), Paint()..color = p.color);
+          // Glowing arrowhead
+          canvas.drawRect(Rect.fromLTWH(5 * sc, -3.2 * sc, 5 * sc, 6.4 * sc), Paint()..color = core);
+          // Fletching tail
+          canvas.drawRect(Rect.fromLTWH(-12 * sc, -3.0 * sc, 4 * sc, 6.0 * sc), Paint()..color = core.withValues(alpha: 0.85));
+
+        case ProjectileStyle.bullet:
+          canvas.rotate(ang);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 11 * sc, height: 3.6 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset(2.5 * sc, 0), width: 4.5 * sc, height: 2.2 * sc), Paint()..color = const Color(0xFFFFFFFF));
+
+        case ProjectileStyle.rocket:
+          canvas.rotate(ang);
+          // Smoke puff behind rocket
+          canvas.drawRect(Rect.fromCenter(center: Offset(-11 * sc, 0), width: 6 * sc, height: 6 * sc), Paint()..color = const Color(0xAA94A3B8));
+          // Body
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 14 * sc, height: 6.5 * sc), Paint()..color = const Color(0xFF334155));
+          // Warhead nose
+          canvas.drawRect(Rect.fromLTWH(4 * sc, -3.5 * sc, 5 * sc, 7.0 * sc), Paint()..color = p.color);
+          // Flame exhaust
+          canvas.drawRect(Rect.fromLTWH(-9 * sc, -2.5 * sc, 4 * sc, 5.0 * sc), Paint()..color = const Color(0xFFFEF08A));
+
+        case ProjectileStyle.card:
+          canvas.rotate(p.spinPhase);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 10 * sc, height: 13 * sc), Paint()..color = const Color(0xFF0F172A));
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 8 * sc, height: 11 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 4 * sc, height: 4 * sc), Paint()..color = const Color(0xFFFFFFFF));
+
+        case ProjectileStyle.blade:
+          canvas.rotate(p.spinPhase * 1.4);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 14 * sc, height: 3.4 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 3.4 * sc, height: 14 * sc), Paint()..color = core);
+
+        case ProjectileStyle.spear:
+          canvas.rotate(ang);
+          canvas.drawRect(Rect.fromLTWH(-12 * sc, -1.6 * sc, 20 * sc, 3.2 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromLTWH(6 * sc, -3.8 * sc, 7 * sc, 7.6 * sc), Paint()..color = core);
+
+        case ProjectileStyle.musicNote:
+          canvas.drawRect(Rect.fromCenter(center: Offset(-2 * sc, 2 * sc), width: 6 * sc, height: 4.5 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromLTWH(0, -8 * sc, 2.2 * sc, 11 * sc), Paint()..color = core);
+          canvas.drawRect(Rect.fromLTWH(0, -8 * sc, 6 * sc, 2.6 * sc), Paint()..color = p.color);
+
+        case ProjectileStyle.fireball:
+          final pulse = 1.0 + 0.14 * math.sin(p.spinPhase * 2);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 11 * sc * pulse, height: 11 * sc * pulse), Paint()..color = p.element.secondary);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 8 * sc, height: 8 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 4 * sc, height: 4 * sc), Paint()..color = const Color(0xFFFEF08A));
+
+        case ProjectileStyle.boomerang:
+          canvas.rotate(p.spinPhase * 1.6);
+          canvas.drawCircle(Offset.zero, 7.5 * sc, Paint()..color = p.color.withValues(alpha: 0.45));
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 11 * sc, height: 11 * sc), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 6 * sc, height: 6 * sc), Paint()..color = const Color(0xFFFFFFFF));
+
+        case ProjectileStyle.orb:
+          final sz = (p.isSpell ? 8.5 : 5.6) * sc;
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: sz * 1.5, height: sz * 1.5), Paint()..color = p.color.withValues(alpha: 0.45));
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: sz, height: sz), Paint()..color = p.color);
+          canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: sz * 0.48, height: sz * 0.48), Paint()..color = core);
+      }
+
+      canvas.restore();
     }
   }
 
