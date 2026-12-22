@@ -3,9 +3,9 @@
 Game cờ nhân phẩm (phong cách TFT) đồ họa **Pixel Art**, chạy **100% offline**, tối ưu riêng cho màn hình ngang 4.7" và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
 ## Tải file APK
-Tải trực tiếp file [`releases/pocket-tactics-v1.0.0.apk`](https://github.com/lkingduy/pocket-tactics/raw/main/releases/pocket-tactics-v1.0.0.apk) (phiên bản `v1.0.0`, ~48 MB).
+Tải trực tiếp file [`releases/pocket-tactics-v1.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v1.0.0.apk) (phiên bản `v1.0.0`, ~48 MB).
 
-> Trên trình duyệt của Retroid Pocket 4 Pro, mở link trên (sau khi đăng nhập GitHub nếu repo đang ở chế độ Private) → file sẽ tự tải về → chạm mở file → cho phép *Cài đặt ứng dụng không rõ nguồn gốc* → **Cài đặt**.
+> Repo đang để **Public**, bạn có thể mở trực tiếp trên trình duyệt của Retroid Pocket 4 Pro không cần đăng nhập → chạm tải về → mở file → cho phép *Cài đặt ứng dụng không rõ nguồn gốc* → **Cài đặt**.
 
 ## 5 Mùa giải có sẵn (~101 KB JSON)
 1. **Mùa 1: Nguyên Bản** (`classic`) — Ghép đội hình và quản lý kinh tế thuần chiến thuật.
