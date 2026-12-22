@@ -1,11 +1,16 @@
-# Pocket Tactics v3.1 (Chuẩn TFT Mobile • 16-bit Pixel Art)
+# Pocket Tactics v3.2 (Chuẩn TFT Mobile • 16-bit Pixel Art)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile) 100%** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v3.1.0)
-Tải trực tiếp file [`releases/pocket-tactics-v3.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.1.0.apk) (phiên bản `v3.1.0`).
+## Tải file APK mới nhất (v3.2.0)
+Tải trực tiếp file [`releases/pocket-tactics-v3.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.2.0.apk) (phiên bản `v3.2.0`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v3.2 (Chân dung tướng chuẩn TFT pixel hóa)
+- **282/291 tướng** đã có chân dung pixel hóa từ ảnh gốc chính thức (Riot Data Dragon), đúng nhận diện từng tướng thật trên thẻ Shop và popup chi tiết (giữ nguyên 4 tướng chibi mới Jinx, Ahri, Yasuo, Garen).
+- 5 tướng riêng của Mùa 7 (*Daeja, Idas, Shi Oh Yu, Sy'fen, Ao Shin*) hiện vẫn dùng ảnh cũ.
+- *Lưu ý*: Dự án fan phi thương mại; hình ảnh tham chiếu thuộc bản quyền Riot Games, không phải sản phẩm chính thức của Riot.
 
 ## Điểm mới ở bản v3.1 (Giao diện TFT + Zoom + Animation)
 - **Bố cục mới giống TFT**: bàn cờ full-màn hình, thanh HUD mỏng, rail Tộc/Hệ bên trái, rail máu người chơi bên phải, nút Mua XP / Đổi Shop lớn dễ bấm.
