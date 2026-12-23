@@ -1,37 +1,236 @@
 import 'package:flutter/painting.dart';
 
-/// Special seasonal mechanic that differentiates gameplay across seasons.
+/// Special seasonal mechanic that differentiates gameplay across all 19 TFT seasons.
 enum SetMechanic {
-  classic,
-  chosen,
-  augments,
-  dragons,
-  headliner;
+  classic, // S1
+  elements, // S2: Elemental Hexes
+  galaxies, // S3: Galaxies
+  chosen, // S4: Chosen + Lantern
+  reckoning, // S5: Shadow/Radiant Armory + Divine Blessing
+  augments, // S6: Hextech Portals + Augments
+  dragons, // S7: 2-slot Dragons + Treasure Dragon + Shimmerscale
+  heroAugments, // S8: Hero Augments
+  legends, // S9: Region Portals + Legends
+  headliner, // S10: Headliner + Spotlights + Heartsteel
+  encounters, // S11: Encounters + Inkshadow Tattoos
+  charms, // S12: Shop Charms + Frying Pan
+  anomaly, // S13: Anomaly 4-6 + Chem-Baron
+  hacks, // S14: Cyber City Hacks + Exotech
+  powerUps, // S15: Power Snax Power Ups
+  unlockables, // S16: Unlockable Champions
+  spaceGods, // S17: Realm of the Gods (replaces Carousel)
+  wisps, // S18: Shop Wisps + Hidden Traits
+  prismaticTour; // S19: Unlocks 2.0 (7g) + Collab + Prismatic Quests
 
   static SetMechanic fromString(String value) {
     return switch (value) {
+      'elements' => SetMechanic.elements,
+      'galaxies' => SetMechanic.galaxies,
       'chosen' => SetMechanic.chosen,
+      'reckoning' => SetMechanic.reckoning,
       'augments' => SetMechanic.augments,
       'dragons' => SetMechanic.dragons,
+      'heroAugments' => SetMechanic.heroAugments,
+      'legends' => SetMechanic.legends,
       'headliner' => SetMechanic.headliner,
+      'encounters' => SetMechanic.encounters,
+      'charms' => SetMechanic.charms,
+      'anomaly' => SetMechanic.anomaly,
+      'hacks' => SetMechanic.hacks,
+      'powerUps' => SetMechanic.powerUps,
+      'unlockables' => SetMechanic.unlockables,
+      'spaceGods' => SetMechanic.spaceGods,
+      'wisps' => SetMechanic.wisps,
+      'prismaticTour' => SetMechanic.prismaticTour,
       _ => SetMechanic.classic,
     };
   }
 
   String get displayName => switch (this) {
         SetMechanic.classic => 'Nguyên Bản',
+        SetMechanic.elements => 'Ô Nguyên Tố',
+        SetMechanic.galaxies => 'Vô Hạn Thiên Hà',
         SetMechanic.chosen => 'Tinh Anh (Chosen)',
+        SetMechanic.reckoning => 'Ánh Sáng & Hắc Ám',
         SetMechanic.augments => 'Lõi Công Nghệ',
         SetMechanic.dragons => 'Long Thần (2 ô)',
+        SetMechanic.heroAugments => 'Lõi Anh Hùng',
+        SetMechanic.legends => 'Huyền Thoại & Cổng',
         SetMechanic.headliner => 'Siêu Sao (Headliner)',
+        SetMechanic.encounters => 'Kỳ Ngộ (Encounters)',
+        SetMechanic.charms => 'Bùa (Charms)',
+        SetMechanic.anomaly => 'Dị Thường (Anomaly)',
+        SetMechanic.hacks => 'Biến Cố Hack',
+        SetMechanic.powerUps => 'Thức Tỉnh (Power Ups)',
+        SetMechanic.unlockables => 'Mở Khóa Tướng',
+        SetMechanic.spaceGods => 'Cõi Chư Thần',
+        SetMechanic.wisps => 'Tinh Linh Rừng (Wisps)',
+        SetMechanic.prismaticTour => 'Tour Kim Cương',
       };
 
   String get shortBadge => switch (this) {
         SetMechanic.classic => 'CLASSIC',
+        SetMechanic.elements => 'NGUYÊN TỐ',
+        SetMechanic.galaxies => 'THIÊN HÀ',
         SetMechanic.chosen => 'TINH ANH',
+        SetMechanic.reckoning => 'ÁNH SÁNG',
         SetMechanic.augments => 'LÕI CN',
         SetMechanic.dragons => 'LONG THẦN',
+        SetMechanic.heroAugments => 'ANH HÙNG',
+        SetMechanic.legends => 'HUYỀN THOẠI',
         SetMechanic.headliner => 'SIÊU SAO',
+        SetMechanic.encounters => 'KỲ NGỘ',
+        SetMechanic.charms => 'BÙA',
+        SetMechanic.anomaly => 'DỊ THƯỜNG',
+        SetMechanic.hacks => 'HACK',
+        SetMechanic.powerUps => 'THỨC TỈNH',
+        SetMechanic.unlockables => 'MỞ KHÓA',
+        SetMechanic.spaceGods => 'CHƯ THẦN',
+        SetMechanic.wisps => 'TINH LINH',
+        SetMechanic.prismaticTour => 'PRISMATIC',
+      };
+}
+
+/// Feature flags describing every layered seasonal system active for a set.
+class SeasonFeatures {
+  final bool hasCarousel;
+  final bool hasAugments;
+  final bool hasPortals;
+  final bool hasGalaxies;
+  final bool hasElementalHexes;
+  final bool hasRadiantArmory;
+  final bool hasShadowArmory;
+  final bool hasArtifactArmory;
+  final bool hasHeroAugments;
+  final bool hasLegends;
+  final bool hasEncounters;
+  final bool hasCharms;
+  final bool hasAnomaly;
+  final bool hasHacks;
+  final bool hasPowerUps;
+  final bool hasUnlocks;
+  final bool hasGodsRealm;
+  final bool hasWisps;
+  final bool hasCollabTrait;
+  final bool hasPrismaticQuests;
+  final bool hasFryingPan;
+  final String? seasonalItemGroup; // shimmerscale, inkshadow, chembaron, exotech
+
+  const SeasonFeatures({
+    this.hasCarousel = true,
+    this.hasAugments = false,
+    this.hasPortals = false,
+    this.hasGalaxies = false,
+    this.hasElementalHexes = false,
+    this.hasRadiantArmory = false,
+    this.hasShadowArmory = false,
+    this.hasArtifactArmory = false,
+    this.hasHeroAugments = false,
+    this.hasLegends = false,
+    this.hasEncounters = false,
+    this.hasCharms = false,
+    this.hasAnomaly = false,
+    this.hasHacks = false,
+    this.hasPowerUps = false,
+    this.hasUnlocks = false,
+    this.hasGodsRealm = false,
+    this.hasWisps = false,
+    this.hasCollabTrait = false,
+    this.hasPrismaticQuests = false,
+    this.hasFryingPan = false,
+    this.seasonalItemGroup,
+  });
+
+  /// Historically accurate defaults derived from seasonNumber (S1-S5: NO Augments, S6-S19: Augments).
+  factory SeasonFeatures.forSeason(int seasonNumber, SetMechanic mechanic) {
+    return SeasonFeatures(
+      hasCarousel: seasonNumber != 17 && mechanic != SetMechanic.spaceGods,
+      hasAugments: seasonNumber >= 6,
+      hasPortals: seasonNumber == 6 || seasonNumber == 9 || seasonNumber == 10,
+      hasGalaxies: seasonNumber == 3 || mechanic == SetMechanic.galaxies,
+      hasElementalHexes: seasonNumber == 2 || mechanic == SetMechanic.elements,
+      hasRadiantArmory: seasonNumber == 5 || seasonNumber == 9 || seasonNumber == 11,
+      hasShadowArmory: seasonNumber == 5,
+      hasArtifactArmory: seasonNumber == 4 || seasonNumber == 9 || seasonNumber == 11 || seasonNumber == 16,
+      hasHeroAugments: seasonNumber == 8 || mechanic == SetMechanic.heroAugments,
+      hasLegends: seasonNumber == 9 || mechanic == SetMechanic.legends,
+      hasEncounters: seasonNumber == 11 || seasonNumber == 13 || seasonNumber == 14 || seasonNumber == 15 || seasonNumber == 19,
+      hasCharms: seasonNumber == 12 || mechanic == SetMechanic.charms,
+      hasAnomaly: seasonNumber == 13 || mechanic == SetMechanic.anomaly,
+      hasHacks: seasonNumber == 14 || mechanic == SetMechanic.hacks,
+      hasPowerUps: seasonNumber == 15 || mechanic == SetMechanic.powerUps,
+      hasUnlocks: seasonNumber == 16 || seasonNumber == 19 || mechanic == SetMechanic.unlockables || mechanic == SetMechanic.prismaticTour,
+      hasGodsRealm: seasonNumber == 17 || mechanic == SetMechanic.spaceGods,
+      hasWisps: seasonNumber == 18 || mechanic == SetMechanic.wisps,
+      hasCollabTrait: seasonNumber == 19 || mechanic == SetMechanic.prismaticTour,
+      hasPrismaticQuests: seasonNumber == 19 || mechanic == SetMechanic.prismaticTour,
+      hasFryingPan: seasonNumber >= 12,
+      seasonalItemGroup: switch (seasonNumber) {
+        7 => 'shimmerscale',
+        11 => 'inkshadow',
+        13 => 'chembaron',
+        14 => 'exotech',
+        _ => null,
+      },
+    );
+  }
+
+  factory SeasonFeatures.fromJson(
+    Map<String, dynamic>? json,
+    int seasonNumber,
+    SetMechanic mechanic,
+  ) {
+    final base = SeasonFeatures.forSeason(seasonNumber, mechanic);
+    if (json == null) return base;
+    return SeasonFeatures(
+      hasCarousel: (json['hasCarousel'] as bool?) ?? base.hasCarousel,
+      hasAugments: (json['hasAugments'] as bool?) ?? base.hasAugments,
+      hasPortals: (json['hasPortals'] as bool?) ?? base.hasPortals,
+      hasGalaxies: (json['hasGalaxies'] as bool?) ?? base.hasGalaxies,
+      hasElementalHexes: (json['hasElementalHexes'] as bool?) ?? base.hasElementalHexes,
+      hasRadiantArmory: (json['hasRadiantArmory'] as bool?) ?? base.hasRadiantArmory,
+      hasShadowArmory: (json['hasShadowArmory'] as bool?) ?? base.hasShadowArmory,
+      hasArtifactArmory: (json['hasArtifactArmory'] as bool?) ?? base.hasArtifactArmory,
+      hasHeroAugments: (json['hasHeroAugments'] as bool?) ?? base.hasHeroAugments,
+      hasLegends: (json['hasLegends'] as bool?) ?? base.hasLegends,
+      hasEncounters: (json['hasEncounters'] as bool?) ?? base.hasEncounters,
+      hasCharms: (json['hasCharms'] as bool?) ?? base.hasCharms,
+      hasAnomaly: (json['hasAnomaly'] as bool?) ?? base.hasAnomaly,
+      hasHacks: (json['hasHacks'] as bool?) ?? base.hasHacks,
+      hasPowerUps: (json['hasPowerUps'] as bool?) ?? base.hasPowerUps,
+      hasUnlocks: (json['hasUnlocks'] as bool?) ?? base.hasUnlocks,
+      hasGodsRealm: (json['hasGodsRealm'] as bool?) ?? base.hasGodsRealm,
+      hasWisps: (json['hasWisps'] as bool?) ?? base.hasWisps,
+      hasCollabTrait: (json['hasCollabTrait'] as bool?) ?? base.hasCollabTrait,
+      hasPrismaticQuests: (json['hasPrismaticQuests'] as bool?) ?? base.hasPrismaticQuests,
+      hasFryingPan: (json['hasFryingPan'] as bool?) ?? base.hasFryingPan,
+      seasonalItemGroup: (json['seasonalItemGroup'] as String?) ?? base.seasonalItemGroup,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'hasCarousel': hasCarousel,
+        'hasAugments': hasAugments,
+        'hasPortals': hasPortals,
+        'hasGalaxies': hasGalaxies,
+        'hasElementalHexes': hasElementalHexes,
+        'hasRadiantArmory': hasRadiantArmory,
+        'hasShadowArmory': hasShadowArmory,
+        'hasArtifactArmory': hasArtifactArmory,
+        'hasHeroAugments': hasHeroAugments,
+        'hasLegends': hasLegends,
+        'hasEncounters': hasEncounters,
+        'hasCharms': hasCharms,
+        'hasAnomaly': hasAnomaly,
+        'hasHacks': hasHacks,
+        'hasPowerUps': hasPowerUps,
+        'hasUnlocks': hasUnlocks,
+        'hasGodsRealm': hasGodsRealm,
+        'hasWisps': hasWisps,
+        'hasCollabTrait': hasCollabTrait,
+        'hasPrismaticQuests': hasPrismaticQuests,
+        'hasFryingPan': hasFryingPan,
+        if (seasonalItemGroup != null) 'seasonalItemGroup': seasonalItemGroup,
       };
 }
 
@@ -357,7 +556,7 @@ class AbilityDefinition {
 class ChampionDefinition {
   final String id;
   final String name;
-  final int cost; // 1..10 (Set 7 Dragons are 8 or 10)
+  final int cost; // 1..10 (Set 7 Dragons are 8/10, Set 19 Unlocks are 7)
   final int shopTier; // 1..5 shop odds bucket
   final List<String> traits;
   final int hp;
@@ -375,6 +574,10 @@ class ChampionDefinition {
   final String secondaryColor;
   final String accentColor;
   final AbilityDefinition ability;
+  final bool isUnlockable; // Sets 16 & 19 unlockable units
+  final String? unlockDesc; // Human-readable Vietnamese unlock quest
+  final String? unlockKey; // e.g. 'level', 'rerolls', 'kills', 'casts', 'goldSpent', 'traits', 'stage', 'items'
+  final int unlockTarget;
 
   const ChampionDefinition({
     required this.id,
@@ -397,6 +600,10 @@ class ChampionDefinition {
     required this.secondaryColor,
     required this.accentColor,
     required this.ability,
+    this.isUnlockable = false,
+    this.unlockDesc,
+    this.unlockKey,
+    this.unlockTarget = 0,
   }) : shopTier = shopTier ?? (cost > 5 ? 5 : (cost < 1 ? 1 : cost));
 
   Color get primary => parseHexColor(primaryColor);
@@ -408,7 +615,7 @@ class ChampionDefinition {
   factory ChampionDefinition.fromJson(Map<String, dynamic> json) {
     final parsedCost = (json['cost'] as num).toInt().clamp(1, 10);
     final parsedShopTier = ((json['shopTier'] as num?)?.toInt() ??
-            (parsedCost >= 8 ? (parsedCost == 8 ? 4 : 5) : parsedCost))
+            (parsedCost >= 8 ? (parsedCost == 8 ? 4 : 5) : (parsedCost >= 6 ? 5 : parsedCost)))
         .clamp(1, 5);
     return ChampionDefinition(
       id: json['id'] as String,
@@ -433,6 +640,10 @@ class ChampionDefinition {
       ability: AbilityDefinition.fromJson(
         json['ability'] as Map<String, dynamic>,
       ),
+      isUnlockable: (json['isUnlockable'] as bool?) ?? false,
+      unlockDesc: json['unlockDesc'] as String?,
+      unlockKey: json['unlockKey'] as String?,
+      unlockTarget: (json['unlockTarget'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -457,6 +668,10 @@ class ChampionDefinition {
         'secondaryColor': secondaryColor,
         'accentColor': accentColor,
         'ability': ability.toJson(),
+        if (isUnlockable) 'isUnlockable': isUnlockable,
+        if (unlockDesc != null) 'unlockDesc': unlockDesc,
+        if (unlockKey != null) 'unlockKey': unlockKey,
+        if (unlockTarget > 0) 'unlockTarget': unlockTarget,
       };
 }
 
@@ -468,6 +683,7 @@ class SetDefinition {
   final String description;
   final SetMechanic mechanic;
   final String mechanicDescription;
+  final SeasonFeatures features;
   final String themePrimary;
   final String themeSecondary;
   final String boardTileA;
@@ -492,6 +708,7 @@ class SetDefinition {
     required this.description,
     required this.mechanic,
     required this.mechanicDescription,
+    SeasonFeatures? features,
     required this.themePrimary,
     required this.themeSecondary,
     required this.boardTileA,
@@ -500,7 +717,7 @@ class SetDefinition {
     this.isCustom = false,
     required this.traits,
     required this.champions,
-  });
+  }) : features = features ?? SeasonFeatures.forSeason(seasonNumber, mechanic);
 
   Color get primaryColor => parseHexColor(themePrimary);
   Color get secondaryColor => parseHexColor(themeSecondary);
@@ -511,8 +728,19 @@ class SetDefinition {
   ChampionDefinition? getChampion(String id) => championsById[id];
   TraitDefinition? getTrait(String id) => traitsById[id];
 
-  /// Maps a generic Spatula emblem item ID (e.g. 'emblem_sword') to this season's Trait.
+  /// Maps a generic Spatula or Frying Pan emblem item ID to this season's Trait.
   TraitDefinition? emblemTraitFor(String itemId) {
+    if (itemId.startsWith('emblem_pan_')) {
+      final comp = itemId.substring('emblem_pan_'.length);
+      final classes = traits.where((t) => !t.isOrigin).toList();
+      for (final t in classes) {
+        if (t.emblemComponent == comp) return t;
+      }
+      if (classes.isNotEmpty) {
+        final idx = comp.hashCode.abs() % classes.length;
+        return classes[idx];
+      }
+    }
     if (!itemId.startsWith('emblem_')) return null;
     final comp = itemId.substring('emblem_'.length);
     for (final t in traits) {
@@ -529,15 +757,22 @@ class SetDefinition {
     final champions = (json['champions'] as List<dynamic>)
         .map((e) => ChampionDefinition.fromJson(e as Map<String, dynamic>))
         .toList();
+    final seasonNum = (json['seasonNumber'] as num?)?.toInt() ?? 0;
+    final mech = SetMechanic.fromString((json['mechanic'] as String?) ?? 'classic');
 
     return SetDefinition(
       id: json['id'] as String,
-      seasonNumber: (json['seasonNumber'] as num?)?.toInt() ?? 0,
+      seasonNumber: seasonNum,
       name: json['name'] as String,
       subtitle: (json['subtitle'] as String?) ?? '',
       description: (json['description'] as String?) ?? '',
-      mechanic: SetMechanic.fromString((json['mechanic'] as String?) ?? 'classic'),
+      mechanic: mech,
       mechanicDescription: (json['mechanicDescription'] as String?) ?? '',
+      features: SeasonFeatures.fromJson(
+        json['features'] as Map<String, dynamic>?,
+        seasonNum,
+        mech,
+      ),
       themePrimary: (json['themePrimary'] as String?) ?? '#3B82F6',
       themeSecondary: (json['themeSecondary'] as String?) ?? '#1E293B',
       boardTileA: (json['boardTileA'] as String?) ?? '#1E2A38',
@@ -557,6 +792,7 @@ class SetDefinition {
         'description': description,
         'mechanic': mechanic.name,
         'mechanicDescription': mechanicDescription,
+        'features': features.toJson(),
         'themePrimary': themePrimary,
         'themeSecondary': themeSecondary,
         'boardTileA': boardTileA,

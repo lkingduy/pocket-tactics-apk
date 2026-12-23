@@ -1,7 +1,10 @@
 import 'dart:math';
 import 'package:flutter/painting.dart';
+import '../data/anomalies_powerups_data.dart';
 import '../data/augments_data.dart';
 import '../data/champion_combat_profiles.dart';
+import '../data/charms_wisps_data.dart';
+import '../data/encounters_data.dart';
 import '../data/items_data.dart';
 import '../models/augment.dart';
 import '../models/combat_state.dart';
@@ -17,6 +20,8 @@ class CombatEngine {
   final SetDefinition set;
   final int stage;
   final List<List<int>> spotlightHexes;
+  final String? activeGalaxyId;
+  final String? elementalHexType;
   final List<CombatUnit> units = [];
   final List<Projectile> projectiles = [];
   final List<VisualEffect> effects = [];
@@ -28,6 +33,7 @@ class CombatEngine {
   final Map<int, Map<String, int>> _teamMechanics = {0: {}, 1: {}};
   final Map<int, bool> _tempestTriggered = {0: false, 1: false};
   final Map<int, double> _hextechTimer = {0: 4.0, 1: 4.0};
+  final Map<int, bool> _teamHasZephyr = {0: false, 1: false};
 
   double elapsed = 0;
   bool isOvertime = false;
@@ -75,6 +81,8 @@ class CombatEngine {
     int? pveRound,
     this.stage = 1,
     this.spotlightHexes = const [],
+    this.activeGalaxyId,
+    this.elementalHexType,
     int seed = 0,
   }) : _rng = seed == 0 ? Random() : Random(seed) {
     _spawnTeam(player, team: 0, mirror: false);
@@ -94,8 +102,44 @@ class CombatEngine {
     var b = const StatBonus();
     for (final aid in p.augmentIds) {
       final a = AugmentsData.byId(aid);
-      if (a != null && a.effectType == AugmentEffectType.combatStats) {
+      if (a != null &&
+          (a.effectType == AugmentEffectType.combatStats ||
+              a.effectType == AugmentEffectType.prismaticQuest ||
+              a.effectType == AugmentEffectType.hackedDual ||
+              a.effectType == AugmentEffectType.extraMaxUnits ||
+              a.effectType == AugmentEffectType.bonusEmblem ||
+              a.effectType == AugmentEffectType.bonusSupport ||
+              a.effectType == AugmentEffectType.bonusSeasonalItem ||
+              a.effectType == AugmentEffectType.heroBuff)) {
         b = b + a.combatBonus;
+      }
+    }
+    // S3 Dwarf Planet Galaxy
+    if (activeGalaxyId == 'dwarf_planet') {
+      b = b + const StatBonus(hp: 100, attackSpeed: 0.10);
+    }
+    // S12 Active Charm
+    final charm = CharmsWispsData.byId(p.activeCharmId);
+    if (charm != null && charm.effectType == 'buff') {
+      b = b + charm.bonus;
+    }
+    // S18 Active Forest Wisp
+    final wisp = CharmsWispsData.byId(p.activeWispId);
+    if (wisp != null && wisp.effectType == 'buff') {
+      b = b + wisp.bonus;
+    }
+    // S17 Space God Boon
+    final boon = AnomaliesPowerUpsData.godById(p.activeGodBoonId);
+    if (boon != null) {
+      b = b + boon.boonBonus;
+    }
+    // Support items grant team-wide aura bonus
+    for (final u in p.boardUnits) {
+      for (final iid in u.itemIds) {
+        final it = ItemsData.byId(iid);
+        if (it?.passiveKey == 'support_aura') {
+          b = b + const StatBonus(hp: 60, attackSpeed: 0.06, armor: 8, mr: 8);
+        }
       }
     }
     return b;
@@ -238,6 +282,16 @@ class CombatEngine {
             hasSteadfast = true;
           case 'guardbreaker':
             hasGuardbreaker = true;
+          case 'artifact_zhonyas':
+            hasEdgeOfNight = true;
+          case 'artifact_ascension':
+            hasSteraks = true;
+          case 'artifact_clone':
+            hasCrownguard = true;
+          case 'support_zephyr':
+            _teamHasZephyr[team] = true;
+          case 'support_shroud':
+            hasEvenshroud = true;
           case 'hoj':
             if (_rng.nextBool()) {
               hojBonusAmp += 0.18;
@@ -307,9 +361,28 @@ class CombatEngine {
         bonusAp += wStacks * 5;
       }
 
-      // Set 10 Spotlight Hexes
-      final onSpotlight = set.mechanic == SetMechanic.headliner &&
-          _isSpotlight(u.boardRow!, u.boardCol!);
+      // Set 2 Elemental Hexes, Set 10 Spotlight Hexes & Set 17 God Hexes
+      var hexBonus = const StatBonus();
+      final isSpecialHex = _isSpotlight(u.boardRow!, u.boardCol!);
+      if (set.features.hasElementalHexes && isSpecialHex) {
+        final el = EncountersData.elementById(elementalHexType);
+        if (el != null) hexBonus = el.bonus;
+      }
+      if (set.features.hasGodsRealm && isSpecialHex) {
+        final mult = p.activeGodBoonId == 'god_yasuo' ? 1.5 : 1.0;
+        hexBonus = StatBonus(
+          hp: 200 * mult,
+          attackSpeed: 0.22 * mult,
+          damageAmp: 0.14 * mult,
+        );
+      }
+      // S13 Anomaly & S15 Power Up unit-specific permanent/transferable evolutions
+      final anom = AnomaliesPowerUpsData.anomalyById(u.anomalyId);
+      if (anom != null) hexBonus = hexBonus + anom.bonus;
+      final pu = AnomaliesPowerUpsData.powerUpById(u.powerUpId);
+      if (pu != null) hexBonus = hexBonus + pu.bonus;
+
+      final onSpotlight = set.mechanic == SetMechanic.headliner && isSpecialHex;
       double spotlightAmp = 0;
       double spotlightHpMult = 1.0;
       if (onSpotlight) {
@@ -319,11 +392,13 @@ class CombatEngine {
         spotlightHpMult = 1.0 + 0.18 * mult;
       }
 
-      // Apply ONLY team-wide + this unit's own trait bonuses!
+      // Apply ONLY team-wide + this unit's own trait bonuses + unit enhancements!
       final synBonus = syn.bonusForUnit(effectiveTraits);
-      final totalBonus = synBonus + augBonus + itemBonus;
-      final maxHp =
-          ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult;
+      final totalBonus = synBonus + augBonus + itemBonus + hexBonus;
+      final maxHp = max(
+        100.0,
+        ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult,
+      );
       final ad = (champ.ad * starMult) + totalBonus.ad + bonusAd;
       final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp;
       final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd))
@@ -691,6 +766,23 @@ class CombatEngine {
         final dur = 1.5 + adeptTier * 1.5;
         for (final e in units.where((x) => x.alive && x.team != team)) {
           e.chillTimer = max(e.chillTimer, dur);
+        }
+      }
+      // Support item: Zephyr whirlwind banishes strongest enemy 4s!
+      if (_teamHasZephyr[team] == true) {
+        final enemies = units.where((e) => e.alive && e.team != team && !e.isSummon).toList();
+        if (enemies.isNotEmpty) {
+          enemies.sort((a, b) => (b.cost * 10 + b.starLevel * 5)
+              .compareTo(a.cost * 10 + a.starLevel * 5));
+          final target = enemies.first;
+          _applyCc(target, CcType.knockup, 4.0);
+          floatingTexts.add(FloatingText(
+            text: 'LỐC PHONG KIẾM!',
+            row: target.visualRow,
+            col: target.visualCol,
+            color: const Color(0xFF5EEAD4),
+            isBig: true,
+          ));
         }
       }
     }

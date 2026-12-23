@@ -1,5 +1,6 @@
 import '../models/item.dart';
 import '../models/set_definition.dart';
+import 'seasonal_items_data.dart';
 
 class ItemsData {
   static const List<String> standardComponentIds = [
@@ -783,10 +784,14 @@ class ItemsData {
 
   static final Map<String, ItemDefinition> _byId = {
     for (final item in allItems) item.id: item,
+    for (final item in SeasonalItemsData.allExtended) item.id: item,
   };
 
   static final Map<String, ItemDefinition> _recipeLookup = {
     for (final item in allItems)
+      if (!item.isComponent && !item.isConsumable && item.recipe.length == 2)
+        _pairKey(item.recipe[0], item.recipe[1]): item,
+    for (final item in SeasonalItemsData.fryingPanAndCrowns)
       if (!item.isComponent && !item.isConsumable && item.recipe.length == 2)
         _pairKey(item.recipe[0], item.recipe[1]): item,
   };
@@ -851,4 +856,15 @@ class ItemsData {
 
   static List<ItemDefinition> get consumables =>
       allItems.where((i) => i.isConsumable).toList();
+
+  static List<ItemDefinition> get radiantItems => SeasonalItemsData.radiantItems;
+  static List<ItemDefinition> get shadowItems => SeasonalItemsData.shadowItems;
+  static List<ItemDefinition> get artifactItems => SeasonalItemsData.artifactItems;
+  static List<ItemDefinition> get supportItems => SeasonalItemsData.supportItems;
+  static List<ItemDefinition> seasonalItemsFor(String group) =>
+      SeasonalItemsData.bySeasonalGroup(group);
+  static List<ItemDefinition> get allWithExtended => [
+        ...allItems,
+        ...SeasonalItemsData.allExtended,
+      ];
 }

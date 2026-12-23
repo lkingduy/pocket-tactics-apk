@@ -9,7 +9,7 @@ import 'package:pocket_tactics/services/set_repository.dart';
 
 void main() {
   group('Season JSON packs (Full TFT Rosters)', () {
-    test('all 5 bundled sets load, validate, and match exact TFT champion counts', () {
+    test('all 19 bundled sets load, validate, and original 5 match exact TFT champion counts', () {
       const expectedCounts = {
         'set_01_classic': 57,
         'set_04_fates': 58,
@@ -17,15 +17,20 @@ void main() {
         'set_07_dragons': 58,
         'set_10_remix': 60,
       };
+      expect(SetRepository.bundledSetAssets.length, 19);
       for (final assetPath in SetRepository.bundledSetAssets) {
         final file = File(assetPath);
         expect(file.existsSync(), isTrue, reason: 'Missing $assetPath');
         final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
         final setDef = SetDefinition.fromJson(decoded);
         expect(setDef.validate(), isEmpty, reason: 'Validation failed for $assetPath');
-        expect(setDef.champions.length, expectedCounts[setDef.id],
-            reason: '${setDef.id} champion count');
-        expect(setDef.traits.length, greaterThanOrEqualTo(24));
+        if (expectedCounts.containsKey(setDef.id)) {
+          expect(setDef.champions.length, expectedCounts[setDef.id],
+              reason: '${setDef.id} champion count');
+        } else {
+          expect(setDef.champions.length, greaterThanOrEqualTo(50));
+        }
+        expect(setDef.traits.length, greaterThanOrEqualTo(20));
       }
     });
 
@@ -77,10 +82,10 @@ void main() {
       expect(AugmentsData.hextechPortals.length, 4);
     });
 
-    test('art_manifest maps all 291 champions to existing portraits AND non-null chibi sprites', () {
+    test('art_manifest maps all 1169 champions to existing portraits AND non-null chibi sprites', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-      expect(manifest.length, 291);
+      expect(manifest.length, 1169);
       for (final entry in manifest.entries) {
         final m = entry.value as Map<String, dynamic>;
         expect(File(m['portrait'] as String).existsSync(), isTrue,

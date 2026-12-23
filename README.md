@@ -1,11 +1,20 @@
-# Pocket Tactics v4.1.1 (193/193 Tướng 3D Pixel Thật • Full 19 Mùa TFT • 16-bit Pixel Art)
+# Pocket Tactics v4.2.0 (Full 19 Mùa TFT • 193/193 Sprite 3D Pixel • UX Chuẩn TFT Mobile)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.1.1)
-Tải trực tiếp file [`releases/pocket-tactics-v4.1.1.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.1.1.apk) (phiên bản `v4.1.1`, `58.7 MB`).
+## Tải file APK mới nhất (v4.2.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.2.0.apk) (phiên bản `v4.2.0`, `63.5 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.2.0 (Hợp nhất v4.1.1 + toàn bộ UX chuẩn TFT từ v3.4)
+- **Khôi phục đầy đủ toàn bộ tính năng UX v3.4 lên nền tảng v4.1.1** (giữ nguyên **19 mùa TFT / 1.169 tướng**, AI **Ác Mộng & Huyền Thoại**, và **193/193 sprite 3D-pixel thật** trên bàn cờ):
+  - **Búa Rèn, Máy Nhân Bản Tướng, Nam Châm Ma Thuật** là item thực thụ trong Kệ Đồ (kéo-thả trực tiếp lên tướng kèm tooltip preview `→ Nhân bản ...!`, `→ Rèn lại N đồ`, `→ Gỡ N đồ`; tự động migrate dữ liệu save cũ).
+  - **Kéo-thả tướng mượt Bàn Cờ ↔ Hàng Chờ ↔ Vùng Bán** với bóng tướng nổi không bị cắt mép; **chạm/click vào tướng mở thẳng bảng thông tin chi tiết** (không phải bấm 2 lần).
+  - **Tháo đồ miễn phí & Ghép đồ nhanh trong Kệ Đồ**: chạm vào từng món trong bảng chi tiết để tháo miễn phí (hoặc bấm **Tháo hết đồ**); kéo 2 mảnh đồ thả lên nhau ngay trong Kệ Đồ để ghép nhanh kèm banner preview công thức.
+  - **Hiển thị rõ tên Tộc/Hệ ngoài bàn cờ**: mở rộng `TraitRail` lên `118px` hiện trực tiếp Icon + Tên Tộc/Hệ + mốc kích hoạt + số lượng tướng.
+  - **Ghi rõ Tộc/Hệ khi ghép Xẻng Vàng** trên **cả 19 mùa** (`19 × 8` Ấn hệ hợp lệ kèm mô tả & `TraitIcon` trong Bảng ghép đồ).
+  - **Hoạt ảnh Linh Thú bắn sát thương PvP**: lao người, vòng tụ năng lượng, tia sao chổi cong 6 đoạn kèm tia sáng, giật lùi, trừ máu theo nhịp và nảy số `-dmg`.
 
 ## Điểm mới ở bản v4.1.1 (Tinh chỉnh sprite 3D Pixel)
 - Sửa 5 sprite tướng: **Diana, Draven** (bỏ vũ khí bay rời khỏi thân), **Kennen** (bỏ ám khí thừa), **Skarner, Smolder** (đổi góc camera để thấy trọn thân).

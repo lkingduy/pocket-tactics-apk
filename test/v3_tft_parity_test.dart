@@ -57,7 +57,7 @@ void main() {
     ]) {
       final set = _load(path);
       final gc = GameController.newMatch(set, tacticianId: 'choncc');
-      if (set.mechanic == SetMechanic.augments) {
+      if (set.features.hasPortals) {
         expect(gc.match.phase, MatchPhase.portalSelect);
         gc.pickPortal(gc.match.offeredPortalIds.first);
       }

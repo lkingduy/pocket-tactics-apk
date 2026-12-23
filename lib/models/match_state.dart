@@ -2,11 +2,18 @@ import 'player_state.dart';
 
 enum MatchPhase {
   planning,
-  portalSelect, // Set 6 Hextech Portals (1-1 before Carousel)
-  carousel, // ALL SEASONS Carousel Draft (1-1, 2-4, 3-4, 4-4, 5-4, 6-4)
-  augmentSelect, // Set 6 Augments (2-1, 3-2, 4-2)
+  portalSelect, // Set 6/9/10 Portals (1-1 before Carousel)
+  legendSelect, // Set 9 Legends
+  carousel, // Carousel Draft (S1-S16, S18-S19)
+  godOfferingSelect, // Set 17 Realm of the Gods (replaces Carousel!)
+  augmentSelect, // Sets 6-19 Augments (2-1, 3-2, 4-2)
+  armorySelect, // Radiant / Shadow / Artifact / Seasonal Item Armory
+  encounterEvent, // Set 11 Encounters + Opening Encounters (S13/14/15/19)
   treasureDragon, // Set 7 Treasure Dragon (2-7, 4-7)
   heartsteelCashout, // Set 10 Heartsteel Cashout / Raise the Stakes
+  anomalySelect, // Set 13 Anomaly (4-6)
+  powerUpSelect, // Set 15 Power Snax Power Ups
+  hackChoice, // Set 14 Hacked Egg / Hacked Augment choice
   combat,
   gameOver,
 }
@@ -23,14 +30,32 @@ class MatchState {
   int nextUnitSerial;
   int eliminationCounter;
 
-  // Seasonal mechanic state
+  // Seasonal mechanic state (S1-S19)
   String? activePortalId;
+  String? activeGalaxyId; // Set 3 Galaxy
+  String? elementalHexType; // Set 2: 'inferno', 'ocean', 'cloud', 'mountain'
   bool augmentRerollUsed;
   List<String> offeredAugmentIds;
   List<String> offeredPortalIds;
+  List<String> offeredLegendIds; // Set 9
+  List<String> activeEncounterIds; // Set 11 & opening encounters
+  String? pendingEncounterId;
+  List<String> activeHackIds; // Set 14 Hacks
+  List<String> pairedGodIds; // Set 17: 2 random Gods out of 9
+  List<Map<String, dynamic>> pendingGodOfferings; // Set 17 choice cards
+  String? armoryTitle;
+  List<String> armoryItemOptions; // item IDs for Armory selection
+  List<String> pendingAnomalyOptions; // Set 13 Anomaly IDs
+  String? pendingAnomalyTargetUnitId;
+  List<String> pendingPowerUpOptions; // Set 15 Power Up IDs
+  String? pendingPowerUpUnitId;
+  List<Map<String, dynamic>> pendingHackOptions; // Set 14 Hack choices
+  List<String> collabChampionIds; // Set 19 dynamic Collab trait
+  bool prismaticTourActive; // Set 19 Prismatic Tour encounter
+  bool hasCarouselOverride; // true for S1-S16, S18-S19; false for S17
   List<Map<String, dynamic>> carouselOffers; // Legacy/fallback metadata
   List<Map<String, dynamic>> treasureOffers;
-  List<List<int>> spotlightHexes;
+  List<List<int>> spotlightHexes; // Used for S2 Elemental, S10 Spotlight, S17 God Hexes
 
   // Round tracking & matchmaking
   String? currentOpponentId;
@@ -53,9 +78,27 @@ class MatchState {
     this.nextUnitSerial = 1,
     this.eliminationCounter = 0,
     this.activePortalId,
+    this.activeGalaxyId,
+    this.elementalHexType,
     this.augmentRerollUsed = false,
     List<String>? offeredAugmentIds,
     List<String>? offeredPortalIds,
+    List<String>? offeredLegendIds,
+    List<String>? activeEncounterIds,
+    this.pendingEncounterId,
+    List<String>? activeHackIds,
+    List<String>? pairedGodIds,
+    List<Map<String, dynamic>>? pendingGodOfferings,
+    this.armoryTitle,
+    List<String>? armoryItemOptions,
+    List<String>? pendingAnomalyOptions,
+    this.pendingAnomalyTargetUnitId,
+    List<String>? pendingPowerUpOptions,
+    this.pendingPowerUpUnitId,
+    List<Map<String, dynamic>>? pendingHackOptions,
+    List<String>? collabChampionIds,
+    this.prismaticTourActive = false,
+    this.hasCarouselOverride = true,
     List<Map<String, dynamic>>? carouselOffers,
     List<Map<String, dynamic>>? treasureOffers,
     List<List<int>>? spotlightHexes,
@@ -68,6 +111,16 @@ class MatchState {
     this.roundCounter = 1,
   })  : offeredAugmentIds = offeredAugmentIds ?? [],
         offeredPortalIds = offeredPortalIds ?? [],
+        offeredLegendIds = offeredLegendIds ?? [],
+        activeEncounterIds = activeEncounterIds ?? [],
+        activeHackIds = activeHackIds ?? [],
+        pairedGodIds = pairedGodIds ?? [],
+        pendingGodOfferings = pendingGodOfferings ?? [],
+        armoryItemOptions = armoryItemOptions ?? [],
+        pendingAnomalyOptions = pendingAnomalyOptions ?? [],
+        pendingPowerUpOptions = pendingPowerUpOptions ?? [],
+        pendingHackOptions = pendingHackOptions ?? [],
+        collabChampionIds = collabChampionIds ?? [],
         carouselOffers = carouselOffers ?? [],
         treasureOffers = treasureOffers ?? [],
         spotlightHexes = spotlightHexes ?? [],
@@ -136,9 +189,37 @@ class MatchState {
         'nextUnitSerial': nextUnitSerial,
         'eliminationCounter': eliminationCounter,
         'activePortalId': activePortalId,
+        if (activeGalaxyId != null) 'activeGalaxyId': activeGalaxyId,
+        if (elementalHexType != null) 'elementalHexType': elementalHexType,
         'augmentRerollUsed': augmentRerollUsed,
         'offeredAugmentIds': offeredAugmentIds,
         'offeredPortalIds': offeredPortalIds,
+        if (offeredLegendIds.isNotEmpty) 'offeredLegendIds': offeredLegendIds,
+        if (activeEncounterIds.isNotEmpty)
+          'activeEncounterIds': activeEncounterIds,
+        if (pendingEncounterId != null)
+          'pendingEncounterId': pendingEncounterId,
+        if (activeHackIds.isNotEmpty) 'activeHackIds': activeHackIds,
+        if (pairedGodIds.isNotEmpty) 'pairedGodIds': pairedGodIds,
+        if (pendingGodOfferings.isNotEmpty)
+          'pendingGodOfferings': pendingGodOfferings,
+        if (armoryTitle != null) 'armoryTitle': armoryTitle,
+        if (armoryItemOptions.isNotEmpty)
+          'armoryItemOptions': armoryItemOptions,
+        if (pendingAnomalyOptions.isNotEmpty)
+          'pendingAnomalyOptions': pendingAnomalyOptions,
+        if (pendingAnomalyTargetUnitId != null)
+          'pendingAnomalyTargetUnitId': pendingAnomalyTargetUnitId,
+        if (pendingPowerUpOptions.isNotEmpty)
+          'pendingPowerUpOptions': pendingPowerUpOptions,
+        if (pendingPowerUpUnitId != null)
+          'pendingPowerUpUnitId': pendingPowerUpUnitId,
+        if (pendingHackOptions.isNotEmpty)
+          'pendingHackOptions': pendingHackOptions,
+        if (collabChampionIds.isNotEmpty)
+          'collabChampionIds': collabChampionIds,
+        if (prismaticTourActive) 'prismaticTourActive': prismaticTourActive,
+        if (!hasCarouselOverride) 'hasCarouselOverride': hasCarouselOverride,
         'carouselOffers': carouselOffers,
         'treasureOffers': treasureOffers,
         'spotlightHexes': spotlightHexes,
@@ -169,6 +250,8 @@ class MatchState {
         nextUnitSerial: (json['nextUnitSerial'] as num?)?.toInt() ?? 1,
         eliminationCounter: (json['eliminationCounter'] as num?)?.toInt() ?? 0,
         activePortalId: json['activePortalId'] as String?,
+        activeGalaxyId: json['activeGalaxyId'] as String?,
+        elementalHexType: json['elementalHexType'] as String?,
         augmentRerollUsed: (json['augmentRerollUsed'] as bool?) ?? false,
         offeredAugmentIds:
             (json['offeredAugmentIds'] as List<dynamic>? ?? const [])
@@ -176,6 +259,42 @@ class MatchState {
         offeredPortalIds:
             (json['offeredPortalIds'] as List<dynamic>? ?? const [])
                 .cast<String>(),
+        offeredLegendIds:
+            (json['offeredLegendIds'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        activeEncounterIds:
+            (json['activeEncounterIds'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        pendingEncounterId: json['pendingEncounterId'] as String?,
+        activeHackIds: (json['activeHackIds'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        pairedGodIds: (json['pairedGodIds'] as List<dynamic>? ?? const [])
+            .cast<String>(),
+        pendingGodOfferings:
+            (json['pendingGodOfferings'] as List<dynamic>? ?? const [])
+                .map((e) => Map<String, dynamic>.from(e as Map))
+                .toList(),
+        armoryTitle: json['armoryTitle'] as String?,
+        armoryItemOptions:
+            (json['armoryItemOptions'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        pendingAnomalyOptions:
+            (json['pendingAnomalyOptions'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        pendingAnomalyTargetUnitId: json['pendingAnomalyTargetUnitId'] as String?,
+        pendingPowerUpOptions:
+            (json['pendingPowerUpOptions'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        pendingPowerUpUnitId: json['pendingPowerUpUnitId'] as String?,
+        pendingHackOptions:
+            (json['pendingHackOptions'] as List<dynamic>? ?? const [])
+                .map((e) => Map<String, dynamic>.from(e as Map))
+                .toList(),
+        collabChampionIds:
+            (json['collabChampionIds'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        prismaticTourActive: (json['prismaticTourActive'] as bool?) ?? false,
+        hasCarouselOverride: (json['hasCarouselOverride'] as bool?) ?? true,
         carouselOffers: (json['carouselOffers'] as List<dynamic>? ?? const [])
             .map((e) => Map<String, dynamic>.from(e as Map))
             .toList(),

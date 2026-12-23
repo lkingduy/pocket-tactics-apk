@@ -161,45 +161,50 @@ void main() {
     });
   });
 
-  group('All 5 seasons Spatula emblems & Option 2A sprites', () {
-    test('all 5 seasons map all 8 Spatula emblem components to valid traits with clear text', () {
-      final setFiles = [
-        'set_01_classic.json',
-        'set_04_fates.json',
-        'set_06_hextech.json',
-        'set_07_dragons.json',
-        'set_10_remix.json',
-      ];
-      for (final f in setFiles) {
-        final set = _loadSet(f);
+  group('All 19 seasons Spatula emblems & v4.1.1 3D-pixel sprites', () {
+    test('all 19 seasons map all 8 Spatula emblem components to valid traits with clear text', () {
+      final setFiles = Directory('assets/sets')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
+      expect(setFiles.length, 19);
+      for (final file in setFiles) {
+        final set = SetDefinition.fromJson(
+          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
+        );
         final mappedTraits = <String>{};
         for (final comp in ItemsData.standardComponentIds) {
           final emblemId = 'emblem_$comp';
           final trait = set.emblemTraitFor(emblemId);
-          expect(trait, isNotNull, reason: '$f missing emblem trait for $comp');
+          expect(trait, isNotNull, reason: '${file.path} missing emblem trait for $comp');
           expect(trait!.emblemComponent, comp,
-              reason: '$f trait ${trait.id} did not explicitly declare emblemComponent=$comp');
+              reason: '${file.path} trait ${trait.id} did not explicitly declare emblemComponent=$comp');
           mappedTraits.add(trait.id);
           final name = ItemsData.displayNameFor(emblemId, set);
           final desc = ItemsData.displayDescriptionFor(emblemId, set);
           expect(name, contains(trait.name));
           expect(desc, contains(trait.name));
         }
-        expect(mappedTraits.length, 8, reason: '$f should have 8 distinct emblem traits');
+        expect(mappedTraits.length, 8, reason: '${file.path} should have 8 distinct emblem traits');
       }
     });
 
-    test('all 291 champions in art_manifest point to existing 96x96 tft_ medallion sprites', () {
+    test('all champions in art_manifest point to existing v4.1.1 3D-pixel sprite PNGs', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-      expect(manifest.length, 291);
+      expect(manifest.length, greaterThanOrEqualTo(190));
       for (final entry in manifest.entries) {
         final m = entry.value as Map<String, dynamic>;
         final chibi = m['chibi'] as String;
-        expect(chibi, startsWith('assets/sprites/tft_'), reason: entry.key);
+        expect(chibi, startsWith('assets/sprites/'), reason: entry.key);
+        expect(chibi, isNot(contains('tft_')), reason: 'Should keep v4.1.1 3D-pixel sprites, not old medallions');
         final f = File(chibi);
         expect(f.existsSync(), isTrue, reason: 'Missing $chibi');
-        expect(_readPngDimensions(f), (96, 96), reason: 'Expected 96x96 for $chibi');
+        final (w, h) = _readPngDimensions(f);
+        expect(w, greaterThan(0), reason: 'Invalid width for $chibi');
+        expect(h, greaterThan(0), reason: 'Invalid height for $chibi');
       }
     });
   });

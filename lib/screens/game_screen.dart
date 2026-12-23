@@ -1,6 +1,7 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/augments_data.dart';
+import '../data/charms_wisps_data.dart';
 import '../data/items_data.dart';
 import '../engine/game_controller.dart';
 import '../engine/hex_grid.dart';
@@ -17,6 +18,7 @@ import '../rendering/carousel_painter.dart';
 import '../widgets/game/board_camera.dart';
 import '../widgets/game/champion_card.dart';
 import '../widgets/game/right_player_rail.dart';
+import '../widgets/game/seasonal_overlays.dart';
 import '../widgets/game/top_hud.dart';
 import '../widgets/game/trait_detail_dialog.dart';
 import '../widgets/game/trait_rail.dart';
@@ -640,7 +642,7 @@ class _GameScreenState extends State<GameScreen>
                                   ],
                                 ),
                               ),
-                              // Floating TFT Trait Rail with visible names on left edge
+                              // Floating compact Trait Rail on left edge (doesn't shrink arena!)
                               Positioned(
                                 top: 2,
                                 bottom: 48,
@@ -687,7 +689,7 @@ class _GameScreenState extends State<GameScreen>
                                   ),
                                 ),
                               ),
-                              // Compact Zoom Controls (bottom-left above bench, next to widened TraitRail)
+                              // Compact Zoom Controls (bottom-left above bench, subtle)
                               Positioned(
                                 left: 122,
                                 bottom: 52,
@@ -762,6 +764,64 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
                 ),
+              if ((gc.set.features.hasCharms || gc.set.features.hasWisps) &&
+                  gc.match.phase == MatchPhase.planning &&
+                  gc.human.offeredShopCharmId != null &&
+                  !gc.human.charmBoughtThisRound)
+                Positioned(
+                  right: 12,
+                  bottom: 128,
+                  child: Builder(builder: (_) {
+                    final charm = CharmsWispsData.byId(gc.human.offeredShopCharmId);
+                    if (charm == null) return const SizedBox.shrink();
+                    final col = Color(charm.colorValue);
+                    return InkWell(
+                      onTap: gc.buyShopCharm,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xEE0F172A),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: col, width: 1.8),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              charm.isWisp ? '🌿' : '🔮',
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                            const SizedBox(width: 5),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '${charm.name} (${charm.cost}g)',
+                                  style: TextStyle(
+                                    color: col,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                Text(
+                                  charm.description,
+                                  style: const TextStyle(
+                                    color: PixelTheme.textMuted,
+                                    fontSize: 8.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+              if (gc.match.phase == MatchPhase.legendSelect)
+                SeasonalOverlays.legendSelect(gc),
               if (_draggingFromBoard &&
                   _draggingUnit != null &&
                   _dragGlobalPos != null)
@@ -770,10 +830,22 @@ class _GameScreenState extends State<GameScreen>
                 _buildPortalOverlay(),
               if (gc.match.phase == MatchPhase.augmentSelect)
                 _buildAugmentOverlay(),
+              if (gc.match.phase == MatchPhase.armorySelect)
+                SeasonalOverlays.armorySelect(gc),
+              if (gc.match.phase == MatchPhase.encounterEvent)
+                SeasonalOverlays.encounterEvent(gc),
               if (gc.match.phase == MatchPhase.treasureDragon)
                 _buildTreasureDragonOverlay(),
               if (gc.match.phase == MatchPhase.heartsteelCashout)
                 _buildHeartsteelOverlay(),
+              if (gc.match.phase == MatchPhase.anomalySelect)
+                SeasonalOverlays.anomalySelect(gc),
+              if (gc.match.phase == MatchPhase.powerUpSelect)
+                SeasonalOverlays.powerUpSelect(gc),
+              if (gc.match.phase == MatchPhase.hackChoice)
+                SeasonalOverlays.hackChoice(gc),
+              if (gc.match.phase == MatchPhase.godOfferingSelect)
+                SeasonalOverlays.godOfferingSelect(gc),
               if (gc.match.phase == MatchPhase.gameOver) _buildGameOverOverlay(),
             ],
           ),
@@ -1161,10 +1233,6 @@ class _GameScreenState extends State<GameScreen>
                   setState(() {
                     _draggingUnit = null;
                     _draggingFromBoard = false;
-                    _boardPointerDownLocal = null;
-                    _dragGlobalPos = null;
-                    _hoverBenchIndex = null;
-                    _hoverSellZone = false;
                     _isPanningCamera = true;
                     if (details.scale != 1.0) {
                       final targetScale = _scaleStartZoom * details.scale;
@@ -1214,36 +1282,36 @@ class _GameScreenState extends State<GameScreen>
                   _isPanningCamera = false;
                 });
               },
-              child: CustomPaint(
-                size: Size.infinite,
-                painter: BoardPainter(
-                  set: gc.set,
-                  viewedPlayer: gc.viewedPlayer,
-                  enemyPlayer: enemy,
-                  combat: gc.activeCombat,
-                  isCombat: gc.match.phase == MatchPhase.combat,
-                  isScouting: gc.isScouting,
-                  selectedUnitId: gc.selectedUnitId,
-                  selectedItemId: gc.selectedItemId,
-                  itemEquipMode: gc.selectedItemId != null,
-                  cursorHex: _gamepadActive && _focusZone == FocusZone.board
-                      ? HexCoord(_cursorRow, _cursorCol)
-                      : null,
-                  hoverHex: _hoverHex,
-                  dragPointer: _draggingFromBoard ? null : _dragPointer,
-                  draggingUnit: _draggingUnit,
-                  spotlightHexes: gc.match.spotlightHexes,
-                  humanTactician: gc.humanTactician,
-                  enemyTactician: gc.enemyTactician,
-                  lootOrbs: gc.lootOrbs,
-                  damageBolts: gc.damageBolts,
-                  tacticianPopups: gc.tacticianPopups,
-                  planningEffects: gc.planningEffects,
-                  animTime: _animTime,
-                  camera: _camera,
-                ),
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: BoardPainter(
+                set: gc.set,
+                viewedPlayer: gc.viewedPlayer,
+                enemyPlayer: enemy,
+                combat: gc.activeCombat,
+                isCombat: gc.match.phase == MatchPhase.combat,
+                isScouting: gc.isScouting,
+                selectedUnitId: gc.selectedUnitId,
+                selectedItemId: gc.selectedItemId,
+                itemEquipMode: gc.selectedItemId != null,
+                cursorHex: _gamepadActive && _focusZone == FocusZone.board
+                    ? HexCoord(_cursorRow, _cursorCol)
+                    : null,
+                hoverHex: _hoverHex,
+                dragPointer: _draggingFromBoard ? null : _dragPointer,
+                draggingUnit: _draggingUnit,
+                spotlightHexes: gc.match.spotlightHexes,
+                humanTactician: gc.humanTactician,
+                enemyTactician: gc.enemyTactician,
+                lootOrbs: gc.lootOrbs,
+                damageBolts: gc.damageBolts,
+                tacticianPopups: gc.tacticianPopups,
+                planningEffects: gc.planningEffects,
+                animTime: _animTime,
+                camera: _camera,
               ),
             ),
+          ),
           ),
         );
       },
@@ -1266,6 +1334,7 @@ class _GameScreenState extends State<GameScreen>
         children: [
           for (int i = 0; i < PlayerState.maxBenchSize; i++)
             Expanded(child: _buildBenchSlot(i, bench.unitAtBench(i))),
+
         ],
       ),
     );
@@ -1277,6 +1346,7 @@ class _GameScreenState extends State<GameScreen>
     final isCursor = _gamepadActive &&
         _focusZone == FocusZone.bench &&
         _benchCursor == index;
+
     final isBoardHover = _draggingFromBoard && _hoverBenchIndex == index;
 
     return DragTarget<Object>(

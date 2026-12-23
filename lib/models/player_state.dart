@@ -3,29 +3,39 @@ import 'unit_instance.dart';
 enum BotDifficulty {
   easy,
   hard,
-  veryHard;
+  veryHard,
+  nightmare,
+  legendary;
 
   String get displayName => switch (this) {
         BotDifficulty.easy => 'Dễ',
         BotDifficulty.hard => 'Khó',
         BotDifficulty.veryHard => 'Rất Khó',
+        BotDifficulty.nightmare => 'Ác Mộng',
+        BotDifficulty.legendary => 'Huyền Thoại',
       };
 
   String get shortLabel => switch (this) {
         BotDifficulty.easy => 'DỄ',
         BotDifficulty.hard => 'KHÓ',
         BotDifficulty.veryHard => 'RẤT KHÓ',
+        BotDifficulty.nightmare => 'ÁC MỘNG',
+        BotDifficulty.legendary => 'HUYỀN THOẠI',
       };
 
   String get description => switch (this) {
         BotDifficulty.easy => 'Bot đánh thư giãn, ít xoay bài, phù hợp tập đội hình & lên 3★.',
         BotDifficulty.hard => 'Bot giữ lợi tức chuẩn TFT, lên cấp đúng nhịp & ghép tộc/hệ tốt.',
-        BotDifficulty.veryHard => 'Bot meta Thách Đấu: Fast-8/9/10, ghép đồ chuẩn BIS & khắc chế.',
+        BotDifficulty.veryHard => 'Bot meta Cao Thủ: Fast-8/9/10, ghép đồ chuẩn & xếp bài góc.',
+        BotDifficulty.nightmare => 'Bot Thách Đấu (công bằng): khóa bài chuẩn, ghép BIS, tối ưu lợi tức & cơ chế mùa.',
+        BotDifficulty.legendary => 'Bot Chung Kết TG (công bằng): soi bàn khắc chế, xoay bài linh hoạt, tối ưu tuyệt đối.',
       };
 
   static BotDifficulty fromString(String? value) => switch (value) {
         'easy' => BotDifficulty.easy,
         'veryHard' => BotDifficulty.veryHard,
+        'nightmare' => BotDifficulty.nightmare,
+        'legendary' => BotDifficulty.legendary,
         _ => BotDifficulty.hard,
       };
 }
@@ -122,6 +132,27 @@ class PlayerState {
   int heartsteelRounds;
   bool heartsteelRaisedStakes;
 
+  // Extended seasonal player state (Sets 5, 9, 12, 13, 14, 15, 16, 17, 18, 19)
+  bool divineBlessingClaimed; // Set 5 (<40 HP)
+  String? selectedLegendId; // Set 9 Legend
+  String? activeCharmId; // Set 12 Charm
+  String? activeWispId; // Set 18 Wisp
+  bool charmBoughtThisRound;
+  String? offeredShopCharmId; // Set 12 Charm or Set 18 Wisp in shop slot
+  int hackEggRoundsLeft; // Set 14 Hacked Egg countdown
+  int hackEggTier; // 1=short, 2=med, 3=long
+  int powerSnaxCount; // Set 15 Power Snax
+  int powerRemoverCount; // Set 15 Power Remover
+  List<String> unlockedChampionIds; // Sets 16 & 19 Unlocks
+  Map<String, int> unlockProgress; // Sets 16 & 19 progress tracker
+  Map<String, int> godVotes; // Set 17 God votes
+  String? activeGodBoonId; // Set 17 4-7 Boon
+  int prismaticQuestProgress; // Set 19 Prismatic Trait Quest
+  int totalRerolls;
+  int totalCasts;
+  int totalKills;
+  int totalGoldSpent;
+
   final List<UnitInstance> units;
   final List<String> itemBag;
   final List<String> augmentIds;
@@ -158,12 +189,34 @@ class PlayerState {
     this.heartsteelHearts = 0,
     this.heartsteelRounds = 0,
     this.heartsteelRaisedStakes = false,
+    this.divineBlessingClaimed = false,
+    this.selectedLegendId,
+    this.activeCharmId,
+    this.activeWispId,
+    this.charmBoughtThisRound = false,
+    this.offeredShopCharmId,
+    this.hackEggRoundsLeft = 0,
+    this.hackEggTier = 0,
+    this.powerSnaxCount = 0,
+    this.powerRemoverCount = 0,
+    List<String>? unlockedChampionIds,
+    Map<String, int>? unlockProgress,
+    Map<String, int>? godVotes,
+    this.activeGodBoonId,
+    this.prismaticQuestProgress = 0,
+    this.totalRerolls = 0,
+    this.totalCasts = 0,
+    this.totalKills = 0,
+    this.totalGoldSpent = 0,
     List<UnitInstance>? units,
     List<String>? itemBag,
     List<String>? augmentIds,
     List<ShopSlot>? shop,
     this.shopLocked = false,
   })  : roundHistory = roundHistory ?? [],
+        unlockedChampionIds = unlockedChampionIds ?? [],
+        unlockProgress = unlockProgress ?? {},
+        godVotes = godVotes ?? {},
         units = units ?? [],
         itemBag = itemBag ?? [],
         augmentIds = augmentIds ?? [],
@@ -171,9 +224,19 @@ class PlayerState {
 
   /// Counts Tactician's Crowns owned (in item bag or equipped on any unit).
   int get tacticianCrowns {
-    int count = itemBag.where((id) => id == 'tacticians_crown').length;
+    int count = itemBag
+        .where((id) =>
+            id == 'tacticians_crown' ||
+            id == 'tacticians_cape' ||
+            id == 'tacticians_shield')
+        .length;
     for (final u in units) {
-      count += u.itemIds.where((id) => id == 'tacticians_crown').length;
+      count += u.itemIds
+          .where((id) =>
+              id == 'tacticians_crown' ||
+              id == 'tacticians_cape' ||
+              id == 'tacticians_shield')
+          .length;
     }
     return count;
   }
@@ -262,6 +325,27 @@ class PlayerState {
         'heartsteelHearts': heartsteelHearts,
         'heartsteelRounds': heartsteelRounds,
         'heartsteelRaisedStakes': heartsteelRaisedStakes,
+        if (divineBlessingClaimed) 'divineBlessingClaimed': divineBlessingClaimed,
+        if (selectedLegendId != null) 'selectedLegendId': selectedLegendId,
+        if (activeCharmId != null) 'activeCharmId': activeCharmId,
+        if (activeWispId != null) 'activeWispId': activeWispId,
+        if (charmBoughtThisRound) 'charmBoughtThisRound': charmBoughtThisRound,
+        if (offeredShopCharmId != null) 'offeredShopCharmId': offeredShopCharmId,
+        if (hackEggRoundsLeft > 0) 'hackEggRoundsLeft': hackEggRoundsLeft,
+        if (hackEggTier > 0) 'hackEggTier': hackEggTier,
+        if (powerSnaxCount > 0) 'powerSnaxCount': powerSnaxCount,
+        if (powerRemoverCount > 0) 'powerRemoverCount': powerRemoverCount,
+        if (unlockedChampionIds.isNotEmpty)
+          'unlockedChampionIds': unlockedChampionIds,
+        if (unlockProgress.isNotEmpty) 'unlockProgress': unlockProgress,
+        if (godVotes.isNotEmpty) 'godVotes': godVotes,
+        if (activeGodBoonId != null) 'activeGodBoonId': activeGodBoonId,
+        if (prismaticQuestProgress > 0)
+          'prismaticQuestProgress': prismaticQuestProgress,
+        if (totalRerolls > 0) 'totalRerolls': totalRerolls,
+        if (totalCasts > 0) 'totalCasts': totalCasts,
+        if (totalKills > 0) 'totalKills': totalKills,
+        if (totalGoldSpent > 0) 'totalGoldSpent': totalGoldSpent,
         'units': units.map((u) => u.toJson()).toList(),
         'itemBag': itemBag,
         'augmentIds': augmentIds,
@@ -285,50 +369,75 @@ class PlayerState {
       bag.add('reforger');
     }
     return PlayerState(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      isHuman: (json['isHuman'] as bool?) ?? false,
-      avatarColorHex: (json['avatarColorHex'] as String?) ?? '#60A5FA',
-      botStyle: BotStyle.values.firstWhere(
-        (e) => e.name == json['botStyle'],
-        orElse: () => BotStyle.flex,
-      ),
-      tacticianId: (json['tacticianId'] as String?) ?? 'pengu',
-      hp: (json['hp'] as num?)?.toInt() ?? 100,
-      gold: (json['gold'] as num?)?.toInt() ?? 0,
-      level: (json['level'] as num?)?.toInt() ?? 1,
-      xp: (json['xp'] as num?)?.toInt() ?? 0,
-      winStreak: (json['winStreak'] as num?)?.toInt() ?? 0,
-      lossStreak: (json['lossStreak'] as num?)?.toInt() ?? 0,
-      freeRerolls: (json['freeRerolls'] as num?)?.toInt() ?? 0,
-      bonusMaxUnits: (json['bonusMaxUnits'] as num?)?.toInt() ?? 0,
-      bonusInterestCap: (json['bonusInterestCap'] as num?)?.toInt() ?? 0,
-      alive: (json['alive'] as bool?) ?? true,
-      eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
-      lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
-      lastRoundResult: json['lastRoundResult'] as String?,
-      roundHistory:
-          (json['roundHistory'] as List<dynamic>? ?? const []).cast<String>(),
-      duplicators: 0,
-      removers: 0,
-      reforgers: 0,
-      shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
-      warlordWins: (json['warlordWins'] as num?)?.toInt() ?? 0,
-      astralRolls: (json['astralRolls'] as num?)?.toInt() ?? 0,
-      heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
-      heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
-      heartsteelRaisedStakes:
-          (json['heartsteelRaisedStakes'] as bool?) ?? false,
-      units: (json['units'] as List<dynamic>? ?? const [])
-          .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      itemBag: bag,
-      augmentIds:
-          (json['augmentIds'] as List<dynamic>? ?? const []).cast<String>(),
-      shop: (json['shop'] as List<dynamic>? ?? const [])
-          .map((e) => ShopSlot.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      shopLocked: (json['shopLocked'] as bool?) ?? false,
-    );
+        id: json['id'] as String,
+        name: json['name'] as String,
+        isHuman: (json['isHuman'] as bool?) ?? false,
+        avatarColorHex: (json['avatarColorHex'] as String?) ?? '#60A5FA',
+        botStyle: BotStyle.values.firstWhere(
+          (e) => e.name == json['botStyle'],
+          orElse: () => BotStyle.flex,
+        ),
+        tacticianId: (json['tacticianId'] as String?) ?? 'pengu',
+        hp: (json['hp'] as num?)?.toInt() ?? 100,
+        gold: (json['gold'] as num?)?.toInt() ?? 0,
+        level: (json['level'] as num?)?.toInt() ?? 1,
+        xp: (json['xp'] as num?)?.toInt() ?? 0,
+        winStreak: (json['winStreak'] as num?)?.toInt() ?? 0,
+        lossStreak: (json['lossStreak'] as num?)?.toInt() ?? 0,
+        freeRerolls: (json['freeRerolls'] as num?)?.toInt() ?? 0,
+        bonusMaxUnits: (json['bonusMaxUnits'] as num?)?.toInt() ?? 0,
+        bonusInterestCap: (json['bonusInterestCap'] as num?)?.toInt() ?? 0,
+        alive: (json['alive'] as bool?) ?? true,
+        eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
+        lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
+        lastRoundResult: json['lastRoundResult'] as String?,
+        roundHistory: (json['roundHistory'] as List<dynamic>? ?? const []).cast<String>(),
+        duplicators: 0,
+        removers: 0,
+        reforgers: 0,
+        shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
+        warlordWins: (json['warlordWins'] as num?)?.toInt() ?? 0,
+        astralRolls: (json['astralRolls'] as num?)?.toInt() ?? 0,
+        heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
+        heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
+        heartsteelRaisedStakes:
+            (json['heartsteelRaisedStakes'] as bool?) ?? false,
+        divineBlessingClaimed:
+            (json['divineBlessingClaimed'] as bool?) ?? false,
+        selectedLegendId: json['selectedLegendId'] as String?,
+        activeCharmId: json['activeCharmId'] as String?,
+        activeWispId: json['activeWispId'] as String?,
+        charmBoughtThisRound:
+            (json['charmBoughtThisRound'] as bool?) ?? false,
+        offeredShopCharmId: json['offeredShopCharmId'] as String?,
+        hackEggRoundsLeft: (json['hackEggRoundsLeft'] as num?)?.toInt() ?? 0,
+        hackEggTier: (json['hackEggTier'] as num?)?.toInt() ?? 0,
+        powerSnaxCount: (json['powerSnaxCount'] as num?)?.toInt() ?? 0,
+        powerRemoverCount: (json['powerRemoverCount'] as num?)?.toInt() ?? 0,
+        unlockedChampionIds:
+            (json['unlockedChampionIds'] as List<dynamic>? ?? const [])
+                .cast<String>(),
+        unlockProgress: (json['unlockProgress'] as Map<String, dynamic>? ?? const {})
+            .map((k, v) => MapEntry(k, (v as num).toInt())),
+        godVotes: (json['godVotes'] as Map<String, dynamic>? ?? const {})
+            .map((k, v) => MapEntry(k, (v as num).toInt())),
+        activeGodBoonId: json['activeGodBoonId'] as String?,
+        prismaticQuestProgress:
+            (json['prismaticQuestProgress'] as num?)?.toInt() ?? 0,
+        totalRerolls: (json['totalRerolls'] as num?)?.toInt() ?? 0,
+        totalCasts: (json['totalCasts'] as num?)?.toInt() ?? 0,
+        totalKills: (json['totalKills'] as num?)?.toInt() ?? 0,
+        totalGoldSpent: (json['totalGoldSpent'] as num?)?.toInt() ?? 0,
+        units: (json['units'] as List<dynamic>? ?? const [])
+            .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        itemBag: bag,
+        augmentIds:
+            (json['augmentIds'] as List<dynamic>? ?? const []).cast<String>(),
+        shop: (json['shop'] as List<dynamic>? ?? const [])
+            .map((e) => ShopSlot.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        shopLocked: (json['shopLocked'] as bool?) ?? false,
+      );
   }
 }

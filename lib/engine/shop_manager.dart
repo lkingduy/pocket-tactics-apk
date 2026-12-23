@@ -1,4 +1,5 @@
 import 'dart:math';
+import '../data/charms_wisps_data.dart';
 import '../data/items_data.dart';
 import '../models/item.dart';
 import '../models/match_state.dart';
@@ -108,15 +109,36 @@ class ShopManager {
     return '+30 SMCK & +20% Chí mạng';
   }
 
+  static bool isChampionUnlocked(PlayerState player, ChampionDefinition c, SetDefinition set) {
+    if (!c.isUnlockable || !set.features.hasUnlocks) return true;
+    return player.unlockedChampionIds.contains(c.id);
+  }
+
   static List<ShopSlot> rollShop(
     PlayerState player,
     SetDefinition set,
     Map<String, int> pool,
-    Random rng,
-  ) {
+    Random rng, {
+    bool hackTwoStarEnabled = false,
+    bool hackLuckyShop = false,
+    int currentStage = 1,
+    String? guaranteedUnlockChampId,
+  }) {
+    final eligible = set.champions
+        .where((c) => isChampionUnlocked(player, c, set))
+        .toList();
     final byTier = <int, List<ChampionDefinition>>{};
-    for (final c in set.champions) {
+    for (final c in eligible) {
       byTier.putIfAbsent(c.shopTier, () => []).add(c);
+    }
+
+    // Active board traits for S14 Lucky Shop tailoring
+    final activeTraits = <String>{};
+    if (hackLuckyShop) {
+      for (final u in player.boardUnits) {
+        final c = set.getChampion(u.championId);
+        if (c != null) activeTraits.addAll(c.traits);
+      }
     }
 
     player.shopsSinceSpecial++;
@@ -135,22 +157,66 @@ class ShopManager {
       }
     }
 
+    // Roll S12 Charm or S18 Wisp shop offer
+    if ((set.features.hasCharms || set.features.hasWisps) &&
+        !player.charmBoughtThisRound) {
+      final charmPool = CharmsWispsData.poolForStage(
+        currentStage,
+        isWisp: set.features.hasWisps,
+      );
+      if (charmPool.isNotEmpty) {
+        player.offeredShopCharmId = charmPool[rng.nextInt(charmPool.length)].id;
+      }
+    } else if (!set.features.hasCharms && !set.features.hasWisps) {
+      player.offeredShopCharmId = null;
+    }
+
     final slots = <ShopSlot>[];
     for (int i = 0; i < 5; i++) {
+      // Guaranteed newly unlocked champion appears in slot 0 (S16/S19 authentic rule!)
+      if (i == 0 && guaranteedUnlockChampId != null) {
+        final uc = set.getChampion(guaranteedUnlockChampId);
+        if (uc != null && (pool[uc.id] ?? 0) > 0) {
+          slots.add(ShopSlot(
+            championId: uc.id,
+            cost: uc.cost,
+          ));
+          continue;
+        }
+      }
+
       final tier = _rollTier(player.level, rng);
       var candidates = (byTier[tier] ?? const [])
           .where((c) => (pool[c.id] ?? 0) > 0)
           .toList();
       if (candidates.isEmpty) {
-        candidates = set.champions.where((c) => (pool[c.id] ?? 0) > 0).toList();
+        candidates = eligible.where((c) => (pool[c.id] ?? 0) > 0).toList();
       }
       if (candidates.isEmpty) {
         slots.add(const ShopSlot());
         continue;
       }
 
-      final pick = candidates[rng.nextInt(candidates.length)];
+      ChampionDefinition pick;
+      if (hackLuckyShop && activeTraits.isNotEmpty && rng.nextDouble() < 0.55) {
+        final traitMatch = candidates
+            .where((c) => c.traits.any(activeTraits.contains))
+            .toList();
+        pick = traitMatch.isNotEmpty
+            ? traitMatch[rng.nextInt(traitMatch.length)]
+            : candidates[rng.nextInt(candidates.length)];
+      } else {
+        pick = candidates[rng.nextInt(candidates.length)];
+      }
+
       final isSpecial = i == specialSlotIndex && (pool[pick.id] ?? 0) >= 3;
+      final isHack2 = !isSpecial &&
+          hackTwoStarEnabled &&
+          pick.cost <= 3 &&
+          (pool[pick.id] ?? 0) >= 3 &&
+          rng.nextDouble() < 0.14;
+      final isTwoStarOffer = isSpecial || isHack2;
+
       final bonusTrait = isSpecial && pick.traits.isNotEmpty
           ? pick.traits[rng.nextInt(pick.traits.length)]
           : null;
@@ -159,15 +225,15 @@ class ShopManager {
           : null;
       final headlinerDesc = isSpecial && set.mechanic == SetMechanic.headliner
           ? _headlinerEffectFor(pick)
-          : null;
+          : (isHack2 ? 'HACK 2★!' : null);
 
       slots.add(ShopSlot(
         championId: pick.id,
-        isChosen: isSpecial,
+        isChosen: isTwoStarOffer,
         bonusTraitId: bonusTrait,
         chosenStatType: chosenType,
         headlinerEffectDesc: headlinerDesc,
-        cost: isSpecial ? pick.cost * 3 : pick.cost,
+        cost: isTwoStarOffer ? pick.cost * 3 : pick.cost,
       ));
     }
     return slots;
@@ -210,7 +276,8 @@ class ShopManager {
     final poolNeed = slot.isChosen ? 3 : 1;
     if ((match.poolCounts[champ.id] ?? 0) < poolNeed) return false;
 
-    if (slot.isChosen && player.hasChosenUnit) {
+    final isHack2 = slot.headlinerEffectDesc == 'HACK 2★!';
+    if (slot.isChosen && !isHack2 && player.hasChosenUnit) {
       if (set.mechanic == SetMechanic.headliner) {
         for (final old in player.units) {
           if (old.isChosen) {
@@ -232,6 +299,7 @@ class ShopManager {
     if (benchSlot == null && !canAutoMergeImmediately) return false;
 
     player.gold -= slot.cost;
+    player.totalGoldSpent += slot.cost;
     match.poolCounts[champ.id] =
         max(0, (match.poolCounts[champ.id] ?? poolNeed) - poolNeed);
 
@@ -239,10 +307,11 @@ class ShopManager {
       id: match.allocateUnitId(),
       championId: champ.id,
       starLevel: slot.isChosen ? 2 : 1,
-      isChosen: slot.isChosen,
+      isChosen: slot.isChosen && !isHack2,
       bonusTraitId: slot.bonusTraitId,
       chosenStatType: slot.chosenStatType,
-      headlinerEffectDesc: slot.headlinerEffectDesc,
+      headlinerEffectDesc: isHack2 ? null : slot.headlinerEffectDesc,
+      isHackedTwoStar: isHack2,
       benchIndex: benchSlot,
     );
     player.units.add(unit);

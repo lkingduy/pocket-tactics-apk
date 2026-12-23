@@ -1,0 +1,1739 @@
+{
+  "aatrox": {
+    "display": "Aatrox",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "aatrox",
+    "dd_key": "Aatrox",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ahri": {
+    "display": "Ahri",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ahri",
+    "dd_key": "Ahri",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "akali": {
+    "display": "Akali",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "akali",
+    "dd_key": "Akali",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "akshan": {
+    "display": "Akshan",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "akshan",
+    "dd_key": "Akshan",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "alistar": {
+    "display": "Alistar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "alistar",
+    "dd_key": "Alistar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "alune": {
+    "display": "Alune",
+    "source": "tft",
+    "cd_version": "14.14",
+    "cd_char": "tft11_alune",
+    "dd_key": null,
+    "tft_icon_version": "14.14",
+    "tft_icon_path": "assets/characters/tft11_alune/hud/tft11_alune_square.png"
+  },
+  "ambessa": {
+    "display": "Ambessa",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ambessa",
+    "dd_key": "Ambessa",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "amumu": {
+    "display": "Amumu",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "amumu",
+    "dd_key": "Amumu",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "anivia": {
+    "display": "Anivia",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "anivia",
+    "dd_key": "Anivia",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "annie": {
+    "display": "Annie",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "annie",
+    "dd_key": "Annie",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "aoshin": {
+    "display": "Ao Shin",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_aoshin",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_aoshin/hud/tft7_aoshin_square.png"
+  },
+  "aphelios": {
+    "display": "Aphelios",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "aphelios",
+    "dd_key": "Aphelios",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ashe": {
+    "display": "Ashe",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ashe",
+    "dd_key": "Ashe",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "aurelionsol": {
+    "display": "Aurelion Sol",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "aurelionsol",
+    "dd_key": "AurelionSol",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "aurora": {
+    "display": "Aurora",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "aurora",
+    "dd_key": "Aurora",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "azir": {
+    "display": "Azir",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "azir",
+    "dd_key": "Azir",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "bard": {
+    "display": "Bard",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "bard",
+    "dd_key": "Bard",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "baronnashor": {
+    "display": "BaronNashor",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft16_baronnashor",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft16_baronnashor/hud/tft16_baronnashor_square.png"
+  },
+  "belveth": {
+    "display": "BelVeth",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "belveth",
+    "dd_key": "Belveth",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "blitzcrank": {
+    "display": "Blitzcrank",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "blitzcrank",
+    "dd_key": "Blitzcrank",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "brand": {
+    "display": "Brand",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "brand",
+    "dd_key": "Brand",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "braum": {
+    "display": "Braum",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "braum",
+    "dd_key": "Braum",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "briar": {
+    "display": "Briar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "briar",
+    "dd_key": "Briar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "caitlyn": {
+    "display": "Caitlyn",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "caitlyn",
+    "dd_key": "Caitlyn",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "camille": {
+    "display": "Camille",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "camille",
+    "dd_key": "Camille",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "cassiopeia": {
+    "display": "Cassiopeia",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "cassiopeia",
+    "dd_key": "Cassiopeia",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "chogath": {
+    "display": "Cho'Gath",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "chogath",
+    "dd_key": "Chogath",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "corki": {
+    "display": "Corki",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "corki",
+    "dd_key": "Corki",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "daeja": {
+    "display": "Daeja",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragonblue",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_dragonblue/hud/tft7_miragedragon_square.png"
+  },
+  "darius": {
+    "display": "Darius",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "darius",
+    "dd_key": "Darius",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "diana": {
+    "display": "Diana",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "diana",
+    "dd_key": "Diana",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "draven": {
+    "display": "Draven",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "draven",
+    "dd_key": "Draven",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "drmundo": {
+    "display": "DrMundo",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "drmundo",
+    "dd_key": "DrMundo",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ekko": {
+    "display": "Ekko",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ekko",
+    "dd_key": "Ekko",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "elise": {
+    "display": "Elise",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "elise",
+    "dd_key": "Elise",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "evelynn": {
+    "display": "Evelynn",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "evelynn",
+    "dd_key": "Evelynn",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ezreal": {
+    "display": "Ezreal",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ezreal",
+    "dd_key": "Ezreal",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "fiddlesticks": {
+    "display": "Fiddlesticks",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "fiddlesticks",
+    "dd_key": "Fiddlesticks",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "fiora": {
+    "display": "Fiora",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "fiora",
+    "dd_key": "Fiora",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "fizz": {
+    "display": "Fizz",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "fizz",
+    "dd_key": "Fizz",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "galio": {
+    "display": "Galio",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "galio",
+    "dd_key": "Galio",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "gangplank": {
+    "display": "Gangplank",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "gangplank",
+    "dd_key": "Gangplank",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "garen": {
+    "display": "Garen",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "garen",
+    "dd_key": "Garen",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "gnar": {
+    "display": "Gnar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "gnar",
+    "dd_key": "Gnar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "gragas": {
+    "display": "Gragas",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "gragas",
+    "dd_key": "Gragas",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "graves": {
+    "display": "Graves",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "graves",
+    "dd_key": "Graves",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "gwen": {
+    "display": "Gwen",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "gwen",
+    "dd_key": "Gwen",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "hecarim": {
+    "display": "Hecarim",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "hecarim",
+    "dd_key": "Hecarim",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "heimerdinger": {
+    "display": "Heimerdinger",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "heimerdinger",
+    "dd_key": "Heimerdinger",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "hwei": {
+    "display": "Hwei",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "hwei",
+    "dd_key": "Hwei",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "idas": {
+    "display": "Idas",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragongold",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_dragongold/hud/tft7_shimmerscaledragon_square.png"
+  },
+  "illaoi": {
+    "display": "Illaoi",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "illaoi",
+    "dd_key": "Illaoi",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "irelia": {
+    "display": "Irelia",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "irelia",
+    "dd_key": "Irelia",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ivern": {
+    "display": "Ivern",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ivern",
+    "dd_key": "Ivern",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "janna": {
+    "display": "Janna",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "janna",
+    "dd_key": "Janna",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jarvan": {
+    "display": "Jarvan",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jarvaniv",
+    "dd_key": "JarvanIV",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jarvaniv": {
+    "display": "Jarvan IV",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jarvaniv",
+    "dd_key": "JarvanIV",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jax": {
+    "display": "Jax",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jax",
+    "dd_key": "Jax",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jayce": {
+    "display": "Jayce",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jayce",
+    "dd_key": "Jayce",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jhin": {
+    "display": "Jhin",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jhin",
+    "dd_key": "Jhin",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "jinx": {
+    "display": "Jinx",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "jinx",
+    "dd_key": "Jinx",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kaisa": {
+    "display": "Kai'Sa",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kaisa",
+    "dd_key": "Kaisa",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kalista": {
+    "display": "Kalista",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kalista",
+    "dd_key": "Kalista",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "karma": {
+    "display": "Karma",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "karma",
+    "dd_key": "Karma",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "karthus": {
+    "display": "Karthus",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "karthus",
+    "dd_key": "Karthus",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kassadin": {
+    "display": "Kassadin",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kassadin",
+    "dd_key": "Kassadin",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "katarina": {
+    "display": "Katarina",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "katarina",
+    "dd_key": "Katarina",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kayle": {
+    "display": "Kayle",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kayle",
+    "dd_key": "Kayle",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kayn": {
+    "display": "Kayn",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kayn",
+    "dd_key": "Kayn",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kennen": {
+    "display": "Kennen",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kennen",
+    "dd_key": "Kennen",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "khazix": {
+    "display": "Kha'Zix",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "khazix",
+    "dd_key": "Khazix",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kindred": {
+    "display": "Kindred",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kindred",
+    "dd_key": "Kindred",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kled": {
+    "display": "Kled",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kled",
+    "dd_key": "Kled",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "kobuko": {
+    "display": "Kobuko",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft14_kobuko",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft14_kobuko/hud/tft14_kobuko_square.png"
+  },
+  "kogmaw": {
+    "display": "KogMaw",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "kogmaw",
+    "dd_key": "KogMaw",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ksante": {
+    "display": "KSante",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ksante",
+    "dd_key": "KSante",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "leblanc": {
+    "display": "LeBlanc",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "leblanc",
+    "dd_key": "Leblanc",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "leesin": {
+    "display": "Lee Sin",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "leesin",
+    "dd_key": "LeeSin",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "leona": {
+    "display": "Leona",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "leona",
+    "dd_key": "Leona",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "lillia": {
+    "display": "Lillia",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "lillia",
+    "dd_key": "Lillia",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "lissandra": {
+    "display": "Lissandra",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "lissandra",
+    "dd_key": "Lissandra",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "loris": {
+    "display": "Loris",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_beardy",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_beardy/hud/tft13_beardy_square.png"
+  },
+  "lucian": {
+    "display": "Lucian",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "lucian",
+    "dd_key": "Lucian",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "lulu": {
+    "display": "Lulu",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "lulu",
+    "dd_key": "Lulu",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "lux": {
+    "display": "Lux",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "lux",
+    "dd_key": "Lux",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "maddie": {
+    "display": "Maddie",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_shooter",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_shooter/hud/tft13_shooter_square.png"
+  },
+  "malphite": {
+    "display": "Malphite",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "malphite",
+    "dd_key": "Malphite",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "malzahar": {
+    "display": "Malzahar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "malzahar",
+    "dd_key": "Malzahar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "maokai": {
+    "display": "Maokai",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "maokai",
+    "dd_key": "Maokai",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "masteryi": {
+    "display": "MasterYi",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "masteryi",
+    "dd_key": "MasterYi",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "meepsie": {
+    "display": "Meepsie",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft17_ivernminion",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft17_ivernminion/hud/tft17_ivernminion_square.png"
+  },
+  "mel": {
+    "display": "Mel",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "mel",
+    "dd_key": "Mel",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "milio": {
+    "display": "Milio",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "milio",
+    "dd_key": "Milio",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "missfortune": {
+    "display": "Miss Fortune",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "missfortune",
+    "dd_key": "MissFortune",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "mordekaiser": {
+    "display": "Mordekaiser",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "mordekaiser",
+    "dd_key": "Mordekaiser",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "morgana": {
+    "display": "Morgana",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "morgana",
+    "dd_key": "Morgana",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "naafiri": {
+    "display": "Naafiri",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "naafiri",
+    "dd_key": "Naafiri",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nami": {
+    "display": "Nami",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nami",
+    "dd_key": "Nami",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nasus": {
+    "display": "Nasus",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nasus",
+    "dd_key": "Nasus",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nautilus": {
+    "display": "Nautilus",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nautilus",
+    "dd_key": "Nautilus",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "neeko": {
+    "display": "Neeko",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "neeko",
+    "dd_key": "Neeko",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nidalee": {
+    "display": "Nidalee",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nidalee",
+    "dd_key": "Nidalee",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nilah": {
+    "display": "Nilah",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nilah",
+    "dd_key": "Nilah",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nocturne": {
+    "display": "Nocturne",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nocturne",
+    "dd_key": "Nocturne",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "nomsy": {
+    "display": "Nomsy",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_nomsy",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_nomsy/hud/tft7_nomsy_square.png"
+  },
+  "norra": {
+    "display": "Norra",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "brawl_shopkeeper_norra",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/brawl_shopkeeper_norra/hud/tft12_norra_square.png"
+  },
+  "nunu": {
+    "display": "Nunu",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "nunu",
+    "dd_key": "Nunu",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "olaf": {
+    "display": "Olaf",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "olaf",
+    "dd_key": "Olaf",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "orianna": {
+    "display": "Orianna",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "orianna",
+    "dd_key": "Orianna",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ornn": {
+    "display": "Ornn",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ornn",
+    "dd_key": "Ornn",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "pantheon": {
+    "display": "Pantheon",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "pantheon",
+    "dd_key": "Pantheon",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "poppy": {
+    "display": "Poppy",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "poppy",
+    "dd_key": "Poppy",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "powder": {
+    "display": "Powder",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_blue",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_blue/hud/tft13_blue_square.png"
+  },
+  "pyke": {
+    "display": "Pyke",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "pyke",
+    "dd_key": "Pyke",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "qiyana": {
+    "display": "Qiyana",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "qiyana",
+    "dd_key": "Qiyana",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "quinn": {
+    "display": "Quinn",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "quinn",
+    "dd_key": "Quinn",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "rakan": {
+    "display": "Rakan",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "rakan",
+    "dd_key": "Rakan",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "rammus": {
+    "display": "Rammus",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "rammus",
+    "dd_key": "Rammus",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "reksai": {
+    "display": "Rek'Sai",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "reksai",
+    "dd_key": "RekSai",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "rell": {
+    "display": "Rell",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "rell",
+    "dd_key": "Rell",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "renataglasc": {
+    "display": "RenataGlasc",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "renata",
+    "dd_key": "Renata",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "renekton": {
+    "display": "Renekton",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "renekton",
+    "dd_key": "Renekton",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "rengar": {
+    "display": "Rengar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "rengar",
+    "dd_key": "Rengar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "renni": {
+    "display": "Renni",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_chainsaw",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_chainsaw/hud/tft13_chainsaw_square.png"
+  },
+  "rhaast": {
+    "display": "Rhaast",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft17_rhaast",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft14_rhaast/hud/tft14_rhaast_square.png"
+  },
+  "riven": {
+    "display": "Riven",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "riven",
+    "dd_key": "Riven",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "rumble": {
+    "display": "Rumble",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "rumble",
+    "dd_key": "Rumble",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ryze": {
+    "display": "Ryze",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ryze",
+    "dd_key": "Ryze",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "samira": {
+    "display": "Samira",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "samira",
+    "dd_key": "Samira",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "scar": {
+    "display": "Scar",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_flyguy",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_flyguy/hud/tft13_flyguy_square.png"
+  },
+  "sejuani": {
+    "display": "Sejuani",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sejuani",
+    "dd_key": "Sejuani",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "senna": {
+    "display": "Senna",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "senna",
+    "dd_key": "Senna",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "seraphine": {
+    "display": "Seraphine",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "seraphine",
+    "dd_key": "Seraphine",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sett": {
+    "display": "Sett",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sett",
+    "dd_key": "Sett",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sevika": {
+    "display": "Sevika",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_lieutenant",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_lieutenant/hud/tft13_lieutenant_square.png"
+  },
+  "shaco": {
+    "display": "Shaco",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "shaco",
+    "dd_key": "Shaco",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "shen": {
+    "display": "Shen",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "shen",
+    "dd_key": "Shen",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "shiohyu": {
+    "display": "Shi Oh Yu",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragongreen",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_dragongreen/hud/tft7_jadedragon_square.png"
+  },
+  "shyvana": {
+    "display": "Shyvana",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "shyvana",
+    "dd_key": "Shyvana",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "silco": {
+    "display": "Silco",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_silco",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_silco/hud/tft13_silco_square.png"
+  },
+  "singed": {
+    "display": "Singed",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "singed",
+    "dd_key": "Singed",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sion": {
+    "display": "Sion",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sion",
+    "dd_key": "Sion",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sivir": {
+    "display": "Sivir",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sivir",
+    "dd_key": "Sivir",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "skarner": {
+    "display": "Skarner",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "skarner",
+    "dd_key": "Skarner",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "smeech": {
+    "display": "Smeech",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_gremlin",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_gremlin/hud/tft13_gremlin_square.png"
+  },
+  "smolder": {
+    "display": "Smolder",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "smolder",
+    "dd_key": "Smolder",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sona": {
+    "display": "Sona",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sona",
+    "dd_key": "Sona",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "soraka": {
+    "display": "Soraka",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "soraka",
+    "dd_key": "Soraka",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "steb": {
+    "display": "Steb",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_fish",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_fish/hud/tft13_fish_square.png"
+  },
+  "swain": {
+    "display": "Swain",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "swain",
+    "dd_key": "Swain",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "syfen": {
+    "display": "Sy'fen",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragonpurple",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft7_dragonpurple/hud/tft7_whispersdragon_square.png"
+  },
+  "sylas": {
+    "display": "Sylas",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "sylas",
+    "dd_key": "Sylas",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "syndra": {
+    "display": "Syndra",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "syndra",
+    "dd_key": "Syndra",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "tahmkench": {
+    "display": "Tahm Kench",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "tahmkench",
+    "dd_key": "TahmKench",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "taliyah": {
+    "display": "Taliyah",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "taliyah",
+    "dd_key": "Taliyah",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "talon": {
+    "display": "Talon",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "talon",
+    "dd_key": "Talon",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "taric": {
+    "display": "Taric",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "taric",
+    "dd_key": "Taric",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "teemo": {
+    "display": "Teemo",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "teemo",
+    "dd_key": "Teemo",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "thresh": {
+    "display": "Thresh",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "thresh",
+    "dd_key": "Thresh",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "tristana": {
+    "display": "Tristana",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "tristana",
+    "dd_key": "Tristana",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "trundle": {
+    "display": "Trundle",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "trundle",
+    "dd_key": "Trundle",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "twistedfate": {
+    "display": "Twisted Fate",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "twistedfate",
+    "dd_key": "TwistedFate",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "twitch": {
+    "display": "Twitch",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "twitch",
+    "dd_key": "Twitch",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "udyr": {
+    "display": "Udyr",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "udyr",
+    "dd_key": "Udyr",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "urgot": {
+    "display": "Urgot",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "urgot",
+    "dd_key": "Urgot",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "vander": {
+    "display": "Vander",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_prime",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_prime/hud/tft13_prime_square.png"
+  },
+  "varus": {
+    "display": "Varus",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "varus",
+    "dd_key": "Varus",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "vayne": {
+    "display": "Vayne",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "vayne",
+    "dd_key": "Vayne",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "veigar": {
+    "display": "Veigar",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "veigar",
+    "dd_key": "Veigar",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "velkoz": {
+    "display": "VelKoz",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "velkoz",
+    "dd_key": "Velkoz",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "vex": {
+    "display": "Vex",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "vex",
+    "dd_key": "Vex",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "vi": {
+    "display": "Vi",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "vi",
+    "dd_key": "Vi",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "viego": {
+    "display": "Viego",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "viego",
+    "dd_key": "Viego",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "viktor": {
+    "display": "Viktor",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "viktor",
+    "dd_key": "Viktor",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "violet": {
+    "display": "Violet",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft13_red",
+    "dd_key": null,
+    "tft_icon_version": "latest",
+    "tft_icon_path": "assets/characters/tft13_red/hud/tft13_red_square.png"
+  },
+  "vladimir": {
+    "display": "Vladimir",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "vladimir",
+    "dd_key": "Vladimir",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "volibear": {
+    "display": "Volibear",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "volibear",
+    "dd_key": "Volibear",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "warwick": {
+    "display": "Warwick",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "warwick",
+    "dd_key": "Warwick",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "wukong": {
+    "display": "Wukong",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "monkeyking",
+    "dd_key": "MonkeyKing",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "xayah": {
+    "display": "Xayah",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "xayah",
+    "dd_key": "Xayah",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "xerath": {
+    "display": "Xerath",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "xerath",
+    "dd_key": "Xerath",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "xinzhao": {
+    "display": "XinZhao",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "xinzhao",
+    "dd_key": "XinZhao",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "yasuo": {
+    "display": "Yasuo",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "yasuo",
+    "dd_key": "Yasuo",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "yone": {
+    "display": "Yone",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "yone",
+    "dd_key": "Yone",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "yorick": {
+    "display": "Yorick",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "yorick",
+    "dd_key": "Yorick",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "yuumi": {
+    "display": "Yuumi",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "yuumi",
+    "dd_key": "Yuumi",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zac": {
+    "display": "Zac",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zac",
+    "dd_key": "Zac",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zed": {
+    "display": "Zed",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zed",
+    "dd_key": "Zed",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zeri": {
+    "display": "Zeri",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zeri",
+    "dd_key": "Zeri",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "ziggs": {
+    "display": "Ziggs",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "ziggs",
+    "dd_key": "Ziggs",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zilean": {
+    "display": "Zilean",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zilean",
+    "dd_key": "Zilean",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zoe": {
+    "display": "Zoe",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zoe",
+    "dd_key": "Zoe",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zyra": {
+    "display": "Zyra",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zyra",
+    "dd_key": "Zyra",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  }
+}

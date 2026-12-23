@@ -136,7 +136,10 @@ class BoardPainter extends CustomPainter {
         final center = layout.centerOf(r.toDouble(), c.toDouble());
         final path = layout.hexPath(center, scale: 0.93);
         final isPlayer = HexGrid.isPlayerSide(r);
-        final isSpot = set.mechanic == SetMechanic.headliner && _isSpotlight(r, c);
+        final isSpot = (set.mechanic == SetMechanic.headliner ||
+                set.features.hasElementalHexes ||
+                set.features.hasGodsRealm) &&
+            _isSpotlight(r, c);
 
         Color fill = isPlayer
             ? set.tileAColor.withValues(alpha: (r + c).isEven ? 0.34 : 0.24)
@@ -660,7 +663,7 @@ class BoardPainter extends CustomPainter {
       SetMechanic.augments => const Color(0xFF67E8F9),
       SetMechanic.dragons => const Color(0xFFFB923C),
       SetMechanic.headliner => const Color(0xFFE879F9),
-      _ => const Color(0xFFFDE047),
+      _ => set.primaryColor,
     };
     final paint = Paint()..isAntiAlias = false;
     for (int i = 0; i < 16; i++) {

@@ -1,0 +1,185 @@
+{
+  "ahri": {
+    "extra_hide": [
+      "Tails"
+    ]
+  },
+  "akali": {
+    "extra_hide": [
+      "kama_left",
+      "kama_grip",
+      "kama_right",
+      "kunai_hand",
+      "ramen",
+      "ramen_noodles",
+      "chopsticks"
+    ]
+  },
+  "ambessa": {
+    "extra_hide": [
+      "Weapon"
+    ]
+  },
+  "aphelios": {
+    "extra_hide": [
+      "calibrum",
+      "crescendum",
+      "gravitum",
+      "infernum",
+      "severum"
+    ]
+  },
+  "braum": {
+    "island_filter": {
+      "drop_abs_x": 90.0
+    }
+  },
+  "darius": {
+    "island_filter": {
+      "drop_below_y": -10.0
+    }
+  },
+  "evelynn": {
+    "base_tex_override": "assets/characters/evelynn/skins/base/evelynn_base_cm_tx3_v03.png",
+    "opaque_tex": true
+  },
+  "fizz": {
+    "island_filter": {
+      "drop_abs_x": 60.0
+    }
+  },
+  "garen": {
+    "yaw": 12.0,
+    "pitch": 6.0,
+    "island_filter": {
+      "drop_abs_x": 80.0
+    }
+  },
+  "graves": {
+    "island_filter": {
+      "drop_abs_x": 72.0
+    }
+  },
+  "heimerdinger": {
+    "extra_hide": [
+      "Heimerdinger_Rocket_Holder",
+      "Heimerdinger_Rocket"
+    ]
+  },
+  "jarvan": {
+    "island_filter": {
+      "drop_abs_x": 85.0
+    }
+  },
+  "jarvaniv": {
+    "island_filter": {
+      "drop_abs_x": 85.0
+    }
+  },
+  "leona": {
+    "island_filter": {
+      "drop_abs_x": 60.0
+    }
+  },
+  "lillia": {
+    "extra_hide": [
+      "Weapon"
+    ]
+  },
+  "lucian": {
+    "island_filter": {
+      "drop_front_z": 25.0
+    }
+  },
+  "maokai": {
+    "island_filter": {
+      "drop_abs_x": 190.0
+    }
+  },
+  "mel": {
+    "base_tex_override": "assets/characters/mel/skins/base/mel_base_tx_cm.png"
+  },
+  "missfortune": {
+    "island_filter": {
+      "drop_abs_x": 52.0
+    }
+  },
+  "mordekaiser": {
+    "extra_hide": [
+      "Mace"
+    ]
+  },
+  "nautilus": {
+    "extra_hide": [
+      "anchor"
+    ]
+  },
+  "poppy": {
+    "island_filter": {
+      "drop_abs_x": 100.0
+    }
+  },
+  "qiyana": {
+    "extra_hide": [
+      "weapon_default"
+    ]
+  },
+  "rhaast": {
+    "base_tex_override": "assets/characters/tft17_rhaast/skins/base/tft17_rhaast_base_tx_cm.png"
+  },
+  "silco": {
+    "base_tex_override": "assets/characters/tft13_silco/skins/base/tft13_silco_base_tx_cm.png"
+  },
+  "skarner": {
+    "pitch": 50.0
+  },
+  "smolder": {
+    "pitch": 55.0
+  },
+  "twitch": {
+    "island_filter": {
+      "drop_abs_x": 65.0
+    }
+  },
+  "velkoz": {
+    "yaw": 18.0,
+    "pitch": 30.0
+  },
+  "vex": {
+    "sub_tex_override": {
+      "body": "assets/characters/vex/skins/base/vex_main_tx_cm.png"
+    }
+  },
+  "viego": {
+    "extra_hide": [
+      "Sword"
+    ]
+  },
+  "xayah": {
+    "extra_hide": [
+      "Xayah_Base_Weapon_Mat",
+      "Xayah_Base_Wing_Mat"
+    ]
+  },
+  "yone": {
+    "extra_hide": [
+      "Katana_Smear",
+      "GhostKatana_Smear"
+    ]
+  },
+  "draven": {
+    "island_filter": {
+      "drop_abs_x": 90.0
+    }
+  },
+  "diana": {
+    "island_filter": {
+      "drop_abs_x": 60.0
+    }
+  },
+  "kennen": {
+    "island_filter": {
+      "drop_abs_x": 85.0
+    }
+  }
+}

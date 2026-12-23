@@ -149,12 +149,12 @@ void main() {
       }
     });
 
-    test('upgraded hero sprites and portraits are registered as TFT medallions in manifest', () {
+    test('upgraded 3D-pixel hero sprites and portraits are registered in manifest', () {
       final m = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
       for (final id in const ['s1_jinx', 's1_ahri', 's1_yasuo', 's1_garen']) {
         final entry = m[id] as Map<String, dynamic>;
-        expect(entry['chibi'], contains('tft_'));
+        expect(entry['chibi'], contains('m3d_'));
         expect(File(entry['chibi'] as String).existsSync(), isTrue);
         expect(File(entry['portrait'] as String).existsSync(), isTrue);
       }

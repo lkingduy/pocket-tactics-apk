@@ -197,17 +197,47 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
     textCtrl.dispose();
   }
 
+  String _eraFilter = 'all'; // 'all', '1-5', '6-10', '11-15', '16-19'
+
+  List<SetDefinition> get _filteredSets {
+    return _sets.where((s) {
+      return switch (_eraFilter) {
+        '1-5' => s.seasonNumber >= 1 && s.seasonNumber <= 5,
+        '6-10' => s.seasonNumber >= 6 && s.seasonNumber <= 10,
+        '11-15' => s.seasonNumber >= 11 && s.seasonNumber <= 15,
+        '16-19' => s.seasonNumber >= 16 && s.seasonNumber <= 19,
+        _ => true,
+      };
+    }).toList();
+  }
+
   String _seasonFeatureTag(SetMechanic m) => switch (m) {
-        SetMechanic.classic => '🎡 Vòng Đi Chợ (Carousel) 1-1 / 2-4 / 3-4 / 4-4',
-        SetMechanic.chosen => '🌟 Tinh Anh 2★ đảm bảo + 🏮 Lồng Đèn May Mắn',
-        SetMechanic.augments => '🌀 Cổng Hextech + 24 Lõi (Đổi Lõi 1 lần)',
-        SetMechanic.dragons => '🐉 Long Thần 2 ô (+3 Tộc) + 💎 Rồng Kho Báu',
+        SetMechanic.classic => '🎡 Vòng Đi Chợ 1-1 / X-4 • Chuẩn Cổ Điển (không Lõi)',
+        SetMechanic.elements => '🔥💧💨⛰ 2 Ô Nguyên Tố ngẫu nhiên • Lux 7g (không Lõi)',
+        SetMechanic.galaxies => '🌌 10 Thiên Hà thay đổi luật trận đấu (không Lõi)',
+        SetMechanic.chosen => '🌟 Tinh Anh 2★ + 🏮 Lồng Đèn May Mắn + Lò Tạo Tác',
+        SetMechanic.reckoning => '☀️ Kho Vũ Khí Ánh Sáng & Hắc Ám + Phúc Lành (<40 HP)',
+        SetMechanic.augments => '🌀 Cổng Hextech + Lõi Công Nghệ + Đồ Hỗ Trợ',
+        SetMechanic.dragons => '🐉 Long Thần 2 ô (+3 Tộc) + 💎 Rồng Kho Báu + Kim Long',
+        SetMechanic.heroAugments => '🦸 Lõi Anh Hùng (Chủ Lực/Hỗ Trợ) + Hiểm Họa',
+        SetMechanic.legends => '👑 8 Huyền Thoại + 12 Cổng Vùng Đất Runeterra',
         SetMechanic.headliner => '🎤 Siêu Sao + ✨ 3 Ô Sân Khấu + 💖 Nổ Hũ Heartsteel',
+        SetMechanic.encounters => '🎭 24 Kỳ Ngộ giữa trận + Hình Xăm Mặc Ảnh',
+        SetMechanic.charms => '🔮 28 Bùa trong Shop (1/vòng) + 🍳 Chảo Vàng',
+        SetMechanic.anomaly => '🧬 Dị Thường 4-6 (xoay 1g) + Hóa Chủ + Kỳ Ngộ Mở Màn',
+        SetMechanic.hacks => '💻 Biến Cố Hack (Shop 2★/Trứng/Lõi) + Đồ Exotech',
+        SetMechanic.powerUps => '⚡ Power Snax: 24 Tuyệt Kỹ Thức Tỉnh Anime',
+        SetMechanic.unlockables => '🔓 Mở Khóa 16 Tướng Huyền Thoại trong trận!',
+        SetMechanic.spaceGods => '✨ 9 Thần Không Gian (thay Đi Chợ) + Thần Ân 4-7',
+        SetMechanic.wisps => '🌿 24 Tinh Linh Rừng (Wisps) trong Shop + Chảo Vàng',
+        SetMechanic.prismaticTour => '🌈 Mở Khóa Tướng 7g + Tộc Collab + 5 Nhiệm Vụ KC',
       };
 
   @override
   Widget build(BuildContext context) {
-    final selected = _sets.isNotEmpty ? _sets[_selectedIndex] : null;
+    final visible = _filteredSets;
+    final safeIdx = visible.isEmpty ? 0 : _selectedIndex.clamp(0, visible.length - 1);
+    final selected = visible.isNotEmpty ? visible[safeIdx] : null;
 
     return Scaffold(
       backgroundColor: PixelTheme.bg,
@@ -226,7 +256,7 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                   ),
                   const SizedBox(width: 10),
                   const Text(
-                    'CHỌN MÙA & ĐỘ KHÓ',
+                    '19 MÙA TFT & ĐỘ KHÓ',
                     style: TextStyle(
                       color: PixelTheme.gold,
                       fontSize: 15,
@@ -235,8 +265,44 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                     ),
                   ),
                   const Spacer(),
+                  for (final era in const [
+                    ('all', 'Tất cả'),
+                    ('1-5', 'S1–5'),
+                    ('6-10', 'S6–10'),
+                    ('11-15', 'S11–15'),
+                    ('16-19', 'S16–19'),
+                  ]) ...[
+                    InkWell(
+                      onTap: () => setState(() {
+                        _eraFilter = era.$1;
+                        _selectedIndex = 0;
+                      }),
+                      borderRadius: BorderRadius.circular(5),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                        margin: const EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: _eraFilter == era.$1
+                              ? PixelTheme.cyan.withValues(alpha: 0.24)
+                              : PixelTheme.panel,
+                          borderRadius: BorderRadius.circular(5),
+                          border: Border.all(
+                            color: _eraFilter == era.$1 ? PixelTheme.cyan : PixelTheme.border,
+                          ),
+                        ),
+                        child: Text(
+                          era.$2,
+                          style: TextStyle(
+                            color: _eraFilter == era.$1 ? PixelTheme.cyan : PixelTheme.textMuted,
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                   PixelButton(
-                    label: '+ Thêm Mùa (JSON)',
+                    label: '+ JSON',
                     icon: Icons.add_box_outlined,
                     onPressed: _showImportJsonDialog,
                   ),
@@ -251,11 +317,11 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                     SizedBox(
                       width: 230,
                       child: ListView.separated(
-                        itemCount: _sets.length,
+                        itemCount: visible.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 6),
                         itemBuilder: (_, idx) {
-                          final s = _sets[idx];
-                          final isSel = idx == _selectedIndex;
+                          final s = visible[idx];
+                          final isSel = idx == safeIdx;
                           return InkWell(
                             onTap: () => setState(() => _selectedIndex = idx),
                             borderRadius: BorderRadius.circular(8),
@@ -299,16 +365,16 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                           overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                             color: PixelTheme.textPrimary,
-                                            fontSize: 11.5,
+                                            fontSize: 11.2,
                                             fontWeight: FontWeight.w800,
                                           ),
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          s.mechanic.shortBadge,
+                                          '${s.mechanic.shortBadge} • ${s.champions.length}T',
                                           style: TextStyle(
                                             color: s.primaryColor,
-                                            fontSize: 9,
+                                            fontSize: 8.8,
                                             fontWeight: FontWeight.w900,
                                           ),
                                         ),
@@ -546,15 +612,24 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                           ),
                                         ),
                                         const SizedBox(width: 6),
-                                        for (final d in BotDifficulty.values) ...[
-                                          _DifficultyChip(
-                                            difficulty: d,
-                                            selected: _difficulty == d,
-                                            onTap: () => _setDifficulty(d),
+                                        Expanded(
+                                          child: SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Row(
+                                              children: [
+                                                for (final d in BotDifficulty.values) ...[
+                                                  _DifficultyChip(
+                                                    difficulty: d,
+                                                    selected: _difficulty == d,
+                                                    onTap: () => _setDifficulty(d),
+                                                  ),
+                                                  const SizedBox(width: 4),
+                                                ],
+                                              ],
+                                            ),
                                           ),
-                                          const SizedBox(width: 5),
-                                        ],
-                                        const Spacer(),
+                                        ),
+                                        const SizedBox(width: 6),
                                         PixelButton(
                                           label: _starting ? 'ĐANG NẠP...' : 'BẮT ĐẦU',
                                           icon: Icons.play_arrow_rounded,
@@ -612,6 +687,8 @@ class _DifficultyChip extends StatelessWidget {
         BotDifficulty.easy => PixelTheme.green,
         BotDifficulty.hard => PixelTheme.gold,
         BotDifficulty.veryHard => PixelTheme.red,
+        BotDifficulty.nightmare => const Color(0xFFA855F7),
+        BotDifficulty.legendary => const Color(0xFF38BDF8),
       };
 
   @override
@@ -620,12 +697,16 @@ class _DifficultyChip extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(5),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
           color: selected ? _color.withValues(alpha: 0.25) : PixelTheme.bg,
           borderRadius: BorderRadius.circular(5),
           border: Border.all(
-            color: selected ? _color : PixelTheme.border,
+            color: selected
+                ? (difficulty == BotDifficulty.legendary
+                    ? PixelTheme.gold
+                    : _color)
+                : PixelTheme.border,
             width: selected ? 2.0 : 1.0,
           ),
         ),
@@ -633,7 +714,7 @@ class _DifficultyChip extends StatelessWidget {
           difficulty.displayName,
           style: TextStyle(
             color: selected ? _color : PixelTheme.textMuted,
-            fontSize: 10.5,
+            fontSize: 10,
             fontWeight: FontWeight.w900,
           ),
         ),

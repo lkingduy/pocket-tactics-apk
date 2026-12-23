@@ -19,6 +19,24 @@ enum AugmentTier {
       };
 }
 
+enum AugmentKind {
+  general,
+  trait,
+  hero,
+  legend,
+  prismaticQuest,
+  hacked;
+
+  String get badge => switch (this) {
+        AugmentKind.general => 'CHUNG',
+        AugmentKind.trait => 'TỘC/HỆ',
+        AugmentKind.hero => 'ANH HÙNG',
+        AugmentKind.legend => 'HUYỀN THOẠI',
+        AugmentKind.prismaticQuest => 'NHIỆM VỤ KC',
+        AugmentKind.hacked => 'HACK',
+      };
+}
+
 enum AugmentEffectType {
   goldNow,
   xpNow,
@@ -28,6 +46,18 @@ enum AugmentEffectType {
   freeRerollsPerRound,
   combatStats,
   hpRegenPlayer,
+  bonusArtifact,
+  bonusRadiant,
+  bonusSupport,
+  bonusShadow,
+  bonusEmblem,
+  bonusFryingPan,
+  bonusDuplicator,
+  bonusPowerSnax,
+  bonusSeasonalItem,
+  heroBuff,
+  prismaticQuest,
+  hackedDual,
 }
 
 class AugmentDefinition {
@@ -38,6 +68,12 @@ class AugmentDefinition {
   final AugmentEffectType effectType;
   final double value;
   final StatBonus combatBonus;
+  final AugmentKind kind;
+  final int? seasonNumber; // null = shared pool for S6-S19
+  final String? legendId;
+  final String? traitId;
+  final String? heroChampionId;
+  final String? seasonalGroup; // e.g. 'shimmerscale', 'inkshadow', 'chembaron', 'exotech'
 
   const AugmentDefinition({
     required this.id,
@@ -47,5 +83,11 @@ class AugmentDefinition {
     required this.effectType,
     this.value = 0,
     this.combatBonus = const StatBonus(),
+    this.kind = AugmentKind.general,
+    this.seasonNumber,
+    this.legendId,
+    this.traitId,
+    this.heroChampionId,
+    this.seasonalGroup,
   });
 }

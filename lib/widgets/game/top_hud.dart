@@ -135,6 +135,68 @@ class TopHud extends StatelessWidget {
               ),
             ),
           ],
+          if (match.difficulty.name == 'nightmare' || match.difficulty.name == 'legendary') ...[
+            const SizedBox(width: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: match.difficulty.name == 'legendary'
+                    ? const Color(0x3338BDF8)
+                    : const Color(0x33A855F7),
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(
+                  color: match.difficulty.name == 'legendary'
+                      ? const Color(0xFF38BDF8)
+                      : const Color(0xFFA855F7),
+                  width: 1.1,
+                ),
+              ),
+              child: Text(
+                match.difficulty.shortLabel,
+                style: TextStyle(
+                  color: match.difficulty.name == 'legendary'
+                      ? const Color(0xFF7DD3FC)
+                      : const Color(0xFFD8B4FE),
+                  fontSize: 8.2,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ],
+          if (match.elementalHexType != null) ...[
+            const SizedBox(width: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0x33F97316),
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: const Color(0xFFF97316)),
+              ),
+              child: Text(
+                'Ô ${match.elementalHexType!.toUpperCase()}',
+                style: const TextStyle(
+                  color: Color(0xFFFDBA74),
+                  fontSize: 8.2,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ],
+          if (match.activeGalaxyId != null) ...[
+            const SizedBox(width: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0x3338BDF8),
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: const Color(0xFF38BDF8)),
+              ),
+              child: const Text(
+                '🌌',
+                style: TextStyle(fontSize: 8.5),
+              ),
+            ),
+          ],
           if (isScouting) ...[
             const SizedBox(width: 6),
             InkWell(

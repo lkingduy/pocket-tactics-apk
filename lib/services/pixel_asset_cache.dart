@@ -169,8 +169,16 @@ class PixelAssetCache {
 
   ui.Image? getPortrait(String championId) => _portraits[championId];
   ui.Image? getChibi(String championId) => _sprites[championId];
-  ui.Image? getItem(String itemId) =>
-      _items[itemId] ?? (itemId.startsWith('emblem_') ? _items['emblem_gold'] : null);
+  ui.Image? getItem(String itemId) {
+    final direct = _items[itemId];
+    if (direct != null) return direct;
+    if (itemId.startsWith('emblem_')) return _items['emblem_gold'];
+    final def = ItemsData.byId(itemId);
+    if (def != null) {
+      return _items[def.iconKey] ?? _items['emblem_gold'];
+    }
+    return null;
+  }
   ui.Image? getArena(String setId) => _arenas[setId];
   ui.Image? getCarouselArena() => _arenas['carousel'];
   ui.Image? getTactician(String tacticianId) =>

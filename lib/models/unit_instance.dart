@@ -11,6 +11,12 @@ class UnitInstance {
   int? boardCol; // 0..6
   int? benchIndex; // 0..8
 
+  // Seasonal unit enhancements (Sets 8, 13, 14, 15, 19)
+  String? anomalyId; // Set 13 Anomaly evolution
+  String? powerUpId; // Set 15 Power Snax Power Up
+  bool heroAugmentActive; // Set 8 Hero Augment empowered unit
+  bool isHackedTwoStar; // Set 14 Hacked 2-star shop unit
+
   UnitInstance({
     required this.id,
     required this.championId,
@@ -23,6 +29,10 @@ class UnitInstance {
     this.boardRow,
     this.boardCol,
     this.benchIndex,
+    this.anomalyId,
+    this.powerUpId,
+    this.heroAugmentActive = false,
+    this.isHackedTwoStar = false,
   }) : itemIds = itemIds ?? [];
 
   bool get isOnBoard => boardRow != null && boardCol != null;
@@ -40,6 +50,10 @@ class UnitInstance {
         boardRow: boardRow,
         boardCol: boardCol,
         benchIndex: benchIndex,
+        anomalyId: anomalyId,
+        powerUpId: powerUpId,
+        heroAugmentActive: heroAugmentActive,
+        isHackedTwoStar: isHackedTwoStar,
       );
 
   Map<String, dynamic> toJson() => {
@@ -54,6 +68,10 @@ class UnitInstance {
         'boardRow': boardRow,
         'boardCol': boardCol,
         'benchIndex': benchIndex,
+        if (anomalyId != null) 'anomalyId': anomalyId,
+        if (powerUpId != null) 'powerUpId': powerUpId,
+        if (heroAugmentActive) 'heroAugmentActive': heroAugmentActive,
+        if (isHackedTwoStar) 'isHackedTwoStar': isHackedTwoStar,
       };
 
   factory UnitInstance.fromJson(Map<String, dynamic> json) => UnitInstance(
@@ -68,5 +86,9 @@ class UnitInstance {
         boardRow: (json['boardRow'] as num?)?.toInt(),
         boardCol: (json['boardCol'] as num?)?.toInt(),
         benchIndex: (json['benchIndex'] as num?)?.toInt(),
+        anomalyId: json['anomalyId'] as String?,
+        powerUpId: json['powerUpId'] as String?,
+        heroAugmentActive: (json['heroAugmentActive'] as bool?) ?? false,
+        isHackedTwoStar: (json['isHackedTwoStar'] as bool?) ?? false,
       );
 }

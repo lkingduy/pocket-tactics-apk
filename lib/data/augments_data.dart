@@ -1,5 +1,6 @@
 import '../models/augment.dart';
 import '../models/set_definition.dart';
+import 'seasonal_augments_data.dart';
 
 class HextechPortal {
   final String id;
@@ -7,6 +8,7 @@ class HextechPortal {
   final String description;
   final String badge;
   final int colorValue;
+  final int? seasonNumber; // null = shared/S6
 
   const HextechPortal({
     required this.id,
@@ -14,6 +16,7 @@ class HextechPortal {
     required this.description,
     required this.badge,
     required this.colorValue,
+    this.seasonNumber,
   });
 }
 
@@ -49,12 +52,42 @@ class AugmentsData {
     ),
   ];
 
+  // Extended S9 Runeterra Region Portals (12) & S10 Remix Portals (4)
+  static const List<HextechPortal> regionPortals = [
+    HextechPortal(id: 'reg_demacia', name: 'Demacia: Vương Triều', description: 'Mở đầu trận nhận +1 Trang bị Ánh Sáng hoặc Tạo Tác.', badge: 'ÁNH SÁNG', colorValue: 0xFFFEF08A, seasonNumber: 9),
+    HextechPortal(id: 'reg_noxus', name: 'Noxus: Võ Đài', description: 'Mỗi khi thắng giao tranh nhận +2 Vàng thưởng!', badge: '+2g THẮNG', colorValue: 0xFFEF4444, seasonNumber: 9),
+    HextechPortal(id: 'reg_ionia', name: 'Ionia: Đền An Nhiên', description: 'Nhận +10 Vàng & +1 lượt Đổi miễn phí mỗi vòng.', badge: 'FREE ROLL', colorValue: 0xFFF472B6, seasonNumber: 9),
+    HextechPortal(id: 'reg_piltover', name: 'Piltover: Đại Học', description: 'Tất cả 3 Lõi nâng cấp đều là bậc Kim Cương!', badge: 'ALL PRISMATIC', colorValue: 0xFFC084FC, seasonNumber: 9),
+    HextechPortal(id: 'reg_zaun', name: 'Zaun: Hầm Thí Nghiệm', description: 'Tặng ngay 2 Mảnh trang bị & +1 Gỡ Đồ!', badge: '+2 MẢNH', colorValue: 0xFF84CC16, seasonNumber: 9),
+    HextechPortal(id: 'reg_shurima', name: 'Shurima: Chợ Đêm', description: 'Stage 2-1 & 4-1 nhận +12 Vàng & +1 Búa Rèn.', badge: '+12g', colorValue: 0xFFFACC15, seasonNumber: 9),
+    HextechPortal(id: 'reg_freljord', name: 'Freljord: Lò Rèn Ornn', description: 'Nhận ngay 1 Tạo Tác Ornn độc quyền!', badge: 'TẠO TÁC', colorValue: 0xFF38BDF8, seasonNumber: 9),
+    HextechPortal(id: 'reg_shadow', name: 'Quần Đảo Bóng Đêm', description: 'Mỗi Stage mới nhận +1 Máy Nhân Bản Tướng!', badge: 'NHÂN BẢN', colorValue: 0xFF14B8A6, seasonNumber: 9),
+    HextechPortal(id: 'reg_targon', name: 'Targon: Đỉnh Thiên Sơn', description: 'Khi còn ≤40 HP nhận ngay gói tiếp tế +20g & +1 Đồ Lớn!', badge: 'CỨU NGUY', colorValue: 0xFF60A5FA, seasonNumber: 9),
+    HextechPortal(id: 'reg_bilgewater', name: 'Bilgewater: Bến Cảng', description: 'Tặng ngay +15 Vàng & +1 Xẻng Vàng!', badge: 'XẺNG + 15g', colorValue: 0xFFF97316, seasonNumber: 9),
+    HextechPortal(id: 'reg_bandle', name: 'Bandle City: Quán Trọ', description: 'Nhận ngay +1 ô đội hình khi lên Cấp 6!', badge: '+1 Ô ĐỘI', colorValue: 0xFF22C55E, seasonNumber: 9),
+    HextechPortal(id: 'reg_void', name: 'Hư Không: Khe Nứt', description: 'Mỗi vòng nhận +3 Kinh Nghiệm (XP)!', badge: '+3 XP/VÒNG', colorValue: 0xFFA855F7, seasonNumber: 9),
+    // Set 10 Remix Portals
+    HextechPortal(id: 's10_showtime', name: 'Giờ Vàng Lên Sân', description: 'Cả 3 vòng Lõi nâng cấp đều là bậc Kim Cương!', badge: 'ALL PRISMATIC', colorValue: 0xFFE879F9, seasonNumber: 10),
+    HextechPortal(id: 's10_multi_talent', name: 'Đa Tài (Multi-Talented)', description: 'Mỗi vòng nhận thêm +2 Vàng & +2 XP!', badge: '+2g/+2XP', colorValue: 0xFFFACC15, seasonNumber: 10),
+    HextechPortal(id: 's10_scuttle', name: 'Bữa Tiệc Cua Kỳ Cục', description: 'Vòng quái rơi thêm cực nhiều Vàng & Đồ!', badge: 'MƯA CUA', colorValue: 0xFF38BDF8, seasonNumber: 10),
+    HextechPortal(id: 's10_component_anvils', name: 'Đe Trang Bị', description: 'Bắt đầu với 3 Mảnh trang bị ngẫu nhiên!', badge: '+3 MẢNH', colorValue: 0xFF22C55E, seasonNumber: 10),
+  ];
+
   static HextechPortal? portalById(String? id) {
     if (id == null) return null;
     for (final p in hextechPortals) {
       if (p.id == id) return p;
     }
+    for (final p in regionPortals) {
+      if (p.id == id) return p;
+    }
     return null;
+  }
+
+  static List<HextechPortal> portalsForSeason(int seasonNumber) {
+    final specific = regionPortals.where((p) => p.seasonNumber == seasonNumber).toList();
+    if (specific.isNotEmpty) return specific;
+    return hextechPortals;
   }
 
   static const List<AugmentDefinition> allAugments = [
@@ -259,10 +292,46 @@ class AugmentsData {
 
   static final Map<String, AugmentDefinition> _byId = {
     for (final a in allAugments) a.id: a,
+    for (final a in SeasonalAugmentsData.all) a.id: a,
   };
+
+  static List<AugmentDefinition> get allWithSeasonal => [
+        ...allAugments,
+        ...SeasonalAugmentsData.all,
+      ];
 
   static AugmentDefinition? byId(String id) => _byId[id];
 
   static List<AugmentDefinition> byTier(AugmentTier tier) =>
       allAugments.where((a) => a.tier == tier).toList();
+
+  /// Returns augments eligible for [seasonNumber] and [tier], mixing the shared
+  /// pool with that season's exclusive augments (and optional S9 Legend bias).
+  static List<AugmentDefinition> forSeasonTier(
+    int seasonNumber,
+    AugmentTier tier, {
+    String? legendId,
+  }) {
+    final base = allAugments.where((a) => a.tier == tier);
+    final seasonal = SeasonalAugmentsData.all.where(
+      (a) =>
+          a.tier == tier &&
+          a.seasonNumber == seasonNumber &&
+          (legendId == null || a.legendId == null || a.legendId == legendId),
+    );
+    return [...base, ...seasonal];
+  }
+
+  static List<AugmentDefinition> legendAugmentsFor(String legendId, AugmentTier tier) {
+    final exact = SeasonalAugmentsData.all
+        .where((a) => a.legendId == legendId && a.tier == tier)
+        .toList();
+    if (exact.isNotEmpty) return exact;
+    return SeasonalAugmentsData.all.where((a) => a.legendId == legendId).toList();
+  }
+
+  static List<AugmentDefinition> exclusiveForSeason(int seasonNumber) =>
+      SeasonalAugmentsData.all
+          .where((a) => a.seasonNumber == seasonNumber)
+          .toList();
 }

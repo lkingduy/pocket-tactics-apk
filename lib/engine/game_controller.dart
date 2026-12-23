@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import '../data/anomalies_powerups_data.dart';
 import '../data/augments_data.dart';
+import '../data/charms_wisps_data.dart';
+import '../data/encounters_data.dart';
 import '../data/items_data.dart';
 import '../data/tacticians_data.dart';
 import '../models/augment.dart';
@@ -119,14 +122,44 @@ class GameController extends ChangeNotifier {
 
     final pool = ShopManager.createInitialPool(set);
     final spotlights = <List<int>>[];
-    if (set.mechanic == SetMechanic.headliner) {
+    String? elemType;
+    if (set.features.hasElementalHexes) {
+      elemType = EncountersData
+          .elementalHexes[rng.nextInt(EncountersData.elementalHexes.length)].id;
       final used = <String>{};
-      while (spotlights.length < 3) {
+      while (spotlights.length < 2) {
         final r = HexGrid.playerMinRow + rng.nextInt(4);
         final c = rng.nextInt(HexGrid.cols);
-        final k = '$r,$c';
-        if (used.add(k)) spotlights.add([r, c]);
+        if (used.add('$r,$c')) spotlights.add([r, c]);
       }
+    } else if (set.mechanic == SetMechanic.headliner || set.features.hasGodsRealm) {
+      final used = <String>{};
+      final count = set.features.hasGodsRealm ? 2 : 3;
+      while (spotlights.length < count) {
+        final r = HexGrid.playerMinRow + rng.nextInt(4);
+        final c = rng.nextInt(HexGrid.cols);
+        if (used.add('$r,$c')) spotlights.add([r, c]);
+      }
+    }
+
+    // S3 Galaxy roll
+    String? galaxyId;
+    if (set.features.hasGalaxies) {
+      galaxyId = EncountersData.galaxies[rng.nextInt(EncountersData.galaxies.length)].id;
+    }
+
+    // S17 Space Gods: pair 2 random gods out of 9
+    final pairedGods = <String>[];
+    if (set.features.hasGodsRealm) {
+      final gPool = List.of(AnomaliesPowerUpsData.spaceGods)..shuffle(rng);
+      pairedGods.addAll(gPool.take(2).map((g) => g.id));
+    }
+
+    // S19 Collab trait: tag 4 random non-unlockable champions for this match
+    final collabIds = <String>[];
+    if (set.features.hasCollabTrait) {
+      final cPool = set.champions.where((c) => !c.isUnlockable).toList()..shuffle(rng);
+      collabIds.addAll(cPool.take(4).map((c) => c.id));
     }
 
     final match = MatchState(
@@ -138,23 +171,90 @@ class GameController extends ChangeNotifier {
       players: players,
       poolCounts: pool,
       spotlightHexes: spotlights,
+      activeGalaxyId: galaxyId,
+      elementalHexType: elemType,
+      pairedGodIds: pairedGods,
+      collabChampionIds: collabIds,
+      hasCarouselOverride: set.features.hasCarousel,
     );
 
-    // Authentic TFT opening: everyone starts Stage 1-1 at Level 1 before Carousel!
+    // Apply S3 Galaxy starting effects
+    if (galaxyId == 'neekoverse') {
+      for (final p in players) {
+        p.itemBag.addAll(['duplicator', 'duplicator']);
+      }
+    } else if (galaxyId == 'medium_legends') {
+      for (final p in players) {
+        p.hp = 125;
+      }
+    } else if (galaxyId == 'star_cluster') {
+      for (final p in players) {
+        p.gold += 8;
+      }
+    } else if (galaxyId == 'galactic_armory') {
+      final items = List.of(ItemsData.combinedItems)..shuffle(rng);
+      final i1 = items[0].id;
+      final i2 = items[1].id;
+      for (final p in players) {
+        p.itemBag.addAll([i1, i2]);
+      }
+    }
+
+    // S15 K.O. Coliseum starting Power Snax + Remover
+    if (set.features.hasPowerUps) {
+      for (final p in players) {
+        p.powerSnaxCount += 1;
+        p.powerRemoverCount += 2;
+      }
+    }
+
+    // Authentic TFT opening: everyone starts Stage 1-1 at Level 1!
     for (final p in players) {
-      p.shop = ShopManager.rollShop(p, set, match.poolCounts, rng);
+      p.shop = ShopManager.rollShop(
+        p,
+        set,
+        match.poolCounts,
+        rng,
+        currentStage: 1,
+      );
     }
 
     final controller = GameController(set: set, match: match);
+    if (galaxyId == 'medium_legends') {
+      controller.humanTactician.displayHp = 125;
+      controller.humanTactician.maxHp = 125;
+    }
     controller._assignRoundOpponent();
 
-    // Set 6 picks Hextech Portal first, then enters 1-1 Carousel.
-    // All other seasons open 1-1 Interactive Carousel immediately!
-    if (set.mechanic == SetMechanic.augments) {
-      final portals = List<HextechPortal>.from(AugmentsData.hextechPortals)
-        ..shuffle(rng);
+    // Opening phase per season:
+    // S9: Legend Select -> Portal Select -> 1-1 Carousel
+    // S6/S10: Portal Select -> 1-1 Carousel
+    // S13/S14/S15/S19: Opening Encounter -> 1-1 Carousel
+    // S17: Realm of the Gods offering (NO Carousel!)
+    // S1-S5, S7, S8, S11, S12, S16, S18: 1-1 Carousel immediately
+    if (set.features.hasLegends) {
+      match.offeredLegendIds =
+          EncountersData.legends.map((e) => e.id).toList();
+      match.phase = MatchPhase.legendSelect;
+    } else if (set.features.hasPortals) {
+      final portals = List<HextechPortal>.from(
+        AugmentsData.portalsForSeason(set.seasonNumber),
+      )..shuffle(rng);
       match.offeredPortalIds = portals.take(3).map((e) => e.id).toList();
       match.phase = MatchPhase.portalSelect;
+    } else if (set.features.hasGodsRealm) {
+      controller._openGodOfferingSelect();
+    } else if (set.seasonNumber == 13 ||
+        set.seasonNumber == 14 ||
+        set.seasonNumber == 15 ||
+        set.seasonNumber == 19) {
+      final encs = List.of(EncountersData.encountersForSeason(set.seasonNumber))
+        ..shuffle(rng);
+      if (encs.isNotEmpty) {
+        controller._triggerEncounter(encs.first);
+      } else {
+        controller._openCarousel();
+      }
     } else {
       controller._openCarousel();
     }
@@ -181,8 +281,9 @@ class GameController extends ChangeNotifier {
 
   int get humanUsedSlots => ShopManager.usedTeamSlots(human, set);
 
-  bool get _isSet6AugmentRound =>
-      set.mechanic == SetMechanic.augments &&
+  /// Historically accurate: Sets 1-5 have NO Augments; Sets 6-19 have Augments at 2-1, 3-2, 4-2!
+  bool get _isAugmentRound =>
+      set.features.hasAugments &&
       ((match.stage == 2 && match.round == 1) ||
           (match.stage == 3 && match.round == 2) ||
           (match.stage == 4 && match.round == 2));
@@ -196,6 +297,18 @@ class GameController extends ChangeNotifier {
       set.mechanic == SetMechanic.dragons &&
       ((match.stage == 2 && match.round == 7) ||
           (match.stage == 4 && match.round == 7));
+
+  bool get _isArmoryRound =>
+      (set.features.hasShadowArmory &&
+          ((match.stage == 2 && match.round == 2) ||
+              (match.stage == 3 && match.round == 2))) ||
+      (set.features.hasRadiantArmory &&
+          ((match.stage == 3 && match.round == 6) ||
+              (match.stage == 4 && match.round == 2))) ||
+      (set.features.hasArtifactArmory &&
+          set.seasonNumber == 4 &&
+          match.stage == 4 &&
+          match.round == 2);
 
   void showToast(String msg) {
     statusToast = msg;
@@ -290,8 +403,20 @@ class GameController extends ChangeNotifier {
         return false;
       }
       human.gold -= 2;
+      human.totalRerolls++;
     }
-    human.shop = ShopManager.rollShop(human, set, match.poolCounts, _rng);
+    final unlockedNow = checkUnlocks(human);
+    human.shop = ShopManager.rollShop(
+      human,
+      set,
+      match.poolCounts,
+      _rng,
+      hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
+      hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
+          _rng.nextDouble() < 0.28,
+      currentStage: match.stage,
+      guaranteedUnlockChampId: unlockedNow,
+    );
     // Set 7 Astral bonus every 5 rolls
     if (set.mechanic == SetMechanic.dragons) {
       human.astralRolls++;
@@ -693,20 +818,70 @@ class GameController extends ChangeNotifier {
   }
 
   // ==========================================================
-  // Seasonal Mechanics Actions
+  // Seasonal Mechanics Actions (ALL 19 Seasons!)
   // ==========================================================
+  void pickLegend(String legendId) {
+    if (match.phase != MatchPhase.legendSelect) return;
+    human.selectedLegendId = legendId;
+    final leg = EncountersData.legendById(legendId);
+    for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
+      b.selectedLegendId ??= EncountersData
+          .legends[_rng.nextInt(EncountersData.legends.length)].id;
+    }
+    match.offeredLegendIds.clear();
+    // S9 proceeds to Runeterra Region Portal select!
+    final portals = List<HextechPortal>.from(
+      AugmentsData.portalsForSeason(set.seasonNumber),
+    )..shuffle(_rng);
+    match.offeredPortalIds = portals.take(3).map((e) => e.id).toList();
+    match.phase = MatchPhase.portalSelect;
+    showToast('Huyền Thoại ${leg?.name ?? legendId} • Chọn Cổng Vùng Đất!');
+  }
+
   void pickPortal(String portalId) {
     if (match.phase != MatchPhase.portalSelect) return;
     match.activePortalId = portalId;
     final p = AugmentsData.portalById(portalId);
-    if (portalId == 'item_portal') {
+    if (portalId == 'item_portal' || portalId == 'reg_zaun') {
       for (final pl in match.alivePlayers) {
-        pl.itemBag.add(
-            ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)]);
+        pl.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        if (portalId == 'reg_zaun') {
+          pl.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+          pl.itemBag.add('remover');
+        }
       }
+    } else if (portalId == 's10_component_anvils') {
+      for (final pl in match.alivePlayers) {
+        for (int i = 0; i < 3; i++) {
+          pl.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
+      }
+    } else if (portalId == 'reg_ionia') {
+      for (final pl in match.alivePlayers) {
+        pl.gold += 10;
+      }
+    } else if (portalId == 'reg_freljord') {
+      for (final pl in match.alivePlayers) {
+        pl.itemBag.add(ItemsData.artifactItems[
+            _rng.nextInt(ItemsData.artifactItems.length)].id);
+      }
+    } else if (portalId == 'reg_demacia') {
+      for (final pl in match.alivePlayers) {
+        pl.itemBag.add(ItemsData.radiantItems[
+            _rng.nextInt(ItemsData.radiantItems.length)].id);
+      }
+    } else if (portalId == 'reg_bilgewater') {
+      for (final pl in match.alivePlayers) {
+        pl.gold += 15;
+        pl.itemBag.add('spatula');
+      }
+    } else if (portalId == 'reg_piltover' || portalId == 's10_showtime') {
+      match.prismaticTourActive = true;
     }
     match.offeredPortalIds.clear();
-    // Authentic TFT Set 6: Portal Select -> 1-1 Carousel!
     _openCarousel();
     showToast('Cổng ${p?.name ?? portalId} • Vào Vòng Đi Chợ 1-1!');
   }
@@ -717,7 +892,15 @@ class GameController extends ChangeNotifier {
     if (aug == null) return;
     _applyAugment(human, aug);
     for (final bot in match.players.where((p) => !p.isHuman && p.alive)) {
-      _applyAugment(bot, BotAI.pickBotAugment(aug.tier, match.difficulty, _rng));
+      _applyAugment(
+        bot,
+        BotAI.pickBotAugment(
+          aug.tier,
+          match.difficulty,
+          _rng,
+          seasonNumber: set.seasonNumber,
+        ),
+      );
     }
     match.offeredAugmentIds.clear();
     match.augmentRerollUsed = false;
@@ -730,15 +913,19 @@ class GameController extends ChangeNotifier {
     if (match.phase != MatchPhase.augmentSelect || match.augmentRerollUsed) return;
     final currentTier = AugmentsData.byId(match.offeredAugmentIds.first)?.tier ??
         AugmentTier.gold;
-    final others = AugmentsData.byTier(currentTier)
+    final poolAll = AugmentsData.forSeasonTier(
+      set.seasonNumber,
+      currentTier,
+      legendId: human.selectedLegendId,
+    );
+    final others = poolAll
         .where((a) => !match.offeredAugmentIds.contains(a.id))
         .toList()
       ..shuffle(_rng);
     if (others.length >= 3) {
       match.offeredAugmentIds = others.take(3).map((a) => a.id).toList();
     } else {
-      final all = List<AugmentDefinition>.from(AugmentsData.byTier(currentTier))
-        ..shuffle(_rng);
+      final all = List<AugmentDefinition>.from(poolAll)..shuffle(_rng);
       match.offeredAugmentIds = all.take(3).map((a) => a.id).toList();
     }
     match.augmentRerollUsed = true;
@@ -766,11 +953,500 @@ class GameController extends ChangeNotifier {
       case AugmentEffectType.freeRerollsPerRound:
         p.freeRerolls += aug.value.round();
       case AugmentEffectType.hpRegenPlayer:
-        p.hp = (p.hp + aug.value.round()).clamp(1, 100);
+        p.hp = (p.hp + aug.value.round()).clamp(1, 125);
         if (p.isHuman) humanTactician.displayHp = p.hp;
+      case AugmentEffectType.bonusArtifact:
+        p.itemBag.add(ItemsData.artifactItems[
+            _rng.nextInt(ItemsData.artifactItems.length)].id);
+        if (aug.id == 's16_runeterra_relic') {
+          p.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
+      case AugmentEffectType.bonusRadiant:
+        p.itemBag.add(ItemsData.radiantItems[
+            _rng.nextInt(ItemsData.radiantItems.length)].id);
+        p.gold += 10;
+      case AugmentEffectType.bonusSupport:
+        p.itemBag.add(ItemsData.supportItems[
+            _rng.nextInt(ItemsData.supportItems.length)].id);
+        if (aug.id == 's6_binary_airdrop') {
+          p.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+          p.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
+      case AugmentEffectType.bonusShadow:
+        p.itemBag.add(ItemsData.shadowItems[
+            _rng.nextInt(ItemsData.shadowItems.length)].id);
+      case AugmentEffectType.bonusEmblem:
+        final em = ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
+        p.itemBag.add(em.id);
+        p.gold += 8;
+      case AugmentEffectType.bonusFryingPan:
+        p.itemBag.add('frying_pan');
+        if (aug.value >= 2) {
+          p.itemBag.add('spatula');
+        } else {
+          p.gold += 8;
+        }
+      case AugmentEffectType.bonusDuplicator:
+        for (int i = 0; i < aug.value.round(); i++) { p.itemBag.add('duplicator'); }
+        p.gold += 16;
+      case AugmentEffectType.bonusPowerSnax:
+        p.powerSnaxCount += aug.value.round();
+        if (aug.value >= 2) p.gold += 12;
+      case AugmentEffectType.bonusSeasonalItem:
+        final grp = aug.seasonalGroup ?? set.features.seasonalItemGroup;
+        final pool = grp != null
+            ? ItemsData.seasonalItemsFor(grp)
+            : ItemsData.artifactItems;
+        if (pool.isNotEmpty) {
+          p.itemBag.add(pool[_rng.nextInt(pool.length)].id);
+        }
+        if (aug.value >= 2) {
+          p.itemBag.add('duplicator');
+        } else {
+          p.gold += 8;
+        }
+      case AugmentEffectType.prismaticQuest:
+        p.prismaticQuestProgress += 1;
+        if (aug.id == 's19_quest_heartsteel') {
+          p.gold += 25;
+          p.itemBag.add(ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)].id);
+        } else if (aug.id == 's19_quest_ionicspark') {
+          p.itemBag.add(ItemsData.radiantItems[
+              _rng.nextInt(ItemsData.radiantItems.length)].id);
+        } else {
+          p.itemBag.add(ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)].id);
+        }
+      case AugmentEffectType.hackedDual:
+        p.gold += aug.value.round();
+      case AugmentEffectType.heroBuff:
+        if (p.boardUnits.isNotEmpty) {
+          final top = p.boardUnits.reduce((a, b) =>
+              (set.getChampion(a.championId)?.cost ?? 1) >=
+                      (set.getChampion(b.championId)?.cost ?? 1)
+                  ? a
+                  : b);
+          top.heroAugmentActive = true;
+        }
       case AugmentEffectType.combatStats:
         break;
     }
+  }
+
+  void _openArmory({required String title, required List<String> poolIds}) {
+    final shuffled = List<String>.from(poolIds)..shuffle(_rng);
+    match.armoryTitle = title;
+    match.armoryItemOptions = shuffled.take(4).toList();
+    match.phase = MatchPhase.armorySelect;
+  }
+
+  void pickArmoryItem(String itemId) {
+    if (match.phase != MatchPhase.armorySelect) return;
+    human.itemBag.add(itemId);
+    for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
+      if (match.armoryItemOptions.isNotEmpty) {
+        b.itemBag.add(match.armoryItemOptions[
+            _rng.nextInt(match.armoryItemOptions.length)]);
+      }
+    }
+    final name = ItemsData.displayNameFor(itemId, set);
+    match.armoryItemOptions.clear();
+    match.armoryTitle = null;
+    match.phase = MatchPhase.planning;
+    unawaited(StorageService.saveMatch(match));
+    showToast('Đã nhận $name từ Kho Vũ Khí!');
+  }
+
+  void _triggerEncounter(EncounterDef enc) {
+    match.activeEncounterIds.add(enc.id);
+    match.pendingEncounterId = enc.id;
+    match.phase = MatchPhase.encounterEvent;
+    for (final p in match.alivePlayers) {
+      switch (enc.effectType) {
+        case 'gold':
+          p.gold += enc.value;
+        case 'xp':
+          ShopManager.addXp(p, enc.value);
+        case 'rerolls':
+          p.freeRerolls += enc.value;
+        case 'item':
+          for (int i = 0; i < enc.value; i++) {
+            p.itemBag.add(ItemsData.standardComponentIds[
+                _rng.nextInt(ItemsData.standardComponentIds.length)]);
+          }
+        case 'hp':
+        case 'heal':
+          p.hp = (p.hp + enc.value).clamp(1, 125);
+          if (p.isHuman) humanTactician.displayHp = p.hp;
+        case 'dupe':
+          for (int i = 0; i < enc.value; i++) { p.itemBag.add('duplicator'); }
+          p.itemBag.add('remover');
+        case 'spatula':
+          p.itemBag.add('spatula');
+          p.itemBag.add('reforger');
+        case 'pan':
+          p.itemBag.add('frying_pan');
+          p.itemBag.add('spatula');
+        case 'crown':
+          p.itemBag.add('tacticians_crown');
+        case 'support':
+          p.itemBag.add(ItemsData.supportItems[
+              _rng.nextInt(ItemsData.supportItems.length)].id);
+        case 'seasonal':
+          final grp = set.features.seasonalItemGroup ?? 'exotech';
+          final pool = ItemsData.seasonalItemsFor(grp);
+          if (pool.isNotEmpty) {
+            p.itemBag.add(pool[_rng.nextInt(pool.length)].id);
+          }
+        case 'powerSnax':
+          p.powerSnaxCount += enc.value;
+          p.gold += 6;
+        case 'prismaticAll':
+          match.prismaticTourActive = true;
+          p.gold += 10;
+        default:
+          break;
+      }
+    }
+  }
+
+  void dismissEncounter() {
+    if (match.phase != MatchPhase.encounterEvent) return;
+    final enc = EncountersData.encounterById(match.pendingEncounterId);
+    match.pendingEncounterId = null;
+    if (enc != null && enc.effectType == 'artifact') {
+      _openArmory(
+        title: 'LÒ RÈN ORNN (${enc.championName})',
+        poolIds: ItemsData.artifactItems.map((i) => i.id).toList(),
+      );
+      notifyListeners();
+      return;
+    }
+    if (enc != null && enc.effectType == 'radiant') {
+      _openArmory(
+        title: 'KHO ÁNH SÁNG (${enc.championName})',
+        poolIds: ItemsData.radiantItems.map((i) => i.id).toList(),
+      );
+      notifyListeners();
+      return;
+    }
+    if (match.stage == 1 && match.round == 1 && set.features.hasCarousel) {
+      _openCarousel();
+    } else {
+      match.phase = MatchPhase.planning;
+    }
+    unawaited(StorageService.saveMatch(match));
+    notifyListeners();
+  }
+
+  // --- Set 12 Charms & Set 18 Forest Wisps ---
+  bool buyShopCharm() {
+    final cid = human.offeredShopCharmId;
+    if (cid == null || human.charmBoughtThisRound) return false;
+    final charm = CharmsWispsData.byId(cid);
+    if (charm == null) return false;
+    if (human.gold < charm.cost) {
+      showToast('Cần ${charm.cost} Vàng để mua ${charm.name}!');
+      return false;
+    }
+    human.gold -= charm.cost;
+    human.charmBoughtThisRound = true;
+    human.offeredShopCharmId = null;
+    switch (charm.effectType) {
+      case 'buff':
+        if (charm.isWisp) {
+          human.activeWispId = charm.id;
+        } else {
+          human.activeCharmId = charm.id;
+        }
+      case 'gold':
+        human.gold += charm.value;
+      case 'xp':
+        ShopManager.addXp(human, charm.value);
+      case 'rerolls':
+        human.freeRerolls += charm.value;
+      case 'heal':
+        human.hp = (human.hp + charm.value).clamp(1, 125);
+        humanTactician.displayHp = human.hp;
+      case 'item':
+        human.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+      case 'dupe':
+        human.itemBag.add('duplicator');
+      case 'pan':
+        human.itemBag.add('frying_pan');
+      case 'artifact':
+        human.itemBag.add(ItemsData.artifactItems[
+            _rng.nextInt(ItemsData.artifactItems.length)].id);
+    }
+    showToast('Đã kích hoạt ${charm.name}!');
+    notifyListeners();
+    return true;
+  }
+
+  // --- Set 13 Anomaly (4-6) ---
+  void _openAnomalySelect() {
+    final pool = List.of(AnomaliesPowerUpsData.anomalies)..shuffle(_rng);
+    match.pendingAnomalyOptions = pool.take(3).map((a) => a.id).toList();
+    if (human.boardUnits.isNotEmpty) {
+      final top = human.boardUnits.reduce((a, b) =>
+          (set.getChampion(a.championId)?.cost ?? 1) >=
+                  (set.getChampion(b.championId)?.cost ?? 1)
+              ? a
+              : b);
+      match.pendingAnomalyTargetUnitId = top.id;
+    }
+    match.phase = MatchPhase.anomalySelect;
+  }
+
+  void selectAnomalyTarget(String unitId) {
+    match.pendingAnomalyTargetUnitId = unitId;
+    notifyListeners();
+  }
+
+  void rerollAnomaly() {
+    if (match.phase != MatchPhase.anomalySelect) return;
+    if (human.gold < 1) {
+      showToast('Cần 1 Vàng để xoay Dị Thường!');
+      return;
+    }
+    human.gold -= 1;
+    final pool = List.of(AnomaliesPowerUpsData.anomalies)..shuffle(_rng);
+    match.pendingAnomalyOptions = pool.take(3).map((a) => a.id).toList();
+    notifyListeners();
+  }
+
+  void pickAnomaly(String anomalyId) {
+    if (match.phase != MatchPhase.anomalySelect) return;
+    final target = (match.pendingAnomalyTargetUnitId != null
+            ? human.findUnitById(match.pendingAnomalyTargetUnitId!)
+            : null) ??
+        (human.boardUnits.isNotEmpty ? human.boardUnits.first : null);
+    if (target != null) {
+      target.anomalyId = anomalyId;
+    }
+    for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
+      BotAI.pickBotAnomaly(b, set, _rng);
+    }
+    final def = AnomaliesPowerUpsData.anomalyById(anomalyId);
+    match.pendingAnomalyOptions.clear();
+    match.pendingAnomalyTargetUnitId = null;
+    match.phase = MatchPhase.planning;
+    unawaited(StorageService.saveMatch(match));
+    showToast('Dị Thường: ${def?.name ?? anomalyId}!');
+  }
+
+  // --- Set 15 Power Snax / Power Ups ---
+  void openPowerSnaxFor(UnitInstance unit) {
+    if (!set.features.hasPowerUps || human.powerSnaxCount <= 0) {
+      showToast('Không có Bánh Power Snax!');
+      return;
+    }
+    final pool = List.of(AnomaliesPowerUpsData.powerUps)..shuffle(_rng);
+    match.pendingPowerUpUnitId = unit.id;
+    match.pendingPowerUpOptions = pool.take(3).map((p) => p.id).toList();
+    match.phase = MatchPhase.powerUpSelect;
+    notifyListeners();
+  }
+
+  void pickPowerUp(String powerUpId) {
+    if (match.phase != MatchPhase.powerUpSelect) return;
+    final target = match.pendingPowerUpUnitId != null
+        ? human.findUnitById(match.pendingPowerUpUnitId!)
+        : null;
+    if (target != null && human.powerSnaxCount > 0) {
+      target.powerUpId = powerUpId;
+      human.powerSnaxCount--;
+    }
+    final def = AnomaliesPowerUpsData.powerUpById(powerUpId);
+    match.pendingPowerUpOptions.clear();
+    match.pendingPowerUpUnitId = null;
+    match.phase = MatchPhase.planning;
+    unawaited(StorageService.saveMatch(match));
+    showToast('Thức Tỉnh: ${def?.name ?? powerUpId}!');
+  }
+
+  void removePowerUp(UnitInstance unit) {
+    if (unit.powerUpId == null || human.powerRemoverCount <= 0) return;
+    unit.powerUpId = null;
+    human.powerRemoverCount--;
+    human.powerSnaxCount++;
+    showToast('Đã tháo Thức Tỉnh (+1 Power Snax)!');
+  }
+
+  // --- Set 14 Hack Choice (Hacked Egg) ---
+  void _openHackEggChoice() {
+    match.pendingHackOptions = [
+      {'tier': 1, 'rounds': 3, 'label': 'Trứng Nhanh (3 vòng)', 'desc': 'Nở +12 Vàng & 1 Mảnh trang bị.'},
+      {'tier': 2, 'rounds': 5, 'label': 'Trứng Vừa (5 vòng)', 'desc': 'Nở +1 Đồ Ánh Sáng & +10 Vàng.'},
+      {'tier': 3, 'rounds': 7, 'label': 'Trứng Khủng (7 vòng)', 'desc': 'Nở +1 Vương Miện (+1 ô) & 2 Đồ Lớn!'},
+    ];
+    match.phase = MatchPhase.hackChoice;
+  }
+
+  void pickHackChoice(int index) {
+    if (match.phase != MatchPhase.hackChoice) return;
+    if (index < 0 || index >= match.pendingHackOptions.length) return;
+    final opt = match.pendingHackOptions[index];
+    human.hackEggTier = (opt['tier'] as num).toInt();
+    human.hackEggRoundsLeft = (opt['rounds'] as num).toInt();
+    match.pendingHackOptions.clear();
+    match.phase = MatchPhase.planning;
+    showToast('Đã ấp ${opt['label']}!');
+  }
+
+  // --- Set 17 Realm of the Gods (replaces Carousel!) ---
+  void _openGodOfferingSelect() {
+    match.pendingGodOfferings.clear();
+    for (final gid in match.pairedGodIds) {
+      final g = AnomaliesPowerUpsData.godById(gid);
+      if (g == null) continue;
+      final rewardLabel = switch (gid) {
+        'god_ahri' => '+8 Vàng',
+        'god_asol' => '+10 XP',
+        'god_ekko' => '+3 Roll miễn phí',
+        'god_evelynn' => '+1 Mảnh trang bị',
+        'god_kayle' => '+1 Mảnh & +4g',
+        'god_soraka' => 'Hồi +10 HP',
+        'god_thresh' => '+1 Gỡ Đồ & +6g',
+        'god_varus' => '+1 Kiếm B.F',
+        _ => '+6 Vàng & +4 XP',
+      };
+      match.pendingGodOfferings.add({
+        'godId': gid,
+        'name': g.name,
+        'domain': g.domain,
+        'rewardLabel': rewardLabel,
+        'colorValue': g.colorValue,
+      });
+    }
+    match.phase = MatchPhase.godOfferingSelect;
+  }
+
+  void pickGodOffering(String godId) {
+    if (match.phase != MatchPhase.godOfferingSelect) return;
+    human.godVotes[godId] = (human.godVotes[godId] ?? 0) + 1;
+    switch (godId) {
+      case 'god_ahri':
+        human.gold += 8;
+      case 'god_asol':
+        ShopManager.addXp(human, 10);
+      case 'god_ekko':
+        human.freeRerolls += 3;
+      case 'god_evelynn':
+        human.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+      case 'god_kayle':
+        human.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        human.gold += 4;
+      case 'god_soraka':
+        human.hp = (human.hp + 10).clamp(1, 125);
+        humanTactician.displayHp = human.hp;
+      case 'god_thresh':
+        human.itemBag.add('remover');
+        human.gold += 6;
+      case 'god_varus':
+        human.itemBag.add('sword');
+      default:
+        human.gold += 6;
+        ShopManager.addXp(human, 4);
+    }
+
+    for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
+      BotAI.pickBotGodOffering(b, match.pairedGodIds, _rng);
+    }
+
+    // Grant 4-7 God Boon on Stage 4-4!
+    if (match.stage == 4 && human.activeGodBoonId == null) {
+      String winnerGod = godId;
+      int maxVotes = -1;
+      human.godVotes.forEach((k, v) {
+        if (v > maxVotes) {
+          maxVotes = v;
+          winnerGod = k;
+        }
+      });
+      human.activeGodBoonId = winnerGod;
+      final g = AnomaliesPowerUpsData.godById(winnerGod);
+      if (g != null) {
+        human.gold += g.boonGold;
+        if (winnerGod == 'god_ahri') human.bonusInterestCap += 1;
+        if (winnerGod == 'god_asol') ShopManager.addXp(human, 28);
+        if (winnerGod == 'god_ekko') human.freeRerolls += 4;
+        if (winnerGod == 'god_kayle') {
+          human.itemBag.add(ItemsData.radiantItems[
+              _rng.nextInt(ItemsData.radiantItems.length)].id);
+        }
+        if (winnerGod == 'god_soraka') {
+          human.hp = (human.hp + 22).clamp(1, 125);
+          humanTactician.displayHp = human.hp;
+        }
+        if (winnerGod == 'god_thresh') human.itemBag.add('duplicator');
+        showToast('THẦN ÂN ${g.name.toUpperCase()}: ${g.boonName}!');
+      }
+    } else {
+      final g = AnomaliesPowerUpsData.godById(godId);
+      showToast('Đã chọn lễ vật ${g?.name ?? godId}!');
+    }
+
+    match.pendingGodOfferings.clear();
+    if (match.stage == 1 && match.round == 1) {
+      match.round = 2;
+      for (final p in match.alivePlayers) {
+        p.gold += 2;
+        p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng, currentStage: 1);
+      }
+      for (final bot in match.players.where((p) => !p.isHuman && p.alive)) {
+        BotAI.runPlanningTurn(match, bot, set, _rng);
+      }
+      _assignRoundOpponent();
+    } else if (match.round == 4) {
+      match.round++;
+    }
+    match.phase = MatchPhase.planning;
+    unawaited(StorageService.saveMatch(match));
+    notifyListeners();
+  }
+
+  // --- Sets 16 & 19: Unlockable Champions ---
+  String? checkUnlocks(PlayerState p) {
+    if (!set.features.hasUnlocks) return null;
+    final syn = SynergyCalculator.calculate(p.boardUnits, set);
+    final activeTraitCount = syn.traits.where((t) => t.isActive).length;
+    final equippedItemsCount =
+        p.units.fold<int>(0, (sum, u) => sum + u.itemIds.length);
+    String? newlyUnlocked;
+    for (final c in set.champions) {
+      if (!c.isUnlockable || p.unlockedChampionIds.contains(c.id)) continue;
+      bool met = false;
+      switch (c.unlockKey) {
+        case 'level':
+          met = p.level >= c.unlockTarget;
+        case 'rerolls':
+          met = p.totalRerolls >= c.unlockTarget;
+        case 'goldSpent':
+          met = p.totalGoldSpent >= c.unlockTarget;
+        case 'traits':
+          met = activeTraitCount >= c.unlockTarget;
+        case 'stage':
+          met = match.stage >= c.unlockTarget;
+        case 'items':
+          met = equippedItemsCount >= c.unlockTarget;
+        default:
+          met = match.stage >= (c.cost >= 7 ? 5 : (c.cost >= 5 ? 4 : 3));
+      }
+      if (met) {
+        p.unlockedChampionIds.add(c.id);
+        newlyUnlocked ??= c.id;
+        if (p.isHuman) {
+          showToast('🔓 ĐÃ MỞ KHÓA ${c.name.toUpperCase()} (${c.cost}g)!');
+        }
+      }
+    }
+    return newlyUnlocked;
   }
 
   void _openTreasureDragon() {
@@ -1019,6 +1695,8 @@ class GameController extends ChangeNotifier {
         pveRound: match.round,
         stage: match.stage,
         spotlightHexes: match.spotlightHexes,
+        activeGalaxyId: match.activeGalaxyId,
+        elementalHexType: match.elementalHexType,
       );
     } else {
       final opponent = _getCurrentOpponent();
@@ -1028,6 +1706,8 @@ class GameController extends ChangeNotifier {
         enemyPlayer: opponent,
         stage: match.stage,
         spotlightHexes: match.spotlightHexes,
+        activeGalaxyId: match.activeGalaxyId,
+        elementalHexType: match.elementalHexType,
       );
     }
     notifyListeners();
@@ -1468,17 +2148,83 @@ class GameController extends ChangeNotifier {
     }
     final enteredNewStage = match.stage > prevStage;
 
-    // Income, Portals, passive XP (+2 per round), free rerolls, shop refresh
+    // Income, Portals, Galaxies, passive XP (+2 per round), free rerolls, Charms/Wisps reset, shop refresh
     for (final p in match.alivePlayers) {
       final baseIncome = match.stage == 1 ? match.round : 5;
-      final portalGold = match.activePortalId == 'gold_portal' ? 3 : 0;
-      p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold;
-      ShopManager.addXp(p, match.activePortalId == 'xp_portal' ? 4 : 2);
+      final portalGold = (match.activePortalId == 'gold_portal' ? 3 : 0) +
+          (match.activePortalId == 's10_multi_talent' ? 2 : 0) +
+          (match.activeGalaxyId == 'big_bang' ? 2 : 0);
+      final winGold = (match.activePortalId == 'reg_noxus' && p.lastRoundResult == 'W') ? 2 : 0;
+      p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold + winGold;
+
+      final xpGain = (match.activePortalId == 'xp_portal' ||
+              match.activePortalId == 's10_multi_talent' ||
+              match.activeGalaxyId == 'big_bang')
+          ? 4
+          : (match.activePortalId == 'reg_void' ? 3 : 2);
+      ShopManager.addXp(p, xpGain);
 
       if (enteredNewStage && match.activePortalId == 'item_portal') {
         p.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
       }
+      if (enteredNewStage && match.activePortalId == 'reg_shadow') {
+        p.itemBag.add('duplicator');
+      }
+      if (match.activePortalId == 'reg_bandle' && p.level >= 6 && p.bonusMaxUnits == 0) {
+        p.bonusMaxUnits += 1;
+      }
+      if (match.activePortalId == 'reg_shurima' &&
+          ((match.stage == 2 && match.round == 1) || (match.stage == 4 && match.round == 1))) {
+        p.gold += 12;
+        p.itemBag.add('reforger');
+      }
+      if (match.activeGalaxyId == 'trade_sector' || match.activePortalId == 'reg_ionia') {
+        p.freeRerolls += 1;
+      }
+      if (match.activeGalaxyId == 'superdense' && match.stage == 3 && match.round == 1) {
+        p.bonusMaxUnits += 1;
+      }
+      // S15 Power Snax grants at Stage 3-1 and 4-1!
+      if (set.features.hasPowerUps && enteredNewStage && (match.stage == 3 || match.stage == 4)) {
+        p.powerSnaxCount += 1;
+      }
+      // S5 Divine Blessing auto-triggers once when HP <= 40!
+      if (set.mechanic == SetMechanic.reckoning && !p.divineBlessingClaimed && p.hp <= 40) {
+        p.divineBlessingClaimed = true;
+        p.gold += 12;
+        p.itemBag.add('duplicator');
+        p.itemBag.add(ItemsData.radiantItems[_rng.nextInt(ItemsData.radiantItems.length)].id);
+        if (p.isHuman) {
+          showToast('✨ PHÚC LÀNH THẦN THÁNH (<40 HP): +12g, Nhân Bản & Đồ Ánh Sáng!');
+        }
+      }
+      // S14 Hacked Egg countdown!
+      if (p.hackEggRoundsLeft > 0) {
+        p.hackEggRoundsLeft--;
+        if (p.hackEggRoundsLeft == 0) {
+          if (p.hackEggTier == 1) {
+            p.gold += 12;
+            p.itemBag.add(ItemsData.standardComponentIds[
+                _rng.nextInt(ItemsData.standardComponentIds.length)]);
+          } else if (p.hackEggTier == 2) {
+            p.gold += 10;
+            p.itemBag.add(ItemsData.radiantItems[
+                _rng.nextInt(ItemsData.radiantItems.length)].id);
+          } else {
+            p.itemBag.add('tacticians_crown');
+            final c = List.of(ItemsData.combinedItems)..shuffle(_rng);
+            p.itemBag.addAll([c[0].id, c[1].id]);
+          }
+          p.hackEggTier = 0;
+          if (p.isHuman) showToast('🥚 TRỨNG HACK ĐÃ NỞ KHO BÁU KHỦNG!');
+        }
+      }
+
+      // Reset S12 Charm / S18 Wisp for the new round
+      p.charmBoughtThisRound = false;
+      p.activeCharmId = null;
+      p.activeWispId = null;
 
       for (final aid in p.augmentIds) {
         final a = AugmentsData.byId(aid);
@@ -1487,8 +2233,19 @@ class GameController extends ChangeNotifier {
         }
       }
 
+      final unlockedNow = checkUnlocks(p);
       if (!p.shopLocked) {
-        p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng);
+        p.shop = ShopManager.rollShop(
+          p,
+          set,
+          match.poolCounts,
+          _rng,
+          hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
+          hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
+              _rng.nextDouble() < 0.30,
+          currentStage: match.stage,
+          guaranteedUnlockChampId: unlockedNow,
+        );
       } else {
         p.shopLocked = false;
       }
@@ -1502,9 +2259,13 @@ class GameController extends ChangeNotifier {
     _syncEnemyTactician();
     planningTimer = 30.0;
 
-    // ALL 5 SEASONS get interactive Carousel at X-4!
+    // Trigger seasonal round phases historically accurately!
     if (match.isCarouselRound) {
-      _openCarousel();
+      if (set.features.hasGodsRealm) {
+        _openGodOfferingSelect();
+      } else {
+        _openCarousel();
+      }
     } else if (_isSet4LanternRound) {
       human.gold += 5;
       human.itemBag.add('duplicator');
@@ -1516,21 +2277,113 @@ class GameController extends ChangeNotifier {
       }
       match.phase = MatchPhase.planning;
       showToast('LỒNG ĐÈN MAY MẮN! +5g, +1 Nhân Bản, Gỡ Đồ & Búa Rèn!');
-    } else if (_isSet6AugmentRound) {
-      final tier = (match.stage == 2 && match.activePortalId == 'prismatic_portal')
+    } else if (_isAugmentRound) {
+      final allPrismatic = match.prismaticTourActive;
+      final tier = allPrismatic
           ? AugmentTier.prismatic
-          : match.stage == 2
-              ? AugmentTier.silver
-              : match.stage == 3
-                  ? AugmentTier.gold
-                  : AugmentTier.prismatic;
-      final pool = List<AugmentDefinition>.from(AugmentsData.byTier(tier))
-        ..shuffle(_rng);
-      match.offeredAugmentIds = pool.take(3).map((a) => a.id).toList();
+          : (match.stage == 2 && match.activePortalId == 'prismatic_portal')
+              ? AugmentTier.prismatic
+              : match.stage == 2
+                  ? AugmentTier.silver
+                  : match.stage == 3
+                      ? AugmentTier.gold
+                      : AugmentTier.prismatic;
+      final pool = List<AugmentDefinition>.from(
+        AugmentsData.forSeasonTier(
+          set.seasonNumber,
+          tier,
+          legendId: human.selectedLegendId,
+        ),
+      )..shuffle(_rng);
+      final picks = <String>[];
+      // S9 Legend guarantee in slot 0!
+      if (human.selectedLegendId != null) {
+        final legPool = AugmentsData.legendAugmentsFor(human.selectedLegendId!, tier);
+        if (legPool.isNotEmpty) picks.add(legPool.first.id);
+      }
+      for (final a in pool) {
+        if (picks.length >= 3) break;
+        if (!picks.contains(a.id)) picks.add(a.id);
+      }
+      match.offeredAugmentIds = picks;
       match.augmentRerollUsed = false;
       match.phase = MatchPhase.augmentSelect;
+    } else if (_isArmoryRound) {
+      if (set.features.hasShadowArmory && match.stage <= 3) {
+        _openArmory(
+          title: 'KHO VŨ KHÍ HẮC ÁM (MÙA 5)',
+          poolIds: ItemsData.shadowItems.map((i) => i.id).toList(),
+        );
+      } else if (set.features.hasRadiantArmory) {
+        _openArmory(
+          title: 'KHO VŨ KHÍ ÁNH SÁNG',
+          poolIds: ItemsData.radiantItems.map((i) => i.id).toList(),
+        );
+      } else {
+        _openArmory(
+          title: 'LÒ RÈN TẠO TÁC ORNN',
+          poolIds: ItemsData.artifactItems.map((i) => i.id).toList(),
+        );
+      }
     } else if (_isSet7TreasureRound) {
       _openTreasureDragon();
+    } else if (set.features.hasAnomaly && match.stage == 4 && match.round == 6) {
+      _openAnomalySelect();
+    } else if (set.features.hasHacks &&
+        ((match.stage == 2 && match.round == 5) ||
+            (match.stage == 3 && match.round == 5) ||
+            (match.stage == 4 && match.round == 1))) {
+      if (match.stage == 4 && match.round == 1 && !match.activeHackIds.contains('hack_egg')) {
+        match.activeHackIds.add('hack_egg');
+        _openHackEggChoice();
+      } else {
+        final available = AnomaliesPowerUpsData.hacks
+            .where((h) => h.id != 'hack_egg' && !match.activeHackIds.contains(h.id))
+            .toList()
+          ..shuffle(_rng);
+        if (available.isNotEmpty) {
+          final h = available.first;
+          match.activeHackIds.add(h.id);
+          if (h.id == 'hack_gold_rain') {
+            for (final pl in match.alivePlayers) {
+              pl.gold += 10;
+            }
+          } else if (h.id == 'hack_free_rolls') {
+            for (final pl in match.alivePlayers) {
+              pl.freeRerolls += 4;
+            }
+          } else if (h.id == 'hack_hp_orb') {
+            for (final pl in match.alivePlayers) {
+              pl.hp = (pl.hp + 14).clamp(1, 125);
+            }
+            humanTactician.displayHp = human.hp;
+          } else if (h.id == 'hack_xp_surge') {
+            for (final pl in match.alivePlayers) {
+              ShopManager.addXp(pl, 16);
+            }
+          } else if (h.id == 'hack_exotech') {
+            final exo = ItemsData.seasonalItemsFor('exotech');
+            for (final pl in match.alivePlayers) {
+              if (exo.isNotEmpty) pl.itemBag.add(exo[_rng.nextInt(exo.length)].id);
+            }
+          }
+          showToast('💻 BIẾN CỐ HACK: ${h.name}!');
+        }
+        match.phase = MatchPhase.planning;
+      }
+    } else if (set.mechanic == SetMechanic.encounters &&
+        ((match.stage == 2 && match.round == 3) ||
+            (match.stage == 3 && match.round == 3) ||
+            (match.stage == 4 && match.round == 5))) {
+      final pool = EncountersData.encounters
+          .where((e) => e.seasonNumber == null && !match.activeEncounterIds.contains(e.id))
+          .toList()
+        ..shuffle(_rng);
+      if (pool.isNotEmpty) {
+        _triggerEncounter(pool.first);
+      } else {
+        match.phase = MatchPhase.planning;
+      }
     } else if (set.mechanic == SetMechanic.headliner &&
         human.heartsteelRounds >= 4 &&
         human.heartsteelHearts > 0) {

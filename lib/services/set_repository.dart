@@ -8,10 +8,24 @@ class SetRepository {
 
   static const List<String> bundledSetAssets = [
     'assets/sets/set_01_classic.json',
+    'assets/sets/set_02_elements.json',
+    'assets/sets/set_03_galaxies.json',
     'assets/sets/set_04_fates.json',
+    'assets/sets/set_05_reckoning.json',
     'assets/sets/set_06_hextech.json',
     'assets/sets/set_07_dragons.json',
+    'assets/sets/set_08_monsters.json',
+    'assets/sets/set_09_runeterra.json',
     'assets/sets/set_10_remix.json',
+    'assets/sets/set_11_inkborn.json',
+    'assets/sets/set_12_magic.json',
+    'assets/sets/set_13_arcane.json',
+    'assets/sets/set_14_cyber.json',
+    'assets/sets/set_15_coliseum.json',
+    'assets/sets/set_16_lore.json',
+    'assets/sets/set_17_spacegods.json',
+    'assets/sets/set_18_wilds.json',
+    'assets/sets/set_19_prismatic.json',
   ];
 
   static Future<List<SetDefinition>> loadAllSets({AssetBundle? bundle}) async {
