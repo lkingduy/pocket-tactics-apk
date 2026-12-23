@@ -1,11 +1,20 @@
-# Pocket Tactics v3.3 (Chuẩn TFT Mobile • 16-bit Pixel Art)
+# Pocket Tactics v3.4 (Chuẩn TFT Mobile • 16-bit Pixel Art)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile) 100%** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v3.3.0)
-Tải trực tiếp file [`releases/pocket-tactics-v3.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.3.0.apk) (phiên bản `v3.3.0`).
+## Tải file APK mới nhất (v3.4.0)
+Tải trực tiếp file [`releases/pocket-tactics-v3.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.4.0.apk) (phiên bản `v3.4.0`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v3.4 (Item tiêu hao chuẩn TFT, Sprite bàn cờ 291 tướng, Kéo-thả mượt & Tháo đồ miễn phí)
+- **Búa Rèn, Máy Nhân Bản Tướng, Nam Châm Ma Thuật thành item thực thụ trong Kệ Đồ**: có icon pixel 32×32 TFT, viền màu phân biệt, kéo thả trực tiếp lên tướng trên bàn cờ/hàng chờ kèm tooltip preview (`→ Nhân bản ...!`, `→ Rèn lại N đồ`, `→ Gỡ N đồ`).
+- **Đồng bộ hình ảnh 291/291 tướng trên bàn cờ & Carousel giống trên Card**: sinh token tròn pixel 96×96 (`assets/sprites/tft_<id>.png`) từ đúng ảnh chân dung gốc, viền kim loại bevel màu theo bậc tiền (1g–5g).
+- **Kéo-thả tướng ra/vào bàn cờ chuẩn TFT & Click xem thông tin**: chạm/click vào tướng mở ngay bảng thông tin chi tiết; kéo-thả mượt **Bàn Cờ ↔ Hàng Chờ ↔ Vùng Bán** với bóng tướng nổi không bị cắt mép.
+- **Tháo đồ miễn phí & Ghép đồ nhanh trong Kệ Đồ**: chạm vào từng trang bị trong bảng thông tin tướng để tháo miễn phí (hoặc bấm **Tháo hết đồ**); kéo 2 mảnh đồ thả lên nhau ngay trong Kệ Đồ để ghép nhanh kèm banner preview công thức.
+- **Hiển thị rõ tên Tộc/Hệ ngoài bàn cờ**: mở rộng `TraitRail` lên `118px` hiển thị trực tiếp Icon + Tên Tộc/Hệ + các mốc kích hoạt + số lượng tướng.
+- **Ghi rõ Tộc/Hệ khi ghép Xẻng Vàng**: bổ sung đầy đủ cả 8 Ấn cho cả 5 mùa và hiển thị rõ tên Ấn, mô tả tộc/hệ + `TraitIcon` trong Bảng ghép đồ.
+- **Hoạt ảnh Linh Thú bắn sát thương PvP**: Linh Thú thắng lao người, tụ năng lượng và bắn tia sao chổi cong nhiều lớp sang Linh Thú đối phương; Linh Thú trúng đòn giật lùi, chớp đỏ, trừ máu theo nhịp và nảy số `-dmg`.
 
 ## Điểm mới ở bản v3.3 (Icon trang bị TFT 32×32 + Combat/Chiêu thức riêng từng tướng)
 - **50/50 icon trang bị chuẩn TFT dạng pixel 32×32**: tải từ Riot Data Dragon `14.24.1`, lượng tử hóa màu sắc nét và đóng khung bevel pixel (viền vàng cho *Xẻng Vàng*, *Vương Miện Chiến Thuật*, *Ấn Tộc/Hệ*).
