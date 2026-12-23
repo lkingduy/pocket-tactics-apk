@@ -1,11 +1,17 @@
-# Pocket Tactics v4.0 (Full 19 Mùa TFT • Ác Mộng & Huyền Thoại • 16-bit Pixel Art)
+# Pocket Tactics v4.1 (193/193 Tướng 3D Pixel Thật • Full 19 Mùa TFT • 16-bit Pixel Art)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.0.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.0.0.apk) (phiên bản `v4.0.0`, `62.2MB`).
+## Tải file APK mới nhất (v4.1.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.1.0.apk) (phiên bản `v4.1.0`, `58.7 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.1 (193/193 Tướng 3D Pixel Thật & Đủ 193/193 Chân Dung Card)
+- **Đồng bộ 100% hình ảnh tướng trên bàn cờ với card shop (1.169 lượt tướng / 19 mùa)**:
+  - Render **193/193 sprite 3D Pixel thật (`64×64` → `128×128`, nền trong suốt, viền tối 1px, góc nghiêng 3/4 isometric)** trực tiếp từ model 3D Riot / CommunityDragon (`170` tướng LoL + `23` tướng độc quyền TFT), thay thế toàn bộ 133 sprite đổi màu/mẫu cũ (`v3_*`, `v4_*`).
+  - Bổ sung đủ **60 chân dung card còn thiếu** (`37` từ Riot Data Dragon + `23` icon vuông chính thức của TFT) → **193/193 tướng khớp mặt thật**.
+  - **APK gọn nhẹ hơn** (`58.7 MB`), giữ nguyên **60fps** và toàn bộ hiệu ứng đánh, cast chiêu, nháy mất máu, CC, VFX trong game.
 
 ## Điểm mới ở bản v4.0 (19 Mùa TFT • Ác Mộng & Huyền Thoại • Cơ Chế Độc Quyền)
 - **2 chế độ khó mới (công bằng 100%)**: **Ác Mộng (`nightmare`)** & **Huyền Thoại (`legendary`)** — không cộng vàng/XP/chỉ số gian lận; nâng cấp tư duy kinh tế giữ lợi tức 50g, ghép đồ chuẩn BIS theo vai trò, local search tối ưu tộc/hệ + sao, soi bàn khắc chế vị trí góc & ưu tiên dùng cơ chế mùa thông minh.
