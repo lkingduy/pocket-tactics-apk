@@ -161,7 +161,11 @@ class CombatUnit {
   double hopHeight; // visual jump offset while moving
   double walkPhase; // continuous cycle for walk bounce & lean
   double deathProgress; // 0..1 collapse/fade animation when dead
-  double recoilOffsetX; // hit knockback kick
+  double recoilOffsetX; // hit knockback kick X
+  double recoilOffsetY; // hit knockback kick Y
+  Color hitTintColor; // tinted flash based on incoming damage type/crit
+  double walkDustTimer; // footstep dust particle emitter
+  double impactScalePulse; // brief pop scale when hit or critting
   double attackSide; // alternates 1.0 / -1.0 for left-right punches/slashes/daggers
   double attackTargetRow;
   double attackTargetCol;
@@ -320,6 +324,10 @@ class CombatUnit {
     this.walkPhase = 0,
     this.deathProgress = 0,
     this.recoilOffsetX = 0,
+    this.recoilOffsetY = 0,
+    this.hitTintColor = const Color(0xFFFFFFFF),
+    this.walkDustTimer = 0,
+    this.impactScalePulse = 0,
     this.attackSide = 1.0,
     this.castJumpHeight = 0,
     this.spinAngle = 0,
@@ -409,6 +417,8 @@ class Projectile {
   final VfxElement element;
   final double scale;
   final bool returning;
+  final double arcHeight; // parabolic vertical arc in screen pixels
+  double trailTimer;
   double spinPhase;
   final void Function()? onImpact;
   double progress; // 0..1
@@ -427,11 +437,60 @@ class Projectile {
     this.element = VfxElement.hextech,
     this.scale = 1.0,
     this.returning = false,
+    this.arcHeight = 0.0,
+    this.trailTimer = 0.0,
     this.spinPhase = 0.0,
     this.onImpact,
     this.progress = 0,
     this.speed = 6.2,
   });
+}
+
+enum ParticleShape { spark, diamond, ring, flame, shard, smoke, star, plus }
+
+class CombatParticle {
+  double row;
+  double col;
+  double vRow;
+  double vCol;
+  double z; // height above ground in logical px
+  double vz; // vertical velocity in px/s
+  final double gravity;
+  final double drag;
+  final double size;
+  final double endSize;
+  final Color color;
+  final Color? coreColor;
+  double age;
+  final double duration;
+  double rotation;
+  final double vRot;
+  final ParticleShape shape;
+  final bool additive;
+
+  CombatParticle({
+    required this.row,
+    required this.col,
+    required this.vRow,
+    required this.vCol,
+    this.z = 0.0,
+    this.vz = 0.0,
+    this.gravity = 0.0,
+    this.drag = 2.5,
+    required this.size,
+    required this.endSize,
+    required this.color,
+    this.coreColor,
+    this.age = 0.0,
+    required this.duration,
+    this.rotation = 0.0,
+    this.vRot = 0.0,
+    this.shape = ParticleShape.spark,
+    this.additive = true,
+  });
+
+  double get t => (age / duration).clamp(0.0, 1.0);
+  bool get done => age >= duration;
 }
 
 enum VfxType {
@@ -524,6 +583,9 @@ class FloatingText {
   final double col;
   final Color color;
   final bool isBig;
+  final bool isCrit;
+  final bool isHeal;
+  final double driftX;
   double age;
   final double duration;
 
@@ -533,8 +595,11 @@ class FloatingText {
     required this.col,
     required this.color,
     this.isBig = false,
+    this.isCrit = false,
+    this.isHeal = false,
+    this.driftX = 0.0,
     this.age = 0,
-    this.duration = 0.75,
+    this.duration = 0.78,
   });
 
   double get t => (age / duration).clamp(0.0, 1.0);

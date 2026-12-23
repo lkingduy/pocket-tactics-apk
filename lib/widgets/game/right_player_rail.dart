@@ -60,191 +60,235 @@ class RightPlayerRail extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (drawerMode != RightDrawerMode.none) _buildDrawer(context),
+        // Floating large touch buttons placed to the left of the HP strip
+        Align(
+          alignment: Alignment.topCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6, right: 6),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _floatingActionBtn(
+                  key: const Key('btn_item_shelf'),
+                  icon: Icons.backpack_outlined,
+                  label: 'KỆ ĐỒ',
+                  badge: itemCount > 0 ? '$itemCount' : null,
+                  subBadge: legacyConsumables > 0 ? '+$legacyConsumables' : null,
+                  active: drawerMode == RightDrawerMode.items,
+                  color: PixelTheme.gold,
+                  onTap: () => onToggleDrawer(
+                    drawerMode == RightDrawerMode.items
+                        ? RightDrawerMode.none
+                        : RightDrawerMode.items,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _floatingActionBtn(
+                  key: const Key('btn_damage_meter'),
+                  icon: Icons.bar_chart_rounded,
+                  label: 'SÁT THƯƠNG',
+                  active: drawerMode == RightDrawerMode.damage,
+                  color: PixelTheme.cyan,
+                  onTap: () => onToggleDrawer(
+                    drawerMode == RightDrawerMode.damage
+                        ? RightDrawerMode.none
+                        : RightDrawerMode.damage,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Compact Player Avatar HP Strip (gets full vertical height!)
         Container(
           width: 56,
-          padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
           decoration: const BoxDecoration(
             color: Color(0xBF0A0E17),
             border: Border(left: BorderSide(color: PixelTheme.border, width: 0.8)),
           ),
-          child: Column(
-            children: [
-              // Item Bag Toggle Button
-              _toggleBtn(
-                icon: Icons.backpack_outlined,
-                badge: itemCount > 0 ? '$itemCount' : null,
-                subBadge: legacyConsumables > 0 ? '+$legacyConsumables' : null,
-                active: drawerMode == RightDrawerMode.items,
-                color: PixelTheme.gold,
-                tooltip: 'Kệ đồ',
-                onTap: () => onToggleDrawer(
-                  drawerMode == RightDrawerMode.items
-                      ? RightDrawerMode.none
-                      : RightDrawerMode.items,
-                ),
-              ),
-              const SizedBox(height: 3),
-              // Damage Meter Toggle Button
-              _toggleBtn(
-                icon: Icons.bar_chart,
-                active: drawerMode == RightDrawerMode.damage,
-                color: PixelTheme.cyan,
-                tooltip: 'Sát thương',
-                onTap: () => onToggleDrawer(
-                  drawerMode == RightDrawerMode.damage
-                      ? RightDrawerMode.none
-                      : RightDrawerMode.damage,
-                ),
-              ),
-              const SizedBox(height: 4),
-              const Divider(color: PixelTheme.border, height: 1),
-              const SizedBox(height: 3),
-              // Compact Player Avatar HP Strip (authentic TFT right rail!)
-              Expanded(
-                child: ListView.separated(
-                  itemCount: match.rankedPlayers.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 3),
-                  itemBuilder: (_, idx) {
-                    final p = match.rankedPlayers[idx];
-                    final isViewed = viewedPlayer.id == p.id;
-                    final isCurrentOpp =
-                        !match.isPvERound && match.currentOpponentId == p.id;
-                    final hpColor = p.hp > 50
-                        ? PixelTheme.green
-                        : p.hp > 20
-                            ? PixelTheme.gold
-                            : PixelTheme.red;
+          child: ListView.separated(
+            itemCount: match.rankedPlayers.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 3),
+            itemBuilder: (_, idx) {
+              final p = match.rankedPlayers[idx];
+              final isViewed = viewedPlayer.id == p.id;
+              final isCurrentOpp =
+                  !match.isPvERound && match.currentOpponentId == p.id;
+              final hpColor = p.hp > 50
+                  ? PixelTheme.green
+                  : p.hp > 20
+                      ? PixelTheme.gold
+                      : PixelTheme.red;
 
-                    return Tooltip(
-                      message: '${p.name}: ${p.hp} HP',
-                      child: InkWell(
-                        onTap: () => onScout(p.id),
-                        borderRadius: BorderRadius.circular(6),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 2, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: p.lastHpDelta < 0
-                                ? const Color(0x66EF4444)
+              return Tooltip(
+                message: '${p.name}: ${p.hp} HP',
+                child: InkWell(
+                  onTap: () => onScout(p.id),
+                  borderRadius: BorderRadius.circular(6),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 2, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: p.lastHpDelta < 0
+                          ? const Color(0x66EF4444)
+                          : isViewed
+                              ? PixelTheme.cyan.withValues(alpha: 0.22)
+                              : const Color(0xCC131B2A),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(
+                        color: p.isHuman
+                            ? PixelTheme.gold
+                            : isCurrentOpp
+                                ? PixelTheme.red
                                 : isViewed
-                                    ? PixelTheme.cyan.withValues(alpha: 0.22)
-                                    : const Color(0xCC131B2A),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: p.isHuman
-                                  ? PixelTheme.gold
-                                  : isCurrentOpp
-                                      ? PixelTheme.red
-                                      : isViewed
-                                          ? PixelTheme.cyan
-                                          : PixelTheme.border,
-                              width: (p.isHuman || isViewed || isCurrentOpp)
-                                  ? 1.6
-                                  : 0.8,
-                            ),
-                          ),
-                          child: Opacity(
-                            opacity: p.alive ? 1.0 : 0.35,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                PixelTacticianIcon(
-                                  tacticianId: p.tacticianId,
-                                  size: 20,
-                                ),
-                                const SizedBox(width: 2),
-                                Flexible(
-                                  child: Text(
-                                    '${p.hp}',
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      color: hpColor,
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w900,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
+                                    ? PixelTheme.cyan
+                                    : PixelTheme.border,
+                        width: (p.isHuman || isViewed || isCurrentOpp)
+                            ? 1.6
+                            : 0.8,
                       ),
-                    );
-                  },
+                    ),
+                    child: Opacity(
+                      opacity: p.alive ? 1.0 : 0.35,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          PixelTacticianIcon(
+                            tacticianId: p.tacticianId,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 2),
+                          Flexible(
+                            child: Text(
+                              '${p.hp}',
+                              maxLines: 1,
+                              style: TextStyle(
+                                color: hpColor,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ],
     );
   }
 
-  Widget _toggleBtn({
+  Widget _floatingActionBtn({
+    Key? key,
     required IconData icon,
+    required String label,
     String? badge,
     String? subBadge,
     required bool active,
     required Color color,
-    required String tooltip,
     required VoidCallback onTap,
   }) {
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: active ? color.withValues(alpha: 0.24) : PixelTheme.panelLight,
-        borderRadius: BorderRadius.circular(7),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(7),
-          child: Container(
-            height: 32,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(7),
-              border: Border.all(
-                color: active ? color : PixelTheme.border,
-                width: active ? 1.6 : 1.0,
-              ),
+    return Material(
+      key: key,
+      color: active ? color.withValues(alpha: 0.28) : const Color(0xDD111A2B),
+      borderRadius: BorderRadius.circular(10),
+      elevation: active ? 4 : 2,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          width: 68,
+          height: 48,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: active ? color : color.withValues(alpha: 0.55),
+              width: active ? 2.0 : 1.3,
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Icon(icon, size: 17, color: active ? color : PixelTheme.textPrimary),
-                if (badge != null)
-                  Positioned(
-                    top: 1,
-                    right: 3,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      decoration: BoxDecoration(
-                        color: color,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        badge,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 8.5,
-                          fontWeight: FontWeight.w900,
-                        ),
+            boxShadow: active
+                ? [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.35),
+                      blurRadius: 8,
+                    ),
+                  ]
+                : null,
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      icon,
+                      size: 20,
+                      color: active ? color : PixelTheme.textPrimary,
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: active ? color : PixelTheme.textPrimary,
+                        fontSize: 8.6,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.1,
                       ),
                     ),
-                  ),
-                if (subBadge != null)
-                  Positioned(
-                    bottom: 1,
-                    left: 3,
+                  ],
+                ),
+              ),
+              if (badge != null)
+                Positioned(
+                  top: 2,
+                  right: 3,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: BorderRadius.circular(7),
+                    ),
                     child: Text(
-                      subBadge,
+                      badge,
                       style: const TextStyle(
-                        color: PixelTheme.cyan,
-                        fontSize: 7,
+                        color: Colors.black,
+                        fontSize: 9,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                   ),
-              ],
-            ),
+                ),
+              if (subBadge != null)
+                Positioned(
+                  top: 2,
+                  left: 3,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xCC0A0E17),
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(color: PixelTheme.cyan, width: 0.7),
+                    ),
+                    child: Text(
+                      subBadge,
+                      style: const TextStyle(
+                        color: PixelTheme.cyan,
+                        fontSize: 7.2,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -252,13 +296,18 @@ class RightPlayerRail extends StatelessWidget {
   }
 
   Widget _buildDrawer(BuildContext context) {
+    final isDamage = drawerMode == RightDrawerMode.damage;
+    final opponentName = match.isPvERound
+        ? (match.currentPvEName ?? 'Quái PvE')
+        : (match.findPlayer(match.currentOpponentId ?? '')?.name ?? 'Đối phương');
+
     return Container(
-      width: 158,
+      width: isDamage ? 224 : 176,
       padding: const EdgeInsets.all(6),
       decoration: const BoxDecoration(
-        color: Color(0xEE101726),
+        color: Color(0xF0101726),
         border: Border(
-          left: BorderSide(color: PixelTheme.gold, width: 1.4),
+          left: BorderSide(color: PixelTheme.gold, width: 1.5),
         ),
       ),
       child: drawerMode == RightDrawerMode.items
@@ -275,41 +324,211 @@ class RightPlayerRail extends StatelessWidget {
               onItemDragEnd: onItemDragEnd,
               onCombineBagItems: onCombineBagItems,
             )
-          : _buildDamageDrawer(),
+          : _DamageDrawer(
+              damageEntries: damageEntries,
+              opponentName: opponentName,
+              onClose: () => onToggleDrawer(RightDrawerMode.none),
+            ),
     );
   }
+}
 
-  Widget _buildDamageDrawer() {
-    final entries = damageEntries.where((e) => e.team == 0).toList();
-    final maxDmg = entries.fold<double>(
-        1, (m, e) => e.totalDamage > m ? e.totalDamage : m);
+class _DamageDrawer extends StatefulWidget {
+  final List<DamageMeterEntry> damageEntries;
+  final String opponentName;
+  final VoidCallback onClose;
+
+  const _DamageDrawer({
+    required this.damageEntries,
+    required this.opponentName,
+    required this.onClose,
+  });
+
+  @override
+  State<_DamageDrawer> createState() => _DamageDrawerState();
+}
+
+class _DamageDrawerState extends State<_DamageDrawer> {
+  // 'both', 'player', 'enemy'
+  String _teamFilter = 'both';
+  // 'damage', 'blocked', 'healed'
+  String _metric = 'damage';
+
+  double _valueOf(DamageMeterEntry e) => switch (_metric) {
+        'blocked' => e.blocked,
+        'healed' => e.healed,
+        _ => e.totalDamage,
+      };
+
+  Color _starColor(int star) => switch (star) {
+        3 => PixelTheme.gold,
+        2 => const Color(0xFFE2E8F0),
+        _ => const Color(0xFFD97706),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final pEntries = widget.damageEntries.where((e) => e.team == 0).toList()
+      ..sort((a, b) => _valueOf(b).compareTo(_valueOf(a)));
+    final eEntries = widget.damageEntries.where((e) => e.team == 1).toList()
+      ..sort((a, b) => _valueOf(b).compareTo(_valueOf(a)));
+
+    final pTotal = pEntries.fold<double>(0, (s, e) => s + _valueOf(e));
+    final eTotal = eEntries.fold<double>(0, (s, e) => s + _valueOf(e));
+    final sumTotal = (pTotal + eTotal) <= 0 ? 1.0 : (pTotal + eTotal);
+
+    final visible = switch (_teamFilter) {
+      'player' => pEntries,
+      'enemy' => eEntries,
+      _ => [...pEntries, ...eEntries],
+    };
+    final maxVal = visible.fold<double>(1, (m, e) => _valueOf(e) > m ? _valueOf(e) : m);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // Header
         Row(
           children: [
+            const Icon(Icons.bar_chart_rounded, color: PixelTheme.cyan, size: 15),
+            const SizedBox(width: 4),
             const Text(
               'SÁT THƯƠNG',
               style: TextStyle(
                 color: PixelTheme.cyan,
-                fontSize: 11,
+                fontSize: 10.8,
                 fontWeight: FontWeight.w900,
               ),
             ),
             const Spacer(),
             InkWell(
-              onTap: () => onToggleDrawer(RightDrawerMode.none),
+              onTap: widget.onClose,
+              borderRadius: BorderRadius.circular(4),
               child: const Padding(
                 padding: EdgeInsets.all(3),
-                child: Icon(Icons.close, color: Colors.white60, size: 16),
+                child: Icon(Icons.close, color: Colors.white70, size: 16),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 4),
+        // Tug-of-war team total comparison bar
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+          decoration: BoxDecoration(
+            color: PixelTheme.bg,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: PixelTheme.border, width: 0.9),
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Bạn ${pTotal.round()}',
+                    style: const TextStyle(
+                      color: Color(0xFF38BDF8),
+                      fontSize: 9.2,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const Spacer(),
+                  Flexible(
+                    child: Text(
+                      '${eTotal.round()} ${widget.opponentName}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      style: const TextStyle(
+                        color: Color(0xFFF87171),
+                        fontSize: 9.2,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 3),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: SizedBox(
+                  height: 6,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: ((pTotal / sumTotal) * 100).round().clamp(1, 99),
+                        child: Container(color: const Color(0xFF38BDF8)),
+                      ),
+                      Expanded(
+                        flex: ((eTotal / sumTotal) * 100).round().clamp(1, 99),
+                        child: Container(color: const Color(0xFFEF4444)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        // Team Filter tabs
+        Row(
+          children: [
+            _filterChip(
+              key: const Key('dmg_tab_both'),
+              label: 'Cả 2',
+              active: _teamFilter == 'both',
+              color: PixelTheme.gold,
+              onTap: () => setState(() => _teamFilter = 'both'),
+            ),
+            const SizedBox(width: 3),
+            _filterChip(
+              key: const Key('dmg_tab_player'),
+              label: 'Đội mình',
+              active: _teamFilter == 'player',
+              color: PixelTheme.cyan,
+              onTap: () => setState(() => _teamFilter = 'player'),
+            ),
+            const SizedBox(width: 3),
+            _filterChip(
+              key: const Key('dmg_tab_enemy'),
+              label: 'Đối phương',
+              active: _teamFilter == 'enemy',
+              color: PixelTheme.red,
+              onTap: () => setState(() => _teamFilter = 'enemy'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 3),
+        // Metric switcher chips
+        Row(
+          children: [
+            _filterChip(
+              label: 'ST',
+              active: _metric == 'damage',
+              color: const Color(0xFFFB923C),
+              onTap: () => setState(() => _metric = 'damage'),
+            ),
+            const SizedBox(width: 3),
+            _filterChip(
+              label: 'Chặn',
+              active: _metric == 'blocked',
+              color: const Color(0xFF94A3B8),
+              onTap: () => setState(() => _metric = 'blocked'),
+            ),
+            const SizedBox(width: 3),
+            _filterChip(
+              label: 'Hồi',
+              active: _metric == 'healed',
+              color: PixelTheme.green,
+              onTap: () => setState(() => _metric = 'healed'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        // Entry list
         Expanded(
-          child: entries.isEmpty
+          child: visible.isEmpty
               ? const Center(
                   child: Text(
                     'Chưa có dữ liệu\ngiao tranh',
@@ -317,78 +536,234 @@ class RightPlayerRail extends StatelessWidget {
                     style: TextStyle(color: PixelTheme.textMuted, fontSize: 10.5),
                   ),
                 )
-              : ListView.separated(
-                  itemCount: entries.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 4),
-                  itemBuilder: (_, i) {
-                    final e = entries[i];
-                    final pFrac = (e.physDamage / maxDmg).clamp(0.0, 1.0);
-                    final mFrac = (e.magicDamage / maxDmg).clamp(0.0, 1.0);
-                    final tFrac = (e.trueDamage / maxDmg).clamp(0.0, 1.0);
-                    return Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: PixelTheme.bg,
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: PixelTheme.border, width: 0.8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  e.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: PixelTheme.textPrimary,
-                                    fontSize: 9.5,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                '${e.totalDamage.round()}',
-                                style: const TextStyle(
-                                  color: PixelTheme.gold,
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 2.5),
-                          LayoutBuilder(
-                            builder: (_, bc) => SizedBox(
-                              height: 6,
-                              child: Row(
-                                children: [
-                                  if (pFrac > 0)
-                                    Container(
-                                      width: bc.maxWidth * pFrac,
-                                      color: const Color(0xFFFB923C),
-                                    ),
-                                  if (mFrac > 0)
-                                    Container(
-                                      width: bc.maxWidth * mFrac,
-                                      color: const Color(0xFF38BDF8),
-                                    ),
-                                  if (tFrac > 0)
-                                    Container(
-                                      width: bc.maxWidth * tFrac,
-                                      color: Colors.white,
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+              : ListView(
+                  children: [
+                    if (_teamFilter == 'both' || _teamFilter == 'player') ...[
+                      if (_teamFilter == 'both')
+                        _sectionHeader('ĐỘI BẠN', const Color(0xFF38BDF8), pEntries.length),
+                      for (final e in pEntries) ...[
+                        _entryRow(e, maxVal, isEnemy: false),
+                        const SizedBox(height: 3),
+                      ],
+                    ],
+                    if (_teamFilter == 'both' && eEntries.isNotEmpty)
+                      const SizedBox(height: 4),
+                    if (_teamFilter == 'both' || _teamFilter == 'enemy') ...[
+                      if (_teamFilter == 'both')
+                        _sectionHeader(
+                          'ĐỐI PHƯƠNG • ${widget.opponentName}',
+                          const Color(0xFFF87171),
+                          eEntries.length,
+                        ),
+                      for (final e in eEntries) ...[
+                        _entryRow(e, maxVal, isEnemy: true),
+                        const SizedBox(height: 3),
+                      ],
+                    ],
+                  ],
                 ),
+        ),
+        if (_metric == 'damage') ...[
+          const SizedBox(height: 3),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _LegendDot(color: Color(0xFFFB923C), label: 'VL'),
+              SizedBox(width: 7),
+              _LegendDot(color: Color(0xFF38BDF8), label: 'Phép'),
+              SizedBox(width: 7),
+              _LegendDot(color: Colors.white, label: 'Chuẩn'),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _filterChip({
+    Key? key,
+    required String label,
+    required bool active,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: InkWell(
+        key: key,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(5),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: active ? color.withValues(alpha: 0.25) : PixelTheme.bg,
+            borderRadius: BorderRadius.circular(5),
+            border: Border.all(
+              color: active ? color : PixelTheme.border,
+              width: active ? 1.3 : 0.8,
+            ),
+          ),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: active ? color : PixelTheme.textMuted,
+              fontSize: 8.6,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionHeader(String title, Color color, int count) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2, top: 1),
+      child: Row(
+        children: [
+          Container(width: 3, height: 10, color: color),
+          const SizedBox(width: 4),
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: 8.8,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+          Text(
+            '$count',
+            style: TextStyle(
+              color: color.withValues(alpha: 0.8),
+              fontSize: 8.5,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _entryRow(DamageMeterEntry e, double maxVal, {required bool isEnemy}) {
+    final val = _valueOf(e);
+    final accentBorder = isEnemy
+        ? const Color(0x66EF4444)
+        : const Color(0x6638BDF8);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+      decoration: BoxDecoration(
+        color: isEnemy ? const Color(0xFF1A1116) : PixelTheme.bg,
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(color: accentBorder, width: 0.8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Text(
+                '★' * e.starLevel,
+                style: TextStyle(
+                  color: _starColor(e.starLevel),
+                  fontSize: 7.8,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(width: 3),
+              Expanded(
+                child: Text(
+                  e.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: PixelTheme.textPrimary,
+                    fontSize: 9.2,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Text(
+                '${val.round()}',
+                style: TextStyle(
+                  color: isEnemy ? const Color(0xFFFCA5A5) : PixelTheme.gold,
+                  fontSize: 9.2,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          LayoutBuilder(
+            builder: (_, bc) => Container(
+              height: 5.5,
+              color: const Color(0xFF0A0E17),
+              child: _metric == 'damage'
+                  ? Row(
+                      children: [
+                        if (e.physDamage > 0)
+                          Container(
+                            width: bc.maxWidth * (e.physDamage / maxVal).clamp(0.0, 1.0),
+                            color: const Color(0xFFFB923C),
+                          ),
+                        if (e.magicDamage > 0)
+                          Container(
+                            width: bc.maxWidth * (e.magicDamage / maxVal).clamp(0.0, 1.0),
+                            color: const Color(0xFF38BDF8),
+                          ),
+                        if (e.trueDamage > 0)
+                          Container(
+                            width: bc.maxWidth * (e.trueDamage / maxVal).clamp(0.0, 1.0),
+                            color: Colors.white,
+                          ),
+                      ],
+                    )
+                  : Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        width: bc.maxWidth * (val / maxVal).clamp(0.0, 1.0),
+                        color: _metric == 'blocked'
+                            ? const Color(0xFF94A3B8)
+                            : PixelTheme.green,
+                      ),
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegendDot extends StatelessWidget {
+  final Color color;
+  final String label;
+  const _LegendDot({required this.color, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 6,
+          height: 6,
+          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(1.5)),
+        ),
+        const SizedBox(width: 2.5),
+        Text(
+          label,
+          style: const TextStyle(
+            color: PixelTheme.textMuted,
+            fontSize: 8.2,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ],
     );

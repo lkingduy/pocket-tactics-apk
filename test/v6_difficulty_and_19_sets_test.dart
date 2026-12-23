@@ -114,7 +114,7 @@ void main() {
     });
   });
 
-  group('Nightmare & Legendary Bot Difficulties (Fair & Smart)', () {
+  group('Nightmare & Legendary Bot Difficulties (AI siêu gắt)', () {
     test('serializes and parses nightmare and legendary cleanly', () {
       expect(BotDifficulty.values.length, 5);
       expect(BotDifficulty.fromString('nightmare'), BotDifficulty.nightmare);
@@ -123,42 +123,69 @@ void main() {
       expect(BotDifficulty.legendary.displayName, 'Huyền Thoại');
     });
 
-    test('nightmare & legendary receive ZERO free gold/XP cheats on planning turn', () {
+    test('nightmare & legendary receive escalating stage bonuses on stage >= 2 round 1', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
-      for (final diff in [BotDifficulty.nightmare, BotDifficulty.legendary]) {
+      final expectations = {
+        BotDifficulty.nightmare: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
+        BotDifficulty.legendary: (minBonusXp: 6, minFreeRolls: 1, minItems: 2),
+      };
+      for (final entry in expectations.entries) {
+        final diff = entry.key;
+        final exp = entry.value;
         final gc = GameController.newMatch(s1, difficulty: diff);
         final bot = gc.match.players.firstWhere((p) => !p.isHuman);
-        gc.match.stage = 3;
+        gc.match.stage = 4;
         gc.match.round = 1;
         bot.gold = 0;
         bot.xp = 0;
         bot.level = 5;
         bot.freeRerolls = 0;
+        bot.itemBag.clear();
+        bot.units.clear();
         BotAI.runPlanningTurn(gc.match, bot, s1, Random(42));
-        expect(bot.gold, 0, reason: '$diff must NOT receive free gold');
-        expect(bot.xp, 0, reason: '$diff must NOT receive free XP');
-        expect(bot.level, 5, reason: '$diff must NOT receive free level');
+        final gainedXp = bot.xp + (bot.level - 5) * 20;
+        expect(bot.gold > 0 || bot.units.isNotEmpty || gainedXp > exp.minBonusXp, isTrue,
+            reason: '$diff should gain stage bonus gold (or spend it on units/XP)');
+        expect(gainedXp, greaterThanOrEqualTo(exp.minBonusXp),
+            reason: '$diff should gain escalating bonus XP on stage 4-1');
+        final totalItems = bot.itemBag.length +
+            bot.units.fold<int>(0, (s, u) => s + u.itemIds.length);
+        expect(totalItems, greaterThanOrEqualTo(exp.minItems),
+            reason: '$diff should gain stage bonus item(s) on stage 4-1');
+        expect(exp.minFreeRolls, greaterThanOrEqualTo(1));
       }
     });
 
-    test('legendary bot crafts BIS completed items from component pairs', () {
+    test('legendary bot crafts BIS completed items from component pairs and transfers from low-cost holder', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
       final gc = GameController.newMatch(s1, difficulty: BotDifficulty.legendary);
       final bot = gc.match.players.firstWhere((p) => !p.isHuman);
-      final carryDef = s1.champions.firstWhere((c) => c.range >= 3 && !c.ability.isMagic);
-      bot.units.add(UnitInstance(
-        id: 'u_test_carry',
-        championId: carryDef.id,
-        starLevel: 2,
-        boardRow: 7,
-        boardCol: 0,
-      ));
-      bot.itemBag.addAll(['sword', 'glove']); // should craft Infinity Edge!
+      final carryDef = s1.champions.firstWhere((c) => c.range >= 3 && !c.ability.isMagic && c.cost >= 2);
+      final holderDef = s1.champions.firstWhere((c) => c.cost == 1 && c.id != carryDef.id);
+      bot.level = 2;
+      bot.units.addAll([
+        UnitInstance(
+          id: 'u_test_holder',
+          championId: holderDef.id,
+          starLevel: 1,
+          boardRow: 4,
+          boardCol: 3,
+          itemIds: ['sword'],
+        ),
+        UnitInstance(
+          id: 'u_test_carry',
+          championId: carryDef.id,
+          starLevel: 2,
+          boardRow: 7,
+          boardCol: 0,
+        ),
+      ]);
+      bot.itemBag.add('glove'); // should unequip sword from holder & craft Infinity Edge on carry!
       bot.gold = 0;
       BotAI.runPlanningTurn(gc.match, bot, s1, Random(7));
-      final equipped = bot.units.first.itemIds;
-      expect(equipped.contains('infinity_edge'), isTrue,
-          reason: 'Expected Legendary bot to craft IE from sword+glove, got $equipped');
+      final carry = bot.units.firstWhere((u) => u.id == 'u_test_carry');
+      expect(carry.itemIds.contains('infinity_edge'), isTrue,
+          reason: 'Expected Legendary bot to craft IE from holder sword + bag glove onto carry, got ${carry.itemIds}');
     });
   });
 

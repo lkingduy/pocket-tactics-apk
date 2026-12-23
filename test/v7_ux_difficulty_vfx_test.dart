@@ -1,0 +1,205 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pocket_tactics/engine/combat_engine.dart';
+import 'package:pocket_tactics/engine/game_controller.dart';
+import 'package:pocket_tactics/models/combat_state.dart';
+import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/set_definition.dart';
+import 'package:pocket_tactics/models/unit_instance.dart';
+import 'package:pocket_tactics/screens/game_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+SetDefinition _loadSet1() => SetDefinition.fromJson(
+      jsonDecode(File('assets/sets/set_01_classic.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  group('v4.3.0 UX layout: bigger buttons, right-side Buy XP & Reroll, dual-team Damage Meter', () {
+    testWidgets('renders cleanly with large separated buttons at 844x390 and 960x540', (tester) async {
+      final s1 = _loadSet1();
+      for (final size in const [Size(844, 390), Size(960, 540)]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final gc = GameController.newMatch(s1, tacticianId: 'pengu');
+        gc.finishCarouselNow();
+
+        await tester.pumpWidget(MaterialApp(home: GameScreen(controller: gc)));
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(tester.takeException(), isNull, reason: 'Overflow at $size');
+
+        // 1. Item Shelf & Damage Meter buttons are large & easy to tap
+        final itemBtn = tester.getRect(find.byKey(const Key('btn_item_shelf')));
+        final dmgBtn = tester.getRect(find.byKey(const Key('btn_damage_meter')));
+        expect(itemBtn.width, greaterThanOrEqualTo(60));
+        expect(itemBtn.height, greaterThanOrEqualTo(44));
+        expect(dmgBtn.width, greaterThanOrEqualTo(60));
+        expect(dmgBtn.height, greaterThanOrEqualTo(44));
+        expect(dmgBtn.top - itemBtn.bottom, greaterThanOrEqualTo(6));
+
+        // 2. BOTH Mua XP and Đổi Shop sit on the RIGHT side, tall, and clearly separated!
+        final xpRect = tester.getRect(find.byKey(const Key('btn_buy_xp')));
+        final rollRect = tester.getRect(find.byKey(const Key('btn_reroll_shop')));
+        expect(xpRect.left, greaterThan(size.width * 0.5),
+            reason: 'Mua XP must be on the right side at $size');
+        expect(rollRect.left, greaterThan(size.width * 0.5),
+            reason: 'Đổi Shop must be on the right side at $size');
+        expect(xpRect.height, greaterThanOrEqualTo(52));
+        expect(rollRect.height, greaterThanOrEqualTo(52));
+        expect(rollRect.left - xpRect.right, greaterThanOrEqualTo(10),
+            reason: 'Mua XP and Đổi Shop must have a clear gap between them');
+      }
+    });
+
+    testWidgets('Damage Meter displays BOTH player and opponent damage and filters accurately', (tester) async {
+      const size = Size(960, 540);
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final s1 = _loadSet1();
+      final gc = GameController.newMatch(s1, tacticianId: 'pengu');
+      gc.finishCarouselNow();
+      gc.lastDamageMeter = const [
+        DamageMeterEntry(
+          unitId: 'p0_u1',
+          championId: 's1_garen',
+          name: 'GarenTa',
+          team: 0,
+          starLevel: 2,
+          physDamage: 420,
+          magicDamage: 180,
+          trueDamage: 0,
+          blocked: 250,
+          healed: 50,
+        ),
+        DamageMeterEntry(
+          unitId: 'p1_u1',
+          championId: 's1_darius',
+          name: 'DariusDich',
+          team: 1,
+          starLevel: 2,
+          physDamage: 300,
+          magicDamage: 0,
+          trueDamage: 150,
+          blocked: 120,
+          healed: 80,
+        ),
+      ];
+
+      await tester.pumpWidget(MaterialApp(home: GameScreen(controller: gc)));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Open Damage Meter
+      await tester.tap(find.byKey(const Key('btn_damage_meter')));
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(tester.takeException(), isNull);
+
+      // Default 'Cả 2' shows BOTH teams!
+      expect(find.text('GarenTa'), findsOneWidget);
+      expect(find.text('DariusDich'), findsOneWidget);
+
+      // Switch to 'Đối phương' -> only enemy visible
+      await tester.tap(find.byKey(const Key('dmg_tab_enemy')));
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(find.text('GarenTa'), findsNothing);
+      expect(find.text('DariusDich'), findsOneWidget);
+
+      // Switch to 'Đội mình' -> only player visible
+      await tester.tap(find.byKey(const Key('dmg_tab_player')));
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(find.text('GarenTa'), findsOneWidget);
+      expect(find.text('DariusDich'), findsNothing);
+    });
+  });
+
+  group('v4.3.0 Difficulty combat scaling & AAA VFX/particles', () {
+    test('Legendary boosts enemy bot & PvE stats significantly over Easy', () {
+      final s1 = _loadSet1();
+      final human = PlayerState(
+        id: 'p_h',
+        name: 'Human',
+        isHuman: true,
+        avatarColorHex: '#FACC15',
+        units: [UnitInstance(id: 'h1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3)],
+      );
+      final bot = PlayerState(
+        id: 'p_b',
+        name: 'Bot',
+        isHuman: false,
+        avatarColorHex: '#EF4444',
+        units: [UnitInstance(id: 'b1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3)],
+      );
+
+      final easyPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.easy, seed: 1);
+      final legPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.legendary, seed: 1);
+      final easyEnemy = easyPvP.units.firstWhere((u) => u.team == 1);
+      final legEnemy = legPvP.units.firstWhere((u) => u.team == 1);
+      expect(legEnemy.maxHp, greaterThan(easyEnemy.maxHp * 1.18));
+      expect(legEnemy.ad, greaterThan(easyEnemy.ad * 1.15));
+
+      final easyPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
+      final legPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.legendary, seed: 1);
+      expect(
+        legPvE.units.firstWhere((u) => u.isPvE).maxHp,
+        greaterThan(easyPvE.units.firstWhere((u) => u.isPvE).maxHp * 1.25),
+      );
+    });
+
+    test('CombatEngine emits physics particles, screen shake, parabolic arcs, respects particle cap, and finishes cleanly', () {
+      final s1 = _loadSet1();
+      final p0 = PlayerState(
+        id: 'p0',
+        name: 'P0',
+        isHuman: true,
+        avatarColorHex: '#38BDF8',
+        units: [
+          UnitInstance(id: 'a', championId: 's1_jinx', starLevel: 2, boardRow: 6, boardCol: 1, itemIds: const ['infinity_edge']),
+          UnitInstance(id: 'b', championId: 's1_darius', starLevel: 2, boardRow: 4, boardCol: 3),
+        ],
+      );
+      final p1 = PlayerState(
+        id: 'p1',
+        name: 'P1',
+        isHuman: false,
+        avatarColorHex: '#EF4444',
+        units: [
+          UnitInstance(id: 'c', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
+          UnitInstance(id: 'd', championId: 's1_ashe', starLevel: 2, boardRow: 6, boardCol: 5),
+        ],
+      );
+
+      final eng = CombatEngine(set: s1, player: p0, enemyPlayer: p1, seed: 9);
+      for (final u in eng.units) {
+        u.mana = u.maxMana;
+      }
+
+      bool sawParticles = false;
+      bool sawShake = false;
+      bool sawArc = false;
+      int maxParticleCount = 0;
+
+      for (int i = 0; i < 900 && !eng.finished; i++) {
+        eng.tick(1 / 30);
+        if (eng.particles.isNotEmpty) sawParticles = true;
+        if (eng.particles.length > maxParticleCount) maxParticleCount = eng.particles.length;
+        if (eng.shakeTrauma > 0.05) sawShake = true;
+        if (eng.projectiles.any((p) => p.arcHeight > 0)) sawArc = true;
+      }
+
+      expect(eng.finished, isTrue);
+      expect(sawParticles, isTrue, reason: 'Combat should spawn physics particles');
+      expect(sawShake, isTrue, reason: 'Signature skills/crits/deaths should trigger camera shake');
+      expect(sawArc, isTrue, reason: 'Ranged projectiles should travel along parabolic arcs');
+      expect(maxParticleCount, lessThanOrEqualTo(CombatEngine.maxParticles));
+    });
+  });
+}

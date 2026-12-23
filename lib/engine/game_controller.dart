@@ -1047,8 +1047,10 @@ class GameController extends ChangeNotifier {
     human.itemBag.add(itemId);
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       if (match.armoryItemOptions.isNotEmpty) {
-        b.itemBag.add(match.armoryItemOptions[
-            _rng.nextInt(match.armoryItemOptions.length)]);
+        final pick = match.difficulty == BotDifficulty.easy
+            ? match.armoryItemOptions[_rng.nextInt(match.armoryItemOptions.length)]
+            : BotAI.pickBestArmoryItem(b, set, match.armoryItemOptions, _rng);
+        b.itemBag.add(pick);
       }
     }
     final name = ItemsData.displayNameFor(itemId, set);
@@ -1497,9 +1499,18 @@ class GameController extends ChangeNotifier {
       }
     }
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
-      b.gold += match.stage >= 4 ? 10 : 6;
+      final isHigh = match.difficulty == BotDifficulty.nightmare ||
+          match.difficulty == BotDifficulty.legendary;
+      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 4 : 0);
       b.itemBag.add(ItemsData.standardComponentIds[
           _rng.nextInt(ItemsData.standardComponentIds.length)]);
+      if (isHigh) {
+        b.itemBag.add(ItemsData.combinedItems[
+            _rng.nextInt(ItemsData.combinedItems.length)].id);
+      } else if (match.difficulty == BotDifficulty.veryHard) {
+        b.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+      }
     }
     match.treasureOffers.clear();
     match.phase = MatchPhase.planning;
@@ -1697,6 +1708,7 @@ class GameController extends ChangeNotifier {
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
+        difficulty: match.difficulty,
       );
     } else {
       final opponent = _getCurrentOpponent();
@@ -1708,6 +1720,7 @@ class GameController extends ChangeNotifier {
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
+        difficulty: match.difficulty,
       );
     }
     notifyListeners();
@@ -2022,6 +2035,9 @@ class GameController extends ChangeNotifier {
 
     // Resolve ALL bots simultaneously (Ghost Board when odd!)
     if (isPvE) {
+      final isHigh = match.difficulty == BotDifficulty.nightmare ||
+          match.difficulty == BotDifficulty.legendary;
+      final isVeryHard = match.difficulty == BotDifficulty.veryHard;
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         final sim = CombatEngine(
           set: set,
@@ -2030,12 +2046,28 @@ class GameController extends ChangeNotifier {
           pveRound: match.round,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          difficulty: match.difficulty,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
-        b.gold += match.stage == 1 ? 3 : 5;
+        // Realistic PvE Loot Orb parity scaling with stage & difficulty!
+        final goldGain = match.stage == 1
+            ? (match.round <= 2 ? 3 : 4)
+            : (match.stage >= 4 ? 8 : 6);
+        b.gold += goldGain + (match.difficulty == BotDifficulty.legendary ? 2 : 0);
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        if (match.stage >= 2 && (isVeryHard || isHigh)) {
+          b.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
+        if (match.stage >= 4 && isHigh) {
+          b.itemBag.add(ItemsData.combinedItems[
+              _rng.nextInt(ItemsData.combinedItems.length)].id);
+          if (_rng.nextDouble() < (match.difficulty == BotDifficulty.legendary ? 0.45 : 0.25)) {
+            b.itemBag.add('duplicator');
+          }
+        }
         if (simRes.winnerTeam == 1) {
           _damagePlayer(b, simRes.damageToLoser);
           match.roundFeed.add('${b.name} thua quái (-${simRes.damageToLoser} HP)');
@@ -2056,6 +2088,7 @@ class GameController extends ChangeNotifier {
           enemyPlayer: b,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          difficulty: match.difficulty,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
@@ -2091,6 +2124,7 @@ class GameController extends ChangeNotifier {
             enemyPlayer: ghost,
             stage: match.stage,
             spotlightHexes: match.spotlightHexes,
+            difficulty: match.difficulty,
             seed: _rng.nextInt(1 << 20),
           );
           final simRes = sim.runToCompletion();

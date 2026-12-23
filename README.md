@@ -1,11 +1,26 @@
-# Pocket Tactics v4.2.0 (Full 19 Mùa TFT • 193/193 Sprite 3D Pixel • UX Chuẩn TFT Mobile)
+# Pocket Tactics v4.3.0 (UX Nút Lớn • Sát Thương 2 Đội • AI Siêu Gắt • VFX Đại Tu)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.2.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.2.0.apk) (phiên bản `v4.2.0`, `63.5 MB`).
+## Tải file APK mới nhất (v4.3.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.3.0.apk) (phiên bản `v4.3.0`, `60.8 MiB` / `63.7 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.3.0 (Nút Bấm Lớn, Sát Thương 2 Đội, AI Siêu Gắt & VFX Mới)
+- **Nút Kệ Đồ & Sát Thương lớn hơn, dễ bấm + Bảng Sát Thương 2 đội**:
+  - Mở rộng 2 nút nổi **Kệ Đồ** & **Sát Thương** lên `68×48`, tách khoảng cách rõ ràng cạnh thanh máu bên phải.
+  - **Bảng Sát Thương (`224px`)** nay hiển thị **cả 2 đội (Đội mình + Đối phương)** kèm thanh tỉ số tổng sát thương, tab lọc (**Cả 2** / **Đội mình** / **Đối phương**) và nút chuyển đổi chỉ số (**ST** / **Chặn** / **Hồi**).
+- **Nút Mua XP & Đổi Shop lớn hơn, ngăn cách chống bấm nhầm**:
+  - Giữ cả **Mua XP** và **Đổi Shop** ở bên phải thanh Shop, phóng to chiều cao và vùng chạm (`>= 52px`), bổ sung **khoảng trống + vạch ngăn cách rõ ràng** giữa 2 nút.
+- **Độ khó mới theo hướng "AI siêu gắt"**:
+  - Đại tu toàn diện `BotAI`: tự chốt 2 tộc/hệ chủ lực, roll-down theo stage & khi máu thấp, tháo/chuyển đồ từ tướng tạm sang carry chính, ghép đồ BIS tối ưu toàn cục, tìm kiếm đội hình nhiều vòng và soi bàn khắc chế vị trí góc.
+  - Tăng cường tài nguyên/chỉ số tăng dần cho bot và quái PvE ở các độ khó **Rất Khó / Ác Mộng / Huyền Thoại** để tạo thử thách thực sự.
+- **Đại tu Animation & Hiệu ứng chiến đấu (VFX)**:
+  - Lấy cảm hứng từ các game hành động/auto-battler nổi tiếng (*TFT, Hades, Dead Cells, Brawl Stars*) và tối ưu mượt **60 FPS** trên Android:
+    - Hoạt ảnh đánh 3 pha (lấy đà → ra đòn → hồi chiêu), bóng mờ lướt, rung lắc giật lùi 2D khi trúng đòn.
+    - Hệ thống hạt vật lý (tia lửa, khói bước chân, mảnh vỡ, sao chí mạng, vụ nổ linh hồn khi hạ gục), giới hạn tối đa `320` hạt đảm bảo ổn định.
+    - Quỹ đạo đạn parabol có bóng dưới sàn và đuôi sao chổi, hiệu ứng cộng sáng (*additive glow*), tia laser/chém lưỡi liềm/sấm sét đa tầng, rung màn hình (*screen shake*), nháy sáng kỹ năng lớn và chữ sát thương bật nảy.
 
 ## Điểm mới ở bản v4.2.0 (Hợp nhất v4.1.1 + toàn bộ UX chuẩn TFT từ v3.4)
 - **Khôi phục đầy đủ toàn bộ tính năng UX v3.4 lên nền tảng v4.1.1** (giữ nguyên **19 mùa TFT / 1.169 tướng**, AI **Ác Mộng & Huyền Thoại**, và **193/193 sprite 3D-pixel thật** trên bàn cờ):

@@ -769,8 +769,8 @@ class _GameScreenState extends State<GameScreen>
                   gc.human.offeredShopCharmId != null &&
                   !gc.human.charmBoughtThisRound)
                 Positioned(
-                  right: 12,
-                  bottom: 128,
+                  right: 136,
+                  bottom: 152,
                   child: Builder(builder: (_) {
                     final charm = CharmsWispsData.byId(gc.human.offeredShopCharmId);
                     if (charm == null) return const SizedBox.shrink();
@@ -1470,7 +1470,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   // ==========================================================
-  // Bottom TFT Shop Bar (Bigger cards, Bigger touch buttons!)
+  // Bottom TFT Shop Bar (Both Buy XP & Reroll on RIGHT, Big & Separated!)
   // ==========================================================
   Widget _buildShopBar() {
     final h = gc.human;
@@ -1480,71 +1480,107 @@ class _GameScreenState extends State<GameScreen>
     final sellVal = _draggingUnit != null
         ? ShopManager.sellValue(_draggingUnit!, gc.set)
         : 0;
+    final isMaxLv = h.level >= PlayerState.maxLevel;
+    final canBuyXp = !isMaxLv && h.gold >= 4;
+    final hasFreeRoll = h.freeRerolls > 0;
+    final canReroll = hasFreeRoll || h.gold >= 2;
 
     return Container(
-      height: 88,
-      padding: const EdgeInsets.fromLTRB(6, 3, 6, 4),
+      height: 100,
+      padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
       decoration: const BoxDecoration(
         color: PixelTheme.panel,
         border: Border(top: BorderSide(color: PixelTheme.gold, width: 1.5)),
       ),
       child: Row(
         children: [
-          // Left Action Column: Buy XP & Reroll (big touch targets!)
+          // Left Column: Gold + Lock + Big CHIẾN button
           SizedBox(
-            width: 112,
+            width: 96,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Text(
-                      'Lv.${h.level}',
-                      style: const TextStyle(
-                        color: PixelTheme.cyan,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(3),
-                        child: LinearProgressIndicator(
-                          value: h.level >= PlayerState.maxLevel
-                              ? 1
-                              : (h.xp / xpNeed).clamp(0.0, 1.0),
-                          backgroundColor: PixelTheme.bg,
-                          color: PixelTheme.cyan,
-                          minHeight: 7,
+                SizedBox(
+                  height: 26,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.monetization_on,
+                                color: PixelTheme.gold, size: 15),
+                            const SizedBox(width: 2),
+                            Text(
+                              '${h.gold}',
+                              style: const TextStyle(
+                                color: PixelTheme.gold,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              '+${h.currentInterest}',
+                              style: const TextStyle(
+                                color: PixelTheme.green,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  height: 30,
-                  child: PixelButton(
-                    label: h.level >= PlayerState.maxLevel
-                        ? 'MAX LV'
-                        : 'Mua XP 4g',
-                    fontSize: 10.0,
-                    color: const Color(0xFF1D4ED8),
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    onPressed: h.level >= PlayerState.maxLevel ? null : gc.buyXp,
+                      InkWell(
+                        onTap: gc.toggleShopLock,
+                        borderRadius: BorderRadius.circular(6),
+                        child: Container(
+                          width: 30,
+                          height: 26,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: h.shopLocked
+                                ? PixelTheme.cyan.withValues(alpha: 0.25)
+                                : PixelTheme.panelLight,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: h.shopLocked
+                                  ? PixelTheme.cyan
+                                  : PixelTheme.border,
+                            ),
+                          ),
+                          child: Icon(
+                            h.shopLocked ? Icons.lock : Icons.lock_open,
+                            size: 15,
+                            color: h.shopLocked
+                                ? PixelTheme.cyan
+                                : PixelTheme.textMuted,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                SizedBox(
-                  height: 30,
+                const SizedBox(height: 4),
+                Expanded(
                   child: PixelButton(
-                    label: h.freeRerolls > 0
-                        ? 'FREE (${h.freeRerolls})'
-                        : 'Đổi Shop 2g',
-                    fontSize: 10.0,
-                    color: const Color(0xFFB45309),
+                    label: gc.match.phase == MatchPhase.combat
+                        ? 'ĐANG ĐÁNH'
+                        : 'CHIẾN!',
+                    icon: gc.match.phase == MatchPhase.combat
+                        ? Icons.hourglass_top
+                        : Icons.sports_mma,
+                    fontSize: gc.match.phase == MatchPhase.combat ? 9.5 : 12.0,
+                    color: gc.match.phase == MatchPhase.combat
+                        ? PixelTheme.border
+                        : PixelTheme.green,
+                    textColor: gc.match.phase == MatchPhase.combat
+                        ? PixelTheme.textMuted
+                        : Colors.black,
                     padding: const EdgeInsets.symmetric(horizontal: 5),
-                    onPressed: gc.rerollShop,
+                    onPressed: gc.match.phase == MatchPhase.planning
+                        ? gc.startCombatNow
+                        : null,
                   ),
                 ),
               ],
@@ -1594,14 +1630,14 @@ class _GameScreenState extends State<GameScreen>
                 : Column(
                     children: [
                       SizedBox(
-                        height: 13,
+                        height: 14,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             for (int i = 0; i < 5; i++)
                               Padding(
                                 padding:
-                                    const EdgeInsets.symmetric(horizontal: 6),
+                                    const EdgeInsets.symmetric(horizontal: 5),
                                 child: Text(
                                   '${odds[i]}%',
                                   style: TextStyle(
@@ -1625,98 +1661,182 @@ class _GameScreenState extends State<GameScreen>
                     ],
                   ),
           ),
-          const SizedBox(width: 5),
-          // Right Column: Gold + Lock icon + Big CHIẾN button
+          const SizedBox(width: 6),
+          // Right Column: Lv/XP progress bar + BOTH Mua XP & Đổi Shop big & clearly separated!
           SizedBox(
-            width: 98,
+            width: 192,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.monetization_on,
-                              color: PixelTheme.gold, size: 15),
-                          const SizedBox(width: 2),
-                          Text(
-                            '${h.gold}',
-                            style: const TextStyle(
-                              color: PixelTheme.gold,
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            '+${h.currentInterest}',
-                            style: const TextStyle(
-                              color: PixelTheme.green,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    InkWell(
-                      onTap: gc.toggleShopLock,
-                      borderRadius: BorderRadius.circular(6),
-                      child: Container(
-                        width: 28,
-                        height: 24,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: h.shopLocked
-                              ? PixelTheme.cyan.withValues(alpha: 0.25)
-                              : PixelTheme.panelLight,
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: h.shopLocked
-                                ? PixelTheme.cyan
-                                : PixelTheme.border,
-                          ),
-                        ),
-                        child: Icon(
-                          h.shopLocked ? Icons.lock : Icons.lock_open,
-                          size: 14,
-                          color: h.shopLocked
-                              ? PixelTheme.cyan
-                              : PixelTheme.textMuted,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
                 SizedBox(
-                  height: 48,
-                  child: PixelButton(
-                    label: gc.match.phase == MatchPhase.combat
-                        ? 'ĐANG ĐÁNH'
-                        : 'CHIẾN!',
-                    icon: gc.match.phase == MatchPhase.combat
-                        ? Icons.hourglass_top
-                        : Icons.sports_mma,
-                    fontSize: gc.match.phase == MatchPhase.combat ? 10 : 12.5,
-                    color: gc.match.phase == MatchPhase.combat
-                        ? PixelTheme.border
-                        : PixelTheme.green,
-                    textColor: gc.match.phase == MatchPhase.combat
-                        ? PixelTheme.textMuted
-                        : Colors.black,
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    onPressed: gc.match.phase == MatchPhase.planning
-                        ? gc.startCombatNow
-                        : null,
+                  height: 18,
+                  child: Row(
+                    children: [
+                      Text(
+                        'Lv.${h.level}',
+                        style: const TextStyle(
+                          color: PixelTheme.cyan,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(3.5),
+                          child: LinearProgressIndicator(
+                            value: isMaxLv
+                                ? 1
+                                : (h.xp / xpNeed).clamp(0.0, 1.0),
+                            backgroundColor: PixelTheme.bg,
+                            color: PixelTheme.cyan,
+                            minHeight: 7,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        isMaxLv ? 'MAX' : '${h.xp}/$xpNeed',
+                        style: const TextStyle(
+                          color: PixelTheme.textMuted,
+                          fontSize: 9.2,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _shopActionTile(
+                          key: const Key('btn_buy_xp'),
+                          icon: Icons.upgrade_rounded,
+                          title: isMaxLv ? 'MAX LV' : 'Mua XP',
+                          costText: isMaxLv ? 'Cấp 10' : '4g',
+                          enabled: canBuyXp,
+                          topColor: const Color(0xFF2563EB),
+                          bottomColor: const Color(0xFF1E3A8A),
+                          borderColor: const Color(0xFF60A5FA),
+                          onTap: isMaxLv ? null : gc.buyXp,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 14,
+                        child: Center(
+                          child: Container(
+                            width: 1.5,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: PixelTheme.border,
+                              borderRadius: BorderRadius.circular(1),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: _shopActionTile(
+                          key: const Key('btn_reroll_shop'),
+                          icon: Icons.refresh_rounded,
+                          title: 'Đổi Shop',
+                          costText: hasFreeRoll ? 'FREE (${h.freeRerolls})' : '2g',
+                          enabled: canReroll,
+                          topColor: hasFreeRoll
+                              ? const Color(0xFF16A34A)
+                              : const Color(0xFFD97706),
+                          bottomColor: hasFreeRoll
+                              ? const Color(0xFF14532D)
+                              : const Color(0xFF92400E),
+                          borderColor: hasFreeRoll
+                              ? const Color(0xFF4ADE80)
+                              : const Color(0xFFFBBF24),
+                          onTap: gc.rerollShop,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _shopActionTile({
+    Key? key,
+    required IconData icon,
+    required String title,
+    required String costText,
+    required bool enabled,
+    required Color topColor,
+    required Color bottomColor,
+    required Color borderColor,
+    required VoidCallback? onTap,
+  }) {
+    return Opacity(
+      opacity: enabled ? 1.0 : 0.48,
+      child: Material(
+        key: key,
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(9),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(9),
+          child: Ink(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [topColor, bottomColor],
+              ),
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(
+                color: enabled ? borderColor : PixelTheme.border,
+                width: enabled ? 1.8 : 1.0,
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 19, color: Colors.white),
+                const SizedBox(height: 1),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10.8,
+                    fontWeight: FontWeight.w900,
+                    height: 1.05,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: const Color(0x66000000),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    costText,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      color: PixelTheme.gold,
+                      fontSize: 9.2,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

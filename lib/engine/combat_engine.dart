@@ -19,16 +19,24 @@ class CombatEngine {
 
   final SetDefinition set;
   final int stage;
+  final BotDifficulty difficulty;
   final List<List<int>> spotlightHexes;
   final String? activeGalaxyId;
   final String? elementalHexType;
+  final bool _boostEnemyBot;
   final List<CombatUnit> units = [];
   final List<Projectile> projectiles = [];
   final List<VisualEffect> effects = [];
+  final List<CombatParticle> particles = [];
   final List<FloatingText> floatingTexts = [];
   final List<ScheduledCombatAction> _scheduledActions = [];
   final List<DamageMeterEntry> lastDamageSnapshot = [];
   final Random _rng;
+
+  static const int maxParticles = 320;
+  double shakeTrauma = 0.0;
+  double screenFlash = 0.0;
+  Color screenFlashColor = const Color(0xFFFFFFFF);
 
   final Map<int, Map<String, int>> _teamMechanics = {0: {}, 1: {}};
   final Map<int, bool> _tempestTriggered = {0: false, 1: false};
@@ -42,6 +50,93 @@ class CombatEngine {
   CombatResult? result;
   int _projSerial = 1;
   int _summonSerial = 1;
+
+  void addShake(double amount) {
+    shakeTrauma = (shakeTrauma + amount).clamp(0.0, 1.0);
+  }
+
+  void triggerFlash(Color color, double intensity) {
+    if (intensity >= screenFlash) {
+      screenFlashColor = color;
+    }
+    screenFlash = max(screenFlash, intensity).clamp(0.0, 0.45);
+  }
+
+  void _addParticle(CombatParticle p) {
+    if (particles.length >= maxParticles) {
+      particles.removeAt(0);
+    }
+    particles.add(p);
+  }
+
+  void _spawnBurstParticles(
+    double row,
+    double col, {
+    required int count,
+    required Color color,
+    Color? coreColor,
+    ParticleShape shape = ParticleShape.spark,
+    double speed = 2.6,
+    double size = 6.0,
+    double endSize = 1.0,
+    double duration = 0.42,
+    double z = 8.0,
+    double vz = 48.0,
+    double gravity = 140.0,
+    double drag = 2.8,
+    bool additive = true,
+  }) {
+    for (int i = 0; i < count; i++) {
+      final a = (i / max(1, count)) * 2 * pi + (_rng.nextDouble() - 0.5) * 0.5;
+      final sp = speed * (0.45 + _rng.nextDouble() * 0.85);
+      _addParticle(CombatParticle(
+        row: row + (_rng.nextDouble() - 0.5) * 0.14,
+        col: col + (_rng.nextDouble() - 0.5) * 0.14,
+        vRow: sin(a) * sp,
+        vCol: cos(a) * sp,
+        z: z + _rng.nextDouble() * 5.0,
+        vz: vz * (0.5 + _rng.nextDouble() * 0.9),
+        gravity: gravity,
+        drag: drag,
+        size: size * (0.7 + _rng.nextDouble() * 0.55),
+        endSize: endSize,
+        color: color,
+        coreColor: coreColor,
+        duration: duration * (0.75 + _rng.nextDouble() * 0.45),
+        rotation: a,
+        vRot: (_rng.nextDouble() - 0.5) * 10.0,
+        shape: shape,
+        additive: additive,
+      ));
+    }
+  }
+
+  void _spawnElementalParticles(double row, double col, VfxElement elem, {int count = 8, double speed = 2.4}) {
+    final shape = switch (elem) {
+      VfxElement.ice => ParticleShape.shard,
+      VfxElement.fire => ParticleShape.flame,
+      VfxElement.lightning => ParticleShape.diamond,
+      VfxElement.light => ParticleShape.star,
+      VfxElement.music => ParticleShape.diamond,
+      VfxElement.nature => ParticleShape.plus,
+      VfxElement.wind => ParticleShape.ring,
+      _ => ParticleShape.spark,
+    };
+    _spawnBurstParticles(
+      row,
+      col,
+      count: count,
+      color: elem.primary,
+      coreColor: elem.core,
+      shape: shape,
+      speed: speed,
+      size: elem == VfxElement.fire ? 7.5 : 5.8,
+      endSize: 0.8,
+      duration: 0.42,
+      vz: elem == VfxElement.fire ? 65.0 : 42.0,
+      gravity: elem == VfxElement.fire ? -25.0 : 120.0,
+    );
+  }
 
   /// Exact authentic TFT / TFT Mobile Tactician damage formula.
   static int calculateTacticianDamage(
@@ -80,11 +175,13 @@ class CombatEngine {
     int? pveStage,
     int? pveRound,
     this.stage = 1,
+    this.difficulty = BotDifficulty.hard,
     this.spotlightHexes = const [],
     this.activeGalaxyId,
     this.elementalHexType,
     int seed = 0,
-  }) : _rng = seed == 0 ? Random() : Random(seed) {
+  })  : _boostEnemyBot = player.isHuman && enemyPlayer != null && !enemyPlayer.isHuman,
+        _rng = seed == 0 ? Random() : Random(seed) {
     _spawnTeam(player, team: 0, mirror: false);
     if (enemyPlayer != null) {
       _spawnTeam(enemyPlayer, team: 1, mirror: true);
@@ -395,13 +492,40 @@ class CombatEngine {
       // Apply ONLY team-wide + this unit's own trait bonuses + unit enhancements!
       final synBonus = syn.bonusForUnit(effectiveTraits);
       final totalBonus = synBonus + augBonus + itemBonus + hexBonus;
+      final bool applyDiffBoost = team == 1 && _boostEnemyBot;
+      final double diffHpMult = applyDiffBoost
+          ? (difficulty == BotDifficulty.legendary
+              ? 1.20
+              : (difficulty == BotDifficulty.nightmare ? 1.10 : 1.0))
+          : 1.0;
+      final double diffAdMult = applyDiffBoost
+          ? (difficulty == BotDifficulty.legendary
+              ? 1.18
+              : (difficulty == BotDifficulty.nightmare ? 1.10 : 1.0))
+          : 1.0;
+      final double diffApFlat = applyDiffBoost
+          ? (difficulty == BotDifficulty.legendary
+              ? 18.0
+              : (difficulty == BotDifficulty.nightmare ? 10.0 : 0.0))
+          : 0.0;
+      final double diffAsFlat = applyDiffBoost
+          ? (difficulty == BotDifficulty.legendary
+              ? 0.12
+              : (difficulty == BotDifficulty.nightmare ? 0.08 : 0.0))
+          : 0.0;
+      final double diffResFlat = applyDiffBoost
+          ? (difficulty == BotDifficulty.legendary
+              ? 12.0
+              : (difficulty == BotDifficulty.nightmare ? 6.0 : 0.0))
+          : 0.0;
+
       final maxHp = max(
         100.0,
-        ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult,
+        ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult * diffHpMult,
       );
-      final ad = (champ.ad * starMult) + totalBonus.ad + bonusAd;
-      final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp;
-      final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd))
+      final ad = ((champ.ad * starMult) + totalBonus.ad + bonusAd) * diffAdMult;
+      final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp + diffApFlat;
+      final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd + diffAsFlat))
           .clamp(0.4, 3.8);
 
       final rawCrit = 0.25 + totalBonus.critChance + bonusCrit;
@@ -459,8 +583,8 @@ class CombatEngine {
         ap: ap,
         attackSpeed: aspd,
         range: champ.range,
-        armor: champ.armor + totalBonus.armor + adaptiveArMr,
-        mr: champ.mr + totalBonus.mr + adaptiveArMr,
+        armor: champ.armor + totalBonus.armor + adaptiveArMr + diffResFlat,
+        mr: champ.mr + totalBonus.mr + adaptiveArMr + diffResFlat,
         mana: champ.startMana.toDouble().clamp(0, maxMana),
         maxMana: maxMana,
         shield: startShield,
@@ -670,6 +794,14 @@ class CombatEngine {
       ]);
     }
 
+    final pveHpMult = difficulty == BotDifficulty.legendary
+        ? 1.30
+        : (difficulty == BotDifficulty.nightmare ? 1.15 : 1.0);
+    final pveAdMult = difficulty == BotDifficulty.legendary
+        ? 1.28
+        : (difficulty == BotDifficulty.nightmare ? 1.15 : 1.0);
+    final pveResFlat = difficulty == BotDifficulty.legendary ? 8.0 : 0.0;
+
     int idx = 0;
     for (final (name, key, r, c, hp, ad, aspd, rng, isWolfJump) in configs) {
       idx++;
@@ -694,18 +826,18 @@ class CombatEngine {
           name: 'Cú Đánh Quái',
           type: isWolfJump ? AbilityType.assassinStrike : AbilityType.singleNuke,
           description: '',
-          power: 90.0 + pveStage * 45.0,
+          power: (90.0 + pveStage * 45.0) * pveAdMult,
         ),
         itemIds: const [],
         row: r,
         col: c,
-        maxHp: hp.toDouble(),
-        ad: ad.toDouble(),
+        maxHp: hp.toDouble() * pveHpMult,
+        ad: ad.toDouble() * pveAdMult,
         ap: 100,
         attackSpeed: aspd,
         range: rng,
-        armor: 18 + pveStage * 6.0,
-        mr: 18 + pveStage * 6.0,
+        armor: 18 + pveStage * 6.0 + pveResFlat,
+        mr: 18 + pveStage * 6.0 + pveResFlat,
         mana: 0,
         maxMana: 100,
         facingRight: false,
@@ -817,6 +949,24 @@ class CombatEngine {
   }
 
   void tick(double dt) {
+    // Always decay camera shake & flash and step particles even right after finish!
+    shakeTrauma = max(0, shakeTrauma - dt * 1.85);
+    screenFlash = max(0, screenFlash - dt * 4.5);
+    if (particles.isNotEmpty) {
+      for (final p in particles) {
+        p.age += dt;
+        final dFactor = exp(-p.drag * dt);
+        p.vRow *= dFactor;
+        p.vCol *= dFactor;
+        p.row += p.vRow * dt;
+        p.col += p.vCol * dt;
+        p.vz -= p.gravity * dt;
+        p.z = max(0.0, p.z + p.vz * dt);
+        p.rotation += p.vRot * dt;
+      }
+      particles.removeWhere((p) => p.done);
+    }
+
     if (finished) {
       // Keep advancing death fade/tumble animation for the final slain unit
       for (final u in units) {
@@ -826,6 +976,14 @@ class CombatEngine {
           u.hitFlash = max(0, u.hitFlash - dt * 5.0);
         }
       }
+      for (final fx in effects) {
+        fx.age += dt;
+      }
+      effects.removeWhere((fx) => fx.done);
+      for (final ft in floatingTexts) {
+        ft.age += dt;
+      }
+      floatingTexts.removeWhere((ft) => ft.done);
       return;
     }
     elapsed += dt;
@@ -846,6 +1004,8 @@ class CombatEngine {
       final tempTier = _teamMechanics[team]?['tempest'] ?? 0;
       if (tempTier > 0 && !(_tempestTriggered[team] ?? false) && elapsed >= 8.0) {
         _tempestTriggered[team] = true;
+        addShake(0.35);
+        triggerFlash(const Color(0xFF38BDF8), 0.16);
         for (final e in units.where((x) => x.alive && x.team != team)) {
           _applyCc(e, CcType.stun, 1.0 + tempTier * 0.4);
           _applyDamage(null, e, e.maxHp * (0.08 * tempTier),
@@ -860,8 +1020,9 @@ class CombatEngine {
             toCol: e.visualCol,
             radiusHex: 0.7,
             color: const Color(0xFF38BDF8),
-            duration: 0.42,
+            duration: 0.45,
           ));
+          _spawnElementalParticles(e.visualRow, e.visualCol, VfxElement.lightning, count: 6);
         }
       }
       final hexTier = _teamMechanics[team]?['hextech'] ?? 0;
@@ -878,7 +1039,7 @@ class CombatEngine {
               col: a.visualCol,
               radiusHex: 0.85,
               color: const Color(0xFF06B6D4),
-              duration: 0.38,
+              duration: 0.42,
             ));
           }
         }
@@ -901,40 +1062,83 @@ class CombatEngine {
       final moveDist = sqrt(dr * dr + dc * dc);
       if (moveDist > 0.03) {
         u.walkPhase += dt * 14.0;
+        u.walkDustTimer -= dt;
+        if (u.walkDustTimer <= 0) {
+          u.walkDustTimer = 0.14;
+          _addParticle(CombatParticle(
+            row: u.visualRow + 0.18,
+            col: u.visualCol + (_rng.nextDouble() - 0.5) * 0.2,
+            vRow: (_rng.nextDouble() - 0.5) * 0.35,
+            vCol: -dc.sign * 0.45 + (_rng.nextDouble() - 0.5) * 0.25,
+            z: 2.0,
+            vz: 14.0,
+            gravity: -6.0,
+            drag: 2.5,
+            size: 5.5,
+            endSize: 1.0,
+            color: const Color(0x88CBD5E1),
+            duration: 0.34,
+            shape: ParticleShape.smoke,
+            additive: false,
+          ));
+        }
+      }
+      // Subtle mana-ready shimmer motes when about to cast!
+      if (u.maxMana > 0 && u.maxMana < 500 && u.mana / u.maxMana >= 0.88 && _rng.nextDouble() < dt * 7.0) {
+        final col = u.combatProfile.element.primary;
+        _addParticle(CombatParticle(
+          row: u.visualRow + 0.15,
+          col: u.visualCol + (_rng.nextDouble() - 0.5) * 0.42,
+          vRow: 0,
+          vCol: 0,
+          z: 4.0,
+          vz: 48.0,
+          gravity: -15.0,
+          drag: 1.5,
+          size: 4.2,
+          endSize: 0.5,
+          color: col,
+          coreColor: const Color(0xFFFFFFFF),
+          duration: 0.38,
+          shape: ParticleShape.diamond,
+          additive: true,
+        ));
       }
       u.hopHeight = (moveDist * 14.0).clamp(0.0, 10.0);
       u.hitFlash = max(0, u.hitFlash - dt * 5.0);
-      u.castFlash = max(0, u.castFlash - dt * 2.4);
-      u.castAnim = max(0, u.castAnim - dt * 2.0);
-      u.attackAnim = max(0, u.attackAnim - dt * 4.8);
-      u.afterimageTimer = max(0, u.afterimageTimer - dt * 2.8);
+      u.castFlash = max(0, u.castFlash - dt * 2.1);
+      u.castAnim = max(0, u.castAnim - dt * 1.65);
+      u.attackAnim = max(0, u.attackAnim - dt * 3.4);
+      u.afterimageTimer = max(0, u.afterimageTimer - dt * 2.2);
       u.castChannelTimer = max(0, u.castChannelTimer - dt);
-      u.lungeOffsetX *= exp(-dt * 14.0);
-      u.lungeOffsetY *= exp(-dt * 14.0);
-      u.recoilOffsetX *= exp(-dt * 16.0);
+      u.impactScalePulse = max(0, u.impactScalePulse - dt * 6.5);
+      u.lungeOffsetX *= exp(-dt * 13.0);
+      u.lungeOffsetY *= exp(-dt * 13.0);
+      u.recoilOffsetX *= exp(-dt * 15.0);
+      u.recoilOffsetY *= exp(-dt * 15.0);
 
       if (u.spinTimer > 0) {
-        u.spinAngle += dt * 18.0;
+        u.spinAngle += dt * 19.0;
       } else {
         u.spinAngle *= exp(-dt * 12.0);
         if (u.spinAngle.abs() < 0.02) u.spinAngle = 0.0;
       }
 
       if (u.combatProfile.castMotion == CastMotion.leapSlam && u.castAnim > 0) {
-        u.castJumpHeight = sin(u.castAnim * pi) * 28.0;
+        u.castJumpHeight = sin(u.castAnim * pi) * 32.0;
       } else if ((u.combatProfile.castMotion == CastMotion.channelSky ||
               u.combatProfile.castMotion == CastMotion.sanctuaryPulse) &&
           u.castAnim > 0) {
-        u.castJumpHeight = sin(u.castAnim * pi) * 12.0;
+        u.castJumpHeight = sin(u.castAnim * pi) * 14.0;
       } else {
         u.castJumpHeight *= exp(-dt * 14.0);
         if (u.castJumpHeight < 0.2) u.castJumpHeight = 0.0;
       }
 
       // Derive active animation state by priority
-      if (u.castAnim > 0.12 || u.spinTimer > 0 || u.castChannelTimer > 0) {
+      if (u.castAnim > 0.08 || u.spinTimer > 0 || u.castChannelTimer > 0) {
         u.animState = UnitAnimState.cast;
-      } else if (u.attackAnim > 0.12) {
+      } else if (u.attackAnim > 0.08) {
         u.animState = UnitAnimState.attack;
       } else if (u.hitFlash > 0.45) {
         u.animState = UnitAnimState.hit;
@@ -972,11 +1176,37 @@ class CombatEngine {
       if (u.brambleCd > 0) u.brambleCd = max(0, u.brambleCd - dt);
     }
 
-    // Advance projectiles and trigger synchronized onImpact callbacks cleanly
+    // Advance projectiles, emit comet trail particles, and trigger synchronized onImpact callbacks cleanly
     final arrivedProjectiles = <Projectile>[];
     for (final p in projectiles) {
       p.progress += dt * p.speed;
       p.spinPhase += dt * 16.0;
+      p.trailTimer -= dt;
+      if (p.trailTimer <= 0 && (p.isSpell || p.scale >= 1.1 || p.style == ProjectileStyle.fireball || p.style == ProjectileStyle.rocket)) {
+        p.trailTimer = p.isSpell ? 0.032 : 0.055;
+        final curR = p.fromRow + (p.toRow - p.fromRow) * p.progress.clamp(0.0, 1.0);
+        final curC = p.fromCol + (p.toCol - p.fromCol) * p.progress.clamp(0.0, 1.0);
+        final curZ = sin(p.progress.clamp(0.0, 1.0) * pi) * p.arcHeight;
+        _addParticle(CombatParticle(
+          row: curR + (_rng.nextDouble() - 0.5) * 0.08,
+          col: curC + (_rng.nextDouble() - 0.5) * 0.08,
+          vRow: (_rng.nextDouble() - 0.5) * 0.4,
+          vCol: (_rng.nextDouble() - 0.5) * 0.4,
+          z: curZ,
+          vz: 12.0,
+          gravity: 20.0,
+          drag: 3.0,
+          size: p.style == ProjectileStyle.rocket ? 7.5 : 5.0,
+          endSize: 0.6,
+          color: p.style == ProjectileStyle.rocket ? const Color(0xFFCBD5E1) : p.color,
+          coreColor: p.element.core,
+          duration: p.isSpell ? 0.28 : 0.20,
+          shape: p.style == ProjectileStyle.rocket
+              ? ParticleShape.smoke
+              : (p.style == ProjectileStyle.fireball ? ParticleShape.flame : ParticleShape.spark),
+          additive: p.style != ProjectileStyle.rocket,
+        ));
+      }
       if (p.progress >= 1.0) {
         arrivedProjectiles.add(p);
       }
@@ -1465,8 +1695,9 @@ class CombatEngine {
       radiusHex: radius,
       color: elem.primary,
       secondaryColor: elem.core,
-      duration: 0.24,
+      duration: 0.26,
     ));
+    _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 5, speed: 2.0);
   }
 
   void _applyAttackOnHit(
@@ -1626,6 +1857,16 @@ class CombatEngine {
         ));
       }
 
+      final arcH = switch (profile.projectileStyle) {
+        ProjectileStyle.rocket => 26.0,
+        ProjectileStyle.fireball => 20.0,
+        ProjectileStyle.arrow => 14.0,
+        ProjectileStyle.spear => 12.0,
+        ProjectileStyle.card => 10.0,
+        ProjectileStyle.boomerang => 8.0,
+        ProjectileStyle.musicNote => 14.0,
+        _ => 4.0,
+      };
       projectiles.add(Projectile(
         id: 'p_${_projSerial++}',
         team: attacker.team,
@@ -1637,6 +1878,7 @@ class CombatEngine {
         style: profile.projectileStyle,
         element: elem,
         scale: style == AttackStyle.dragonBreath ? 1.2 : 1.0,
+        arcHeight: arcH,
         speed: style == AttackStyle.gunBullet
             ? 7.8
             : style == AttackStyle.bowArrow
@@ -1650,97 +1892,105 @@ class CombatEngine {
       // Melee: distinct lunge distance & strike VFX per AttackStyle
       switch (style) {
         case AttackStyle.swordSlash:
-          attacker.lungeOffsetX = dirC * 10.0;
-          attacker.lungeOffsetY = dirR * 9.0;
+          attacker.lungeOffsetX = dirC * 12.0;
+          attacker.lungeOffsetY = dirR * 10.5;
           effects.add(VisualEffect(
             type: VfxType.swordArc,
             row: target.visualRow,
             col: target.visualCol,
-            radiusHex: 0.62,
+            radiusHex: 0.72,
             color: elem.primary,
             secondaryColor: elem.core,
             angle: ang + attacker.attackSide * 0.35,
-            duration: 0.22,
+            duration: 0.26,
           ));
+          _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 4, speed: 2.1);
         case AttackStyle.heavySlam:
-          attacker.lungeOffsetX = dirC * 8.0;
-          attacker.lungeOffsetY = dirR * 7.5;
+          attacker.lungeOffsetX = dirC * 10.0;
+          attacker.lungeOffsetY = dirR * 9.0;
+          addShake(0.14);
           effects.add(VisualEffect(
             type: VfxType.heavyCrack,
             row: target.visualRow,
             col: target.visualCol,
-            radiusHex: 0.68,
+            radiusHex: 0.78,
             color: elem.primary,
             secondaryColor: elem.secondary,
             angle: ang,
-            duration: 0.28,
+            duration: 0.34,
           ));
+          _spawnBurstParticles(target.visualRow, target.visualCol, count: 6, color: elem.primary, coreColor: elem.core, shape: ParticleShape.shard, speed: 2.6, size: 5.5);
         case AttackStyle.twinDagger:
-          attacker.lungeOffsetX = dirC * 12.0;
-          attacker.lungeOffsetY = dirR * 10.5;
+          attacker.lungeOffsetX = dirC * 14.0;
+          attacker.lungeOffsetY = dirR * 12.0;
           effects.add(VisualEffect(
             type: VfxType.daggerCross,
             row: target.visualRow,
             col: target.visualCol,
-            radiusHex: 0.56,
+            radiusHex: 0.65,
             color: elem.primary,
             secondaryColor: elem.core,
             angle: ang + attacker.attackSide * 0.6,
-            duration: 0.19,
+            duration: 0.22,
           ));
+          _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 4, speed: 2.6);
         case AttackStyle.spearThrust:
-          attacker.lungeOffsetX = dirC * 14.0;
-          attacker.lungeOffsetY = dirR * 12.5;
+          attacker.lungeOffsetX = dirC * 16.0;
+          attacker.lungeOffsetY = dirR * 14.0;
           effects.add(VisualEffect(
             type: VfxType.spearPierce,
             row: target.visualRow,
             col: target.visualCol,
             fromRow: attacker.visualRow,
             fromCol: attacker.visualCol,
-            toRow: target.visualRow + dirR * 0.25,
-            toCol: target.visualCol + dirC * 0.25,
-            radiusHex: 0.45,
+            toRow: target.visualRow + dirR * 0.32,
+            toCol: target.visualCol + dirC * 0.32,
+            radiusHex: 0.52,
             color: elem.primary,
             secondaryColor: elem.core,
             angle: ang,
-            duration: 0.18,
+            duration: 0.22,
           ));
+          _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 4, speed: 2.4);
         case AttackStyle.brawlerPunch:
-          attacker.lungeOffsetX = dirC * 11.0 + (-dirR) * attacker.attackSide * 3.0;
-          attacker.lungeOffsetY = dirR * 10.0 + dirC * attacker.attackSide * 3.0;
+          attacker.lungeOffsetX = dirC * 13.0 + (-dirR) * attacker.attackSide * 3.5;
+          attacker.lungeOffsetY = dirR * 11.5 + dirC * attacker.attackSide * 3.5;
+          addShake(0.08);
           effects.add(VisualEffect(
             type: VfxType.punchShock,
-            row: target.visualRow,
-            col: target.visualCol,
-            radiusHex: 0.50,
-            color: elem.primary,
-            secondaryColor: elem.core,
-            angle: ang,
-            duration: 0.20,
-          ));
-        case AttackStyle.beastClaw:
-          attacker.lungeOffsetX = dirC * 12.0;
-          attacker.lungeOffsetY = dirR * 11.0;
-          effects.add(VisualEffect(
-            type: VfxType.clawRake,
             row: target.visualRow,
             col: target.visualCol,
             radiusHex: 0.58,
             color: elem.primary,
             secondaryColor: elem.core,
             angle: ang,
-            duration: 0.22,
+            duration: 0.24,
           ));
+          _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 5, speed: 2.5);
+        case AttackStyle.beastClaw:
+          attacker.lungeOffsetX = dirC * 14.0;
+          attacker.lungeOffsetY = dirR * 12.5;
+          effects.add(VisualEffect(
+            type: VfxType.clawRake,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 0.68,
+            color: elem.primary,
+            secondaryColor: elem.core,
+            angle: ang,
+            duration: 0.25,
+          ));
+          _spawnElementalParticles(target.visualRow, target.visualCol, elem, count: 5, speed: 2.3);
         default:
-          attacker.lungeOffsetX = dirC * 10.0;
-          attacker.lungeOffsetY = dirR * 9.0;
+          attacker.lungeOffsetX = dirC * 11.0;
+          attacker.lungeOffsetY = dirR * 10.0;
           effects.add(VisualEffect(
             type: VfxType.burst,
             row: target.visualRow,
             col: target.visualCol,
-            radiusHex: 0.42,
+            radiusHex: 0.48,
             color: elem.primary,
-            duration: 0.20,
+            duration: 0.24,
           ));
       }
       _applyAttackOnHit(attacker, target, spawnImpactVfx: false);
@@ -1757,6 +2007,7 @@ class CombatEngine {
 
     final elem = caster.combatProfile.element;
     final motion = caster.combatProfile.castMotion;
+    _spawnElementalParticles(caster.visualRow, caster.visualCol, elem, count: 7, speed: 1.8);
 
     // Trigger body-motion ground/body telegraph VFX (no ability-name floating text!)
     switch (motion) {
@@ -2104,6 +2355,8 @@ class CombatEngine {
           angle: atan2(dr, dc),
           duration: 0.56,
         ));
+        addShake(0.28);
+        _spawnElementalParticles(oldR, oldC, VfxElement.wind, count: 10, speed: 3.2);
         for (final e in units.where((x) => x.alive && x.team != caster.team)) {
           if (_distPointToSegment(e.visualRow, e.visualCol, oldR, oldC, endR, endC) <= 1.05) {
             _applyDamage(caster, e, power,
@@ -2119,24 +2372,27 @@ class CombatEngine {
         final bonusMult = t.hp < t.maxHp * 0.45 ? 1.55 : 1.0;
         _schedule(0.22, () {
           if (!t.alive) return;
+          addShake(0.45);
+          triggerFlash(const Color(0xFFEF4444), 0.18);
           effects.add(VisualEffect(
             type: VfxType.executeMark,
             row: t.visualRow,
             col: t.visualCol,
-            radiusHex: 0.95,
+            radiusHex: 1.05,
             color: const Color(0xFFEF4444),
             secondaryColor: const Color(0xFFFDE047),
-            duration: 0.40,
+            duration: 0.44,
           ));
           effects.add(VisualEffect(
             type: VfxType.heavyCrack,
             row: t.visualRow,
             col: t.visualCol,
-            radiusHex: 1.05,
+            radiusHex: 1.15,
             color: const Color(0xFFDC2626),
             secondaryColor: const Color(0xFF7F1D1D),
-            duration: 0.42,
+            duration: 0.48,
           ));
+          _spawnBurstParticles(t.visualRow, t.visualCol, count: 14, color: const Color(0xFFEF4444), coreColor: const Color(0xFFFDE047), shape: ParticleShape.shard, speed: 3.6, size: 7.5);
           final wasAlive = t.alive;
           _applyDamage(caster, t, power * bonusMult,
               isMagic: isMagic, canCrit: true, isTrue: isTrue);
@@ -2173,6 +2429,8 @@ class CombatEngine {
           duration: 0.22,
         ));
         _schedule(0.18, () {
+          addShake(0.42);
+          triggerFlash(elem.primary, 0.20);
           effects.add(VisualEffect(
             type: VfxType.laserBeam,
             row: fromR,
@@ -2181,16 +2439,18 @@ class CombatEngine {
             fromCol: fromC,
             toRow: endR,
             toCol: endC,
-            radiusHex: 0.75,
+            radiusHex: 0.85,
             color: elem.primary,
             secondaryColor: elem.core,
-            duration: 0.46,
+            duration: 0.52,
           ));
+          _spawnElementalParticles(fromR, fromC, elem, count: 10, speed: 2.5);
           for (final e in units.where((x) => x.alive && x.team != caster.team)) {
             if (_distPointToSegment(e.visualRow, e.visualCol, fromR, fromC, endR, endC) <= 0.95) {
               _applyDamage(caster, e, power,
                   isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
               applyAbDebuffs(e);
+              _spawnElementalParticles(e.visualRow, e.visualCol, elem, count: 7, speed: 2.8);
             }
           }
         });
@@ -2231,15 +2491,17 @@ class CombatEngine {
             speed: 9.2,
             onImpact: () {
               if (!t.alive) return;
+              addShake(0.32);
               effects.add(VisualEffect(
                 type: VfxType.executeMark,
                 row: t.visualRow,
                 col: t.visualCol,
-                radiusHex: 0.78,
+                radiusHex: 0.85,
                 color: elem.primary,
                 secondaryColor: elem.core,
-                duration: 0.34,
+                duration: 0.36,
               ));
+              _spawnElementalParticles(t.visualRow, t.visualCol, elem, count: 10, speed: 3.2);
               _applyDamage(caster, t, power,
                   isMagic: isMagic, canCrit: true, isTrue: isTrue);
               applyAbDebuffs(t);
@@ -2256,11 +2518,11 @@ class CombatEngine {
           type: VfxType.muzzleFlash,
           row: caster.visualRow,
           col: caster.visualCol,
-          radiusHex: 0.55,
+          radiusHex: 0.62,
           color: const Color(0xFFF97316),
           secondaryColor: const Color(0xFFFEF08A),
           angle: atan2(targetR - caster.visualRow, targetC - caster.visualCol),
-          duration: 0.22,
+          duration: 0.24,
         ));
         projectiles.add(Projectile(
           id: 'p_${_projSerial++}',
@@ -2273,26 +2535,31 @@ class CombatEngine {
           isSpell: true,
           style: ProjectileStyle.rocket,
           element: VfxElement.fire,
-          scale: 1.7,
-          speed: 4.2,
+          scale: 1.75,
+          arcHeight: 34.0,
+          speed: 4.0,
           onImpact: () {
+            addShake(0.52);
+            triggerFlash(const Color(0xFFF97316), 0.24);
             effects.add(VisualEffect(
               type: VfxType.groundScorch,
               row: targetR,
               col: targetC,
-              radiusHex: radius.toDouble() + 0.35,
+              radiusHex: radius.toDouble() + 0.45,
               color: const Color(0xFFF97316),
               secondaryColor: const Color(0xFFDC2626),
-              duration: 0.55,
+              duration: 0.62,
             ));
             effects.add(VisualEffect(
               type: VfxType.ring,
               row: targetR,
               col: targetC,
-              radiusHex: radius.toDouble() + 0.4,
+              radiusHex: radius.toDouble() + 0.6,
               color: const Color(0xFFFEF08A),
-              duration: 0.40,
+              duration: 0.46,
             ));
+            _spawnBurstParticles(targetR, targetC, count: 16, color: const Color(0xFFF97316), coreColor: const Color(0xFFFEF08A), shape: ParticleShape.flame, speed: 3.8, size: 9.5, gravity: -30.0);
+            _spawnBurstParticles(targetR, targetC, count: 8, color: const Color(0xFF94A3B8), shape: ParticleShape.smoke, speed: 2.2, size: 11.0, endSize: 3.0, duration: 0.72, vz: 30.0, gravity: -15.0, additive: false);
             for (final e in units.where((x) =>
                 x.alive &&
                 x.team != caster.team &&
@@ -2618,17 +2885,20 @@ class CombatEngine {
           ..sort((a, b) => a.hp.compareTo(b.hp));
         final picked = targets.take(max(3, caster.ability.radius)).toList();
         _schedule(0.24, () {
+          addShake(0.45);
+          triggerFlash(elem.primary, 0.22);
           for (final e in picked) {
             if (!e.alive) continue;
             effects.add(VisualEffect(
               type: VfxType.skyPillar,
               row: e.visualRow,
               col: e.visualCol,
-              radiusHex: 0.72,
+              radiusHex: 0.78,
               color: elem.primary,
               secondaryColor: elem.core,
-              duration: 0.52,
+              duration: 0.56,
             ));
+            _spawnElementalParticles(e.visualRow, e.visualCol, elem, count: 9, speed: 2.8);
             _applyDamage(caster, e, power * 0.78,
                 isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
             applyAbDebuffs(e);
@@ -2644,22 +2914,25 @@ class CombatEngine {
           type: VfxType.meteor,
           row: t.visualRow,
           col: t.visualCol,
-          radiusHex: 1.15,
+          radiusHex: 1.25,
           color: VfxElement.voidElement.primary,
           secondaryColor: VfxElement.voidElement.secondary,
-          duration: 0.58,
+          duration: 0.62,
         ));
         _schedule(0.28, () {
           if (!t.alive) return;
+          addShake(0.48);
+          triggerFlash(VfxElement.voidElement.primary, 0.22);
           effects.add(VisualEffect(
             type: VfxType.executeMark,
             row: t.visualRow,
             col: t.visualCol,
-            radiusHex: 0.95,
+            radiusHex: 1.05,
             color: VfxElement.voidElement.primary,
             secondaryColor: VfxElement.voidElement.core,
-            duration: 0.36,
+            duration: 0.40,
           ));
+          _spawnElementalParticles(t.visualRow, t.visualCol, VfxElement.voidElement, count: 14, speed: 3.4);
           final execMult = t.hp < t.maxHp * 0.40 ? 1.4 : 1.0;
           _applyDamage(caster, t, power * execMult,
               isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
@@ -2672,16 +2945,19 @@ class CombatEngine {
           primaryTarget.visualRow - caster.visualRow,
           primaryTarget.visualCol - caster.visualCol,
         );
+        addShake(0.36);
+        triggerFlash(elem.primary, 0.16);
         effects.add(VisualEffect(
           type: VfxType.dragonCone,
           row: caster.visualRow,
           col: caster.visualCol,
-          radiusHex: 3.6,
+          radiusHex: 3.8,
           color: elem.primary,
           secondaryColor: elem.core,
           angle: ang,
-          duration: 0.54,
+          duration: 0.58,
         ));
+        _spawnElementalParticles(caster.visualRow + sin(ang) * 1.1, caster.visualCol + cos(ang) * 1.1, elem, count: 12, speed: 3.0);
         for (final e in units.where((x) => x.alive && x.team != caster.team)) {
           if (_isInCone(caster, ang, e, 4.6, 0.72)) {
             _applyDamage(caster, e, power,
@@ -2953,15 +3229,18 @@ class CombatEngine {
           duration: 0.65,
         ));
         _schedule(0.28, () {
+          addShake(0.42);
+          triggerFlash(elem.primary, 0.18);
           effects.add(VisualEffect(
             type: elem == VfxElement.ice ? VfxType.iceNova : VfxType.groundScorch,
             row: tR,
             col: tC,
-            radiusHex: radius.toDouble() + 0.25,
+            radiusHex: radius.toDouble() + 0.35,
             color: elem.primary,
             secondaryColor: elem.core,
-            duration: 0.36,
+            duration: 0.44,
           ));
+          _spawnElementalParticles(tR, tC, elem, count: 14, speed: 3.4);
           for (final e in units.where((x) =>
               x.alive &&
               x.team != caster.team &&
@@ -2974,23 +3253,25 @@ class CombatEngine {
 
       case AbilityType.knockupSlam:
         final radius = max(1, caster.ability.radius);
+        addShake(0.32);
         effects.add(VisualEffect(
           type: VfxType.heavyCrack,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
-          radiusHex: radius.toDouble() + 0.2,
+          radiusHex: radius.toDouble() + 0.3,
           color: elem.primary,
           secondaryColor: elem.secondary,
-          duration: 0.55,
+          duration: 0.58,
         ));
         effects.add(VisualEffect(
           type: VfxType.knockupCrack,
           row: primaryTarget.visualRow,
           col: primaryTarget.visualCol,
-          radiusHex: radius.toDouble() + 0.2,
+          radiusHex: radius.toDouble() + 0.3,
           color: elem.core,
-          duration: 0.45,
+          duration: 0.48,
         ));
+        _spawnBurstParticles(primaryTarget.visualRow, primaryTarget.visualCol, count: 10, color: elem.primary, coreColor: elem.core, shape: ParticleShape.shard, speed: 3.2, size: 6.5);
         for (final e in units.where((x) =>
             x.alive &&
             x.team != caster.team &&
@@ -3138,11 +3419,27 @@ class CombatEngine {
     final diff = target.hp - before;
     if (diff > 1 && healer != null) healer.healingDone += diff;
     if (diff >= 12) {
+      _spawnBurstParticles(
+        target.visualRow,
+        target.visualCol,
+        count: 3,
+        color: const Color(0xFF4ADE80),
+        coreColor: const Color(0xFFDCFCE7),
+        shape: ParticleShape.plus,
+        speed: 0.7,
+        size: 7.0,
+        endSize: 2.0,
+        duration: 0.55,
+        vz: 42.0,
+        gravity: -15.0,
+      );
       floatingTexts.add(FloatingText(
         text: '+${diff.round()}',
         row: target.visualRow - 0.1,
         col: target.visualCol,
         color: const Color(0xFF4ADE80),
+        isHeal: true,
+        driftX: (_rng.nextDouble() - 0.5) * 14.0,
       ));
     }
   }
@@ -3247,9 +3544,36 @@ class CombatEngine {
 
     target.hp -= dmg;
     target.hitFlash = isDot ? 0.25 : 1.0;
+    target.hitTintColor = isCrit
+        ? const Color(0xFFFDE047)
+        : (isTrue
+            ? const Color(0xFFFFFFFF)
+            : (isMagic ? const Color(0xFF93C5FD) : const Color(0xFFFFEDD5)));
+    if (!isDot) {
+      target.impactScalePulse = isCrit ? 0.22 : 0.10;
+    }
     if (!isDot && attacker != null) {
-      final pushDir = target.visualCol >= attacker.visualCol ? 1.0 : -1.0;
-      target.recoilOffsetX = pushDir * (isCrit ? 6.5 : 3.5);
+      final dR = target.visualRow - attacker.visualRow;
+      final dC = target.visualCol - attacker.visualCol;
+      final dLen = max(0.01, sqrt(dR * dR + dC * dC));
+      final kick = isCrit ? 9.5 : 4.5;
+      target.recoilOffsetX = (dC / dLen) * kick;
+      target.recoilOffsetY = (dR / dLen) * kick * 0.65;
+    }
+    if (isCrit && !isDot) {
+      addShake(0.16);
+      _spawnBurstParticles(
+        target.visualRow,
+        target.visualCol,
+        count: 6,
+        color: const Color(0xFFFDE047),
+        coreColor: const Color(0xFFFFFFFF),
+        shape: ParticleShape.star,
+        speed: 3.1,
+        size: 7.5,
+        endSize: 1.0,
+        duration: 0.42,
+      );
     }
     target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
 
@@ -3305,7 +3629,7 @@ class CombatEngine {
 
     if (dmg >= 1 && (!isDot || dmg >= 15)) {
       floatingTexts.add(FloatingText(
-        text: isCrit ? '${dmg.round()}!' : '${dmg.round()}',
+        text: isCrit ? '✦${dmg.round()}!' : '${dmg.round()}',
         row: target.visualRow - 0.15,
         col: target.visualCol + (_rng.nextDouble() - 0.5) * 0.25,
         color: isTrue
@@ -3316,6 +3640,9 @@ class CombatEngine {
                     ? const Color(0xFF93C5FD)
                     : const Color(0xFFFB923C),
         isBig: isCrit,
+        isCrit: isCrit,
+        driftX: (_rng.nextDouble() - 0.5) * 26.0,
+        duration: isCrit ? 0.92 : 0.72,
       ));
     }
 
@@ -3326,6 +3653,32 @@ class CombatEngine {
       target.deathProgress = 0.0;
       target.lastDeathRow = target.visualRow;
       target.lastDeathCol = target.visualCol;
+
+      // Dramatic soul burst + ring shockwave + micro shake on unit elimination!
+      addShake(0.22);
+      effects.add(VisualEffect(
+        type: VfxType.ring,
+        row: target.visualRow,
+        col: target.visualCol,
+        radiusHex: 1.05,
+        color: target.team == 0 ? const Color(0xFF38BDF8) : const Color(0xFFF43F5E),
+        secondaryColor: const Color(0xFFFFFFFF),
+        duration: 0.45,
+      ));
+      _spawnBurstParticles(
+        target.visualRow,
+        target.visualCol,
+        count: 14,
+        color: target.team == 0 ? const Color(0xFF38BDF8) : const Color(0xFFFB7185),
+        coreColor: const Color(0xFFFFFFFF),
+        shape: ParticleShape.diamond,
+        speed: 3.0,
+        size: 7.5,
+        endSize: 0.8,
+        duration: 0.65,
+        vz: 95.0,
+        gravity: 35.0,
+      );
 
       // Authentic Krug mechanic: surviving Krugs heal to full when another Krug dies!
       if (target.pveSpriteKey == 'krug') {
