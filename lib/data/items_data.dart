@@ -18,6 +18,12 @@ class ItemsData {
     'spatula',
   ];
 
+  static const List<String> consumableIds = [
+    'duplicator',
+    'reforger',
+    'remover',
+  ];
+
   static const List<ItemDefinition> allItems = [
     // --- 9 Base Components (8 Combat + Spatula) ---
     ItemDefinition(
@@ -732,6 +738,47 @@ class ItemsData {
       recipe: ['spatula', 'glove'],
       stats: StatBonus(critChance: 0.15),
     ),
+
+    // --- 3 Consumable Items (TFT Utility) ---
+    ItemDefinition(
+      id: 'duplicator',
+      name: 'Máy Nhân Bản Tướng',
+      shortName: 'Nhân Bản',
+      description:
+          'Kéo lên tướng trên bàn cờ/hàng chờ để tạo thêm 1 bản sao 1★ (tự gộp 2★/3★).',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#38BDF8',
+      accentHex: '#E0F2FE',
+      iconKey: 'duplicator',
+      stats: StatBonus(),
+    ),
+    ItemDefinition(
+      id: 'reforger',
+      name: 'Búa Rèn',
+      shortName: 'Búa Rèn',
+      description:
+          'Kéo lên tướng cầm đồ để tháo & rèn lại toàn bộ trang bị sang món cùng bậc ngẫu nhiên.',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#A855F7',
+      accentHex: '#E9D5FF',
+      iconKey: 'reforger',
+      stats: StatBonus(),
+    ),
+    ItemDefinition(
+      id: 'remover',
+      name: 'Nam Châm Ma Thuật',
+      shortName: 'Gỡ Đồ',
+      description:
+          'Kéo lên tướng cầm đồ để tháo nhanh toàn bộ trang bị về Kệ Đồ.',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#FACC15',
+      accentHex: '#FEF08A',
+      iconKey: 'remover',
+      stats: StatBonus(),
+    ),
   ];
 
   static final Map<String, ItemDefinition> _byId = {
@@ -740,7 +787,7 @@ class ItemsData {
 
   static final Map<String, ItemDefinition> _recipeLookup = {
     for (final item in allItems)
-      if (!item.isComponent && item.recipe.length == 2)
+      if (!item.isComponent && !item.isConsumable && item.recipe.length == 2)
         _pairKey(item.recipe[0], item.recipe[1]): item,
   };
 
@@ -748,6 +795,8 @@ class ItemsData {
       a.compareTo(b) <= 0 ? '$a+$b' : '$b+$a';
 
   static ItemDefinition? byId(String id) => _byId[id];
+
+  static bool isConsumable(String id) => byId(id)?.isConsumable ?? false;
 
   static String displayNameFor(String id, SetDefinition set) {
     final item = byId(id);
@@ -757,6 +806,24 @@ class ItemsData {
       if (t != null) return 'Ấn ${t.name}';
     }
     return item.name;
+  }
+
+  static String displayDescriptionFor(String id, SetDefinition set) {
+    final item = byId(id);
+    if (item == null) return '';
+    if (item.isEmblem) {
+      final t = set.emblemTraitFor(id);
+      if (t != null) {
+        final statIdx = item.description.indexOf('&');
+        final statSuffix =
+            statIdx != -1 ? ' ${item.description.substring(statIdx)}' : '';
+        return 'Tướng mang trở thành ${t.name} (+1 ${t.name})$statSuffix';
+      }
+    }
+    if (id == 'spatula') {
+      return 'Ghép với đồ cơ bản để tạo Ấn Tộc/Hệ mùa ${set.seasonNumber} hoặc Vương Miện.';
+    }
+    return item.description;
   }
 
   static ItemDefinition? combineItems(String a, String b) {
@@ -774,9 +841,14 @@ class ItemsData {
   static List<ItemDefinition> get standardComponents =>
       allItems.where((i) => i.isComponent && i.id != 'spatula').toList();
 
-  static List<ItemDefinition> get combinedItems =>
-      allItems.where((i) => !i.isComponent && !i.isEmblem && !i.isCrown).toList();
+  static List<ItemDefinition> get combinedItems => allItems
+      .where((i) =>
+          !i.isComponent && !i.isEmblem && !i.isCrown && !i.isConsumable)
+      .toList();
 
   static List<ItemDefinition> get emblems =>
       allItems.where((i) => i.isEmblem).toList();
+
+  static List<ItemDefinition> get consumables =>
+      allItems.where((i) => i.isConsumable).toList();
 }

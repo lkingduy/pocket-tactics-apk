@@ -686,7 +686,8 @@
           }
         }
       ],
-      "mechanicKey": "assassin"
+      "mechanicKey": "assassin",
+      "emblemComponent": "glove"
     },
     {
       "id": "protector",

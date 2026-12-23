@@ -335,18 +335,41 @@ class ShopManager {
     player.units.remove(unit);
   }
 
+  static bool _consumeUtility(
+    PlayerState player,
+    String itemId,
+    int Function() getLegacy,
+    void Function() decLegacy,
+  ) {
+    final bagIdx = player.itemBag.indexOf(itemId);
+    if (bagIdx != -1) {
+      player.itemBag.removeAt(bagIdx);
+      return true;
+    }
+    if (getLegacy() > 0) {
+      decLegacy();
+      return true;
+    }
+    return false;
+  }
+
   static bool useDuplicator(
     MatchState match,
     PlayerState player,
     UnitInstance target, {
     void Function(UnitInstance mergedUnit, int newStar)? onMerged,
   }) {
-    if (player.duplicators <= 0) return false;
+    if (player.duplicatorCount <= 0) return false;
     final benchSlot = player.firstEmptyBenchSlot();
     final canAutoMerge = countCopies(player, target.championId, 1) >= 2;
     if (benchSlot == null && !canAutoMerge) return false;
 
-    player.duplicators--;
+    _consumeUtility(
+      player,
+      'duplicator',
+      () => player.duplicators,
+      () => player.duplicators--,
+    );
     player.units.add(UnitInstance(
       id: match.allocateUnitId(),
       championId: target.championId,
@@ -362,8 +385,13 @@ class ShopManager {
   }
 
   static bool useRemover(PlayerState player, UnitInstance target) {
-    if (player.removers <= 0 || target.itemIds.isEmpty) return false;
-    player.removers--;
+    if (player.removerCount <= 0 || target.itemIds.isEmpty) return false;
+    _consumeUtility(
+      player,
+      'remover',
+      () => player.removers,
+      () => player.removers--,
+    );
     player.itemBag.addAll(target.itemIds);
     target.itemIds.clear();
     return true;
@@ -376,8 +404,13 @@ class ShopManager {
     UnitInstance target,
     Random rng,
   ) {
-    if (player.reforgers <= 0 || target.itemIds.isEmpty) return false;
-    player.reforgers--;
+    if (player.reforgerCount <= 0 || target.itemIds.isEmpty) return false;
+    _consumeUtility(
+      player,
+      'reforger',
+      () => player.reforgers,
+      () => player.reforgers--,
+    );
     final stdComps = ItemsData.standardComponentIds;
     final combined = ItemsData.combinedItems.map((i) => i.id).toList();
     for (final id in List<String>.from(target.itemIds)) {
@@ -402,6 +435,54 @@ class ShopManager {
     return true;
   }
 
+  /// Removes a single equipped item at [itemIndex] back into the item bag (free).
+  static bool unequipItemFromUnit(
+    PlayerState player,
+    UnitInstance unit,
+    int itemIndex,
+  ) {
+    if (itemIndex < 0 || itemIndex >= unit.itemIds.length) return false;
+    final removed = unit.itemIds.removeAt(itemIndex);
+    player.itemBag.add(removed);
+    return true;
+  }
+
+  /// Removes all equipped items from [unit] back into the item bag (free).
+  static bool unequipAllItemsFromUnit(
+    PlayerState player,
+    UnitInstance unit,
+  ) {
+    if (unit.itemIds.isEmpty) return false;
+    player.itemBag.addAll(unit.itemIds);
+    unit.itemIds.clear();
+    return true;
+  }
+
+  /// Combines two component items inside [player.itemBag] at distinct indices.
+  /// Places the crafted item at [toIndex] (adjusted if [fromIndex] < [toIndex]).
+  static ItemDefinition? combineInBag(
+    PlayerState player,
+    int fromIndex,
+    int toIndex,
+  ) {
+    if (fromIndex == toIndex) return null;
+    if (fromIndex < 0 ||
+        fromIndex >= player.itemBag.length ||
+        toIndex < 0 ||
+        toIndex >= player.itemBag.length) {
+      return null;
+    }
+    final combined = ItemsData.combineItems(
+      player.itemBag[fromIndex],
+      player.itemBag[toIndex],
+    );
+    if (combined == null) return null;
+    player.itemBag.removeAt(fromIndex);
+    final adjustedTo = fromIndex < toIndex ? toIndex - 1 : toIndex;
+    player.itemBag[adjustedTo] = combined.id;
+    return combined;
+  }
+
   /// Live craft preview when dragging/hovering [itemId] over [unit].
   static (ItemDefinition? result, bool canEquip) previewEquipResult(
     UnitInstance unit,
@@ -409,6 +490,13 @@ class ShopManager {
   ) {
     final item = ItemsData.byId(itemId);
     if (item == null) return (null, false);
+    if (item.isConsumable) {
+      if (item.id == 'duplicator') return (item, true);
+      if (item.id == 'reforger' || item.id == 'remover') {
+        return (item, unit.itemIds.isNotEmpty);
+      }
+      return (null, false);
+    }
     if (item.isComponent) {
       final compIdx = unit.itemIds.indexWhere(
         (id) => ItemsData.byId(id)?.isComponent ?? false,
@@ -427,9 +515,22 @@ class ShopManager {
     UnitInstance unit,
     String itemId, {
     bool fromBag = true,
+    int? bagIndex,
   }) {
     final item = ItemsData.byId(itemId);
-    if (item == null) return false;
+    if (item == null || item.isConsumable) return false;
+
+    void removeFromBag() {
+      if (!fromBag) return;
+      if (bagIndex != null &&
+          bagIndex >= 0 &&
+          bagIndex < player.itemBag.length &&
+          player.itemBag[bagIndex] == itemId) {
+        player.itemBag.removeAt(bagIndex);
+      } else {
+        player.itemBag.remove(itemId);
+      }
+    }
 
     if (item.isComponent) {
       final compIdx = unit.itemIds.indexWhere(
@@ -439,7 +540,7 @@ class ShopManager {
         final existingComp = unit.itemIds[compIdx];
         final combined = ItemsData.combineItems(existingComp, itemId);
         if (combined != null) {
-          if (fromBag) player.itemBag.remove(itemId);
+          removeFromBag();
           unit.itemIds[compIdx] = combined.id;
           return true;
         }
@@ -447,7 +548,7 @@ class ShopManager {
     }
 
     if (unit.itemIds.length < 3) {
-      if (fromBag) player.itemBag.remove(itemId);
+      removeFromBag();
       unit.itemIds.add(itemId);
       return true;
     }

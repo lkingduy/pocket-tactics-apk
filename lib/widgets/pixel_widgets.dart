@@ -3,6 +3,7 @@ import '../data/items_data.dart';
 import '../models/item.dart';
 import '../models/set_definition.dart';
 import '../services/pixel_asset_cache.dart';
+import 'game/trait_icon.dart';
 
 /// Shared color palette for the retro pixel handheld theme.
 class PixelTheme {
@@ -212,13 +213,22 @@ class PixelButton extends StatelessWidget {
   }
 }
 
-/// Interactive 8x8 Item Recipe Reference Modal.
-void showItemRecipesDialog(BuildContext context) {
+/// Interactive 9x9 Item Recipe Reference Modal with exact per-season Spatula emblems.
+void showItemRecipesDialog(
+  BuildContext context, {
+  SetDefinition? set,
+  List<SetDefinition>? sets,
+}) {
   final comps = ItemsData.components;
+  final seasonOptions = set == null && sets != null && sets.length > 1
+      ? sets
+      : const <SetDefinition>[];
   showDialog<void>(
     context: context,
     builder: (ctx) {
       String selectedId = comps.first.id;
+      SetDefinition? activeSet =
+          set ?? (sets != null && sets.isNotEmpty ? sets.first : null);
       return StatefulBuilder(
         builder: (ctx, setState) {
           final sel = ItemsData.byId(selectedId)!;
@@ -229,7 +239,7 @@ void showItemRecipesDialog(BuildContext context) {
               side: const BorderSide(color: PixelTheme.gold, width: 1.8),
             ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 680, maxHeight: 360),
+              constraints: const BoxConstraints(maxWidth: 700, maxHeight: 400),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(
@@ -237,24 +247,75 @@ void showItemRecipesDialog(BuildContext context) {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.auto_fix_high, color: PixelTheme.gold, size: 18),
+                        const Icon(Icons.auto_fix_high,
+                            color: PixelTheme.gold, size: 18),
                         const SizedBox(width: 6),
-                        const Text(
-                          'BẢNG GHÉP TRANG BỊ (36 + XẺNG VÀNG)',
-                          style: TextStyle(
-                            color: PixelTheme.gold,
-                            fontWeight: FontWeight.w900,
-                            fontSize: 13,
+                        Expanded(
+                          child: Text(
+                            activeSet != null
+                                ? 'BẢNG GHÉP TRANG BỊ • ${activeSet!.name.toUpperCase()}'
+                                : 'BẢNG GHÉP TRANG BỊ (36 + XẺNG VÀNG)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: PixelTheme.gold,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
-                        const Spacer(),
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           onPressed: () => Navigator.of(ctx).pop(),
-                          icon: const Icon(Icons.close, color: Colors.white70, size: 18),
+                          icon: const Icon(Icons.close,
+                              color: Colors.white70, size: 18),
                         ),
                       ],
                     ),
+                    if (seasonOptions.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (final s in seasonOptions)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: InkWell(
+                                  onTap: () => setState(() => activeSet = s),
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: activeSet?.id == s.id
+                                          ? PixelTheme.cyan
+                                              .withValues(alpha: 0.25)
+                                          : PixelTheme.bg,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: activeSet?.id == s.id
+                                            ? PixelTheme.cyan
+                                            : PixelTheme.border,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'Mùa ${s.seasonNumber}',
+                                      style: TextStyle(
+                                        color: activeSet?.id == s.id
+                                            ? PixelTheme.cyan
+                                            : PixelTheme.textMuted,
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 6),
                     Wrap(
                       spacing: 6,
@@ -265,7 +326,8 @@ void showItemRecipesDialog(BuildContext context) {
                             onTap: () => setState(() => selectedId = c.id),
                             borderRadius: BorderRadius.circular(6),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
                                 color: c.id == selectedId
                                     ? PixelTheme.gold.withValues(alpha: 0.22)
@@ -299,54 +361,89 @@ void showItemRecipesDialog(BuildContext context) {
                     const SizedBox(height: 8),
                     Expanded(
                       child: GridView.builder(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          mainAxisExtent: 46,
+                          mainAxisExtent: 48,
                           crossAxisSpacing: 8,
                           mainAxisSpacing: 6,
                         ),
                         itemCount: comps.length,
                         itemBuilder: (_, idx) {
                           final other = comps[idx];
-                          final result = ItemsData.combineItems(sel.id, other.id);
+                          final result =
+                              ItemsData.combineItems(sel.id, other.id);
                           if (result == null) return const SizedBox.shrink();
+                          final emblemTrait =
+                              result.isEmblem && activeSet != null
+                                  ? activeSet!.emblemTraitFor(result.id)
+                                  : null;
+                          final resultName = activeSet != null
+                              ? ItemsData.displayNameFor(result.id, activeSet!)
+                              : result.name;
+                          final resultDesc = activeSet != null
+                              ? ItemsData.displayDescriptionFor(
+                                  result.id, activeSet!)
+                              : result.description;
+
                           return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
                               color: PixelTheme.panelLight,
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: PixelTheme.border),
+                              border: Border.all(
+                                color: emblemTrait != null
+                                    ? emblemTrait.color.withValues(alpha: 0.7)
+                                    : PixelTheme.border,
+                              ),
                             ),
                             child: Row(
                               children: [
                                 PixelItemIcon(item: sel, size: 18),
-                                const Text('+', style: TextStyle(color: Colors.white54, fontSize: 11)),
+                                const Text('+',
+                                    style: TextStyle(
+                                        color: Colors.white54, fontSize: 11)),
                                 PixelItemIcon(item: other, size: 18),
-                                const Text(' → ', style: TextStyle(color: PixelTheme.gold, fontSize: 11)),
+                                const Text(' → ',
+                                    style: TextStyle(
+                                        color: PixelTheme.gold, fontSize: 11)),
                                 PixelItemIcon(item: result, size: 22),
+                                if (emblemTrait != null) ...[
+                                  const SizedBox(width: 3),
+                                  TraitIcon(
+                                    trait: emblemTrait,
+                                    size: 16,
+                                    showHexFrame: true,
+                                    frameFill: const Color(0xCC0A0E17),
+                                    frameColor: emblemTrait.color,
+                                  ),
+                                ],
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        result.name,
+                                        resultName,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: PixelTheme.textPrimary,
+                                        style: TextStyle(
+                                          color: emblemTrait?.color ??
+                                              PixelTheme.textPrimary,
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                       Text(
-                                        result.description,
+                                        resultDesc,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           color: PixelTheme.textMuted,
-                                          fontSize: 9.5,
+                                          fontSize: 9.2,
                                         ),
                                       ),
                                     ],

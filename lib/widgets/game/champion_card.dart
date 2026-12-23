@@ -20,9 +20,12 @@ void showChampionDetailDialog({
   int removers = 0,
   int reforgers = 0,
   bool canSell = false,
+  bool canModifyItems = false,
   VoidCallback? onDuplicate,
   VoidCallback? onRemoveItems,
   VoidCallback? onReforgeItems,
+  void Function(int itemIndex)? onUnequipItem,
+  VoidCallback? onUnequipAllItems,
   VoidCallback? onSell,
   void Function(TraitDefinition trait)? onTraitTap,
 }) {
@@ -40,299 +43,371 @@ void showChampionDetailDialog({
 
   showDialog<void>(
     context: context,
-    builder: (ctx) => Dialog(
-      backgroundColor: PixelTheme.panel,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: costColor, width: 2.2),
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 470),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: PixelTheme.bg,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: costColor, width: 2),
-                    ),
-                    child: Stack(
-                      children: [
-                        PixelUnitIcon(champion: champion, size: 68),
-                        Positioned(
-                          right: 2,
-                          bottom: 2,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 5, vertical: 1),
-                            decoration: BoxDecoration(
-                              color: const Color(0xDD0A0E17),
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: costColor, width: 1),
-                            ),
-                            child: Text(
-                              '${champion.cost}g',
-                              style: const TextStyle(
-                                color: PixelTheme.gold,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setModalState) => Dialog(
+        backgroundColor: PixelTheme.panel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: costColor, width: 2.2),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 470),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: PixelTheme.bg,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: costColor, width: 2),
+                      ),
+                      child: Stack(
+                        children: [
+                          PixelUnitIcon(champion: champion, size: 68),
+                          Positioned(
+                            right: 2,
+                            bottom: 2,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 5, vertical: 1),
+                              decoration: BoxDecoration(
+                                color: const Color(0xDD0A0E17),
+                                borderRadius: BorderRadius.circular(4),
+                                border: Border.all(color: costColor, width: 1),
+                              ),
+                              child: Text(
+                                '${champion.cost}g',
+                                style: const TextStyle(
+                                  color: PixelTheme.gold,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${champion.name}'
-                          '${unit != null ? ' ${'★' * starLevel}' : ''}'
-                          '${unit?.isChosen == true ? (set.mechanic == SetMechanic.headliner ? ' [SIÊU SAO]' : ' [TINH ANH]') : ''}',
-                          style: TextStyle(
-                            color: unit?.isChosen == true
-                                ? PixelTheme.gold
-                                : PixelTheme.textPrimary,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        if (unit?.isChosen == true &&
-                            (unit!.chosenStatType != null ||
-                                unit.headlinerEffectDesc != null)) ...[
-                          const SizedBox(height: 2),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            unit.headlinerEffectDesc ??
-                                'Thưởng Tinh Anh: ${ShopManager.chosenStatLabel(unit.chosenStatType)}',
-                            style: const TextStyle(
-                              color: PixelTheme.gold,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
+                            '${champion.name}'
+                            '${unit != null ? ' ${'★' * starLevel}' : ''}'
+                            '${unit?.isChosen == true ? (set.mechanic == SetMechanic.headliner ? ' [SIÊU SAO]' : ' [TINH ANH]') : ''}',
+                            style: TextStyle(
+                              color: unit?.isChosen == true
+                                  ? PixelTheme.gold
+                                  : PixelTheme.textPrimary,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
                             ),
                           ),
-                        ],
-                        const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            for (final tid in traitIds)
-                              if (set.getTrait(tid) != null)
-                                InkWell(
-                                  onTap: onTraitTap == null
-                                      ? null
-                                      : () {
-                                          Navigator.of(ctx).pop();
-                                          onTraitTap(set.getTrait(tid)!);
-                                        },
-                                  borderRadius: BorderRadius.circular(5),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 7, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: set
-                                          .getTrait(tid)!
-                                          .color
-                                          .withValues(alpha: 0.18),
-                                      borderRadius: BorderRadius.circular(5),
-                                      border: Border.all(
+                          if (unit?.isChosen == true &&
+                              (unit!.chosenStatType != null ||
+                                  unit.headlinerEffectDesc != null)) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              unit.headlinerEffectDesc ??
+                                  'Thưởng Tinh Anh: ${ShopManager.chosenStatLabel(unit.chosenStatType)}',
+                              style: const TextStyle(
+                                color: PixelTheme.gold,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            children: [
+                              for (final tid in traitIds)
+                                if (set.getTrait(tid) != null)
+                                  InkWell(
+                                    onTap: onTraitTap == null
+                                        ? null
+                                        : () {
+                                            Navigator.of(ctx).pop();
+                                            onTraitTap(set.getTrait(tid)!);
+                                          },
+                                    borderRadius: BorderRadius.circular(5),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 7, vertical: 3),
+                                      decoration: BoxDecoration(
                                         color: set
                                             .getTrait(tid)!
                                             .color
-                                            .withValues(alpha: 0.65),
+                                            .withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(5),
+                                        border: Border.all(
+                                          color: set
+                                              .getTrait(tid)!
+                                              .color
+                                              .withValues(alpha: 0.65),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          TraitIcon(
+                                            trait: set.getTrait(tid)!,
+                                            size: 14,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            '${set.getTrait(tid)!.name}${unit?.bonusTraitId == tid ? ' (+1)' : ''}',
+                                            style: TextStyle(
+                                              color: set.getTrait(tid)!.color,
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        TraitIcon(
-                                          trait: set.getTrait(tid)!,
-                                          size: 14,
-                                        ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          '${set.getTrait(tid)!.name}${unit?.bonusTraitId == tid ? ' (+1)' : ''}',
-                                          style: TextStyle(
-                                            color: set.getTrait(tid)!.color,
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
                                   ),
-                                ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () => Navigator.of(ctx).pop(),
-                    icon: const Icon(Icons.close, color: Colors.white70),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              // Compact stat chips
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  _statPill('HP', '${(champion.hp * starMult).round()}', PixelTheme.green),
-                  _statPill('SMCK', '${(champion.ad * starMult).round()}', const Color(0xFFFB923C)),
-                  _statPill('TĐ', champion.attackSpeed.toStringAsFixed(2), PixelTheme.gold),
-                  _statPill('Tầm', '${champion.range}', PixelTheme.cyan),
-                  _statPill('Mana', '${champion.startMana}/${champion.maxMana}', const Color(0xFF60A5FA)),
-                  if (champion.isDragon)
-                    _statPill('Ô', '2 ô', PixelTheme.purple),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: PixelTheme.bg,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: PixelTheme.border),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Kỹ năng: ${champion.ability.name}',
-                      style: const TextStyle(
-                        color: PixelTheme.gold,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w900,
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      champion.ability.description,
-                      style: const TextStyle(
-                        color: PixelTheme.textPrimary,
-                        fontSize: 11.5,
-                        height: 1.3,
-                      ),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close, color: Colors.white70),
                     ),
                   ],
                 ),
-              ),
-              if (unit != null && unit.itemIds.isNotEmpty) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
+                // Compact stat chips
                 Wrap(
                   spacing: 6,
-                  runSpacing: 4,
+                  runSpacing: 6,
                   children: [
-                    for (final iid in unit.itemIds)
-                      if (ItemsData.byId(iid) != null)
-                        Chip(
-                          backgroundColor: PixelTheme.panelLight,
-                          avatar: PixelItemIcon(
-                            item: ItemsData.byId(iid)!,
-                            size: 20,
-                          ),
-                          label: Text(
-                            ItemsData.displayNameFor(iid, set),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: PixelTheme.textPrimary,
-                            ),
-                          ),
-                          visualDensity: VisualDensity.compact,
+                    _statPill('HP', '${(champion.hp * starMult).round()}',
+                        PixelTheme.green),
+                    _statPill('SMCK', '${(champion.ad * starMult).round()}',
+                        const Color(0xFFFB923C)),
+                    _statPill('TĐ', champion.attackSpeed.toStringAsFixed(2),
+                        PixelTheme.gold),
+                    _statPill('Tầm', '${champion.range}', PixelTheme.cyan),
+                    _statPill('Mana', '${champion.startMana}/${champion.maxMana}',
+                        const Color(0xFF60A5FA)),
+                    if (champion.isDragon)
+                      _statPill('Ô', '2 ô', PixelTheme.purple),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: PixelTheme.bg,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: PixelTheme.border),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Kỹ năng: ${champion.ability.name}',
+                        style: const TextStyle(
+                          color: PixelTheme.gold,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w900,
                         ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        champion.ability.description,
+                        style: const TextStyle(
+                          color: PixelTheme.textPrimary,
+                          fontSize: 11.5,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (unit != null && unit.itemIds.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  if (!readOnly && canModifyItems && onUnequipItem != null)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        'Chạm vào trang bị để tháo miễn phí',
+                        style: TextStyle(
+                          color: PixelTheme.gold,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (int i = 0; i < unit.itemIds.length; i++)
+                        if (ItemsData.byId(unit.itemIds[i]) != null)
+                          (!readOnly && canModifyItems && onUnequipItem != null)
+                              ? InputChip(
+                                  backgroundColor: PixelTheme.panelLight,
+                                  side: const BorderSide(
+                                    color: PixelTheme.gold,
+                                    width: 1.0,
+                                  ),
+                                  avatar: PixelItemIcon(
+                                    item: ItemsData.byId(unit.itemIds[i])!,
+                                    size: 20,
+                                  ),
+                                  label: Text(
+                                    ItemsData.displayNameFor(
+                                        unit.itemIds[i], set),
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: PixelTheme.textPrimary,
+                                    ),
+                                  ),
+                                  deleteIcon: const Icon(
+                                    Icons.close,
+                                    size: 14,
+                                    color: PixelTheme.gold,
+                                  ),
+                                  onPressed: () {
+                                    onUnequipItem(i);
+                                    setModalState(() {});
+                                  },
+                                  onDeleted: () {
+                                    onUnequipItem(i);
+                                    setModalState(() {});
+                                  },
+                                  visualDensity: VisualDensity.compact,
+                                )
+                              : Chip(
+                                  backgroundColor: PixelTheme.panelLight,
+                                  avatar: PixelItemIcon(
+                                    item: ItemsData.byId(unit.itemIds[i])!,
+                                    size: 20,
+                                  ),
+                                  label: Text(
+                                    ItemsData.displayNameFor(
+                                        unit.itemIds[i], set),
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: PixelTheme.textPrimary,
+                                    ),
+                                  ),
+                                  visualDensity: VisualDensity.compact,
+                                ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.end,
+                  children: [
+                    if (!readOnly &&
+                        canModifyItems &&
+                        unit != null &&
+                        unit.itemIds.isNotEmpty &&
+                        onUnequipAllItems != null)
+                      PixelButton(
+                        label: 'Tháo hết đồ',
+                        color: PixelTheme.panelLight,
+                        textColor: PixelTheme.gold,
+                        icon: Icons.layers_clear,
+                        fontSize: 11.5,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 9),
+                        onPressed: () {
+                          onUnequipAllItems();
+                          setModalState(() {});
+                        },
+                      ),
+                    if (!readOnly && duplicators > 0 && onDuplicate != null)
+                      PixelButton(
+                        label: 'Nhân Bản ($duplicators)',
+                        color: PixelTheme.cyan,
+                        textColor: Colors.black,
+                        fontSize: 11.5,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 9),
+                        onPressed: () {
+                          onDuplicate();
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
+                    if (!readOnly &&
+                        reforgers > 0 &&
+                        unit != null &&
+                        unit.itemIds.isNotEmpty &&
+                        onReforgeItems != null)
+                      PixelButton(
+                        label: 'Búa Rèn ($reforgers)',
+                        color: const Color(0xFFA855F7),
+                        textColor: Colors.white,
+                        fontSize: 11.5,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 9),
+                        onPressed: () {
+                          onReforgeItems();
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
+                    if (!readOnly &&
+                        removers > 0 &&
+                        unit != null &&
+                        unit.itemIds.isNotEmpty &&
+                        onRemoveItems != null &&
+                        !canModifyItems)
+                      PixelButton(
+                        label: 'Gỡ Đồ ($removers)',
+                        color: PixelTheme.gold,
+                        textColor: Colors.black,
+                        fontSize: 11.5,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 9),
+                        onPressed: () {
+                          onRemoveItems();
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
+                    if (!readOnly && canSell && onSell != null)
+                      PixelButton(
+                        label: 'Bán (+${sellPrice}g)',
+                        color: PixelTheme.red,
+                        icon: Icons.sell,
+                        fontSize: 11.5,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 9),
+                        onPressed: () {
+                          onSell();
+                          Navigator.of(ctx).pop();
+                        },
+                      ),
+                    PixelButton(
+                      label: 'Đóng',
+                      fontSize: 11.5,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 9),
+                      onPressed: () => Navigator.of(ctx).pop(),
+                    ),
                   ],
                 ),
               ],
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.end,
-                children: [
-                  if (!readOnly && duplicators > 0 && onDuplicate != null)
-                    PixelButton(
-                      label: 'Nhân Bản ($duplicators)',
-                      color: PixelTheme.cyan,
-                      textColor: Colors.black,
-                      fontSize: 11.5,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
-                      onPressed: () {
-                        onDuplicate();
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                  if (!readOnly &&
-                      removers > 0 &&
-                      unit != null &&
-                      unit.itemIds.isNotEmpty &&
-                      onRemoveItems != null)
-                    PixelButton(
-                      label: 'Gỡ Đồ ($removers)',
-                      color: PixelTheme.gold,
-                      textColor: Colors.black,
-                      fontSize: 11.5,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
-                      onPressed: () {
-                        onRemoveItems();
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                  if (!readOnly &&
-                      reforgers > 0 &&
-                      unit != null &&
-                      unit.itemIds.isNotEmpty &&
-                      onReforgeItems != null)
-                    PixelButton(
-                      label: 'Búa Rèn ($reforgers)',
-                      color: const Color(0xFFA855F7),
-                      textColor: Colors.white,
-                      fontSize: 11.5,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
-                      onPressed: () {
-                        onReforgeItems();
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                  if (!readOnly && canSell && onSell != null)
-                    PixelButton(
-                      label: 'Bán (+${sellPrice}g)',
-                      color: PixelTheme.red,
-                      icon: Icons.sell,
-                      fontSize: 11.5,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 9),
-                      onPressed: () {
-                        onSell();
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                  PixelButton(
-                    label: 'Đóng',
-                    fontSize: 11.5,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 9),
-                    onPressed: () => Navigator.of(ctx).pop(),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),

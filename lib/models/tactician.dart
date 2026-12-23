@@ -27,7 +27,7 @@ class TacticianDefinition {
   }
 }
 
-enum TacticianAnimState { idle, walk, hurt, celebrate, eliminated }
+enum TacticianAnimState { idle, walk, attack, hurt, celebrate, eliminated }
 
 class TacticianEntity {
   final String playerId;
@@ -40,6 +40,9 @@ class TacticianEntity {
   bool facingRight;
   TacticianAnimState animState;
   double hitFlash;
+  double attackAnim;
+  double recoilX;
+  double recoilY;
   double walkCycle;
   double stateTimer;
   int displayHp;
@@ -54,6 +57,9 @@ class TacticianEntity {
     this.facingRight = true,
     this.animState = TacticianAnimState.idle,
     this.hitFlash = 0,
+    this.attackAnim = 0,
+    this.recoilX = 0,
+    this.recoilY = 0,
     this.walkCycle = 0,
     this.stateTimer = 0,
     this.displayHp = 100,
@@ -115,4 +121,23 @@ class TacticianDamageBolt {
     final y = inv * inv * fromY + 2 * inv * ct * ctrlY + ct * ct * toY;
     return Offset(x * size.width, y * size.height);
   }
+}
+
+class TacticianDamagePopup {
+  final double x;
+  final double y;
+  final int damage;
+  final Color color;
+  double age = 0;
+  final double duration;
+
+  TacticianDamagePopup({
+    required this.x,
+    required this.y,
+    required this.damage,
+    required this.color,
+    this.duration = 1.05,
+  });
+
+  bool get done => age >= duration;
 }

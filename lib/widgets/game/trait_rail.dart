@@ -4,8 +4,8 @@ import '../../models/set_definition.dart';
 import '../pixel_widgets.dart';
 import 'trait_icon.dart';
 
-/// Compact TFT-style left trait rail showing hexagonal icon badges + count.
-/// Tapping any trait opens the full Trait Detail popup with champion list.
+/// TFT-style left trait rail showing hexagonal icon badges, visible trait name,
+/// tier breakpoints, and count. Tapping any trait opens the full Trait Detail popup.
 class TraitRail extends StatelessWidget {
   final List<ActiveTrait> traits;
   final void Function(ActiveTrait activeTrait) onTraitTap;
@@ -31,36 +31,32 @@ class TraitRail extends StatelessWidget {
     }
 
     return SizedBox(
-      width: 58,
+      width: 118,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
         itemCount: traits.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 4),
+        separatorBuilder: (_, _) => const SizedBox(height: 3.5),
         itemBuilder: (_, idx) {
           final at = traits[idx];
           final active = at.isActive;
           final tc = tierColor(at.activeTier?.tier);
-          final nextTier = at.trait.tiers
-              .where((t) => t.count > at.count)
-              .map((t) => t.count)
-              .firstOrNull;
 
           return Tooltip(
             message: at.trait.name,
             child: InkWell(
               onTap: () => onTraitTap(at),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(7),
               child: Container(
-                height: 36,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                height: 34,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
                   color: active
-                      ? const Color(0xDD131B2A)
-                      : const Color(0xB80A0E17),
-                  borderRadius: BorderRadius.circular(8),
+                      ? const Color(0xE0131B2A)
+                      : const Color(0xBD0A0E17),
+                  borderRadius: BorderRadius.circular(7),
                   border: Border.all(
-                    color: active ? tc : PixelTheme.border.withValues(alpha: 0.75),
-                    width: active ? 1.6 : 0.9,
+                    color: active ? tc : PixelTheme.border.withValues(alpha: 0.72),
+                    width: active ? 1.5 : 0.9,
                   ),
                   boxShadow: active
                       ? [
@@ -72,53 +68,95 @@ class TraitRail extends StatelessWidget {
                       : null,
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     TraitIcon(
                       trait: at.trait,
-                      size: 22,
+                      size: 20,
                       showHexFrame: true,
                       frameFill: active
                           ? tc.withValues(alpha: 0.25)
                           : const Color(0xCC0A0E17),
-                      frameColor: active ? tc : at.trait.color.withValues(alpha: 0.65),
+                      frameColor:
+                          active ? tc : at.trait.color.withValues(alpha: 0.65),
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${at.count}',
+                            at.trait.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: active ? tc : PixelTheme.textPrimary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              height: 1.0,
+                              color: active
+                                  ? PixelTheme.textPrimary
+                                  : PixelTheme.textMuted,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w800,
+                              height: 1.05,
                             ),
                           ),
-                          if (nextTier != null)
-                            Text(
-                              '/$nextTier',
-                              style: const TextStyle(
-                                color: PixelTheme.textMuted,
-                                fontSize: 7.5,
-                                fontWeight: FontWeight.bold,
-                                height: 1.05,
-                              ),
-                            )
-                          else if (active)
-                            Text(
-                              'MAX',
-                              style: TextStyle(
-                                color: tc,
-                                fontSize: 6.8,
-                                fontWeight: FontWeight.w900,
-                                height: 1.05,
-                              ),
+                          const SizedBox(height: 1),
+                          RichText(
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              children: [
+                                for (int t = 0; t < at.trait.tiers.length; t++) ...[
+                                  if (t > 0)
+                                    const TextSpan(
+                                      text: ' › ',
+                                      style: TextStyle(
+                                        color: Color(0xFF475569),
+                                        fontSize: 7.5,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  TextSpan(
+                                    text: '${at.trait.tiers[t].count}',
+                                    style: TextStyle(
+                                      color: at.activeTier?.count ==
+                                              at.trait.tiers[t].count
+                                          ? tc
+                                          : at.count >= at.trait.tiers[t].count
+                                              ? PixelTheme.textPrimary
+                                              : const Color(0xFF64748B),
+                                      fontSize: 7.8,
+                                      fontWeight: at.activeTier?.count ==
+                                              at.trait.tiers[t].count
+                                          ? FontWeight.w900
+                                          : FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
+                          ),
                         ],
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    Container(
+                      constraints: const BoxConstraints(minWidth: 16),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 3, vertical: 1),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: active
+                            ? tc.withValues(alpha: 0.20)
+                            : const Color(0xAA0A0E17),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        '${at.count}',
+                        style: TextStyle(
+                          color: active ? tc : PixelTheme.textPrimary,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w900,
+                          height: 1.0,
+                        ),
                       ),
                     ),
                   ],

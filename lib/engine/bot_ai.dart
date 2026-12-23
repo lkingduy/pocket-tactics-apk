@@ -94,7 +94,7 @@ class BotAI {
     _equipItems(bot, set, diff, rng);
 
     // 6. Use Duplicators automatically on highest-cost pair (Hard/VeryHard).
-    if (diff != BotDifficulty.easy && bot.duplicators > 0 && bot.boardUnits.isNotEmpty) {
+    if (diff != BotDifficulty.easy && bot.duplicatorCount > 0 && bot.boardUnits.isNotEmpty) {
       final best = List<UnitInstance>.from(bot.boardUnits)
         ..sort((a, b) => (set.getChampion(b.championId)?.cost ?? 1)
             .compareTo(set.getChampion(a.championId)?.cost ?? 1));
@@ -277,6 +277,7 @@ class BotAI {
     if (diff == BotDifficulty.easy) {
       final bagCopy = List<String>.from(bot.itemBag);
       for (final itemId in bagCopy) {
+        if (ItemsData.isConsumable(itemId)) continue;
         final target = bot.boardUnits[rng.nextInt(bot.boardUnits.length)];
         ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
       }
@@ -297,6 +298,7 @@ class BotAI {
     const tankComps = {'vest', 'cloak', 'belt'};
     final bagCopy = List<String>.from(bot.itemBag);
     for (final itemId in bagCopy) {
+      if (ItemsData.isConsumable(itemId)) continue;
       final item = ItemsData.byId(itemId);
       final isTankItem = tankComps.contains(itemId) ||
           (item != null && !item.isComponent && item.stats.armor + item.stats.hp > 320);

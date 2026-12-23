@@ -37,6 +37,7 @@ class GameController extends ChangeNotifier {
   TacticianEntity? enemyTactician;
   final List<LootOrb> lootOrbs = [];
   final List<TacticianDamageBolt> damageBolts = [];
+  final List<TacticianDamagePopup> tacticianPopups = [];
   final List<VisualEffect> planningEffects = [];
 
   String? scoutedPlayerId; // null = viewing own board
@@ -60,8 +61,8 @@ class GameController extends ChangeNotifier {
       playerId: match.human.id,
       tacticianId: match.human.tacticianId,
       name: match.human.name,
-      x: 0.14,
-      y: 0.84,
+      x: 0.22,
+      y: 0.85,
       displayHp: match.human.hp,
       maxHp: 100,
     );
@@ -236,8 +237,8 @@ class GameController extends ChangeNotifier {
         playerId: opp.id,
         tacticianId: opp.tacticianId,
         name: opp.name,
-        x: 0.86,
-        y: 0.16,
+        x: 0.76,
+        y: 0.14,
         facingRight: false,
         displayHp: opp.hp,
         maxHp: 100,
@@ -338,7 +339,7 @@ class GameController extends ChangeNotifier {
     if (selectedItemId != null && unitId != null) {
       final unit = human.findUnitById(unitId);
       if (unit != null) {
-        equipItemOnUnit(unit, selectedItemId!);
+        applyBagItemOnUnit(unit, selectedItemId!);
         selectedItemId = null;
         return;
       }
@@ -347,9 +348,14 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool equipItemOnUnit(UnitInstance unit, String itemId) {
+  bool equipItemOnUnit(UnitInstance unit, String itemId, {int? bagIndex}) {
     final (preview, canEquip) = ShopManager.previewEquipResult(unit, itemId);
-    final ok = ShopManager.equipItemOnUnit(human, unit, itemId);
+    final ok = ShopManager.equipItemOnUnit(
+      human,
+      unit,
+      itemId,
+      bagIndex: bagIndex,
+    );
     if (ok && preview != null) {
       showToast('Đã trang bị ${ItemsData.displayNameFor(preview.id, set)}!');
     } else if (!canEquip) {
@@ -359,37 +365,97 @@ class GameController extends ChangeNotifier {
     return ok;
   }
 
+  bool applyBagItemOnUnit(
+    UnitInstance unit,
+    String itemId, {
+    int? bagIndex,
+  }) {
+    if (itemId == 'duplicator') return useDuplicatorOn(unit);
+    if (itemId == 'reforger') return useReforgerOn(unit);
+    if (itemId == 'remover') return useRemoverOn(unit);
+    return equipItemOnUnit(unit, itemId, bagIndex: bagIndex);
+  }
+
+  bool unequipItemFromUnit(UnitInstance unit, int itemIndex) {
+    if (match.phase == MatchPhase.combat || isScouting) return false;
+    if (itemIndex < 0 || itemIndex >= unit.itemIds.length) return false;
+    final itemId = unit.itemIds[itemIndex];
+    final ok = ShopManager.unequipItemFromUnit(human, unit, itemIndex);
+    if (ok) {
+      showToast('Đã tháo ${ItemsData.displayNameFor(itemId, set)} về Kệ Đồ!');
+    }
+    notifyListeners();
+    return ok;
+  }
+
+  bool unequipAllItemsFromUnit(UnitInstance unit) {
+    if (match.phase == MatchPhase.combat || isScouting) return false;
+    final ok = ShopManager.unequipAllItemsFromUnit(human, unit);
+    if (ok) {
+      showToast('Đã tháo toàn bộ trang bị về Kệ Đồ!');
+    }
+    notifyListeners();
+    return ok;
+  }
+
+  bool combineBagItems(int fromIndex, int toIndex) {
+    if (isScouting) return false;
+    final combined = ShopManager.combineInBag(human, fromIndex, toIndex);
+    if (combined == null) return false;
+    selectedItemId = null;
+    showToast('Đã ghép ${ItemsData.displayNameFor(combined.id, set)}!');
+    return true;
+  }
+
   void selectItem(String? itemId) {
     selectedItemId = selectedItemId == itemId ? null : itemId;
     if (selectedItemId != null) {
       selectedUnitId = null;
       final name = ItemsData.displayNameFor(selectedItemId!, set);
-      showToast('Chọn/kéo lên tướng để gắn $name');
+      showToast('Chọn/kéo lên tướng để dùng $name');
     } else {
       notifyListeners();
     }
   }
 
-  void useDuplicatorOn(UnitInstance unit) {
+  void _spawnUtilityVfx(UnitInstance unit, Color color) {
+    if (!unit.isOnBoard) return;
+    planningEffects.add(VisualEffect(
+      type: VfxType.orbPop,
+      row: unit.boardRow!.toDouble(),
+      col: unit.boardCol!.toDouble(),
+      radiusHex: 1.0,
+      color: color,
+      duration: 0.55,
+    ));
+  }
+
+  bool useDuplicatorOn(UnitInstance unit) {
     final ok = ShopManager.useDuplicator(
       match,
       human,
       unit,
       onMerged: _spawnMergeVfx,
     );
+    if (ok) _spawnUtilityVfx(unit, const Color(0xFF38BDF8));
     showToast(ok
         ? 'Đã nhân bản ${set.getChampion(unit.championId)?.name ?? ''}!'
         : 'Hàng chờ đầy hoặc hết Máy Nhân Bản!');
+    return ok;
   }
 
-  void useRemoverOn(UnitInstance unit) {
+  bool useRemoverOn(UnitInstance unit) {
     final ok = ShopManager.useRemover(human, unit);
+    if (ok) _spawnUtilityVfx(unit, const Color(0xFFFACC15));
     showToast(ok ? 'Đã gỡ toàn bộ trang bị về kệ!' : 'Không thể gỡ đồ!');
+    return ok;
   }
 
-  void useReforgerOn(UnitInstance unit) {
+  bool useReforgerOn(UnitInstance unit) {
     final ok = ShopManager.useReforger(human, unit, _rng);
+    if (ok) _spawnUtilityVfx(unit, const Color(0xFFA855F7));
     showToast(ok ? 'Đã rèn lại toàn bộ trang bị!' : 'Không thể rèn lại!');
+    return ok;
   }
 
   bool moveUnitToBoard(UnitInstance unit, int row, int col) {
@@ -751,7 +817,7 @@ class GameController extends ChangeNotifier {
       } else if (type == 'gold') {
         human.gold += (offer['value'] as num).toInt();
       } else if (type == 'duplicator') {
-        human.duplicators += 1;
+        human.itemBag.add('duplicator');
       }
     }
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
@@ -870,9 +936,15 @@ class GameController extends ChangeNotifier {
     orb.collected = true;
     human.gold += orb.gold;
     human.itemBag.addAll(orb.itemIds);
-    human.duplicators += orb.duplicators;
-    human.removers += orb.removers;
-    human.reforgers += orb.reforgers;
+    for (int i = 0; i < orb.duplicators; i++) {
+      human.itemBag.add('duplicator');
+    }
+    for (int i = 0; i < orb.removers; i++) {
+      human.itemBag.add('remover');
+    }
+    for (int i = 0; i < orb.reforgers; i++) {
+      human.itemBag.add('reforger');
+    }
     planningEffects.add(VisualEffect(
       type: VfxType.orbPop,
       row: (orb.y * HexGrid.rows).clamp(0.5, 7.5),
@@ -963,6 +1035,15 @@ class GameController extends ChangeNotifier {
 
   void _stepTacticianEntity(TacticianEntity t, double dt) {
     if (t.hitFlash > 0) t.hitFlash = max(0, t.hitFlash - dt * 3.5);
+    if (t.attackAnim > 0) t.attackAnim = max(0, t.attackAnim - dt * 1.6);
+    if (t.recoilX.abs() > 0.0005 || t.recoilY.abs() > 0.0005) {
+      final decay = max(0.0, 1.0 - dt * 7.5);
+      t.recoilX *= decay;
+      t.recoilY *= decay;
+    } else {
+      t.recoilX = 0;
+      t.recoilY = 0;
+    }
     if (t.stateTimer > 0) {
       t.stateTimer -= dt;
       if (t.stateTimer <= 0 && t.animState != TacticianAnimState.eliminated) {
@@ -993,11 +1074,15 @@ class GameController extends ChangeNotifier {
       }
     }
 
-    // Animate planning effects & loot orbs
+    // Animate planning effects, tactician damage popups & loot orbs
     for (final fx in planningEffects) {
       fx.age += dt;
     }
     planningEffects.removeWhere((fx) => fx.done);
+    for (final pop in tacticianPopups) {
+      pop.age += dt;
+    }
+    tacticianPopups.removeWhere((pop) => pop.done);
     for (final orb in lootOrbs) {
       orb.age += dt;
     }
@@ -1033,7 +1118,7 @@ class GameController extends ChangeNotifier {
     if (match.phase == MatchPhase.combat && activeCombat != null) {
       // Animate flying Tactician damage bolts!
       for (final bolt in damageBolts) {
-        bolt.progress += dt * 1.65;
+        bolt.progress += dt * 1.15;
         if (bolt.progress >= 1.0 && !bolt.impacted) {
           bolt.impacted = true;
           final tgt = (bolt.targetPlayerId == human.id)
@@ -1042,17 +1127,33 @@ class GameController extends ChangeNotifier {
           if (tgt != null) {
             tgt.displayHp = max(0, tgt.displayHp - bolt.damage);
             tgt.hitFlash = 1.0;
+            final rx = tgt.x - bolt.fromX;
+            final ry = tgt.y - bolt.fromY;
+            final rLen = sqrt(rx * rx + ry * ry);
+            if (rLen > 0.001) {
+              final push = bolt.isTacticianBolt ? 0.028 : 0.016;
+              tgt.recoilX = (rx / rLen) * push;
+              tgt.recoilY = (ry / rLen) * push;
+            }
             tgt.animState = tgt.displayHp <= 0
                 ? TacticianAnimState.eliminated
                 : TacticianAnimState.hurt;
-            tgt.stateTimer = 0.55;
+            tgt.stateTimer = 0.7;
+            tacticianPopups.add(TacticianDamagePopup(
+              x: tgt.x + (_rng.nextDouble() - 0.5) * 0.04,
+              y: tgt.y - 0.06,
+              damage: bolt.damage,
+              color: bolt.isTacticianBolt
+                  ? const Color(0xFFFACC15)
+                  : const Color(0xFFF87171),
+            ));
             planningEffects.add(VisualEffect(
               type: tgt.displayHp <= 0 ? VfxType.eliminationBoom : VfxType.burst,
               row: tgt.y * HexGrid.rows,
               col: tgt.x * HexGrid.cols,
-              radiusHex: tgt.displayHp <= 0 ? 1.8 : 0.75,
+              radiusHex: tgt.displayHp <= 0 ? 1.8 : 0.9,
               color: bolt.color,
-              duration: tgt.displayHp <= 0 ? 0.9 : 0.35,
+              duration: tgt.displayHp <= 0 ? 0.95 : 0.4,
             ));
           }
         }
@@ -1073,7 +1174,9 @@ class GameController extends ChangeNotifier {
         _roundResolved = true;
         _resolveRoundDamageImmediately();
         _postCombatDelay = true;
-        _postCombatTimer = damageBolts.isNotEmpty ? 1.65 : 1.15;
+        _postCombatTimer = damageBolts.isNotEmpty
+            ? max(1.9, damageBolts.length * 0.12 + 1.15)
+            : 1.15;
       }
       notifyListeners();
     }
@@ -1116,7 +1219,9 @@ class GameController extends ChangeNotifier {
         delay: i * 0.11,
         damage: chunk,
         targetPlayerId: loser.id,
-        color: isTact ? const Color(0xFFFACC15) : const Color(0xFF38BDF8),
+        color: winnerTeam == 0
+            ? (isTact ? const Color(0xFFFACC15) : const Color(0xFF38BDF8))
+            : (isTact ? const Color(0xFFEF4444) : const Color(0xFFFB923C)),
         isTacticianBolt: isTact,
       ));
     }
@@ -1127,6 +1232,7 @@ class GameController extends ChangeNotifier {
     lastDamageMeter = activeCombat!.liveDamageMeter;
     final isPvE = match.isPvERound;
     match.roundFeed.clear();
+    tacticianPopups.clear();
 
     for (final p in match.players) {
       p.lastHpDelta = 0;
@@ -1165,11 +1271,13 @@ class GameController extends ChangeNotifier {
         human.gold += 1;
         match.stageResults[match.stageLabel] = 'W';
         human.roundHistory.add('W');
-        humanTactician.animState = TacticianAnimState.celebrate;
-        humanTactician.stateTimer = 1.4;
         if (opp != null) {
           _damagePlayer(opp, totalDmg);
           if (enemyTactician != null) {
+            humanTactician.animState = TacticianAnimState.attack;
+            humanTactician.attackAnim = 1.0;
+            humanTactician.stateTimer = 1.0;
+            humanTactician.facingRight = enemyTactician!.x >= humanTactician.x;
             _spawnTacticianDamageBolts(
               winnerTeam: 0,
               totalDamage: totalDmg,
@@ -1177,10 +1285,15 @@ class GameController extends ChangeNotifier {
               winnerTact: humanTactician,
               loserTact: enemyTactician!,
             );
+          } else {
+            humanTactician.animState = TacticianAnimState.celebrate;
+            humanTactician.stateTimer = 1.4;
           }
           match.roundFeed.add('Bạn thắng ${opp.name} (-$totalDmg HP)');
           roundResultBanner = 'CHIẾN THẮNG! ${opp.name} -$totalDmg HP';
         } else {
+          humanTactician.animState = TacticianAnimState.celebrate;
+          humanTactician.stateTimer = 1.4;
           roundResultBanner = 'CHIẾN THẮNG!';
         }
         roundResultIsWin = true;
@@ -1191,6 +1304,10 @@ class GameController extends ChangeNotifier {
         human.roundHistory.add('L');
         _damagePlayer(human, totalDmg);
         if (opp != null && enemyTactician != null) {
+          enemyTactician!.animState = TacticianAnimState.attack;
+          enemyTactician!.attackAnim = 1.0;
+          enemyTactician!.stateTimer = 1.0;
+          enemyTactician!.facingRight = humanTactician.x >= enemyTactician!.x;
           _spawnTacticianDamageBolts(
             winnerTeam: 1,
             totalDamage: totalDmg,
@@ -1390,12 +1507,12 @@ class GameController extends ChangeNotifier {
       _openCarousel();
     } else if (_isSet4LanternRound) {
       human.gold += 5;
-      human.duplicators += 1;
-      human.removers += 1;
-      human.reforgers += 1;
+      human.itemBag.add('duplicator');
+      human.itemBag.add('remover');
+      human.itemBag.add('reforger');
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         b.gold += 5;
-        b.duplicators += 1;
+        b.itemBag.add('duplicator');
       }
       match.phase = MatchPhase.planning;
       showToast('LỒNG ĐÈN MAY MẮN! +5g, +1 Nhân Bản, Gỡ Đồ & Búa Rèn!');

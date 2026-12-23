@@ -9,6 +9,7 @@ class ItemDefinition {
   final bool isComponent;
   final bool isEmblem;
   final bool isCrown;
+  final bool isConsumable;
   final String? emblemComponent; // e.g. 'sword' -> resolves season trait dynamically
   final String colorHex;
   final String accentHex;
@@ -25,6 +26,7 @@ class ItemDefinition {
     required this.isComponent,
     this.isEmblem = false,
     this.isCrown = false,
+    this.isConsumable = false,
     this.emblemComponent,
     required this.colorHex,
     required this.accentHex,
@@ -36,4 +38,13 @@ class ItemDefinition {
 
   Color get color => parseHexColor(colorHex);
   Color get accent => parseHexColor(accentHex);
+}
+
+/// Drag payload carrying exact item bag index and item ID so duplicate
+/// components (e.g. sword + sword) can be combined without self-matching.
+class BagItemDragData {
+  final int bagIndex;
+  final String itemId;
+
+  const BagItemDragData(this.bagIndex, this.itemId);
 }

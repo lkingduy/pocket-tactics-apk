@@ -178,6 +178,13 @@ class PlayerState {
     return count;
   }
 
+  int get duplicatorCount =>
+      duplicators + itemBag.where((id) => id == 'duplicator').length;
+  int get removerCount =>
+      removers + itemBag.where((id) => id == 'remover').length;
+  int get reforgerCount =>
+      reforgers + itemBag.where((id) => id == 'reforger').length;
+
   int get maxTeamSlots => level + bonusMaxUnits + tacticianCrowns;
 
   List<UnitInstance> get boardUnits => units.where((u) => u.isOnBoard).toList();
@@ -262,49 +269,66 @@ class PlayerState {
         'shopLocked': shopLocked,
       };
 
-  factory PlayerState.fromJson(Map<String, dynamic> json) => PlayerState(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        isHuman: (json['isHuman'] as bool?) ?? false,
-        avatarColorHex: (json['avatarColorHex'] as String?) ?? '#60A5FA',
-        botStyle: BotStyle.values.firstWhere(
-          (e) => e.name == json['botStyle'],
-          orElse: () => BotStyle.flex,
-        ),
-        tacticianId: (json['tacticianId'] as String?) ?? 'pengu',
-        hp: (json['hp'] as num?)?.toInt() ?? 100,
-        gold: (json['gold'] as num?)?.toInt() ?? 0,
-        level: (json['level'] as num?)?.toInt() ?? 1,
-        xp: (json['xp'] as num?)?.toInt() ?? 0,
-        winStreak: (json['winStreak'] as num?)?.toInt() ?? 0,
-        lossStreak: (json['lossStreak'] as num?)?.toInt() ?? 0,
-        freeRerolls: (json['freeRerolls'] as num?)?.toInt() ?? 0,
-        bonusMaxUnits: (json['bonusMaxUnits'] as num?)?.toInt() ?? 0,
-        bonusInterestCap: (json['bonusInterestCap'] as num?)?.toInt() ?? 0,
-        alive: (json['alive'] as bool?) ?? true,
-        eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
-        lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
-        lastRoundResult: json['lastRoundResult'] as String?,
-        roundHistory: (json['roundHistory'] as List<dynamic>? ?? const []).cast<String>(),
-        duplicators: (json['duplicators'] as num?)?.toInt() ?? 0,
-        removers: (json['removers'] as num?)?.toInt() ?? 0,
-        reforgers: (json['reforgers'] as num?)?.toInt() ?? 0,
-        shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
-        warlordWins: (json['warlordWins'] as num?)?.toInt() ?? 0,
-        astralRolls: (json['astralRolls'] as num?)?.toInt() ?? 0,
-        heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
-        heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
-        heartsteelRaisedStakes:
-            (json['heartsteelRaisedStakes'] as bool?) ?? false,
-        units: (json['units'] as List<dynamic>? ?? const [])
-            .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        itemBag: (json['itemBag'] as List<dynamic>? ?? const []).cast<String>(),
-        augmentIds:
-            (json['augmentIds'] as List<dynamic>? ?? const []).cast<String>(),
-        shop: (json['shop'] as List<dynamic>? ?? const [])
-            .map((e) => ShopSlot.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        shopLocked: (json['shopLocked'] as bool?) ?? false,
-      );
+  factory PlayerState.fromJson(Map<String, dynamic> json) {
+    final legacyDupes = (json['duplicators'] as num?)?.toInt() ?? 0;
+    final legacyRemovers = (json['removers'] as num?)?.toInt() ?? 0;
+    final legacyReforgers = (json['reforgers'] as num?)?.toInt() ?? 0;
+    final bag = List<String>.from(
+        (json['itemBag'] as List<dynamic>? ?? const []).cast<String>());
+    for (int i = 0; i < legacyDupes; i++) {
+      bag.add('duplicator');
+    }
+    for (int i = 0; i < legacyRemovers; i++) {
+      bag.add('remover');
+    }
+    for (int i = 0; i < legacyReforgers; i++) {
+      bag.add('reforger');
+    }
+    return PlayerState(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      isHuman: (json['isHuman'] as bool?) ?? false,
+      avatarColorHex: (json['avatarColorHex'] as String?) ?? '#60A5FA',
+      botStyle: BotStyle.values.firstWhere(
+        (e) => e.name == json['botStyle'],
+        orElse: () => BotStyle.flex,
+      ),
+      tacticianId: (json['tacticianId'] as String?) ?? 'pengu',
+      hp: (json['hp'] as num?)?.toInt() ?? 100,
+      gold: (json['gold'] as num?)?.toInt() ?? 0,
+      level: (json['level'] as num?)?.toInt() ?? 1,
+      xp: (json['xp'] as num?)?.toInt() ?? 0,
+      winStreak: (json['winStreak'] as num?)?.toInt() ?? 0,
+      lossStreak: (json['lossStreak'] as num?)?.toInt() ?? 0,
+      freeRerolls: (json['freeRerolls'] as num?)?.toInt() ?? 0,
+      bonusMaxUnits: (json['bonusMaxUnits'] as num?)?.toInt() ?? 0,
+      bonusInterestCap: (json['bonusInterestCap'] as num?)?.toInt() ?? 0,
+      alive: (json['alive'] as bool?) ?? true,
+      eliminationOrder: (json['eliminationOrder'] as num?)?.toInt() ?? 0,
+      lastHpDelta: (json['lastHpDelta'] as num?)?.toInt() ?? 0,
+      lastRoundResult: json['lastRoundResult'] as String?,
+      roundHistory:
+          (json['roundHistory'] as List<dynamic>? ?? const []).cast<String>(),
+      duplicators: 0,
+      removers: 0,
+      reforgers: 0,
+      shopsSinceSpecial: (json['shopsSinceSpecial'] as num?)?.toInt() ?? 0,
+      warlordWins: (json['warlordWins'] as num?)?.toInt() ?? 0,
+      astralRolls: (json['astralRolls'] as num?)?.toInt() ?? 0,
+      heartsteelHearts: (json['heartsteelHearts'] as num?)?.toInt() ?? 0,
+      heartsteelRounds: (json['heartsteelRounds'] as num?)?.toInt() ?? 0,
+      heartsteelRaisedStakes:
+          (json['heartsteelRaisedStakes'] as bool?) ?? false,
+      units: (json['units'] as List<dynamic>? ?? const [])
+          .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      itemBag: bag,
+      augmentIds:
+          (json['augmentIds'] as List<dynamic>? ?? const []).cast<String>(),
+      shop: (json['shop'] as List<dynamic>? ?? const [])
+          .map((e) => ShopSlot.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      shopLocked: (json['shopLocked'] as bool?) ?? false,
+    );
+  }
 }

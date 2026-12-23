@@ -252,8 +252,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                       color: const Color(0xE6131B2A),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10),
-                                      onPressed: () =>
-                                          showItemRecipesDialog(context),
+                                      onPressed: () => showItemRecipesDialog(
+                                        context,
+                                        sets: _sets,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),

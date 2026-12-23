@@ -35,6 +35,7 @@ class BoardPainter extends CustomPainter {
   final TacticianEntity? enemyTactician;
   final List<LootOrb> lootOrbs;
   final List<TacticianDamageBolt> damageBolts;
+  final List<TacticianDamagePopup> tacticianPopups;
   final List<VisualEffect> planningEffects;
   final double animTime;
   final BoardCamera? camera;
@@ -58,6 +59,7 @@ class BoardPainter extends CustomPainter {
     this.enemyTactician,
     this.lootOrbs = const [],
     this.damageBolts = const [],
+    this.tacticianPopups = const [],
     this.planningEffects = const [],
     this.animTime = 0,
     this.camera,
@@ -209,8 +211,9 @@ class BoardPainter extends CustomPainter {
       _paintTactician(canvas, size, enemyTactician!, isHuman: false);
     }
 
-    // 9. Curved Tactician Damage Bolts!
+    // 9. Curved Tactician Damage Bolts & Impact Popups!
     _paintDamageBolts(canvas, size);
+    _paintTacticianPopups(canvas, size);
 
     // 10. Dragged Unit Ghost & Live Item Craft Preview Tooltip
     if (draggingUnit != null && dragPointer != null) {
@@ -345,7 +348,12 @@ class BoardPainter extends CustomPainter {
   }
 
   void _paintTactician(Canvas canvas, Size size, TacticianEntity t, {required bool isHuman}) {
-    final pos = Offset(t.x * size.width, t.y * size.height);
+    final lunge = t.attackAnim > 0 ? math.sin(t.attackAnim * math.pi) : 0.0;
+    final lungeDir = t.facingRight ? 1.0 : -1.0;
+    final pos = Offset(
+      (t.x + t.recoilX) * size.width + lungeDir * lunge * 9.0,
+      (t.y + t.recoilY) * size.height + (isHuman ? -lunge * 6.0 : lunge * 6.0),
+    );
     if (isHuman && t.animState == TacticianAnimState.walk) {
       final dest = Offset(t.targetX * size.width, t.targetY * size.height);
       canvas.drawCircle(
@@ -362,8 +370,29 @@ class BoardPainter extends CustomPainter {
         ? math.sin(t.walkCycle).abs() * 3.8
         : t.animState == TacticianAnimState.celebrate
             ? math.sin(animTime * 14).abs() * 6.0
-            : math.sin(animTime * 3.0) * 1.4;
+            : t.animState == TacticianAnimState.attack
+                ? lunge * 8.0
+                : math.sin(animTime * 3.0) * 1.4;
     final sz = math.min(size.width, size.height) * 0.145;
+
+    // Attack charging aura ring around firing Tactician
+    if (t.attackAnim > 0.05 && t.animState != TacticianAnimState.eliminated) {
+      final auraColor = isHuman ? const Color(0xFFFACC15) : const Color(0xFFEF4444);
+      final auraR = sz * (0.58 + (1.0 - t.attackAnim) * 0.35);
+      canvas.drawCircle(
+        pos + Offset(0, -hop),
+        auraR,
+        Paint()..color = auraColor.withValues(alpha: t.attackAnim * 0.25),
+      );
+      canvas.drawCircle(
+        pos + Offset(0, -hop),
+        auraR,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.6 * t.attackAnim
+          ..color = auraColor.withValues(alpha: t.attackAnim * 0.9),
+      );
+    }
 
     // Shadow & ring
     canvas.drawOval(
@@ -380,7 +409,12 @@ class BoardPainter extends CustomPainter {
 
     final img = PixelAssetCache.instance.getTactician(t.tacticianId);
     if (img != null && t.animState != TacticianAnimState.eliminated) {
-      final dst = Rect.fromCenter(center: pos + Offset(0, -hop), width: sz, height: sz);
+      final scaleBoost = 1.0 + lunge * 0.16;
+      final dst = Rect.fromCenter(
+        center: pos + Offset(0, -hop),
+        width: sz * scaleBoost,
+        height: sz * scaleBoost,
+      );
       canvas.save();
       if (!t.facingRight) {
         canvas.translate(dst.center.dx, dst.center.dy);
@@ -391,6 +425,12 @@ class BoardPainter extends CustomPainter {
       if (t.hitFlash > 0.1) {
         paint.colorFilter = ColorFilter.mode(
           const Color(0xCCEF4444).withValues(alpha: t.hitFlash * 0.75),
+          BlendMode.srcATop,
+        );
+      } else if (t.attackAnim > 0.25) {
+        paint.colorFilter = ColorFilter.mode(
+          (isHuman ? const Color(0xFFFACC15) : const Color(0xFFFB923C))
+              .withValues(alpha: t.attackAnim * 0.35),
           BlendMode.srcATop,
         );
       }
@@ -404,7 +444,7 @@ class BoardPainter extends CustomPainter {
     }
 
     // HP Bar above Tactician
-    const bw = 42.0;
+    const bw = 44.0;
     const bh = 5.0;
     final bTop = pos.dy - sz * 0.56;
     canvas.drawRect(
@@ -416,9 +456,10 @@ class BoardPainter extends CustomPainter {
       Rect.fromLTWH(pos.dx - bw / 2, bTop, bw * hpRatio, bh),
       Paint()..color = isHuman ? const Color(0xFF22C55E) : const Color(0xFFEF4444),
     );
+    final labelText = isHuman ? '${t.displayHp}' : '${t.name} • ${t.displayHp}';
     final tp = TextPainter(
       text: TextSpan(
-        text: '${t.displayHp}',
+        text: labelText,
         style: TextStyle(
           color: isHuman ? const Color(0xFFFACC15) : const Color(0xFFFCA5A5),
           fontSize: 8.5,
@@ -433,28 +474,134 @@ class BoardPainter extends CustomPainter {
 
   void _paintDamageBolts(Canvas canvas, Size size) {
     for (final bolt in damageBolts) {
+      // Bright charging halo right before & during launch of the Tactician comet
+      if (bolt.isTacticianBolt && bolt.progress > -0.15 && bolt.progress < 0.35) {
+        final origin = Offset(bolt.fromX * size.width, bolt.fromY * size.height);
+        final pulse = (1.0 - ((bolt.progress + 0.15) / 0.50)).clamp(0.0, 1.0);
+        canvas.drawCircle(
+          origin,
+          12 + (1.0 - pulse) * 20,
+          Paint()..color = bolt.color.withValues(alpha: pulse * 0.38),
+        );
+        canvas.drawCircle(
+          origin,
+          14 + (1.0 - pulse) * 22,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3.0 * pulse
+            ..color = const Color(0xFFFFFFFF).withValues(alpha: pulse * 0.85),
+        );
+      }
+
       if (bolt.progress < 0) continue;
       final t = bolt.progress.clamp(0.0, 1.0);
+      final tailStart = (t - 0.28).clamp(0.0, 1.0);
+
+      // 6-segment tapering bezier comet beam trail
+      const segs = 6;
+      for (int i = 0; i < segs; i++) {
+        final t0 = tailStart + (t - tailStart) * (i / segs);
+        final t1 = tailStart + (t - tailStart) * ((i + 1) / segs);
+        final frac = (i + 1) / segs;
+        final p0 = bolt.pointAt(t0, size);
+        final p1 = bolt.pointAt(t1, size);
+        canvas.drawLine(
+          p0,
+          p1,
+          Paint()
+            ..color = bolt.color.withValues(alpha: frac * 0.36)
+            ..strokeWidth = (bolt.isTacticianBolt ? 16.0 : 10.0) * frac
+            ..strokeCap = StrokeCap.round,
+        );
+        canvas.drawLine(
+          p0,
+          p1,
+          Paint()
+            ..color = bolt.color.withValues(alpha: frac * 0.88)
+            ..strokeWidth = (bolt.isTacticianBolt ? 8.0 : 4.8) * frac
+            ..strokeCap = StrokeCap.round,
+        );
+        canvas.drawLine(
+          p0,
+          p1,
+          Paint()
+            ..color = const Color(0xFFFFFFFF).withValues(alpha: frac * 0.92)
+            ..strokeWidth = (bolt.isTacticianBolt ? 3.2 : 1.8) * frac
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+
       final cur = bolt.pointAt(t, size);
-      final prev = bolt.pointAt((t - 0.14).clamp(0.0, 1.0), size);
-      canvas.drawLine(
-        prev,
+      // Glowing orb head
+      canvas.drawCircle(
         cur,
-        Paint()
-          ..color = bolt.color.withValues(alpha: 0.75)
-          ..strokeWidth = bolt.isTacticianBolt ? 6.0 : 3.5
-          ..strokeCap = StrokeCap.round,
+        bolt.isTacticianBolt ? 13.5 : 8.5,
+        Paint()..color = bolt.color.withValues(alpha: 0.42),
       );
       canvas.drawCircle(
         cur,
-        bolt.isTacticianBolt ? 7.5 : 5.0,
+        bolt.isTacticianBolt ? 8.0 : 5.2,
+        Paint()..color = bolt.color,
+      );
+      canvas.drawCircle(
+        cur,
+        bolt.isTacticianBolt ? 4.5 : 2.8,
         Paint()..color = const Color(0xFFFFFFFF),
       );
-      canvas.drawCircle(
-        cur,
-        bolt.isTacticianBolt ? 10.5 : 7.0,
-        Paint()..color = bolt.color.withValues(alpha: 0.45),
-      );
+      // Trailing pixel sparkles
+      for (int s = 1; s <= 3; s++) {
+        final st = (t - s * 0.06).clamp(0.0, 1.0);
+        final sp = bolt.pointAt(st, size) +
+            Offset(
+              math.sin(animTime * 28 + s * 2.1) * 5.0,
+              math.cos(animTime * 24 + s * 1.7) * 5.0,
+            );
+        final sz = bolt.isTacticianBolt ? 4.0 : 3.0;
+        canvas.drawRect(
+          Rect.fromCenter(center: sp, width: sz, height: sz),
+          Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: 0.85 - s * 0.2),
+        );
+      }
+    }
+  }
+
+  void _paintTacticianPopups(Canvas canvas, Size size) {
+    for (final pop in tacticianPopups) {
+      if (pop.done) continue;
+      final t = (pop.age / pop.duration).clamp(0.0, 1.0);
+      final alpha = (1.0 - math.pow(t, 2).toDouble()).clamp(0.0, 1.0);
+      final pos = Offset(pop.x * size.width, pop.y * size.height - t * 34.0);
+      final scale = t < 0.16 ? 1.35 - t * 1.8 : 1.0;
+
+      final text = '-${pop.damage}';
+      final strokeTp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            fontSize: 16 * scale,
+            fontWeight: FontWeight.w900,
+            foreground: Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.2
+              ..color = const Color(0xFF000000).withValues(alpha: alpha),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final fillTp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            fontSize: 16 * scale,
+            fontWeight: FontWeight.w900,
+            color: pop.color.withValues(alpha: alpha),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final drawAt = Offset(pos.dx - fillTp.width / 2, pos.dy - fillTp.height / 2);
+      strokeTp.paint(canvas, drawAt);
+      fillTp.paint(canvas, drawAt);
     }
   }
 
@@ -462,11 +609,29 @@ class BoardPainter extends CustomPainter {
     final (result, canEquip) = ShopManager.previewEquipResult(target, itemId);
     if (!canEquip || result == null) return;
     final center = layout.centerOf(target.boardRow!.toDouble(), target.boardCol!.toDouble());
-    final label = ItemsData.displayNameFor(result.id, set);
+    final champName = set.getChampion(target.championId)?.name ?? '';
+    final String label;
+    final Color borderColor;
+    if (result.isConsumable) {
+      borderColor = result.color;
+      label = switch (result.id) {
+        'duplicator' => '→ Nhân bản $champName!',
+        'reforger' => '→ Rèn lại ${target.itemIds.length} đồ',
+        'remover' => '→ Gỡ ${target.itemIds.length} đồ',
+        _ => '→ ${result.name}',
+      };
+    } else {
+      borderColor = const Color(0xFFFACC15);
+      label = '→ ${ItemsData.displayNameFor(result.id, set)}';
+    }
     final tp = TextPainter(
       text: TextSpan(
-        text: '→ $label',
-        style: const TextStyle(color: Color(0xFFFACC15), fontSize: 10, fontWeight: FontWeight.w900),
+        text: label,
+        style: TextStyle(
+          color: borderColor,
+          fontSize: 10,
+          fontWeight: FontWeight.w900,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -484,7 +649,7 @@ class BoardPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
-        ..color = const Color(0xFFFACC15),
+        ..color = borderColor,
     );
     tp.paint(canvas, Offset(box.left + 7, box.top + 4));
   }

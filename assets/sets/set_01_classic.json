@@ -219,7 +219,8 @@
             "damageReduction": 0.38
           }
         }
-      ]
+      ],
+      "emblemComponent": "glove"
     },
     {
       "id": "phantom",

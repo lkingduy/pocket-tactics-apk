@@ -1,1166 +1,1166 @@
 {
   "s1_camille": {
     "portrait": "assets/portraits/dd_s1_camille.png",
-    "chibi": "assets/sprites/v3_camille.png"
+    "chibi": "assets/sprites/tft_s1_camille.png"
   },
   "s1_darius": {
     "portrait": "assets/portraits/dd_s1_darius.png",
-    "chibi": "assets/sprites/warlord_crimson.png"
+    "chibi": "assets/sprites/tft_s1_darius.png"
   },
   "s1_elise": {
     "portrait": "assets/portraits/dd_s1_elise.png",
-    "chibi": "assets/sprites/v3_elise.png"
+    "chibi": "assets/sprites/tft_s1_elise.png"
   },
   "s1_fiora": {
     "portrait": "assets/portraits/dd_s1_fiora.png",
-    "chibi": "assets/sprites/v3_fiora.png"
+    "chibi": "assets/sprites/tft_s1_fiora.png"
   },
   "s1_garen": {
     "portrait": "assets/portraits/v4_s1_garen.png",
-    "chibi": "assets/sprites/v4_s1_garen.png"
+    "chibi": "assets/sprites/tft_s1_garen.png"
   },
   "s1_graves": {
     "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/v3_graves.png"
+    "chibi": "assets/sprites/tft_s1_graves.png"
   },
   "s1_kassadin": {
     "portrait": "assets/portraits/dd_s1_kassadin.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+    "chibi": "assets/sprites/tft_s1_kassadin.png"
   },
   "s1_khazix": {
     "portrait": "assets/portraits/dd_s1_khazix.png",
-    "chibi": "assets/sprites/v3_khazix.png"
+    "chibi": "assets/sprites/tft_s1_khazix.png"
   },
   "s1_mordekaiser": {
     "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/undead_knight.png"
+    "chibi": "assets/sprites/tft_s1_mordekaiser.png"
   },
   "s1_nidalee": {
     "portrait": "assets/portraits/dd_s1_nidalee.png",
-    "chibi": "assets/sprites/v3_nidalee.png"
+    "chibi": "assets/sprites/tft_s1_nidalee.png"
   },
   "s1_tristana": {
     "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/v3_tristana.png"
+    "chibi": "assets/sprites/tft_s1_tristana.png"
   },
   "s1_vayne": {
     "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/v3_vayne.png"
+    "chibi": "assets/sprites/tft_s1_vayne.png"
   },
   "s1_warwick": {
     "portrait": "assets/portraits/dd_s1_warwick.png",
-    "chibi": "assets/sprites/v3_warwick.png"
+    "chibi": "assets/sprites/tft_s1_warwick.png"
   },
   "s1_ahri": {
     "portrait": "assets/portraits/v4_s1_ahri.png",
-    "chibi": "assets/sprites/v4_s1_ahri.png"
+    "chibi": "assets/sprites/tft_s1_ahri.png"
   },
   "s1_blitzcrank": {
     "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/v3_blitzcrank.png"
+    "chibi": "assets/sprites/tft_s1_blitzcrank.png"
   },
   "s1_braum": {
     "portrait": "assets/portraits/dd_s1_braum.png",
-    "chibi": "assets/sprites/braum_ice.png"
+    "chibi": "assets/sprites/tft_s1_braum.png"
   },
   "s1_jayce": {
     "portrait": "assets/portraits/dd_s1_jayce.png",
-    "chibi": "assets/sprites/v3_jayce.png"
+    "chibi": "assets/sprites/tft_s1_jayce.png"
   },
   "s1_lissandra": {
     "portrait": "assets/portraits/dd_s1_lissandra.png",
-    "chibi": "assets/sprites/lissandra_ice.png"
+    "chibi": "assets/sprites/tft_s1_lissandra.png"
   },
   "s1_lucian": {
     "portrait": "assets/portraits/dd_s1_lucian.png",
-    "chibi": "assets/sprites/v3_lucian.png"
+    "chibi": "assets/sprites/tft_s1_lucian.png"
   },
   "s1_lulu": {
     "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "chibi": "assets/sprites/tft_s1_lulu.png"
   },
   "s1_pyke": {
     "portrait": "assets/portraits/dd_s1_pyke.png",
-    "chibi": "assets/sprites/v3_pyke.png"
+    "chibi": "assets/sprites/tft_s1_pyke.png"
   },
   "s1_reksai": {
     "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/v3_reksai.png"
+    "chibi": "assets/sprites/tft_s1_reksai.png"
   },
   "s1_shen": {
     "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/v3_shen.png"
+    "chibi": "assets/sprites/tft_s1_shen.png"
   },
   "s1_twisted_fate": {
     "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/v3_twisted_fate.png"
+    "chibi": "assets/sprites/tft_s1_twisted_fate.png"
   },
   "s1_varus": {
     "portrait": "assets/portraits/dd_s1_varus.png",
-    "chibi": "assets/sprites/v3_varus.png"
+    "chibi": "assets/sprites/tft_s1_varus.png"
   },
   "s1_zed": {
     "portrait": "assets/portraits/dd_s1_zed.png",
-    "chibi": "assets/sprites/v3_zed.png"
+    "chibi": "assets/sprites/tft_s1_zed.png"
   },
   "s1_aatrox": {
     "portrait": "assets/portraits/dd_s1_aatrox.png",
-    "chibi": "assets/sprites/v3_aatrox.png"
+    "chibi": "assets/sprites/tft_s1_aatrox.png"
   },
   "s1_ashe": {
     "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/v3_ashe.png"
+    "chibi": "assets/sprites/tft_s1_ashe.png"
   },
   "s1_evelynn": {
     "portrait": "assets/portraits/dd_s1_evelynn.png",
-    "chibi": "assets/sprites/v3_evelynn.png"
+    "chibi": "assets/sprites/tft_s1_evelynn.png"
   },
   "s1_gangplank": {
     "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/v3_gangplank.png"
+    "chibi": "assets/sprites/tft_s1_gangplank.png"
   },
   "s1_katarina": {
     "portrait": "assets/portraits/dd_s1_katarina.png",
-    "chibi": "assets/sprites/v3_katarina.png"
+    "chibi": "assets/sprites/tft_s1_katarina.png"
   },
   "s1_kennen": {
     "portrait": "assets/portraits/dd_s1_kennen.png",
-    "chibi": "assets/sprites/v3_kennen.png"
+    "chibi": "assets/sprites/tft_s1_kennen.png"
   },
   "s1_morgana": {
     "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/morgana_angel.png"
+    "chibi": "assets/sprites/tft_s1_morgana.png"
   },
   "s1_poppy": {
     "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/v3_poppy.png"
+    "chibi": "assets/sprites/tft_s1_poppy.png"
   },
   "s1_rengar": {
     "portrait": "assets/portraits/dd_s1_rengar.png",
-    "chibi": "assets/sprites/v3_rengar.png"
+    "chibi": "assets/sprites/tft_s1_rengar.png"
   },
   "s1_shyvana": {
     "portrait": "assets/portraits/dd_s1_shyvana.png",
-    "chibi": "assets/pve/mech_dragon.png"
+    "chibi": "assets/sprites/tft_s1_shyvana.png"
   },
   "s1_veigar": {
     "portrait": "assets/portraits/dd_s1_veigar.png",
-    "chibi": "assets/sprites/veigar_dark.png"
+    "chibi": "assets/sprites/tft_s1_veigar.png"
   },
   "s1_vi": {
     "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+    "chibi": "assets/sprites/tft_s1_vi.png"
   },
   "s1_volibear": {
     "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/pve/mech_bear.png"
+    "chibi": "assets/sprites/tft_s1_volibear.png"
   },
   "s1_akali": {
     "portrait": "assets/portraits/dd_s1_akali.png",
-    "chibi": "assets/sprites/v3_akali.png"
+    "chibi": "assets/sprites/tft_s1_akali.png"
   },
   "s1_aurelion_sol": {
     "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
-    "chibi": "assets/pve/mech_dragon.png"
+    "chibi": "assets/sprites/tft_s1_aurelion_sol.png"
   },
   "s1_brand": {
     "portrait": "assets/portraits/dd_s1_brand.png",
-    "chibi": "assets/sprites/brand_fire.png"
+    "chibi": "assets/sprites/tft_s1_brand.png"
   },
   "s1_chogath": {
     "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/v3_chogath.png"
+    "chibi": "assets/sprites/tft_s1_chogath.png"
   },
   "s1_draven": {
     "portrait": "assets/portraits/dd_s1_draven.png",
-    "chibi": "assets/sprites/v3_draven.png"
+    "chibi": "assets/sprites/tft_s1_draven.png"
   },
   "s1_gnar": {
     "portrait": "assets/portraits/dd_s1_gnar.png",
-    "chibi": "assets/sprites/v3_gnar.png"
+    "chibi": "assets/sprites/tft_s1_gnar.png"
   },
   "s1_jinx": {
     "portrait": "assets/portraits/v4_s1_jinx.png",
-    "chibi": "assets/sprites/v4_s1_jinx.png"
+    "chibi": "assets/sprites/tft_s1_jinx.png"
   },
   "s1_kindred": {
     "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/v3_kindred.png"
+    "chibi": "assets/sprites/tft_s1_kindred.png"
   },
   "s1_leona": {
     "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/leona_sun.png"
+    "chibi": "assets/sprites/tft_s1_leona.png"
   },
   "s1_sejuani": {
     "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/iron_jugg.png"
+    "chibi": "assets/sprites/tft_s1_sejuani.png"
   },
   "s1_anivia": {
     "portrait": "assets/portraits/dd_s1_anivia.png",
-    "chibi": "assets/sprites/v3_anivia.png"
+    "chibi": "assets/sprites/tft_s1_anivia.png"
   },
   "s1_kaisa": {
     "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/v3_kaisa.png"
+    "chibi": "assets/sprites/tft_s1_kaisa.png"
   },
   "s1_karthus": {
     "portrait": "assets/portraits/dd_s1_karthus.png",
-    "chibi": "assets/sprites/v3_karthus.png"
+    "chibi": "assets/sprites/tft_s1_karthus.png"
   },
   "s1_kayle": {
     "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/v3_kayle.png"
+    "chibi": "assets/sprites/tft_s1_kayle.png"
   },
   "s1_miss_fortune": {
     "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/v3_miss_fortune.png"
+    "chibi": "assets/sprites/tft_s1_miss_fortune.png"
   },
   "s1_pantheon": {
     "portrait": "assets/portraits/dd_s1_pantheon.png",
-    "chibi": "assets/sprites/v3_pantheon.png"
+    "chibi": "assets/sprites/tft_s1_pantheon.png"
   },
   "s1_swain": {
     "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/v3_swain.png"
+    "chibi": "assets/sprites/tft_s1_swain.png"
   },
   "s1_yasuo": {
     "portrait": "assets/portraits/v4_s1_yasuo.png",
-    "chibi": "assets/sprites/v4_s1_yasuo.png"
+    "chibi": "assets/sprites/tft_s1_yasuo.png"
   },
   "s4_diana": {
     "portrait": "assets/portraits/dd_s4_diana.png",
-    "chibi": "assets/sprites/v3_diana.png"
+    "chibi": "assets/sprites/tft_s4_diana.png"
   },
   "s4_elise": {
     "portrait": "assets/portraits/dd_s4_elise.png",
-    "chibi": "assets/sprites/v3_elise.png"
+    "chibi": "assets/sprites/tft_s4_elise.png"
   },
   "s4_fiora": {
     "portrait": "assets/portraits/dd_s4_fiora.png",
-    "chibi": "assets/sprites/v3_fiora.png"
+    "chibi": "assets/sprites/tft_s4_fiora.png"
   },
   "s4_garen": {
     "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/paladin_gold.png"
+    "chibi": "assets/sprites/tft_s4_garen.png"
   },
   "s4_lissandra": {
     "portrait": "assets/portraits/dd_s4_lissandra.png",
-    "chibi": "assets/sprites/lissandra_ice.png"
+    "chibi": "assets/sprites/tft_s4_lissandra.png"
   },
   "s4_maokai": {
     "portrait": "assets/portraits/dd_s4_maokai.png",
-    "chibi": "assets/sprites/treant_forest.png"
+    "chibi": "assets/sprites/tft_s4_maokai.png"
   },
   "s4_nami": {
     "portrait": "assets/portraits/dd_s4_nami.png",
-    "chibi": "assets/sprites/v3_nami.png"
+    "chibi": "assets/sprites/tft_s4_nami.png"
   },
   "s4_nidalee": {
     "portrait": "assets/portraits/dd_s4_nidalee.png",
-    "chibi": "assets/sprites/v3_nidalee.png"
+    "chibi": "assets/sprites/tft_s4_nidalee.png"
   },
   "s4_tahm_kench": {
     "portrait": "assets/portraits/dd_s4_tahm_kench.png",
-    "chibi": "assets/sprites/v3_tahm_kench.png"
+    "chibi": "assets/sprites/tft_s4_tahm_kench.png"
   },
   "s4_twisted_fate": {
     "portrait": "assets/portraits/dd_s4_twisted_fate.png",
-    "chibi": "assets/sprites/v3_twisted_fate.png"
+    "chibi": "assets/sprites/tft_s4_twisted_fate.png"
   },
   "s4_vayne": {
     "portrait": "assets/portraits/dd_s4_vayne.png",
-    "chibi": "assets/sprites/v3_vayne.png"
+    "chibi": "assets/sprites/tft_s4_vayne.png"
   },
   "s4_wukong": {
     "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/v3_wukong.png"
+    "chibi": "assets/sprites/tft_s4_wukong.png"
   },
   "s4_yasuo": {
     "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/v3_yasuo.png"
+    "chibi": "assets/sprites/tft_s4_yasuo.png"
   },
   "s4_annie": {
     "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/v3_annie.png"
+    "chibi": "assets/sprites/tft_s4_annie.png"
   },
   "s4_aphelios": {
     "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/v3_aphelios.png"
+    "chibi": "assets/sprites/tft_s4_aphelios.png"
   },
   "s4_hecarim": {
     "portrait": "assets/portraits/dd_s4_hecarim.png",
-    "chibi": "assets/sprites/v3_hecarim.png"
+    "chibi": "assets/sprites/tft_s4_hecarim.png"
   },
   "s4_janna": {
     "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/v3_janna.png"
+    "chibi": "assets/sprites/tft_s4_janna.png"
   },
   "s4_jarvan": {
     "portrait": "assets/portraits/dd_s4_jarvan.png",
-    "chibi": "assets/sprites/v3_jarvan.png"
+    "chibi": "assets/sprites/tft_s4_jarvan.png"
   },
   "s4_jax": {
     "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/v3_jax.png"
+    "chibi": "assets/sprites/tft_s4_jax.png"
   },
   "s4_lulu": {
     "portrait": "assets/portraits/dd_s4_lulu.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "chibi": "assets/sprites/tft_s4_lulu.png"
   },
   "s4_pyke": {
     "portrait": "assets/portraits/dd_s4_pyke.png",
-    "chibi": "assets/sprites/v3_pyke.png"
+    "chibi": "assets/sprites/tft_s4_pyke.png"
   },
   "s4_sylas": {
     "portrait": "assets/portraits/dd_s4_sylas.png",
-    "chibi": "assets/sprites/v3_sylas.png"
+    "chibi": "assets/sprites/tft_s4_sylas.png"
   },
   "s4_teemo": {
     "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/v3_teemo.png"
+    "chibi": "assets/sprites/tft_s4_teemo.png"
   },
   "s4_thresh": {
     "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/v3_thresh.png"
+    "chibi": "assets/sprites/tft_s4_thresh.png"
   },
   "s4_vi": {
     "portrait": "assets/portraits/dd_s4_vi.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+    "chibi": "assets/sprites/tft_s4_vi.png"
   },
   "s4_zed": {
     "portrait": "assets/portraits/dd_s4_zed.png",
-    "chibi": "assets/sprites/v3_zed.png"
+    "chibi": "assets/sprites/tft_s4_zed.png"
   },
   "s4_akali": {
     "portrait": "assets/portraits/dd_s4_akali.png",
-    "chibi": "assets/sprites/v3_akali.png"
+    "chibi": "assets/sprites/tft_s4_akali.png"
   },
   "s4_evelynn": {
     "portrait": "assets/portraits/dd_s4_evelynn.png",
-    "chibi": "assets/sprites/v3_evelynn.png"
+    "chibi": "assets/sprites/tft_s4_evelynn.png"
   },
   "s4_irelia": {
     "portrait": "assets/portraits/dd_s4_irelia.png",
-    "chibi": "assets/sprites/v3_irelia.png"
+    "chibi": "assets/sprites/tft_s4_irelia.png"
   },
   "s4_jinx": {
     "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/v3_jinx.png"
+    "chibi": "assets/sprites/tft_s4_jinx.png"
   },
   "s4_kalista": {
     "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/v3_kalista.png"
+    "chibi": "assets/sprites/tft_s4_kalista.png"
   },
   "s4_katarina": {
     "portrait": "assets/portraits/dd_s4_katarina.png",
-    "chibi": "assets/sprites/v3_katarina.png"
+    "chibi": "assets/sprites/tft_s4_katarina.png"
   },
   "s4_kennen": {
     "portrait": "assets/portraits/dd_s4_kennen.png",
-    "chibi": "assets/sprites/v3_kennen.png"
+    "chibi": "assets/sprites/tft_s4_kennen.png"
   },
   "s4_kindred": {
     "portrait": "assets/portraits/dd_s4_kindred.png",
-    "chibi": "assets/sprites/v3_kindred.png"
+    "chibi": "assets/sprites/tft_s4_kindred.png"
   },
   "s4_lux": {
     "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/lux_light.png"
+    "chibi": "assets/sprites/tft_s4_lux.png"
   },
   "s4_nunu": {
     "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/v3_nunu.png"
+    "chibi": "assets/sprites/tft_s4_nunu.png"
   },
   "s4_veigar": {
     "portrait": "assets/portraits/dd_s4_veigar.png",
-    "chibi": "assets/sprites/veigar_dark.png"
+    "chibi": "assets/sprites/tft_s4_veigar.png"
   },
   "s4_xin_zhao": {
     "portrait": "assets/portraits/dd_s4_xin_zhao.png",
-    "chibi": "assets/sprites/v3_xin_zhao.png"
+    "chibi": "assets/sprites/tft_s4_xin_zhao.png"
   },
   "s4_yuumi": {
     "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/v3_yuumi.png"
+    "chibi": "assets/sprites/tft_s4_yuumi.png"
   },
   "s4_aatrox": {
     "portrait": "assets/portraits/dd_s4_aatrox.png",
-    "chibi": "assets/sprites/v3_aatrox.png"
+    "chibi": "assets/sprites/tft_s4_aatrox.png"
   },
   "s4_ahri": {
     "portrait": "assets/portraits/dd_s4_ahri.png",
-    "chibi": "assets/sprites/ahri_kitsune.png"
+    "chibi": "assets/sprites/tft_s4_ahri.png"
   },
   "s4_ashe": {
     "portrait": "assets/portraits/dd_s4_ashe.png",
-    "chibi": "assets/sprites/v3_ashe.png"
+    "chibi": "assets/sprites/tft_s4_ashe.png"
   },
   "s4_cassiopeia": {
     "portrait": "assets/portraits/dd_s4_cassiopeia.png",
-    "chibi": "assets/sprites/v3_cassiopeia.png"
+    "chibi": "assets/sprites/tft_s4_cassiopeia.png"
   },
   "s4_jhin": {
     "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/v3_jhin.png"
+    "chibi": "assets/sprites/tft_s4_jhin.png"
   },
   "s4_morgana": {
     "portrait": "assets/portraits/dd_s4_morgana.png",
-    "chibi": "assets/sprites/morgana_angel.png"
+    "chibi": "assets/sprites/tft_s4_morgana.png"
   },
   "s4_riven": {
     "portrait": "assets/portraits/dd_s4_riven.png",
-    "chibi": "assets/sprites/v3_riven.png"
+    "chibi": "assets/sprites/tft_s4_riven.png"
   },
   "s4_sejuani": {
     "portrait": "assets/portraits/dd_s4_sejuani.png",
-    "chibi": "assets/sprites/iron_jugg.png"
+    "chibi": "assets/sprites/tft_s4_sejuani.png"
   },
   "s4_shen": {
     "portrait": "assets/portraits/dd_s4_shen.png",
-    "chibi": "assets/sprites/v3_shen.png"
+    "chibi": "assets/sprites/tft_s4_shen.png"
   },
   "s4_talon": {
     "portrait": "assets/portraits/dd_s4_talon.png",
-    "chibi": "assets/sprites/v3_talon.png"
+    "chibi": "assets/sprites/tft_s4_talon.png"
   },
   "s4_warwick": {
     "portrait": "assets/portraits/dd_s4_warwick.png",
-    "chibi": "assets/sprites/v3_warwick.png"
+    "chibi": "assets/sprites/tft_s4_warwick.png"
   },
   "s4_azir": {
     "portrait": "assets/portraits/dd_s4_azir.png",
-    "chibi": "assets/pve/sand_soldier.png"
+    "chibi": "assets/sprites/tft_s4_azir.png"
   },
   "s4_ezreal": {
     "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/v3_ezreal.png"
+    "chibi": "assets/sprites/tft_s4_ezreal.png"
   },
   "s4_kayn": {
     "portrait": "assets/portraits/dd_s4_kayn.png",
-    "chibi": "assets/sprites/v3_kayn.png"
+    "chibi": "assets/sprites/tft_s4_kayn.png"
   },
   "s4_lee_sin": {
     "portrait": "assets/portraits/dd_s4_lee_sin.png",
-    "chibi": "assets/sprites/v3_lee_sin.png"
+    "chibi": "assets/sprites/tft_s4_lee_sin.png"
   },
   "s4_lillia": {
     "portrait": "assets/portraits/dd_s4_lillia.png",
-    "chibi": "assets/sprites/v3_lillia.png"
+    "chibi": "assets/sprites/tft_s4_lillia.png"
   },
   "s4_sett": {
     "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/v3_sett.png"
+    "chibi": "assets/sprites/tft_s4_sett.png"
   },
   "s4_yone": {
     "portrait": "assets/portraits/dd_s4_yone.png",
-    "chibi": "assets/sprites/v3_yone.png"
+    "chibi": "assets/sprites/tft_s4_yone.png"
   },
   "s4_zilean": {
     "portrait": "assets/portraits/dd_s4_zilean.png",
-    "chibi": "assets/sprites/v3_zilean.png"
+    "chibi": "assets/sprites/tft_s4_zilean.png"
   },
   "s6_caitlyn": {
     "portrait": "assets/portraits/dd_s6_caitlyn.png",
-    "chibi": "assets/sprites/v3_caitlyn.png"
+    "chibi": "assets/sprites/tft_s6_caitlyn.png"
   },
   "s6_camille": {
     "portrait": "assets/portraits/dd_s6_camille.png",
-    "chibi": "assets/sprites/v3_camille.png"
+    "chibi": "assets/sprites/tft_s6_camille.png"
   },
   "s6_darius": {
     "portrait": "assets/portraits/dd_s6_darius.png",
-    "chibi": "assets/sprites/warlord_crimson.png"
+    "chibi": "assets/sprites/tft_s6_darius.png"
   },
   "s6_ezreal": {
     "portrait": "assets/portraits/dd_s6_ezreal.png",
-    "chibi": "assets/sprites/v3_ezreal.png"
+    "chibi": "assets/sprites/tft_s6_ezreal.png"
   },
   "s6_garen": {
     "portrait": "assets/portraits/dd_s6_garen.png",
-    "chibi": "assets/sprites/paladin_gold.png"
+    "chibi": "assets/sprites/tft_s6_garen.png"
   },
   "s6_graves": {
     "portrait": "assets/portraits/dd_s6_graves.png",
-    "chibi": "assets/sprites/v3_graves.png"
+    "chibi": "assets/sprites/tft_s6_graves.png"
   },
   "s6_illaoi": {
     "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/v3_illaoi.png"
+    "chibi": "assets/sprites/tft_s6_illaoi.png"
   },
   "s6_kassadin": {
     "portrait": "assets/portraits/dd_s6_kassadin.png",
-    "chibi": "assets/sprites/galaxy_mage.png"
+    "chibi": "assets/sprites/tft_s6_kassadin.png"
   },
   "s6_poppy": {
     "portrait": "assets/portraits/dd_s6_poppy.png",
-    "chibi": "assets/sprites/v3_poppy.png"
+    "chibi": "assets/sprites/tft_s6_poppy.png"
   },
   "s6_singed": {
     "portrait": "assets/portraits/dd_s6_singed.png",
-    "chibi": "assets/sprites/v3_singed.png"
+    "chibi": "assets/sprites/tft_s6_singed.png"
   },
   "s6_twisted_fate": {
     "portrait": "assets/portraits/dd_s6_twisted_fate.png",
-    "chibi": "assets/sprites/v3_twisted_fate.png"
+    "chibi": "assets/sprites/tft_s6_twisted_fate.png"
   },
   "s6_twitch": {
     "portrait": "assets/portraits/dd_s6_twitch.png",
-    "chibi": "assets/sprites/v3_twitch.png"
+    "chibi": "assets/sprites/tft_s6_twitch.png"
   },
   "s6_ziggs": {
     "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/v3_ziggs.png"
+    "chibi": "assets/sprites/tft_s6_ziggs.png"
   },
   "s6_blitzcrank": {
     "portrait": "assets/portraits/dd_s6_blitzcrank.png",
-    "chibi": "assets/sprites/v3_blitzcrank.png"
+    "chibi": "assets/sprites/tft_s6_blitzcrank.png"
   },
   "s6_katarina": {
     "portrait": "assets/portraits/dd_s6_katarina.png",
-    "chibi": "assets/sprites/v3_katarina.png"
+    "chibi": "assets/sprites/tft_s6_katarina.png"
   },
   "s6_kogmaw": {
     "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/v3_kogmaw.png"
+    "chibi": "assets/sprites/tft_s6_kogmaw.png"
   },
   "s6_lulu": {
     "portrait": "assets/portraits/dd_s6_lulu.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "chibi": "assets/sprites/tft_s6_lulu.png"
   },
   "s6_quinn": {
     "portrait": "assets/portraits/dd_s6_quinn.png",
-    "chibi": "assets/sprites/v3_quinn.png"
+    "chibi": "assets/sprites/tft_s6_quinn.png"
   },
   "s6_swain": {
     "portrait": "assets/portraits/dd_s6_swain.png",
-    "chibi": "assets/sprites/v3_swain.png"
+    "chibi": "assets/sprites/tft_s6_swain.png"
   },
   "s6_talon": {
     "portrait": "assets/portraits/dd_s6_talon.png",
-    "chibi": "assets/sprites/v3_talon.png"
+    "chibi": "assets/sprites/tft_s6_talon.png"
   },
   "s6_tristana": {
     "portrait": "assets/portraits/dd_s6_tristana.png",
-    "chibi": "assets/sprites/v3_tristana.png"
+    "chibi": "assets/sprites/tft_s6_tristana.png"
   },
   "s6_trundle": {
     "portrait": "assets/portraits/dd_s6_trundle.png",
-    "chibi": "assets/sprites/v3_trundle.png"
+    "chibi": "assets/sprites/tft_s6_trundle.png"
   },
   "s6_vi": {
     "portrait": "assets/portraits/dd_s6_vi.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+    "chibi": "assets/sprites/tft_s6_vi.png"
   },
   "s6_warwick": {
     "portrait": "assets/portraits/dd_s6_warwick.png",
-    "chibi": "assets/sprites/v3_warwick.png"
+    "chibi": "assets/sprites/tft_s6_warwick.png"
   },
   "s6_zilean": {
     "portrait": "assets/portraits/dd_s6_zilean.png",
-    "chibi": "assets/sprites/v3_zilean.png"
+    "chibi": "assets/sprites/tft_s6_zilean.png"
   },
   "s6_zyra": {
     "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/v3_zyra.png"
+    "chibi": "assets/sprites/tft_s6_zyra.png"
   },
   "s6_chogath": {
     "portrait": "assets/portraits/dd_s6_chogath.png",
-    "chibi": "assets/sprites/v3_chogath.png"
+    "chibi": "assets/sprites/tft_s6_chogath.png"
   },
   "s6_ekko": {
     "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/v3_ekko.png"
+    "chibi": "assets/sprites/tft_s6_ekko.png"
   },
   "s6_gangplank": {
     "portrait": "assets/portraits/dd_s6_gangplank.png",
-    "chibi": "assets/sprites/v3_gangplank.png"
+    "chibi": "assets/sprites/tft_s6_gangplank.png"
   },
   "s6_heimerdinger": {
     "portrait": "assets/portraits/dd_s6_heimerdinger.png",
-    "chibi": "assets/pve/turret.png"
+    "chibi": "assets/sprites/tft_s6_heimerdinger.png"
   },
   "s6_leona": {
     "portrait": "assets/portraits/dd_s6_leona.png",
-    "chibi": "assets/sprites/leona_sun.png"
+    "chibi": "assets/sprites/tft_s6_leona.png"
   },
   "s6_lissandra": {
     "portrait": "assets/portraits/dd_s6_lissandra.png",
-    "chibi": "assets/sprites/lissandra_ice.png"
+    "chibi": "assets/sprites/tft_s6_lissandra.png"
   },
   "s6_malzahar": {
     "portrait": "assets/portraits/dd_s6_malzahar.png",
-    "chibi": "assets/sprites/v3_malzahar.png"
+    "chibi": "assets/sprites/tft_s6_malzahar.png"
   },
   "s6_miss_fortune": {
     "portrait": "assets/portraits/dd_s6_miss_fortune.png",
-    "chibi": "assets/sprites/v3_miss_fortune.png"
+    "chibi": "assets/sprites/tft_s6_miss_fortune.png"
   },
   "s6_samira": {
     "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/v3_samira.png"
+    "chibi": "assets/sprites/tft_s6_samira.png"
   },
   "s6_shaco": {
     "portrait": "assets/portraits/dd_s6_shaco.png",
-    "chibi": "assets/sprites/v3_shaco.png"
+    "chibi": "assets/sprites/tft_s6_shaco.png"
   },
   "s6_taric": {
     "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/v3_taric.png"
+    "chibi": "assets/sprites/tft_s6_taric.png"
   },
   "s6_vex": {
     "portrait": "assets/portraits/dd_s6_vex.png",
-    "chibi": "assets/sprites/v3_vex.png"
+    "chibi": "assets/sprites/tft_s6_vex.png"
   },
   "s6_zac": {
     "portrait": "assets/portraits/dd_s6_zac.png",
-    "chibi": "assets/sprites/v3_zac.png"
+    "chibi": "assets/sprites/tft_s6_zac.png"
   },
   "s6_braum": {
     "portrait": "assets/portraits/dd_s6_braum.png",
-    "chibi": "assets/sprites/braum_ice.png"
+    "chibi": "assets/sprites/tft_s6_braum.png"
   },
   "s6_drmundo": {
     "portrait": "assets/portraits/dd_s6_drmundo.png",
-    "chibi": "assets/sprites/v3_drmundo.png"
+    "chibi": "assets/sprites/tft_s6_drmundo.png"
   },
   "s6_fiora": {
     "portrait": "assets/portraits/dd_s6_fiora.png",
-    "chibi": "assets/sprites/v3_fiora.png"
+    "chibi": "assets/sprites/tft_s6_fiora.png"
   },
   "s6_janna": {
     "portrait": "assets/portraits/dd_s6_janna.png",
-    "chibi": "assets/sprites/v3_janna.png"
+    "chibi": "assets/sprites/tft_s6_janna.png"
   },
   "s6_jhin": {
     "portrait": "assets/portraits/dd_s6_jhin.png",
-    "chibi": "assets/sprites/v3_jhin.png"
+    "chibi": "assets/sprites/tft_s6_jhin.png"
   },
   "s6_lux": {
     "portrait": "assets/portraits/dd_s6_lux.png",
-    "chibi": "assets/sprites/lux_light.png"
+    "chibi": "assets/sprites/tft_s6_lux.png"
   },
   "s6_orianna": {
     "portrait": "assets/portraits/dd_s6_orianna.png",
-    "chibi": "assets/sprites/v3_orianna.png"
+    "chibi": "assets/sprites/tft_s6_orianna.png"
   },
   "s6_seraphine": {
     "portrait": "assets/portraits/dd_s6_seraphine.png",
-    "chibi": "assets/sprites/v3_seraphine.png"
+    "chibi": "assets/sprites/tft_s6_seraphine.png"
   },
   "s6_sion": {
     "portrait": "assets/portraits/dd_s6_sion.png",
-    "chibi": "assets/sprites/v3_sion.png"
+    "chibi": "assets/sprites/tft_s6_sion.png"
   },
   "s6_urgot": {
     "portrait": "assets/portraits/dd_s6_urgot.png",
-    "chibi": "assets/sprites/v3_urgot.png"
+    "chibi": "assets/sprites/tft_s6_urgot.png"
   },
   "s6_yone": {
     "portrait": "assets/portraits/dd_s6_yone.png",
-    "chibi": "assets/sprites/v3_yone.png"
+    "chibi": "assets/sprites/tft_s6_yone.png"
   },
   "s6_akali": {
     "portrait": "assets/portraits/dd_s6_akali.png",
-    "chibi": "assets/sprites/v3_akali.png"
+    "chibi": "assets/sprites/tft_s6_akali.png"
   },
   "s6_galio": {
     "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/v3_galio.png"
+    "chibi": "assets/sprites/tft_s6_galio.png"
   },
   "s6_jayce": {
     "portrait": "assets/portraits/dd_s6_jayce.png",
-    "chibi": "assets/sprites/v3_jayce.png"
+    "chibi": "assets/sprites/tft_s6_jayce.png"
   },
   "s6_jinx": {
     "portrait": "assets/portraits/dd_s6_jinx.png",
-    "chibi": "assets/sprites/v3_jinx.png"
+    "chibi": "assets/sprites/tft_s6_jinx.png"
   },
   "s6_kaisa": {
     "portrait": "assets/portraits/dd_s6_kaisa.png",
-    "chibi": "assets/sprites/v3_kaisa.png"
+    "chibi": "assets/sprites/tft_s6_kaisa.png"
   },
   "s6_tahm_kench": {
     "portrait": "assets/portraits/dd_s6_tahm_kench.png",
-    "chibi": "assets/sprites/v3_tahm_kench.png"
+    "chibi": "assets/sprites/tft_s6_tahm_kench.png"
   },
   "s6_viktor": {
     "portrait": "assets/portraits/dd_s6_viktor.png",
-    "chibi": "assets/sprites/v3_viktor.png"
+    "chibi": "assets/sprites/tft_s6_viktor.png"
   },
   "s6_yuumi": {
     "portrait": "assets/portraits/dd_s6_yuumi.png",
-    "chibi": "assets/sprites/v3_yuumi.png"
+    "chibi": "assets/sprites/tft_s6_yuumi.png"
   },
   "s7_aatrox": {
     "portrait": "assets/portraits/dd_s7_aatrox.png",
-    "chibi": "assets/sprites/v3_aatrox.png"
+    "chibi": "assets/sprites/tft_s7_aatrox.png"
   },
   "s7_ezreal": {
     "portrait": "assets/portraits/dd_s7_ezreal.png",
-    "chibi": "assets/sprites/v3_ezreal.png"
+    "chibi": "assets/sprites/tft_s7_ezreal.png"
   },
   "s7_heimerdinger": {
     "portrait": "assets/portraits/dd_s7_heimerdinger.png",
-    "chibi": "assets/pve/turret.png"
+    "chibi": "assets/sprites/tft_s7_heimerdinger.png"
   },
   "s7_karma": {
     "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/v3_karma.png"
+    "chibi": "assets/sprites/tft_s7_karma.png"
   },
   "s7_leona": {
     "portrait": "assets/portraits/dd_s7_leona.png",
-    "chibi": "assets/sprites/leona_sun.png"
+    "chibi": "assets/sprites/tft_s7_leona.png"
   },
   "s7_nidalee": {
     "portrait": "assets/portraits/dd_s7_nidalee.png",
-    "chibi": "assets/sprites/v3_nidalee.png"
+    "chibi": "assets/sprites/tft_s7_nidalee.png"
   },
   "s7_sejuani": {
     "portrait": "assets/portraits/dd_s7_sejuani.png",
-    "chibi": "assets/sprites/iron_jugg.png"
+    "chibi": "assets/sprites/tft_s7_sejuani.png"
   },
   "s7_senna": {
     "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/v3_senna.png"
+    "chibi": "assets/sprites/tft_s7_senna.png"
   },
   "s7_sett": {
     "portrait": "assets/portraits/dd_s7_sett.png",
-    "chibi": "assets/sprites/v3_sett.png"
+    "chibi": "assets/sprites/tft_s7_sett.png"
   },
   "s7_skarner": {
     "portrait": "assets/portraits/dd_s7_skarner.png",
-    "chibi": "assets/sprites/v3_skarner.png"
+    "chibi": "assets/sprites/tft_s7_skarner.png"
   },
   "s7_tahm_kench": {
     "portrait": "assets/portraits/dd_s7_tahm_kench.png",
-    "chibi": "assets/sprites/v3_tahm_kench.png"
+    "chibi": "assets/sprites/tft_s7_tahm_kench.png"
   },
   "s7_taric": {
     "portrait": "assets/portraits/dd_s7_taric.png",
-    "chibi": "assets/sprites/v3_taric.png"
+    "chibi": "assets/sprites/tft_s7_taric.png"
   },
   "s7_vladimir": {
     "portrait": "assets/portraits/dd_s7_vladimir.png",
-    "chibi": "assets/sprites/v3_vladimir.png"
+    "chibi": "assets/sprites/tft_s7_vladimir.png"
   },
   "s7_ashe": {
     "portrait": "assets/portraits/dd_s7_ashe.png",
-    "chibi": "assets/sprites/v3_ashe.png"
+    "chibi": "assets/sprites/tft_s7_ashe.png"
   },
   "s7_braum": {
     "portrait": "assets/portraits/dd_s7_braum.png",
-    "chibi": "assets/sprites/braum_ice.png"
+    "chibi": "assets/sprites/tft_s7_braum.png"
   },
   "s7_gnar": {
     "portrait": "assets/portraits/dd_s7_gnar.png",
-    "chibi": "assets/sprites/v3_gnar.png"
+    "chibi": "assets/sprites/tft_s7_gnar.png"
   },
   "s7_jinx": {
     "portrait": "assets/portraits/dd_s7_jinx.png",
-    "chibi": "assets/sprites/v3_jinx.png"
+    "chibi": "assets/sprites/tft_s7_jinx.png"
   },
   "s7_kayn": {
     "portrait": "assets/portraits/dd_s7_kayn.png",
-    "chibi": "assets/sprites/v3_kayn.png"
+    "chibi": "assets/sprites/tft_s7_kayn.png"
   },
   "s7_lillia": {
     "portrait": "assets/portraits/dd_s7_lillia.png",
-    "chibi": "assets/sprites/v3_lillia.png"
+    "chibi": "assets/sprites/tft_s7_lillia.png"
   },
   "s7_nami": {
     "portrait": "assets/portraits/dd_s7_nami.png",
-    "chibi": "assets/sprites/v3_nami.png"
+    "chibi": "assets/sprites/tft_s7_nami.png"
   },
   "s7_qiyana": {
     "portrait": "assets/portraits/dd_s7_qiyana.png",
-    "chibi": "assets/sprites/v3_qiyana.png"
+    "chibi": "assets/sprites/tft_s7_qiyana.png"
   },
   "s7_shen": {
     "portrait": "assets/portraits/dd_s7_shen.png",
-    "chibi": "assets/sprites/v3_shen.png"
+    "chibi": "assets/sprites/tft_s7_shen.png"
   },
   "s7_thresh": {
     "portrait": "assets/portraits/dd_s7_thresh.png",
-    "chibi": "assets/sprites/v3_thresh.png"
+    "chibi": "assets/sprites/tft_s7_thresh.png"
   },
   "s7_tristana": {
     "portrait": "assets/portraits/dd_s7_tristana.png",
-    "chibi": "assets/sprites/v3_tristana.png"
+    "chibi": "assets/sprites/tft_s7_tristana.png"
   },
   "s7_twitch": {
     "portrait": "assets/portraits/dd_s7_twitch.png",
-    "chibi": "assets/sprites/v3_twitch.png"
+    "chibi": "assets/sprites/tft_s7_twitch.png"
   },
   "s7_yone": {
     "portrait": "assets/portraits/dd_s7_yone.png",
-    "chibi": "assets/sprites/v3_yone.png"
+    "chibi": "assets/sprites/tft_s7_yone.png"
   },
   "s7_anivia": {
     "portrait": "assets/portraits/dd_s7_anivia.png",
-    "chibi": "assets/sprites/v3_anivia.png"
+    "chibi": "assets/sprites/tft_s7_anivia.png"
   },
   "s7_diana": {
     "portrait": "assets/portraits/dd_s7_diana.png",
-    "chibi": "assets/sprites/v3_diana.png"
+    "chibi": "assets/sprites/tft_s7_diana.png"
   },
   "s7_elise": {
     "portrait": "assets/portraits/dd_s7_elise.png",
-    "chibi": "assets/sprites/v3_elise.png"
+    "chibi": "assets/sprites/tft_s7_elise.png"
   },
   "s7_illaoi": {
     "portrait": "assets/portraits/dd_s7_illaoi.png",
-    "chibi": "assets/sprites/v3_illaoi.png"
+    "chibi": "assets/sprites/tft_s7_illaoi.png"
   },
   "s7_lee_sin": {
     "portrait": "assets/portraits/dd_s7_lee_sin.png",
-    "chibi": "assets/sprites/v3_lee_sin.png"
+    "chibi": "assets/sprites/tft_s7_lee_sin.png"
   },
   "s7_lulu": {
     "portrait": "assets/portraits/dd_s7_lulu.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "chibi": "assets/sprites/tft_s7_lulu.png"
   },
   "s7_nunu": {
     "portrait": "assets/portraits/dd_s7_nunu.png",
-    "chibi": "assets/sprites/v3_nunu.png"
+    "chibi": "assets/sprites/tft_s7_nunu.png"
   },
   "s7_olaf": {
     "portrait": "assets/portraits/dd_s7_olaf.png",
-    "chibi": "assets/sprites/olaf_viking.png"
+    "chibi": "assets/sprites/tft_s7_olaf.png"
   },
   "s7_ryze": {
     "portrait": "assets/portraits/dd_s7_ryze.png",
-    "chibi": "assets/sprites/v3_ryze.png"
+    "chibi": "assets/sprites/tft_s7_ryze.png"
   },
   "s7_swain": {
     "portrait": "assets/portraits/dd_s7_swain.png",
-    "chibi": "assets/sprites/v3_swain.png"
+    "chibi": "assets/sprites/tft_s7_swain.png"
   },
   "s7_sylas": {
     "portrait": "assets/portraits/dd_s7_sylas.png",
-    "chibi": "assets/sprites/v3_sylas.png"
+    "chibi": "assets/sprites/tft_s7_sylas.png"
   },
   "s7_varus": {
     "portrait": "assets/portraits/dd_s7_varus.png",
-    "chibi": "assets/sprites/v3_varus.png"
+    "chibi": "assets/sprites/tft_s7_varus.png"
   },
   "s7_volibear": {
     "portrait": "assets/portraits/dd_s7_volibear.png",
-    "chibi": "assets/pve/mech_bear.png"
+    "chibi": "assets/sprites/tft_s7_volibear.png"
   },
   "s7_corki": {
     "portrait": "assets/portraits/dd_s7_corki.png",
-    "chibi": "assets/sprites/v3_corki.png"
+    "chibi": "assets/sprites/tft_s7_corki.png"
   },
   "s7_hecarim": {
     "portrait": "assets/portraits/dd_s7_hecarim.png",
-    "chibi": "assets/sprites/v3_hecarim.png"
+    "chibi": "assets/sprites/tft_s7_hecarim.png"
   },
   "s7_neeko": {
     "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/v3_neeko.png"
+    "chibi": "assets/sprites/tft_s7_neeko.png"
   },
   "s7_ornn": {
     "portrait": "assets/portraits/dd_s7_ornn.png",
-    "chibi": "assets/sprites/v3_ornn.png"
+    "chibi": "assets/sprites/tft_s7_ornn.png"
   },
   "s7_sona": {
     "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/sona_idol.png"
+    "chibi": "assets/sprites/tft_s7_sona.png"
   },
   "s7_talon": {
     "portrait": "assets/portraits/dd_s7_talon.png",
-    "chibi": "assets/sprites/v3_talon.png"
+    "chibi": "assets/sprites/tft_s7_talon.png"
   },
   "s7_xayah": {
     "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/v3_xayah.png"
+    "chibi": "assets/sprites/tft_s7_xayah.png"
   },
   "s7_daeja": {
     "portrait": "assets/portraits/dragon_storm.png",
-    "chibi": "assets/tacticians/aoshin.png"
+    "chibi": "assets/sprites/tft_s7_daeja.png"
   },
   "s7_idas": {
     "portrait": "assets/portraits/dragon_jade.png",
-    "chibi": "assets/pve/mech_dragon.png"
+    "chibi": "assets/sprites/tft_s7_idas.png"
   },
   "s7_shi_oh_yu": {
     "portrait": "assets/portraits/dragon_jade.png",
-    "chibi": "assets/pve/jade_statue.png"
+    "chibi": "assets/sprites/tft_s7_shi_oh_yu.png"
   },
   "s7_syfen": {
     "portrait": "assets/portraits/dragon_astral.png",
-    "chibi": "assets/pve/elder_dragon.png"
+    "chibi": "assets/sprites/tft_s7_syfen.png"
   },
   "s7_bard": {
     "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/v3_bard.png"
+    "chibi": "assets/sprites/tft_s7_bard.png"
   },
   "s7_pyke": {
     "portrait": "assets/portraits/dd_s7_pyke.png",
-    "chibi": "assets/sprites/v3_pyke.png"
+    "chibi": "assets/sprites/tft_s7_pyke.png"
   },
   "s7_soraka": {
     "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/v3_soraka.png"
+    "chibi": "assets/sprites/tft_s7_soraka.png"
   },
   "s7_yasuo": {
     "portrait": "assets/portraits/dd_s7_yasuo.png",
-    "chibi": "assets/sprites/v3_yasuo.png"
+    "chibi": "assets/sprites/tft_s7_yasuo.png"
   },
   "s7_zoe": {
     "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/v3_zoe.png"
+    "chibi": "assets/sprites/tft_s7_zoe.png"
   },
   "s7_ao_shin": {
     "portrait": "assets/portraits/dragon_storm.png",
-    "chibi": "assets/tacticians/aoshin.png"
+    "chibi": "assets/sprites/tft_s7_ao_shin.png"
   },
   "s7_aurelion_sol": {
     "portrait": "assets/portraits/dd_s7_aurelion_sol.png",
-    "chibi": "assets/pve/mech_dragon.png"
+    "chibi": "assets/sprites/tft_s7_aurelion_sol.png"
   },
   "s7_shyvana": {
     "portrait": "assets/portraits/dd_s7_shyvana.png",
-    "chibi": "assets/pve/mech_dragon.png"
+    "chibi": "assets/sprites/tft_s7_shyvana.png"
   },
   "s10_annie": {
     "portrait": "assets/portraits/dd_s10_annie.png",
-    "chibi": "assets/sprites/v3_annie.png"
+    "chibi": "assets/sprites/tft_s10_annie.png"
   },
   "s10_corki": {
     "portrait": "assets/portraits/dd_s10_corki.png",
-    "chibi": "assets/sprites/v3_corki.png"
+    "chibi": "assets/sprites/tft_s10_corki.png"
   },
   "s10_evelynn": {
     "portrait": "assets/portraits/dd_s10_evelynn.png",
-    "chibi": "assets/sprites/v3_evelynn.png"
+    "chibi": "assets/sprites/tft_s10_evelynn.png"
   },
   "s10_jinx": {
     "portrait": "assets/portraits/dd_s10_jinx.png",
-    "chibi": "assets/sprites/v3_jinx.png"
+    "chibi": "assets/sprites/tft_s10_jinx.png"
   },
   "s10_ksante": {
     "portrait": "assets/portraits/dd_s10_ksante.png",
-    "chibi": "assets/sprites/v3_ksante.png"
+    "chibi": "assets/sprites/tft_s10_ksante.png"
   },
   "s10_kennen": {
     "portrait": "assets/portraits/dd_s10_kennen.png",
-    "chibi": "assets/sprites/v3_kennen.png"
+    "chibi": "assets/sprites/tft_s10_kennen.png"
   },
   "s10_lillia": {
     "portrait": "assets/portraits/dd_s10_lillia.png",
-    "chibi": "assets/sprites/v3_lillia.png"
+    "chibi": "assets/sprites/tft_s10_lillia.png"
   },
   "s10_nami": {
     "portrait": "assets/portraits/dd_s10_nami.png",
-    "chibi": "assets/sprites/v3_nami.png"
+    "chibi": "assets/sprites/tft_s10_nami.png"
   },
   "s10_olaf": {
     "portrait": "assets/portraits/dd_s10_olaf.png",
-    "chibi": "assets/sprites/olaf_viking.png"
+    "chibi": "assets/sprites/tft_s10_olaf.png"
   },
   "s10_tahm_kench": {
     "portrait": "assets/portraits/dd_s10_tahm_kench.png",
-    "chibi": "assets/sprites/v3_tahm_kench.png"
+    "chibi": "assets/sprites/tft_s10_tahm_kench.png"
   },
   "s10_taric": {
     "portrait": "assets/portraits/dd_s10_taric.png",
-    "chibi": "assets/sprites/v3_taric.png"
+    "chibi": "assets/sprites/tft_s10_taric.png"
   },
   "s10_vi": {
     "portrait": "assets/portraits/dd_s10_vi.png",
-    "chibi": "assets/sprites/vi_brawler.png"
+    "chibi": "assets/sprites/tft_s10_vi.png"
   },
   "s10_yasuo": {
     "portrait": "assets/portraits/dd_s10_yasuo.png",
-    "chibi": "assets/sprites/v3_yasuo.png"
+    "chibi": "assets/sprites/tft_s10_yasuo.png"
   },
   "s10_aphelios": {
     "portrait": "assets/portraits/dd_s10_aphelios.png",
-    "chibi": "assets/sprites/v3_aphelios.png"
+    "chibi": "assets/sprites/tft_s10_aphelios.png"
   },
   "s10_bard": {
     "portrait": "assets/portraits/dd_s10_bard.png",
-    "chibi": "assets/sprites/v3_bard.png"
+    "chibi": "assets/sprites/tft_s10_bard.png"
   },
   "s10_garen": {
     "portrait": "assets/portraits/dd_s10_garen.png",
-    "chibi": "assets/sprites/paladin_gold.png"
+    "chibi": "assets/sprites/tft_s10_garen.png"
   },
   "s10_gnar": {
     "portrait": "assets/portraits/dd_s10_gnar.png",
-    "chibi": "assets/sprites/v3_gnar.png"
+    "chibi": "assets/sprites/tft_s10_gnar.png"
   },
   "s10_gragas": {
     "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/v3_gragas.png"
+    "chibi": "assets/sprites/tft_s10_gragas.png"
   },
   "s10_jax": {
     "portrait": "assets/portraits/dd_s10_jax.png",
-    "chibi": "assets/sprites/v3_jax.png"
+    "chibi": "assets/sprites/tft_s10_jax.png"
   },
   "s10_kaisa": {
     "portrait": "assets/portraits/dd_s10_kaisa.png",
-    "chibi": "assets/sprites/v3_kaisa.png"
+    "chibi": "assets/sprites/tft_s10_kaisa.png"
   },
   "s10_katarina": {
     "portrait": "assets/portraits/dd_s10_katarina.png",
-    "chibi": "assets/sprites/v3_katarina.png"
+    "chibi": "assets/sprites/tft_s10_katarina.png"
   },
   "s10_kayle": {
     "portrait": "assets/portraits/dd_s10_kayle.png",
-    "chibi": "assets/sprites/v3_kayle.png"
+    "chibi": "assets/sprites/tft_s10_kayle.png"
   },
   "s10_pantheon": {
     "portrait": "assets/portraits/dd_s10_pantheon.png",
-    "chibi": "assets/sprites/v3_pantheon.png"
+    "chibi": "assets/sprites/tft_s10_pantheon.png"
   },
   "s10_senna": {
     "portrait": "assets/portraits/dd_s10_senna.png",
-    "chibi": "assets/sprites/v3_senna.png"
+    "chibi": "assets/sprites/tft_s10_senna.png"
   },
   "s10_seraphine": {
     "portrait": "assets/portraits/dd_s10_seraphine.png",
-    "chibi": "assets/sprites/v3_seraphine.png"
+    "chibi": "assets/sprites/tft_s10_seraphine.png"
   },
   "s10_twitch": {
     "portrait": "assets/portraits/dd_s10_twitch.png",
-    "chibi": "assets/sprites/v3_twitch.png"
+    "chibi": "assets/sprites/tft_s10_twitch.png"
   },
   "s10_amumu": {
     "portrait": "assets/portraits/dd_s10_amumu.png",
-    "chibi": "assets/sprites/v3_amumu.png"
+    "chibi": "assets/sprites/tft_s10_amumu.png"
   },
   "s10_ekko": {
     "portrait": "assets/portraits/dd_s10_ekko.png",
-    "chibi": "assets/sprites/v3_ekko.png"
+    "chibi": "assets/sprites/tft_s10_ekko.png"
   },
   "s10_lulu": {
     "portrait": "assets/portraits/dd_s10_lulu.png",
-    "chibi": "assets/sprites/nature_elf.png"
+    "chibi": "assets/sprites/tft_s10_lulu.png"
   },
   "s10_lux": {
     "portrait": "assets/portraits/dd_s10_lux.png",
-    "chibi": "assets/sprites/lux_light.png"
+    "chibi": "assets/sprites/tft_s10_lux.png"
   },
   "s10_miss_fortune": {
     "portrait": "assets/portraits/dd_s10_miss_fortune.png",
-    "chibi": "assets/sprites/v3_miss_fortune.png"
+    "chibi": "assets/sprites/tft_s10_miss_fortune.png"
   },
   "s10_mordekaiser": {
     "portrait": "assets/portraits/dd_s10_mordekaiser.png",
-    "chibi": "assets/sprites/undead_knight.png"
+    "chibi": "assets/sprites/tft_s10_mordekaiser.png"
   },
   "s10_neeko": {
     "portrait": "assets/portraits/dd_s10_neeko.png",
-    "chibi": "assets/sprites/v3_neeko.png"
+    "chibi": "assets/sprites/tft_s10_neeko.png"
   },
   "s10_riven": {
     "portrait": "assets/portraits/dd_s10_riven.png",
-    "chibi": "assets/sprites/v3_riven.png"
+    "chibi": "assets/sprites/tft_s10_riven.png"
   },
   "s10_samira": {
     "portrait": "assets/portraits/dd_s10_samira.png",
-    "chibi": "assets/sprites/v3_samira.png"
+    "chibi": "assets/sprites/tft_s10_samira.png"
   },
   "s10_sett": {
     "portrait": "assets/portraits/dd_s10_sett.png",
-    "chibi": "assets/sprites/v3_sett.png"
+    "chibi": "assets/sprites/tft_s10_sett.png"
   },
   "s10_urgot": {
     "portrait": "assets/portraits/dd_s10_urgot.png",
-    "chibi": "assets/sprites/v3_urgot.png"
+    "chibi": "assets/sprites/tft_s10_urgot.png"
   },
   "s10_vex": {
     "portrait": "assets/portraits/dd_s10_vex.png",
-    "chibi": "assets/sprites/v3_vex.png"
+    "chibi": "assets/sprites/tft_s10_vex.png"
   },
   "s10_yone": {
     "portrait": "assets/portraits/dd_s10_yone.png",
-    "chibi": "assets/sprites/v3_yone.png"
+    "chibi": "assets/sprites/tft_s10_yone.png"
   },
   "s10_ahri": {
     "portrait": "assets/portraits/dd_s10_ahri.png",
-    "chibi": "assets/sprites/ahri_kitsune.png"
+    "chibi": "assets/sprites/tft_s10_ahri.png"
   },
   "s10_akali_kda": {
     "portrait": "assets/portraits/dd_s10_akali_kda.png",
-    "chibi": "assets/sprites/v3_akali_kda.png"
+    "chibi": "assets/sprites/tft_s10_akali_kda.png"
   },
   "s10_akali_td": {
     "portrait": "assets/portraits/dd_s10_akali_td.png",
-    "chibi": "assets/sprites/v3_akali_td.png"
+    "chibi": "assets/sprites/tft_s10_akali_td.png"
   },
   "s10_blitzcrank": {
     "portrait": "assets/portraits/dd_s10_blitzcrank.png",
-    "chibi": "assets/sprites/v3_blitzcrank.png"
+    "chibi": "assets/sprites/tft_s10_blitzcrank.png"
   },
   "s10_caitlyn": {
     "portrait": "assets/portraits/dd_s10_caitlyn.png",
-    "chibi": "assets/sprites/v3_caitlyn.png"
+    "chibi": "assets/sprites/tft_s10_caitlyn.png"
   },
   "s10_ezreal": {
     "portrait": "assets/portraits/dd_s10_ezreal.png",
-    "chibi": "assets/sprites/v3_ezreal.png"
+    "chibi": "assets/sprites/tft_s10_ezreal.png"
   },
   "s10_karthus": {
     "portrait": "assets/portraits/dd_s10_karthus.png",
-    "chibi": "assets/sprites/v3_karthus.png"
+    "chibi": "assets/sprites/tft_s10_karthus.png"
   },
   "s10_poppy": {
     "portrait": "assets/portraits/dd_s10_poppy.png",
-    "chibi": "assets/sprites/v3_poppy.png"
+    "chibi": "assets/sprites/tft_s10_poppy.png"
   },
   "s10_thresh": {
     "portrait": "assets/portraits/dd_s10_thresh.png",
-    "chibi": "assets/sprites/v3_thresh.png"
+    "chibi": "assets/sprites/tft_s10_thresh.png"
   },
   "s10_twisted_fate": {
     "portrait": "assets/portraits/dd_s10_twisted_fate.png",
-    "chibi": "assets/sprites/v3_twisted_fate.png"
+    "chibi": "assets/sprites/tft_s10_twisted_fate.png"
   },
   "s10_viego": {
     "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/v3_viego.png"
+    "chibi": "assets/sprites/tft_s10_viego.png"
   },
   "s10_zac": {
     "portrait": "assets/portraits/dd_s10_zac.png",
-    "chibi": "assets/sprites/v3_zac.png"
+    "chibi": "assets/sprites/tft_s10_zac.png"
   },
   "s10_zed": {
     "portrait": "assets/portraits/dd_s10_zed.png",
-    "chibi": "assets/sprites/v3_zed.png"
+    "chibi": "assets/sprites/tft_s10_zed.png"
   },
   "s10_illaoi": {
     "portrait": "assets/portraits/dd_s10_illaoi.png",
-    "chibi": "assets/sprites/v3_illaoi.png"
+    "chibi": "assets/sprites/tft_s10_illaoi.png"
   },
   "s10_jhin": {
     "portrait": "assets/portraits/dd_s10_jhin.png",
-    "chibi": "assets/sprites/v3_jhin.png"
+    "chibi": "assets/sprites/tft_s10_jhin.png"
   },
   "s10_kayn": {
     "portrait": "assets/portraits/dd_s10_kayn.png",
-    "chibi": "assets/sprites/v3_kayn.png"
+    "chibi": "assets/sprites/tft_s10_kayn.png"
   },
   "s10_lucian": {
     "portrait": "assets/portraits/dd_s10_lucian.png",
-    "chibi": "assets/sprites/v3_lucian.png"
+    "chibi": "assets/sprites/tft_s10_lucian.png"
   },
   "s10_qiyana": {
     "portrait": "assets/portraits/dd_s10_qiyana.png",
-    "chibi": "assets/sprites/v3_qiyana.png"
+    "chibi": "assets/sprites/tft_s10_qiyana.png"
   },
   "s10_sona": {
     "portrait": "assets/portraits/dd_s10_sona.png",
-    "chibi": "assets/sprites/sona_idol.png"
+    "chibi": "assets/sprites/tft_s10_sona.png"
   },
   "s10_yorick": {
     "portrait": "assets/portraits/dd_s10_yorick.png",
-    "chibi": "assets/pve/ghoul.png"
+    "chibi": "assets/sprites/tft_s10_yorick.png"
   },
   "s10_ziggs": {
     "portrait": "assets/portraits/dd_s10_ziggs.png",
-    "chibi": "assets/sprites/v3_ziggs.png"
+    "chibi": "assets/sprites/tft_s10_ziggs.png"
   }
 }

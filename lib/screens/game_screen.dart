@@ -7,6 +7,7 @@ import '../engine/hex_grid.dart';
 import '../engine/shop_manager.dart';
 import '../engine/synergy_calculator.dart';
 import '../input/gamepad_handler.dart';
+import '../models/item.dart';
 import '../models/match_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
@@ -52,10 +53,20 @@ class _GameScreenState extends State<GameScreen>
   Offset _scaleStartOffset = Offset.zero;
   bool _isPanningCamera = false;
 
+  final GlobalKey _stackKey = GlobalKey();
+  final GlobalKey _boardKey = GlobalKey();
+  final List<GlobalKey> _benchSlotKeys =
+      List.generate(PlayerState.maxBenchSize, (_) => GlobalKey());
+  final GlobalKey _sellZoneKey = GlobalKey();
+
   UnitInstance? _draggingUnit;
+  bool _draggingFromBoard = false;
+  Offset? _boardPointerDownLocal;
+  Offset? _dragGlobalPos;
+  int? _hoverBenchIndex;
+  bool _hoverSellZone = false;
   HexCoord? _hoverHex;
   Offset? _dragPointer; // in board space
-  Offset? _dragScreenPointer; // in viewport space (for drag-to-sell detection)
   Size _boardSize = Size.zero;
   RightDrawerMode _rightDrawer = RightDrawerMode.none;
 
@@ -274,9 +285,9 @@ class _GameScreenState extends State<GameScreen>
   void _handleConfirmAtCursor() {
     switch (_focusZone) {
       case FocusZone.board:
-        _onBoardTap(_cursorRow, _cursorCol);
+        _onBoardTap(_cursorRow, _cursorCol, fromGamepad: true);
       case FocusZone.bench:
-        _onBenchTap(_benchCursor);
+        _onBenchTap(_benchCursor, fromGamepad: true);
       case FocusZone.shop:
         gc.buyShopSlot(_shopCursor);
       case FocusZone.items:
@@ -299,7 +310,12 @@ class _GameScreenState extends State<GameScreen>
     if (unit != null) _showUnitInspector(unit);
   }
 
-  void _onBoardTap(int row, int col, {Offset? boardPos}) {
+  void _onBoardTap(
+    int row,
+    int col, {
+    Offset? boardPos,
+    bool fromGamepad = false,
+  }) {
     if (gc.match.phase == MatchPhase.combat || gc.isScouting) {
       final viewed = gc.viewedPlayer.unitAtBoard(row, col);
       if (viewed != null) {
@@ -316,28 +332,37 @@ class _GameScreenState extends State<GameScreen>
     final targetUnit = gc.human.unitAtBoard(row, col);
     if (gc.selectedItemId != null) {
       if (targetUnit != null) {
-        gc.equipItemOnUnit(targetUnit, gc.selectedItemId!);
+        gc.applyBagItemOnUnit(targetUnit, gc.selectedItemId!);
         gc.selectItem(null);
       } else {
         gc.selectItem(null);
       }
       return;
     }
-    if (gc.selectedUnitId != null) {
-      final sel = gc.human.findUnitById(gc.selectedUnitId!);
-      if (sel != null) {
-        if (sel == targetUnit) {
-          _showUnitInspector(sel);
-        } else if (HexGrid.isPlayerSide(row)) {
-          gc.moveUnitToBoard(sel, row, col);
-        } else {
-          gc.selectUnit(null);
+
+    if (fromGamepad) {
+      if (gc.selectedUnitId != null) {
+        final sel = gc.human.findUnitById(gc.selectedUnitId!);
+        if (sel != null) {
+          if (sel == targetUnit) {
+            _showUnitInspector(sel);
+          } else if (HexGrid.isPlayerSide(row)) {
+            gc.moveUnitToBoard(sel, row, col);
+          } else {
+            gc.selectUnit(null);
+          }
+          return;
         }
-        return;
       }
+      if (targetUnit != null) {
+        gc.selectUnit(targetUnit.id);
+      }
+      return;
     }
+
+    // Touch / Mouse: tap unit directly opens inspector; drag-and-drop moves units!
     if (targetUnit != null) {
-      gc.selectUnit(targetUnit.id);
+      _showUnitInspector(targetUnit);
     } else if (boardPos != null && _boardSize.width > 0) {
       gc.moveHumanTacticianTo(
         (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
@@ -346,30 +371,43 @@ class _GameScreenState extends State<GameScreen>
     }
   }
 
-  void _onBenchTap(int index) {
-    if (gc.isScouting) return;
-    final targetUnit = gc.human.unitAtBench(index);
+  void _onBenchTap(int index, {bool fromGamepad = false}) {
+    final targetUnit = gc.viewedPlayer.unitAtBench(index);
+    if (gc.isScouting) {
+      if (targetUnit != null) _showUnitInspector(targetUnit, readOnly: true);
+      return;
+    }
     if (gc.selectedItemId != null) {
       if (targetUnit != null) {
-        gc.equipItemOnUnit(targetUnit, gc.selectedItemId!);
+        gc.applyBagItemOnUnit(targetUnit, gc.selectedItemId!);
         gc.selectItem(null);
       } else {
         gc.selectItem(null);
       }
       return;
     }
-    if (gc.selectedUnitId != null) {
-      final sel = gc.human.findUnitById(gc.selectedUnitId!);
-      if (sel != null) {
-        if (sel == targetUnit) {
-          _showUnitInspector(sel);
-        } else {
-          gc.moveUnitToBench(sel, index);
+    if (fromGamepad) {
+      if (gc.selectedUnitId != null) {
+        final sel = gc.human.findUnitById(gc.selectedUnitId!);
+        if (sel != null) {
+          if (sel == targetUnit) {
+            _showUnitInspector(sel);
+          } else {
+            gc.moveUnitToBench(sel, index);
+          }
+          return;
         }
-        return;
       }
+      if (targetUnit != null) gc.selectUnit(targetUnit.id);
+      return;
     }
-    if (targetUnit != null) gc.selectUnit(targetUnit.id);
+    // Touch / Mouse: tap bench unit opens inspector directly.
+    if (targetUnit != null) {
+      _showUnitInspector(
+        targetUnit,
+        readOnly: gc.match.phase == MatchPhase.combat,
+      );
+    }
   }
 
   void _openTraitDetail(TraitDefinition trait, {ActiveTrait? activeTrait}) {
@@ -389,19 +427,24 @@ class _GameScreenState extends State<GameScreen>
   void _showUnitInspector(UnitInstance unit, {bool readOnly = false}) {
     final champ = gc.set.getChampion(unit.championId);
     if (champ == null) return;
+    final canEdit =
+        !readOnly && gc.match.phase != MatchPhase.combat && !gc.isScouting;
     showChampionDetailDialog(
       context: context,
       set: gc.set,
       champion: champ,
       unit: unit,
       readOnly: readOnly,
-      duplicators: gc.human.duplicators,
-      removers: gc.human.removers,
-      reforgers: gc.human.reforgers,
-      canSell: gc.match.phase != MatchPhase.combat,
+      duplicators: gc.human.duplicatorCount,
+      removers: gc.human.removerCount,
+      reforgers: gc.human.reforgerCount,
+      canSell: canEdit,
+      canModifyItems: canEdit,
       onDuplicate: () => gc.useDuplicatorOn(unit),
       onRemoveItems: () => gc.useRemoverOn(unit),
       onReforgeItems: () => gc.useReforgerOn(unit),
+      onUnequipItem: (idx) => gc.unequipItemFromUnit(unit, idx),
+      onUnequipAllItems: () => gc.unequipAllItemsFromUnit(unit),
       onSell: () => gc.sellUnit(unit),
       onTraitTap: (t) => _openTraitDetail(t),
     );
@@ -499,7 +542,7 @@ class _GameScreenState extends State<GameScreen>
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     onPressed: () {
                       Navigator.of(ctx).pop();
-                      showItemRecipesDialog(context);
+                      showItemRecipesDialog(context, set: gc.set);
                     },
                   ),
                   const SizedBox(height: 6),
@@ -562,6 +605,7 @@ class _GameScreenState extends State<GameScreen>
         backgroundColor: PixelTheme.bg,
         body: SafeArea(
           child: Stack(
+            key: _stackKey,
             children: [
               Column(
                 children: [
@@ -596,7 +640,7 @@ class _GameScreenState extends State<GameScreen>
                                   ],
                                 ),
                               ),
-                              // Floating compact Trait Rail on left edge (doesn't shrink arena!)
+                              // Floating TFT Trait Rail with visible names on left edge
                               Positioned(
                                 top: 2,
                                 bottom: 48,
@@ -615,6 +659,7 @@ class _GameScreenState extends State<GameScreen>
                                 bottom: 46,
                                 right: 0,
                                 child: RightPlayerRail(
+                                  set: gc.set,
                                   match: gc.match,
                                   human: gc.human,
                                   viewedPlayer: gc.viewedPlayer,
@@ -630,17 +675,21 @@ class _GameScreenState extends State<GameScreen>
                                   onToggleDrawer: (mode) =>
                                       setState(() => _rightDrawer = mode),
                                   onSelectItem: (iid) => gc.selectItem(iid),
-                                  onItemDragStart: (iid) =>
-                                      setState(() => gc.selectedItemId = iid),
+                                  onItemDragStart: (data) => setState(
+                                      () => gc.selectedItemId = data.itemId),
                                   onItemDragEnd: () =>
                                       setState(() => _hoverHex = null),
-                                  onOpenRecipes: () =>
-                                      showItemRecipesDialog(context),
+                                  onCombineBagItems: (fromIdx, toIdx) =>
+                                      gc.combineBagItems(fromIdx, toIdx),
+                                  onOpenRecipes: () => showItemRecipesDialog(
+                                    context,
+                                    set: gc.set,
+                                  ),
                                 ),
                               ),
-                              // Compact Zoom Controls (bottom-left above bench, subtle)
+                              // Compact Zoom Controls (bottom-left above bench, next to widened TraitRail)
                               Positioned(
-                                left: 62,
+                                left: 122,
                                 bottom: 52,
                                 child: _buildZoomControls(),
                               ),
@@ -713,6 +762,10 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
                 ),
+              if (_draggingFromBoard &&
+                  _draggingUnit != null &&
+                  _dragGlobalPos != null)
+                _buildBoardDragGhostOverlay(),
               if (gc.match.phase == MatchPhase.portalSelect)
                 _buildPortalOverlay(),
               if (gc.match.phase == MatchPhase.augmentSelect)
@@ -858,8 +911,121 @@ class _GameScreenState extends State<GameScreen>
   // ==========================================================
   // Hex Board Area with Camera Zoom/Pan + Unit/Item Drag-Drop
   // ==========================================================
+  bool _hitTestKey(GlobalKey key, Offset globalPos) {
+    final ctx = key.currentContext;
+    if (ctx == null) return false;
+    final box = ctx.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return false;
+    final rect = box.localToGlobal(Offset.zero) & box.size;
+    return rect.contains(globalPos);
+  }
+
+  void _updateBoardDragHover(Offset globalPos, HexLayout layout) {
+    final overSell = _hitTestKey(_sellZoneKey, globalPos);
+    int? benchIdx;
+    if (!overSell) {
+      for (int i = 0; i < PlayerState.maxBenchSize; i++) {
+        if (_hitTestKey(_benchSlotKeys[i], globalPos)) {
+          benchIdx = i;
+          break;
+        }
+      }
+    }
+    HexCoord? hex;
+    Offset? boardPos;
+    if (!overSell && benchIdx == null) {
+      final boardBox =
+          _boardKey.currentContext?.findRenderObject() as RenderBox?;
+      if (boardBox != null) {
+        final localInBoard = boardBox.globalToLocal(globalPos);
+        boardPos = _camera.screenToBoard(localInBoard);
+        final hit = layout.hitTest(boardPos);
+        if (hit != null && HexGrid.isPlayerSide(hit.row)) {
+          hex = hit;
+        }
+      }
+    }
+    setState(() {
+      _dragGlobalPos = globalPos;
+      _hoverSellZone = overSell;
+      _hoverBenchIndex = benchIdx;
+      _hoverHex = hex;
+      _dragPointer = boardPos;
+    });
+  }
+
+  Offset _dragCenterOffsetFor(Object data) {
+    if (data is UnitInstance) return const Offset(24, 24);
+    if (data is BagItemDragData || data is String) return const Offset(21, 21);
+    return Offset.zero;
+  }
+
+  Widget _buildBoardDragGhostOverlay() {
+    final unit = _draggingUnit!;
+    final champ = gc.set.getChampion(unit.championId);
+    if (champ == null) return const SizedBox.shrink();
+    final stackBox = _stackKey.currentContext?.findRenderObject() as RenderBox?;
+    final local = stackBox != null
+        ? stackBox.globalToLocal(_dragGlobalPos!)
+        : _dragGlobalPos!;
+    final costColor = PixelTheme.costColor(champ.shopTier);
+
+    return Positioned(
+      left: local.dx - 28,
+      top: local.dy - 28,
+      child: IgnorePointer(
+        child: SizedBox(
+          width: 56,
+          height: 56,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: _hoverSellZone ? PixelTheme.red : costColor,
+                    width: 2.6,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: (_hoverSellZone ? PixelTheme.red : costColor)
+                          .withValues(alpha: 0.55),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: PixelUnitIcon(champion: champ, size: 52),
+              ),
+              Positioned(
+                top: 0,
+                child: Text(
+                  '★' * unit.starLevel,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    color: unit.starLevel == 3
+                        ? PixelTheme.gold
+                        : unit.starLevel == 2
+                            ? Colors.white
+                            : const Color(0xFFD97706),
+                    shadows: const [Shadow(color: Colors.black, blurRadius: 3)],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildBoardArea() {
     return LayoutBuilder(
+      key: _boardKey,
       builder: (ctx, constraints) {
         _boardSize = constraints.biggest;
         _camera.clamp(_boardSize);
@@ -872,177 +1038,210 @@ class _GameScreenState extends State<GameScreen>
           onMove: (details) {
             final box = ctx.findRenderObject() as RenderBox?;
             if (box == null) return;
-            final screenLocal = box.globalToLocal(details.offset);
+            final centeredGlobal =
+                details.offset + _dragCenterOffsetFor(details.data);
+            final screenLocal = box.globalToLocal(centeredGlobal);
             final boardLocal = _camera.screenToBoard(screenLocal);
             final hex = layout.hitTest(boardLocal);
             if (hex != _hoverHex || boardLocal != _dragPointer) {
               setState(() {
                 _hoverHex = hex;
                 _dragPointer = boardLocal;
-                _dragScreenPointer = screenLocal;
               });
             }
           },
           onLeave: (_) => setState(() {
             _hoverHex = null;
             _dragPointer = null;
-            _dragScreenPointer = null;
           }),
           onAcceptWithDetails: (details) {
             final box = ctx.findRenderObject() as RenderBox?;
             if (box == null) return;
-            final screenLocal = box.globalToLocal(details.offset);
+            final centeredGlobal =
+                details.offset + _dragCenterOffsetFor(details.data);
+            final screenLocal = box.globalToLocal(centeredGlobal);
             final boardLocal = _camera.screenToBoard(screenLocal);
             final hex = layout.hitTest(boardLocal);
             final data = details.data;
             if (hex != null && HexGrid.isPlayerSide(hex.row)) {
               if (data is UnitInstance) {
                 gc.moveUnitToBoard(data, hex.row, hex.col);
+              } else if (data is BagItemDragData) {
+                final target = gc.human.unitAtBoard(hex.row, hex.col);
+                if (target != null) {
+                  gc.applyBagItemOnUnit(
+                    target,
+                    data.itemId,
+                    bagIndex: data.bagIndex,
+                  );
+                }
+                gc.selectedItemId = null;
               } else if (data is String) {
                 final target = gc.human.unitAtBoard(hex.row, hex.col);
-                if (target != null) gc.equipItemOnUnit(target, data);
+                if (target != null) {
+                  gc.applyBagItemOnUnit(target, data);
+                }
                 gc.selectedItemId = null;
               }
             }
             setState(() {
               _draggingUnit = null;
+              _draggingFromBoard = false;
+              _dragGlobalPos = null;
+              _hoverBenchIndex = null;
+              _hoverSellZone = false;
               _hoverHex = null;
               _dragPointer = null;
-              _dragScreenPointer = null;
             });
           },
-          builder: (ctx, _, _) => GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onDoubleTap: _resetCamera,
-            onTapDown: (details) {
-              setState(() => _gamepadActive = false);
-              final boardPos = _camera.screenToBoard(details.localPosition);
-              final hex = layout.hitTest(boardPos);
-              if (hex != null) {
-                _onBoardTap(hex.row, hex.col, boardPos: boardPos);
-              } else {
-                gc.moveHumanTacticianTo(
-                  (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
-                  (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
-                );
+          builder: (ctx, _, _) => Listener(
+            onPointerDown: (e) {
+              if (!_draggingFromBoard) {
+                _boardPointerDownLocal = e.localPosition;
               }
             },
-            onScaleStart: (details) {
-              _scaleStartZoom = _camera.scale;
-              _scaleStartFocal = details.localFocalPoint;
-              _scaleStartOffset = _camera.offset;
-              _isPanningCamera = false;
-
-              if (details.pointerCount >= 2) {
-                // Multi-touch always pinches/pans camera
-                _isPanningCamera = true;
-                _draggingUnit = null;
-                return;
-              }
-
-              // Single finger: drag unit if touching one during planning
-              if (gc.match.phase != MatchPhase.combat && !gc.isScouting) {
-                final boardPos = _camera.screenToBoard(details.localFocalPoint);
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onDoubleTap: _resetCamera,
+              onTapUp: (details) {
+                setState(() => _gamepadActive = false);
+                final boardPos = _camera.screenToBoard(details.localPosition);
                 final hex = layout.hitTest(boardPos);
-                if (hex != null && HexGrid.isPlayerSide(hex.row)) {
-                  final u = gc.human.unitAtBoard(hex.row, hex.col);
-                  if (u != null) {
-                    setState(() {
-                      _draggingUnit = u;
-                      _hoverHex = hex;
-                      _dragPointer = boardPos;
-                      _dragScreenPointer = details.localFocalPoint;
-                      gc.selectedUnitId = u.id;
-                    });
-                    return;
-                  }
-                }
-              }
-
-              // Single finger on empty space while zoomed pans the camera
-              if (_camera.isZoomed) {
-                _isPanningCamera = true;
-              }
-            },
-            onScaleUpdate: (details) {
-              if (details.pointerCount >= 2 || _isPanningCamera) {
-                setState(() {
-                  _draggingUnit = null;
-                  _isPanningCamera = true;
-                  if (details.scale != 1.0) {
-                    final targetScale = _scaleStartZoom * details.scale;
-                    final focalBoard =
-                        (_scaleStartFocal - _scaleStartOffset) / _scaleStartZoom;
-                    _camera.scale =
-                        targetScale.clamp(BoardCamera.minScale, BoardCamera.maxScale);
-                    _camera.offset = details.localFocalPoint -
-                        focalBoard * _camera.scale;
-                  } else {
-                    _camera.offset = _camera.offset + details.focalPointDelta;
-                  }
-                  _camera.clamp(_boardSize);
-                });
-                return;
-              }
-
-              if (_draggingUnit != null) {
-                final boardPos = _camera.screenToBoard(details.localFocalPoint);
-                final hex = layout.hitTest(boardPos);
-                setState(() {
-                  _hoverHex = hex;
-                  _dragPointer = boardPos;
-                  _dragScreenPointer = details.localFocalPoint;
-                });
-              }
-            },
-            onScaleEnd: (_) {
-              if (_draggingUnit != null) {
-                if (_dragScreenPointer != null &&
-                    _dragScreenPointer!.dy > _boardSize.height + 36) {
-                  gc.sellUnit(_draggingUnit!);
-                } else if (_hoverHex != null &&
-                    HexGrid.isPlayerSide(_hoverHex!.row)) {
-                  gc.moveUnitToBoard(
-                    _draggingUnit!,
-                    _hoverHex!.row,
-                    _hoverHex!.col,
+                if (hex != null) {
+                  _onBoardTap(hex.row, hex.col, boardPos: boardPos);
+                } else {
+                  gc.moveHumanTacticianTo(
+                    (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
+                    (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
                   );
                 }
-              }
-              setState(() {
-                _draggingUnit = null;
-                _hoverHex = null;
-                _dragPointer = null;
-                _dragScreenPointer = null;
+              },
+              onScaleStart: (details) {
+                _scaleStartZoom = _camera.scale;
+                _scaleStartFocal = details.localFocalPoint;
+                _scaleStartOffset = _camera.offset;
                 _isPanningCamera = false;
-              });
-            },
-            child: CustomPaint(
-              size: Size.infinite,
-              painter: BoardPainter(
-                set: gc.set,
-                viewedPlayer: gc.viewedPlayer,
-                enemyPlayer: enemy,
-                combat: gc.activeCombat,
-                isCombat: gc.match.phase == MatchPhase.combat,
-                isScouting: gc.isScouting,
-                selectedUnitId: gc.selectedUnitId,
-                selectedItemId: gc.selectedItemId,
-                itemEquipMode: gc.selectedItemId != null,
-                cursorHex: _gamepadActive && _focusZone == FocusZone.board
-                    ? HexCoord(_cursorRow, _cursorCol)
-                    : null,
-                hoverHex: _hoverHex,
-                dragPointer: _dragPointer,
-                draggingUnit: _draggingUnit,
-                spotlightHexes: gc.match.spotlightHexes,
-                humanTactician: gc.humanTactician,
-                enemyTactician: gc.enemyTactician,
-                lootOrbs: gc.lootOrbs,
-                damageBolts: gc.damageBolts,
-                planningEffects: gc.planningEffects,
-                animTime: _animTime,
-                camera: _camera,
+
+                if (details.pointerCount >= 2) {
+                  // Multi-touch always pinches/pans camera
+                  _isPanningCamera = true;
+                  _draggingUnit = null;
+                  _draggingFromBoard = false;
+                  _boardPointerDownLocal = null;
+                  _dragGlobalPos = null;
+                  _hoverBenchIndex = null;
+                  _hoverSellZone = false;
+                  return;
+                }
+
+                // Single finger: drag unit if touching one during planning
+                if (gc.match.phase != MatchPhase.combat && !gc.isScouting) {
+                  final startLocal =
+                      _boardPointerDownLocal ?? details.localFocalPoint;
+                  final boardPos = _camera.screenToBoard(startLocal);
+                  final hex = layout.hitTest(boardPos);
+                  if (hex != null && HexGrid.isPlayerSide(hex.row)) {
+                    final u = gc.human.unitAtBoard(hex.row, hex.col);
+                    if (u != null) {
+                      _draggingUnit = u;
+                      _draggingFromBoard = true;
+                      _updateBoardDragHover(details.focalPoint, layout);
+                      return;
+                    }
+                  }
+                }
+
+                // Single finger on empty space while zoomed pans the camera
+                if (_camera.isZoomed) {
+                  _isPanningCamera = true;
+                }
+              },
+              onScaleUpdate: (details) {
+                if (details.pointerCount >= 2 || _isPanningCamera) {
+                  setState(() {
+                    _draggingUnit = null;
+                    _draggingFromBoard = false;
+                    _boardPointerDownLocal = null;
+                    _dragGlobalPos = null;
+                    _hoverBenchIndex = null;
+                    _hoverSellZone = false;
+                    _isPanningCamera = true;
+                    if (details.scale != 1.0) {
+                      final targetScale = _scaleStartZoom * details.scale;
+                      final focalBoard =
+                          (_scaleStartFocal - _scaleStartOffset) /
+                              _scaleStartZoom;
+                      _camera.scale = targetScale.clamp(
+                          BoardCamera.minScale, BoardCamera.maxScale);
+                      _camera.offset =
+                          details.localFocalPoint - focalBoard * _camera.scale;
+                    } else {
+                      _camera.offset = _camera.offset + details.focalPointDelta;
+                    }
+                    _camera.clamp(_boardSize);
+                  });
+                  return;
+                }
+
+                if (_draggingFromBoard && _draggingUnit != null) {
+                  _updateBoardDragHover(details.focalPoint, layout);
+                }
+              },
+              onScaleEnd: (_) {
+                if (_draggingFromBoard && _draggingUnit != null) {
+                  if (_hoverSellZone) {
+                    gc.sellUnit(_draggingUnit!);
+                  } else if (_hoverBenchIndex != null) {
+                    gc.moveUnitToBench(_draggingUnit!, _hoverBenchIndex!);
+                  } else if (_hoverHex != null &&
+                      HexGrid.isPlayerSide(_hoverHex!.row)) {
+                    gc.moveUnitToBoard(
+                      _draggingUnit!,
+                      _hoverHex!.row,
+                      _hoverHex!.col,
+                    );
+                  }
+                }
+                setState(() {
+                  _draggingUnit = null;
+                  _draggingFromBoard = false;
+                  _boardPointerDownLocal = null;
+                  _dragGlobalPos = null;
+                  _hoverBenchIndex = null;
+                  _hoverSellZone = false;
+                  _hoverHex = null;
+                  _dragPointer = null;
+                  _isPanningCamera = false;
+                });
+              },
+              child: CustomPaint(
+                size: Size.infinite,
+                painter: BoardPainter(
+                  set: gc.set,
+                  viewedPlayer: gc.viewedPlayer,
+                  enemyPlayer: enemy,
+                  combat: gc.activeCombat,
+                  isCombat: gc.match.phase == MatchPhase.combat,
+                  isScouting: gc.isScouting,
+                  selectedUnitId: gc.selectedUnitId,
+                  selectedItemId: gc.selectedItemId,
+                  itemEquipMode: gc.selectedItemId != null,
+                  cursorHex: _gamepadActive && _focusZone == FocusZone.board
+                      ? HexCoord(_cursorRow, _cursorCol)
+                      : null,
+                  hoverHex: _hoverHex,
+                  dragPointer: _draggingFromBoard ? null : _dragPointer,
+                  draggingUnit: _draggingUnit,
+                  spotlightHexes: gc.match.spotlightHexes,
+                  humanTactician: gc.humanTactician,
+                  enemyTactician: gc.enemyTactician,
+                  lootOrbs: gc.lootOrbs,
+                  damageBolts: gc.damageBolts,
+                  tacticianPopups: gc.tacticianPopups,
+                  planningEffects: gc.planningEffects,
+                  animTime: _animTime,
+                  camera: _camera,
+                ),
               ),
             ),
           ),
@@ -1067,24 +1266,6 @@ class _GameScreenState extends State<GameScreen>
         children: [
           for (int i = 0; i < PlayerState.maxBenchSize; i++)
             Expanded(child: _buildBenchSlot(i, bench.unitAtBench(i))),
-          if (gc.selectedUnitId != null && !gc.isScouting) ...[
-            const SizedBox(width: 6),
-            SizedBox(
-              width: 66,
-              height: 38,
-              child: PixelButton(
-                label: 'BÁN',
-                icon: Icons.sell,
-                color: PixelTheme.red,
-                fontSize: 11,
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                onPressed: () {
-                  final u = gc.human.findUnitById(gc.selectedUnitId!);
-                  if (u != null) gc.sellUnit(u);
-                },
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -1096,96 +1277,125 @@ class _GameScreenState extends State<GameScreen>
     final isCursor = _gamepadActive &&
         _focusZone == FocusZone.bench &&
         _benchCursor == index;
-
-    Widget content = Container(
-      margin: const EdgeInsets.symmetric(horizontal: 2),
-      decoration: BoxDecoration(
-        color: isSelected
-            ? PixelTheme.gold.withValues(alpha: 0.25)
-            : PixelTheme.bg.withValues(alpha: 0.8),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: isCursor || isSelected
-              ? PixelTheme.gold
-              : unit?.isChosen == true
-                  ? const Color(0xFFFBBF24)
-                  : (champ != null
-                      ? PixelTheme.costColor(champ.shopTier)
-                      : PixelTheme.border.withValues(alpha: 0.65)),
-          width: (isCursor || isSelected) ? 2.2 : 1.1,
-        ),
-      ),
-      child: champ != null && unit != null
-          ? Stack(
-              alignment: Alignment.center,
-              children: [
-                PixelUnitIcon(champion: champ, size: 36),
-                Positioned(
-                  top: 0,
-                  child: Text(
-                    '★' * unit.starLevel,
-                    style: TextStyle(
-                      fontSize: 8.5,
-                      shadows: const [Shadow(color: Colors.black, blurRadius: 2)],
-                      color: unit.starLevel == 3
-                          ? PixelTheme.gold
-                          : unit.starLevel == 2
-                              ? Colors.white
-                              : const Color(0xFFD97706),
-                    ),
-                  ),
-                ),
-                if (unit.itemIds.isNotEmpty)
-                  Positioned(
-                    bottom: 1,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final iid in unit.itemIds.take(3))
-                          if (ItemsData.byId(iid) != null)
-                            PixelItemIcon(item: ItemsData.byId(iid)!, size: 11),
-                      ],
-                    ),
-                  ),
-              ],
-            )
-          : null,
-    );
-
-    if (unit != null && champ != null && !gc.isScouting) {
-      content = Draggable<Object>(
-        data: unit,
-        onDragStarted: () => setState(() => _draggingUnit = unit),
-        onDragEnd: (_) => setState(() => _draggingUnit = null),
-        feedback: Material(
-          color: Colors.transparent,
-          child: Opacity(
-            opacity: 0.92,
-            child: PixelUnitIcon(champion: champ, size: 46),
-          ),
-        ),
-        child: content,
-      );
-    }
+    final isBoardHover = _draggingFromBoard && _hoverBenchIndex == index;
 
     return DragTarget<Object>(
       onAcceptWithDetails: (details) {
         final data = details.data;
         if (data is UnitInstance) {
           gc.moveUnitToBench(data, index);
+        } else if (data is BagItemDragData && unit != null) {
+          gc.applyBagItemOnUnit(unit, data.itemId, bagIndex: data.bagIndex);
+          gc.selectedItemId = null;
         } else if (data is String && unit != null) {
-          gc.equipItemOnUnit(unit, data);
+          gc.applyBagItemOnUnit(unit, data);
           gc.selectedItemId = null;
         }
-        setState(() => _draggingUnit = null);
+        setState(() {
+          _draggingUnit = null;
+          _draggingFromBoard = false;
+          _dragGlobalPos = null;
+          _hoverBenchIndex = null;
+          _hoverSellZone = false;
+        });
       },
-      builder: (_, _, _) => GestureDetector(
-        onTap: () {
-          setState(() => _gamepadActive = false);
-          _onBenchTap(index);
-        },
-        child: content,
-      ),
+      builder: (_, cand, _) {
+        final highlighted = isBoardHover || cand.isNotEmpty;
+        Widget content = Container(
+          key: _benchSlotKeys[index],
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          decoration: BoxDecoration(
+            color: highlighted
+                ? PixelTheme.gold.withValues(alpha: 0.30)
+                : isSelected
+                    ? PixelTheme.gold.withValues(alpha: 0.25)
+                    : PixelTheme.bg.withValues(alpha: 0.8),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(
+              color: highlighted || isCursor || isSelected
+                  ? PixelTheme.gold
+                  : unit?.isChosen == true
+                      ? const Color(0xFFFBBF24)
+                      : (champ != null
+                          ? PixelTheme.costColor(champ.shopTier)
+                          : PixelTheme.border.withValues(alpha: 0.65)),
+              width: (highlighted || isCursor || isSelected) ? 2.4 : 1.1,
+            ),
+          ),
+          child: champ != null && unit != null
+              ? Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    PixelUnitIcon(champion: champ, size: 36),
+                    Positioned(
+                      top: 0,
+                      child: Text(
+                        '★' * unit.starLevel,
+                        style: TextStyle(
+                          fontSize: 8.5,
+                          shadows: const [
+                            Shadow(color: Colors.black, blurRadius: 2),
+                          ],
+                          color: unit.starLevel == 3
+                              ? PixelTheme.gold
+                              : unit.starLevel == 2
+                                  ? Colors.white
+                                  : const Color(0xFFD97706),
+                        ),
+                      ),
+                    ),
+                    if (unit.itemIds.isNotEmpty)
+                      Positioned(
+                        bottom: 1,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final iid in unit.itemIds.take(3))
+                              if (ItemsData.byId(iid) != null)
+                                PixelItemIcon(
+                                  item: ItemsData.byId(iid)!,
+                                  size: 11,
+                                ),
+                          ],
+                        ),
+                      ),
+                  ],
+                )
+              : null,
+        );
+
+        if (unit != null && champ != null && !gc.isScouting) {
+          content = Draggable<Object>(
+            data: unit,
+            onDragStarted: () => setState(() {
+              _draggingUnit = unit;
+              _draggingFromBoard = false;
+            }),
+            onDragEnd: (_) => setState(() {
+              _draggingUnit = null;
+              _draggingFromBoard = false;
+              _hoverHex = null;
+              _dragPointer = null;
+            }),
+            feedback: Material(
+              color: Colors.transparent,
+              child: Opacity(
+                opacity: 0.92,
+                child: PixelUnitIcon(champion: champ, size: 48),
+              ),
+            ),
+            child: content,
+          );
+        }
+
+        return GestureDetector(
+          onTap: () {
+            setState(() => _gamepadActive = false);
+            _onBenchTap(index);
+          },
+          child: content,
+        );
+      },
     );
   }
 
@@ -1279,18 +1489,25 @@ class _GameScreenState extends State<GameScreen>
                       if (d.data is UnitInstance) {
                         gc.sellUnit(d.data as UnitInstance);
                       }
-                      setState(() => _draggingUnit = null);
+                      setState(() {
+                        _draggingUnit = null;
+                        _draggingFromBoard = false;
+                        _dragGlobalPos = null;
+                        _hoverSellZone = false;
+                        _hoverBenchIndex = null;
+                      });
                     },
                     builder: (_, cand, _) => Container(
+                      key: _sellZoneKey,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: cand.isNotEmpty
-                            ? const Color(0xCCDC2626)
-                            : const Color(0x997F1D1D),
+                        color: (_hoverSellZone || cand.isNotEmpty)
+                            ? const Color(0xEEEF4444)
+                            : const Color(0xB37F1D1D),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
                           color: const Color(0xFFFCA5A5),
-                          width: 2.2,
+                          width: (_hoverSellZone || cand.isNotEmpty) ? 3.0 : 2.2,
                         ),
                       ),
                       child: Text(

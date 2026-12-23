@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import '../../data/items_data.dart';
 import '../../models/combat_state.dart';
+import '../../models/item.dart';
 import '../../models/match_state.dart';
 import '../../models/player_state.dart';
+import '../../models/set_definition.dart';
 import '../pixel_widgets.dart';
 
 enum RightDrawerMode { none, items, damage }
@@ -10,6 +12,7 @@ enum RightDrawerMode { none, items, damage }
 /// Compact right-side TFT avatar HP strip + toggle buttons for collapsible
 /// Item Shelf & Damage Meter drawers so the hex board stays large & clear.
 class RightPlayerRail extends StatelessWidget {
+  final SetDefinition set;
   final MatchState match;
   final PlayerState human;
   final PlayerState viewedPlayer;
@@ -21,12 +24,14 @@ class RightPlayerRail extends StatelessWidget {
   final void Function(String playerId) onScout;
   final void Function(RightDrawerMode mode) onToggleDrawer;
   final void Function(String itemId) onSelectItem;
-  final void Function(String itemId) onItemDragStart;
+  final void Function(BagItemDragData data) onItemDragStart;
   final VoidCallback onItemDragEnd;
+  final void Function(int fromIndex, int toIndex) onCombineBagItems;
   final VoidCallback onOpenRecipes;
 
   const RightPlayerRail({
     super.key,
+    required this.set,
     required this.match,
     required this.human,
     required this.viewedPlayer,
@@ -40,20 +45,21 @@ class RightPlayerRail extends StatelessWidget {
     required this.onSelectItem,
     required this.onItemDragStart,
     required this.onItemDragEnd,
+    required this.onCombineBagItems,
     required this.onOpenRecipes,
   });
 
   @override
   Widget build(BuildContext context) {
     final itemCount = human.itemBag.length;
-    final consumables = human.duplicators + human.removers + human.reforgers;
+    final legacyConsumables =
+        human.duplicators + human.removers + human.reforgers;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (drawerMode != RightDrawerMode.none)
-          _buildDrawer(context),
+        if (drawerMode != RightDrawerMode.none) _buildDrawer(context),
         Container(
           width: 56,
           padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 3),
@@ -67,7 +73,7 @@ class RightPlayerRail extends StatelessWidget {
               _toggleBtn(
                 icon: Icons.backpack_outlined,
                 badge: itemCount > 0 ? '$itemCount' : null,
-                subBadge: consumables > 0 ? '+$consumables' : null,
+                subBadge: legacyConsumables > 0 ? '+$legacyConsumables' : null,
                 active: drawerMode == RightDrawerMode.items,
                 color: PixelTheme.gold,
                 tooltip: 'Kệ đồ',
@@ -247,7 +253,7 @@ class RightPlayerRail extends StatelessWidget {
 
   Widget _buildDrawer(BuildContext context) {
     return Container(
-      width: 146,
+      width: 158,
       padding: const EdgeInsets.all(6),
       decoration: const BoxDecoration(
         color: Color(0xEE101726),
@@ -256,137 +262,20 @@ class RightPlayerRail extends StatelessWidget {
         ),
       ),
       child: drawerMode == RightDrawerMode.items
-          ? _buildItemsDrawer()
+          ? _ItemsDrawer(
+              set: set,
+              human: human,
+              selectedItemId: selectedItemId,
+              gamepadItemsActive: gamepadItemsActive,
+              itemCursor: itemCursor,
+              onClose: () => onToggleDrawer(RightDrawerMode.none),
+              onOpenRecipes: onOpenRecipes,
+              onSelectItem: onSelectItem,
+              onItemDragStart: onItemDragStart,
+              onItemDragEnd: onItemDragEnd,
+              onCombineBagItems: onCombineBagItems,
+            )
           : _buildDamageDrawer(),
-    );
-  }
-
-  Widget _buildItemsDrawer() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            const Text(
-              'KỆ ĐỒ',
-              style: TextStyle(
-                color: PixelTheme.gold,
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            const Spacer(),
-            InkWell(
-              onTap: onOpenRecipes,
-              borderRadius: BorderRadius.circular(4),
-              child: const Padding(
-                padding: EdgeInsets.all(3),
-                child: Icon(Icons.auto_fix_high, color: PixelTheme.cyan, size: 16),
-              ),
-            ),
-            InkWell(
-              onTap: () => onToggleDrawer(RightDrawerMode.none),
-              borderRadius: BorderRadius.circular(4),
-              child: const Padding(
-                padding: EdgeInsets.all(3),
-                child: Icon(Icons.close, color: Colors.white60, size: 16),
-              ),
-            ),
-          ],
-        ),
-        if (human.duplicators > 0 || human.removers > 0 || human.reforgers > 0) ...[
-          const SizedBox(height: 3),
-          Wrap(
-            spacing: 4,
-            children: [
-              if (human.duplicators > 0)
-                _consumableChip('Nhân ${human.duplicators}', PixelTheme.cyan),
-              if (human.removers > 0)
-                _consumableChip('Gỡ ${human.removers}', PixelTheme.gold),
-              if (human.reforgers > 0)
-                _consumableChip('Rèn ${human.reforgers}', PixelTheme.purple),
-            ],
-          ),
-        ],
-        const SizedBox(height: 5),
-        Expanded(
-          child: human.itemBag.isEmpty
-              ? const Center(
-                  child: Text(
-                    'Chưa có đồ',
-                    style: TextStyle(color: PixelTheme.textMuted, fontSize: 11),
-                  ),
-                )
-              : GridView.builder(
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    mainAxisSpacing: 5,
-                    crossAxisSpacing: 5,
-                  ),
-                  itemCount: human.itemBag.length,
-                  itemBuilder: (_, idx) {
-                    final iid = human.itemBag[idx];
-                    final item = ItemsData.byId(iid);
-                    if (item == null) return const SizedBox.shrink();
-                    final isSel = selectedItemId == iid ||
-                        (gamepadItemsActive && itemCursor == idx);
-                    final tile = Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: isSel
-                            ? PixelTheme.green.withValues(alpha: 0.28)
-                            : PixelTheme.bg,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: isSel ? PixelTheme.green : PixelTheme.border,
-                          width: isSel ? 2.0 : 1.0,
-                        ),
-                      ),
-                      child: PixelItemIcon(item: item, size: 28),
-                    );
-                    return Draggable<String>(
-                      data: iid,
-                      feedback: Material(
-                        color: Colors.transparent,
-                        child: Container(
-                          padding: const EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: PixelTheme.panel,
-                            borderRadius: BorderRadius.circular(7),
-                            border: Border.all(color: PixelTheme.gold, width: 2),
-                          ),
-                          child: PixelItemIcon(item: item, size: 32),
-                        ),
-                      ),
-                      onDragStarted: () => onItemDragStart(iid),
-                      onDragEnd: (_) => onItemDragEnd(),
-                      child: Tooltip(
-                        message: '${item.name}\n${item.description}',
-                        child: InkWell(
-                          onTap: () => onSelectItem(iid),
-                          child: tile,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-        ),
-      ],
-    );
-  }
-
-  Widget _consumableChip(String label, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: color.withValues(alpha: 0.6)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(color: color, fontSize: 8.5, fontWeight: FontWeight.w900),
-      ),
     );
   }
 
@@ -496,6 +385,287 @@ class RightPlayerRail extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ItemsDrawer extends StatefulWidget {
+  final SetDefinition set;
+  final PlayerState human;
+  final String? selectedItemId;
+  final bool gamepadItemsActive;
+  final int itemCursor;
+  final VoidCallback onClose;
+  final VoidCallback onOpenRecipes;
+  final void Function(String itemId) onSelectItem;
+  final void Function(BagItemDragData data) onItemDragStart;
+  final VoidCallback onItemDragEnd;
+  final void Function(int fromIndex, int toIndex) onCombineBagItems;
+
+  const _ItemsDrawer({
+    required this.set,
+    required this.human,
+    required this.selectedItemId,
+    required this.gamepadItemsActive,
+    required this.itemCursor,
+    required this.onClose,
+    required this.onOpenRecipes,
+    required this.onSelectItem,
+    required this.onItemDragStart,
+    required this.onItemDragEnd,
+    required this.onCombineBagItems,
+  });
+
+  @override
+  State<_ItemsDrawer> createState() => _ItemsDrawerState();
+}
+
+class _ItemsDrawerState extends State<_ItemsDrawer> {
+  BagItemDragData? _draggingData;
+  int? _hoverTargetIndex;
+
+  Color _borderForItem(ItemDefinition item, bool isSel, bool isCombineReady, bool isHover) {
+    if (isHover && isCombineReady) return PixelTheme.gold;
+    if (isCombineReady) return PixelTheme.gold.withValues(alpha: 0.85);
+    if (isSel) return PixelTheme.green;
+    if (item.isConsumable) return item.color;
+    return PixelTheme.border;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bag = widget.human.itemBag;
+    ItemDefinition? previewResult;
+    ItemDefinition? previewA;
+    ItemDefinition? previewB;
+    if (_draggingData != null &&
+        _hoverTargetIndex != null &&
+        _draggingData!.bagIndex != _hoverTargetIndex &&
+        _hoverTargetIndex! >= 0 &&
+        _hoverTargetIndex! < bag.length) {
+      previewA = ItemsData.byId(_draggingData!.itemId);
+      previewB = ItemsData.byId(bag[_hoverTargetIndex!]);
+      previewResult = ItemsData.combineItems(
+        _draggingData!.itemId,
+        bag[_hoverTargetIndex!],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Text(
+              'KỆ ĐỒ',
+              style: TextStyle(
+                color: PixelTheme.gold,
+                fontSize: 11,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const Spacer(),
+            InkWell(
+              onTap: widget.onOpenRecipes,
+              borderRadius: BorderRadius.circular(4),
+              child: const Padding(
+                padding: EdgeInsets.all(3),
+                child: Icon(Icons.auto_fix_high, color: PixelTheme.cyan, size: 16),
+              ),
+            ),
+            InkWell(
+              onTap: widget.onClose,
+              borderRadius: BorderRadius.circular(4),
+              child: const Padding(
+                padding: EdgeInsets.all(3),
+                child: Icon(Icons.close, color: Colors.white60, size: 16),
+              ),
+            ),
+          ],
+        ),
+        if (previewResult != null && previewA != null && previewB != null) ...[
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1A2234),
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: PixelTheme.gold, width: 1.4),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    PixelItemIcon(item: previewA, size: 15),
+                    const Text('+',
+                        style: TextStyle(color: Colors.white54, fontSize: 10)),
+                    PixelItemIcon(item: previewB, size: 15),
+                    const Text('→',
+                        style: TextStyle(
+                            color: PixelTheme.gold,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900)),
+                    PixelItemIcon(item: previewResult, size: 18),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        ItemsData.displayNameFor(previewResult.id, widget.set),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: PixelTheme.gold,
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  ItemsData.displayDescriptionFor(previewResult.id, widget.set),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: PixelTheme.textMuted,
+                    fontSize: 8.2,
+                    height: 1.15,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ] else ...[
+          const SizedBox(height: 2),
+          const Text(
+            'Kéo 2 mảnh lại để ghép',
+            style: TextStyle(color: PixelTheme.textMuted, fontSize: 8.5),
+          ),
+        ],
+        const SizedBox(height: 4),
+        Expanded(
+          child: bag.isEmpty
+              ? const Center(
+                  child: Text(
+                    'Chưa có đồ',
+                    style: TextStyle(color: PixelTheme.textMuted, fontSize: 11),
+                  ),
+                )
+              : GridView.builder(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 5,
+                    crossAxisSpacing: 5,
+                  ),
+                  itemCount: bag.length,
+                  itemBuilder: (_, idx) {
+                    final iid = bag[idx];
+                    final item = ItemsData.byId(iid);
+                    if (item == null) return const SizedBox.shrink();
+                    final isSel = widget.selectedItemId == iid ||
+                        (widget.gamepadItemsActive && widget.itemCursor == idx);
+                    final isHover = _hoverTargetIndex == idx;
+                    final isCombineReady = _draggingData != null &&
+                        _draggingData!.bagIndex != idx &&
+                        ItemsData.combineItems(_draggingData!.itemId, iid) !=
+                            null;
+                    final borderColor = _borderForItem(
+                      item,
+                      isSel,
+                      isCombineReady,
+                      isHover,
+                    );
+                    final dragPayload = BagItemDragData(idx, iid);
+                    final itemName = ItemsData.displayNameFor(iid, widget.set);
+                    final itemDesc =
+                        ItemsData.displayDescriptionFor(iid, widget.set);
+
+                    final tile = Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: (isHover && isCombineReady)
+                            ? PixelTheme.gold.withValues(alpha: 0.25)
+                            : isSel
+                                ? PixelTheme.green.withValues(alpha: 0.28)
+                                : item.isConsumable
+                                    ? item.color.withValues(alpha: 0.14)
+                                    : PixelTheme.bg,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: borderColor,
+                          width: (isSel || isCombineReady || item.isConsumable)
+                              ? 1.9
+                              : 1.0,
+                        ),
+                      ),
+                      child: PixelItemIcon(item: item, size: 28),
+                    );
+
+                    return DragTarget<BagItemDragData>(
+                      onWillAcceptWithDetails: (details) =>
+                          details.data.bagIndex != idx &&
+                          ItemsData.combineItems(details.data.itemId, iid) !=
+                              null,
+                      onMove: (details) {
+                        if (details.data.bagIndex != idx &&
+                            ItemsData.combineItems(details.data.itemId, iid) !=
+                                null &&
+                            _hoverTargetIndex != idx) {
+                          setState(() => _hoverTargetIndex = idx);
+                        }
+                      },
+                      onLeave: (_) {
+                        if (_hoverTargetIndex == idx) {
+                          setState(() => _hoverTargetIndex = null);
+                        }
+                      },
+                      onAcceptWithDetails: (details) {
+                        widget.onCombineBagItems(details.data.bagIndex, idx);
+                        setState(() {
+                          _draggingData = null;
+                          _hoverTargetIndex = null;
+                        });
+                      },
+                      builder: (_, _, _) => Draggable<BagItemDragData>(
+                        data: dragPayload,
+                        feedback: Material(
+                          color: Colors.transparent,
+                          child: Container(
+                            padding: const EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              color: PixelTheme.panel,
+                              borderRadius: BorderRadius.circular(7),
+                              border:
+                                  Border.all(color: PixelTheme.gold, width: 2),
+                            ),
+                            child: PixelItemIcon(item: item, size: 32),
+                          ),
+                        ),
+                        onDragStarted: () {
+                          setState(() => _draggingData = dragPayload);
+                          widget.onItemDragStart(dragPayload);
+                        },
+                        onDragEnd: (_) {
+                          setState(() {
+                            _draggingData = null;
+                            _hoverTargetIndex = null;
+                          });
+                          widget.onItemDragEnd();
+                        },
+                        child: Tooltip(
+                          message: '$itemName\n$itemDesc',
+                          child: InkWell(
+                            onTap: () => widget.onSelectItem(iid),
+                            child: tile,
+                          ),
+                        ),
                       ),
                     );
                   },
