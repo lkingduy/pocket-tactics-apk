@@ -1,11 +1,14 @@
-# Pocket Tactics v4.1 (193/193 Tướng 3D Pixel Thật • Full 19 Mùa TFT • 16-bit Pixel Art)
+# Pocket Tactics v4.1.1 (193/193 Tướng 3D Pixel Thật • Full 19 Mùa TFT • 16-bit Pixel Art)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.1.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.1.0.apk) (phiên bản `v4.1.0`, `58.7 MB`).
+## Tải file APK mới nhất (v4.1.1)
+Tải trực tiếp file [`releases/pocket-tactics-v4.1.1.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.1.1.apk) (phiên bản `v4.1.1`, `58.7 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.1.1 (Tinh chỉnh sprite 3D Pixel)
+- Sửa 5 sprite tướng: **Diana, Draven** (bỏ vũ khí bay rời khỏi thân), **Kennen** (bỏ ám khí thừa), **Skarner, Smolder** (đổi góc camera để thấy trọn thân).
 
 ## Điểm mới ở bản v4.1 (193/193 Tướng 3D Pixel Thật & Đủ 193/193 Chân Dung Card)
 - **Đồng bộ 100% hình ảnh tướng trên bàn cờ với card shop (1.169 lượt tướng / 19 mùa)**:
