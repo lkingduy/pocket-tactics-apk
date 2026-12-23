@@ -1,11 +1,25 @@
-# Pocket Tactics v3.4 (Chuẩn TFT Mobile • 16-bit Pixel Art)
+# Pocket Tactics v4.0 (Full 19 Mùa TFT • Ác Mộng & Huyền Thoại • 16-bit Pixel Art)
 
-Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile) 100%** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
+Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v3.4.0)
-Tải trực tiếp file [`releases/pocket-tactics-v3.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v3.4.0.apk) (phiên bản `v3.4.0`).
+## Tải file APK mới nhất (v4.0.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.0.0.apk) (phiên bản `v4.0.0`, `62.2MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.0 (19 Mùa TFT • Ác Mộng & Huyền Thoại • Cơ Chế Độc Quyền)
+- **2 chế độ khó mới (công bằng 100%)**: **Ác Mộng (`nightmare`)** & **Huyền Thoại (`legendary`)** — không cộng vàng/XP/chỉ số gian lận; nâng cấp tư duy kinh tế giữ lợi tức 50g, ghép đồ chuẩn BIS theo vai trò, local search tối ưu tộc/hệ + sao, soi bàn khắc chế vị trí góc & ưu tiên dùng cơ chế mùa thông minh.
+- **Đầy đủ 19 mùa TFT (Mùa 1 → Mùa 19, 1.169 tướng)** kèm bộ lọc theo kỷ nguyên (`S1–5`, `S6–10`, `S11–15`, `S16–19`) và 14 sàn đấu pixel-art mới:
+  - **Chuẩn lịch sử**: Mùa 1–5 **không có Lõi Nâng Cấp**; Mùa 6–19 có Lõi chung + Lõi độc quyền từng mùa.
+  - **Mùa 2**: Ô Nguyên Tố (Hỏa/Đại Dương/Gió/Đất) + Lux 7g. **Mùa 3**: 10 Thiên Hà biến đổi luật trận.
+  - **Mùa 5**: Kho Vũ Khí Ánh Sáng & Hắc Ám + Phúc Lành Thần Thánh (<40 HP).
+  - **Mùa 8**: Lõi Anh Hùng (Chủ Lực/Hỗ Trợ) & Hiểm Họa. **Mùa 9**: 8 Huyền Thoại + 12 Cổng Vùng Đất Runeterra.
+  - **Mùa 11**: 24 Kỳ Ngộ giữa trận + Hình Xăm Mặc Ảnh. **Mùa 12**: 28 Bùa (Charms) trong Shop + Chảo Vàng.
+  - **Mùa 13**: Dị Thường 4-6 (xoay 1g) + Hóa Chủ + Kỳ Ngộ Mở Màn. **Mùa 14**: Biến Cố Hack (Shop 2★/Lucky/Trứng Hack/Lõi Hack) + Exotech.
+  - **Mùa 15**: Bánh Power Snax & 24 Tuyệt Kỹ Thức Tỉnh Anime. **Mùa 16**: Mở Khóa 16 Tướng Huyền Thoại.
+  - **Mùa 17**: Cõi Chư Thần (9 Vị Thần **thay thế Vòng Đi Chợ**) + Thần Ân 4-7. **Mùa 18**: 24 Tinh Linh Rừng (Wisps) trong Shop.
+  - **Mùa 19 (Prismatic Tour)**: Mở Khóa 28 tướng (4 tướng **7 Vàng**: Baron Nashor, Sona, Smeech, Rakan) + Tộc Collab động + 5 Nhiệm Vụ Kim Cương.
+- **Kho Trang Bị & Lõi mở rộng**: Chảo Vàng + Áo Choàng/Khiên Chiến Thuật + 8 Ấn Hệ, **18 Đồ Ánh Sáng**, **10 Đồ Hắc Ám**, **14 Tạo Tác Ornn**, **8 Đồ Hỗ Trợ** (Phong Kiếm hất tung 4s đầu trận), **24 trang bị độc quyền mùa** (Kim Long S7, Mặc Ảnh S11, Hóa Chủ S13, Exotech S14).
 
 ## Điểm mới ở bản v3.4 (Item tiêu hao chuẩn TFT, Sprite bàn cờ 291 tướng, Kéo-thả mượt & Tháo đồ miễn phí)
 - **Búa Rèn, Máy Nhân Bản Tướng, Nam Châm Ma Thuật thành item thực thụ trong Kệ Đồ**: có icon pixel 32×32 TFT, viền màu phân biệt, kéo thả trực tiếp lên tướng trên bàn cờ/hàng chờ kèm tooltip preview (`→ Nhân bản ...!`, `→ Rèn lại N đồ`, `→ Gỡ N đồ`).
