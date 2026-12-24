@@ -15,7 +15,7 @@
     {
       "id": "demacia",
       "name": "Demacia",
-      "description": "Tộc Demacia đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Đầu trận ban Giáp/KP và trang bị Ánh Sáng tạm cho tướng tinh nhuệ.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": true,
@@ -57,7 +57,7 @@
     {
       "id": "noxus",
       "name": "Noxus",
-      "description": "Tộc Noxus đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng Máu, SMCK & SMPT; mạnh hơn theo số đối thủ đã đánh bại.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -96,7 +96,7 @@
     {
       "id": "ionia",
       "name": "Ionia",
-      "description": "Tộc Ionia đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Mỗi 4s, tướng Ionia Khai Sáng nhận thêm Mana, TĐ và giảm sát thương.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -135,7 +135,7 @@
     {
       "id": "piltover",
       "name": "Piltover",
-      "description": "Tộc Piltover đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tích điện tích khi thua và nổ hũ T-Hex/Vàng cực lớn khi chiến thắng.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -175,12 +175,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "piltover"
+      "mechanicKey": "econ_piltover"
     },
     {
       "id": "zaun",
       "name": "Zaun",
-      "description": "Tộc Zaun đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Cấp Hóa Dược Zaun bùng nổ sát thương & hồi phục khi nguy cấp.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
@@ -219,7 +219,7 @@
     {
       "id": "shurima",
       "name": "Shurima",
-      "description": "Tộc Shurima đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Ở giây thứ 8, tướng Shurima Thăng Hoa tăng +25% Máu tối đa & +35% TĐ.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -258,7 +258,7 @@
     {
       "id": "freljord",
       "name": "Freljord",
-      "description": "Tộc Freljord đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Ở giây thứ 6 gọi bão tuyết gây ST chuẩn, giảm Giáp & KP toàn bộ kẻ địch.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -300,7 +300,7 @@
     {
       "id": "shadow_isles",
       "name": "Quần Đảo Bóng Đêm",
-      "description": "Tộc Quần Đảo Bóng Đêm đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Sau vài đòn đánh nhận lá chắn lớn và hồi Mana liên tục.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -339,7 +339,7 @@
     {
       "id": "targon",
       "name": "Targon",
-      "description": "Tộc Targon đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Mọi nguồn hồi máu và tạo khiên của toàn đội mạnh hơn vượt trội.",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -378,7 +378,7 @@
     {
       "id": "yordle",
       "name": "Yordle",
-      "description": "Tộc Yordle đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng Tốc đánh; nếu có đủ Yordle, thăng cấp Yordle 3★ lên 4★ trong combat!",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
@@ -412,12 +412,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "yordle"
+      "mechanicKey": "yordle_4star"
     },
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Tộc Hư Không đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Mở màn triệu hồi Cua Hư Không / Sứ Giả / Baron Nashor cực trâu.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -451,12 +451,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "void"
+      "mechanicKey": "void_summon"
     },
     {
       "id": "darkin",
       "name": "Darkin",
-      "description": "Tộc Darkin đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Vũ khí Darkin nhập thể sang đồng minh gần nhất khi chủ sở hữu ngã xuống.",
       "color": "#B91C1C",
       "isOrigin": true,
       "teamWide": false,
@@ -495,7 +495,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Hệ Can Trường đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng Giáp & KP cho toàn đội; Can Trường nhân đôi trong 10s đầu giao tranh.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -537,7 +537,7 @@
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Toàn đội nhận thêm Máu; Đấu Sĩ nhận thêm theo % Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -579,7 +579,7 @@
     {
       "id": "challenger",
       "name": "Thách Đấu",
-      "description": "Hệ Thách Đấu đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng Tốc đánh; khi hạ gục mục tiêu lập tức lao tới địch mới và bùng nổ TĐ.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
@@ -618,7 +618,7 @@
     {
       "id": "deadeye",
       "name": "Thiện Xạ",
-      "description": "Hệ Thiện Xạ đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Mỗi 3 giây tự động bắn kẻ địch xa nhất & tăng ST theo khoảng cách.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -652,12 +652,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "deadeye"
+      "mechanicKey": "sniper"
     },
     {
       "id": "gunner",
       "name": "Bắn Tỉa",
-      "description": "Hệ Bắn Tỉa đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Mỗi 4 đòn bắn phát đại bác gây ST vật lý cộng thêm và tăng SMCK.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -691,12 +691,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "gunner"
+      "mechanicKey": "cannoneer"
     },
     {
       "id": "invoker",
       "name": "Hiệu Triệu",
-      "description": "Hệ Hiệu Triệu đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Toàn đội liên tục được hồi Mana mỗi 3 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -730,12 +730,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "invoker"
+      "mechanicKey": "ocean"
     },
     {
       "id": "juggernaut",
       "name": "Dũng Sĩ",
-      "description": "Hệ Dũng Sĩ đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Giảm sát thương nhận vào, tăng mạnh hơn khi máu xuống dưới 50%.",
       "color": "#D97706",
       "isOrigin": false,
       "teamWide": false,
@@ -777,7 +777,7 @@
     {
       "id": "multicaster",
       "name": "Đa Chú",
-      "description": "Hệ Đa Chú đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tung kỹ năng thêm lần thứ hai (nhân đôi lượng chiêu tung ra).",
       "color": "#C084FC",
       "isOrigin": false,
       "teamWide": false,
@@ -811,12 +811,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "multicaster"
+      "mechanicKey": "mage"
     },
     {
       "id": "rogue",
       "name": "Vô Pháp",
-      "description": "Hệ Vô Pháp đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Dưới 50% HP thoáng tàng hình, lướt ra hàng sau địch và gây xuất huyết.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
@@ -855,7 +855,7 @@
     {
       "id": "slayer",
       "name": "Đồ Tể",
-      "description": "Hệ Đồ Tể đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng Hút máu toàn phần và gây thêm sát thương lên kẻ địch yếu máu.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -894,7 +894,7 @@
     {
       "id": "sorcerer",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Tăng mạnh SMPT cho cả đội và hồi Mana nhanh hơn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -928,12 +928,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "sorcerer"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "strategist",
       "name": "Quân Sư",
-      "description": "Hệ Quân Sư đặc trưng của Mùa 9: Runeterra Tái Hợp.",
+      "description": "Hàng trước nhận lá chắn đầu trận; hàng sau nhận mạnh SMPT.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,

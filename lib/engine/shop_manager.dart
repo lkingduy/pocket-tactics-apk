@@ -10,8 +10,8 @@ import '../models/unit_instance.dart';
 class ShopManager {
   /// Authentic TFT pool sizes by shopTier (1..5).
   static const Map<int, int> poolSizeByCost = {
-    1: 29,
-    2: 22,
+    1: 30,
+    2: 25,
     3: 18,
     4: 12,
     5: 10,
@@ -39,7 +39,7 @@ class ShopManager {
     5: [45, 33, 20, 2, 0],
     6: [30, 40, 25, 5, 0],
     7: [19, 30, 40, 10, 1],
-    8: [18, 27, 32, 20, 3],
+    8: [18, 25, 32, 22, 3],
     9: [10, 20, 25, 35, 10],
     10: [5, 10, 20, 40, 25],
   };
@@ -171,12 +171,34 @@ class ShopManager {
       player.offeredShopCharmId = null;
     }
 
+    ChampionDefinition pickWeighted(
+      List<ChampionDefinition> list,
+      Map<String, int> drawnInShop,
+    ) {
+      int totalWeight = 0;
+      for (final c in list) {
+        final rem = (pool[c.id] ?? 0) - (drawnInShop[c.id] ?? 0);
+        if (rem > 0) totalWeight += rem;
+      }
+      if (totalWeight <= 0) return list[rng.nextInt(list.length)];
+      int target = rng.nextInt(totalWeight);
+      for (final c in list) {
+        final rem = (pool[c.id] ?? 0) - (drawnInShop[c.id] ?? 0);
+        if (rem <= 0) continue;
+        target -= rem;
+        if (target < 0) return c;
+      }
+      return list.last;
+    }
+
     final slots = <ShopSlot>[];
+    final drawnInShop = <String, int>{};
     for (int i = 0; i < 5; i++) {
       // Guaranteed newly unlocked champion appears in slot 0 (S16/S19 authentic rule!)
       if (i == 0 && guaranteedUnlockChampId != null) {
         final uc = set.getChampion(guaranteedUnlockChampId);
         if (uc != null && (pool[uc.id] ?? 0) > 0) {
+          drawnInShop[uc.id] = (drawnInShop[uc.id] ?? 0) + 1;
           slots.add(ShopSlot(
             championId: uc.id,
             cost: uc.cost,
@@ -185,12 +207,15 @@ class ShopManager {
         }
       }
 
+      int remainingOf(ChampionDefinition c) =>
+          (pool[c.id] ?? 0) - (drawnInShop[c.id] ?? 0);
+
       final tier = _rollTier(player.level, rng);
       var candidates = (byTier[tier] ?? const [])
-          .where((c) => (pool[c.id] ?? 0) > 0)
+          .where((c) => remainingOf(c) > 0)
           .toList();
       if (candidates.isEmpty) {
-        candidates = eligible.where((c) => (pool[c.id] ?? 0) > 0).toList();
+        candidates = eligible.where((c) => remainingOf(c) > 0).toList();
       }
       if (candidates.isEmpty) {
         slots.add(const ShopSlot());
@@ -203,19 +228,23 @@ class ShopManager {
             .where((c) => c.traits.any(activeTraits.contains))
             .toList();
         pick = traitMatch.isNotEmpty
-            ? traitMatch[rng.nextInt(traitMatch.length)]
-            : candidates[rng.nextInt(candidates.length)];
+            ? pickWeighted(traitMatch, drawnInShop)
+            : pickWeighted(candidates, drawnInShop);
       } else {
-        pick = candidates[rng.nextInt(candidates.length)];
+        pick = pickWeighted(candidates, drawnInShop);
       }
 
-      final isSpecial = i == specialSlotIndex && (pool[pick.id] ?? 0) >= 3;
+      final remAfterCheck = remainingOf(pick);
+      final isSpecial = i == specialSlotIndex && remAfterCheck >= 3;
       final isHack2 = !isSpecial &&
           hackTwoStarEnabled &&
           pick.cost <= 3 &&
-          (pool[pick.id] ?? 0) >= 3 &&
+          remAfterCheck >= 3 &&
           rng.nextDouble() < 0.14;
       final isTwoStarOffer = isSpecial || isHack2;
+
+      drawnInShop[pick.id] =
+          (drawnInShop[pick.id] ?? 0) + (isTwoStarOffer ? 3 : 1);
 
       final bonusTrait = isSpecial && pick.traits.isNotEmpty
           ? pick.traits[rng.nextInt(pick.traits.length)]
@@ -247,11 +276,14 @@ class ShopManager {
   static int predictedMergeStar(PlayerState player, ShopSlot slot) {
     if (slot.isEmpty || slot.championId == null) return 0;
     final cid = slot.championId!;
-    if (slot.isChosen) {
-      return countCopies(player, cid, 2) >= 2 ? 3 : 0;
-    }
     final c1 = countCopies(player, cid, 1);
     final c2 = countCopies(player, cid, 2);
+    final c3 = countCopies(player, cid, 3);
+    if (slot.isChosen) {
+      if (c2 >= 2 && c3 >= 2) return 4;
+      return c2 >= 2 ? 3 : 0;
+    }
+    if (c1 >= 2 && c2 >= 2 && c3 >= 2) return 4;
     if (c1 >= 2 && c2 >= 2) return 3;
     if (c1 >= 2) return 2;
     return 0;
@@ -324,7 +356,7 @@ class ShopManager {
     return true;
   }
 
-  /// Combines 3 copies of same star level into next star level (up to 3★).
+  /// Combines 3 copies of same star level into next star level (up to 4★).
   static bool tryAutoCombine(PlayerState player, String championId) {
     final (star, _) = tryAutoCombineWithKeeper(player, championId);
     return star >= 2;
@@ -337,7 +369,7 @@ class ShopManager {
   ) {
     int highestStar = 0;
     UnitInstance? lastKeeper;
-    for (int star = 1; star <= 2; star++) {
+    for (int star = 1; star <= 3; star++) {
       while (true) {
         final copies = player.units
             .where((u) => u.championId == championId && u.starLevel == star)
@@ -382,6 +414,7 @@ class ShopManager {
     return switch (unit.starLevel) {
       2 => base == 1 ? 3 : base * 3 - 1,
       3 => base == 1 ? 9 : base * 9 - 1,
+      4 => base == 1 ? 27 : base * 27 - 1,
       _ => base,
     };
   }
@@ -395,6 +428,7 @@ class ShopManager {
     final copies = switch (unit.starLevel) {
       2 => 3,
       3 => 9,
+      4 => 27,
       _ => 1,
     };
     player.gold += sellValue(unit, set);

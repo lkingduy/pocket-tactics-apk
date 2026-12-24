@@ -36,6 +36,7 @@ class BoardPainter extends CustomPainter {
   final List<LootOrb> lootOrbs;
   final List<TacticianDamageBolt> damageBolts;
   final List<TacticianDamagePopup> tacticianPopups;
+  final List<TacticianTapRipple> tapRipples;
   final List<VisualEffect> planningEffects;
   final double animTime;
   final BoardCamera? camera;
@@ -60,6 +61,7 @@ class BoardPainter extends CustomPainter {
     this.lootOrbs = const [],
     this.damageBolts = const [],
     this.tacticianPopups = const [],
+    this.tapRipples = const [],
     this.planningEffects = const [],
     this.animTime = 0,
     this.camera,
@@ -229,6 +231,13 @@ class BoardPainter extends CustomPainter {
     if (draggingUnit != null && dragPointer != null) {
       final champ = set.getChampion(draggingUnit!.championId);
       if (champ != null) {
+        final dragMult = switch (draggingUnit!.starLevel) {
+          2 => 1.8,
+          3 => 3.24,
+          4 => 5.20,
+          _ => 1.0,
+        };
+        final dragHp = champ.hp * dragMult;
         _drawUnitToken(
           canvas,
           center: dragPointer!,
@@ -245,6 +254,9 @@ class BoardPainter extends CustomPainter {
           hpRatio: 1.0,
           shieldRatio: 0,
           manaRatio: 0,
+          maxHp: dragHp,
+          currentHp: dragHp,
+          shieldAmount: 0,
           itemIds: draggingUnit!.itemIds,
         );
       }
@@ -381,6 +393,29 @@ class BoardPainter extends CustomPainter {
       (t.x + t.recoilX) * size.width + lungeDir * lunge * 9.0,
       (t.y + t.recoilY) * size.height + (isHuman ? -lunge * 6.0 : lunge * 6.0),
     );
+    if (isHuman && tapRipples.isNotEmpty) {
+      for (final rip in tapRipples) {
+        if (rip.done) continue;
+        final p = rip.t;
+        final alpha = (1.0 - p).clamp(0.0, 1.0);
+        final rCenter = Offset(rip.x * size.width, rip.y * size.height);
+        canvas.drawCircle(
+          rCenter,
+          6.0 + p * 18.0,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.2 * alpha + 0.6
+            ..color = rip.color.withValues(alpha: alpha * 0.9),
+        );
+        if (p < 0.35) {
+          canvas.drawCircle(
+            rCenter,
+            3.5 * (1.0 - p / 0.35),
+            Paint()..color = rip.color.withValues(alpha: (1.0 - p / 0.35) * 0.85),
+          );
+        }
+      }
+    }
     if (isHuman && t.animState == TacticianAnimState.walk) {
       final dest = Offset(t.targetX * size.width, t.targetY * size.height);
       canvas.drawCircle(
@@ -747,6 +782,13 @@ class BoardPainter extends CustomPainter {
       final breatheY = 1.0 + math.sin(phase) * 0.035;
       final breatheX = 1.0 - math.sin(phase) * 0.025;
       final depthScale = 0.94 + (u.boardRow! / (HexGrid.rows - 1)) * 0.10;
+      final starMult = switch (u.starLevel) {
+        2 => 1.8,
+        3 => 3.24,
+        4 => 5.20,
+        _ => 1.0,
+      };
+      final planHp = champ.hp * starMult;
       _drawUnitToken(
         canvas,
         center: center + Offset(0, bob),
@@ -763,6 +805,9 @@ class BoardPainter extends CustomPainter {
         hpRatio: 1.0,
         shieldRatio: 0,
         manaRatio: champ.startMana / math.max(1, champ.maxMana),
+        maxHp: planHp,
+        currentHp: planHp,
+        shieldAmount: 0,
         itemIds: u.itemIds,
         flipX: isScouting,
         squashX: breatheX,
@@ -799,6 +844,9 @@ class BoardPainter extends CustomPainter {
         hpRatio: 0,
         shieldRatio: 0,
         manaRatio: 0,
+        maxHp: u.maxHp,
+        currentHp: 0,
+        shieldAmount: 0,
         itemIds: const [],
         flipX: !u.facingRight,
         hitFlash: u.hitFlash,
@@ -823,7 +871,13 @@ class BoardPainter extends CustomPainter {
           final ghostCol = u.combatProfile.element.primary;
           final starScale = (u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE))
               ? 1.56
-              : (u.starLevel == 3 ? 1.44 : u.starLevel == 2 ? 1.32 : 1.24);
+              : (u.starLevel >= 4
+                  ? 1.54
+                  : u.starLevel == 3
+                      ? 1.44
+                      : u.starLevel == 2
+                          ? 1.32
+                          : 1.24);
           final gSize = layout.radius * u.modelScale * depthScale * starScale * 1.12;
           for (int g = 0; g < 4; g++) {
             final frac = 0.16 + g * 0.21;
@@ -1026,6 +1080,11 @@ class BoardPainter extends CustomPainter {
         hpRatio: (u.hp / math.max(1, u.maxHp)).clamp(0.0, 1.0),
         shieldRatio: (u.shield / math.max(1, u.maxHp)).clamp(0.0, 1.0),
         manaRatio: (u.mana / math.max(1, u.maxMana)).clamp(0.0, 1.0),
+        maxHp: u.maxHp,
+        currentHp: u.hp,
+        shieldAmount: u.shield,
+        liveUnit: u,
+        hexLayout: layout,
         itemIds: u.itemIds,
         thiefTempItems: u.thiefTempItems,
         flipX: !u.facingRight,
@@ -1068,6 +1127,11 @@ class BoardPainter extends CustomPainter {
     required double hpRatio,
     required double shieldRatio,
     required double manaRatio,
+    double maxHp = 1000,
+    double currentHp = 1000,
+    double shieldAmount = 0,
+    CombatUnit? liveUnit,
+    HexLayout? hexLayout,
     required List<String> itemIds,
     List<String> thiefTempItems = const [],
     bool flipX = false,
@@ -1089,7 +1153,15 @@ class BoardPainter extends CustomPainter {
     bool isShredded = false,
     bool onSpotlight = false,
   }) {
-    final starScale = isDragon ? 1.56 : (starLevel == 3 ? 1.44 : starLevel == 2 ? 1.32 : 1.24);
+    final starScale = isDragon
+        ? 1.56
+        : (starLevel >= 4
+            ? 1.54
+            : starLevel == 3
+                ? 1.44
+                : starLevel == 2
+                    ? 1.32
+                    : 1.24);
     final pulse = 1.0 + attackAnim * 0.07 + castAnim * 0.09;
     final drawSize = radius * starScale * pulse;
     final isDead = animState == UnitAnimState.death;
@@ -1107,8 +1179,98 @@ class BoardPainter extends CustomPainter {
         ),
         Paint()..color = const Color(0x99000000),
       );
-      // 3-star prestige golden aura + 4 orbiting sparkles!
-      if (starLevel >= 3) {
+
+      // On-unit 2-hex aura items (Ionic Spark purple / Evenshroud blue)
+      if (liveUnit != null) {
+        if (liveUnit.hasIonicSpark) {
+          final ip = 0.5 + 0.5 * math.sin(animTime * 4.5);
+          canvas.drawOval(
+            Rect.fromCenter(
+              center: Offset(sc.dx, sc.dy + radius * 0.35),
+              width: radius * (3.6 + ip * 0.25),
+              height: radius * (1.8 + ip * 0.14),
+            ),
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4
+              ..color = const Color(0xFFA855F7).withValues(alpha: 0.28 + ip * 0.18),
+          );
+        }
+        if (liveUnit.hasEvenshroud) {
+          final ep = 0.5 + 0.5 * math.sin(animTime * 3.8 + 1.4);
+          canvas.drawOval(
+            Rect.fromCenter(
+              center: Offset(sc.dx, sc.dy + radius * 0.35),
+              width: radius * (3.4 + ep * 0.25),
+              height: radius * (1.7 + ep * 0.14),
+            ),
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.4
+              ..color = const Color(0xFF60A5FA).withValues(alpha: 0.26 + ep * 0.18),
+          );
+        }
+        // Titan's Resolve golden power ring scaling with stacks
+        if (liveUnit.hasTitans && liveUnit.titanStacks > 0) {
+          final frac = (liveUnit.titanStacks / 25.0).clamp(0.0, 1.0);
+          final isMax = liveUnit.titanStacks >= 25;
+          canvas.drawOval(
+            Rect.fromCenter(
+              center: Offset(sc.dx, sc.dy + radius * 0.44),
+              width: radius * (1.28 + frac * 0.38),
+              height: radius * (0.42 + frac * 0.16),
+            ),
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = isMax ? 2.8 : 1.6
+              ..color = const Color(0xFFFACC15).withValues(alpha: isMax ? 0.90 : (0.28 + frac * 0.45)),
+          );
+          if (isMax) {
+            for (int k = 0; k < 4; k++) {
+              final a = animTime * 5.2 + k * (math.pi / 2);
+              final sx = sc.dx + math.cos(a) * radius * 0.80;
+              final sy = sc.dy + radius * 0.28 + math.sin(a) * radius * 0.28;
+              canvas.drawCircle(
+                Offset(sx, sy),
+                2.8,
+                Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFEF08A),
+              );
+            }
+          }
+        }
+      }
+
+      // 4-star prismatic cyan halo + 6 diamond sparkles, or 3-star golden prestige halo
+      if (starLevel >= 4) {
+        final haloPulse = 0.72 + 0.28 * math.sin(animTime * 5.5);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(sc.dx, sc.dy + radius * 0.45),
+            width: radius * 1.82,
+            height: radius * 0.64,
+          ),
+          Paint()
+            ..blendMode = BlendMode.plus
+            ..color = const Color(0xFF38BDF8).withValues(alpha: 0.30 * haloPulse),
+        );
+        for (int s = 0; s < 6; s++) {
+          final a = animTime * 3.4 + s * (math.pi / 3);
+          final sx = sc.dx + math.cos(a) * radius * 0.86;
+          final sy = sc.dy + radius * 0.44 + math.sin(a) * radius * 0.28;
+          canvas.save();
+          canvas.translate(sx, sy);
+          canvas.rotate(math.pi / 4);
+          canvas.drawRect(
+            Rect.fromCenter(center: Offset.zero, width: 4.8, height: 4.8),
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..color = (s.isEven ? const Color(0xFF38BDF8) : const Color(0xFFE0F2FE))
+                  .withValues(alpha: 0.92),
+          );
+          canvas.restore();
+        }
+      } else if (starLevel >= 3) {
         final haloPulse = 0.72 + 0.28 * math.sin(animTime * 4.5);
         canvas.drawOval(
           Rect.fromCenter(
@@ -1132,6 +1294,7 @@ class BoardPainter extends CustomPainter {
           );
         }
       }
+
       // Mana >= 85% cast-readiness pulsing ring!
       if (manaRatio >= 0.85) {
         final mp = 0.5 + 0.5 * math.sin(animTime * 9.0);
@@ -1148,6 +1311,7 @@ class BoardPainter extends CustomPainter {
             ..color = const Color(0xFF38BDF8).withValues(alpha: 0.55 + mp * 0.35),
         );
       }
+
       canvas.drawOval(
         Rect.fromCenter(
           center: Offset(sc.dx, sc.dy + radius * 0.46),
@@ -1157,16 +1321,32 @@ class BoardPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = isChosen || onSpotlight || starLevel >= 3 ? 2.4 : 1.6
-          ..color = isChosen
-              ? const Color(0xFFFBBF24)
-              : onSpotlight
-                  ? const Color(0xFFE879F9)
-                  : starLevel >= 3
-                      ? const Color(0xFFFDE047)
-                      : (team == 0
-                          ? const Color(0xFF38BDF8).withValues(alpha: 0.85)
-                          : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
+          ..color = starLevel >= 4
+              ? const Color(0xFF38BDF8)
+              : isChosen
+                  ? const Color(0xFFFBBF24)
+                  : onSpotlight
+                      ? const Color(0xFFE879F9)
+                      : starLevel >= 3
+                          ? const Color(0xFFFDE047)
+                          : (team == 0
+                              ? const Color(0xFF38BDF8).withValues(alpha: 0.85)
+                              : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
       );
+
+      // Bramble Vest thorn spikes around the base ring
+      if (liveUnit != null && liveUnit.hasBramble) {
+        for (int k = 0; k < 6; k++) {
+          final a = k * (math.pi / 3) + animTime * 0.8;
+          final inner = Offset(sc.dx + math.cos(a) * radius * 0.58, sc.dy + radius * 0.44 + math.sin(a) * radius * 0.18);
+          final outer = Offset(sc.dx + math.cos(a) * radius * 0.78, sc.dy + radius * 0.44 + math.sin(a) * radius * 0.25);
+          canvas.drawLine(
+            inner,
+            outer,
+            Paint()..strokeWidth = 2.2..color = const Color(0xFFEF4444),
+          );
+        }
+      }
     }
 
     // Expanding additive cast aura ring under feet
@@ -1301,6 +1481,125 @@ class BoardPainter extends CustomPainter {
       );
     }
 
+    // Special item live VFX overlays on champion!
+    if (liveUnit != null) {
+      // Sunfire Cape: orbiting fire embers + fiery arc to burned target
+      if (liveUnit.hasSunfire) {
+        for (int f = 0; f < 3; f++) {
+          final a = animTime * 3.8 + f * (2 * math.pi / 3);
+          final fx = center.dx + math.cos(a) * radius * 0.68;
+          final fy = center.dy + math.sin(a) * radius * 0.30;
+          canvas.drawCircle(Offset(fx, fy), 4.0, Paint()..blendMode = BlendMode.plus..color = const Color(0xCCF97316));
+          canvas.drawCircle(Offset(fx, fy), 2.0, Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFEF08A));
+        }
+        if (liveUnit.sunfireArcTimer > 0 &&
+            hexLayout != null &&
+            liveUnit.sunfireTargetRow != null &&
+            liveUnit.sunfireTargetCol != null) {
+          final targetPos = hexLayout.centerOfFloat(
+            liveUnit.sunfireTargetRow!,
+            liveUnit.sunfireTargetCol!,
+          );
+          final arcAlpha = (liveUnit.sunfireArcTimer / 0.45).clamp(0.0, 1.0);
+          canvas.drawLine(
+            center,
+            targetPos,
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..strokeWidth = 4.5 * arcAlpha
+              ..color = const Color(0xFFF97316).withValues(alpha: arcAlpha * 0.85)
+              ..strokeCap = StrokeCap.round,
+          );
+          canvas.drawLine(
+            center,
+            targetPos,
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..strokeWidth = 1.8 * arcAlpha
+              ..color = const Color(0xFFFEF08A).withValues(alpha: arcAlpha),
+          );
+        }
+      }
+      // Guinsoo's Rageblade: spinning orange speed trails scaling with stacks
+      if (liveUnit.hasGuinsoo && liveUnit.guinsooStacks > 0) {
+        final streaks = (liveUnit.guinsooStacks ~/ 4).clamp(1, 5);
+        final speed = 5.0 + liveUnit.guinsooStacks * 0.25;
+        for (int s = 0; s < streaks; s++) {
+          final a = animTime * speed + s * (2 * math.pi / streaks);
+          final rect = Rect.fromCenter(center: center, width: radius * 1.48, height: radius * 0.92);
+          canvas.drawArc(
+            rect,
+            a,
+            0.75,
+            false,
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.0
+              ..color = const Color(0xFFFB923C).withValues(alpha: 0.72),
+          );
+        }
+      }
+      // Quicksilver emerald CC-immune bubble
+      if (liveUnit.hasQuicksilver && liveUnit.ccImmuneTimer > 0) {
+        canvas.drawCircle(
+          center,
+          radius * 0.68,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.6
+            ..color = const Color(0xFF34D399).withValues(alpha: 0.62),
+        );
+      }
+      // Edge of Night stealth smoke puffs
+      if (isStealthed) {
+        for (int k = 0; k < 3; k++) {
+          final a = animTime * 2.2 + k * 2.1;
+          final px = center.dx + math.cos(a) * radius * 0.36;
+          final py = center.dy + math.sin(a) * radius * 0.22;
+          canvas.drawCircle(
+            Offset(px, py),
+            radius * 0.32,
+            Paint()..color = const Color(0x444C1D95),
+          );
+        }
+      }
+      // Bramble Vest shockwave pulse
+      if (liveUnit.bramblePulseAnim > 0) {
+        final bp = (1.0 - liveUnit.bramblePulseAnim / 0.45).clamp(0.0, 1.0);
+        canvas.drawCircle(
+          center,
+          radius * (0.6 + bp * 1.15),
+          Paint()
+            ..blendMode = BlendMode.plus
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3.2 * (1.0 - bp)
+            ..color = const Color(0xFFEF4444).withValues(alpha: 1.0 - bp),
+        );
+      }
+      // Trigger burst rings for BT / Sterak / Protector's Vow / Crownguard
+      final triggers = <(double, Color)>[
+        (liveUnit.btTriggerAnim, const Color(0xFFEF4444)),
+        (liveUnit.sterakTriggerAnim, const Color(0xFFF59E0B)),
+        (liveUnit.vowTriggerAnim, const Color(0xFF38BDF8)),
+        (liveUnit.crownguardTriggerAnim, const Color(0xFFFACC15)),
+      ];
+      for (final (anim, col) in triggers) {
+        if (anim > 0) {
+          final p = (1.0 - anim / 0.65).clamp(0.0, 1.0);
+          canvas.drawCircle(
+            center,
+            radius * (0.55 + p * 1.25),
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 3.6 * (1.0 - p)
+              ..color = col.withValues(alpha: (1.0 - p) * 0.95),
+          );
+        }
+      }
+    }
+
     // Status / CC Visual Overlays!
     if (isFrozen) {
       final fr = drawSize * 0.44;
@@ -1319,35 +1618,11 @@ class BoardPainter extends CustomPainter {
           ..strokeWidth = 1.8
           ..color = const Color(0xFFE0F2FE),
       );
-      // Specular ice facet sheen
       canvas.drawLine(
         Offset(center.dx - fr * 0.35, center.dy - fr * 0.5),
         Offset(center.dx + fr * 0.25, center.dy + fr * 0.2),
         Paint()..strokeWidth = 2.0..color = const Color(0xAAFFFFFF),
       );
-    }
-    if (isStunned) {
-      final orbitY = center.dy - radius * 0.98;
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset(center.dx, orbitY), width: radius * 0.88, height: 7),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.0
-          ..color = const Color(0x66FDE047),
-      );
-      for (int i = 0; i < 3; i++) {
-        final a = animTime * 7.5 + i * (2 * math.pi / 3);
-        final sx = center.dx + math.cos(a) * radius * 0.44;
-        final sy = orbitY + math.sin(a) * 3.5;
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset(sx, sy), width: 6, height: 2.2),
-          Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFDE047),
-        );
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset(sx, sy), width: 2.2, height: 6),
-          Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFFFFFF),
-        );
-      }
     }
     if (isBurning) {
       final flick = math.sin(animTime * 18.0) * 2.5;
@@ -1383,41 +1658,55 @@ class BoardPainter extends CustomPainter {
       canvas.restore();
     }
 
-    // Crisp segmented pixel HP / Shield / Mana bars
-    final barW = radius * 1.46;
-    final barH = math.max(4.5, radius * 0.18);
+    // Crisp TFT-style HP / Shield / Mana bar positioned completely ABOVE the sprite head!
+    final spriteHalfH = (drawSize * 1.18) * 0.5;
+    final barW = radius * 1.52;
+    final barH = math.max(5.0, radius * 0.19);
     final barLeft = center.dx - barW / 2;
-    final barTop = center.dy - radius * 0.78;
+    final barTop = (center.dy + radius * 0.02) - spriteHalfH - barH - 7.0;
+
+    final effectiveMax = math.max(100.0, math.max(maxHp, currentHp + shieldAmount));
+    final drawHpFrac = (currentHp / effectiveMax).clamp(0.0, 1.0);
+    final drawShieldFrac = (shieldAmount / effectiveMax).clamp(0.0, 1.0 - drawHpFrac);
 
     canvas.drawRect(
       Rect.fromLTWH(barLeft - 1.2, barTop - 1.2, barW + 2.4, barH + 5.8),
       Paint()..color = const Color(0xFF0A0D14),
     );
     canvas.drawRect(
-      Rect.fromLTWH(barLeft, barTop, barW * hpRatio, barH),
+      Rect.fromLTWH(barLeft, barTop, barW * drawHpFrac, barH),
       Paint()..color = team == 0 ? const Color(0xFF22C55E) : const Color(0xFFEF4444),
     );
-    if (shieldRatio > 0) {
+    if (drawShieldFrac > 0) {
       canvas.drawRect(
-        Rect.fromLTWH(barLeft, barTop, (barW * shieldRatio).clamp(0.0, barW), barH),
-        Paint()..color = const Color(0xFFF1F5F9).withValues(alpha: 0.90),
+        Rect.fromLTWH(barLeft + barW * drawHpFrac, barTop, barW * drawShieldFrac, barH),
+        Paint()..color = const Color(0xFFF1F5F9).withValues(alpha: 0.94),
       );
     }
-    for (int t = 1; t < 4; t++) {
-      final tx = barLeft + barW * (t / 4.0);
+
+    // Dense TFT-style HP divider ticks: 250 HP thin, 1000 HP thick (scaled for huge HP pools)
+    final minorStep = effectiveMax > 12000 ? 500.0 : 250.0;
+    final majorStep = effectiveMax > 12000 ? 2000.0 : 1000.0;
+    for (double hp = minorStep; hp < effectiveMax; hp += minorStep) {
+      final tx = barLeft + barW * (hp / effectiveMax);
+      final isMajor = ((hp % majorStep).abs() < 0.01) || ((majorStep - (hp % majorStep)).abs() < 0.01);
       canvas.drawLine(
         Offset(tx, barTop),
-        Offset(tx, barTop + barH),
-        Paint()..color = const Color(0x55000000)..strokeWidth = 0.8,
+        Offset(tx, isMajor ? barTop + barH : barTop + barH * 0.65),
+        Paint()
+          ..color = isMajor ? const Color(0xDD000000) : const Color(0x88000000)
+          ..strokeWidth = isMajor ? 1.65 : 0.85,
       );
     }
+
     canvas.drawRect(
       Rect.fromLTWH(barLeft, barTop + barH + 1.2, barW * manaRatio, 2.8),
       Paint()..color = const Color(0xFF38BDF8),
     );
 
-    // Stars indicator
+    // Stars indicator (4★ cyan diamond)
     final starColor = switch (starLevel) {
+      >= 4 => const Color(0xFF38BDF8),
       3 => const Color(0xFFFACC15),
       2 => const Color(0xFFE2E8F0),
       _ => const Color(0xFFD97706),
@@ -1436,7 +1725,32 @@ class BoardPainter extends CustomPainter {
     )..layout();
     starPainter.paint(canvas, Offset(center.dx - starPainter.width / 2, barTop - starPainter.height - 1));
 
-    // Equipped 16x16 pixel item icons (including Thief's Gloves temp items!)
+    // Stun spinning stars cleanly ABOVE the star indicator
+    if (isStunned) {
+      final orbitY = barTop - starPainter.height - 6.0;
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(center.dx, orbitY), width: radius * 0.88, height: 7),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.0
+          ..color = const Color(0x66FDE047),
+      );
+      for (int i = 0; i < 3; i++) {
+        final a = animTime * 7.5 + i * (2 * math.pi / 3);
+        final sx = center.dx + math.cos(a) * radius * 0.44;
+        final sy = orbitY + math.sin(a) * 3.5;
+        canvas.drawRect(
+          Rect.fromCenter(center: Offset(sx, sy), width: 6, height: 2.2),
+          Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFDE047),
+        );
+        canvas.drawRect(
+          Rect.fromCenter(center: Offset(sx, sy), width: 2.2, height: 6),
+          Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFFFFFF),
+        );
+      }
+    }
+
+    // Equipped 16x16 pixel item icons + mini live stack badges!
     final allIcons = [...itemIds.take(3), ...thiefTempItems.take(2)];
     if (allIcons.isNotEmpty) {
       final pipSize = math.max(8.5, radius * 0.30);
@@ -1447,7 +1761,11 @@ class BoardPainter extends CustomPainter {
         final iid = allIcons[i];
         final isTemp = i >= itemIds.take(3).length;
         final rect = Rect.fromLTWH(startX + i * (pipSize + 1.2), py, pipSize, pipSize);
-        canvas.drawRect(rect.inflate(0.8), Paint()..color = const Color(0xDD000000));
+        final isMaxTitan = iid == 'titans_resolve' && liveUnit != null && liveUnit.titanStacks >= 25;
+        canvas.drawRect(
+          rect.inflate(0.9),
+          Paint()..color = isMaxTitan ? const Color(0xFFFACC15) : const Color(0xDD000000),
+        );
         final itemImg = PixelAssetCache.instance.getItem(iid);
         if (itemImg != null) {
           canvas.drawImageRect(
@@ -1458,6 +1776,46 @@ class BoardPainter extends CustomPainter {
               ..filterQuality = FilterQuality.none
               ..color = isTemp ? const Color(0xBBFFFFFF) : const Color(0xFFFFFFFF),
           );
+        }
+        if (liveUnit != null) {
+          String? badge;
+          if (iid == 'titans_resolve' && liveUnit.titanStacks > 0) {
+            badge = '${liveUnit.titanStacks}';
+          } else if (iid == 'guinsoo' && liveUnit.guinsooStacks > 0) {
+            badge = '${liveUnit.guinsooStacks}';
+          } else if (iid == 'archangels' && liveUnit.archangelStacks > 0) {
+            badge = '${liveUnit.archangelStacks}';
+          } else if (iid == 'gargoyle' && liveUnit.gargoyleTargetCount > 0) {
+            badge = '${liveUnit.gargoyleTargetCount}';
+          } else if (iid == 'quicksilver' && liveUnit.qssStacks > 0) {
+            badge = '${liveUnit.qssStacks}';
+          } else if (iid == 'statikk_shiv') {
+            badge = '${liveUnit.statikkCounter}';
+          }
+          if (badge != null) {
+            final btp = TextPainter(
+              text: TextSpan(
+                text: badge,
+                style: TextStyle(
+                  color: isMaxTitan ? const Color(0xFFFACC15) : const Color(0xFFFFFFFF),
+                  fontSize: 7.5,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              textDirection: TextDirection.ltr,
+            )..layout();
+            final pill = Rect.fromLTWH(
+              rect.right - btp.width - 1.5,
+              rect.bottom - btp.height + 1.5,
+              btp.width + 2.5,
+              btp.height,
+            );
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(pill, const Radius.circular(2)),
+              Paint()..color = const Color(0xE60A0E17),
+            );
+            btp.paint(canvas, Offset(pill.left + 1.2, pill.top));
+          }
         }
       }
     }

@@ -15,7 +15,7 @@
     {
       "id": "soul_fighter",
       "name": "Tinh Võ Sư",
-      "description": "Tộc Tinh Võ Sư đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Cộng dồn SMCK/SMPT theo thời gian và bùng nổ ST chuẩn khi hạ gục.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": true,
@@ -54,7 +54,7 @@
     {
       "id": "star_guardian",
       "name": "Vệ Binh Tinh Tú",
-      "description": "Tộc Vệ Binh Tinh Tú đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Mỗi khi 1 Vệ Binh tung chiêu, chia sẻ Mana cho các Vệ Binh khác.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -93,7 +93,7 @@
     {
       "id": "crystal_gambit",
       "name": "Pha Lê",
-      "description": "Tộc Pha Lê đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tích Năng Lượng Pha Lê mỗi vòng thua để đổi Vàng & trang bị lớn.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
@@ -133,12 +133,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "crystal_gambit"
+      "mechanicKey": "econ_crystal_gambit"
     },
     {
       "id": "mighty_mech",
       "name": "Đại Giáp",
-      "description": "Tộc Đại Giáp đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Triệu hồi & cường hóa Đại Giáp chiến đấu cực mạnh đầu giao tranh.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -175,12 +175,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "mighty_mech"
+      "mechanicKey": "mecha_prime"
     },
     {
       "id": "battle_academia",
       "name": "Học Viện Chiến Binh",
-      "description": "Tộc Học Viện Chiến Binh đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Nâng cấp kỹ năng & cộng dồn sát thương mỗi khi tung chiêu.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -220,12 +220,12 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "battle_academia"
+      "mechanicKey": "academy"
     },
     {
       "id": "supreme_cells",
       "name": "Tối Thượng",
-      "description": "Tộc Tối Thượng đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Chủ lực Tối Thượng nhận thêm Khuếch đại ST & kết liễu địch thấp máu.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -259,12 +259,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "supreme_cells"
+      "mechanicKey": "executioner"
     },
     {
       "id": "the_crew",
       "name": "Biệt Đội",
-      "description": "Tộc Biệt Đội đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Càng nhiều tướng Biệt Đội 3★ càng tăng tỉ lệ ra tướng & buff cả đội.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -303,7 +303,7 @@
     {
       "id": "mentor",
       "name": "Sư Phụ",
-      "description": "Tộc Sư Phụ đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Cộng bùa lợi toàn đội tùy theo số tướng Sư Phụ đang có trên sân.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
@@ -342,7 +342,7 @@
     {
       "id": "wraith",
       "name": "Hồn Ma",
-      "description": "Tộc Hồn Ma đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Gửi linh hồn bám kẻ địch gây ST phép liên tục và hồi máu.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
@@ -376,12 +376,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "wraith"
+      "mechanicKey": "ghostly"
     },
     {
       "id": "luchador",
       "name": "Đô Vật",
-      "description": "Tộc Đô Vật đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Dưới 50% HP giải khống chế, gầm thét hồi mạnh máu và tăng SMCK.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -423,7 +423,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Hệ Can Trường đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tăng Giáp & KP cho toàn đội; Can Trường nhân đôi trong 10s đầu giao tranh.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -465,7 +465,7 @@
     {
       "id": "protector",
       "name": "Hộ Vệ",
-      "description": "Hệ Hộ Vệ đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Mỗi khi tung chiêu tạo Lá Chắn dày theo % Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -507,7 +507,7 @@
     {
       "id": "heavyweight",
       "name": "Hạng Nặng",
-      "description": "Hệ Hạng Nặng đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tăng mạnh Máu tối đa và chuyển hóa % Máu thành SMCK.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -544,12 +544,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "heavyweight"
+      "mechanicKey": "bruiser"
     },
     {
       "id": "juggernaut",
       "name": "Dũng Sĩ",
-      "description": "Hệ Dũng Sĩ đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Giảm sát thương nhận vào, tăng mạnh hơn khi máu xuống dưới 50%.",
       "color": "#D97706",
       "isOrigin": false,
       "teamWide": false,
@@ -591,7 +591,7 @@
     {
       "id": "sorcerer",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tăng mạnh SMPT cho cả đội và hồi Mana nhanh hơn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -625,12 +625,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "sorcerer"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "prodigy",
       "name": "Thần Đồng",
-      "description": "Hệ Thần Đồng đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Cả đội hồi Mana mỗi giây, Thần Đồng nhận lượng Mana dồi dào hơn.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -664,12 +664,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "prodigy"
+      "mechanicKey": "ocean"
     },
     {
       "id": "sniper",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tăng mạnh sát thương gây ra theo từng ô khoảng cách tới mục tiêu.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -708,7 +708,7 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Hệ Song Đấu đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Mỗi đòn đánh tăng cộng dồn Tốc đánh lên đến 10 tầng.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -747,7 +747,7 @@
     {
       "id": "executioner",
       "name": "Đao Phủ",
-      "description": "Hệ Đao Phủ đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Kỹ năng có thể chí mạng và gây sát thương chí mạng lên mục tiêu thấp máu.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -786,7 +786,7 @@
     {
       "id": "edgelord",
       "name": "Thích Khách",
-      "description": "Hệ Thích Khách đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Tăng Tốc đánh; dưới 50% HP nhân đôi TĐ và lướt xuyên mục tiêu.",
       "color": "#9333EA",
       "isOrigin": false,
       "teamWide": false,
@@ -825,7 +825,7 @@
     {
       "id": "strategist",
       "name": "Quân Sư",
-      "description": "Hệ Quân Sư đặc trưng của Mùa 15: Đấu Trường K.O..",
+      "description": "Hàng trước nhận lá chắn đầu trận; hàng sau nhận mạnh SMPT.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,

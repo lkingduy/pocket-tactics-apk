@@ -8,6 +8,7 @@ import '../engine/hex_grid.dart';
 import '../engine/shop_manager.dart';
 import '../engine/synergy_calculator.dart';
 import '../input/gamepad_handler.dart';
+import '../models/combat_state.dart';
 import '../models/item.dart';
 import '../models/match_state.dart';
 import '../models/player_state.dart';
@@ -54,6 +55,7 @@ class _GameScreenState extends State<GameScreen>
   Offset _scaleStartFocal = Offset.zero;
   Offset _scaleStartOffset = Offset.zero;
   bool _isPanningCamera = false;
+  bool _steeringTactician = false;
 
   final GlobalKey _stackKey = GlobalKey();
   final GlobalKey _boardKey = GlobalKey();
@@ -318,15 +320,36 @@ class _GameScreenState extends State<GameScreen>
     Offset? boardPos,
     bool fromGamepad = false,
   }) {
-    if (gc.match.phase == MatchPhase.combat || gc.isScouting) {
+    if (gc.match.phase == MatchPhase.combat && gc.activeCombat != null) {
+      if (boardPos != null && _boardSize.width > 0) {
+        final layout = HexGrid.computeLayout(_boardSize);
+        final hitUnit = _findCombatUnitAt(boardPos, layout);
+        if (hitUnit != null) {
+          _showCombatUnitInspector(hitUnit);
+          return;
+        }
+        if (!gc.isScouting) {
+          gc.moveHumanTacticianTo(
+            (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
+            (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
+            spawnRipple: true,
+          );
+        }
+        return;
+      }
+      final fallback = gc.activeCombat!.units
+          .where((u) => u.alive && u.row == row && u.col == col)
+          .firstOrNull;
+      if (fallback != null) {
+        _showCombatUnitInspector(fallback);
+      }
+      return;
+    }
+
+    if (gc.isScouting) {
       final viewed = gc.viewedPlayer.unitAtBoard(row, col);
       if (viewed != null) {
         _showUnitInspector(viewed, readOnly: true);
-      } else if (boardPos != null && _boardSize.width > 0 && !gc.isScouting) {
-        gc.moveHumanTacticianTo(
-          (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
-          (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
-        );
       }
       return;
     }
@@ -369,8 +392,59 @@ class _GameScreenState extends State<GameScreen>
       gc.moveHumanTacticianTo(
         (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
         (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
+        spawnRipple: true,
       );
     }
+  }
+
+  CombatUnit? _findCombatUnitAt(Offset boardPos, HexLayout layout) {
+    final eng = gc.activeCombat;
+    if (eng == null) return null;
+    CombatUnit? best;
+    double bestDist = layout.radius * 1.18;
+    for (final u in eng.units) {
+      if (!u.alive) continue;
+      final c = layout.centerOfFloat(u.visualRow, u.visualCol);
+      final d = (c - boardPos).distance;
+      if (d <= bestDist) {
+        bestDist = d;
+        best = u;
+      }
+    }
+    return best;
+  }
+
+  void _showCombatUnitInspector(CombatUnit liveUnit) {
+    final champ = gc.set.getChampion(liveUnit.championId) ??
+        ChampionDefinition(
+          id: liveUnit.championId,
+          name: liveUnit.name,
+          cost: liveUnit.cost,
+          traits: liveUnit.traits,
+          hp: liveUnit.maxHp.round(),
+          ad: liveUnit.ad.round(),
+          attackSpeed: liveUnit.baseAttackSpeed,
+          range: liveUnit.range,
+          armor: liveUnit.armor.round(),
+          mr: liveUnit.mr.round(),
+          startMana: liveUnit.mana.round(),
+          maxMana: liveUnit.maxMana.round(),
+          primaryColor: '#38BDF8',
+          secondaryColor: '#1E293B',
+          accentColor: '#FACC15',
+          spriteArchetype: liveUnit.spriteArchetype,
+          ability: liveUnit.ability,
+        );
+    showChampionDetailDialog(
+      context: context,
+      set: gc.set,
+      champion: champ,
+      liveUnit: liveUnit,
+      liveListenable: gc,
+      bagItemIds: gc.human.itemBag,
+      readOnly: true,
+      onTraitTap: (t) => _openTraitDetail(t),
+    );
   }
 
   void _onBenchTap(int index, {bool fromGamepad = false}) {
@@ -436,6 +510,7 @@ class _GameScreenState extends State<GameScreen>
       set: gc.set,
       champion: champ,
       unit: unit,
+      bagItemIds: gc.human.itemBag,
       readOnly: readOnly,
       duplicators: gc.human.duplicatorCount,
       removers: gc.human.removerCount,
@@ -918,12 +993,12 @@ class _GameScreenState extends State<GameScreen>
                 onTapDown: (d) {
                   final nx = (d.localPosition.dx / c.maxWidth).clamp(0.05, 0.95);
                   final ny = (d.localPosition.dy / c.maxHeight).clamp(0.05, 0.95);
-                  gc.setCarouselTarget(nx, ny);
+                  gc.setCarouselTarget(nx, ny, allowSlotTrack: true);
                 },
                 onPanUpdate: (d) {
                   final nx = (d.localPosition.dx / c.maxWidth).clamp(0.05, 0.95);
                   final ny = (d.localPosition.dy / c.maxHeight).clamp(0.05, 0.95);
-                  gc.setCarouselTarget(nx, ny);
+                  gc.setCarouselTarget(nx, ny, allowSlotTrack: false);
                 },
                 child: CustomPaint(
                   size: Size.infinite,
@@ -1079,11 +1154,13 @@ class _GameScreenState extends State<GameScreen>
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
-                    color: unit.starLevel == 3
-                        ? PixelTheme.gold
-                        : unit.starLevel == 2
-                            ? Colors.white
-                            : const Color(0xFFD97706),
+                    color: unit.starLevel >= 4
+                        ? PixelTheme.cyan
+                        : unit.starLevel == 3
+                            ? PixelTheme.gold
+                            : unit.starLevel == 2
+                                ? Colors.white
+                                : const Color(0xFFD97706),
                     shadows: const [Shadow(color: Colors.black, blurRadius: 3)],
                   ),
                 ),
@@ -1174,17 +1251,31 @@ class _GameScreenState extends State<GameScreen>
             },
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onDoubleTap: _resetCamera,
               onTapUp: (details) {
                 setState(() => _gamepadActive = false);
                 final boardPos = _camera.screenToBoard(details.localPosition);
+                // Priority 1: uncollected Loot Orb tap anywhere on board!
+                if (!gc.isScouting && _boardSize.width > 0 && _boardSize.height > 0) {
+                  final nx = (boardPos.dx / _boardSize.width).clamp(0.0, 1.0);
+                  final ny = (boardPos.dy / _boardSize.height).clamp(0.0, 1.0);
+                  for (final orb in gc.lootOrbs) {
+                    if (orb.collected) continue;
+                    final dx = orb.x - nx;
+                    final dy = orb.y - ny;
+                    if (dx * dx + dy * dy <= 0.08 * 0.08) {
+                      gc.moveHumanTacticianTo(orb.x, orb.y, spawnRipple: true);
+                      return;
+                    }
+                  }
+                }
                 final hex = layout.hitTest(boardPos);
                 if (hex != null) {
                   _onBoardTap(hex.row, hex.col, boardPos: boardPos);
-                } else {
+                } else if (_boardSize.width > 0 && !gc.isScouting) {
                   gc.moveHumanTacticianTo(
                     (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
                     (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
+                    spawnRipple: true,
                   );
                 }
               },
@@ -1193,6 +1284,7 @@ class _GameScreenState extends State<GameScreen>
                 _scaleStartFocal = details.localFocalPoint;
                 _scaleStartOffset = _camera.offset;
                 _isPanningCamera = false;
+                _steeringTactician = false;
 
                 if (details.pointerCount >= 2) {
                   // Multi-touch always pinches/pans camera
@@ -1226,6 +1318,9 @@ class _GameScreenState extends State<GameScreen>
                 // Single finger on empty space while zoomed pans the camera
                 if (_camera.isZoomed) {
                   _isPanningCamera = true;
+                } else if (!gc.isScouting) {
+                  // Touch-and-drag smoothly steers the tactician when not zoomed
+                  _steeringTactician = true;
                 }
               },
               onScaleUpdate: (details) {
@@ -1233,6 +1328,7 @@ class _GameScreenState extends State<GameScreen>
                   setState(() {
                     _draggingUnit = null;
                     _draggingFromBoard = false;
+                    _steeringTactician = false;
                     _isPanningCamera = true;
                     if (details.scale != 1.0) {
                       final targetScale = _scaleStartZoom * details.scale;
@@ -1253,6 +1349,12 @@ class _GameScreenState extends State<GameScreen>
 
                 if (_draggingFromBoard && _draggingUnit != null) {
                   _updateBoardDragHover(details.focalPoint, layout);
+                } else if (_steeringTactician && _boardSize.width > 0 && !gc.isScouting) {
+                  final boardPos = _camera.screenToBoard(details.localFocalPoint);
+                  gc.moveHumanTacticianTo(
+                    (boardPos.dx / _boardSize.width).clamp(0.04, 0.96),
+                    (boardPos.dy / _boardSize.height).clamp(0.04, 0.96),
+                  );
                 }
               },
               onScaleEnd: (_) {
@@ -1280,6 +1382,7 @@ class _GameScreenState extends State<GameScreen>
                   _hoverHex = null;
                   _dragPointer = null;
                   _isPanningCamera = false;
+                  _steeringTactician = false;
                 });
               },
             child: CustomPaint(
@@ -1306,6 +1409,7 @@ class _GameScreenState extends State<GameScreen>
                 lootOrbs: gc.lootOrbs,
                 damageBolts: gc.damageBolts,
                 tacticianPopups: gc.tacticianPopups,
+                tapRipples: gc.tapRipples,
                 planningEffects: gc.planningEffects,
                 animTime: _animTime,
                 camera: _camera,
@@ -1406,11 +1510,13 @@ class _GameScreenState extends State<GameScreen>
                           shadows: const [
                             Shadow(color: Colors.black, blurRadius: 2),
                           ],
-                          color: unit.starLevel == 3
-                              ? PixelTheme.gold
-                              : unit.starLevel == 2
-                                  ? Colors.white
-                                  : const Color(0xFFD97706),
+                          color: unit.starLevel >= 4
+                              ? PixelTheme.cyan
+                              : unit.starLevel == 3
+                                  ? PixelTheme.gold
+                                  : unit.starLevel == 2
+                                      ? Colors.white
+                                      : const Color(0xFFD97706),
                         ),
                       ),
                     ),
@@ -1470,7 +1576,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   // ==========================================================
-  // Bottom TFT Shop Bar (Both Buy XP & Reroll on RIGHT, Big & Separated!)
+  // Bottom TFT Shop Bar (Buy XP & Reroll on LEFT, Gold & CHIẾN! on RIGHT)
   // ==========================================================
   Widget _buildShopBar() {
     final h = gc.human;
@@ -1494,175 +1600,7 @@ class _GameScreenState extends State<GameScreen>
       ),
       child: Row(
         children: [
-          // Left Column: Gold + Lock + Big CHIẾN button
-          SizedBox(
-            width: 96,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: 26,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.monetization_on,
-                                color: PixelTheme.gold, size: 15),
-                            const SizedBox(width: 2),
-                            Text(
-                              '${h.gold}',
-                              style: const TextStyle(
-                                color: PixelTheme.gold,
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                            const SizedBox(width: 3),
-                            Text(
-                              '+${h.currentInterest}',
-                              style: const TextStyle(
-                                color: PixelTheme.green,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      InkWell(
-                        onTap: gc.toggleShopLock,
-                        borderRadius: BorderRadius.circular(6),
-                        child: Container(
-                          width: 30,
-                          height: 26,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: h.shopLocked
-                                ? PixelTheme.cyan.withValues(alpha: 0.25)
-                                : PixelTheme.panelLight,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: h.shopLocked
-                                  ? PixelTheme.cyan
-                                  : PixelTheme.border,
-                            ),
-                          ),
-                          child: Icon(
-                            h.shopLocked ? Icons.lock : Icons.lock_open,
-                            size: 15,
-                            color: h.shopLocked
-                                ? PixelTheme.cyan
-                                : PixelTheme.textMuted,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Expanded(
-                  child: PixelButton(
-                    label: gc.match.phase == MatchPhase.combat
-                        ? 'ĐANG ĐÁNH'
-                        : 'CHIẾN!',
-                    icon: gc.match.phase == MatchPhase.combat
-                        ? Icons.hourglass_top
-                        : Icons.sports_mma,
-                    fontSize: gc.match.phase == MatchPhase.combat ? 9.5 : 12.0,
-                    color: gc.match.phase == MatchPhase.combat
-                        ? PixelTheme.border
-                        : PixelTheme.green,
-                    textColor: gc.match.phase == MatchPhase.combat
-                        ? PixelTheme.textMuted
-                        : Colors.black,
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    onPressed: gc.match.phase == MatchPhase.planning
-                        ? gc.startCombatNow
-                        : null,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 5),
-          // Center: 5 Large TFT Champion Cards (or Drop-to-Sell Zone)
-          Expanded(
-            child: _draggingUnit != null
-                ? DragTarget<Object>(
-                    onAcceptWithDetails: (d) {
-                      if (d.data is UnitInstance) {
-                        gc.sellUnit(d.data as UnitInstance);
-                      }
-                      setState(() {
-                        _draggingUnit = null;
-                        _draggingFromBoard = false;
-                        _dragGlobalPos = null;
-                        _hoverSellZone = false;
-                        _hoverBenchIndex = null;
-                      });
-                    },
-                    builder: (_, cand, _) => Container(
-                      key: _sellZoneKey,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: (_hoverSellZone || cand.isNotEmpty)
-                            ? const Color(0xEEEF4444)
-                            : const Color(0xB37F1D1D),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: const Color(0xFFFCA5A5),
-                          width: (_hoverSellZone || cand.isNotEmpty) ? 3.0 : 2.2,
-                        ),
-                      ),
-                      child: Text(
-                        'THẢ ĐỂ BÁN (+${sellVal}g)',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.0,
-                        ),
-                      ),
-                    ),
-                  )
-                : Column(
-                    children: [
-                      SizedBox(
-                        height: 14,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            for (int i = 0; i < 5; i++)
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 5),
-                                child: Text(
-                                  '${odds[i]}%',
-                                  style: TextStyle(
-                                    color: PixelTheme.costColor(i + 1),
-                                    fontSize: 9.2,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Row(
-                          children: [
-                            for (int i = 0; i < 5; i++)
-                              Expanded(child: _buildShopCard(i, h.shop[i])),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-          ),
-          const SizedBox(width: 6),
-          // Right Column: Lv/XP progress bar + BOTH Mua XP & Đổi Shop big & clearly separated!
+          // Left Column: Lv/XP progress bar + BOTH Mua XP & Đổi Shop big & clearly separated!
           SizedBox(
             width: 192,
             child: Column(
@@ -1757,6 +1695,175 @@ class _GameScreenState extends State<GameScreen>
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+          // Center: 5 Large TFT Champion Cards (or Drop-to-Sell Zone)
+          Expanded(
+            child: _draggingUnit != null
+                ? DragTarget<Object>(
+                    onAcceptWithDetails: (d) {
+                      if (d.data is UnitInstance) {
+                        gc.sellUnit(d.data as UnitInstance);
+                      }
+                      setState(() {
+                        _draggingUnit = null;
+                        _draggingFromBoard = false;
+                        _dragGlobalPos = null;
+                        _hoverSellZone = false;
+                        _hoverBenchIndex = null;
+                      });
+                    },
+                    builder: (_, cand, _) => Container(
+                      key: _sellZoneKey,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: (_hoverSellZone || cand.isNotEmpty)
+                            ? const Color(0xEEEF4444)
+                            : const Color(0xB37F1D1D),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: const Color(0xFFFCA5A5),
+                          width: (_hoverSellZone || cand.isNotEmpty) ? 3.0 : 2.2,
+                        ),
+                      ),
+                      child: Text(
+                        'THẢ ĐỂ BÁN (+${sellVal}g)',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1.0,
+                        ),
+                      ),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      SizedBox(
+                        height: 14,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            for (int i = 0; i < 5; i++)
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 5),
+                                child: Text(
+                                  '${odds[i]}%',
+                                  style: TextStyle(
+                                    color: PixelTheme.costColor(i + 1),
+                                    fontSize: 9.2,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: Row(
+                          children: [
+                            for (int i = 0; i < 5; i++)
+                              Expanded(child: _buildShopCard(i, h.shop[i])),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+          const SizedBox(width: 5),
+          // Right Column: Gold + Lock + Big CHIẾN! button
+          SizedBox(
+            width: 96,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 26,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.monetization_on,
+                                color: PixelTheme.gold, size: 15),
+                            const SizedBox(width: 2),
+                            Text(
+                              '${h.gold}',
+                              style: const TextStyle(
+                                color: PixelTheme.gold,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              '+${h.currentInterest}',
+                              style: const TextStyle(
+                                color: PixelTheme.green,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      InkWell(
+                        onTap: gc.toggleShopLock,
+                        borderRadius: BorderRadius.circular(6),
+                        child: Container(
+                          width: 30,
+                          height: 26,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: h.shopLocked
+                                ? PixelTheme.cyan.withValues(alpha: 0.25)
+                                : PixelTheme.panelLight,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: h.shopLocked
+                                  ? PixelTheme.cyan
+                                  : PixelTheme.border,
+                            ),
+                          ),
+                          child: Icon(
+                            h.shopLocked ? Icons.lock : Icons.lock_open,
+                            size: 15,
+                            color: h.shopLocked
+                                ? PixelTheme.cyan
+                                : PixelTheme.textMuted,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Expanded(
+                  child: PixelButton(
+                    key: const Key('btn_start_combat'),
+                    label: gc.match.phase == MatchPhase.combat
+                        ? 'ĐANG ĐÁNH'
+                        : 'CHIẾN!',
+                    icon: gc.match.phase == MatchPhase.combat
+                        ? Icons.hourglass_top
+                        : Icons.sports_mma,
+                    fontSize: gc.match.phase == MatchPhase.combat ? 9.5 : 12.0,
+                    color: gc.match.phase == MatchPhase.combat
+                        ? PixelTheme.border
+                        : PixelTheme.green,
+                    textColor: gc.match.phase == MatchPhase.combat
+                        ? PixelTheme.textMuted
+                        : Colors.black,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    onPressed: gc.match.phase == MatchPhase.planning
+                        ? gc.startCombatNow
+                        : null,
                   ),
                 ),
               ],

@@ -15,7 +15,7 @@
     {
       "id": "demacia",
       "name": "Demacia",
-      "description": "Tộc Demacia đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Đầu trận ban Giáp/KP và trang bị Ánh Sáng tạm cho tướng tinh nhuệ.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": true,
@@ -57,7 +57,7 @@
     {
       "id": "noxus",
       "name": "Noxus",
-      "description": "Tộc Noxus đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng Máu, SMCK & SMPT; mạnh hơn theo số đối thủ đã đánh bại.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -96,7 +96,7 @@
     {
       "id": "ionia",
       "name": "Ionia",
-      "description": "Tộc Ionia đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Mỗi 4s, tướng Ionia Khai Sáng nhận thêm Mana, TĐ và giảm sát thương.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -135,7 +135,7 @@
     {
       "id": "bilgewater",
       "name": "Bilgewater",
-      "description": "Tộc Bilgewater đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Đánh dấu kẻ địch gọi mưa đại bác oanh tạc & thưởng Ngân Xà sau vòng PvP.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -175,12 +175,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "bilgewater"
+      "mechanicKey": "econ_bilgewater"
     },
     {
       "id": "shurima",
       "name": "Shurima",
-      "description": "Tộc Shurima đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Ở giây thứ 8, tướng Shurima Thăng Hoa tăng +25% Máu tối đa & +35% TĐ.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -219,7 +219,7 @@
     {
       "id": "freljord",
       "name": "Freljord",
-      "description": "Tộc Freljord đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Ở giây thứ 6 gọi bão tuyết gây ST chuẩn, giảm Giáp & KP toàn bộ kẻ địch.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -261,7 +261,7 @@
     {
       "id": "piltover",
       "name": "Piltover",
-      "description": "Tộc Piltover đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tích điện tích khi thua và nổ hũ T-Hex/Vàng cực lớn khi chiến thắng.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": false,
@@ -295,12 +295,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "piltover"
+      "mechanicKey": "econ_piltover"
     },
     {
       "id": "zaun",
       "name": "Zaun",
-      "description": "Tộc Zaun đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Cấp Hóa Dược Zaun bùng nổ sát thương & hồi phục khi nguy cấp.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
@@ -339,7 +339,7 @@
     {
       "id": "targon",
       "name": "Targon",
-      "description": "Tộc Targon đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Mọi nguồn hồi máu và tạo khiên của toàn đội mạnh hơn vượt trội.",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -378,7 +378,7 @@
     {
       "id": "shadow_isles",
       "name": "Đảo Bóng Đêm",
-      "description": "Tộc Đảo Bóng Đêm đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Sau vài đòn đánh nhận lá chắn lớn và hồi Mana liên tục.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -417,7 +417,7 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Tộc Hư Không đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Triệu hồi quái vật Hư Không (Sứ Giả / Baron) lao vào càn quét.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -451,12 +451,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "void"
+      "mechanicKey": "void_summon"
     },
     {
       "id": "defender",
       "name": "Vệ Quân",
-      "description": "Hệ Vệ Quân đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng Giáp cho cả đội, Vệ Quân nhận gấp đôi và khiêu khích mở màn.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -498,7 +498,7 @@
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Toàn đội nhận thêm Máu; Đấu Sĩ nhận thêm theo % Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -540,7 +540,7 @@
     {
       "id": "warden",
       "name": "Cảnh Vệ",
-      "description": "Hệ Cảnh Vệ đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Giảm mạnh sát thương nhận vào, tăng gấp đôi khi máu còn trên 50%.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -577,12 +577,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "warden"
+      "mechanicKey": "juggernaut"
     },
     {
       "id": "arcanist",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng SMPT cho toàn đội, tướng Pháp Sư nhận thêm mạnh mẽ và cộng dồn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -621,7 +621,7 @@
     {
       "id": "invoker",
       "name": "Hiệu Triệu",
-      "description": "Hệ Hiệu Triệu đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Toàn đội liên tục được hồi Mana mỗi 3 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -655,12 +655,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "invoker"
+      "mechanicKey": "ocean"
     },
     {
       "id": "longshot",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng mạnh sát thương gây ra theo số ô khoảng cách tới mục tiêu.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -694,12 +694,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "longshot"
+      "mechanicKey": "sniper"
     },
     {
       "id": "gunslinger",
       "name": "Pháo Thủ",
-      "description": "Hệ Pháo Thủ đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Đòn đánh bắn thêm tia đạn vào nhiều kẻ địch xung quanh.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -738,7 +738,7 @@
     {
       "id": "quickstriker",
       "name": "Cực Tốc",
-      "description": "Hệ Cực Tốc đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng Tốc đánh cộng dồn theo mỗi đòn đánh và khi địch yếu máu.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -772,12 +772,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "quickstriker"
+      "mechanicKey": "duelist"
     },
     {
       "id": "slayer",
       "name": "Đồ Tể",
-      "description": "Hệ Đồ Tể đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Tăng Hút máu toàn phần và gây thêm sát thương lên kẻ địch yếu máu.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -816,7 +816,7 @@
     {
       "id": "vanquisher",
       "name": "Chinh Phạt",
-      "description": "Hệ Chinh Phạt đặc trưng của Mùa 16: Truyền Thuyết & Huyền Sử.",
+      "description": "Kỹ năng có thể chí mạng và tăng mạnh sát thương chí mạng.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -850,7 +850,7 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "vanquisher"
+      "mechanicKey": "executioner"
     }
   ],
   "champions": [

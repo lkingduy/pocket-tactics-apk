@@ -15,7 +15,7 @@
     {
       "id": "star_guardian",
       "name": "Vệ Binh Tinh Tú",
-      "description": "Tộc Vệ Binh Tinh Tú đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi khi 1 Vệ Binh tung chiêu, chia sẻ Mana cho các Vệ Binh khác.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": true,
@@ -54,7 +54,7 @@
     {
       "id": "cybernetic",
       "name": "Siêu Công Nghệ",
-      "description": "Tộc Siêu Công Nghệ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Tướng cầm ít nhất 1 trang bị nhận thêm Máu và SMCK vượt trội.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -99,7 +99,7 @@
     {
       "id": "dark_star",
       "name": "Hắc Tinh",
-      "description": "Tộc Hắc Tinh đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi khi một đồng minh ngã xuống, tướng Hắc Tinh được tăng mạnh SMCK & SMPT.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -138,7 +138,7 @@
     {
       "id": "rebel",
       "name": "Nổi Loạn",
-      "description": "Tộc Nổi Loạn đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Đầu trận nhận lá chắn và Khuếch đại ST theo số đồng minh Nổi Loạn đứng kề.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -177,7 +177,7 @@
     {
       "id": "chrono",
       "name": "Thời Không",
-      "description": "Tộc Thời Không đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi 4 giây toàn đội tăng Tốc đánh cộng dồn (mốc cao ngưng đọng thời gian).",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -216,7 +216,7 @@
     {
       "id": "mech_pilot",
       "name": "Phi Công",
-      "description": "Tộc Phi Công đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Hợp thể 3 tướng Phi Công thành Siêu Chiến Giáp khổng lồ đầu trận.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -253,12 +253,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "mech_pilot"
+      "mechanicKey": "mecha_prime"
     },
     {
       "id": "space_pirate",
       "name": "Không Tặc",
-      "description": "Tộc Không Tặc đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Khi Không Tặc hạ gục kẻ địch, có cơ hội rớt Vàng & mảnh trang bị.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -292,12 +292,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "space_pirate"
+      "mechanicKey": "econ_space_pirate"
     },
     {
       "id": "celestial",
       "name": "Vũ Trụ",
-      "description": "Tộc Vũ Trụ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Toàn đội hồi máu theo % sát thương gây ra.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -336,7 +336,7 @@
     {
       "id": "battlecast",
       "name": "Cỗ Máy Chiến Đấu",
-      "description": "Tộc Cỗ Máy Chiến Đấu đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi 10 lần gây/nhận ST: dưới 50% HP hồi máu, trên 50% HP giật sát thương phép.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
@@ -381,7 +381,7 @@
     {
       "id": "astro",
       "name": "Phi Hành Gia",
-      "description": "Tộc Phi Hành Gia đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Giảm mạnh lượng Mana tối đa cần thiết của các tướng Phi Hành Gia.",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -420,7 +420,7 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Tộc Hư Không đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Đòn đánh và kỹ năng của Hư Không gây sát thương chuẩn.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -454,12 +454,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "void"
+      "mechanicKey": "void_truedmg"
     },
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Hệ Tiên Phong đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Đầu trận nhận lá chắn lớn & giảm sát thương khi còn khiên.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -501,7 +501,7 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Tăng mạnh lượng Máu tối đa cho tướng Đấu Sĩ.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -543,7 +543,7 @@
     {
       "id": "blademaster",
       "name": "Kiếm Khách",
-      "description": "Hệ Kiếm Khách đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Đòn đánh có tỷ lệ chém bồi thêm 1–2 nhát liên tiếp.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -577,12 +577,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "blademaster"
+      "mechanicKey": "blademaster_extra"
     },
     {
       "id": "blaster",
       "name": "Pháo Thủ",
-      "description": "Hệ Pháo Thủ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi 4 đòn đánh bắn thêm các tia đạn xuyên vào nhiều kẻ địch ngẫu nhiên.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -621,7 +621,7 @@
     {
       "id": "sniper",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Tăng mạnh sát thương gây ra theo từng ô khoảng cách tới mục tiêu.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -660,7 +660,7 @@
     {
       "id": "sorcerer",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Tăng mạnh SMPT cho cả đội và hồi Mana nhanh hơn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -694,12 +694,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "sorcerer"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "infiltrator",
       "name": "Mật Thám",
-      "description": "Hệ Mật Thám đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Đầu trận nhảy ra hàng sau địch và tăng vọt Tốc đánh trong 6 giây.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
@@ -733,12 +733,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "infiltrator"
+      "mechanicKey": "assassin"
     },
     {
       "id": "protector",
       "name": "Hộ Vệ",
-      "description": "Hệ Hộ Vệ đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Mỗi khi tung chiêu tạo Lá Chắn dày theo % Máu tối đa.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
@@ -777,7 +777,7 @@
     {
       "id": "mystic",
       "name": "Bí Ẩn",
-      "description": "Hệ Bí Ẩn đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Tăng mạnh Kháng phép cho toàn bộ đồng minh.",
       "color": "#5EEAD4",
       "isOrigin": false,
       "teamWide": false,
@@ -819,7 +819,7 @@
     {
       "id": "starship",
       "name": "Phi Thuyền",
-      "description": "Hệ Phi Thuyền đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Liên tục bay lượn quanh sân đấu và xả đạn tự động.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -858,7 +858,7 @@
     {
       "id": "demolitionist",
       "name": "Phá Hủy",
-      "description": "Hệ Phá Hủy đặc trưng của Mùa 3: Vô Hạn Thiên Hà.",
+      "description": "Kỹ năng gây thêm hiệu ứng Choáng 1.5 giây lên kẻ địch trúng đòn.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,

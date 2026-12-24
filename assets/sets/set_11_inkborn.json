@@ -15,7 +15,7 @@
     {
       "id": "storyweaver",
       "name": "Sử Gia",
-      "description": "Tộc Sử Gia đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Triệu hồi Anh Hùng Kayle và tiến hóa kỹ năng theo mốc Sử Gia.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": true,
@@ -60,7 +60,7 @@
     {
       "id": "inkshadow",
       "name": "Mặc Ảnh",
-      "description": "Tộc Mặc Ảnh đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Nhận Hình Xăm Mặc Ảnh cường hóa mạnh sức chiến đấu.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
@@ -99,7 +99,7 @@
     {
       "id": "fated",
       "name": "Định Mệnh",
-      "description": "Tộc Định Mệnh đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Kết nối 2 tướng Định Mệnh để cộng hưởng bùa lợi Máu, ST & SMPT.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -138,7 +138,7 @@
     {
       "id": "mythic",
       "name": "Thần Thoại",
-      "description": "Tộc Thần Thoại đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng Máu, SMCK & SMPT; nâng cấp Sử Thi sau 4 vòng giao tranh.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -180,7 +180,7 @@
     {
       "id": "heavenly",
       "name": "Thiên Cung",
-      "description": "Tộc Thiên Cung đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Toàn đội nhận thêm nhiều loại chỉ số cộng dồn theo số tướng Thiên Cung.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
@@ -225,7 +225,7 @@
     {
       "id": "porcelain",
       "name": "Sứ Thanh Hoa",
-      "description": "Tộc Sứ Thanh Hoa đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Sau khi tung chiêu, sôi sục tăng mạnh Tốc đánh & giảm sát thương nhận vào.",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -264,7 +264,7 @@
     {
       "id": "ghostly",
       "name": "U Hồn",
-      "description": "Tộc U Hồn đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Triệu hồi linh hồn bay bám kẻ địch gây sát thương phép theo thời gian.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -303,7 +303,7 @@
     {
       "id": "umbral",
       "name": "Hắc Nguyệt",
-      "description": "Tộc Hắc Nguyệt đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tạo lá chắn hàng ngang & kết liễu kẻ địch đứng dưới ánh trăng.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -342,7 +342,7 @@
     {
       "id": "dragonlord",
       "name": "Long Vương",
-      "description": "Tộc Long Vương đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Ở giây thứ 8, Rồng Thiên lao xuống gây ST chuẩn, Choáng & buff TĐ toàn đội.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -381,7 +381,7 @@
     {
       "id": "fortune",
       "name": "Thần Tài",
-      "description": "Tộc Thần Tài đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Nhận hộp quà Vàng & trang bị thưởng khi thắng sau chuỗi thua.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -421,12 +421,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "fortune"
+      "mechanicKey": "econ_fortune"
     },
     {
       "id": "dryad",
       "name": "Thần Rừng",
-      "description": "Tộc Thần Rừng đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng Máu & SMPT; cộng dồn thêm Máu tối đa sau mỗi kẻ địch ngã xuống.",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
@@ -463,12 +463,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "dryad"
+      "mechanicKey": "elderwood"
     },
     {
       "id": "sage",
       "name": "Hiền Giả",
-      "description": "Tộc Hiền Giả đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Hàng trước nhận Hút máu toàn phần; hàng sau nhận mạnh SMPT.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -507,7 +507,7 @@
     {
       "id": "warden",
       "name": "Cảnh Vệ",
-      "description": "Hệ Cảnh Vệ đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Giảm mạnh sát thương nhận vào, tăng gấp đôi khi máu còn trên 50%.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -544,12 +544,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "warden"
+      "mechanicKey": "juggernaut"
     },
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Toàn đội nhận thêm Máu; Đấu Sĩ nhận thêm theo % Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -591,7 +591,7 @@
     {
       "id": "behemoth",
       "name": "Khổng Lồ",
-      "description": "Hệ Khổng Lồ đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng mạnh Giáp/KP; khi một Khổng Lồ ngã xuống, Khổng Lồ gần nhất nhận thêm chỉ số.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -633,7 +633,7 @@
     {
       "id": "arcanist",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng SMPT cho toàn đội, tướng Pháp Sư nhận thêm mạnh mẽ và cộng dồn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -672,7 +672,7 @@
     {
       "id": "invoker",
       "name": "Thuật Sĩ",
-      "description": "Hệ Thuật Sĩ đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Toàn đội liên tục được hồi Mana mỗi 3 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -706,12 +706,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "invoker"
+      "mechanicKey": "ocean"
     },
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Hệ Song Đấu đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Mỗi đòn đánh tăng cộng dồn Tốc đánh lên đến 10 tầng.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -750,7 +750,7 @@
     {
       "id": "reaper",
       "name": "Tử Thần",
-      "description": "Hệ Tử Thần đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Kỹ năng có thể chí mạng và gây thêm sát thương chuẩn theo thời gian.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -784,12 +784,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "reaper"
+      "mechanicKey": "executioner"
     },
     {
       "id": "sniper",
       "name": "Bắn Tỉa",
-      "description": "Hệ Bắn Tỉa đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng mạnh sát thương gây ra theo từng ô khoảng cách tới mục tiêu.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -828,7 +828,7 @@
     {
       "id": "trickshot",
       "name": "Xạ Thuật",
-      "description": "Hệ Xạ Thuật đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Kỹ năng và đòn đánh nảy thêm sang kẻ địch gần đó.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -862,12 +862,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "trickshot"
+      "mechanicKey": "sharpshooter"
     },
     {
       "id": "altruist",
       "name": "Quý Nhân",
-      "description": "Hệ Quý Nhân đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Hồi máu cho đồng minh thấp máu nhất mỗi khi gây sát thương, tăng Giáp & KP cả đội.",
       "color": "#34D399",
       "isOrigin": false,
       "teamWide": false,
@@ -906,7 +906,7 @@
     {
       "id": "exalted",
       "name": "Cao Quý",
-      "description": "Hệ Cao Quý đặc trưng của Mùa 11: Họa Thế Chi Linh.",
+      "description": "Tăng Khuếch đại sát thương toàn đội và tích XP theo từng vòng đấu.",
       "color": "#FEF08A",
       "isOrigin": false,
       "teamWide": false,

@@ -15,7 +15,7 @@
     {
       "id": "exotech",
       "name": "Exotech",
-      "description": "Tộc Exotech đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng Máu & TĐ cho mỗi trang bị Exotech mang trên người.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": true,
@@ -60,7 +60,7 @@
     {
       "id": "street_demon",
       "name": "Ác Quỷ Đường Phố",
-      "description": "Tộc Ác Quỷ Đường Phố đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Ô nghệ thuật tăng Máu, SMCK & SMPT (Ác Quỷ nhận thêm gấp đôi).",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -99,7 +99,7 @@
     {
       "id": "anima_squad",
       "name": "Siêu Thú",
-      "description": "Tộc Siêu Thú đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng Máu/SMCK khi hạ gục kẻ địch và phóng vũ khí công nghệ định kỳ.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -138,7 +138,7 @@
     {
       "id": "cyberboss",
       "name": "Trùm Cyber",
-      "description": "Tộc Trùm Cyber đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng mạnh Máu, SMPT và hóa khổng lồ cho trùm Cyber mạnh nhất.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -177,7 +177,7 @@
     {
       "id": "cypher",
       "name": "Mật Mã",
-      "description": "Tộc Mật Mã đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Thu thập Tình Báo khi thua giao tranh để nổ hũ Vàng & trang bị.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -217,12 +217,12 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "cypher"
+      "mechanicKey": "econ_cypher"
     },
     {
       "id": "divinicorp",
       "name": "Thần Doanh",
-      "description": "Tộc Thần Doanh đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Cộng dồn chỉ số đa dạng cho toàn đội theo số tướng Thần Doanh.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
@@ -267,7 +267,7 @@
     {
       "id": "golden_ox",
       "name": "Kim Ngưu",
-      "description": "Tộc Kim Ngưu đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng Khuếch đại ST & rớt thêm Vàng khi hạ gục kẻ địch.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -301,12 +301,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "golden_ox"
+      "mechanicKey": "econ_golden_ox"
     },
     {
       "id": "syndicate",
       "name": "Băng Đảng",
-      "description": "Tộc Băng Đảng đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tướng Băng Đảng ở bóng tối được tăng mạnh Giáp, KP & Hút máu.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
@@ -348,7 +348,7 @@
     {
       "id": "nitro",
       "name": "Nitro",
-      "description": "Tộc Nitro đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Triệu hồi Robot / T-Hex chiến đấu và nâng cấp sức mạnh mỗi vòng.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -387,7 +387,7 @@
     {
       "id": "boombot",
       "name": "BoomBot",
-      "description": "Tộc BoomBot đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Sau mỗi 400 ST gây ra, phóng tên lửa phép vào kẻ địch gần nhất.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
@@ -426,7 +426,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Hệ Can Trường đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng Giáp & KP cho toàn đội; Can Trường nhân đôi trong 10s đầu giao tranh.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -468,7 +468,7 @@
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Toàn đội nhận thêm Máu; Đấu Sĩ nhận thêm theo % Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -510,7 +510,7 @@
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Hệ Tiên Phong đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Đầu trận nhận lá chắn lớn & giảm sát thương khi còn khiên.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -552,7 +552,7 @@
     {
       "id": "techie",
       "name": "Chuyên Viên",
-      "description": "Hệ Chuyên Viên đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng SMPT và giảm sát thương kỹ năng của kẻ địch trúng chiêu.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -586,12 +586,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "techie"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "strategist",
       "name": "Quân Sư",
-      "description": "Hệ Quân Sư đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Hàng trước nhận lá chắn đầu trận; hàng sau nhận mạnh SMPT.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -630,7 +630,7 @@
     {
       "id": "marksman",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng SMCK và bắn nhanh hơn sau mỗi đòn tấn công.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -669,7 +669,7 @@
     {
       "id": "rapidfire",
       "name": "Liên Xạ",
-      "description": "Hệ Liên Xạ đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Cộng dồn Tốc đánh theo từng đòn đánh (tối đa 10 tầng).",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -703,12 +703,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "rapidfire"
+      "mechanicKey": "duelist"
     },
     {
       "id": "slayer",
       "name": "Đồ Tể",
-      "description": "Hệ Đồ Tể đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Tăng Hút máu toàn phần và gây thêm sát thương lên kẻ địch yếu máu.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -747,7 +747,7 @@
     {
       "id": "executioner",
       "name": "Đao Phủ",
-      "description": "Hệ Đao Phủ đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Kỹ năng có thể chí mạng và gây sát thương chí mạng lên mục tiêu thấp máu.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -786,7 +786,7 @@
     {
       "id": "dynamo",
       "name": "Năng Động",
-      "description": "Hệ Năng Động đặc trưng của Mùa 14: Thành Phố Công Nghệ.",
+      "description": "Cả đội liên tục hồi Mana mỗi 3 giây, tướng Năng Động nhận gấp đôi.",
       "color": "#22D3EE",
       "isOrigin": false,
       "teamWide": false,
@@ -820,7 +820,7 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "dynamo"
+      "mechanicKey": "ocean"
     }
   ],
   "champions": [

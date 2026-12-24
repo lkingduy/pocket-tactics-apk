@@ -15,7 +15,7 @@
     {
       "id": "portal",
       "name": "Thông Đạo",
-      "description": "Tộc Thông Đạo đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Đầu trận và định kỳ mở Cổng Thông Đạo bắn bom/tạo khiên cho toàn đội.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": true,
@@ -54,7 +54,7 @@
     {
       "id": "eldritch",
       "name": "Kỳ Quái",
-      "description": "Tộc Kỳ Quái đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Khi đội mất máu, triệu hồi Thần Cổ khổng lồ hất tung và càn quét kẻ địch.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -96,7 +96,7 @@
     {
       "id": "honeymancy",
       "name": "Ong Mật",
-      "description": "Tộc Ong Mật đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Triệu hồi bầy Ong Mật liên tục đốt sát thương phép lên kẻ địch.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -141,7 +141,7 @@
     {
       "id": "faerie",
       "name": "Tiên Linh",
-      "description": "Tộc Tiên Linh đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tạo Vương Miện Tiên Linh tăng sát thương & Giáp bảo vệ cho chủ lực.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -180,7 +180,7 @@
     {
       "id": "witchcraft",
       "name": "Hắc Thuật",
-      "description": "Tộc Hắc Thuật đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Kỹ năng nguyền rủa kẻ địch giảm máu, kháng phép & lan sang mục tiêu khác.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -219,7 +219,7 @@
     {
       "id": "frost",
       "name": "Băng Giá",
-      "description": "Tộc Băng Giá đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Đòn đánh làm lạnh và đóng băng kẻ địch, hóa tượng băng đồng minh khi hạ gục.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -253,12 +253,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "frost"
+      "mechanicKey": "glacial"
     },
     {
       "id": "pyro",
       "name": "Hỏa",
-      "description": "Tộc Hỏa đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tăng TĐ toàn đội và kết liễu kẻ địch thấp máu bằng ngọn lửa.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -297,7 +297,7 @@
     {
       "id": "sugarcraft",
       "name": "Bánh Ngọt",
-      "description": "Tộc Bánh Ngọt đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tích Đường từ trang bị để nâng cấp bánh và mở quà thưởng.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -337,12 +337,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "sugarcraft"
+      "mechanicKey": "econ_sugarcraft"
     },
     {
       "id": "chrono",
       "name": "Thời Không",
-      "description": "Tộc Thời Không đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Mỗi 4 giây toàn đội tăng Tốc đánh cộng dồn (mốc cao ngưng đọng thời gian).",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -381,7 +381,7 @@
     {
       "id": "dragon",
       "name": "Rồng",
-      "description": "Tộc Rồng đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Đòn đánh & kỹ năng Thiêu đốt, Vết thương sâu và giảm Giáp kẻ địch.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -415,12 +415,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "dragon"
+      "mechanicKey": "s12_dragon"
     },
     {
       "id": "arcana",
       "name": "Ẩn Chính",
-      "description": "Tộc Ẩn Chính đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tăng Khuếch đại sát thương và chỉ số cho cả đội theo số ấn & mốc kích hoạt.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
@@ -465,7 +465,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Hệ Can Trường đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tăng Giáp & KP cho toàn đội; Can Trường nhân đôi trong 10s đầu giao tranh.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -507,7 +507,7 @@
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Hệ Tiên Phong đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Đầu trận nhận lá chắn lớn & giảm sát thương khi còn khiên.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -549,7 +549,7 @@
     {
       "id": "shapeshifter",
       "name": "Hóa Hình",
-      "description": "Hệ Hóa Hình đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Lần đầu tung chiêu hóa hình, tăng mạnh Máu tối đa & hồi đúng lượng máu đó.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -586,12 +586,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "shapeshifter"
+      "mechanicKey": "shapeshifter_transform"
     },
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tướng Pháp Sư tung kỹ năng 2 lần liên tiếp.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -630,7 +630,7 @@
     {
       "id": "scholar",
       "name": "Học Giả",
-      "description": "Hệ Học Giả đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Cả đội được hồi thêm Mana mỗi 2 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -664,12 +664,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "scholar"
+      "mechanicKey": "ocean"
     },
     {
       "id": "blaster",
       "name": "Pháo Thủ",
-      "description": "Hệ Pháo Thủ đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Mỗi 4 đòn đánh bắn thêm các tia đạn xuyên vào nhiều kẻ địch ngẫu nhiên.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -708,7 +708,7 @@
     {
       "id": "hunter",
       "name": "Thợ Săn",
-      "description": "Hệ Thợ Săn đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Định kỳ bắn phát tên chí mạng cường hóa vào kẻ địch thấp máu nhất.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -742,12 +742,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "hunter"
+      "mechanicKey": "ranger"
     },
     {
       "id": "multistriker",
       "name": "Liên Hoàn",
-      "description": "Hệ Liên Hoàn đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Mỗi đòn đánh có tỉ lệ đánh bồi thêm 2 nhát liên hoàn.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -781,12 +781,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "multistriker"
+      "mechanicKey": "blademaster_extra"
     },
     {
       "id": "warrior",
       "name": "Chiến Binh",
-      "description": "Hệ Chiến Binh đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Đòn đánh có tỉ lệ gây bùng nổ sát thương vật lý cực lớn & Hút máu.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -825,7 +825,7 @@
     {
       "id": "preserver",
       "name": "Bảo Hộ",
-      "description": "Hệ Bảo Hộ đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Hồi máu (hoặc Mana nếu đầy máu) cho toàn đội mỗi 3 giây.",
       "color": "#34D399",
       "isOrigin": false,
       "teamWide": false,
@@ -864,7 +864,7 @@
     {
       "id": "incantor",
       "name": "Thần Chú",
-      "description": "Hệ Thần Chú đặc trưng của Mùa 12: Hỗn Loạn Huyền Diệu.",
+      "description": "Tăng SMPT và cộng dồn mạnh mỗi lần đánh hoặc tung chiêu.",
       "color": "#C084FC",
       "isOrigin": false,
       "teamWide": false,
@@ -898,7 +898,7 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "incantor"
+      "mechanicKey": "arcanist"
     }
   ],
   "champions": [

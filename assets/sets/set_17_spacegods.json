@@ -15,7 +15,7 @@
     {
       "id": "space_groove",
       "name": "Nhịp Điệu Vũ Trụ",
-      "description": "Tộc Nhịp Điệu Vũ Trụ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Giai điệu vũ trụ hồi máu và tăng Tốc đánh đều đặn mỗi 3 giây.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": true,
@@ -49,12 +49,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "space_groove"
+      "mechanicKey": "disco"
     },
     {
       "id": "astral",
       "name": "Tinh Tú Cổ",
-      "description": "Tộc Tinh Tú Cổ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Mỗi 5 lượt đổi Shop nhận hộp báu vật Thượng Long (Vàng & tướng).",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -93,7 +93,7 @@
     {
       "id": "mecha_galaxy",
       "name": "Thiên Giáp",
-      "description": "Tộc Thiên Giáp đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Hợp thể thành Thiên Giáp khổng lồ sở hữu lượng máu & ST vượt trội.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -130,12 +130,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "mecha_galaxy"
+      "mechanicKey": "mecha_prime"
     },
     {
       "id": "fateweaver",
       "name": "Dệt Mệnh",
-      "description": "Tộc Dệt Mệnh đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng mạnh TLCM & cho phép kỹ năng chí mạng.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
@@ -175,12 +175,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "fateweaver"
+      "mechanicKey": "executioner"
     },
     {
       "id": "stargazer",
       "name": "Chiêm Tinh",
-      "description": "Tộc Chiêm Tinh đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Cả đội hồi Mana đều đặn và tăng ST phép theo ngôi sao.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -214,12 +214,12 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "stargazer"
+      "mechanicKey": "ocean"
     },
     {
       "id": "void_born",
       "name": "Hư Không Cổ",
-      "description": "Tộc Hư Không Cổ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Biến đổi đòn đánh & kỹ năng gây thêm Sát thương chuẩn.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -253,12 +253,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "void_born"
+      "mechanicKey": "void_truedmg"
     },
     {
       "id": "nova",
       "name": "Siêu Tân Tinh",
-      "description": "Tộc Siêu Tân Tinh đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Bùng nổ sóng sao băng gây ST phép diện rộng khi đạt ngưỡng năng lượng.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -297,7 +297,7 @@
     {
       "id": "celestial_guard",
       "name": "Thiên Vệ",
-      "description": "Tộc Thiên Vệ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng Giáp & KP toàn đội, nhân đôi phòng ngự trong 10s mở màn.",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
@@ -334,12 +334,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "celestial_guard"
+      "mechanicKey": "bastion"
     },
     {
       "id": "time_rift",
       "name": "Khe Thời Gian",
-      "description": "Tộc Khe Thời Gian đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Mỗi 4 giây tua nhanh tăng Tốc đánh cộng dồn toàn đội.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -373,12 +373,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "time_rift"
+      "mechanicKey": "chrono"
     },
     {
       "id": "solar",
       "name": "Thái Dương",
-      "description": "Tộc Thái Dương đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Mỗi 4 giây phóng tia nắng mặt trời gây ST phép và Thiêu đốt.",
       "color": "#FDE047",
       "isOrigin": true,
       "teamWide": false,
@@ -417,7 +417,7 @@
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Hệ Tiên Phong đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Đầu trận nhận lá chắn lớn & giảm sát thương khi còn khiên.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -459,7 +459,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Hệ Can Trường đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng Giáp & KP cho toàn đội; Can Trường nhân đôi trong 10s đầu giao tranh.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -501,7 +501,7 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng mạnh lượng Máu tối đa cho tướng Đấu Sĩ.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -543,7 +543,7 @@
     {
       "id": "oracle",
       "name": "Tiên Tri",
-      "description": "Hệ Tiên Tri đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Hồi Mana định kỳ cho bản thân và toàn đội mỗi 3 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -577,12 +577,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "oracle"
+      "mechanicKey": "ocean"
     },
     {
       "id": "arcanist",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng SMPT cho toàn đội, tướng Pháp Sư nhận thêm mạnh mẽ và cộng dồn.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -621,7 +621,7 @@
     {
       "id": "marksman",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng SMCK và bắn nhanh hơn sau mỗi đòn tấn công.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -660,7 +660,7 @@
     {
       "id": "sniper",
       "name": "Thiện Xạ",
-      "description": "Hệ Thiện Xạ đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Tăng mạnh sát thương gây ra theo từng ô khoảng cách tới mục tiêu.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -699,7 +699,7 @@
     {
       "id": "reaper",
       "name": "Tử Thần",
-      "description": "Hệ Tử Thần đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Kỹ năng có thể chí mạng và gây thêm sát thương chuẩn theo thời gian.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -733,12 +733,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "reaper"
+      "mechanicKey": "executioner"
     },
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Hệ Song Đấu đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Mỗi đòn đánh tăng cộng dồn Tốc đánh lên đến 10 tầng.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -777,7 +777,7 @@
     {
       "id": "conduit",
       "name": "Dẫn Năng",
-      "description": "Hệ Dẫn Năng đặc trưng của Mùa 17: Thần Không Gian.",
+      "description": "Dẫn truyền năng lượng hồi Mana định kỳ cho toàn đội.",
       "color": "#5EEAD4",
       "isOrigin": false,
       "teamWide": false,
@@ -811,7 +811,7 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "conduit"
+      "mechanicKey": "ocean"
     }
   ],
   "champions": [

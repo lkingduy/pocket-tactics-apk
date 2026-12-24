@@ -32,6 +32,7 @@ class CarouselActor {
   final bool isHuman;
   final double homeAngle;
   final double releaseAt;
+  final double botReactionDelay;
 
   double x;
   double y;
@@ -53,6 +54,7 @@ class CarouselActor {
     required this.isHuman,
     required this.homeAngle,
     required this.releaseAt,
+    this.botReactionDelay = 0.0,
     required this.x,
     required this.y,
     this.released = false,
@@ -68,7 +70,7 @@ class CarouselActor {
 }
 
 class CarouselState {
-  static const double maxDuration = 22.0;
+  static const double maxDuration = 38.0;
 
   final int stage;
   final int round;
@@ -78,6 +80,7 @@ class CarouselState {
   final List<CarouselActor> actors;
   bool finished;
   double postHumanTimer;
+  int? humanTrackedSlotIndex;
 
   CarouselState({
     required this.stage,
@@ -88,6 +91,7 @@ class CarouselState {
     required this.actors,
     this.finished = false,
     this.postHumanTimer = 0,
+    this.humanTrackedSlotIndex,
   });
 
   CarouselActor? get humanActor {

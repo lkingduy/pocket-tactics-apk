@@ -15,32 +15,25 @@
     {
       "id": "noble",
       "name": "Quý Tộc",
-      "description": "Tăng Giáp, KP và hồi máu mỗi đòn đánh cho cả đội.",
+      "description": "Mốc 3: buff 1 đồng minh. Mốc 6: cả đội +60 Giáp/KP & hồi 30 HP mỗi đòn đánh.",
       "color": "#FACC15",
       "isOrigin": true,
-      "teamWide": true,
+      "teamWide": false,
       "tiers": [
         {
           "count": 3,
           "label": "1 đồng minh +50 Giáp/KP, hồi 30 HP",
           "tier": "bronze",
-          "bonus": {
-            "armor": 20,
-            "mr": 20
-          }
+          "bonus": {}
         },
         {
           "count": 6,
           "label": "Cả đội +60 Giáp/KP, hồi 35 HP/đòn",
           "tier": "gold",
-          "bonus": {
-            "armor": 60,
-            "mr": 60,
-            "lifesteal": 0.18
-          }
+          "bonus": {}
         }
       ],
-      "mechanicKey": "noble"
+      "mechanicKey": "s1_noble"
     },
     {
       "id": "void",
@@ -67,12 +60,12 @@
           }
         }
       ],
-      "mechanicKey": "void"
+      "mechanicKey": "void_truedmg"
     },
     {
       "id": "glacial",
       "name": "Băng Quốc",
-      "description": "Đòn đánh có tỉ lệ làm Choáng / Đóng băng mục tiêu 1.5s.",
+      "description": "Đòn đánh có tỷ lệ làm Choáng / Đóng băng mục tiêu 1.5 giây.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -108,7 +101,7 @@
     {
       "id": "demon",
       "name": "Ác Quỷ",
-      "description": "Đòn đánh đốt 20 Mana mục tiêu và hồi Mana bản thân.",
+      "description": "Đòn đánh có tỷ lệ đốt 20 Mana mục tiêu và hồi Mana bản thân.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -146,7 +139,7 @@
     {
       "id": "imperial",
       "name": "Đế Chế",
-      "description": "Tăng mạnh sát thương gây ra cho Đế Chế.",
+      "description": "Mốc 2: 1 Đế Chế ngẫu nhiên gây +100% ST. Mốc 4: tất cả Đế Chế gây +100% ST.",
       "color": "#DC2626",
       "isOrigin": true,
       "teamWide": false,
@@ -167,12 +160,13 @@
             "damageAmp": 0.65
           }
         }
-      ]
+      ],
+      "mechanicKey": "s1_imperial"
     },
     {
       "id": "wild",
       "name": "Hoang Dã",
-      "description": "Cộng dồn tốc độ đánh mỗi đòn (tối đa 5 lần).",
+      "description": "Mỗi đòn đánh cộng dồn +10% TĐ (tối đa 5 tầng). Mốc 4: không thể bị né.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": true,
@@ -193,12 +187,13 @@
             "attackSpeed": 0.45
           }
         }
-      ]
+      ],
+      "mechanicKey": "wild_fury"
     },
     {
       "id": "yordle",
       "name": "Yordle",
-      "description": "Tăng khả năng né tránh/giảm sát thương nhận vào.",
+      "description": "Tăng 30%/60% tỉ lệ Né đòn đánh thường thật (bị khắc chế bởi Hoang Dã 4).",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -220,12 +215,13 @@
           }
         }
       ],
-      "emblemComponent": "glove"
+      "emblemComponent": "glove",
+      "mechanicKey": "yordle_dodge"
     },
     {
       "id": "phantom",
       "name": "Bóng Ma",
-      "description": "Mở màn nguyền rủa 1 kẻ địch ngẫu nhiên còn yếu máu.",
+      "description": "Mở màn nguyền rủa 1 kẻ địch ngẫu nhiên, tụt máu còn 20% tối đa.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": true,
@@ -239,12 +235,12 @@
           }
         }
       ],
-      "mechanicKey": "phantom"
+      "mechanicKey": "s1_phantom"
     },
     {
       "id": "pirate",
       "name": "Hải Tặc",
-      "description": "Thưởng thêm Vàng sau mỗi vòng đấu PvP.",
+      "description": "Mở rương Hải Tặc nhận thêm +1 đến +4 Vàng sau mỗi vòng đấu PvP.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -257,12 +253,13 @@
             "ad": 10
           }
         }
-      ]
+      ],
+      "mechanicKey": "econ_pirate"
     },
     {
       "id": "hextech",
       "name": "Công Nghệ",
-      "description": "Vô hiệu hóa và tạo khiên đầu trận.",
+      "description": "Đầu trận tạo khiên toàn đội và phóng xung EMP làm giảm TĐ kẻ địch gần nhất.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": true,
@@ -284,12 +281,12 @@
           }
         }
       ],
-      "mechanicKey": "hextech"
+      "mechanicKey": "s1_hextech"
     },
     {
       "id": "dragon",
       "name": "Rồng",
-      "description": "Giảm mạnh sát thương phép nhận vào.",
+      "description": "Giảm 75% sát thương phép nhận vào.",
       "color": "#FB923C",
       "isOrigin": true,
       "teamWide": false,
@@ -303,12 +300,13 @@
             "damageReduction": 0.25
           }
         }
-      ]
+      ],
+      "mechanicKey": "s1_dragon"
     },
     {
       "id": "ninja",
       "name": "Nhẫn Giả",
-      "description": "Chỉ kích hoạt khi có đúng 1 hoặc 4 Nhẫn Giả.",
+      "description": "Chỉ kích hoạt khi có đúng 1 hoặc 4 Nhẫn Giả: tăng vọt SMCK & SMPT.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -331,12 +329,13 @@
             "ap": 95
           }
         }
-      ]
+      ],
+      "mechanicKey": "ninja"
     },
     {
       "id": "robot",
       "name": "Người Máy",
-      "description": "Bắt đầu trận với đầy Mana.",
+      "description": "Bắt đầu trận đấu với 100% Mana (tung chiêu ngay lập tức!).",
       "color": "#0EA5E9",
       "isOrigin": true,
       "teamWide": false,
@@ -349,12 +348,13 @@
             "manaPerSec": 5
           }
         }
-      ]
+      ],
+      "mechanicKey": "robot_fullmana"
     },
     {
       "id": "exile",
       "name": "Lưu Đày",
-      "description": "Nếu đứng một mình sẽ nhận lá chắn lớn.",
+      "description": "Nếu đầu trận đứng một mình (không cạnh đồng minh) nhận lá chắn 450 HP.",
       "color": "#E2E8F0",
       "isOrigin": true,
       "teamWide": false,
@@ -363,16 +363,15 @@
           "count": 1,
           "label": "+450 Khiên mở màn",
           "tier": "gold",
-          "bonus": {
-            "shield": 450
-          }
+          "bonus": {}
         }
-      ]
+      ],
+      "mechanicKey": "exile_lone"
     },
     {
       "id": "knight",
       "name": "Hiệp Sĩ",
-      "description": "Chặn một phần sát thương nhận vào cho cả đội.",
+      "description": "Chặn trực tiếp 15/35/60 sát thương nhận vào cho cả đội.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": true,
@@ -405,12 +404,13 @@
           }
         }
       ],
-      "emblemComponent": "vest"
+      "emblemComponent": "vest",
+      "mechanicKey": "knight"
     },
     {
       "id": "sorcerer",
       "name": "Phù Thủy",
-      "description": "Tăng Sức mạnh phép thuật và hồi Mana nhanh.",
+      "description": "Tăng mạnh SMPT cho cả đội và hồi Mana nhanh hơn.",
       "color": "#818CF8",
       "isOrigin": false,
       "teamWide": true,
@@ -443,12 +443,13 @@
           }
         }
       ],
-      "emblemComponent": "rod"
+      "emblemComponent": "rod",
+      "mechanicKey": "arcanist"
     },
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nhảy ra hàng sau đầu trận và tăng mạnh Chí mạng.",
+      "description": "Đầu trận nhảy ra hàng sau địch; kỹ năng có thể chí mạng & tăng mạnh TLCM.",
       "color": "#F43F5E",
       "isOrigin": false,
       "teamWide": false,
@@ -487,7 +488,7 @@
     {
       "id": "ranger",
       "name": "Cung Thủ",
-      "description": "Mỗi 3 giây tăng vọt tốc độ đánh.",
+      "description": "Mỗi 3 giây bùng nổ +65% Tốc đánh trong 2 giây.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -522,7 +523,7 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Tăng lượng lớn Máu tối đa cho Đấu Sĩ.",
+      "description": "Tăng mạnh lượng Máu tối đa cho tướng Đấu Sĩ.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -551,12 +552,13 @@
             "hp": 900
           }
         }
-      ]
+      ],
+      "mechanicKey": "brawler"
     },
     {
       "id": "blademaster",
       "name": "Kiếm Khách",
-      "description": "Tăng tốc độ đánh & cơ hội đánh thêm nhát.",
+      "description": "Đòn đánh có tỷ lệ chém bồi thêm 1–2 nhát liên tiếp.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -589,12 +591,13 @@
           }
         }
       ],
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicKey": "blademaster_extra"
     },
     {
       "id": "elementalist",
       "name": "Nguyên Tố Sư",
-      "description": "Triệu hồi Golem Đá đầu trận.",
+      "description": "Mở màn trận đấu triệu hồi Golem Đá (Daisy) chống chịu cực trâu.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": true,
@@ -609,30 +612,29 @@
           }
         }
       ],
-      "mechanicKey": "innovator"
+      "mechanicKey": "s1_elementalist"
     },
     {
       "id": "guardian",
       "name": "Hộ Vệ",
-      "description": "Tăng Giáp mạnh cho cả đội.",
+      "description": "Đầu trận ban +45 Giáp cho đồng minh đứng liền kề (cộng dồn nếu đứng cạnh nhiều Hộ Vệ).",
       "color": "#FBBF24",
       "isOrigin": false,
-      "teamWide": true,
+      "teamWide": false,
       "tiers": [
         {
           "count": 2,
           "label": "+45 Giáp toàn đội",
           "tier": "gold",
-          "bonus": {
-            "armor": 45
-          }
+          "bonus": {}
         }
-      ]
+      ],
+      "mechanicKey": "s1_guardian"
     },
     {
       "id": "gunslinger",
       "name": "Xạ Thủ",
-      "description": "Bắn thêm tia đạn vào nhiều kẻ địch.",
+      "description": "Đòn đánh bắn thêm tia đạn vào nhiều kẻ địch xung quanh.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -665,12 +667,12 @@
           }
         }
       ],
-      "mechanicKey": "sharpshooter"
+      "mechanicKey": "gunslinger"
     },
     {
       "id": "shapeshifter",
       "name": "Hóa Hình",
-      "description": "Tăng Máu tối đa và hồi phục khi tung chiêu.",
+      "description": "Lần đầu tung chiêu hóa hình, tăng +40%/+80% Máu tối đa & hồi lượng máu đó.",
       "color": "#A3E635",
       "isOrigin": false,
       "teamWide": false,
@@ -692,7 +694,8 @@
           }
         }
       ],
-      "emblemComponent": "cloak"
+      "emblemComponent": "cloak",
+      "mechanicKey": "shapeshifter_transform"
     }
   ],
   "champions": [

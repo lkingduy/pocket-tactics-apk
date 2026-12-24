@@ -122,7 +122,8 @@
             "attackSpeed": 0.65
           }
         }
-      ]
+      ],
+      "mechanicKey": "clockwork"
     },
     {
       "id": "enforcer",
@@ -149,7 +150,7 @@
           }
         }
       ],
-      "mechanicKey": "phantom"
+      "mechanicKey": "enforcer"
     },
     {
       "id": "imperial",
@@ -176,7 +177,8 @@
           }
         }
       ],
-      "emblemComponent": "cloak"
+      "emblemComponent": "cloak",
+      "mechanicKey": "s1_imperial"
     },
     {
       "id": "mercenary",
@@ -202,7 +204,8 @@
             "ad": 28
           }
         }
-      ]
+      ],
+      "mechanicKey": "econ_mercenary"
     },
     {
       "id": "mutant",
@@ -240,7 +243,8 @@
           }
         }
       ],
-      "emblemComponent": "tear"
+      "emblemComponent": "tear",
+      "mechanicKey": "mutant"
     },
     {
       "id": "scrap",
@@ -274,7 +278,8 @@
             "shield": 540
           }
         }
-      ]
+      ],
+      "mechanicKey": "scrap"
     },
     {
       "id": "socialite",
@@ -311,7 +316,8 @@
             "lifesteal": 0.25
           }
         }
-      ]
+      ],
+      "mechanicKey": "socialite"
     },
     {
       "id": "syndicate",
@@ -342,12 +348,13 @@
           }
         }
       ],
-      "emblemComponent": "vest"
+      "emblemComponent": "vest",
+      "mechanicKey": "syndicate"
     },
     {
       "id": "yordle",
       "name": "Yordle",
-      "description": "Mỗi vòng có thêm lượt quay miễn phí.",
+      "description": "Sau mỗi vòng đấu nhận thêm 1 lượt đổi Shop miễn phí (+tỉ lệ Yordle).",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -370,7 +377,8 @@
             "ap": 35
           }
         }
-      ]
+      ],
+      "mechanicKey": "yordle_free_unit"
     },
     {
       "id": "cuddly",
@@ -388,7 +396,8 @@
             "shield": 160
           }
         }
-      ]
+      ],
+      "mechanicKey": "cuddly"
     },
     {
       "id": "glutton",
@@ -407,7 +416,8 @@
             "ap": 25
           }
         }
-      ]
+      ],
+      "mechanicKey": "glutton"
     },
     {
       "id": "sister",
@@ -426,7 +436,8 @@
             "hp": 150
           }
         }
-      ]
+      ],
+      "mechanicKey": "sister"
     },
     {
       "id": "transformer",
@@ -446,7 +457,8 @@
             "ad": 20
           }
         }
-      ]
+      ],
+      "mechanicKey": "form_swapper"
     },
     {
       "id": "innovator",
@@ -554,7 +566,8 @@
             "shield": 550
           }
         }
-      ]
+      ],
+      "mechanicKey": "bodyguard"
     },
     {
       "id": "bruiser",
@@ -588,7 +601,8 @@
             "hp": 560
           }
         }
-      ]
+      ],
+      "mechanicKey": "bruiser"
     },
     {
       "id": "sniper",
@@ -614,7 +628,8 @@
             "damageAmp": 0.45
           }
         }
-      ]
+      ],
+      "mechanicKey": "sniper"
     },
     {
       "id": "arcanist",
@@ -649,7 +664,8 @@
           }
         }
       ],
-      "emblemComponent": "rod"
+      "emblemComponent": "rod",
+      "mechanicKey": "arcanist"
     },
     {
       "id": "assassin",
@@ -713,7 +729,8 @@
             "shield": 420
           }
         }
-      ]
+      ],
+      "mechanicKey": "protector"
     },
     {
       "id": "colossus",
@@ -740,7 +757,8 @@
             "damageReduction": 0.3
           }
         }
-      ]
+      ],
+      "mechanicKey": "colossus"
     },
     {
       "id": "enchanter",
@@ -766,7 +784,8 @@
             "mr": 60
           }
         }
-      ]
+      ],
+      "mechanicKey": "enchanter"
     },
     {
       "id": "scholar",
@@ -792,7 +811,8 @@
             "manaPerSec": 8
           }
         }
-      ]
+      ],
+      "mechanicKey": "ocean"
     },
     {
       "id": "twinshot",

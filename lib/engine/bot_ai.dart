@@ -143,21 +143,21 @@ class BotAI {
           (bot.hp <= panicHp || isRollDownRound)
               ? (match.stage <= 3 ? 20 : 10)
               : (match.stage >= 5 ? 10 : 30),
-          bot.hp <= panicHp ? 10 : (isRollDownRound ? 9 : 5),
+          bot.hp <= panicHp ? 7 : (isRollDownRound ? 6 : 4),
         ),
       BotDifficulty.nightmare => (
           _optimalTempoLevel(match.stage, match.round, bot.botStyle),
           bot.hp <= panicHp
               ? 0
               : (isRollDownRound ? 10 : (match.stage >= 5 ? 10 : (match.stage >= 3 ? 30 : 20))),
-          bot.hp <= panicHp ? 16 : (isRollDownRound ? 14 : 7),
+          bot.hp <= panicHp ? 9 : (isRollDownRound ? 8 : 5),
         ),
       BotDifficulty.legendary => (
           _optimalTempoLevel(match.stage, match.round, BotStyle.flex),
           bot.hp <= panicHp
               ? 0
               : (isRollDownRound ? 0 : (match.stage >= 6 ? 0 : (match.stage >= 3 ? 30 : 20))),
-          bot.hp <= panicHp ? 22 : (isRollDownRound ? 18 : 10),
+          bot.hp <= panicHp ? 11 : (isRollDownRound ? 10 : 6),
         ),
     };
 
@@ -181,14 +181,14 @@ class BotAI {
       ShopManager.addXp(bot, 4);
     }
 
-    // 4. Roll & buy units (core vertical synergies, pairs, 4/5-cost carries, pool denial).
+    // 4. Roll & buy units (core vertical synergies, pairs, 4/5-cost carries — fair pool without denying human).
     final luckyChance = switch (diff) {
-      BotDifficulty.legendary => 0.50,
-      BotDifficulty.nightmare => 0.30,
-      BotDifficulty.veryHard => 0.14,
+      BotDifficulty.legendary => 0.18,
+      BotDifficulty.nightmare => 0.12,
+      BotDifficulty.veryHard => 0.06,
       _ => 0.0,
     };
-    int rollsLeft = maxRolls + (diff != BotDifficulty.easy && bot.hp <= panicHp ? 4 : 0);
+    int rollsLeft = maxRolls + (diff != BotDifficulty.easy && bot.hp <= panicHp ? 2 : 0);
     while (rollsLeft >= 0) {
       _buyUsefulUnits(match, bot, set, diff, coreTraits, rng);
       if (rollsLeft == 0) break;
@@ -489,21 +489,6 @@ class BotAI {
       ownedCounts[u.championId] = (ownedCounts[u.championId] ?? 0) + 1;
     }
 
-    // Pool denial: Nightmare/Legendary actively contest human's carry when rich or human has pair/2-star!
-    final contestedIds = <String>{};
-    if (_isHighTier(diff) && bot.benchUnits.length < 7) {
-      final human = match.human;
-      for (final u in human.boardUnits) {
-        final c = set.getChampion(u.championId);
-        if (c == null) continue;
-        final isHighThreat = (c.cost >= 4 && (u.itemIds.length >= 2 || u.starLevel >= 2)) ||
-            (diff == BotDifficulty.legendary && c.cost >= 3 && ShopManager.countCopies(human, u.championId, 2) >= 2);
-        if (isHighThreat && bot.gold >= (diff == BotDifficulty.legendary ? 24 : 40)) {
-          contestedIds.add(u.championId);
-        }
-      }
-    }
-
     for (int i = 0; i < bot.shop.length; i++) {
       final slot = bot.shop[i];
       if (slot.isEmpty || bot.gold < slot.cost) continue;
@@ -528,7 +513,6 @@ class BotAI {
       final isCarryTier = champ.cost >= 4 || champ.isDragon;
       final isChosenUpgrade = slot.isChosen && (matchesCore || champ.cost >= match.stage.clamp(1, 4));
       final willMerge = ShopManager.predictedMergeStar(bot, slot) > 0;
-      final isDenial = contestedIds.contains(champ.id) && (ownedCounts[champ.id] ?? 0) == 0;
       final chaseThreeStar = _isSmartTier(diff) && champ.cost >= 3 && matchesCore && copies >= 2;
 
       final shouldBuy = _isSmartTier(diff)
@@ -539,8 +523,7 @@ class BotAI {
               (isUpgrade && (matchesCore || matchesActive || champ.cost >= 3 || match.stage <= 2)) ||
               (matchesCore && (champ.cost >= (match.stage - 1).clamp(1, 4) || bot.gold >= 24)) ||
               (matchesActive && champ.cost >= match.stage.clamp(1, 4) && bot.benchUnits.length < 7) ||
-              (isCarryTier && bot.benchUnits.length < 7) ||
-              isDenial)
+              (isCarryTier && bot.benchUnits.length < 7))
           : (willMerge || needBody || isUpgrade || matchesActive || champ.cost >= 3 || slot.isChosen);
 
       if (shouldBuy) {

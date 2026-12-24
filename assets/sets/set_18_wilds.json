@@ -15,7 +15,7 @@
     {
       "id": "elderwood",
       "name": "Thần Rừng Cổ",
-      "description": "Tộc Thần Rừng Cổ đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Mỗi 2 giây lớn dần, cộng dồn Giáp, KP, SMCK và SMPT (tối đa 5 tầng).",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": true,
@@ -57,7 +57,7 @@
     {
       "id": "fae",
       "name": "Tiên Linh",
-      "description": "Tộc Tiên Linh đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tạo Vương Miện Tiên Linh tăng sát thương & Giáp bảo vệ cho chủ lực.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -91,12 +91,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "fae"
+      "mechanicKey": "faerie"
     },
     {
       "id": "coven",
       "name": "Tiên Hắc Ám",
-      "description": "Tộc Tiên Hắc Ám đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Ban phước cho Thủ Lĩnh Tiên Hắc Ám đứng giữa: tăng SMPT & chuyển Mana khi đồng minh tung chiêu.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -135,7 +135,7 @@
     {
       "id": "blackthorn",
       "name": "Gai Đen",
-      "description": "Tộc Gai Đen đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tăng Giáp/HP và phản sát thương phép lại kẻ tấn công.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
@@ -169,12 +169,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "blackthorn"
+      "mechanicKey": "thorn_reflect"
     },
     {
       "id": "inferno",
       "name": "Rừng Lửa",
-      "description": "Tộc Rừng Lửa đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Kỹ năng và đòn đánh chí mạng đốt cháy mặt đất gây ST phép theo thời gian.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -213,7 +213,7 @@
     {
       "id": "bloom",
       "name": "Hoa Dại",
-      "description": "Tộc Hoa Dại đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Hồi máu định kỳ mỗi 3 giây cho toàn đội; đồng minh đầy máu hồi thêm Mana.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -247,12 +247,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "bloom"
+      "mechanicKey": "preserver"
     },
     {
       "id": "mossbound",
       "name": "Rêu Phong",
-      "description": "Tộc Rêu Phong đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tích lũy Giáp, KP và Máu tối đa sau mỗi 2 giây chiến đấu.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
@@ -289,12 +289,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "mossbound"
+      "mechanicKey": "elderwood"
     },
     {
       "id": "sprykin",
       "name": "Tinh Quái",
-      "description": "Tộc Tinh Quái đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tinh nhanh né đòn đánh thường & tăng Tốc đánh.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -328,12 +328,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "sprykin"
+      "mechanicKey": "yordle_dodge"
     },
     {
       "id": "wildheart",
       "name": "Hoang Dã",
-      "description": "Tộc Hoang Dã đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tích lũy Tốc đánh và Hút máu theo từng đòn tấn công.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -367,12 +367,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "wildheart"
+      "mechanicKey": "wild_fury"
     },
     {
       "id": "moonlit",
       "name": "Ánh Trăng",
-      "description": "Tộc Ánh Trăng đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Ánh Trăng thăng cấp +1★ cho tướng Moonlit có sao thấp nhất trong giao tranh.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -406,12 +406,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "moonlit"
+      "mechanicKey": "moonlight"
     },
     {
       "id": "warden",
       "name": "Hộ Vệ",
-      "description": "Hệ Hộ Vệ đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Giảm mạnh sát thương nhận vào, tăng gấp đôi khi máu còn trên 50%.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -448,12 +448,12 @@
         }
       ],
       "emblemComponent": "tear",
-      "mechanicKey": "warden"
+      "mechanicKey": "juggernaut"
     },
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tăng mạnh lượng Máu tối đa cho tướng Đấu Sĩ.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -495,7 +495,7 @@
     {
       "id": "guardian",
       "name": "Vệ Thần",
-      "description": "Hệ Vệ Thần đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Lần đầu dưới 50% HP tạo lá chắn lớn bảo vệ Vệ Thần.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -532,12 +532,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "guardian"
+      "mechanicKey": "guardian_shield"
     },
     {
       "id": "hunter",
       "name": "Thợ Săn",
-      "description": "Hệ Thợ Săn đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Định kỳ bắn phát tên chí mạng cường hóa vào kẻ địch thấp máu nhất.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -571,12 +571,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "hunter"
+      "mechanicKey": "ranger"
     },
     {
       "id": "ranger",
       "name": "Cung Thủ",
-      "description": "Hệ Cung Thủ đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Mỗi 3 giây bùng nổ +65% Tốc đánh trong 2 giây.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -615,7 +615,7 @@
     {
       "id": "summoner",
       "name": "Triệu Hồi",
-      "description": "Hệ Triệu Hồi đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tăng Máu & thời gian sống cho toàn bộ đơn vị triệu hồi.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -654,7 +654,7 @@
     {
       "id": "mystic",
       "name": "Bí Ẩn",
-      "description": "Hệ Bí Ẩn đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tăng mạnh Kháng phép cho toàn bộ đồng minh.",
       "color": "#5EEAD4",
       "isOrigin": false,
       "teamWide": false,
@@ -693,7 +693,7 @@
     {
       "id": "druid",
       "name": "Tự Nhiên",
-      "description": "Hệ Tự Nhiên đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tự động hồi máu đều đặn mỗi giây cho tướng Tự Nhiên.",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
@@ -727,12 +727,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "druid"
+      "mechanicKey": "preserver"
     },
     {
       "id": "skirmisher",
       "name": "Chiến Binh",
-      "description": "Hệ Chiến Binh đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Đầu trận tạo khiên và cộng dồn SMCK mỗi giây chiến đấu.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -771,7 +771,7 @@
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 18: Rừng Già Huyền Bí.",
+      "description": "Tướng Pháp Sư tung kỹ năng 2 lần liên tiếp.",
       "color": "#C084FC",
       "isOrigin": false,
       "teamWide": false,

@@ -15,7 +15,7 @@
     {
       "id": "kda",
       "name": "K/DA",
-      "description": "Tộc K/DA đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tướng đứng trên Ô Sân Khấu nhận thêm Máu, SMCK & SMPT (tướng K/DA nhận gấp đôi).",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": true,
@@ -54,7 +54,7 @@
     {
       "id": "heartsteel",
       "name": "HEARTSTEEL",
-      "description": "Tộc HEARTSTEEL đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tích Trái Tim mỗi vòng PvP để nổ hũ Vàng & trang bị sau mỗi 4 vòng.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -99,7 +99,7 @@
     {
       "id": "pentakill",
       "name": "Pentakill",
-      "description": "Tộc Pentakill đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng ST & giảm ST; càng hạ gục nhiều càng hóa cuồng mạnh mẽ.",
       "color": "#DC2626",
       "isOrigin": true,
       "teamWide": false,
@@ -138,7 +138,7 @@
     {
       "id": "true_damage",
       "name": "True Damage",
-      "description": "Tộc True Damage đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Gây thêm Sát thương chuẩn & kích hoạt Hào Nhoáng khi cầm trang bị.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -177,7 +177,7 @@
     {
       "id": "ionic_spark",
       "name": "Ionic Spark",
-      "description": "Tộc Ionic Spark đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Giảm mạnh Kháng phép kẻ địch xung quanh & giật sét khi chúng tung chiêu.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -216,7 +216,7 @@
     {
       "id": "jazz",
       "name": "Jazz",
-      "description": "Tộc Jazz đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Với mỗi Tộc/Hệ đang kích hoạt, cả đội nhận thêm Máu và Khuếch đại ST.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -261,7 +261,7 @@
     {
       "id": "hyperpop",
       "name": "Hyperpop",
-      "description": "Tộc Hyperpop đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Khi tung chiêu hồi Mana và tăng Tốc đánh cho đồng minh gần nhất.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -300,7 +300,7 @@
     {
       "id": "beach_pop",
       "name": "Beach Pop",
-      "description": "Tộc Beach Pop đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng Tốc đánh và hồi Mana cho đồng minh lân cận sau khi tung chiêu.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
@@ -334,12 +334,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "beach_pop"
+      "mechanicKey": "hyperpop"
     },
     {
       "id": "rock",
       "name": "Rock",
-      "description": "Tộc Rock đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng mạnh Giáp & KP và kháng hiệu ứng khống chế nhẹ.",
       "color": "#94A3B8",
       "isOrigin": true,
       "teamWide": false,
@@ -376,12 +376,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "rock"
+      "mechanicKey": "bastion"
     },
     {
       "id": "classical",
       "name": "Classical",
-      "description": "Tộc Classical đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Giai điệu cổ điển hồi máu và tăng kháng chịu cho toàn đội mỗi 3 giây.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
@@ -415,12 +415,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "classical"
+      "mechanicKey": "preserver"
     },
     {
       "id": "collab",
       "name": "Collab",
-      "description": "Tộc Collab đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Liên kết 4 tướng ngẫu nhiên mỗi trận, cộng chỉ số chung & Khuếch đại ST.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
@@ -465,7 +465,7 @@
     {
       "id": "juggernaut",
       "name": "Dũng Sĩ",
-      "description": "Hệ Dũng Sĩ đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Giảm sát thương nhận vào, tăng mạnh hơn khi máu xuống dưới 50%.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -507,7 +507,7 @@
     {
       "id": "bodyguard",
       "name": "Vệ Sĩ",
-      "description": "Hệ Vệ Sĩ đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng mạnh Giáp, nhận khiên đầu trận và khiêu khích kẻ địch xung quanh.",
       "color": "#64748B",
       "isOrigin": false,
       "teamWide": false,
@@ -549,7 +549,7 @@
     {
       "id": "slayer",
       "name": "Đồ Tể",
-      "description": "Hệ Đồ Tể đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng Hút máu toàn phần và gây thêm sát thương lên kẻ địch yếu máu.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -588,7 +588,7 @@
     {
       "id": "swiftstriker",
       "name": "Thần Tốc",
-      "description": "Hệ Thần Tốc đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tốc đánh tăng vọt theo số đòn tấn công liên tiếp.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -622,12 +622,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "swiftstriker"
+      "mechanicKey": "duelist"
     },
     {
       "id": "trickshot",
       "name": "Xạ Thuật",
-      "description": "Hệ Xạ Thuật đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Kỹ năng và đòn đánh nảy thêm sang kẻ địch gần đó.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
@@ -661,12 +661,12 @@
         }
       ],
       "emblemComponent": "glove",
-      "mechanicKey": "trickshot"
+      "mechanicKey": "sharpshooter"
     },
     {
       "id": "caster",
       "name": "Pháp Sư",
-      "description": "Hệ Pháp Sư đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng mạnh SMPT và cộng dồn mỗi lần tung chiêu.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -700,12 +700,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "caster"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "prodigy",
       "name": "Thần Đồng",
-      "description": "Hệ Thần Đồng đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Cả đội hồi Mana mỗi giây, Thần Đồng nhận lượng Mana dồi dào hơn.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -739,12 +739,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "prodigy"
+      "mechanicKey": "ocean"
     },
     {
       "id": "renegade",
       "name": "Nổi Loạn",
-      "description": "Hệ Nổi Loạn đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng Khuếch đại ST; Ngoại Đạo sống sót cuối cùng gây thêm mạnh sát thương.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -783,7 +783,7 @@
     {
       "id": "marksman",
       "name": "Xạ Thủ",
-      "description": "Hệ Xạ Thủ đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Tăng SMCK và bắn nhanh hơn sau mỗi đòn tấn công.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -822,7 +822,7 @@
     {
       "id": "manager",
       "name": "Quản Lý",
-      "description": "Hệ Quản Lý đặc trưng của Mùa 19: Prismatic Tour.",
+      "description": "Điều phối hồi Mana & cộng thêm Khuếch đại ST cho toàn đội.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -856,7 +856,7 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "manager"
+      "mechanicKey": "ocean"
     }
   ],
   "champions": [

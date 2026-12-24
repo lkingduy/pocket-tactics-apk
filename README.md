@@ -1,11 +1,39 @@
-# Pocket Tactics v4.3.0 (UX Nút Lớn • Sát Thương 2 Đội • AI Siêu Gắt • VFX Đại Tu)
+# Pocket Tactics v4.4.0 (4★ • Tộc/Hệ 19 Mùa Chuẩn • Vòng Đi Chợ & Linh Thú Mượt • Stack & VFX Đồ)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.3.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.3.0.apk) (phiên bản `v4.3.0`, `60.8 MiB` / `63.7 MB`).
+## Tải file APK mới nhất (v4.4.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.4.0.apk) (phiên bản `v4.4.0`, `61.3 MiB` / `64.2 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.4.0 (4★, Rà Soát 19 Mùa Tộc/Hệ, Stack/VFX Đồ & Đại Tu UX)
+- **Đổi chỗ thanh Shop chuẩn thao tác tay**: chuyển **Mua XP & Đổi Shop** sang bên **trái** (`Lv/XP + Mua XP + Đổi Shop`), đặt nút **CHIẾN!** + Vàng/Lợi tức/Khóa shop sang bên **phải**.
+- **Bảng Thông Tin Tướng nâng cấp & Cơ chế lên 4★ thật**:
+  - Hiển thị đầy đủ chỉ số, loại sát thương, CC/hiệu ứng và bảng sát thương kỹ năng chi tiết **1★ / 2★ / 3★**; hỗ trợ cơ chế ghép **3 tướng 3★ giống nhau → 4★** (bán trả đúng **27 bản sao**, hiệu ứng ánh kim cương xanh `★★★★`) và **chỉ hiện cột 4★ khi tướng thực sự đạt 4★**.
+  - Cho phép chạm vào bất kỳ tướng còn sống nào của **cả đội mình lẫn đội đối phương (và quái PvE)** ngay trong combat để xem máu/khiên/mana/stack trang bị theo thời gian thực.
+  - Gợi ý **3 trang bị chuẩn BIS** kèm công thức mảnh và đánh dấu mảnh đang có trong Kệ Đồ.
+- **Hiển thị Stack Trang Bị & Hiệu Ứng Đồ Trực Tiếp Trên Tướng**:
+  - Badge số stack nhỏ trực tiếp trên icon đồ dưới chân tướng và trong bảng chi tiết (*Quyền Năng Khổng Lồ* 0–25 kèm viền vàng + nổ `'MAX KHỔNG LỒ!'`, *Cuồng Đao Guinsoo*, *Quyền Trượng Thiên Thần*, *Thú Tượng Thạch Giáp*, *Thủy Ngân*, *Dao Điện Statikk*).
+  - Hiệu ứng/aura trên thân tướng: vòng lửa & tia lửa *Áo Choàng Lửa*, hào quang 2 ô *Nỏ Sét* / *Giáp Vai Nguyệt Thần*, gai & sóng đỏ *Giáp Gai*, bong bóng miễn khống *Thủy Ngân*, vệt tốc đánh *Cuồng Đao*, khói tàng hình *Áo Choàng Bóng Tối*, vòng bùng nổ khi kích hoạt *Huyết Kiếm / Sterak / Lời Thề / Vương Miện*.
+- **Thanh máu trên đầu tướng & Vạch chia dày chuẩn TFT**:
+  - Dời thanh máu/khiên/mana **lên hoàn toàn phía trên đầu sprite**, không còn che mất tướng; vòng choáng nằm cao hơn dãy sao.
+  - Hiển thị máu + khiên cạnh nhau theo `effectiveMax`, với **vạch chia dày chuẩn TFT** (mỗi `250 HP` vạch mảnh, mỗi `1000 HP` vạch đậm; tự động giãn `500/2000` khi máu > `12000`).
+- **Xem trước công thức khi chạm/hover mảnh đồ trong Kệ Đồ**:
+  - Hover hoặc chạm vào bất kỳ mảnh đồ nào để mở bảng **Công Thức Ghép** ngay bên cạnh, ưu tiên đưa món có thể ghép ngay lên đầu kèm viền vàng và nút **GHÉP** 1 chạm.
+- **Vòng Đi Chợ chậm chuẩn TFT & Nổi bật Linh Thú người chơi**:
+  - Làm chậm tốc độ xoay vòng (`0.28 rad/s`), kéo dài thời gian (`38s`), thêm độ trễ phản ứng của bot và hỗ trợ **khóa theo dõi ô tướng** khi chạm.
+  - Đèn rọi vàng, vòng xung đôi dưới chân và nhãn **`★ BẠN Ở ĐÂY`** nhún nhảy để nhận ra ngay Linh Thú của mình.
+- **Điều khiển Linh Thú nhặt đồ mượt, nhận mọi lần chạm**:
+  - Bỏ `onDoubleTap` gây trễ ~300ms và nuốt tap liên tiếp; ưu tiên bắt chạm `LootOrb`, hỗ trợ **kéo 1 ngón lái mượt**, vòng gợn sóng xanh (`tapRipples`) tại điểm chạm và di chuyển có gia tốc/phanh mượt.
+- **Tỷ lệ ra tướng & Bể tướng chuẩn TFT, AI công bằng hơn**:
+  - Cập nhật bể tướng `{1: 30, 2: 25, 3: 18, 4: 12, 5: 10}`, tỷ lệ Lv.8 `[18, 25, 32, 22, 3]` và lấy mẫu có trọng số theo số bản còn lại trong bể.
+  - Loại bỏ cơ chế `contestedIds` (bot cố tình ôm tướng chặn người chơi) và cân bằng lại lượt roll để người chơi dễ lên 3★ hơn ở độ khó cao.
+- **Rà soát & chuẩn hóa Tộc/Hệ trên cả 19 mùa (443 tộc/hệ, 0 mô tả chung chung)**:
+  - Tách riêng hiệu ứng theo đúng mùa cho các tộc/hệ trùng tên: *Bóng Ma S1* (nguyền 20% máu) vs *Cảnh Binh S6* (giam giữ), *Nguyên Tố S1* (triệu hồi Golem Đá Daisy) vs *Nhà Phát Minh S6*, *Yordle S1* (né tránh, bị *Hoang Dã 4* khắc chế) vs *Yordle S6* (lượt roll miễn phí) vs *Yordle S9* (4★), *Hư Không S1* (ST chuẩn) vs *Hư Không S9* (triệu hồi).
+  - Bổ sung `TraitMechanics` đầy đủ cho *Hải Tặc, Người Máy (đầy mana), Độc Hành (chỉ khi đứng riêng), Hộ Vệ (cộng giáp lân cận), Cao Quý, Đế Chế, Kiếm Khách (liên kích), Hóa Hình (biến hình + máu), Rồng S1 (giảm 75% ST phép), Hiệp Sĩ, Pha Lê, Xạ Thủ, Pháo Đài (hết sau 10s), Thần Bão, Freljord, Shurima, Long Vương, Disco/Bảo Hộ, Chiến Binh, Bình Minh/Hắc Ám/Bò Ngưu/Thép*.
+- **Nâng cấp hiệu ứng chiến đấu & hoạt ảnh**:
+  - Bổ sung **micro hit-stop** khi chí mạng lớn/hạ gục tướng chủ lực, cột sáng trời `skyPillar` cho tướng 4–5g & 3★–4★, mảnh vỡ nguyên tố khi tướng bị hạ gục và tăng giới hạn hạt vật lý lên `360`.
 
 ## Điểm mới ở bản v4.3.0 (Nút Bấm Lớn, Sát Thương 2 Đội, AI Siêu Gắt & VFX Mới)
 - **Nút Kệ Đồ & Sát Thương lớn hơn, dễ bấm + Bảng Sát Thương 2 đội**:

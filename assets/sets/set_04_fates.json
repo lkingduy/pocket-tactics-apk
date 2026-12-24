@@ -47,7 +47,7 @@
           }
         }
       ],
-      "mechanicKey": "innovator"
+      "mechanicKey": "cultist"
     },
     {
       "id": "elderwood",
@@ -186,7 +186,8 @@
             "manaPerSec": 10
           }
         }
-      ]
+      ],
+      "mechanicKey": "enlightened"
     },
     {
       "id": "divine",
@@ -224,7 +225,7 @@
           }
         }
       ],
-      "mechanicKey": "void",
+      "mechanicKey": "divine",
       "emblemComponent": "cloak"
     },
     {
@@ -260,7 +261,8 @@
           }
         }
       ],
-      "emblemComponent": "rod"
+      "emblemComponent": "rod",
+      "mechanicKey": "dusk"
     },
     {
       "id": "fortune",
@@ -286,7 +288,8 @@
             "hp": 280
           }
         }
-      ]
+      ],
+      "mechanicKey": "econ_fortune"
     },
     {
       "id": "moonlight",
@@ -305,7 +308,8 @@
             "ad": 18
           }
         }
-      ]
+      ],
+      "mechanicKey": "moonlight"
     },
     {
       "id": "ninja",
@@ -333,7 +337,8 @@
             "ap": 95
           }
         }
-      ]
+      ],
+      "mechanicKey": "ninja"
     },
     {
       "id": "exile",
@@ -360,7 +365,8 @@
             "lifesteal": 0.45
           }
         }
-      ]
+      ],
+      "mechanicKey": "exile_lone"
     },
     {
       "id": "emperor",
@@ -378,7 +384,8 @@
             "shield": 100
           }
         }
-      ]
+      ],
+      "mechanicKey": "emperor"
     },
     {
       "id": "tormented",
@@ -397,7 +404,8 @@
             "damageAmp": 0.15
           }
         }
-      ]
+      ],
+      "mechanicKey": "tormented"
     },
     {
       "id": "boss",
@@ -416,7 +424,8 @@
             "lifesteal": 0.2
           }
         }
-      ]
+      ],
+      "mechanicKey": "boss"
     },
     {
       "id": "vanguard",
@@ -451,7 +460,8 @@
           }
         }
       ],
-      "emblemComponent": "sword"
+      "emblemComponent": "sword",
+      "mechanicKey": "vanguard"
     },
     {
       "id": "mage",
@@ -629,7 +639,8 @@
             "mr": 175
           }
         }
-      ]
+      ],
+      "mechanicKey": "mystic"
     },
     {
       "id": "keeper",
@@ -663,7 +674,8 @@
             "shield": 500
           }
         }
-      ]
+      ],
+      "mechanicKey": "keeper"
     },
     {
       "id": "brawler",
@@ -697,7 +709,8 @@
             "hp": 1200
           }
         }
-      ]
+      ],
+      "mechanicKey": "brawler"
     },
     {
       "id": "duelist",
@@ -732,7 +745,8 @@
           }
         }
       ],
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicKey": "duelist"
     },
     {
       "id": "hunter",
@@ -793,7 +807,8 @@
             "ap": 45
           }
         }
-      ]
+      ],
+      "mechanicKey": "dazzler"
     },
     {
       "id": "shade",

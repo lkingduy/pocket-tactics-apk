@@ -45,6 +45,8 @@ class TacticianEntity {
   double recoilY;
   double walkCycle;
   double stateTimer;
+  double vx;
+  double vy;
   int displayHp;
   int maxHp;
 
@@ -62,6 +64,8 @@ class TacticianEntity {
     this.recoilY = 0,
     this.walkCycle = 0,
     this.stateTimer = 0,
+    this.vx = 0,
+    this.vy = 0,
     this.displayHp = 100,
     this.maxHp = 100,
   })  : targetX = x,
@@ -77,6 +81,24 @@ class TacticianEntity {
       animState = TacticianAnimState.walk;
     }
   }
+}
+
+class TacticianTapRipple {
+  final double x;
+  final double y;
+  final Color color;
+  double age = 0;
+  final double duration;
+
+  TacticianTapRipple({
+    required this.x,
+    required this.y,
+    this.color = const Color(0xFF4ADE80),
+    this.duration = 0.45,
+  });
+
+  double get t => (age / duration).clamp(0.0, 1.0);
+  bool get done => age >= duration;
 }
 
 class TacticianDamageBolt {

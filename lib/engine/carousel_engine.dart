@@ -6,9 +6,11 @@ import '../models/set_definition.dart';
 
 class CarouselEngine {
   static const double ringRadius = 0.24;
-  static const double outerBarrierRadius = 0.42;
-  static const double rotationSpeed = 0.56; // rad/s
-  static const double moveSpeed = 0.36; // normalized units / s
+  static const double outerBarrierRadius = 0.37;
+  static const double rotationSpeed = 0.28; // rad/s (authentic slow TFT spin)
+  static const double humanMoveSpeed = 0.25; // normalized units / s
+  static const double botMoveSpeed = 0.19; // slightly slower so player can outplay
+  static const double moveSpeed = humanMoveSpeed;
   static const double pickupRadius = 0.068;
 
   final CarouselState state;
@@ -85,14 +87,20 @@ class CarouselEngine {
         return a.isHuman ? -1 : 1;
       });
 
+    // Place human at clearly visible bottom position (math.pi * 0.55), bots around rest
+    const humanAngle = math.pi * 0.55;
     final actors = <CarouselActor>[];
+    final humanIdx = alive.indexWhere((p) => p.isHuman);
     for (int i = 0; i < alive.length; i++) {
       final p = alive[i];
-      final homeAngle = i * (2 * math.pi / alive.length) - math.pi / 2;
+      final angleStep = 2 * math.pi / alive.length;
+      final offsetSteps = humanIdx >= 0 ? (i - humanIdx) : i;
+      final homeAngle = humanAngle + offsetSteps * angleStep;
       final hx = 0.5 + math.cos(homeAngle) * outerBarrierRadius;
-      final hy = 0.5 + math.sin(homeAngle) * outerBarrierRadius * 0.90;
-      // Stage 1-1: all 8 release together! Stage 2-4+: pairs every 2.8s lowest HP first.
-      final releaseAt = stage == 1 ? 1.0 : 1.0 + (i ~/ 2) * 2.8;
+      final hy = 0.5 + math.sin(homeAngle) * outerBarrierRadius * 0.88;
+      // Stage 1-1: all 8 release at 4.0s. Stage 2+: pairs lowest HP first every 4.5s.
+      final releaseAt = stage == 1 ? 4.0 : 3.5 + (i ~/ 2) * 4.5;
+      final botDelay = p.isHuman ? 0.0 : (0.45 + rng.nextDouble() * 0.65);
       actors.add(CarouselActor(
         playerId: p.id,
         name: p.name,
@@ -102,8 +110,10 @@ class CarouselEngine {
         isHuman: p.isHuman,
         homeAngle: homeAngle,
         releaseAt: releaseAt,
+        botReactionDelay: botDelay,
         x: hx,
         y: hy,
+        facingRight: math.cos(homeAngle) <= 0,
       ));
     }
 
@@ -120,9 +130,36 @@ class CarouselEngine {
     );
   }
 
-  void setHumanTarget(double nx, double ny) {
+  void setHumanTarget(double nx, double ny, {bool allowSlotTrack = false}) {
     final h = state.humanActor;
-    if (h == null || h.hasPicked || !h.released) return;
+    if (h == null || h.hasPicked) return;
+    if (allowSlotTrack) {
+      CarouselSlot? nearestSlot;
+      double bestDist = 0.075;
+      for (final slot in state.slots) {
+        if (slot.isTaken) continue;
+        final (sx, sy) = slot.positionAt(state.rotationAngle, radius: ringRadius);
+        final d = math.sqrt((sx - nx) * (sx - nx) + (sy - ny) * (sy - ny));
+        if (d < bestDist) {
+          bestDist = d;
+          nearestSlot = slot;
+        }
+      }
+      if (nearestSlot != null) {
+        state.humanTrackedSlotIndex = nearestSlot.index;
+        if (h.released) {
+          final (sx, sy) = nearestSlot.positionAt(state.rotationAngle, radius: ringRadius);
+          h.targetX = sx.clamp(0.10, 0.90);
+          h.targetY = sy.clamp(0.10, 0.90);
+          if ((h.targetX - h.x).abs() > 0.004) {
+            h.facingRight = h.targetX >= h.x;
+          }
+        }
+        return;
+      }
+    }
+    state.humanTrackedSlotIndex = null;
+    if (!h.released) return;
     h.targetX = nx.clamp(0.10, 0.90);
     h.targetY = ny.clamp(0.10, 0.90);
     if ((h.targetX - h.x).abs() > 0.004) {
@@ -133,17 +170,24 @@ class CarouselEngine {
   void steerHumanByVector(double dx, double dy, double dt) {
     final h = state.humanActor;
     if (h == null || h.hasPicked || !h.released) return;
-    setHumanTarget(h.x + dx * 0.14, h.y + dy * 0.14);
+    state.humanTrackedSlotIndex = null;
+    setHumanTarget(h.x + dx * 0.14, h.y + dy * 0.14, allowSlotTrack: false);
   }
 
-  /// Direct click-to-pick fallback on a slot (if human is released).
+  /// Direct click-to-pick/track on a slot.
   void targetSlotForHuman(int slotIndex) {
     final h = state.humanActor;
-    if (h == null || h.hasPicked || !h.released) return;
+    if (h == null || h.hasPicked) return;
     final slot = state.slots.where((s) => s.index == slotIndex && !s.isTaken).firstOrNull;
     if (slot == null) return;
+    state.humanTrackedSlotIndex = slot.index;
+    if (!h.released) return;
     final (sx, sy) = slot.positionAt(state.rotationAngle, radius: ringRadius);
-    setHumanTarget(sx, sy);
+    h.targetX = sx.clamp(0.10, 0.90);
+    h.targetY = sy.clamp(0.10, 0.90);
+    if ((h.targetX - h.x).abs() > 0.004) {
+      h.facingRight = h.targetX >= h.x;
+    }
   }
 
   void tick(double dt) {
@@ -157,7 +201,23 @@ class CarouselEngine {
       }
       if (!a.released || a.hasPicked) continue;
 
-      if (!a.isHuman) {
+      if (a.isHuman) {
+        if (state.humanTrackedSlotIndex != null) {
+          final tracked = state.slots
+              .where((s) => s.index == state.humanTrackedSlotIndex && !s.isTaken)
+              .firstOrNull;
+          if (tracked != null) {
+            final (sx, sy) = tracked.positionAt(state.rotationAngle, radius: ringRadius);
+            a.targetX = sx.clamp(0.10, 0.90);
+            a.targetY = sy.clamp(0.10, 0.90);
+          } else {
+            state.humanTrackedSlotIndex = null;
+          }
+        }
+      } else {
+        if (state.elapsed < a.releaseAt + a.botReactionDelay) {
+          continue;
+        }
         final targetSlot = _pickBestBotSlot(a);
         if (targetSlot != null) {
           final (sx, sy) = targetSlot.positionAt(state.rotationAngle, radius: ringRadius);
@@ -170,11 +230,12 @@ class CarouselEngine {
       final dy = a.targetY - a.y;
       final dist = math.sqrt(dx * dx + dy * dy);
       if (dist > 0.004) {
-        final step = math.min(dist, moveSpeed * dt);
+        final spd = a.isHuman ? humanMoveSpeed : botMoveSpeed;
+        final step = math.min(dist, spd * dt);
         a.x += (dx / dist) * step;
         a.y += (dy / dist) * step;
         a.facingRight = dx >= 0;
-        a.walkCycle += dt * 10.0;
+        a.walkCycle += dt * (a.isHuman ? 9.5 : 8.0);
       }
 
       // Check collision with any untaken rotating slot
@@ -184,6 +245,7 @@ class CarouselEngine {
         final d = math.sqrt((sx - a.x) * (sx - a.x) + (sy - a.y) * (sy - a.y));
         if (d <= pickupRadius) {
           _assignPick(a, slot);
+          if (a.isHuman) state.humanTrackedSlotIndex = null;
           break;
         }
       }
@@ -196,7 +258,7 @@ class CarouselEngine {
       forceFinish();
     } else if (humanPicked) {
       state.postHumanTimer += dt;
-      if (state.postHumanTimer >= 1.2) {
+      if (state.postHumanTimer >= 1.8) {
         forceFinish();
       }
     }

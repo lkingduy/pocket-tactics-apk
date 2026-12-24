@@ -1,0 +1,664 @@
+import 'dart:math';
+import 'package:flutter/painting.dart';
+import '../data/items_data.dart';
+import '../models/combat_state.dart';
+import '../models/player_state.dart';
+import '../models/set_definition.dart';
+import 'hex_grid.dart';
+import 'synergy_calculator.dart';
+
+/// Centralized, season-aware handler for trait mechanics across all 19 TFT sets.
+/// Splits same-name traits across seasons (e.g. S1 Phantom vs S6 Enforcer,
+/// S1 Elementalist Golem vs S6 Innovator, S1 Yordle Dodge vs S6 Yordle Free Reroll
+/// vs S9 Yordle 4-Star, S1 Void True Damage vs S9/S16 Void Summon).
+class TraitMechanics {
+  /// Applies per-unit spawn stats driven by active team mechanics.
+  static void applySpawnStats(
+    CombatUnit u,
+    Map<String, int> teamMechs, {
+    required bool isTeamWideWild4,
+  }) {
+    bool has(String tid) => u.traits.contains(tid);
+    int mech(String key) => teamMechs[key] ?? 0;
+
+    // Robot: start combat with full Mana!
+    if (mech('robot_fullmana') > 0 && has('robot')) {
+      u.mana = u.maxMana;
+    }
+
+    // Yordle (S1 dodge) & Cloud (S2 dodge)
+    final yDodge = mech('yordle_dodge');
+    if (yDodge > 0 && (has('yordle') || has('sprykin'))) {
+      u.dodgeChance = max(u.dodgeChance, yDodge >= 2 ? 0.60 : 0.30);
+    }
+    final cDodge = mech('cloud_dodge');
+    if (cDodge > 0) {
+      u.dodgeChance = max(u.dodgeChance, (0.15 * cDodge).clamp(0.15, 0.45));
+    }
+
+    // Wild 4: whole team's basic attacks cannot be dodged!
+    if (isTeamWideWild4) {
+      u.wildUndodgeable = true;
+    }
+
+    // Dragon (S1): 75% magic damage reduction!
+    if (mech('s1_dragon') > 0 && has('dragon')) {
+      u.magicDamageReduction = max(u.magicDamageReduction, 0.75);
+    }
+
+    // Knight (S1/S5): flat block from all attacks for the whole team
+    final kTier = mech('knight');
+    if (kTier > 0) {
+      u.flatDamageBlock = max(
+        u.flatDamageBlock,
+        kTier >= 3 ? 60.0 : (kTier == 2 ? 35.0 : 15.0),
+      );
+    }
+
+    // Crystal (S2): cap maximum damage taken per hit
+    final crTier = mech('crystal_cap');
+    if (crTier > 0 && has('crystal')) {
+      u.maxHitDamageCap = crTier >= 2 ? 60.0 : 100.0;
+    }
+
+    // Sniper / Deadeye / Longshot / Swiftshot: bonus damage per hex distance
+    final snTier = mech('sniper');
+    if (snTier > 0 &&
+        (has('sniper') ||
+            has('deadeye') ||
+            has('longshot') ||
+            has('swiftshot') ||
+            has('recon'))) {
+      u.sniperBonusPerHex = 0.08 * snTier;
+    }
+
+    // Blademaster / Multistriker extra strike chance
+    final bmTier = mech('blademaster_extra');
+    if (bmTier > 0 && (has('blademaster') || has('multistriker'))) {
+      u.extraStrikeChance = bmTier >= 3 ? 0.65 : (bmTier == 2 ? 0.45 : 0.30);
+    }
+
+    // Void (S1/S3) & Void Born true damage
+    final vtTier = mech('void_truedmg');
+    if (vtTier > 0 && (has('void') || has('void_born'))) {
+      u.trueDamageRatio = max(u.trueDamageRatio, vtTier >= 2 ? 0.45 : 0.25);
+    }
+
+    // Bastion (double AR/MR for first 10s)
+    final basTier = mech('bastion');
+    if (basTier > 0 && (has('bastion') || has('celestial_guard') || has('rock'))) {
+      u.bastionActive = true;
+      u.bastionBonusArmor = 25.0 * basTier;
+      u.bastionBonusMr = 25.0 * basTier;
+      u.armor += u.bastionBonusArmor;
+      u.mr += u.bastionBonusMr;
+    }
+
+    // Executioner / Reaper / Vanquisher / Ambusher: spell crit
+    if (mech('executioner') > 0 &&
+        (has('executioner') ||
+            has('reaper') ||
+            has('vanquisher') ||
+            has('ambusher') ||
+            has('fateweaver') ||
+            has('supreme_cells'))) {
+      u.hasSpellCrit = true;
+    }
+
+    // Astro / Family: reduced maxMana
+    if (mech('astro') > 0 && has('astro')) {
+      u.maxMana = max(20.0, u.maxMana - 25.0);
+    }
+    if (mech('family') > 0 && has('family')) {
+      u.maxMana = max(20.0, u.maxMana * 0.78);
+    }
+
+    // Form Swapper / Strategist / Sage positional bonuses (front vs back)
+    final isFront = u.team == 0 ? u.row <= 5 : u.row >= 2;
+    if (mech('form_swapper') > 0 && (has('form_swapper') || has('transformer'))) {
+      if (isFront) {
+        u.armor += 35;
+        u.mr += 35;
+        u.damageReduction = (u.damageReduction + 0.15).clamp(0.0, 0.65);
+      } else {
+        u.damageAmp += 0.24;
+      }
+    }
+    if (mech('strategist') > 0 && has('strategist')) {
+      if (isFront) {
+        u.shield += 260;
+      } else {
+        u.ap += 35;
+      }
+    }
+    if (mech('sage') > 0 && has('sage')) {
+      if (isFront) {
+        u.lifesteal = (u.lifesteal + 0.20).clamp(0.0, 0.80);
+      } else {
+        u.ap += 30;
+      }
+    }
+
+    // Cybernetic (bonus HP & AD when holding an item)
+    final cybTier = mech('cybernetic');
+    if (cybTier > 0 && has('cybernetic') && u.itemIds.isNotEmpty) {
+      u.maxHp += 260.0 * cybTier;
+      u.hp = u.maxHp;
+      u.ad += 24.0 * cybTier;
+    }
+
+    // Threat: inherently stronger stats
+    if (mech('threat') > 0 && has('threat')) {
+      u.maxHp += 150;
+      u.hp = u.maxHp;
+      u.ad += 15;
+      u.ap += 15;
+    }
+
+    // Shadow (S2) opening surge
+    if (mech('shadow') > 0 && has('shadow')) {
+      u.damageAmp += 0.30;
+    }
+
+    // S12 Dragon burn & wound
+    if (mech('s12_dragon') > 0 && has('dragon')) {
+      u.hasBurn = true;
+    }
+
+    // Vanguard opening shield
+    final vanTier = mech('vanguard');
+    if (vanTier > 0 && has('vanguard')) {
+      u.shield += u.maxHp * (0.16 + 0.08 * vanTier);
+    }
+
+    // Bodyguard shield + armor
+    final bgTier = mech('bodyguard');
+    if (bgTier > 0 && has('bodyguard')) {
+      u.shield += 180.0 * bgTier;
+    }
+  }
+
+  /// Applies board-positional, team-targeting, and summon trait effects at combat start.
+  static void applyBoardStart({
+    required List<CombatUnit> units,
+    required Map<int, Map<String, int>> teamMechanics,
+    required int stage,
+    required Random rng,
+    required void Function({
+      required int team,
+      required String name,
+      required String spriteKey,
+      required int row,
+      required int col,
+      required double hp,
+      required double ad,
+      required int range,
+      required Color color,
+    }) spawnSummon,
+    required void Function(CombatUnit target, CcType cc, double dur) applyCc,
+    required List<VisualEffect> effects,
+    required List<FloatingText> floatingTexts,
+  }) {
+    for (final team in [0, 1]) {
+      final mechs = teamMechanics[team] ?? const {};
+      final allies = units.where((u) => u.alive && u.team == team && !u.isSummon).toList();
+      final enemies = units.where((u) => u.alive && u.team != team && !u.isSummon).toList();
+      if (allies.isEmpty) continue;
+
+      // 1. Exile (S1/S4): shield ONLY when starting combat with NO adjacent allies!
+      if ((mechs['exile_lone'] ?? 0) > 0) {
+        for (final u in allies.where((x) => x.traits.contains('exile'))) {
+          final hasAdjacentAlly = allies.any(
+            (a) => a.uid != u.uid && HexGrid.hexDistance(u.row, u.col, a.row, a.col) == 1,
+          );
+          if (!hasAdjacentAlly) {
+            u.shield += 450.0;
+            effects.add(VisualEffect(
+              type: VfxType.hexShield,
+              row: u.visualRow,
+              col: u.visualCol,
+              radiusHex: 0.9,
+              color: const Color(0xFFFDE047),
+              duration: 0.55,
+            ));
+            floatingTexts.add(FloatingText(
+              text: 'ĐỘC HÀNH +450',
+              row: u.visualRow,
+              col: u.visualCol,
+              color: const Color(0xFFFDE047),
+            ));
+          }
+        }
+      }
+
+      // 2. Guardian (S1): grant +45 Armor to ALL adjacent allies (STACKS per Guardian!)
+      if ((mechs['s1_guardian'] ?? 0) > 0) {
+        final guardians = allies.where((x) => x.traits.contains('guardian')).toList();
+        for (final g in guardians) {
+          for (final a in allies) {
+            if (a.uid != g.uid && HexGrid.hexDistance(g.row, g.col, a.row, a.col) == 1) {
+              a.armor += 45.0;
+              effects.add(VisualEffect(
+                type: VfxType.shield,
+                row: a.visualRow,
+                col: a.visualCol,
+                radiusHex: 0.65,
+                color: const Color(0xFFFACC15),
+                duration: 0.45,
+              ));
+            }
+          }
+        }
+      }
+
+      // 3. Keeper (S4): shield adjacent allies
+      final keepTier = mechs['keeper'] ?? 0;
+      if (keepTier > 0) {
+        for (final k in allies.where((x) => x.traits.contains('keeper'))) {
+          final sh = 140.0 * keepTier;
+          for (final a in allies) {
+            if (HexGrid.hexDistance(k.row, k.col, a.row, a.col) <= 1) {
+              a.shield += sh;
+            }
+          }
+        }
+      }
+
+      // 4. Rebel (S3/S13): shield & damage amp per adjacent Rebel
+      final rebTier = mechs['rebel'] ?? 0;
+      if (rebTier > 0) {
+        final rebels = allies.where((x) => x.traits.contains('rebel')).toList();
+        for (final r in rebels) {
+          final adj = rebels
+              .where((o) => o.uid != r.uid && HexGrid.hexDistance(r.row, r.col, o.row, o.col) <= 1)
+              .length;
+          if (adj > 0) {
+            r.shield += adj * 110.0 * rebTier;
+            r.damageAmp += adj * 0.08 * rebTier;
+          }
+        }
+      }
+
+      // 5. Noble (S1): tier 1 buffs 1 random ally, tier 2+ buffs ALL allies (+AR/MR + on-hit heal!)
+      final nobleTier = mechs['s1_noble'] ?? 0;
+      if (nobleTier > 0) {
+        final targets = nobleTier >= 2
+            ? allies
+            : [allies[rng.nextInt(allies.length)]];
+        final bonusRes = nobleTier >= 2 ? 60.0 : 25.0;
+        for (final t in targets) {
+          t.armor += bonusRes;
+          t.mr += bonusRes;
+          t.nobleBuffed = true;
+          effects.add(VisualEffect(
+            type: VfxType.runeCircle,
+            row: t.visualRow,
+            col: t.visualCol,
+            radiusHex: 0.72,
+            color: const Color(0xFFFDE047),
+            duration: 0.55,
+          ));
+        }
+      }
+
+      // 6. Imperial (S1): tier 1 empowers 1 random Imperial (+100% dmg!), tier 2+ ALL Imperials!
+      final impTier = mechs['s1_imperial'] ?? 0;
+      if (impTier > 0) {
+        final imps = allies.where((x) => x.traits.contains('imperial')).toList();
+        if (imps.isNotEmpty) {
+          final chosen = impTier >= 2 ? imps : [imps[rng.nextInt(imps.length)]];
+          for (final c in chosen) {
+            c.imperialEmpowered = true;
+            c.damageAmp += 1.00;
+            floatingTexts.add(FloatingText(
+              text: 'ĐẾ CHẾ +100%!',
+              row: c.visualRow,
+              col: c.visualCol,
+              color: const Color(0xFFEF4444),
+            ));
+          }
+        }
+      }
+
+      // 7. Phantom (S1): curse 1 random enemy down to 20% max HP!
+      if ((mechs['s1_phantom'] ?? 0) > 0 && enemies.isNotEmpty) {
+        final target = enemies[rng.nextInt(enemies.length)];
+        target.hp = max(1.0, min(target.hp, target.maxHp * 0.20));
+        effects.add(VisualEffect(
+          type: VfxType.executeMark,
+          row: target.visualRow,
+          col: target.visualCol,
+          radiusHex: 1.0,
+          color: const Color(0xFFA855F7),
+          secondaryColor: const Color(0xFFE9D5FF),
+          duration: 0.65,
+        ));
+        floatingTexts.add(FloatingText(
+          text: 'NGUYỀN RỦ!',
+          row: target.visualRow,
+          col: target.visualCol,
+          color: const Color(0xFFC084FC),
+          isBig: true,
+        ));
+      }
+
+      // 8. Hextech (S1): opening EMP chill wave on nearest enemy
+      if ((mechs['s1_hextech'] ?? 0) > 0 && enemies.isNotEmpty) {
+        final target = enemies[rng.nextInt(enemies.length)];
+        applyCc(target, CcType.chill, 3.0);
+        effects.add(VisualEffect(
+          type: VfxType.ring,
+          row: target.visualRow,
+          col: target.visualCol,
+          radiusHex: 1.3,
+          color: const Color(0xFF38BDF8),
+          duration: 0.45,
+        ));
+      }
+
+      // 9. Scrap (S13): shield per equipped item
+      final scrapTier = mechs['scrap'] ?? 0;
+      if (scrapTier > 0) {
+        final totalItems = allies.fold<int>(0, (s, u) => s + u.itemIds.length);
+        for (final a in allies.where((x) => x.traits.contains('scrap'))) {
+          a.shield += max(120.0, totalItems * 35.0 * scrapTier);
+        }
+      }
+
+      // 10. Moonlight (S4) / Yordle 4★ (S9): star up lowest unit in combat!
+      if ((mechs['moonlight'] ?? 0) > 0) {
+        final mUnits = allies.where((x) => x.traits.contains('moonlight') || x.traits.contains('moonlit')).toList()
+          ..sort((a, b) => a.starLevel.compareTo(b.starLevel));
+        if (mUnits.isNotEmpty && mUnits.first.starLevel < 4) {
+          _empowerStarInCombat(mUnits.first, floatingTexts, 'NGUYỆT TỘC ★+1');
+        }
+      }
+      final y4Tier = mechs['yordle_4star'] ?? 0;
+      if (y4Tier > 0) {
+        final y3 = allies.where((x) => x.traits.contains('yordle') && x.starLevel == 3).toList();
+        if (y3.isNotEmpty) {
+          _empowerStarInCombat(y3.first, floatingTexts, 'YORDLE 4★!');
+        }
+      }
+
+      // 11. Verdant (S5): CC immunity shield
+      if ((mechs['verdant'] ?? 0) > 0) {
+        for (final a in allies) {
+          a.ccImmuneTimer = max(a.ccImmuneTimer, 4.0);
+        }
+      }
+
+      // 12. Summon traits — authentic entity per season!
+      final frontRow = team == 0 ? 4 : 3;
+      if ((mechs['s1_elementalist'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Golem Đá Daisy',
+          spriteKey: 'golem',
+          row: frontRow,
+          col: 3,
+          hp: 2000.0 + stage * 220,
+          ad: 85.0 + stage * 12,
+          range: 1,
+          color: const Color(0xFF94A3B8),
+        );
+      }
+
+      final voidSumTier = mechs['void_summon'] ?? 0;
+      if (voidSumTier > 0) {
+        final (vName, vKey, vHp, vAd) = voidSumTier >= 3
+            ? ('Baron Nashor', 'elder_dragon', 3200.0 + stage * 280, 140.0 + stage * 18)
+            : voidSumTier >= 2
+                ? ('Sứ Giả Khe Nứt', 'krug', 1750.0 + stage * 180, 88.0 + stage * 12)
+                : ('Cua Hư Không', 'minion_melee', 850.0 + stage * 110, 52.0 + stage * 8);
+        spawnSummon(
+          team: team,
+          name: vName,
+          spriteKey: vKey,
+          row: frontRow,
+          col: 2,
+          hp: vHp,
+          ad: vAd,
+          range: 1,
+          color: const Color(0xFFA855F7),
+        );
+      }
+
+      final cultTier = mechs['cultist'] ?? 0;
+      if (cultTier > 0) {
+        spawnSummon(
+          team: team,
+          name: cultTier >= 3 ? 'Galio Chúa Quỷ' : 'Galio',
+          spriteKey: 'golem',
+          row: frontRow,
+          col: 4,
+          hp: 1000.0 * cultTier + stage * 150,
+          ad: 65.0 * cultTier + stage * 10,
+          range: 1,
+          color: const Color(0xFFEF4444),
+        );
+      }
+
+      final abomTier = mechs['abomination'] ?? 0;
+      if (abomTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Thây Ma',
+          spriteKey: 'krug',
+          row: frontRow,
+          col: 4,
+          hp: 1050.0 * abomTier + stage * 140,
+          ad: 70.0 * abomTier + stage * 10,
+          range: 1,
+          color: const Color(0xFF10B981),
+        );
+      }
+
+      final roseTier = mechs['black_rose'] ?? 0;
+      if (roseTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Sion Xiềng Xích',
+          spriteKey: 'golem',
+          row: frontRow,
+          col: 3,
+          hp: 1200.0 * roseTier + stage * 160,
+          ad: 72.0 * roseTier + stage * 10,
+          range: 1,
+          color: const Color(0xFF9333EA),
+        );
+      }
+
+      final mechTier = mechs['mecha_prime'] ?? 0;
+      if (mechTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Đại Chiến Giáp',
+          spriteKey: 'mech_bear',
+          row: frontRow,
+          col: 3,
+          hp: 1400.0 * mechTier + stage * 180,
+          ad: 78.0 * mechTier + stage * 12,
+          range: 1,
+          color: const Color(0xFFF59E0B),
+        );
+      }
+
+      final eldTier = mechs['eldritch'] ?? 0;
+      if (eldTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Thần Cổ Đại',
+          spriteKey: 'mech_dragon',
+          row: frontRow,
+          col: 3,
+          hp: 1150.0 * eldTier + stage * 160,
+          ad: 68.0 * eldTier + stage * 10,
+          range: 1,
+          color: const Color(0xFF6366F1),
+        );
+      }
+
+      final countryTier = mechs['country'] ?? 0;
+      if (countryTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Chiến Mã Ác Quỷ',
+          spriteKey: 'wolf',
+          row: frontRow,
+          col: 4,
+          hp: 950.0 * countryTier + stage * 130,
+          ad: 64.0 * countryTier + stage * 10,
+          range: 1,
+          color: const Color(0xFFF97316),
+        );
+      }
+
+      final nitroTier = mechs['nitro'] ?? 0;
+      if (nitroTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Robot T-Hex',
+          spriteKey: 'mech_dragon',
+          row: frontRow,
+          col: 2,
+          hp: 1000.0 * nitroTier + stage * 140,
+          ad: 62.0 * nitroTier + stage * 10,
+          range: 2,
+          color: const Color(0xFF06B6D4),
+        );
+      }
+
+      final storyTier = mechs['storyweaver'] ?? 0;
+      if (storyTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Anh Hùng Kayle',
+          spriteKey: 'turret',
+          row: team == 0 ? 6 : 1,
+          col: 3,
+          hp: 750.0 * storyTier + stage * 110,
+          ad: 58.0 * storyTier + stage * 9,
+          range: 3,
+          color: const Color(0xFFFACC15),
+        );
+      }
+
+      final trTier = mechs['trainer'] ?? 0;
+      if (trTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Nomsy',
+          spriteKey: 'mech_dragon',
+          row: team == 0 ? 5 : 2,
+          col: 3,
+          hp: 780.0 * trTier + stage * 110,
+          ad: 55.0 * trTier + stage * 9,
+          range: 3,
+          color: const Color(0xFFFB923C),
+        );
+      }
+    }
+  }
+
+  static void _empowerStarInCombat(
+    CombatUnit u,
+    List<FloatingText> floatingTexts,
+    String label,
+  ) {
+    u.maxHp *= 1.45;
+    u.hp = u.maxHp;
+    u.ad *= 1.40;
+    u.ap += 35;
+    u.modelScale = max(u.modelScale, 1.24);
+    floatingTexts.add(FloatingText(
+      text: label,
+      row: u.visualRow,
+      col: u.visualCol,
+      color: const Color(0xFF38BDF8),
+      isBig: true,
+    ));
+  }
+
+  /// Processes economic/reward traits after each PvP round for a player.
+  static void applyPostPvPRoundEcon({
+    required PlayerState player,
+    required SynergyResult syn,
+    required bool wonRound,
+    required int stage,
+    required Random rng,
+    required void Function(String msg) onToast,
+  }) {
+    final m = syn.activeMechanics;
+
+    // Pirate (S1): +1 to +4 bonus gold after every PvP round!
+    if ((m['econ_pirate'] ?? 0) > 0) {
+      final gold = 1 + rng.nextInt(4);
+      player.gold += gold;
+      if (player.isHuman) {
+        onToast('HẢI TẶC! +${gold}g rương vàng!');
+      }
+    }
+
+    // Space Pirate (S3): gold + chance of component on win
+    final spTier = m['econ_space_pirate'] ?? 0;
+    if (spTier > 0) {
+      final gold = (wonRound ? 2 : 1) + rng.nextInt(3);
+      player.gold += gold;
+      if (wonRound && spTier >= 2 && rng.nextDouble() < 0.35) {
+        final cid = ItemsData.standardComponentIds[
+            rng.nextInt(ItemsData.standardComponentIds.length)];
+        player.itemBag.add(cid);
+        if (player.isHuman) {
+          onToast('KHÔNG TẶC! +${gold}g & ${ItemsData.byId(cid)?.shortName ?? cid}!');
+        }
+      } else if (player.isHuman) {
+        onToast('KHÔNG TẶC! +${gold}g');
+      }
+    }
+
+    // Yordle (S6): +1 free shop reroll every round!
+    if ((m['yordle_free_unit'] ?? 0) > 0) {
+      player.freeRerolls += 1;
+      if (player.isHuman) {
+        onToast('YORDLE! +1 lượt Đổi Shop miễn phí!');
+      }
+    }
+
+    // Punk (S10): +1 free reroll every round
+    if ((m['punk'] ?? 0) > 0) {
+      player.freeRerolls += 1;
+    }
+
+    // Cashout / economy traits (Fortune, Mercenary, Underground, Piltover, Chem-Baron, etc.)
+    for (final key in const [
+      'econ_fortune',
+      'econ_mercenary',
+      'econ_underground',
+      'econ_piltover',
+      'econ_chem_baron',
+      'econ_cypher',
+      'econ_crystal_gambit',
+      'econ_bilgewater',
+      'econ_sugarcraft',
+      'econ_shimmerscale',
+      'econ_conqueror',
+      'econ_golden_ox',
+      'econ_draconic',
+    ]) {
+      final tier = m[key] ?? 0;
+      if (tier <= 0) continue;
+      final reward = wonRound ? (2 + tier * 2) : (1 + tier);
+      player.gold += reward;
+      if (wonRound && stage >= 3 && rng.nextDouble() < 0.25 * tier) {
+        final cid = ItemsData.standardComponentIds[
+            rng.nextInt(ItemsData.standardComponentIds.length)];
+        player.itemBag.add(cid);
+      }
+      if (player.isHuman) {
+        onToast('KHO BÁU TỘC/HỆ! +${reward}g');
+      }
+      break;
+    }
+  }
+}

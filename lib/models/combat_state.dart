@@ -86,9 +86,21 @@ class CombatUnit {
   // Item stack counters & timers
   int guinsooStacks;
   int titanStacks;
+  int archangelStacks;
+  int gargoyleTargetCount;
+  int qssStacks;
+  int statikkCounter;
   double archangelTimer;
   int attackCount;
   double sunfireTimer;
+  double sunfireArcTimer;
+  double? sunfireTargetRow;
+  double? sunfireTargetCol;
+  double bramblePulseAnim;
+  double btTriggerAnim;
+  double sterakTriggerAnim;
+  double vowTriggerAnim;
+  double crownguardTriggerAnim;
   double redemptionTimer;
   double dclawTimer;
   double brambleCd;
@@ -124,9 +136,28 @@ class CombatUnit {
   double ccImmuneTimer;
   double spinTimer;
   double spinTickAcc;
+  double invulnTimer;
 
   // Trait combat fields
   int castCount;
+  int wildStacks;
+  bool wildUndodgeable;
+  int duelistStacks;
+  bool shapeshifterTransformed;
+  bool nobleBuffed;
+  bool imperialEmpowered;
+  bool thresholdTriggered;
+  bool rogueDashed;
+  bool reviverUsed;
+  double dodgeChance;
+  double magicDamageReduction;
+  double flatDamageBlock;
+  double maxHitDamageCap;
+  double sniperBonusPerHex;
+  double extraStrikeChance;
+  bool bastionActive;
+  double bastionBonusArmor;
+  double bastionBonusMr;
   double elderwoodTimer;
   int elderwoodStacks;
   bool chemtechTriggered;
@@ -256,9 +287,21 @@ class CombatUnit {
     this.hasGuardbreaker = false,
     this.guinsooStacks = 0,
     this.titanStacks = 0,
+    this.archangelStacks = 0,
+    this.gargoyleTargetCount = 0,
+    this.qssStacks = 0,
+    this.statikkCounter = 0,
     this.archangelTimer = 0,
     this.attackCount = 0,
     this.sunfireTimer = 0.8,
+    this.sunfireArcTimer = 0,
+    this.sunfireTargetRow,
+    this.sunfireTargetCol,
+    this.bramblePulseAnim = 0,
+    this.btTriggerAnim = 0,
+    this.sterakTriggerAnim = 0,
+    this.vowTriggerAnim = 0,
+    this.crownguardTriggerAnim = 0,
     this.redemptionTimer = 2.5,
     this.dclawTimer = 2.0,
     this.brambleCd = 0,
@@ -292,7 +335,26 @@ class CombatUnit {
     this.ccImmuneTimer = 0,
     this.spinTimer = 0,
     this.spinTickAcc = 0,
+    this.invulnTimer = 0,
     this.castCount = 0,
+    this.wildStacks = 0,
+    this.wildUndodgeable = false,
+    this.duelistStacks = 0,
+    this.shapeshifterTransformed = false,
+    this.nobleBuffed = false,
+    this.imperialEmpowered = false,
+    this.thresholdTriggered = false,
+    this.rogueDashed = false,
+    this.reviverUsed = false,
+    this.dodgeChance = 0.0,
+    this.magicDamageReduction = 0.0,
+    this.flatDamageBlock = 0.0,
+    this.maxHitDamageCap = 0.0,
+    this.sniperBonusPerHex = 0.0,
+    this.extraStrikeChance = 0.0,
+    this.bastionActive = false,
+    this.bastionBonusArmor = 0.0,
+    this.bastionBonusMr = 0.0,
     this.elderwoodTimer = 2.0,
     this.elderwoodStacks = 0,
     this.chemtechTriggered = false,
@@ -366,7 +428,7 @@ class CombatUnit {
   bool get isUntargetable => untargetableTimer > 0;
   double get totalDamageDealt => physDamageDealt + magicDamageDealt + trueDamageDealt;
   double get effectiveAttackSpeed {
-    double asMult = 1.0 + guinsooStacks * 0.05;
+    double asMult = 1.0 + guinsooStacks * 0.05 + wildStacks * 0.10 + duelistStacks * 0.12;
     if (nashorTimer > 0) asMult += 0.40;
     if (asBuffTimer > 0) asMult += asBuffAmount;
     if (challengerBuffTimer > 0) asMult += 0.55;

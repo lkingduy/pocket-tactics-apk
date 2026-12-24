@@ -15,7 +15,7 @@
     {
       "id": "anima_squad",
       "name": "Siêu Thú",
-      "description": "Tộc Siêu Thú đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng Máu/SMCK khi hạ gục kẻ địch và phóng vũ khí công nghệ định kỳ.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": true,
@@ -60,7 +60,7 @@
     {
       "id": "star_guardian",
       "name": "Vệ Binh Tinh Tú",
-      "description": "Tộc Vệ Binh Tinh Tú đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi khi 1 Vệ Binh tung chiêu, chia sẻ Mana cho các Vệ Binh khác.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -99,7 +99,7 @@
     {
       "id": "mecha_prime",
       "name": "Thần Giáp",
-      "description": "Tộc Thần Giáp đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Chỉ định Thần Giáp hấp thụ sức mạnh đồng minh thành Chiến Giáp tối thượng.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
@@ -141,7 +141,7 @@
     {
       "id": "laser_corps",
       "name": "Quân Đoàn Laser",
-      "description": "Tộc Quân Đoàn Laser đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi đòn đánh có UAV bắn tia laser hỗ trợ gây thêm sát thương phép.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -180,7 +180,7 @@
     {
       "id": "ox_force",
       "name": "Ngưu Binh",
-      "description": "Tộc Ngưu Binh đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng Giáp/KP & kích hoạt 1.5s bất tử khi máu lần đầu xuống ngưỡng nguy hiểm.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -222,7 +222,7 @@
     {
       "id": "underground",
       "name": "Đạo Chích",
-      "description": "Tộc Đạo Chích đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mở khóa két sắt Đạo Chích sau mỗi vòng thua để nổ hũ lớn.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -262,12 +262,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "underground"
+      "mechanicKey": "econ_underground"
     },
     {
       "id": "threat",
       "name": "Hiểm Họa",
-      "description": "Tộc Hiểm Họa đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Không cần tộc/hệ kích hoạt — sở hữu chỉ số cơ bản cực kỳ vượt trội.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -306,7 +306,7 @@
     {
       "id": "gadgeteen",
       "name": "Thần Đồng",
-      "description": "Tộc Thần Đồng đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi trang bị đang mang tăng mạnh Khuếch đại ST và Giảm sát thương.",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
@@ -345,7 +345,7 @@
     {
       "id": "admin",
       "name": "A.D.M.I.N",
-      "description": "Tộc A.D.M.I.N đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tùy biến bùa lợi chiến đấu: tăng Máu, SMCK, SMPT hoặc Hồi máu theo nhịp.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": false,
@@ -384,7 +384,7 @@
     {
       "id": "civilian",
       "name": "Thường Dân",
-      "description": "Tộc Thường Dân đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Khi Thường Dân còn sống, toàn đội liên tục được hồi Mana.",
       "color": "#CBD5E1",
       "isOrigin": true,
       "teamWide": false,
@@ -418,12 +418,12 @@
         }
       ],
       "emblemComponent": "bow",
-      "mechanicKey": "civilian"
+      "mechanicKey": "ocean"
     },
     {
       "id": "supers",
       "name": "Siêu Nhân",
-      "description": "Tộc Siêu Nhân đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng Khuếch đại sát thương toàn đội theo tổng số tướng 3★ đang sở hữu.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -462,7 +462,7 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Hệ Song Đấu đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi đòn đánh tăng cộng dồn Tốc đánh lên đến 10 tầng.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
@@ -501,7 +501,7 @@
     {
       "id": "sureshot",
       "name": "Xạ Kích",
-      "description": "Hệ Xạ Kích đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi 4 giây nhận cộng dồn SMCK xuyên suốt giao tranh.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -540,7 +540,7 @@
     {
       "id": "spellslinger",
       "name": "Ma Pháp Sư",
-      "description": "Hệ Ma Pháp Sư đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng SMPT và bắn thêm quả cầu phép mỗi 5 giây.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -574,12 +574,12 @@
         }
       ],
       "emblemComponent": "cloak",
-      "mechanicKey": "spellslinger"
+      "mechanicKey": "arcanist"
     },
     {
       "id": "recon",
       "name": "Đặc Nhiệm",
-      "description": "Hệ Đặc Nhiệm đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng tầm đánh, tỷ lệ chí mạng và tự lướt né khỏi kẻ địch áp sát.",
       "color": "#22D3EE",
       "isOrigin": false,
       "teamWide": false,
@@ -613,12 +613,12 @@
         }
       ],
       "emblemComponent": "belt",
-      "mechanicKey": "recon"
+      "mechanicKey": "sniper"
     },
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Hệ Đấu Sĩ đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng mạnh lượng Máu tối đa cho tướng Đấu Sĩ.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -660,7 +660,7 @@
     {
       "id": "aegis",
       "name": "Hộ Công",
-      "description": "Hệ Hộ Công đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng mạnh Kháng phép cho toàn đội, tướng Hộ Công nhận gấp đôi.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -697,12 +697,12 @@
         }
       ],
       "emblemComponent": "sword",
-      "mechanicKey": "aegis"
+      "mechanicKey": "mystic"
     },
     {
       "id": "defender",
       "name": "Vệ Quân",
-      "description": "Hệ Vệ Quân đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng Giáp cho cả đội, Vệ Quân nhận gấp đôi và khiêu khích mở màn.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
@@ -744,7 +744,7 @@
     {
       "id": "hacker",
       "name": "Tin Tặc",
-      "description": "Hệ Tin Tặc đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mở màn cưỡi thú ảo lao thẳng ra hàng sau địch và nhận Hút máu.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
@@ -778,12 +778,12 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "hacker"
+      "mechanicKey": "assassin"
     },
     {
       "id": "heart",
       "name": "Tình Nhân",
-      "description": "Hệ Tình Nhân đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Mỗi khi có tướng tung chiêu, toàn đội được cộng dồn SMPT.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -822,7 +822,7 @@
     {
       "id": "mascot",
       "name": "Linh Vật",
-      "description": "Hệ Linh Vật đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Cả đội hồi máu mỗi 2 giây; Linh Vật cổ vũ hồi mạnh hơn khi rời sân.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -856,12 +856,12 @@
         }
       ],
       "emblemComponent": "vest",
-      "mechanicKey": "mascot"
+      "mechanicKey": "preserver"
     },
     {
       "id": "renegade",
       "name": "Ngoại Đạo",
-      "description": "Hệ Ngoại Đạo đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Tăng Khuếch đại ST; Ngoại Đạo sống sót cuối cùng gây thêm mạnh sát thương.",
       "color": "#DC2626",
       "isOrigin": false,
       "teamWide": false,
@@ -900,7 +900,7 @@
     {
       "id": "prankster",
       "name": "Siêu Lừa",
-      "description": "Hệ Siêu Lừa đặc trưng của Mùa 8: Quái Vật Tấn Công!.",
+      "description": "Dưới 50% HP lùi về an toàn, để lại Hình Nhân khiêu khích & làm choáng địch.",
       "color": "#F472B6",
       "isOrigin": false,
       "teamWide": false,

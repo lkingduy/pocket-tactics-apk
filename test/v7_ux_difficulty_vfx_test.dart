@@ -45,13 +45,16 @@ void main() {
         expect(dmgBtn.height, greaterThanOrEqualTo(44));
         expect(dmgBtn.top - itemBtn.bottom, greaterThanOrEqualTo(6));
 
-        // 2. BOTH Mua XP and Đổi Shop sit on the RIGHT side, tall, and clearly separated!
+        // 2. Mua XP and Đổi Shop sit on the LEFT side, tall, and clearly separated; CHIẾN! sits on the RIGHT side!
         final xpRect = tester.getRect(find.byKey(const Key('btn_buy_xp')));
         final rollRect = tester.getRect(find.byKey(const Key('btn_reroll_shop')));
-        expect(xpRect.left, greaterThan(size.width * 0.5),
-            reason: 'Mua XP must be on the right side at $size');
-        expect(rollRect.left, greaterThan(size.width * 0.5),
-            reason: 'Đổi Shop must be on the right side at $size');
+        final fightRect = tester.getRect(find.byKey(const Key('btn_start_combat')));
+        expect(xpRect.right, lessThan(size.width * 0.5),
+            reason: 'Mua XP must be on the left side at $size');
+        expect(rollRect.right, lessThan(size.width * 0.5),
+            reason: 'Đổi Shop must be on the left side at $size');
+        expect(fightRect.left, greaterThan(size.width * 0.5),
+            reason: 'CHIẾN! must be on the right side at $size');
         expect(xpRect.height, greaterThanOrEqualTo(52));
         expect(rollRect.height, greaterThanOrEqualTo(52));
         expect(rollRect.left - xpRect.right, greaterThanOrEqualTo(10),

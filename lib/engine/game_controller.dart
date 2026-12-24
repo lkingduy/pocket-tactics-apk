@@ -25,6 +25,7 @@ import 'combat_engine.dart';
 import 'hex_grid.dart';
 import 'shop_manager.dart';
 import 'synergy_calculator.dart';
+import 'trait_mechanics.dart';
 
 class GameController extends ChangeNotifier {
   final SetDefinition set;
@@ -41,6 +42,7 @@ class GameController extends ChangeNotifier {
   final List<LootOrb> lootOrbs = [];
   final List<TacticianDamageBolt> damageBolts = [];
   final List<TacticianDamagePopup> tacticianPopups = [];
+  final List<TacticianTapRipple> tapRipples = [];
   final List<VisualEffect> planningEffects = [];
 
   String? scoutedPlayerId; // null = viewing own board
@@ -338,8 +340,14 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void moveHumanTacticianTo(double nx, double ny) {
-    humanTactician.moveTo(nx, ny);
+  void moveHumanTacticianTo(double nx, double ny, {bool spawnRipple = false}) {
+    final cx = nx.clamp(0.06, 0.94);
+    final cy = ny.clamp(0.08, 0.94);
+    humanTactician.moveTo(cx, cy);
+    if (spawnRipple) {
+      if (tapRipples.length > 6) tapRipples.removeAt(0);
+      tapRipples.add(TacticianTapRipple(x: cx, y: cy));
+    }
     notifyListeners();
   }
 
@@ -368,12 +376,19 @@ class GameController extends ChangeNotifier {
       type: VfxType.starMerge,
       row: r,
       col: c,
-      radiusHex: newStar == 3 ? 1.8 : 1.25,
-      color: newStar == 3 ? const Color(0xFFFACC15) : const Color(0xFFE2E8F0),
-      duration: 0.85,
+      radiusHex: newStar >= 4 ? 2.4 : (newStar == 3 ? 1.8 : 1.25),
+      color: newStar >= 4
+          ? const Color(0xFF38BDF8)
+          : (newStar == 3 ? const Color(0xFFFACC15) : const Color(0xFFE2E8F0)),
+      secondaryColor: newStar >= 4 ? const Color(0xFFE879F9) : null,
+      duration: newStar >= 4 ? 1.2 : 0.85,
     ));
     final name = set.getChampion(keeper.championId)?.name ?? 'Tướng';
-    showToast('LÊN ${'★' * newStar} $name!');
+    if (newStar >= 4) {
+      showToast('SIÊU CẤP ★★★★ $name!');
+    } else {
+      showToast('LÊN ${'★' * newStar} $name!');
+    }
   }
 
   // ==========================================================
@@ -734,8 +749,8 @@ class GameController extends ChangeNotifier {
     }
   }
 
-  void setCarouselTarget(double nx, double ny) {
-    activeCarousel?.setHumanTarget(nx, ny);
+  void setCarouselTarget(double nx, double ny, {bool allowSlotTrack = false}) {
+    activeCarousel?.setHumanTarget(nx, ny, allowSlotTrack: allowSlotTrack);
     notifyListeners();
   }
 
@@ -1746,14 +1761,34 @@ class GameController extends ChangeNotifier {
     final dx = t.targetX - t.x;
     final dy = t.targetY - t.y;
     final dist = sqrt(dx * dx + dy * dy);
-    if (dist > 0.008 && t.animState != TacticianAnimState.eliminated) {
-      final step = min(dist, 0.36 * dt);
-      t.x += (dx / dist) * step;
-      t.y += (dy / dist) * step;
-      t.walkCycle += dt * 11.0;
-      t.facingRight = dx >= 0;
-    } else if (t.animState == TacticianAnimState.walk) {
-      t.animState = TacticianAnimState.idle;
+    if (dist > 0.006 && t.animState != TacticianAnimState.eliminated) {
+      // Smooth acceleration & braking so repeated taps feel fluid!
+      const maxSpeed = 0.50;
+      final desiredSpeed = dist < 0.06 ? maxSpeed * (dist / 0.06).clamp(0.28, 1.0) : maxSpeed;
+      final desiredVx = (dx / dist) * desiredSpeed;
+      final desiredVy = (dy / dist) * desiredSpeed;
+      final blend = 1.0 - exp(-dt * 14.0);
+      t.vx += (desiredVx - t.vx) * blend;
+      t.vy += (desiredVy - t.vy) * blend;
+      final stepX = t.vx * dt;
+      final stepY = t.vy * dt;
+      if (stepX * stepX + stepY * stepY >= dist * dist) {
+        t.x = t.targetX;
+        t.y = t.targetY;
+        t.vx = 0;
+        t.vy = 0;
+      } else {
+        t.x = (t.x + stepX).clamp(0.04, 0.96);
+        t.y = (t.y + stepY).clamp(0.06, 0.96);
+      }
+      t.walkCycle += dt * 12.5;
+      if (t.vx.abs() > 0.01) t.facingRight = t.vx >= 0;
+    } else {
+      t.vx = 0;
+      t.vy = 0;
+      if (t.animState == TacticianAnimState.walk) {
+        t.animState = TacticianAnimState.idle;
+      }
     }
   }
 
@@ -1767,11 +1802,15 @@ class GameController extends ChangeNotifier {
       }
     }
 
-    // Animate planning effects, tactician damage popups & loot orbs
+    // Animate planning effects, tap ripples, tactician damage popups & loot orbs
     for (final fx in planningEffects) {
       fx.age += dt;
     }
     planningEffects.removeWhere((fx) => fx.done);
+    for (final r in tapRipples) {
+      r.age += dt;
+    }
+    tapRipples.removeWhere((r) => r.done);
     for (final pop in tacticianPopups) {
       pop.age += dt;
     }
@@ -1786,7 +1825,7 @@ class GameController extends ChangeNotifier {
     for (final orb in lootOrbs) {
       if (orb.collected) continue;
       final d = sqrt(pow(orb.x - humanTactician.x, 2) + pow(orb.y - humanTactician.y, 2));
-      if (d <= 0.088) collectOrb(orb);
+      if (d <= 0.098) collectOrb(orb);
     }
 
     // Interactive Carousel tick!
@@ -2031,6 +2070,16 @@ class GameController extends ChangeNotifier {
           human.heartsteelRounds++;
         }
       }
+
+      // Apply all season-accurate PvP economy traits (Pirate, Space Pirate, Fortune, Yordle S6, Punk, etc.)
+      TraitMechanics.applyPostPvPRoundEcon(
+        player: human,
+        syn: SynergyCalculator.calculate(human.boardUnits, set),
+        wonRound: res.winnerTeam == 0,
+        stage: match.stage,
+        rng: _rng,
+        onToast: showToast,
+      );
     }
 
     // Resolve ALL bots simultaneously (Ghost Board when odd!)
@@ -2440,7 +2489,13 @@ class GameController extends ChangeNotifier {
       match.eliminationCounter++;
       p.eliminationOrder = match.eliminationCounter;
       for (final u in p.units) {
-        final copies = u.starLevel == 3 ? 9 : u.starLevel == 2 ? 3 : 1;
+        final copies = u.starLevel >= 4
+            ? 27
+            : u.starLevel == 3
+                ? 9
+                : u.starLevel == 2
+                    ? 3
+                    : 1;
         match.poolCounts[u.championId] =
             (match.poolCounts[u.championId] ?? 0) + copies;
       }

@@ -12,6 +12,7 @@ import '../models/player_state.dart';
 import '../models/set_definition.dart';
 import 'hex_grid.dart';
 import 'synergy_calculator.dart';
+import 'trait_mechanics.dart';
 
 class CombatEngine {
   static const double overtimeThreshold = 30.0;
@@ -33,14 +34,22 @@ class CombatEngine {
   final List<DamageMeterEntry> lastDamageSnapshot = [];
   final Random _rng;
 
-  static const int maxParticles = 320;
+  static const int maxParticles = 360;
+  double hitStopTimer = 0.0;
   double shakeTrauma = 0.0;
   double screenFlash = 0.0;
   Color screenFlashColor = const Color(0xFFFFFFFF);
 
   final Map<int, Map<String, int>> _teamMechanics = {0: {}, 1: {}};
   final Map<int, bool> _tempestTriggered = {0: false, 1: false};
+  final Map<int, bool> _freljordTriggered = {0: false, 1: false};
+  final Map<int, bool> _shurimaTriggered = {0: false, 1: false};
+  final Map<int, bool> _dragonlordTriggered = {0: false, 1: false};
   final Map<int, double> _hextechTimer = {0: 4.0, 1: 4.0};
+  final Map<int, double> _chronoTimer = {0: 4.0, 1: 4.0};
+  final Map<int, double> _oceanTimer = {0: 3.0, 1: 3.0};
+  final Map<int, double> _discoTimer = {0: 3.0, 1: 3.0};
+  final Map<int, double> _skirmisherTimer = {0: 1.0, 1: 1.0};
   final Map<int, bool> _teamHasZephyr = {0: false, 1: false};
 
   double elapsed = 0;
@@ -409,6 +418,7 @@ class CombatEngine {
       final starMult = switch (u.starLevel) {
         2 => 1.75,
         3 => 3.00,
+        4 => 5.20,
         _ => 1.0,
       };
 
@@ -544,7 +554,7 @@ class CombatEngine {
       final isDemon = effectiveTraits.contains('demon') &&
           (syn.activeMechanics['demon'] ?? 0) > 0;
       final isVoid = effectiveTraits.contains('void') &&
-          (syn.activeMechanics['void'] ?? 0) > 0;
+          (syn.activeMechanics['void_truedmg'] ?? 0) > 0;
       final isTrueDmg = effectiveTraits.contains('true_damage') &&
           (syn.activeMechanics['true_damage'] ?? 0) > 0;
       final isAssassin = effectiveTraits.contains('assassin') ||
@@ -559,7 +569,7 @@ class CombatEngine {
               ? (0.15 * (syn.activeMechanics['true_damage'] ?? 1)).clamp(0.15, 0.6)
               : 0.0;
 
-      units.add(CombatUnit(
+      final spawned = CombatUnit(
         uid: '${team}_${u.id}',
         championId: champ.id,
         name: champ.name,
@@ -633,7 +643,13 @@ class CombatEngine {
         trueDamageRatio: tdRatio,
         rangerTimer: isRanger ? 3.0 : 999.0,
         facingRight: team == 0,
-      ));
+      );
+      TraitMechanics.applySpawnStats(
+        spawned,
+        syn.activeMechanics,
+        isTeamWideWild4: (syn.activeMechanics['wild_fury'] ?? 0) >= 2,
+      );
+      units.add(spawned);
     }
 
     // Spawn trait summons (Jade Statue, Innovator/Elementalist/Country Mech Bear!)
@@ -846,11 +862,15 @@ class CombatEngine {
   }
 
   void _applyCombatStartEffects() {
-    // 1. Assassin & Murk Wolf jumps
+    // 1. Assassin / Infiltrator / Shade / Hacker & Murk Wolf jumps
     for (final u in units) {
+      final tm = _teamMechanics[u.team] ?? const {};
       final isAss = u.ability.type == AbilityType.assassinStrike ||
-          (u.traits.contains('assassin') &&
-              (_teamMechanics[u.team]?['assassin'] ?? 0) > 0);
+          ((tm['assassin'] ?? 0) > 0 &&
+              (u.traits.contains('assassin') ||
+                  u.traits.contains('infiltrator') ||
+                  u.traits.contains('shade') ||
+                  u.traits.contains('hacker')));
       if (isAss && !u.jumped && !u.isSummon) {
         final targetRow = u.team == 0 ? 0 : HexGrid.rows - 1;
         final occ = _occupiedSet(exclude: u);
@@ -874,9 +894,21 @@ class CombatEngine {
       }
     }
 
-    // 2. Phantom / Enforcer opening curse/stun
+    // 2. Season-specific board-start trait mechanics (S1 Phantom, Exile, Guardian, Noble, Imperial, Elementalist, Void Summon, etc.)
+    TraitMechanics.applyBoardStart(
+      units: units,
+      teamMechanics: _teamMechanics,
+      stage: stage,
+      rng: _rng,
+      spawnSummon: _spawnSummonNear,
+      applyCc: _applyCc,
+      effects: effects,
+      floatingTexts: floatingTexts,
+    );
+
+    // 3. Enforcer opening detention, Adept chill, and Zephyr banish
     for (final team in [0, 1]) {
-      final pTier = _teamMechanics[team]?['phantom'] ?? 0;
+      final pTier = _teamMechanics[team]?['enforcer'] ?? 0;
       if (pTier > 0) {
         final enemies = units.where((e) => e.alive && e.team != team && !e.isSummon).toList();
         if (enemies.isNotEmpty) {
@@ -967,6 +999,19 @@ class CombatEngine {
       particles.removeWhere((p) => p.done);
     }
 
+    if (hitStopTimer > 0) {
+      hitStopTimer = max(0.0, hitStopTimer - dt);
+      for (final fx in effects) {
+        fx.age += dt;
+      }
+      effects.removeWhere((fx) => fx.done);
+      for (final ft in floatingTexts) {
+        ft.age += dt;
+      }
+      floatingTexts.removeWhere((ft) => ft.done);
+      return;
+    }
+
     if (finished) {
       // Keep advancing death fade/tumble animation for the final slain unit
       for (final u in units) {
@@ -999,9 +1044,12 @@ class CombatEngine {
       ));
     }
 
-    // Team-level periodic trait mechanics (Tempest lightning @ 8s, Hextech pulse @ 4s)
+    // Team-level periodic trait mechanics across seasons
     for (final team in [0, 1]) {
-      final tempTier = _teamMechanics[team]?['tempest'] ?? 0;
+      final tm = _teamMechanics[team] ?? const {};
+
+      // Tempest lightning @ 8s
+      final tempTier = tm['tempest'] ?? 0;
       if (tempTier > 0 && !(_tempestTriggered[team] ?? false) && elapsed >= 8.0) {
         _tempestTriggered[team] = true;
         addShake(0.35);
@@ -1025,7 +1073,75 @@ class CombatEngine {
           _spawnElementalParticles(e.visualRow, e.visualCol, VfxElement.lightning, count: 6);
         }
       }
-      final hexTier = _teamMechanics[team]?['hextech'] ?? 0;
+
+      // Freljord storm @ 6s (shred + sunder + chill + 8% maxHp true dmg)
+      final frelTier = tm['freljord'] ?? 0;
+      if (frelTier > 0 && !(_freljordTriggered[team] ?? false) && elapsed >= 6.0) {
+        _freljordTriggered[team] = true;
+        addShake(0.28);
+        triggerFlash(const Color(0xFF7DD3FC), 0.14);
+        for (final e in units.where((x) => x.alive && x.team != team)) {
+          e.shredTimer = max(e.shredTimer, 8.0);
+          e.sunderTimer = max(e.sunderTimer, 8.0);
+          _applyCc(e, CcType.chill, 4.0);
+          _applyDamage(null, e, e.maxHp * 0.08,
+              isMagic: false, canCrit: false, isTrue: true);
+          effects.add(VisualEffect(
+            type: VfxType.iceNova,
+            row: e.visualRow,
+            col: e.visualCol,
+            radiusHex: 1.0,
+            color: const Color(0xFF7DD3FC),
+            duration: 0.45,
+          ));
+        }
+      }
+
+      // Shurima ascension @ 8s (+25% maxHp & +35% AS)
+      final shuTier = tm['shurima'] ?? 0;
+      if (shuTier > 0 && !(_shurimaTriggered[team] ?? false) && elapsed >= 8.0) {
+        _shurimaTriggered[team] = true;
+        for (final a in units.where((x) => x.alive && x.team == team && x.traits.contains('shurima'))) {
+          final bonusHp = a.maxHp * 0.25;
+          a.maxHp += bonusHp;
+          a.hp += bonusHp;
+          a.baseAttackSpeed = min(4.5, a.baseAttackSpeed + 0.35);
+          effects.add(VisualEffect(
+            type: VfxType.skyPillar,
+            row: a.visualRow,
+            col: a.visualCol,
+            radiusHex: 0.75,
+            color: const Color(0xFFFACC15),
+            duration: 0.55,
+          ));
+          floatingTexts.add(FloatingText(
+            text: 'THĂNG HOA!',
+            row: a.visualRow,
+            col: a.visualCol,
+            color: const Color(0xFFFDE047),
+            isBig: true,
+          ));
+        }
+      }
+
+      // Dragonlord strike @ 8s (stun + 8% true dmg + team AS)
+      final dlTier = tm['dragonlord'] ?? 0;
+      if (dlTier > 0 && !(_dragonlordTriggered[team] ?? false) && elapsed >= 8.0) {
+        _dragonlordTriggered[team] = true;
+        addShake(0.32);
+        for (final e in units.where((x) => x.alive && x.team != team)) {
+          _applyCc(e, CcType.stun, 1.2 + dlTier * 0.3);
+          _applyDamage(null, e, e.maxHp * 0.08,
+              isMagic: false, canCrit: false, isTrue: true);
+        }
+        for (final a in units.where((x) => x.alive && x.team == team)) {
+          a.asBuffAmount = max(a.asBuffAmount, 0.20 + dlTier * 0.08);
+          a.asBuffTimer = max(a.asBuffTimer, 6.0);
+        }
+      }
+
+      // S6 Hextech pulse every 4.5s
+      final hexTier = tm['s6_hextech'] ?? 0;
       if (hexTier > 0) {
         _hextechTimer[team] = (_hextechTimer[team] ?? 4.0) - dt;
         if (_hextechTimer[team]! <= 0) {
@@ -1041,6 +1157,59 @@ class CombatEngine {
               color: const Color(0xFF06B6D4),
               duration: 0.42,
             ));
+          }
+        }
+      }
+
+      // Chrono every 4s (+15% AS teamwide)
+      final chrTier = tm['chrono'] ?? 0;
+      if (chrTier > 0) {
+        _chronoTimer[team] = (_chronoTimer[team] ?? 4.0) - dt;
+        if (_chronoTimer[team]! <= 0) {
+          _chronoTimer[team] = max(1.5, 4.0 - (chrTier - 1) * 0.8);
+          for (final a in units.where((x) => x.alive && x.team == team)) {
+            a.baseAttackSpeed = min(4.5, a.baseAttackSpeed * 1.15);
+          }
+        }
+      }
+
+      // Ocean every 3s (+12 mana teamwide)
+      final ocTier = tm['ocean'] ?? 0;
+      if (ocTier > 0) {
+        _oceanTimer[team] = (_oceanTimer[team] ?? 3.0) - dt;
+        if (_oceanTimer[team]! <= 0) {
+          _oceanTimer[team] = 3.0;
+          final manaGain = 10.0 + ocTier * 6.0;
+          for (final a in units.where((x) => x.alive && x.team == team)) {
+            a.mana = min(a.maxMana, a.mana + manaGain);
+          }
+        }
+      }
+
+      // Disco / Preserver every 3s (heal 5% maxHp or +8 mana if full)
+      final dpTier = max(tm['disco'] ?? 0, tm['preserver'] ?? 0);
+      if (dpTier > 0) {
+        _discoTimer[team] = (_discoTimer[team] ?? 3.0) - dt;
+        if (_discoTimer[team]! <= 0) {
+          _discoTimer[team] = 3.0;
+          for (final a in units.where((x) => x.alive && x.team == team)) {
+            if (a.hp >= a.maxHp * 0.99) {
+              a.mana = min(a.maxMana, a.mana + 8.0 * dpTier);
+            } else {
+              _healUnit(null, a, a.maxHp * (0.04 + 0.02 * dpTier));
+            }
+          }
+        }
+      }
+
+      // Skirmisher every 1s (+3 AD)
+      final skTier = tm['skirmisher'] ?? 0;
+      if (skTier > 0) {
+        _skirmisherTimer[team] = (_skirmisherTimer[team] ?? 1.0) - dt;
+        if (_skirmisherTimer[team]! <= 0) {
+          _skirmisherTimer[team] = 1.0;
+          for (final a in units.where((x) => x.alive && x.team == team && x.traits.contains('skirmisher'))) {
+            a.ad += 3.0 * skTier;
           }
         }
       }
@@ -1174,6 +1343,20 @@ class CombatEngine {
       if (u.guardbreakerTimer > 0) u.guardbreakerTimer = max(0, u.guardbreakerTimer - dt);
       if (u.challengerBuffTimer > 0) u.challengerBuffTimer = max(0, u.challengerBuffTimer - dt);
       if (u.brambleCd > 0) u.brambleCd = max(0, u.brambleCd - dt);
+      if (u.bramblePulseAnim > 0) u.bramblePulseAnim = max(0, u.bramblePulseAnim - dt);
+      if (u.btTriggerAnim > 0) u.btTriggerAnim = max(0, u.btTriggerAnim - dt);
+      if (u.sterakTriggerAnim > 0) u.sterakTriggerAnim = max(0, u.sterakTriggerAnim - dt);
+      if (u.vowTriggerAnim > 0) u.vowTriggerAnim = max(0, u.vowTriggerAnim - dt);
+      if (u.crownguardTriggerAnim > 0) u.crownguardTriggerAnim = max(0, u.crownguardTriggerAnim - dt);
+      if (u.sunfireArcTimer > 0) u.sunfireArcTimer = max(0, u.sunfireArcTimer - dt);
+      if (u.invulnTimer > 0) u.invulnTimer = max(0, u.invulnTimer - dt);
+      if (u.bastionActive && elapsed >= 10.0) {
+        u.bastionActive = false;
+        u.armor = max(0, u.armor - u.bastionBonusArmor);
+        u.mr = max(0, u.mr - u.bastionBonusMr);
+        u.bastionBonusArmor = 0;
+        u.bastionBonusMr = 0;
+      }
     }
 
     // Advance projectiles, emit comet trail particles, and trigger synchronized onImpact callbacks cleanly
@@ -1294,6 +1477,7 @@ class CombatEngine {
         u.archangelTimer += dt;
         if (u.archangelTimer >= 5.0) {
           u.archangelTimer -= 5.0;
+          u.archangelStacks++;
           u.ap += 30;
           floatingTexts.add(FloatingText(
             text: '+30 AP',
@@ -1309,6 +1493,7 @@ class CombatEngine {
         u.crownguardTimer -= dt;
         if (u.crownguardTimer <= 0) {
           u.crownguardTriggered = true;
+          u.crownguardTriggerAnim = 0.65;
           u.ap += 35;
         }
       }
@@ -1318,6 +1503,7 @@ class CombatEngine {
         u.qssTickTimer -= dt;
         if (u.qssTickTimer <= 0) {
           u.qssTickTimer = 2.0;
+          u.qssStacks++;
           u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * 1.04);
         }
       }
@@ -1335,12 +1521,16 @@ class CombatEngine {
               .toList()
             ..sort((a, b) => a.burnTimer.compareTo(b.burnTimer));
           if (burnTarget.isNotEmpty) {
-            burnTarget.first.burnTimer = 4.0;
-            burnTarget.first.woundTimer = 4.0;
+            final bt = burnTarget.first;
+            bt.burnTimer = 4.0;
+            bt.woundTimer = 4.0;
+            u.sunfireArcTimer = 0.45;
+            u.sunfireTargetRow = bt.visualRow;
+            u.sunfireTargetCol = bt.visualCol;
             effects.add(VisualEffect(
               type: VfxType.burst,
-              row: burnTarget.first.visualRow,
-              col: burnTarget.first.visualCol,
+              row: bt.visualRow,
+              col: bt.visualCol,
               radiusHex: 0.5,
               color: const Color(0xFFF97316),
               duration: 0.25,
@@ -1505,9 +1695,11 @@ class CombatEngine {
         final targetingMe = units
             .where((e) => e.alive && e.team != u.team && e.targetId == u.uid)
             .length;
+        u.gargoyleTargetCount = targetingMe;
         u.bonusArmorTemp = targetingMe * 10.0;
         u.bonusMrTemp = targetingMe * 10.0;
       } else {
+        u.gargoyleTargetCount = 0;
         u.bonusArmorTemp = 0;
         u.bonusMrTemp = 0;
       }
@@ -1704,6 +1896,7 @@ class CombatEngine {
     CombatUnit attacker,
     CombatUnit target, {
     bool spawnImpactVfx = false,
+    bool isExtraStrike = false,
   }) {
     if (!target.alive) return;
     final elem = attacker.combatProfile.element;
@@ -1716,6 +1909,21 @@ class CombatEngine {
       target.woundTimer = 4.0;
     }
     if (attacker.hasLastWhisper) target.sunderTimer = 3.0;
+
+    // Trait on-hit stacking & healing
+    if ((_teamMechanics[attacker.team]?['wild_fury'] ?? 0) > 0 &&
+        attacker.traits.contains('wild') &&
+        attacker.wildStacks < 5) {
+      attacker.wildStacks++;
+    }
+    if ((_teamMechanics[attacker.team]?['duelist'] ?? 0) > 0 &&
+        attacker.traits.contains('duelist') &&
+        attacker.duelistStacks < 10) {
+      attacker.duelistStacks++;
+    }
+    if (attacker.nobleBuffed && attacker.alive) {
+      _healUnit(attacker, attacker, 30.0);
+    }
 
     // Glacial freeze chance
     if (attacker.glacialFreezeChance > 0 && _rng.nextInt(100) < attacker.glacialFreezeChance) {
@@ -1737,32 +1945,35 @@ class CombatEngine {
     }
 
     // Statikk Shiv every 3rd attack -> chain lightning + MR Shred!
-    if (attacker.hasStatikk && attacker.attackCount % 3 == 0) {
-      final targets = units
-          .where((e) => e.alive && e.team != attacker.team)
-          .toList()
-        ..sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
-            .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
-      for (final e in targets.take(4)) {
-        e.shredTimer = 5.0;
-        _applyDamage(attacker, e, 38, isMagic: true, canCrit: false);
-        effects.add(VisualEffect(
-          type: VfxType.lightningArc,
-          row: e.visualRow,
-          col: e.visualCol,
-          fromRow: attacker.visualRow,
-          fromCol: attacker.visualCol,
-          toRow: e.visualRow,
-          toCol: e.visualCol,
-          radiusHex: 0.5,
-          color: const Color(0xFF67E8F9),
-          duration: 0.28,
-        ));
+    if (attacker.hasStatikk) {
+      attacker.statikkCounter = attacker.attackCount % 3;
+      if (attacker.attackCount % 3 == 0) {
+        final targets = units
+            .where((e) => e.alive && e.team != attacker.team)
+            .toList()
+          ..sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
+              .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
+        for (final e in targets.take(4)) {
+          e.shredTimer = 5.0;
+          _applyDamage(attacker, e, 38, isMagic: true, canCrit: false);
+          effects.add(VisualEffect(
+            type: VfxType.lightningArc,
+            row: e.visualRow,
+            col: e.visualCol,
+            fromRow: attacker.visualRow,
+            fromCol: attacker.visualCol,
+            toRow: e.visualRow,
+            toCol: e.visualCol,
+            radiusHex: 0.5,
+            color: const Color(0xFF67E8F9),
+            duration: 0.28,
+          ));
+        }
       }
     }
 
     // Runaan's Hurricane secondary bolt
-    if (attacker.hasRunaans) {
+    if (attacker.hasRunaans && !isExtraStrike) {
       final alt = units
           .where((e) => e.alive && e.team != attacker.team && e.uid != target.uid)
           .toList()
@@ -1792,8 +2003,23 @@ class CombatEngine {
       }
     }
 
+    // Blademaster / Multistriker extra strike!
+    if (!isExtraStrike &&
+        target.alive &&
+        attacker.extraStrikeChance > 0 &&
+        _rng.nextDouble() < attacker.extraStrikeChance) {
+      floatingTexts.add(FloatingText(
+        text: 'LIÊN KÍCH!',
+        row: attacker.visualRow - 0.1,
+        col: attacker.visualCol,
+        color: const Color(0xFFFDE047),
+      ));
+      _applyAttackOnHit(attacker, target, spawnImpactVfx: true, isExtraStrike: true);
+    }
+
     // Sharpshooter / Gunslinger / Twinshot / Cannoneer bounce
-    if ((_teamMechanics[attacker.team]?['sharpshooter'] ?? 0) > 0 &&
+    if (!isExtraStrike &&
+        (_teamMechanics[attacker.team]?['sharpshooter'] ?? 0) > 0 &&
         attacker.traits.any((t) =>
             t == 'sharpshooter' || t == 'gunslinger' || t == 'twinshot' || t == 'cannoneer')) {
       final alt = units
@@ -1816,15 +2042,33 @@ class CombatEngine {
     attacker.attackAnim = 1.0;
     attacker.animState = UnitAnimState.attack;
 
+    if (attacker.hasStatikk) attacker.statikkCounter = attacker.attackCount % 3;
     if (attacker.hasGuinsoo) attacker.guinsooStacks++;
     if (attacker.hasTitans && attacker.titanStacks < 25) {
       attacker.titanStacks++;
       attacker.ad += 2;
       attacker.ap += 2;
+      attacker.modelScale = max(attacker.modelScale, 1.0 + attacker.titanStacks * 0.011);
       if (attacker.titanStacks == 25) {
         attacker.armor += 25;
         attacker.mr += 25;
-        attacker.modelScale = 1.25;
+        attacker.modelScale = max(attacker.modelScale, 1.28);
+        effects.add(VisualEffect(
+          type: VfxType.ring,
+          row: attacker.visualRow,
+          col: attacker.visualCol,
+          radiusHex: 1.15,
+          color: const Color(0xFFFACC15),
+          secondaryColor: const Color(0xFFFFFFFF),
+          duration: 0.48,
+        ));
+        floatingTexts.add(FloatingText(
+          text: 'MAX KHỔNG LỒ!',
+          row: attacker.visualRow - 0.15,
+          col: attacker.visualCol,
+          color: const Color(0xFFFDE047),
+          isBig: true,
+        ));
       }
     }
 
@@ -2091,9 +2335,52 @@ class CombatEngine {
       }
     }
 
+    // Shapeshifter transform on first cast (+40%/+80% maxHp & heal!)
+    final shapeTier = _teamMechanics[caster.team]?['shapeshifter_transform'] ?? 0;
+    if (shapeTier > 0 &&
+        !caster.shapeshifterTransformed &&
+        caster.traits.contains('shapeshifter')) {
+      caster.shapeshifterTransformed = true;
+      final gainPct = shapeTier >= 2 ? 0.80 : 0.40;
+      final gainHp = caster.maxHp * gainPct;
+      caster.maxHp += gainHp;
+      caster.hp += gainHp;
+      caster.modelScale = max(caster.modelScale, 1.24);
+      effects.add(VisualEffect(
+        type: VfxType.skyPillar,
+        row: caster.visualRow,
+        col: caster.visualCol,
+        radiusHex: 0.9,
+        color: const Color(0xFF4ADE80),
+        secondaryColor: const Color(0xFFFFFFFF),
+        duration: 0.52,
+      ));
+      floatingTexts.add(FloatingText(
+        text: 'BIẾN HÌNH +${(gainPct * 100).round()}% HP',
+        row: caster.visualRow - 0.15,
+        col: caster.visualCol,
+        color: const Color(0xFF4ADE80),
+        isBig: true,
+      ));
+    }
+
+    // Dramatic sky pillar on cast for high-tier / 3-4 star units
+    if ((caster.cost >= 4 || caster.starLevel >= 3) && !caster.isMageDoubleCast) {
+      effects.add(VisualEffect(
+        type: VfxType.skyPillar,
+        row: caster.visualRow,
+        col: caster.visualCol,
+        radiusHex: caster.starLevel >= 4 ? 1.15 : 0.82,
+        color: caster.starLevel >= 4 ? const Color(0xFF38BDF8) : elem.primary,
+        secondaryColor: const Color(0xFFFFFFFF),
+        duration: 0.42,
+      ));
+    }
+
     final starScale = switch (caster.starLevel) {
       2 => 1.55,
       3 => 2.40,
+      4 => 4.20,
       _ => 1.0,
     };
     final power = caster.ability.power * starScale * (caster.ap / 100.0);
@@ -3454,12 +3741,35 @@ class CombatEngine {
     bool isDot = false,
   }) {
     if (!target.alive) return;
+    if (target.invulnTimer > 0 && !isDot) return;
+
+    // Dodge check (Yordle / Cloud) — bypassed by Wild 4!
+    if (!isMagic &&
+        !isTrue &&
+        !isDot &&
+        attacker != null &&
+        !attacker.wildUndodgeable &&
+        target.dodgeChance > 0 &&
+        _rng.nextDouble() < target.dodgeChance) {
+      floatingTexts.add(FloatingText(
+        text: 'NÉ!',
+        row: target.visualRow - 0.15,
+        col: target.visualCol,
+        color: const Color(0xFFBAE6FD),
+      ));
+      return;
+    }
+
     double dmg = rawDamage;
 
     if (attacker != null) {
       double amp = attacker.damageAmp;
       if (attacker.guardbreakerTimer > 0) amp += 0.25;
       if (attacker.pentakillTakedowns > 0) amp += 0.08 * min(5, attacker.pentakillTakedowns);
+      if (attacker.sniperBonusPerHex > 0) {
+        final hexDist = HexGrid.hexDistance(attacker.row, attacker.col, target.row, target.col);
+        amp += attacker.sniperBonusPerHex * hexDist;
+      }
       dmg *= (1.0 + amp);
       if (isOvertime) dmg *= 1.5;
       if (attacker.hasGiantSlayer && target.maxHp >= 1600) dmg *= 1.25;
@@ -3488,12 +3798,26 @@ class CombatEngine {
       final mitigation = 100.0 / (100.0 + max(0.0, resist));
       double dr = target.damageReduction;
       if (target.hasSteadfast) dr = (dr + (target.hp > target.maxHp * 0.5 ? 0.15 : 0.08)).clamp(0.0, 0.75);
-      final after = mitPart * mitigation * (1.0 - dr);
+      double after = mitPart * mitigation * (1.0 - dr);
+      // S1 Dragon 75% magic damage reduction!
+      if (isMagic && target.magicDamageReduction > 0) {
+        after *= (1.0 - target.magicDamageReduction).clamp(0.05, 1.0);
+      }
+      // Knight flat damage block
+      if (target.flatDamageBlock > 0 && !isDot) {
+        after = max(1.0, after - target.flatDamageBlock);
+      }
       target.damageBlocked += max(0, mitPart - after);
       mitPart = after;
     }
 
     dmg = max(1.0, mitPart + truePart);
+
+    // Crystal max damage per hit cap
+    if (target.maxHitDamageCap > 0 && !isDot && dmg > target.maxHitDamageCap) {
+      target.damageBlocked += dmg - target.maxHitDamageCap;
+      dmg = target.maxHitDamageCap;
+    }
 
     // Record attacker damage meter BEFORE shield absorption
     if (attacker != null) {
@@ -3514,16 +3838,34 @@ class CombatEngine {
       target.titanStacks++;
       target.ad += 2;
       target.ap += 2;
+      target.modelScale = max(target.modelScale, 1.0 + target.titanStacks * 0.011);
       if (target.titanStacks == 25) {
         target.armor += 25;
         target.mr += 25;
-        target.modelScale = 1.25;
+        target.modelScale = max(target.modelScale, 1.28);
+        effects.add(VisualEffect(
+          type: VfxType.ring,
+          row: target.visualRow,
+          col: target.visualCol,
+          radiusHex: 1.15,
+          color: const Color(0xFFFACC15),
+          secondaryColor: const Color(0xFFFFFFFF),
+          duration: 0.48,
+        ));
+        floatingTexts.add(FloatingText(
+          text: 'MAX KHỔNG LỒ!',
+          row: target.visualRow - 0.15,
+          col: target.visualCol,
+          color: const Color(0xFFFDE047),
+          isBig: true,
+        ));
       }
     }
 
     // Bramble Vest AoE reflect every 2s
     if (!isDot && target.hasBramble && target.brambleCd <= 0 && attacker != null) {
       target.brambleCd = 2.0;
+      target.bramblePulseAnim = 0.45;
       for (final e in units.where((x) =>
           x.alive && x.team != target.team && HexGrid.hexDistance(target.row, target.col, x.row, x.col) <= 1)) {
         _applyDamage(target, e, 100, isMagic: true, canCrit: false, isDot: true);
@@ -3562,6 +3904,9 @@ class CombatEngine {
     }
     if (isCrit && !isDot) {
       addShake(0.16);
+      if (dmg >= target.maxHp * 0.20) {
+        hitStopTimer = max(hitStopTimer, 0.028);
+      }
       _spawnBurstParticles(
         target.visualRow,
         target.visualCol,
@@ -3579,15 +3924,41 @@ class CombatEngine {
 
     // HP-threshold item & trait procs
     final hpPct = target.hp / max(1, target.maxHp);
+    final tMechs = _teamMechanics[target.team] ?? const {};
     if (target.alive && hpPct <= 0.75 && !target.chemtechTriggered &&
-        target.traits.contains('chemtech') && (_teamMechanics[target.team]?['chemtech'] ?? 0) > 0) {
+        target.traits.contains('chemtech') && (tMechs['chemtech'] ?? 0) > 0) {
       target.chemtechTriggered = true;
       target.damageReduction = (target.damageReduction + 0.15).clamp(0.0, 0.7);
       target.asBuffAmount = max(target.asBuffAmount, 0.35);
       target.asBuffTimer = 8.0;
     }
+    if (target.alive && hpPct <= 0.50 && !target.thresholdTriggered) {
+      if ((tMechs['dawnbringer'] ?? 0) > 0 && target.traits.contains('dawnbringer')) {
+        target.thresholdTriggered = true;
+        _healUnit(target, target, target.maxHp * 0.35);
+        target.damageAmp += 0.12;
+      } else if ((tMechs['nightbringer'] ?? 0) > 0 && target.traits.contains('nightbringer')) {
+        target.thresholdTriggered = true;
+        target.shield += target.maxHp * 0.35;
+        target.damageAmp += 0.20;
+      } else if ((tMechs['guardian_shield'] ?? 0) > 0 && target.traits.contains('guardian')) {
+        target.thresholdTriggered = true;
+        target.shield += target.maxHp * (0.25 + 0.15 * (tMechs['guardian_shield'] ?? 1));
+      } else if ((tMechs['steel_invuln'] ?? 0) > 0 && target.traits.contains('ironclad')) {
+        target.thresholdTriggered = true;
+        target.invulnTimer = 2.0;
+        floatingTexts.add(FloatingText(
+          text: 'BẤT TỬ!',
+          row: target.visualRow - 0.1,
+          col: target.visualCol,
+          color: const Color(0xFFFDE047),
+          isBig: true,
+        ));
+      }
+    }
     if (target.alive && hpPct <= 0.60 && !target.sterakTriggered && target.hasSteraks) {
       target.sterakTriggered = true;
+      target.sterakTriggerAnim = 0.65;
       final boost = target.maxHp * 0.25;
       target.maxHp += boost;
       target.hp += boost;
@@ -3608,10 +3979,12 @@ class CombatEngine {
     }
     if (target.alive && hpPct <= 0.40 && !target.btShieldTriggered && target.hasBloodthirster) {
       target.btShieldTriggered = true;
+      target.btTriggerAnim = 0.65;
       target.shield += target.maxHp * 0.25;
     }
     if (target.alive && hpPct <= 0.40 && !target.vowTriggered && target.hasProtectorsVow) {
       target.vowTriggered = true;
+      target.vowTriggerAnim = 0.65;
       target.shield += target.maxHp * 0.25;
       target.armor += 20;
       target.mr += 20;
@@ -3647,6 +4020,23 @@ class CombatEngine {
     }
 
     if (target.hp <= 0) {
+      // Ox Force / Steel last-stand invulnerability (prevent death once!)
+      if (!target.thresholdTriggered &&
+          (((tMechs['ox_force'] ?? 0) > 0 && target.traits.contains('ox_force')) ||
+              ((tMechs['steel_invuln'] ?? 0) > 0 && target.traits.contains('steel')))) {
+        target.thresholdTriggered = true;
+        target.hp = 1.0;
+        target.invulnTimer = 1.6;
+        floatingTexts.add(FloatingText(
+          text: 'BẤT KHUẤT!',
+          row: target.visualRow - 0.1,
+          col: target.visualCol,
+          color: const Color(0xFFFACC15),
+          isBig: true,
+        ));
+        return;
+      }
+
       target.hp = 0;
       target.alive = false;
       target.animState = UnitAnimState.death;
@@ -3654,30 +4044,35 @@ class CombatEngine {
       target.lastDeathRow = target.visualRow;
       target.lastDeathCol = target.visualCol;
 
-      // Dramatic soul burst + ring shockwave + micro shake on unit elimination!
-      addShake(0.22);
+      // Dramatic soul burst + elemental shatter + micro hit-stop on big kills!
+      final isBigUnit = target.starLevel >= 3 || target.cost >= 4 || target.isPvE;
+      addShake(isBigUnit ? 0.30 : 0.22);
+      if (isBigUnit) {
+        hitStopTimer = max(hitStopTimer, 0.036);
+      }
+      final deathElem = target.combatProfile.element.primary;
       effects.add(VisualEffect(
         type: VfxType.ring,
         row: target.visualRow,
         col: target.visualCol,
-        radiusHex: 1.05,
-        color: target.team == 0 ? const Color(0xFF38BDF8) : const Color(0xFFF43F5E),
+        radiusHex: isBigUnit ? 1.35 : 1.05,
+        color: deathElem,
         secondaryColor: const Color(0xFFFFFFFF),
-        duration: 0.45,
+        duration: 0.48,
       ));
       _spawnBurstParticles(
         target.visualRow,
         target.visualCol,
-        count: 14,
-        color: target.team == 0 ? const Color(0xFF38BDF8) : const Color(0xFFFB7185),
+        count: isBigUnit ? 18 : 14,
+        color: deathElem,
         coreColor: const Color(0xFFFFFFFF),
-        shape: ParticleShape.diamond,
-        speed: 3.0,
-        size: 7.5,
+        shape: ParticleShape.shard,
+        speed: 3.4,
+        size: 8.0,
         endSize: 0.8,
-        duration: 0.65,
-        vz: 95.0,
-        gravity: 35.0,
+        duration: 0.68,
+        vz: 105.0,
+        gravity: 40.0,
       );
 
       // Authentic Krug mechanic: surviving Krugs heal to full when another Krug dies!
