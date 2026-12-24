@@ -55,32 +55,37 @@ class RightPlayerRail extends StatefulWidget {
 }
 
 class _RightPlayerRailState extends State<RightPlayerRail> {
-  String? _hoveredCompId;
-  int? _hoveredCompIdx;
+  String? _recipeCompId;
+  int? _recipeCompIdx;
 
   String? get _activeRecipeCompId {
     if (widget.drawerMode != RightDrawerMode.items) return null;
-    if (_hoveredCompId != null && (ItemsData.byId(_hoveredCompId!)?.isComponent ?? false)) {
-      return _hoveredCompId;
-    }
-    if (widget.selectedItemId != null &&
-        (ItemsData.byId(widget.selectedItemId!)?.isComponent ?? false)) {
-      return widget.selectedItemId;
-    }
-    return null;
+    final cid = _recipeCompId;
+    if (cid == null) return null;
+    if (!(ItemsData.byId(cid)?.isComponent ?? false)) return null;
+    if (!widget.human.itemBag.contains(cid)) return null;
+    return cid;
   }
 
   int? get _activeRecipeBagIdx {
     final cid = _activeRecipeCompId;
     if (cid == null) return null;
-    if (_hoveredCompId == cid &&
-        _hoveredCompIdx != null &&
-        _hoveredCompIdx! < widget.human.itemBag.length &&
-        widget.human.itemBag[_hoveredCompIdx!] == cid) {
-      return _hoveredCompIdx;
+    if (_recipeCompIdx != null &&
+        _recipeCompIdx! < widget.human.itemBag.length &&
+        widget.human.itemBag[_recipeCompIdx!] == cid) {
+      return _recipeCompIdx;
     }
     final found = widget.human.itemBag.indexOf(cid);
     return found >= 0 ? found : null;
+  }
+
+  void _clearRecipeView() {
+    if (_recipeCompId != null || _recipeCompIdx != null) {
+      setState(() {
+        _recipeCompId = null;
+        _recipeCompIdx = null;
+      });
+    }
   }
 
   @override
@@ -92,37 +97,11 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
     final itemCount = human.itemBag.length;
     final legacyConsumables =
         human.duplicators + human.removers + human.reforgers;
-    final recipeCompId = _activeRecipeCompId;
-    final recipeBagIdx = _activeRecipeBagIdx;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (recipeCompId != null)
-          _ComponentRecipesPanel(
-            set: widget.set,
-            human: human,
-            componentId: recipeCompId,
-            sourceBagIndex: recipeBagIdx,
-            onQuickCombine: (fromIdx, toIdx) {
-              widget.onCombineBagItems(fromIdx, toIdx);
-              setState(() {
-                _hoveredCompId = null;
-                _hoveredCompIdx = null;
-              });
-            },
-            onClose: () {
-              final wasSelected = widget.selectedItemId == recipeCompId;
-              setState(() {
-                _hoveredCompId = null;
-                _hoveredCompIdx = null;
-              });
-              if (wasSelected) {
-                widget.onSelectItem(recipeCompId);
-              }
-            },
-          ),
         if (drawerMode != RightDrawerMode.none) _buildDrawer(context),
         // Floating large touch buttons placed to the left of the HP strip
         Align(
@@ -141,10 +120,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                   active: drawerMode == RightDrawerMode.items,
                   color: PixelTheme.gold,
                   onTap: () {
-                    setState(() {
-                      _hoveredCompId = null;
-                      _hoveredCompIdx = null;
-                    });
+                    _clearRecipeView();
                     widget.onToggleDrawer(
                       drawerMode == RightDrawerMode.items
                           ? RightDrawerMode.none
@@ -160,10 +136,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                   active: drawerMode == RightDrawerMode.damage,
                   color: PixelTheme.cyan,
                   onTap: () {
-                    setState(() {
-                      _hoveredCompId = null;
-                      _hoveredCompIdx = null;
-                    });
+                    _clearRecipeView();
                     widget.onToggleDrawer(
                       drawerMode == RightDrawerMode.damage
                           ? RightDrawerMode.none
@@ -377,6 +350,8 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
     final opponentName = match.isPvERound
         ? (match.currentPvEName ?? 'Quái PvE')
         : (match.findPlayer(match.currentOpponentId ?? '')?.name ?? 'Đối phương');
+    final recipeCompId = _activeRecipeCompId;
+    final recipeBagIdx = _activeRecipeBagIdx;
 
     return Container(
       width: isDamage ? 224 : 176,
@@ -388,33 +363,44 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
         ),
       ),
       child: widget.drawerMode == RightDrawerMode.items
-          ? _ItemsDrawer(
-              set: widget.set,
-              human: widget.human,
-              selectedItemId: widget.selectedItemId,
-              gamepadItemsActive: widget.gamepadItemsActive,
-              itemCursor: widget.itemCursor,
-              onClose: () {
-                setState(() {
-                  _hoveredCompId = null;
-                  _hoveredCompIdx = null;
-                });
-                widget.onToggleDrawer(RightDrawerMode.none);
-              },
-              onOpenRecipes: widget.onOpenRecipes,
-              onSelectItem: widget.onSelectItem,
-              onItemDragStart: widget.onItemDragStart,
-              onItemDragEnd: widget.onItemDragEnd,
-              onCombineBagItems: widget.onCombineBagItems,
-              onHoverComponent: (cid, bagIdx) {
-                if (_hoveredCompId != cid || _hoveredCompIdx != bagIdx) {
-                  setState(() {
-                    _hoveredCompId = cid;
-                    _hoveredCompIdx = bagIdx;
-                  });
-                }
-              },
-            )
+          ? (recipeCompId != null
+              ? _ComponentRecipesPanel(
+                  set: widget.set,
+                  human: widget.human,
+                  componentId: recipeCompId,
+                  sourceBagIndex: recipeBagIdx,
+                  onQuickCombine: (fromIdx, toIdx) {
+                    widget.onCombineBagItems(fromIdx, toIdx);
+                    _clearRecipeView();
+                  },
+                  onBack: _clearRecipeView,
+                  onClose: () {
+                    _clearRecipeView();
+                    widget.onToggleDrawer(RightDrawerMode.none);
+                  },
+                )
+              : _ItemsDrawer(
+                  set: widget.set,
+                  human: widget.human,
+                  selectedItemId: widget.selectedItemId,
+                  gamepadItemsActive: widget.gamepadItemsActive,
+                  itemCursor: widget.itemCursor,
+                  onClose: () {
+                    _clearRecipeView();
+                    widget.onToggleDrawer(RightDrawerMode.none);
+                  },
+                  onOpenRecipes: widget.onOpenRecipes,
+                  onSelectItem: widget.onSelectItem,
+                  onItemDragStart: widget.onItemDragStart,
+                  onItemDragEnd: widget.onItemDragEnd,
+                  onCombineBagItems: widget.onCombineBagItems,
+                  onOpenComponentRecipes: (cid, bagIdx) {
+                    setState(() {
+                      _recipeCompId = cid;
+                      _recipeCompIdx = bagIdx;
+                    });
+                  },
+                ))
           : _DamageDrawer(
               damageEntries: widget.damageEntries,
               opponentName: opponentName,
@@ -874,7 +860,7 @@ class _ItemsDrawer extends StatefulWidget {
   final void Function(BagItemDragData data) onItemDragStart;
   final VoidCallback onItemDragEnd;
   final void Function(int fromIndex, int toIndex) onCombineBagItems;
-  final void Function(String? componentId, int? bagIndex) onHoverComponent;
+  final void Function(String componentId, int bagIndex) onOpenComponentRecipes;
 
   const _ItemsDrawer({
     required this.set,
@@ -888,7 +874,7 @@ class _ItemsDrawer extends StatefulWidget {
     required this.onItemDragStart,
     required this.onItemDragEnd,
     required this.onCombineBagItems,
-    required this.onHoverComponent,
+    required this.onOpenComponentRecipes,
   });
 
   @override
@@ -1014,7 +1000,9 @@ class _ItemsDrawerState extends State<_ItemsDrawer> {
         ] else ...[
           const SizedBox(height: 2),
           const Text(
-            'Hover/chạm mảnh để xem công thức',
+            'Chạm/kéo lên tướng • Giữ: ghép',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(color: PixelTheme.textMuted, fontSize: 8.2),
           ),
         ],
@@ -1128,33 +1116,15 @@ class _ItemsDrawerState extends State<_ItemsDrawer> {
                           });
                           widget.onItemDragEnd();
                         },
-                        child: MouseRegion(
-                          onEnter: (_) {
-                            if (item.isComponent) {
-                              widget.onHoverComponent(iid, idx);
-                            }
-                          },
-                          onExit: (_) {
-                            if (item.isComponent) {
-                              widget.onHoverComponent(null, null);
-                            }
-                          },
-                          child: Tooltip(
-                            message: item.isComponent
-                                ? '$itemName\n$itemDesc'
-                                : '$itemName\n$itemDesc',
-                            child: InkWell(
-                              onTap: () {
-                                if (item.isComponent) {
-                                  widget.onHoverComponent(iid, idx);
-                                }
-                                widget.onSelectItem(iid);
-                              },
-                              onLongPress: item.isComponent
-                                  ? () => widget.onHoverComponent(iid, idx)
-                                  : null,
-                              child: tile,
-                            ),
+                        child: Tooltip(
+                          message: '$itemName\n$itemDesc',
+                          child: InkWell(
+                            key: Key('bag_item_$idx'),
+                            onTap: () => widget.onSelectItem(iid),
+                            onLongPress: item.isComponent
+                                ? () => widget.onOpenComponentRecipes(iid, idx)
+                                : null,
+                            child: tile,
                           ),
                         ),
                       ),
@@ -1162,20 +1132,164 @@ class _ItemsDrawerState extends State<_ItemsDrawer> {
                   },
                 ),
         ),
+        if (_draggingData == null && widget.selectedItemId != null)
+          _buildSelectedFooter(bag),
       ],
+    );
+  }
+
+  int _countCraftableRecipes(List<String> bag, String compId, int sourceIdx) {
+    final seen = <String>{};
+    int count = 0;
+    for (int i = 0; i < bag.length; i++) {
+      if (i == sourceIdx) continue;
+      final partnerId = bag[i];
+      if (!seen.add(partnerId)) continue;
+      if (ItemsData.combineItems(compId, partnerId) != null) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  Widget _buildSelectedFooter(List<String> bag) {
+    final selId = widget.selectedItemId!;
+    final selIdx = bag.indexOf(selId);
+    final selItem = ItemsData.byId(selId);
+    if (selItem == null || selIdx < 0) return const SizedBox.shrink();
+
+    final selName = ItemsData.displayNameFor(selId, widget.set);
+    final selDesc = ItemsData.displayDescriptionFor(selId, widget.set);
+    final craftableCount = selItem.isComponent
+        ? _countCraftableRecipes(bag, selId, selIdx)
+        : 0;
+
+    return Container(
+      key: const Key('selected_item_footer'),
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: const Color(0xFF172235),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: PixelTheme.green.withValues(alpha: 0.85),
+          width: 1.2,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              PixelItemIcon(item: selItem, size: 18),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      selName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: PixelTheme.green,
+                        fontSize: 9.2,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    Text(
+                      selDesc,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: PixelTheme.textMuted,
+                        fontSize: 7.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              InkWell(
+                onTap: () => widget.onSelectItem(selId),
+                borderRadius: BorderRadius.circular(4),
+                child: const Padding(
+                  padding: EdgeInsets.all(2),
+                  child: Icon(Icons.close, color: Colors.white54, size: 13),
+                ),
+              ),
+            ],
+          ),
+          if (selItem.isComponent) ...[
+            const SizedBox(height: 4),
+            InkWell(
+              key: const Key('btn_component_recipes'),
+              onTap: () => widget.onOpenComponentRecipes(selId, selIdx),
+              borderRadius: BorderRadius.circular(4),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                decoration: BoxDecoration(
+                  color: craftableCount > 0
+                      ? const Color(0xFF2B2410)
+                      : PixelTheme.bg,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(
+                    color: craftableCount > 0
+                        ? PixelTheme.gold
+                        : PixelTheme.cyan.withValues(alpha: 0.7),
+                    width: 1.0,
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.auto_fix_high,
+                      size: 11,
+                      color: craftableCount > 0
+                          ? PixelTheme.gold
+                          : PixelTheme.cyan,
+                    ),
+                    const SizedBox(width: 3),
+                    Flexible(
+                      child: Text(
+                        craftableCount > 0
+                            ? 'Xem ghép ($craftableCount)'
+                            : 'Xem công thức',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: craftableCount > 0
+                              ? PixelTheme.gold
+                              : PixelTheme.cyan,
+                          fontSize: 8.6,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
 
-/// Side-by-side recipe breakdown panel shown when hovering/selecting a component
-/// inside the Item Shelf. Recipes whose second component is already owned in the
-/// bag are sorted first, highlighted in gold, and support 1-tap quick combine!
+/// Inline recipe breakdown panel rendered inside the Item Shelf drawer when
+/// the user explicitly opens recipes (via the footer button or long-pressing a
+/// component). Keeps the hex board completely uncovered while still letting
+/// players inspect recipes and 1-tap quick combine!
 class _ComponentRecipesPanel extends StatelessWidget {
   final SetDefinition set;
   final PlayerState human;
   final String componentId;
   final int? sourceBagIndex;
   final void Function(int fromIdx, int toIdx) onQuickCombine;
+  final VoidCallback onBack;
   final VoidCallback onClose;
 
   const _ComponentRecipesPanel({
@@ -1184,6 +1298,7 @@ class _ComponentRecipesPanel extends StatelessWidget {
     required this.componentId,
     required this.sourceBagIndex,
     required this.onQuickCombine,
+    required this.onBack,
     required this.onClose,
   });
 
@@ -1224,163 +1339,164 @@ class _ComponentRecipesPanel extends StatelessWidget {
       return aReady.compareTo(bReady);
     });
 
-    return Container(
+    return Column(
       key: const Key('component_recipes_panel'),
-      width: 214,
-      margin: const EdgeInsets.only(right: 4),
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: const Color(0xF50E1523),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: PixelTheme.gold, width: 1.5),
-        boxShadow: const [
-          BoxShadow(color: Color(0x88000000), blurRadius: 8),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              PixelItemIcon(item: comp, size: 18),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  'Ghép từ ${comp.shortName}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: PixelTheme.gold,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w900,
-                  ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            InkWell(
+              key: const Key('btn_recipes_back'),
+              onTap: onBack,
+              borderRadius: BorderRadius.circular(4),
+              child: const Padding(
+                padding: EdgeInsets.all(2),
+                child: Icon(Icons.arrow_back, color: PixelTheme.gold, size: 15),
+              ),
+            ),
+            const SizedBox(width: 2),
+            PixelItemIcon(item: comp, size: 16),
+            const SizedBox(width: 3),
+            Expanded(
+              child: Text(
+                comp.shortName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: PixelTheme.gold,
+                  fontSize: 10.0,
+                  fontWeight: FontWeight.w900,
                 ),
               ),
-              InkWell(
-                onTap: onClose,
-                borderRadius: BorderRadius.circular(4),
-                child: const Padding(
-                  padding: EdgeInsets.all(2),
-                  child: Icon(Icons.close, color: Colors.white60, size: 14),
-                ),
+            ),
+            InkWell(
+              onTap: onClose,
+              borderRadius: BorderRadius.circular(4),
+              child: const Padding(
+                padding: EdgeInsets.all(2),
+                child: Icon(Icons.close, color: Colors.white60, size: 14),
               ),
-            ],
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '${entries.length} món có thể ghép',
-            style: const TextStyle(color: PixelTheme.textMuted, fontSize: 8.2),
-          ),
-          const SizedBox(height: 4),
-          Expanded(
-            child: ListView.separated(
-              itemCount: entries.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 3.5),
-              itemBuilder: (_, idx) {
-                final e = entries[idx];
-                final canCraft = sourceBagIndex != null && e.partnerBagIdx != null;
-                final emblemTrait = e.result.isEmblem ? set.emblemTraitFor(e.result.id) : null;
-                final name = ItemsData.displayNameFor(e.result.id, set);
-                final desc = ItemsData.displayDescriptionFor(e.result.id, set);
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          'Ghép ${entries.length} món • Chạm để ghép nhanh',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: PixelTheme.textMuted, fontSize: 7.6),
+        ),
+        const SizedBox(height: 4),
+        Expanded(
+          child: ListView.separated(
+            itemCount: entries.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 3),
+            itemBuilder: (_, idx) {
+              final e = entries[idx];
+              final canCraft = sourceBagIndex != null && e.partnerBagIdx != null;
+              final emblemTrait = e.result.isEmblem ? set.emblemTraitFor(e.result.id) : null;
+              final name = ItemsData.displayNameFor(e.result.id, set);
+              final desc = ItemsData.displayDescriptionFor(e.result.id, set);
 
-                return InkWell(
-                  onTap: canCraft
-                      ? () => onQuickCombine(sourceBagIndex!, e.partnerBagIdx!)
-                      : null,
-                  borderRadius: BorderRadius.circular(5),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3.5),
-                    decoration: BoxDecoration(
+              return InkWell(
+                onTap: canCraft
+                    ? () => onQuickCombine(sourceBagIndex!, e.partnerBagIdx!)
+                    : null,
+                borderRadius: BorderRadius.circular(5),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: canCraft
+                        ? const Color(0xFF232011)
+                        : PixelTheme.bg,
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(
                       color: canCraft
-                          ? const Color(0xFF232011)
-                          : PixelTheme.bg,
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(
-                        color: canCraft
-                            ? PixelTheme.gold
-                            : (emblemTrait?.color.withValues(alpha: 0.6) ??
-                                PixelTheme.border),
-                        width: canCraft ? 1.4 : 0.8,
-                      ),
+                          ? PixelTheme.gold
+                          : (emblemTrait?.color.withValues(alpha: 0.6) ??
+                              PixelTheme.border),
+                      width: canCraft ? 1.4 : 0.8,
                     ),
-                    child: Row(
-                      children: [
-                        PixelItemIcon(item: e.partner, size: 16),
-                        const Text(
-                          '→',
-                          style: TextStyle(
-                            color: PixelTheme.gold,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w900,
-                          ),
+                  ),
+                  child: Row(
+                    children: [
+                      PixelItemIcon(item: e.partner, size: 14),
+                      const Text(
+                        '→',
+                        style: TextStyle(
+                          color: PixelTheme.gold,
+                          fontSize: 8.5,
+                          fontWeight: FontWeight.w900,
                         ),
-                        PixelItemIcon(item: e.result, size: 19),
-                        if (emblemTrait != null) ...[
-                          const SizedBox(width: 2),
-                          TraitIcon(trait: emblemTrait, size: 13),
-                        ],
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                      ),
+                      PixelItemIcon(item: e.result, size: 17),
+                      if (emblemTrait != null) ...[
+                        const SizedBox(width: 1.5),
+                        TraitIcon(trait: emblemTrait, size: 11),
+                      ],
+                      const SizedBox(width: 3.5),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: canCraft
+                                          ? PixelTheme.gold
+                                          : (emblemTrait?.color ?? PixelTheme.textPrimary),
+                                      fontSize: 8.4,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                                if (canCraft) ...[
+                                  const SizedBox(width: 2),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 3, vertical: 0.5),
+                                    decoration: BoxDecoration(
+                                      color: PixelTheme.gold,
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                    child: const Text(
+                                      'GHÉP',
                                       style: TextStyle(
-                                        color: canCraft
-                                            ? PixelTheme.gold
-                                            : (emblemTrait?.color ?? PixelTheme.textPrimary),
-                                        fontSize: 9.2,
+                                        color: Colors.black,
+                                        fontSize: 6.5,
                                         fontWeight: FontWeight.w900,
                                       ),
                                     ),
                                   ),
-                                  if (canCraft)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4, vertical: 0.5),
-                                      decoration: BoxDecoration(
-                                        color: PixelTheme.gold,
-                                        borderRadius: BorderRadius.circular(3),
-                                      ),
-                                      child: const Text(
-                                        'GHÉP',
-                                        style: TextStyle(
-                                          color: Colors.black,
-                                          fontSize: 7.0,
-                                          fontWeight: FontWeight.w900,
-                                        ),
-                                      ),
-                                    ),
                                 ],
+                              ],
+                            ),
+                            Text(
+                              desc,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: PixelTheme.textMuted,
+                                fontSize: 7.1,
                               ),
-                              Text(
-                                desc,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: PixelTheme.textMuted,
-                                  fontSize: 7.7,
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

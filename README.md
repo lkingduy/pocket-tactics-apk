@@ -1,11 +1,16 @@
-# Pocket Tactics v4.4.0 (4★ • Tộc/Hệ 19 Mùa Chuẩn • Vòng Đi Chợ & Linh Thú Mượt • Stack & VFX Đồ)
+# Pocket Tactics v4.4.1 (Sửa Kệ Đồ Không Che Sân • Gán Đồ Mượt • Công Thức Ghép Gọn Trong Kệ)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.4.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.4.0.apk) (phiên bản `v4.4.0`, `61.3 MiB` / `64.2 MB`).
+## Tải file APK mới nhất (v4.4.1)
+Tải trực tiếp file [`releases/pocket-tactics-v4.4.1.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.4.1.apk) (phiên bản `v4.4.1`, `61.3 MiB` / `64.3 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.4.1 (Sửa Kệ Đồ Không Che Bàn Cờ)
+- **Không còn mở rộng bảng ghép đồ che mất sân khi chạm mảnh đồ**: khi chạm, hover hoặc kéo một mảnh đồ trong **KỆ ĐỒ**, độ rộng kệ giữ nguyên `176px` để bàn cờ luôn thoáng, dễ chạm hoặc kéo-thả gán đồ cho tướng ngay lập tức.
+- **Thẻ xem nhanh & nút Công thức ngay trong Kệ Đồ**: khi chọn mảnh đồ, phía dưới kệ hiện tên/chỉ số ngắn gọn kèm nút **Xem ghép (N)** / **Xem công thức** (và vẫn hỗ trợ **nhấn giữ** vào mảnh đồ).
+- **Bảng Công Thức Ghép mở gọn ngay bên trong Kệ Đồ**: hiển thị đầy đủ các món có thể ghép, ưu tiên món ghép được ngay kèm nút **GHÉP** 1 chạm và nút quay lại `←` mà không tràn ra bàn cờ.
 
 ## Điểm mới ở bản v4.4.0 (4★, Rà Soát 19 Mùa Tộc/Hệ, Stack/VFX Đồ & Đại Tu UX)
 - **Đổi chỗ thanh Shop chuẩn thao tác tay**: chuyển **Mua XP & Đổi Shop** sang bên **trái** (`Lv/XP + Mua XP + Đổi Shop`), đặt nút **CHIẾN!** + Vàng/Lợi tức/Khóa shop sang bên **phải**.

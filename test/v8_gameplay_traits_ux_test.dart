@@ -18,6 +18,7 @@ import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/screens/game_screen.dart';
 import 'package:pocket_tactics/widgets/game/champion_card.dart';
+import 'package:pocket_tactics/widgets/game/right_player_rail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 SetDefinition _loadSet(String filename) => SetDefinition.fromJson(
@@ -61,32 +62,91 @@ void main() {
       }
     });
 
-    testWidgets('Component recipes panel opens on tap in Kệ Đồ and prioritizes craftable items', (tester) async {
-      tester.view.physicalSize = const Size(960, 540);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-
+    testWidgets('Component tap keeps Kệ Đồ width fixed for equipping; recipes open inline inside drawer', (tester) async {
       final s1 = _loadSet('set_01_classic.json');
-      final gc = GameController.newMatch(s1, tacticianId: 'pengu');
-      gc.finishCarouselNow();
-      gc.human.itemBag
-        ..clear()
-        ..addAll(['bf_sword', 'recurve_bow']);
+      for (final size in const [Size(844, 390), Size(960, 540)]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(MaterialApp(home: GameScreen(controller: gc)));
-      await tester.pump(const Duration(milliseconds: 100));
+        final gc = GameController.newMatch(s1, tacticianId: 'pengu');
+        gc.finishCarouselNow();
+        gc.human.itemBag
+          ..clear()
+          ..addAll(['cloak', 'sword']);
 
-      // Open Kệ Đồ
-      await tester.tap(find.byKey(const Key('btn_item_shelf')));
-      await tester.pump(const Duration(milliseconds: 120));
-      expect(tester.takeException(), isNull);
-
-      final bfFinder = find.text('Kiếm BF');
-      if (bfFinder.evaluate().isNotEmpty) {
-        await tester.tap(bfFinder.first);
+        await tester.pumpWidget(MaterialApp(
+          home: GameScreen(key: ValueKey(size), controller: gc),
+        ));
         await tester.pump(const Duration(milliseconds: 100));
+
+        // Open Kệ Đồ
+        await tester.tap(find.byKey(const Key('btn_item_shelf')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(tester.takeException(), isNull, reason: 'Overflow opening Kệ Đồ at $size');
+
+        final drawerWidthBefore = tester.getRect(find.byType(RightPlayerRail)).width;
+        expect(gc.human.itemBag, equals(['cloak', 'sword']));
+        expect(drawerWidthBefore, greaterThan(250), reason: 'Kệ Đồ drawer should be open at $size (got width=$drawerWidthBefore)');
+        expect(find.text('Chạm/kéo lên tướng • Giữ: ghép'), findsOneWidget);
+
+        // Tap component: selects it for equipping WITHOUT expanding recipes onto the board!
+        await tester.tap(find.byKey(const Key('bag_item_0')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(tester.takeException(), isNull, reason: 'Overflow tapping component at $size');
+        expect(gc.selectedItemId, 'cloak');
+        expect(find.byKey(const Key('component_recipes_panel')), findsNothing);
+        expect(find.byKey(const Key('selected_item_footer')), findsOneWidget);
+        expect(find.byKey(const Key('btn_component_recipes')), findsOneWidget);
+        expect(
+          tester.getRect(find.byType(RightPlayerRail)).width,
+          drawerWidthBefore,
+          reason: 'Selecting a component must not expand over the board at $size',
+        );
+
+        // Open inline recipes panel explicitly via footer button
+        await tester.tap(find.byKey(const Key('btn_component_recipes')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(tester.takeException(), isNull, reason: 'Overflow in inline recipes at $size');
         expect(find.byKey(const Key('component_recipes_panel')), findsOneWidget);
         expect(find.text('GHÉP'), findsWidgets);
+        expect(
+          tester.getRect(find.byType(RightPlayerRail)).width,
+          drawerWidthBefore,
+          reason: 'Inline recipes panel must stay within Kệ Đồ width at $size',
+        );
+
+        // Back button returns to item grid cleanly
+        await tester.tap(find.byKey(const Key('btn_recipes_back')));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const Key('component_recipes_panel')), findsNothing);
+        expect(find.byKey(const Key('bag_item_0')), findsOneWidget);
+
+        // Long-press also opens inline recipes, and tapping GHÉP quick-combines
+        await tester.longPress(find.byKey(const Key('bag_item_0')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(find.byKey(const Key('component_recipes_panel')), findsOneWidget);
+        await tester.tap(find.text('GHÉP').first);
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(find.byKey(const Key('component_recipes_panel')), findsNothing);
+        expect(gc.human.itemBag.length, 1);
+
+        // Tap combined item and equip onto a champion cleanly
+        await tester.tap(find.byKey(const Key('bag_item_0')));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(gc.selectedItemId, isNotNull);
+        expect(
+          tester.getRect(find.byType(RightPlayerRail)).width,
+          drawerWidthBefore,
+        );
+        if (gc.human.units.isNotEmpty) {
+          final target = gc.human.units.first;
+          final beforeItems = target.itemIds.length;
+          gc.selectUnit(target.id);
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(target.itemIds.length, beforeItems + 1);
+          expect(gc.selectedItemId, isNull);
+        }
       }
     });
 
