@@ -15,14 +15,14 @@
     {
       "id": "noble",
       "name": "Quý Tộc",
-      "description": "Mốc 3: buff 1 đồng minh. Mốc 6: cả đội +60 Giáp/KP & hồi 30 HP mỗi đòn đánh.",
+      "description": "Mốc 3: buff 1 đồng minh ngẫu nhiên. Mốc 6: buff cả đội (+50/+60 Giáp/KP & hồi 30/35 Máu mỗi đòn đánh).",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "1 đồng minh +50 Giáp/KP, hồi 30 HP",
+          "label": "1 đồng minh +50 Giáp/KP, hồi 30 HP/đòn",
           "tier": "bronze",
           "bonus": {}
         },
@@ -38,14 +38,14 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Gây sát thương chuẩn xuyên mọi Giáp và Kháng phép.",
+      "description": "Hư Không gây 25%/45% sát thương chuẩn xuyên mọi Giáp và Kháng phép.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "1 Hư Không gây ST chuẩn",
+          "label": "25% ST chuẩn +18% ST (Hư Không)",
           "tier": "bronze",
           "bonus": {
             "damageAmp": 0.18
@@ -53,7 +53,7 @@
         },
         {
           "count": 4,
-          "label": "Mọi Hư Không gây ST chuẩn",
+          "label": "45% ST chuẩn +35% ST (Hư Không)",
           "tier": "gold",
           "bonus": {
             "damageAmp": 0.35
@@ -139,26 +139,22 @@
     {
       "id": "imperial",
       "name": "Đế Chế",
-      "description": "Mốc 2: 1 Đế Chế ngẫu nhiên gây +100% ST. Mốc 4: tất cả Đế Chế gây +100% ST.",
+      "description": "Mốc 2: 1 Đế Chế ngẫu nhiên gây +100% sát thương. Mốc 4: tất cả Đế Chế gây +100% sát thương.",
       "color": "#DC2626",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "1 Đế Chế +40% ST",
+          "label": "1 Đế Chế ngẫu nhiên +100% ST",
           "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.25
-          }
+          "bonus": {}
         },
         {
           "count": 4,
-          "label": "Mọi Đế Chế +75% ST",
+          "label": "Tất cả Đế Chế +100% ST",
           "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.65
-          }
+          "bonus": {}
         }
       ],
       "mechanicKey": "s1_imperial"
@@ -166,25 +162,25 @@
     {
       "id": "wild",
       "name": "Hoang Dã",
-      "description": "Mỗi đòn đánh cộng dồn +10% TĐ (tối đa 5 tầng). Mốc 4: không thể bị né.",
+      "description": "Mỗi đòn đánh cộng dồn +10% Tốc đánh (tối đa 5 tầng). Mốc 4: cả đội hưởng + đòn đánh không thể bị né.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "Hoang Dã +10% TĐ/đòn",
+          "label": "Hoang Dã +10% TĐ mỗi đòn (tối đa 5)",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.2
+            "attackSpeed": 0.15
           }
         },
         {
           "count": 4,
-          "label": "Cả đội +12% TĐ/đòn, không trượt",
+          "label": "Cả đội +12% TĐ/đòn, không thể bị né",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.45
+            "attackSpeed": 0.3
           }
         }
       ],
@@ -193,30 +189,26 @@
     {
       "id": "yordle",
       "name": "Yordle",
-      "description": "Tăng 30%/60% tỉ lệ Né đòn đánh thường thật (bị khắc chế bởi Hoang Dã 4).",
+      "description": "Yordle có 30%/60% tỉ lệ Né đòn đánh thường thật (bị khắc chế bởi Hoang Dã 4).",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "30% giảm ST nhận vào",
+          "label": "30% Né đòn đánh thường",
           "tier": "bronze",
-          "bonus": {
-            "damageReduction": 0.22
-          }
+          "bonus": {}
         },
         {
           "count": 6,
-          "label": "55% giảm ST nhận vào",
+          "label": "60% Né đòn đánh thường",
           "tier": "gold",
-          "bonus": {
-            "damageReduction": 0.38
-          }
+          "bonus": {}
         }
       ],
-      "emblemComponent": "glove",
-      "mechanicKey": "yordle_dodge"
+      "mechanicKey": "yordle_dodge",
+      "emblemComponent": "glove"
     },
     {
       "id": "phantom",
@@ -286,18 +278,17 @@
     {
       "id": "dragon",
       "name": "Rồng",
-      "description": "Giảm 75% sát thương phép nhận vào.",
+      "description": "Rồng miễn nhiễm phần lớn phép thuật: giảm 75% sát thương phép nhận vào.",
       "color": "#FB923C",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+75% Kháng phép (Rồng)",
+          "label": "Giảm 75% sát thương phép nhận vào",
           "tier": "gold",
           "bonus": {
-            "mr": 120,
-            "damageReduction": 0.25
+            "mr": 80
           }
         }
       ],
@@ -306,27 +297,27 @@
     {
       "id": "ninja",
       "name": "Nhẫn Giả",
-      "description": "Chỉ kích hoạt khi có đúng 1 hoặc 4 Nhẫn Giả: tăng vọt SMCK & SMPT.",
+      "description": "Chỉ kích hoạt khi có ĐÚNG 1 hoặc 4 Nhẫn Giả trên bàn: tăng mạnh SMCK & SMPT.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+50 SMCK & SMPT (1 Nhẫn Giả)",
+          "label": "+50 SMCK & SMPT (đúng 1 Nhẫn Giả)",
           "tier": "silver",
           "bonus": {
-            "ad": 40,
-            "ap": 40
+            "ad": 50,
+            "ap": 50
           }
         },
         {
           "count": 4,
-          "label": "+120 SMCK & SMPT (4 Nhẫn Giả)",
+          "label": "+120 SMCK & SMPT (đủ 4 Nhẫn Giả)",
           "tier": "gold",
           "bonus": {
-            "ad": 95,
-            "ap": 95
+            "ad": 120,
+            "ap": 120
           }
         }
       ],
@@ -354,14 +345,14 @@
     {
       "id": "exile",
       "name": "Lưu Đày",
-      "description": "Nếu đầu trận đứng một mình (không cạnh đồng minh) nhận lá chắn 450 HP.",
+      "description": "Nếu đầu trận đứng một mình (không cạnh đồng minh), nhận lá chắn 450 HP.",
       "color": "#E2E8F0",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+450 Khiên mở màn",
+          "label": "+450 Khiên khi đứng một mình",
           "tier": "gold",
           "bonus": {}
         }
@@ -371,41 +362,38 @@
     {
       "id": "knight",
       "name": "Hiệp Sĩ",
-      "description": "Chặn trực tiếp 15/35/60 sát thương nhận vào cho cả đội.",
+      "description": "Cả đội chặn trực tiếp 15/35/60 sát thương nhận vào từ mọi đòn đánh và kỹ năng.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "Giảm 10% ST nhận",
+          "label": "Chặn 15 ST mỗi đòn (toàn đội)",
           "tier": "bronze",
           "bonus": {
-            "damageReduction": 0.1,
             "armor": 15
           }
         },
         {
           "count": 4,
-          "label": "Giảm 22% ST nhận",
+          "label": "Chặn 35 ST mỗi đòn (toàn đội)",
           "tier": "gold",
           "bonus": {
-            "damageReduction": 0.22,
-            "armor": 30
+            "armor": 25
           }
         },
         {
           "count": 6,
-          "label": "Giảm 36% ST nhận",
+          "label": "Chặn 60 ST mỗi đòn (toàn đội)",
           "tier": "prismatic",
           "bonus": {
-            "damageReduction": 0.36,
-            "armor": 50
+            "armor": 40
           }
         }
       ],
-      "emblemComponent": "vest",
-      "mechanicKey": "knight"
+      "mechanicKey": "knight",
+      "emblemComponent": "vest"
     },
     {
       "id": "sorcerer",
@@ -443,8 +431,8 @@
           }
         }
       ],
-      "emblemComponent": "rod",
-      "mechanicKey": "arcanist"
+      "mechanicKey": "arcanist",
+      "emblemComponent": "rod"
     },
     {
       "id": "assassin",
@@ -591,8 +579,8 @@
           }
         }
       ],
-      "emblemComponent": "bow",
-      "mechanicKey": "blademaster_extra"
+      "mechanicKey": "blademaster_extra",
+      "emblemComponent": "bow"
     },
     {
       "id": "elementalist",
@@ -624,7 +612,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+45 Giáp toàn đội",
+          "label": "+45 Giáp cho đồng minh liền kề (cộng dồn)",
           "tier": "gold",
           "bonus": {}
         }
@@ -694,8 +682,8 @@
           }
         }
       ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "shapeshifter_transform"
+      "mechanicKey": "shapeshifter_transform",
+      "emblemComponent": "cloak"
     }
   ],
   "champions": [

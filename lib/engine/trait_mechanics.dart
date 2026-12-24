@@ -176,6 +176,32 @@ class TraitMechanics {
     if (bgTier > 0 && has('bodyguard')) {
       u.shield += 180.0 * bgTier;
     }
+
+    // Set 18 Riftbeast empower
+    final rbTier = mech('riftbeast');
+    if (rbTier > 0 && has('riftbeast')) {
+      u.maxHp += 140.0 * rbTier;
+      u.hp = u.maxHp;
+      u.damageAmp += 0.08 * rbTier;
+    }
+
+    // Set 19 Composer (Malzahar) team AP
+    if (mech('composer') > 0) {
+      u.ap += has('composer') ? 36.0 : 18.0;
+    }
+
+    // Set 19 One Monster Band (Baron Nashor) unstoppable power
+    if (mech('one_monster_band') > 0 && has('one_monster_band')) {
+      u.ccImmuneTimer = max(u.ccImmuneTimer, 99.0);
+      u.damageAmp += 0.18;
+    }
+
+    // Set 19 Collab bonus
+    final collabTier = mech('collab');
+    if (collabTier > 0 && has('collab')) {
+      u.ad += collabTier >= 2 ? 25.0 : 12.0;
+      u.ap += collabTier >= 2 ? 25.0 : 12.0;
+    }
   }
 
   /// Applies board-positional, team-targeting, and summon trait effects at combat start.
@@ -279,13 +305,13 @@ class TraitMechanics {
         }
       }
 
-      // 5. Noble (S1): tier 1 buffs 1 random ally, tier 2+ buffs ALL allies (+AR/MR + on-hit heal!)
+      // 5. Noble (S1): tier 1 buffs 1 random ally (+50 AR/MR), tier 2+ buffs ALL allies (+60 AR/MR + on-hit heal!)
       final nobleTier = mechs['s1_noble'] ?? 0;
       if (nobleTier > 0) {
         final targets = nobleTier >= 2
             ? allies
             : [allies[rng.nextInt(allies.length)]];
-        final bonusRes = nobleTier >= 2 ? 60.0 : 25.0;
+        final bonusRes = nobleTier >= 2 ? 60.0 : 50.0;
         for (final t in targets) {
           t.armor += bonusRes;
           t.mr += bonusRes;
@@ -557,6 +583,97 @@ class TraitMechanics {
           range: 3,
           color: const Color(0xFFFB923C),
         );
+      }
+
+      // Set 2 Mountain: random ally gains 1500 Stoneshield at combat start
+      if ((mechs['mountain'] ?? 0) > 0 && allies.isNotEmpty) {
+        final target = allies[rng.nextInt(allies.length)];
+        target.shield += 1500.0;
+        floatingTexts.add(FloatingText(
+          text: 'KHIÊN ĐÁ +1500',
+          row: target.visualRow,
+          col: target.visualCol,
+          color: const Color(0xFFD97706),
+        ));
+      }
+
+      // Set 2 Woodland: clone 1 (tier 1) or all (tier 2) Woodland units
+      final woodTier = mechs['woodland'] ?? 0;
+      if (woodTier > 0) {
+        final woods = allies.where((x) => x.traits.contains('woodland')).toList();
+        if (woods.isNotEmpty) {
+          final targets = woodTier >= 2 ? woods : [woods[rng.nextInt(woods.length)]];
+          for (final w in targets) {
+            spawnSummon(
+              team: team,
+              name: '${w.name} (Sao)',
+              spriteKey: 'jade_statue',
+              row: frontRow,
+              col: w.col,
+              hp: w.maxHp * 0.85,
+              ad: w.ad * 0.85,
+              range: w.range,
+              color: const Color(0xFF22C55E),
+            );
+          }
+        }
+      }
+
+      // Set 19 Emo (Amumu): bonus AR/MR if isolated at combat start
+      if ((mechs['emo_s19'] ?? 0) > 0) {
+        for (final u in allies.where((x) => x.traits.contains('emo'))) {
+          final hasAdj = allies.any(
+            (a) => a.uid != u.uid && HexGrid.hexDistance(u.row, u.col, a.row, a.col) == 1,
+          );
+          if (!hasAdj) {
+            final res = u.starLevel >= 3 ? 55.0 : (u.starLevel == 2 ? 40.0 : 25.0);
+            u.armor += res;
+            u.mr += res;
+            floatingTexts.add(FloatingText(
+              text: 'EMO +${res.toInt()} GIẤP/KP',
+              row: u.visualRow,
+              col: u.visualCol,
+              color: const Color(0xFF6366F1),
+            ));
+          }
+        }
+      }
+
+      // Set 19 Boy Band (Rakan): accompanied by 2 clones (50% HP, 30% dmg)
+      if ((mechs['boy_band'] ?? 0) > 0) {
+        final rakans = allies.where((x) => x.traits.contains('boy_band')).toList();
+        if (rakans.isNotEmpty) {
+          final r = rakans.first;
+          for (int i = 0; i < 2; i++) {
+            spawnSummon(
+              team: team,
+              name: 'Phân thân Rakan',
+              spriteKey: 'minion_melee',
+              row: frontRow,
+              col: (r.col + (i == 0 ? -1 : 1)).clamp(0, HexGrid.cols - 1),
+              hp: r.maxHp * 0.50,
+              ad: r.ad * 0.30,
+              range: max(1, r.range),
+              color: const Color(0xFFEC4899),
+            );
+          }
+        }
+      }
+
+      // Set 19 Beach Pop: adjacent instrument empower shield
+      final bpTier = mechs['beach_pop'] ?? 0;
+      if (bpTier > 0) {
+        for (final a in allies.where((x) => x.traits.contains('beach_pop'))) {
+          a.shield += 140.0 * bpTier;
+        }
+      }
+
+      // Set 19 R&B (Mel & Rell): damage reduction / link shield
+      final rnbTier = mechs['rnb'] ?? 0;
+      if (rnbTier > 0) {
+        for (final a in allies) {
+          a.damageReduction = (a.damageReduction + 0.08 * rnbTier).clamp(0.0, 0.65);
+        }
       }
     }
   }

@@ -71,7 +71,7 @@ void main() {
           expect(s.features.hasCarousel, isTrue);
         }
         if (s.seasonNumber == 16) {
-          expect(s.champions.where((c) => c.isUnlockable).length, 16);
+          expect(s.champions.where((c) => c.isUnlockable).length, 20);
         }
         if (s.seasonNumber == 19) {
           expect(s.champions.where((c) => c.isUnlockable).length, 28);

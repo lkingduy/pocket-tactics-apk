@@ -13,51 +13,687 @@
   "boardBorder": "#C026D3",
   "traits": [
     {
-      "id": "kda",
-      "name": "K/DA",
-      "description": "Ô Sân Khấu phát sáng buff mạnh Máu & SMCK/SMPT.",
-      "color": "#E879F9",
+      "id": "8bit",
+      "name": "8-bit",
+      "description": "Tính điểm cho lượng sát thương đội của bạn gây ra. Với mỗi điểm cao bạn vượt qua, tướng 8-bit nhận Sức Mạnh Công Kích. 5% SMCK 5% SMCK và mở khóa điểm cao cuối cùng. Bạn sẽ nhận được một phần thưởng đặc biệt khi vượt qua điểm số này. Thưởng: % SMCK (/10)",
+      "color": "#38BDF8",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "5% SMCK",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 5
+          }
+        },
+        {
+          "count": 4,
+          "label": "9% SMCK",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 9
+          }
+        },
+        {
+          "count": 6,
+          "label": "14% SMCK và mở khóa điểm cao cuối cùng. Bạn sẽ nhận được một phần thưởng đặc biệt khi vượt qua điểm số này.",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 14
+          }
+        }
+      ],
+      "emblemComponent": "bow"
+    },
+    {
+      "id": "big_shot",
+      "name": "Tai To Mặt Lớn",
+      "description": "Tướng Tai To Mặt Lớn nhận Sức Mạnh Công Kích, tăng thêm trong 3 giây khi họ sử dụng Kỹ Năng. 10% SMCK, 40% sau khi thi triển kỹ năng",
+      "color": "#F59E0B",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "10% SMCK, 40% sau khi thi triển kỹ năng",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 18,
+            "damageAmp": 0.08
+          }
+        },
+        {
+          "count": 4,
+          "label": "20% SMCK, 80% sau khi thi triển kỹ năng",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 36,
+            "damageAmp": 0.16
+          }
+        },
+        {
+          "count": 6,
+          "label": "40% SMCK, 160% sau khi thi triển kỹ năng",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 54,
+            "damageAmp": 0.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "breakout",
+      "name": "Đột Phá",
+      "description": "(duy nhất) Akali tham gia ban nhạc K/DA hoặc True Damage tùy theo tộc/hệ có nhiều tướng xuất trận hơn trên sàn đấu. Cô nhận được một Kỹ Năng khác nhau tùy theo ban nhạc cô tham gia.",
+      "color": "#A855F7",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+22 SMPT, +1 Mana/s",
+          "tier": "gold",
+          "bonus": {
+            "ap": 22,
+            "manaPerSec": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruiser",
+      "name": "Đấu Sĩ",
+      "description": "Đội của bạn nhận 100 Máu. Tướng Đấu Sĩ nhận thêm Máu tối đa. 20% tối đa Máu",
+      "color": "#EF4444",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "20% tối đa Máu",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220
+          }
+        },
+        {
+          "count": 4,
+          "label": "45% tối đa Máu",
+          "tier": "silver",
+          "bonus": {
+            "hp": 440
+          }
+        },
+        {
+          "count": 6,
+          "label": "90% tối đa Máu",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 660
+          }
+        }
+      ],
+      "mechanicKey": "bruiser"
+    },
+    {
+      "id": "country",
+      "name": "Đồng Quê",
+      "description": "Khi đội của bạn mất đi 30% Máu, triệu hồi Chiến Mã để cường hóa cho cả đội. Mỗi cấp sao của tướng Đồng Quê tăng Máu và Sức Mạnh Công Kích cho Chiến Mã. Chiến Mã Chiến Mã Nửa Đêm Chiến Mã Khẩn Cầu Địa Ngục",
+      "color": "#F97316",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 3,
-          "label": "+10% HP/AD/AP (+180 HP)",
+          "label": "Chiến Mã",
           "tier": "bronze",
           "bonus": {
-            "hp": 180,
-            "ad": 12,
-            "ap": 12
+            "ad": 18,
+            "damageAmp": 0.08
           }
         },
         {
           "count": 5,
-          "label": "+16% HP/AD/AP (+300 HP)",
-          "tier": "silver",
+          "label": "Chiến Mã Nửa Đêm",
+          "tier": "prismatic",
           "bonus": {
-            "hp": 300,
-            "ad": 22,
-            "ap": 22
+            "ad": 36,
+            "damageAmp": 0.16
           }
         },
         {
           "count": 7,
-          "label": "+26% HP/AD/AP (+480 HP)",
-          "tier": "gold",
+          "label": "Chiến Mã Khẩn Cầu Địa Ngục",
+          "tier": "prismatic",
           "bonus": {
-            "hp": 480,
-            "ad": 36,
-            "ap": 36
+            "ad": 54,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "mechanicKey": "country"
+    },
+    {
+      "id": "crowd_diver",
+      "name": "Cuồng Nhiệt",
+      "description": "Sau khi bị hạ gục, tướng Cuồng Nhiệt sẽ nhảy lên kẻ địch ở xa nhất, gây 300 sát thương phép. Các kẻ địch trong phạm vi 1 ô bị Choáng trong 1.5 giây. Họ còn nhận thêm Khuếch Đại Sát Thương, tăng 1% mỗi giây. 12% Khuếch đại ST",
+      "color": "#EC4899",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "12% Khuếch đại ST",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 4,
+          "label": "30% Khuếch đại ST",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 200,
+            "ad": 16,
+            "ap": 20,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 6,
+          "label": "45% Khuếch đại ST",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 300,
+            "ad": 24,
+            "ap": 30,
+            "damageAmp": 0.18
+          }
+        }
+      ],
+      "mechanicKey": "crowd_diver"
+    },
+    {
+      "id": "dazzler",
+      "name": "Tuyệt Sắc",
+      "description": "Các Kỹ Năng của tướng Tuyệt Sắc làm giảm 10% sát thương của mục tiêu và gây thêm sát thương phép trong 2 giây. 20% sát thương phép",
+      "color": "#FACC15",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "20% sát thương phép",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 22,
+            "manaPerSec": 1
+          }
+        },
+        {
+          "count": 4,
+          "label": "60% sát thương phép",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 44,
+            "manaPerSec": 2
+          }
+        },
+        {
+          "count": 6,
+          "label": "110% sát thương phép",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 66,
+            "manaPerSec": 3
+          }
+        }
+      ],
+      "mechanicKey": "dazzler"
+    },
+    {
+      "id": "disco",
+      "name": "Disco",
+      "description": "Triệu hồi một Quả Cầu Disco di động. Bắt Đầu Giao Tranh: Các đồng minh đứng cạnh quả cầu này nhận thêm Tốc Độ Đánh, hồi máu ngay lập tức và mỗi 3 giây. 5% Tốc đánh và tối đa 2% Máu 2 Quả Cầu Disco, 5% Tốc đánh và tối đa 2% Máu",
+      "color": "#38BDF8",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "5% Tốc đánh và tối đa 2% Máu",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.05
+          }
+        },
+        {
+          "count": 4,
+          "label": "8% Tốc đánh và tối đa 3% Máu",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.08
+          }
+        },
+        {
+          "count": 5,
+          "label": "2 Quả Cầu Disco, 12% Tốc đánh và tối đa 4.5% Máu",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.12
+          }
+        },
+        {
+          "count": 6,
+          "label": "20% Tốc đánh và tối đa 5% Máu",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.2
+          }
+        }
+      ],
+      "mechanicKey": "disco"
+    },
+    {
+      "id": "edm",
+      "name": "EDM",
+      "description": "Sử dụng bộ chọn EDM để chọn một tướng EDM và xem tần số của mỗi tướng. Tại tần số của tướng được chọn, tướng EDM của bạn sẽ thi triển Kỹ Năng được chọn với hiệu quả được sửa đổi. 90% hiệu quả 90% hiệu quả, - giây",
+      "color": "#6366F1",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "90% hiệu quả",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 3,
+          "label": "110% hiệu quả",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 200,
+            "ad": 16,
+            "ap": 20,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "125% hiệu quả, -1 giây",
+          "tier": "silver",
+          "bonus": {
+            "hp": 300,
+            "ad": 24,
+            "ap": 30,
+            "damageAmp": 0.18
+          }
+        },
+        {
+          "count": 5,
+          "label": "145% hiệu quả, -1 giây",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 400,
+            "ad": 32,
+            "ap": 40,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "mechanicKey": "edm"
+    },
+    {
+      "id": "edgelord",
+      "name": "Thánh Ra Vẻ",
+      "description": "Tướng Thánh Ra Vẻ nhận Tốc Độ Đánh, tăng thêm gấp đôi khi mục tiêu của họ còn dưới 50% Máu. Tướng Thánh Ra Vẻ trong phạm vi 1 ô sẽ lướt xuyên qua mục tiêu bằng đòn đánh tiếp theo. 30% Tốc đánh",
+      "color": "#F97316",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "30% Tốc đánh",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.3
+          }
+        },
+        {
+          "count": 5,
+          "label": "55% Tốc đánh",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.55
+          }
+        },
+        {
+          "count": 7,
+          "label": "105% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 1.05
+          }
+        }
+      ],
+      "mechanicKey": "edgelord"
+    },
+    {
+      "id": "emo",
+      "name": "Emo",
+      "description": "Kỹ Năng của tướng Emo tiêu hao ít Năng Lượng hơn để thi triển và họ nhận thêm Năng Lượng mỗi khi tướng đồng minh bị hạ gục. giảm 20%, nhận 20 Mana SMPT; giảm 20%, nhận 20 Mana",
+      "color": "#6366F1",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "giảm 20%, nhận 20 Mana",
+          "tier": "bronze",
+          "bonus": {
+            "manaPerSec": 2,
+            "ap": 10
+          }
+        },
+        {
+          "count": 4,
+          "label": "giảm 30%, nhận 30 Mana",
+          "tier": "prismatic",
+          "bonus": {
+            "manaPerSec": 4,
+            "ap": 20
+          }
+        },
+        {
+          "count": 6,
+          "label": "15 SMPT; giảm 35%, nhận 35 Mana",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 15
+          }
+        }
+      ],
+      "emblemComponent": "tear"
+    },
+    {
+      "id": "executioner",
+      "name": "Đao Phủ",
+      "description": "Kỹ Năng của Đao Phủ có thể gây chí mạng và họ nhận thêm Sát Thương Chí Mạng. Tỉ Lệ Chí Mạng tăng theo lượng Máu đã mất của mục tiêu. 5% STCM. Tối đa 25% TLCM",
+      "color": "#22D3EE",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "5% STCM. Tối đa 25% TLCM",
+          "tier": "bronze",
+          "bonus": {
+            "critChance": 0.2,
+            "damageAmp": 0.1
+          }
+        },
+        {
+          "count": 4,
+          "label": "15% STCM. Tối đa 80% TLCM",
+          "tier": "silver",
+          "bonus": {
+            "critChance": 0.4,
+            "damageAmp": 0.2
+          }
+        },
+        {
+          "count": 6,
+          "label": "30% STCM. Tối đa 160% TLCM",
+          "tier": "prismatic",
+          "bonus": {
+            "critChance": 0.6,
+            "damageAmp": 0.3
+          }
+        }
+      ],
+      "mechanicKey": "executioner"
+    },
+    {
+      "id": "guardian",
+      "name": "Hộ Pháp",
+      "description": "Một lần mỗi giao tranh, khi xuống dưới 50% Máu, Hộ Pháp tạo một lá chắn theo Máu tối đa của bản thân cho mình và đồng minh gần nhất.",
+      "color": "#C084FC",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "25%",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220
+          }
+        },
+        {
+          "count": 4,
+          "label": "45%",
+          "tier": "silver",
+          "bonus": {
+            "hp": 440
+          }
+        },
+        {
+          "count": 6,
+          "label": "70%",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 660
+          }
+        }
+      ],
+      "mechanicKey": "guardian_shield"
+    },
+    {
+      "id": "heartsteel",
+      "name": "Heartsteel",
+      "description": "Thu thập Trái Tim khi tiêu diệt kẻ địch. Nhận nhiều hơn nữa khi thua giao tranh với người chơi. Sau mỗi 4 vòng giao tranh người chơi, chuyển đổi số Trái Tim thành những phần thưởng đầy uy lực! 1x Trái Tim 1x Trái Tim, Nhận phần thưởng mỗi vòng đấu và giữ % Trái Tim của bạn!",
+      "color": "#F472B6",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "1x Trái Tim",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 80,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 5,
+          "label": "2x Trái Tim",
+          "tier": "silver",
+          "bonus": {
+            "hp": 160,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 7,
+          "label": "5.5x Trái Tim",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 240,
+            "damageAmp": 0.18
           }
         },
         {
           "count": 10,
-          "label": "+50% HP/AD/AP (+850 HP)",
+          "label": "20x Trái Tim, Nhận phần thưởng mỗi vòng đấu và giữ 80% Trái Tim của bạn!",
           "tier": "prismatic",
           "bonus": {
-            "hp": 850,
-            "ad": 65,
-            "ap": 65
+            "hp": 320,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "mechanicKey": "heartsteel",
+      "emblemComponent": "belt"
+    },
+    {
+      "id": "hyperpop",
+      "name": "Hyperpop",
+      "description": "Khi sử dụng Kỹ Năng, tướng Hyperpop ban Năng Lượng và Tốc Độ Đánh trong 4 giây cho 2 đồng minh gần nhất. 5 Mana và 8% Tốc đánh",
+      "color": "#E879F9",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "5 Mana và 8% Tốc đánh",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.08
+          }
+        },
+        {
+          "count": 2,
+          "label": "10 Mana và 15% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.15
+          }
+        },
+        {
+          "count": 3,
+          "label": "15 Mana và 30% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.3
+          }
+        },
+        {
+          "count": 4,
+          "label": "20 Mana và 50% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.5
+          }
+        }
+      ],
+      "mechanicKey": "hyperpop"
+    },
+    {
+      "id": "illbeats",
+      "name": "ILLBEATS",
+      "description": "(duy nhất) Nhận 2/2/8 Xúc Tu Linh Hồn có thể di chuyển, dựa trên cấp sao của Illaoi. Các Xúc Tu nhận được Giáp và Kháng Phép cộng thêm của Illaoi.",
+      "color": "#60A5FA",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+25 KP, +6% Chống chịu",
+          "tier": "gold",
+          "bonus": {
+            "mr": 25,
+            "damageReduction": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "jazz",
+      "name": "Jazz",
+      "description": "Với mỗi tộc/hệ đang kích hoạt (trừ những tộc hệ độc nhất), đội của bạn nhận thêm Máu và Khuếch Đại Sát Thương. 1.5% Máu, 1% Khuếch đại ST Máu Cộng Thêm: % Khuếch Đại Sát Thương: %",
+      "color": "#F59E0B",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "1.5% Máu, 1% Khuếch đại ST",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 3,
+          "label": "2.5% Máu, 1.5% Khuếch đại ST",
+          "tier": "silver",
+          "bonus": {
+            "hp": 200,
+            "ad": 16,
+            "ap": 20,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "4% Máu, 2% Khuếch đại ST",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 300,
+            "ad": 24,
+            "ap": 30,
+            "damageAmp": 0.18
+          }
+        }
+      ],
+      "mechanicKey": "jazz",
+      "emblemComponent": "cloak"
+    },
+    {
+      "id": "kda",
+      "name": "K/DA",
+      "description": "Đội của bạn nhận Máu tối đa, Sức Mạnh Phép Thuật và Sức Mạnh Công Kích nếu họ đứng trên ô phát sáng. Tướng K/DA nhận được gấp đôi! 9% tối đa Máu, 9% SMPTSMCK 9% tối đa Máu, 9% SMPTSMCK, None năng lượng mỗi giây",
+      "color": "#10B981",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "9% tối đa Máu, 9% SMPTSMCK",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 9
+          }
+        },
+        {
+          "count": 5,
+          "label": "15% tối đa Máu, 15% SMPTSMCK",
+          "tier": "silver",
+          "bonus": {
+            "ap": 15
+          }
+        },
+        {
+          "count": 7,
+          "label": "23% tối đa Máu, 23% SMPTSMCK",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 23
+          }
+        },
+        {
+          "count": 10,
+          "label": "45% tối đa Máu, 45% SMPTSMCK, 10 năng lượng mỗi giây",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 45
           }
         }
       ],
@@ -65,46 +701,131 @@
       "mechanicKey": "kda"
     },
     {
-      "id": "pentakill",
-      "name": "Pentakill",
-      "description": "Tăng ST & giảm ST nhận; hạ gục tăng mạnh!",
-      "color": "#EF4444",
+      "id": "maestro",
+      "name": "Nhạc Trưởng",
+      "description": "(duy nhất) Nhạc Trưởng luôn tấn công với nhịp độ cố định, chuyển 1% Tốc Độ Đánh cộng thêm thành 0.8% Sức Mạnh Công Kích.",
+      "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 3,
-          "label": "+15% ST, 15% giảm ST",
+          "count": 1,
+          "label": "+8 SMCK, +20% TĐ",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.2,
+            "ad": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixmaster",
+      "name": "Phù Thủy Âm Nhạc",
+      "description": "(duy nhất) Lựa chọn một chế độ để biến đổi đòn đánh và Kỹ Năng của Phù Thủy Âm Nhạc!",
+      "color": "#F59E0B",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+10 Giáp, +150 Khiên",
+          "tier": "gold",
+          "bonus": {
+            "shield": 150,
+            "armor": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "mosher",
+      "name": "Siêu Quẩy",
+      "description": "Tướng Siêu Quẩy nhận Tốc Độ Đánh và Hút Máu Toàn Phần, tăng thêm tối đa 100% dựa trên lượng Máu đã mất của họ. 20% Tốc đánh, 10% Hút máu toàn phần",
+      "color": "#A855F7",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "20% Tốc đánh, 10% Hút máu toàn phần",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.15,
-            "damageReduction": 0.15
+            "attackSpeed": 0.2,
+            "ad": 8
+          }
+        },
+        {
+          "count": 4,
+          "label": "40% Tốc đánh, 15% Hút máu toàn phần",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.4,
+            "ad": 16
+          }
+        },
+        {
+          "count": 6,
+          "label": "80% Tốc đánh, 20% Hút máu toàn phần",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.6,
+            "ad": 24
+          }
+        },
+        {
+          "count": 8,
+          "label": "135% Tốc đánh, 30% Hút máu toàn phần",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.8,
+            "ad": 32
+          }
+        }
+      ],
+      "mechanicKey": "mosher"
+    },
+    {
+      "id": "pentakill",
+      "name": "Pentakill",
+      "description": "Tướng Pentakill nhận thêm 15% Chống Chịu và Khuếch Đại Sát Thương. Với mỗi mạng hạ gục, tướng Pentakill sẽ ăn mừng và tăng thêm 25% Khuếch Đại Sát Thương. Khi đạt mạng hạ gục thứ 5, tất cả tướng Pentakill sẽ cùng nhau ăn mừng và đội của bạn nhận 50% Tốc Độ Đánh. 15% Khuếch đại ST 50% Chống chịu và 15% Khuếch đại ST",
+      "color": "#DC2626",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "15% Khuếch đại ST",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 120,
+            "damageReduction": 0.1
           }
         },
         {
           "count": 5,
-          "label": "+30% ST, 20% giảm ST",
-          "tier": "gold",
+          "label": "33% Khuếch đại ST",
+          "tier": "silver",
           "bonus": {
-            "damageAmp": 0.3,
+            "hp": 240,
             "damageReduction": 0.2
           }
         },
         {
           "count": 7,
-          "label": "+45% ST, 25% giảm ST",
-          "tier": "gold",
+          "label": "45% Khuếch đại ST",
+          "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.45,
-            "damageReduction": 0.25
+            "hp": 360,
+            "damageReduction": 0.3
           }
         },
         {
           "count": 10,
-          "label": "+99% ST, 50% giảm ST",
+          "label": "50% Chống chịu và 99% Khuếch đại ST",
           "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.85,
+            "hp": 480,
             "damageReduction": 0.4
           }
         }
@@ -113,43 +834,248 @@
       "emblemComponent": "vest"
     },
     {
+      "id": "punk",
+      "name": "Punk",
+      "description": "Tướng Punk nhận thêm Máu và Sức Mạnh Công Kích, tăng thêm 1% mỗi khi bạn dùng vàng để làm mới Cửa Hàng. Sau khi tướng Punk tham gia giao tranh, nhận 1 Lượt Đổi trị giá 1 vàng cho vòng đấu đó. Lượt đổi đầu tiên mỗi vòng của bạn thưởng thêm 3%! 200 Máu và 20% SMCK Thưởng Hiện Tại: % Máu và % SMCK",
+      "color": "#EC4899",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "200 Máu và 20% SMCK",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 18,
+            "damageAmp": 0.08
+          }
+        },
+        {
+          "count": 4,
+          "label": "350 Máu và 35% SMCK",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 36,
+            "damageAmp": 0.16
+          }
+        },
+        {
+          "count": 6,
+          "label": "420 Máu và 42% SMCK",
+          "tier": "prismatic",
+          "bonus": {
+            "ad": 54,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "mechanicKey": "punk",
+      "emblemComponent": "glove"
+    },
+    {
+      "id": "rapidfire",
+      "name": "Liên Kích",
+      "description": "Đội của bạn nhận 10% Tốc Độ Đánh. Tướng Liên Kích nhận thêm trên mỗi đòn đánh, tối đa 10 cộng dồn. 4% Tốc đánh",
+      "color": "#EC4899",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "4% Tốc đánh",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.2,
+            "ad": 8
+          }
+        },
+        {
+          "count": 4,
+          "label": "9% Tốc đánh",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.4,
+            "ad": 16
+          }
+        },
+        {
+          "count": 6,
+          "label": "16% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.6,
+            "ad": 24
+          }
+        }
+      ],
+      "mechanicKey": "duelist"
+    },
+    {
+      "id": "sentinel",
+      "name": "Vệ Binh",
+      "description": "Đội của bạn nhận Giáp và Kháng Phép. Tướng Vệ Binh nhận được gấp đôi. 16 Giáp, 16 Kháng phép",
+      "color": "#FACC15",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "16 Giáp, 16 Kháng phép",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 16
+          }
+        },
+        {
+          "count": 4,
+          "label": "36 Giáp, 36 Kháng phép",
+          "tier": "silver",
+          "bonus": {
+            "armor": 36
+          }
+        },
+        {
+          "count": 6,
+          "label": "60 Giáp, 60 Kháng phép",
+          "tier": "prismatic",
+          "bonus": {
+            "armor": 60
+          }
+        },
+        {
+          "count": 8,
+          "label": "100 Giáp, 100 Kháng phép",
+          "tier": "prismatic",
+          "bonus": {
+            "armor": 100
+          }
+        }
+      ],
+      "mechanicKey": "defender"
+    },
+    {
+      "id": "spellweaver",
+      "name": "Thuật Sư",
+      "description": "Đội của bạn nhận 15 Sức Mạnh Phép Thuật. Các tướng Thuật Sư nhận được nhiều hơn, và nhận thêm Sức Mạnh Phép Thuật mỗi khi một tướng Thuật Sư thi triển kỹ năng. 15 SMPT, +1 SMPT mỗi lần thi triển kỹ năng",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "15 SMPT, +1 SMPT mỗi lần thi triển kỹ năng",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 15
+          }
+        },
+        {
+          "count": 5,
+          "label": "30 SMPT, +2 SMPT mỗi lần thi triển kỹ năng",
+          "tier": "silver",
+          "bonus": {
+            "ap": 30
+          }
+        },
+        {
+          "count": 7,
+          "label": "75 SMPT, +4 SMPT mỗi lần thi triển kỹ năng",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 75
+          }
+        },
+        {
+          "count": 9,
+          "label": "140 SMPT, +6 SMPT mỗi lần thi triển kỹ năng",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 6
+          }
+        }
+      ],
+      "mechanicKey": "arcanist"
+    },
+    {
+      "id": "superfan",
+      "name": "Fan Cứng",
+      "description": "Tướng Fan Cứng tăng sức mạnh cho Siêu Sao của bạn! Siêu Sao nhận được 1 trang bị hoàn chỉnh Siêu Sao nhận 300 Máu và 15% Hút máu toàn phần Trang bị được nâng cấp lên ánh sáng",
+      "color": "#6366F1",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "Siêu Sao nhận được 1 trang bị hoàn chỉnh",
+          "tier": "bronze",
+          "bonus": {
+            "lifesteal": 0.12,
+            "damageAmp": 0.08
+          }
+        },
+        {
+          "count": 4,
+          "label": "Siêu Sao nhận 300 Máu và 15% Hút máu toàn phần",
+          "tier": "silver",
+          "bonus": {
+            "lifesteal": 0.24,
+            "damageAmp": 0.16
+          }
+        },
+        {
+          "count": 5,
+          "label": "Trang bị được nâng cấp lên ánh sáng",
+          "tier": "prismatic",
+          "bonus": {
+            "lifesteal": 0.36,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "mechanicKey": "superfan"
+    },
+    {
       "id": "true_damage",
       "name": "True Damage",
-      "description": "Gây thêm Sát thương chuẩn & Hào Nhoáng khi cầm đồ!",
+      "description": "Tướng True Damage gây thêm sát thương chuẩn. Nếu đang sở hữu trang bị, họ sẽ nhận được một Hiệu Ứng Hào Nhoáng độc nhất cho Kỹ Năng của họ. 15% sát thương 15% sát thương, Hiệu Ứng Hào Nhoáng đạt Bạch Kim!",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+15% ST chuẩn",
+          "label": "15% sát thương",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.15
+            "ap": 22,
+            "manaPerSec": 1
           }
         },
         {
           "count": 4,
-          "label": "+30% ST chuẩn",
-          "tier": "gold",
+          "label": "33% sát thương",
+          "tier": "silver",
           "bonus": {
-            "damageAmp": 0.3
+            "ap": 44,
+            "manaPerSec": 2
           }
         },
         {
           "count": 6,
-          "label": "+45% ST chuẩn",
-          "tier": "gold",
+          "label": "55% sát thương",
+          "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.45
+            "ap": 66,
+            "manaPerSec": 3
           }
         },
         {
           "count": 9,
-          "label": "+99% ST chuẩn",
+          "label": "99% sát thương, Hiệu Ứng Hào Nhoáng đạt Bạch Kim!",
           "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.85
+            "ap": 88,
+            "manaPerSec": 4
           }
         }
       ],
@@ -157,828 +1083,23 @@
       "emblemComponent": "sword"
     },
     {
-      "id": "heartsteel",
-      "name": "Heartsteel",
-      "description": "Tích Trái Tim sau giao tranh để Nổ Hũ / Cược Gấp Đôi!",
-      "color": "#EC4899",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "1× Trái Tim",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 120
-          }
-        },
-        {
-          "count": 5,
-          "label": "2.5× Trái Tim",
-          "tier": "gold",
-          "bonus": {
-            "hp": 260
-          }
-        },
-        {
-          "count": 7,
-          "label": "6× Trái Tim",
-          "tier": "prismatic",
-          "bonus": {
-            "hp": 450
-          }
-        }
-      ],
-      "emblemComponent": "belt",
-      "mechanicKey": "heartsteel"
-    },
-    {
-      "id": "punk",
-      "name": "Punk",
-      "description": "Tăng máu/SMCK mỗi lần đổi cửa hàng.",
-      "color": "#FB7185",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+180 HP, +18 SMCK",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 180,
-            "ad": 18
-          }
-        },
-        {
-          "count": 4,
-          "label": "+350 HP, +35 SMCK",
-          "tier": "gold",
-          "bonus": {
-            "hp": 350,
-            "ad": 35
-          }
-        },
-        {
-          "count": 6,
-          "label": "+600 HP, +60 SMCK",
-          "tier": "prismatic",
-          "bonus": {
-            "hp": 600,
-            "ad": 60
-          }
-        }
-      ],
-      "emblemComponent": "glove",
-      "mechanicKey": "punk"
-    },
-    {
-      "id": "emo",
-      "name": "Emo",
-      "description": "Giảm Mana tối đa & hồi Mana khi đồng minh chết.",
-      "color": "#A855F7",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+3 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "manaPerSec": 3
-          }
-        },
-        {
-          "count": 4,
-          "label": "+6 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "manaPerSec": 6
-          }
-        },
-        {
-          "count": 6,
-          "label": "+10 Mana/s",
-          "tier": "prismatic",
-          "bonus": {
-            "manaPerSec": 10
-          }
-        }
-      ],
-      "emblemComponent": "tear",
-      "mechanicKey": "emo"
-    },
-    {
-      "id": "disco",
-      "name": "Disco",
-      "description": "Đặt Quả Cầu Disco hồi máu & tăng TĐ.",
-      "color": "#FACC15",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "+15% TĐ & hồi HP",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.15,
-            "shield": 120
-          }
-        },
-        {
-          "count": 5,
-          "label": "+30% TĐ & hồi HP",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.3,
-            "shield": 260
-          }
-        }
-      ],
-      "mechanicKey": "disco"
-    },
-    {
-      "id": "country",
-      "name": "Đồng Quê",
-      "description": "Triệu hồi Chiến Mã Hecarim khi máu đội thấp.",
-      "color": "#D97706",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "Triệu hồi Chiến Mã",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 15
-          }
-        },
-        {
-          "count": 5,
-          "label": "Chiến Mã Bạo Chúa",
-          "tier": "gold",
-          "bonus": {
-            "ad": 35
-          }
-        },
-        {
-          "count": 7,
-          "label": "Chiến Mã Tối Thượng",
-          "tier": "prismatic",
-          "bonus": {
-            "ad": 65
-          }
-        }
-      ],
-      "mechanicKey": "country"
-    },
-    {
-      "id": "8bit",
-      "name": "8-Bit",
-      "description": "Tăng SMCK khi cả đội gây sát thương.",
-      "color": "#38BDF8",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+20 SMCK",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 20
-          }
-        },
-        {
-          "count": 4,
-          "label": "+42 SMCK",
-          "tier": "gold",
-          "bonus": {
-            "ad": 42
-          }
-        },
-        {
-          "count": 6,
-          "label": "+75 SMCK",
-          "tier": "prismatic",
-          "bonus": {
-            "ad": 75
-          }
-        }
-      ],
-      "emblemComponent": "bow",
-      "mechanicKey": "arcade_8bit"
-    },
-    {
-      "id": "hyperpop",
-      "name": "Hyperpop",
-      "description": "Tung chiêu buff TĐ & Mana đồng minh.",
-      "color": "#F472B6",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+15% TĐ, +2 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.15,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 2,
-          "label": "+30% TĐ, +4 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.3,
-            "manaPerSec": 4
-          }
-        }
-      ],
-      "mechanicKey": "hyperpop"
-    },
-    {
-      "id": "jazz",
-      "name": "Jazz",
-      "description": "Tăng Máu & ST theo số tộc/hệ kích hoạt.",
-      "color": "#FBBF24",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+140 Máu, +12% ST",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 140,
-            "damageAmp": 0.12
-          }
-        },
-        {
-          "count": 4,
-          "label": "+280 Máu, +24% ST",
-          "tier": "gold",
-          "bonus": {
-            "hp": 280,
-            "damageAmp": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "jazz"
-    },
-    {
-      "id": "illbeats",
-      "name": "ILLBEATS",
-      "description": "Illaoi triệu hồi Xúc Tu lên bàn.",
-      "color": "#14B8A6",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "Triệu hồi Xúc Tu",
-          "tier": "gold",
-          "bonus": {
-            "hp": 160
-          }
-        }
-      ],
-      "mechanicKey": "illbeats"
-    },
-    {
-      "id": "mixmaster",
-      "name": "Mixmaster",
-      "description": "Sona chọn 3 giai điệu: Hồi/TĐ/ST.",
-      "color": "#22D3EE",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+20% TĐ & SMPT",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.2,
-            "ap": 20
-          }
-        }
-      ],
-      "mechanicKey": "mixmaster"
-    },
-    {
-      "id": "maestro",
-      "name": "Nhạc Trưởng",
-      "description": "Jhin đặt Ụ Pháo Đạn.",
-      "color": "#F43F5E",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+25% TĐ & SMCK",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.25,
-            "ad": 25
-          }
-        }
-      ],
-      "mechanicKey": "maestro"
-    },
-    {
       "id": "wildcard",
-      "name": "Wildcard",
-      "description": "Kayn thưởng vàng hoặc máu Linh Thú.",
-      "color": "#9333EA",
+      "name": "Biến Số",
+      "description": "(duy nhất) Nếu bạn chiến thắng giao tranh với người chơi, Kayn sẽ biến thành Sát Thủ Bóng Tối. Nếu không, hắn sẽ trở thành Rhaast. Bạn nhận được một phần thưởng dựa trên dạng của hắn mỗi khi hắn hạ gục 2 tướng địch. Sát Thủ Bóng Tối: 5 vàng Rhaast: 2 máu người chơi",
+      "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+20% Hút máu",
+          "label": "+20% CM, +10% ST",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.2
+            "critChance": 0.2,
+            "damageAmp": 0.1
           }
         }
-      ],
-      "mechanicKey": "wildcard"
-    },
-    {
-      "id": "breakout",
-      "name": "Đột Phá",
-      "description": "Akali đổi hệ K/DA hoặc True Damage.",
-      "color": "#E879F9",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+15% ST",
-          "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.15
-          }
-        }
-      ],
-      "mechanicKey": "breakout"
-    },
-    {
-      "id": "sentinel",
-      "name": "Vệ Binh",
-      "description": "Tăng Giáp & KP toàn đội (gấp đôi Vệ Binh).",
-      "color": "#94A3B8",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 Giáp/KP toàn đội",
-          "tier": "bronze",
-          "bonus": {
-            "armor": 18,
-            "mr": 18
-          }
-        },
-        {
-          "count": 4,
-          "label": "+38 Giáp/KP toàn đội",
-          "tier": "gold",
-          "bonus": {
-            "armor": 38,
-            "mr": 38
-          }
-        },
-        {
-          "count": 6,
-          "label": "+65 Giáp/KP toàn đội",
-          "tier": "prismatic",
-          "bonus": {
-            "armor": 65,
-            "mr": 65
-          }
-        }
-      ],
-      "mechanicKey": "defender"
-    },
-    {
-      "id": "guardian",
-      "name": "Hộ Vệ",
-      "description": "Lần đầu dưới 50% HP tạo lá chắn dày cho bản thân và đồng minh gần nhất.",
-      "color": "#34D399",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+220 Khiên",
-          "tier": "bronze",
-          "bonus": {
-            "shield": 220
-          }
-        },
-        {
-          "count": 4,
-          "label": "+460 Khiên",
-          "tier": "gold",
-          "bonus": {
-            "shield": 460
-          }
-        },
-        {
-          "count": 6,
-          "label": "+820 Khiên",
-          "tier": "prismatic",
-          "bonus": {
-            "shield": 820
-          }
-        }
-      ],
-      "mechanicKey": "guardian_shield"
-    },
-    {
-      "id": "bruiser",
-      "name": "Đấu Sĩ",
-      "description": "Tăng Máu tối đa cho toàn đội.",
-      "color": "#16A34A",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+160 HP toàn đội",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 160
-          }
-        },
-        {
-          "count": 4,
-          "label": "+340 HP toàn đội",
-          "tier": "gold",
-          "bonus": {
-            "hp": 340
-          }
-        },
-        {
-          "count": 6,
-          "label": "+620 HP toàn đội",
-          "tier": "prismatic",
-          "bonus": {
-            "hp": 620
-          }
-        }
-      ],
-      "mechanicKey": "bruiser"
-    },
-    {
-      "id": "spellweaver",
-      "name": "Thuật Sĩ",
-      "description": "Tăng SMPT và cộng dồn khi tung chiêu.",
-      "color": "#8B5CF6",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "+25 SMPT (+2/chiêu)",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 25
-          }
-        },
-        {
-          "count": 5,
-          "label": "+50 SMPT (+4/chiêu)",
-          "tier": "gold",
-          "bonus": {
-            "ap": 50
-          }
-        },
-        {
-          "count": 7,
-          "label": "+90 SMPT (+8/chiêu)",
-          "tier": "prismatic",
-          "bonus": {
-            "ap": 90
-          }
-        }
-      ],
-      "mechanicKey": "academy"
-    },
-    {
-      "id": "rapidfire",
-      "name": "Liên Xạ",
-      "description": "Cộng dồn Tốc đánh mỗi đòn.",
-      "color": "#22C55E",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+22% TĐ",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.22
-          }
-        },
-        {
-          "count": 4,
-          "label": "+45% TĐ",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.45
-          }
-        },
-        {
-          "count": 6,
-          "label": "+78% TĐ",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.78
-          }
-        }
-      ],
-      "mechanicKey": "duelist"
-    },
-    {
-      "id": "bigshot",
-      "name": "Tay To Mặt Lớn",
-      "description": "Tăng SMCK & bắn phát nổ.",
-      "color": "#F97316",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+20 SMCK",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 20
-          }
-        },
-        {
-          "count": 4,
-          "label": "+48 SMCK",
-          "tier": "gold",
-          "bonus": {
-            "ad": 48
-          }
-        }
-      ],
-      "mechanicKey": "bigshot"
-    },
-    {
-      "id": "edgelord",
-      "name": "Thánh Ra Dẻ",
-      "description": "Tăng TĐ & lướt xuyên kẻ địch yếu máu.",
-      "color": "#F43F5E",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "+30% TĐ",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.3
-          }
-        },
-        {
-          "count": 5,
-          "label": "+55% TĐ",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.55
-          }
-        },
-        {
-          "count": 7,
-          "label": "+88% TĐ",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.88
-          }
-        }
-      ],
-      "mechanicKey": "edgelord"
-    },
-    {
-      "id": "mosher",
-      "name": "Siêu Quậy",
-      "description": "Tăng Tốc đánh & Hút máu.",
-      "color": "#DC2626",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+20% TĐ, +10% HM",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.2,
-            "lifesteal": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+42% TĐ, +18% HM",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.42,
-            "lifesteal": 0.18
-          }
-        },
-        {
-          "count": 6,
-          "label": "+70% TĐ, +28% HM",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.7,
-            "lifesteal": 0.28
-          }
-        }
-      ],
-      "mechanicKey": "mosher"
-    },
-    {
-      "id": "executioner",
-      "name": "Đao Phủ",
-      "description": "Kỹ năng chí mạng & tăng ST chí mạng.",
-      "color": "#FB7185",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+25% CM",
-          "tier": "bronze",
-          "bonus": {
-            "critChance": 0.25
-          }
-        },
-        {
-          "count": 4,
-          "label": "+48% CM",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.48
-          }
-        },
-        {
-          "count": 6,
-          "label": "+75% CM",
-          "tier": "prismatic",
-          "bonus": {
-            "critChance": 0.75
-          }
-        }
-      ],
-      "mechanicKey": "executioner"
-    },
-    {
-      "id": "crowd_diver",
-      "name": "Cuồng Nhiệt",
-      "description": "Chết làm choáng kẻ gần & tăng ST.",
-      "color": "#38BDF8",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+15% ST",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.15
-          }
-        },
-        {
-          "count": 4,
-          "label": "+35% ST",
-          "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.35
-          }
-        },
-        {
-          "count": 6,
-          "label": "+60% ST",
-          "tier": "prismatic",
-          "bonus": {
-            "damageAmp": 0.6
-          }
-        }
-      ],
-      "mechanicKey": "crowd_diver"
-    },
-    {
-      "id": "superfan",
-      "name": "Fan Cứng",
-      "description": "Tặng trang bị ánh sáng cho Siêu Sao.",
-      "color": "#FDE047",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "+180 Khiên toàn đội",
-          "tier": "bronze",
-          "bonus": {
-            "shield": 180
-          }
-        },
-        {
-          "count": 5,
-          "label": "+340 Khiên, +15% HM",
-          "tier": "gold",
-          "bonus": {
-            "shield": 340,
-            "lifesteal": 0.15
-          }
-        }
-      ],
-      "mechanicKey": "superfan"
-    },
-    {
-      "id": "dazzler",
-      "name": "Tuyệt Sắc",
-      "description": "Kỹ năng giảm ST & đốt phép.",
-      "color": "#2DD4BF",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+22 SMPT",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 22
-          }
-        },
-        {
-          "count": 4,
-          "label": "+55 SMPT",
-          "tier": "gold",
-          "bonus": {
-            "ap": 55
-          }
-        }
-      ],
-      "mechanicKey": "dazzler"
-    },
-    {
-      "id": "exhibitionist",
-      "name": "Đa Sắc",
-      "description": "Cộng thêm chỉ số cho mỗi tướng.",
-      "color": "#C084FC",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+12% ST",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.12
-          }
-        }
-      ],
-      "mechanicKey": "exhibitionist"
-    },
-    {
-      "id": "edm",
-      "name": "EDM",
-      "description": "Lấy mẫu kỹ năng kích hoạt đồng loạt.",
-      "color": "#38BDF8",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+15% ST kỹ năng",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 15
-          }
-        },
-        {
-          "count": 4,
-          "label": "+35% ST kỹ năng",
-          "tier": "gold",
-          "bonus": {
-            "ap": 35
-          }
-        },
-        {
-          "count": 5,
-          "label": "+60% ST kỹ năng",
-          "tier": "prismatic",
-          "bonus": {
-            "ap": 60
-          }
-        }
-      ],
-      "mechanicKey": "edm"
+      ]
     }
   ],
   "champions": [
@@ -1028,7 +1149,7 @@
       "shopTier": 1,
       "traits": [
         "8bit",
-        "bigshot"
+        "big_shot"
       ],
       "hp": 510,
       "ad": 56,
@@ -1734,7 +1855,7 @@
       "shopTier": 2,
       "traits": [
         "kda",
-        "bigshot"
+        "big_shot"
       ],
       "hp": 612,
       "ad": 66,
@@ -2046,8 +2167,8 @@
       "shopTier": 3,
       "traits": [
         "true_damage",
-        "sentinel",
-        "spellweaver"
+        "spellweaver",
+        "sentinel"
       ],
       "hp": 1075,
       "ad": 59,
@@ -2164,7 +2285,7 @@
       "shopTier": 3,
       "traits": [
         "jazz",
-        "bigshot"
+        "big_shot"
       ],
       "hp": 731,
       "ad": 77,
@@ -2478,8 +2599,8 @@
       "shopTier": 3,
       "traits": [
         "heartsteel",
-        "crowd_diver",
-        "edgelord"
+        "edgelord",
+        "crowd_diver"
       ],
       "hp": 860,
       "ad": 66,
@@ -2557,8 +2678,8 @@
       "shopTier": 4,
       "traits": [
         "kda",
-        "breakout",
-        "executioner"
+        "executioner",
+        "breakout"
       ],
       "hp": 969,
       "ad": 87,
@@ -2597,8 +2718,8 @@
       "shopTier": 4,
       "traits": [
         "true_damage",
-        "breakout",
-        "executioner"
+        "executioner",
+        "breakout"
       ],
       "hp": 969,
       "ad": 87,
@@ -2715,7 +2836,7 @@
       "shopTier": 4,
       "traits": [
         "heartsteel",
-        "bigshot"
+        "big_shot"
       ],
       "hp": 867,
       "ad": 92,
@@ -3068,7 +3189,7 @@
       "shopTier": 5,
       "traits": [
         "maestro",
-        "bigshot"
+        "big_shot"
       ],
       "hp": 1020,
       "ad": 106,
@@ -3106,8 +3227,9 @@
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "wildcard",
-        "edgelord"
+        "heartsteel",
+        "edgelord",
+        "wildcard"
       ],
       "hp": 1140,
       "ad": 100,

@@ -13,16 +13,339 @@
   "boardBorder": "#059669",
   "traits": [
     {
-      "id": "storyweaver",
-      "name": "Sử Gia",
-      "description": "Triệu hồi Anh Hùng Kayle và tiến hóa kỹ năng theo mốc Sử Gia.",
-      "color": "#FACC15",
+      "id": "altruist",
+      "name": "Quý Nhân",
+      "description": "Tướng Quý Nhân hồi máu cho đồng minh thấp máu nhất bằng 15% lượng sát thương họ gây ra. Đội của bạn nhận Giáp và Kháng Phép. 10 Giáp/KP",
+      "color": "#38BDF8",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "10 Giáp/KP",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 10,
+            "mr": 10
+          }
+        },
+        {
+          "count": 3,
+          "label": "20 Giáp/KP",
+          "tier": "silver",
+          "bonus": {
+            "armor": 20,
+            "mr": 20
+          }
+        },
+        {
+          "count": 4,
+          "label": "40 Giáp/KP",
+          "tier": "gold",
+          "bonus": {
+            "armor": 40,
+            "mr": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcanist",
+      "name": "Pháp Sư",
+      "description": "Pháp Sư nhận Sức Mạnh Phép Thuật và tăng Sức Mạnh Phép Thuật cho các đồng minh. 20 SMPT cho tất cả đồng minh. 20 SMPT cho các Pháp Sư; 20 SMPT cho các tướng khác",
+      "color": "#F59E0B",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "20 SMPT cho tất cả đồng minh.",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 22,
+            "manaPerSec": 1
+          }
+        },
+        {
+          "count": 4,
+          "label": "50 SMPT cho các Pháp Sư; 20 SMPT cho các tướng khác",
+          "tier": "silver",
+          "bonus": {
+            "ap": 44,
+            "manaPerSec": 2
+          }
+        },
+        {
+          "count": 6,
+          "label": "90 SMPT cho các Pháp Sư; 50 SMPT cho các tướng khác",
+          "tier": "gold",
+          "bonus": {
+            "ap": 66,
+            "manaPerSec": 3
+          }
+        },
+        {
+          "count": 8,
+          "label": "135 SMPT cho các Pháp Sư; 135 SMPT cho các tướng khác",
+          "tier": "gold",
+          "bonus": {
+            "ap": 88,
+            "manaPerSec": 4
+          }
+        }
+      ],
+      "mechanicKey": "arcanist",
+      "emblemComponent": "vest"
+    },
+    {
+      "id": "artist",
+      "name": "Họa Sư",
+      "description": "Hoạ Sư sẽ vẽ chân dung vị tướng bạn đặt trên ô dự bị đặc biệt. Nhận 1 bản sao 1 sao của vị tướng đặt tại đó khi tác phẩm của Hoạ Sư hoàn tất. Số Vòng Đấu Để Hoàn Thành = Bậc Của Tướng",
+      "color": "#A855F7",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "behemoth",
+      "name": "Khổng Lồ",
+      "description": "Tướng Khổng Lồ nhận thêm Giáp và Kháng Phép. Mỗi khi một tướng Khổng Lồ tử trận, tướng Khổng Lồ gần nhất sẽ nhận thêm 50% trong 8 giây. 25 Giáp/KP",
+      "color": "#EF4444",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "25 Giáp/KP",
+          "tier": "bronze",
+          "bonus": {
+            "mr": 25,
+            "damageReduction": 0.06
+          }
+        },
+        {
+          "count": 4,
+          "label": "55 Giáp/KP",
+          "tier": "silver",
+          "bonus": {
+            "mr": 50,
+            "damageReduction": 0.12
+          }
+        },
+        {
+          "count": 6,
+          "label": "85 Giáp/KP",
+          "tier": "gold",
+          "bonus": {
+            "mr": 75,
+            "damageReduction": 0.18
+          }
+        },
+        {
+          "count": 8,
+          "label": "115 Giáp/KP",
+          "tier": "gold",
+          "bonus": {
+            "mr": 100,
+            "damageReduction": 0.24
+          }
+        }
+      ],
+      "emblemComponent": "cloak"
+    },
+    {
+      "id": "bruiser",
+      "name": "Đấu Sĩ",
+      "description": "Đội của bạn nhận 100 máu tối đa. Tướng Đấu Sĩ nhận thêm máu tối đa. 20% Máu 20% Máu; Mỗi 3 giây, tướng Đấu Sĩ gây thêm % Máu sát thương vật lý trên đòn đánh tiếp theo của họ.",
+      "color": "#22C55E",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "20% Máu",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220
+          }
+        },
+        {
+          "count": 4,
+          "label": "40% Máu",
+          "tier": "silver",
+          "bonus": {
+            "hp": 440
+          }
+        },
+        {
+          "count": 6,
+          "label": "65% Máu",
+          "tier": "silver",
+          "bonus": {
+            "hp": 660
+          }
+        },
+        {
+          "count": 8,
+          "label": "80% Máu; Mỗi 3 giây, tướng Đấu Sĩ gây thêm 6% Máu sát thương vật lý trên đòn đánh tiếp theo của họ.",
+          "tier": "gold",
+          "bonus": {
+            "hp": 880
+          }
+        }
+      ],
+      "mechanicKey": "bruiser",
+      "emblemComponent": "belt"
+    },
+    {
+      "id": "dragonlord",
+      "name": "Long Vương",
+      "description": "Sau 8 giây giao tranh, Long Vương sẽ công kích bàn đấu, gây sát thương chuẩn lên kẻ địch và tăng Tốc Độ Đánh cho toàn bộ đồng minh cho đến hết giao tranh. 5% Máu sát thương, 12% Tốc đánh. 5% Máu sát thương và Làm Choáng trong giây.",
+      "color": "#EC4899",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT",
+          "label": "5% Máu sát thương, 12% Tốc đánh.",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.2,
+            "ad": 8
+          }
+        },
+        {
+          "count": 3,
+          "label": "10% Máu sát thương, 18% Tốc đánh.",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.4,
+            "ad": 16
+          }
+        },
+        {
+          "count": 4,
+          "label": "10% Máu sát thương và Làm Choáng trong 1.5 giây.",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.6,
+            "ad": 24
+          }
+        },
+        {
+          "count": 5,
+          "label": "15% Máu sát thương, 45% Tốc đánh.",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.8,
+            "ad": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "dryad",
+      "name": "Thần Rừng",
+      "description": "Tướng Thần Rừng được tăng Sức Mạnh Phép Thuật và 150 Máu. Mỗi kẻ địch bị tiêu diệt sẽ cho thêm Máu vĩnh viễn. 15 SMPT; 3 Máu mỗi kẻ địch bị tiêu diệt (Tổng máu: Máu) (Số kẻ địch đã tiêu diệt: )",
+      "color": "#FACC15",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "15 SMPT; 3 Máu mỗi kẻ địch bị tiêu diệt",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 15
+          }
+        },
+        {
+          "count": 4,
+          "label": "30 SMPT; 7 Máu mỗi kẻ địch bị tiêu diệt",
+          "tier": "gold",
+          "bonus": {
+            "ap": 30
+          }
+        },
+        {
+          "count": 6,
+          "label": "55 SMPT; 10 Máu mỗi kẻ địch bị tiêu diệt",
+          "tier": "gold",
+          "bonus": {
+            "ap": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "duelist",
+      "name": "Song Đấu",
+      "description": "Tướng Song Đấu nhận thêm Tốc Độ Đánh sau mỗi đòn đánh, cộng dồn tối đa 12 lần. 5% Tốc đánh 5% Tốc đánh; Tướng Song Đấu được giảm % sát thương nhận phải 5% Tốc đánh; Tướng Song Đấu giảm % sát thương gánh chịu",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "5% Tốc đánh",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.2,
+            "ad": 8
+          }
+        },
+        {
+          "count": 4,
+          "label": "9% Tốc đánh",
+          "tier": "silver",
+          "bonus": {
+            "attackSpeed": 0.4,
+            "ad": 16
+          }
+        },
+        {
+          "count": 6,
+          "label": "13% Tốc đánh; Tướng Song Đấu được giảm 12% sát thương nhận phải",
+          "tier": "gold",
+          "bonus": {
+            "damageReduction": 0.12
+          }
+        },
+        {
+          "count": 8,
+          "label": "18% Tốc đánh; Tướng Song Đấu giảm 18% sát thương gánh chịu",
+          "tier": "gold",
+          "bonus": {
+            "damageReduction": 0.18
+          }
+        }
+      ],
+      "mechanicKey": "duelist",
+      "emblemComponent": "glove"
+    },
+    {
+      "id": "fated",
+      "name": "Định Mệnh",
+      "description": "Kéo 1 tướng Định Mệnh lên 1 tướng khác để bắt cặp chúng và mở khóa Hiệu Ứng Định Mệnh. Cặp đôi được tăng 20% Máu. Cặp đôi nhận Hiệu Ứng Định Mệnh. Tất cả tướng Định Mệnh nhận được 100% Hiệu Ứng Định Mệnh Tất cả tướng Định Mệnh nhận được 100% của MỌI Hiệu Ứng Định Mệnh",
+      "color": "#6366F1",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "Cặp đôi nhận Hiệu Ứng Định Mệnh.",
           "tier": "bronze",
           "bonus": {
             "hp": 100,
@@ -32,8 +355,8 @@
           }
         },
         {
-          "count": 4,
-          "label": "+200 Máu, +16 SMCK, +20 SMPT",
+          "count": 5,
+          "label": "Tất cả tướng Định Mệnh nhận được 200% Hiệu Ứng Định Mệnh",
           "tier": "silver",
           "bonus": {
             "hp": 200,
@@ -43,8 +366,229 @@
           }
         },
         {
+          "count": 7,
+          "label": "Tất cả tướng Định Mệnh nhận được 300% Hiệu Ứng Định Mệnh",
+          "tier": "gold",
+          "bonus": {
+            "hp": 300,
+            "ad": 24,
+            "ap": 30,
+            "damageAmp": 0.18
+          }
+        },
+        {
+          "count": 10,
+          "label": "Tất cả tướng Định Mệnh nhận được 300% của MỌI Hiệu Ứng Định Mệnh",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 400,
+            "ad": 32,
+            "ap": 40,
+            "damageAmp": 0.24
+          }
+        }
+      ],
+      "emblemComponent": "rod"
+    },
+    {
+      "id": "fortune",
+      "name": "Thần Tài",
+      "description": "Khi thua giao tranh, bạn nhận được May Mắn. Chuỗi trận thua của người chơi càng dài, họ sẽ càng nhận được thêm nhiều May Mắn. Bị trừ May Mắn khi bạn thắng. Thả một xúc xắc; khi số người chơi đó giao tranh, tổ chức một Lễ Hội nơi bạn có thể chuyển hóa May Mắn của mình thành phần thưởng. Hồi lại null máu linh thú mỗi...",
+      "color": "#F97316",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "Thả một xúc xắc; khi số người chơi đó giao tranh, tổ chức một Lễ Hội nơi bạn có thể chuyển hóa May Mắn của mình thành phần thưởng.",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 80,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 5,
+          "label": "Hồi lại 2 máu linh thú mỗi khi bắt đầu vòng giao tranh với người chơi.",
+          "tier": "gold",
+          "bonus": {
+            "hp": 160,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 7,
+          "label": "+240 Máu, +18% ST",
+          "tier": "gold",
+          "bonus": {
+            "hp": 240,
+            "damageAmp": 0.18
+          }
+        }
+      ],
+      "mechanicKey": "econ_fortune"
+    },
+    {
+      "id": "ghostly",
+      "name": "U Linh",
+      "description": "Khi gây hoặc nhận sát thương 5 lần, tướng U Linh gọi ra 2 bóng ma nguyền rủa những kẻ địch gần bên và hồi lại 2% Máu tối đa mỗi 2 giây. Tướng bị nguyền rủa sẽ chịu thêm sát thương với mỗi bóng ma đang đeo bám, và bóng ma sẽ được truyền đi khi chúng tử trận. 5% với mỗi bóng ma",
+      "color": "#84CC16",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "5% với mỗi bóng ma",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 220
+          }
+        },
+        {
+          "count": 4,
+          "label": "10% với mỗi bóng ma",
+          "tier": "silver",
+          "bonus": {
+            "hp": 440
+          }
+        },
+        {
           "count": 6,
-          "label": "+300 Máu, +24 SMCK, +30 SMPT",
+          "label": "16% với mỗi bóng ma",
+          "tier": "gold",
+          "bonus": {
+            "hp": 660
+          }
+        },
+        {
+          "count": 8,
+          "label": "36% với mỗi bóng ma",
+          "tier": "gold",
+          "bonus": {
+            "hp": 880
+          }
+        }
+      ]
+    },
+    {
+      "id": "great",
+      "name": "Đại Thánh",
+      "description": "Sau mỗi 3 lần tung chiêu, vũ khí của Ngộ Không sẽ tăng kích thước, thay đổi các Kỹ Năng của hắn.",
+      "color": "#22D3EE",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "heavenly",
+      "name": "Thiên Cung",
+      "description": "Tướng Thiên Cung ban chỉ số độc nhất cho toàn đội, tăng dần theo số tướng Thiên Cung ở trên bàn. Tướng Thiên Cung được tăng thêm 70% chỉ số. 100% tăng thêm. Kha'Zix - TLCM % Malphite - Giáp Kháng phép Neeko - Máu Qiyana - SMCK % Soraka - SMPT % Ngộ Không - Tốc đánh % Ấn - Hút Máu Toàn Phần %",
+      "color": "#C084FC",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "100% tăng thêm.",
+          "tier": "bronze",
+          "bonus": {
+            "mr": 25,
+            "damageReduction": 0.06
+          }
+        },
+        {
+          "count": 3,
+          "label": "110% tăng thêm.",
+          "tier": "silver",
+          "bonus": {
+            "mr": 50,
+            "damageReduction": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "125% tăng thêm.",
+          "tier": "silver",
+          "bonus": {
+            "mr": 75,
+            "damageReduction": 0.18
+          }
+        },
+        {
+          "count": 5,
+          "label": "145% tăng thêm.",
+          "tier": "silver",
+          "bonus": {
+            "mr": 100,
+            "damageReduction": 0.24
+          }
+        },
+        {
+          "count": 6,
+          "label": "170% tăng thêm.",
+          "tier": "gold",
+          "bonus": {
+            "mr": 125,
+            "damageReduction": 0.3
+          }
+        },
+        {
+          "count": 7,
+          "label": "200% tăng thêm.",
+          "tier": "gold",
+          "bonus": {
+            "mr": 150,
+            "damageReduction": 0.36
+          }
+        }
+      ],
+      "emblemComponent": "sword"
+    },
+    {
+      "id": "inkshadow",
+      "name": "Mặc Ảnh",
+      "description": "Nhận các trang bị Mặc Ảnh độc nhất. Tướng Mặc Ảnh được tăng 5% sát thương gây ra và giảm sát thương nhận phải. và null% sát thương cộng thêm và kháng sát thương, và null% sát thương cộng thêm và kháng sát thương.",
+      "color": "#FB7185",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 100,
+            "ad": 8,
+            "ap": 10,
+            "damageAmp": 0.06
+          }
+        },
+        {
+          "count": 5,
+          "label": "và 11% sát thương cộng thêm và kháng sát thương",
+          "tier": "silver",
+          "bonus": {
+            "hp": 200,
+            "ad": 16,
+            "ap": 20,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 7,
+          "label": ", và 17% sát thương cộng thêm và kháng sát thương.",
           "tier": "gold",
           "bonus": {
             "hp": 300,
@@ -53,911 +597,482 @@
             "damageAmp": 0.18
           }
         }
-      ],
-      "emblemComponent": "sword",
-      "mechanicKey": "storyweaver"
+      ]
     },
     {
-      "id": "inkshadow",
-      "name": "Mặc Ảnh",
-      "description": "Nhận Hình Xăm Mặc Ảnh cường hóa mạnh sức chiến đấu.",
+      "id": "invoker",
+      "name": "Thuật Sĩ",
+      "description": "Sau mỗi 3 giây, đội của bạn nhận thêm Năng Lượng. 5 Mana cho tất cả đồng minh. 5 Mana cho các Thuật Sĩ; 5 Mana cho đồng minh khác.",
+      "color": "#FBBF24",
+      "isOrigin": false,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "5 Mana cho tất cả đồng minh.",
+          "tier": "bronze",
+          "bonus": {
+            "manaPerSec": 2,
+            "ap": 10
+          }
+        },
+        {
+          "count": 4,
+          "label": "20 Mana cho các Thuật Sĩ; 5 Mana cho đồng minh khác.",
+          "tier": "silver",
+          "bonus": {
+            "manaPerSec": 4,
+            "ap": 20
+          }
+        },
+        {
+          "count": 6,
+          "label": "35 Mana cho các Thuật Sĩ; 20 Mana cho đồng minh khác.",
+          "tier": "gold",
+          "bonus": {
+            "manaPerSec": 6,
+            "ap": 30
+          }
+        }
+      ],
+      "mechanicKey": "ocean"
+    },
+    {
+      "id": "lovers",
+      "name": "Tình Nhân",
+      "description": "Thay đổi tướng Tình Nhân được triển khai tùy theo việc họ được đặt ở 2 hàng trước hay 2 hàng sau. Khi Tình Nhân được triển khai tung chiêu, tướng còn lại cung cấp thêm một hiệu ứng. Hàng Trước: Rakan Quý Nhân Hàng Sau: Xayah Xạ Thuật Sư",
+      "color": "#60A5FA",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+22 SMPT, +1 Mana/s",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 22,
+            "manaPerSec": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "mythic",
+      "name": "Thần Thoại",
+      "description": "Tướng Thần Thoại được tăng Máu, Sức Mạnh Phép Thuật và Sức Mạnh Công Kích. Sau 4 vòng giao tranh với người chơi, chúng hóa thành Sử Thi, tăng các chỉ số thêm 50%. +8% Máu, 11% SMPTSMCK Hóa thành Sử Thi ngay lập tức. Tăng các chỉ số thêm %.",
+      "color": "#94A3B8",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "+8% Máu, 11% SMPTSMCK",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 11
+          }
+        },
+        {
+          "count": 5,
+          "label": "+18% Máu, 22% SMPTSMCK",
+          "tier": "silver",
+          "bonus": {
+            "ap": 22
+          }
+        },
+        {
+          "count": 7,
+          "label": "+25% Máu, 35% SMPTSMCK",
+          "tier": "gold",
+          "bonus": {
+            "ap": 35
+          }
+        },
+        {
+          "count": 10,
+          "label": "Hóa thành Sử Thi ngay lập tức. Tăng các chỉ số thêm 250%.",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 35
+          }
+        }
+      ],
+      "emblemComponent": "bow"
+    },
+    {
+      "id": "porcelain",
+      "name": "Sứ Thanh Hoa",
+      "description": "Sau khi tung chiêu, các tướng Sứ Thanh Hoa trở nên sôi sục, tăng Tốc Độ Đánh và giảm sát thương nhận phải trong 4 giây. 30% Tốc đánh; 20% giảm sát thương",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
+          "label": "30% Tốc đánh; 20% giảm sát thương",
           "tier": "bronze",
           "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
+            "attackSpeed": 0.3
           }
         },
         {
           "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
-          "tier": "silver",
+          "label": "55% Tốc đánh; 33% giảm sát thương",
+          "tier": "gold",
           "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
+            "attackSpeed": 0.55
           }
         },
         {
           "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
+          "label": "100% Tốc đánh; 50% giảm sát thương",
           "tier": "gold",
           "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
+            "attackSpeed": 1.0
           }
         }
-      ],
-      "emblemComponent": "bow",
-      "mechanicKey": "inkshadow"
-    },
-    {
-      "id": "fated",
-      "name": "Định Mệnh",
-      "description": "Kết nối 2 tướng Định Mệnh để cộng hưởng bùa lợi Máu, ST & SMPT.",
-      "color": "#EC4899",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "emblemComponent": "rod",
-      "mechanicKey": "fated"
-    },
-    {
-      "id": "mythic",
-      "name": "Thần Thoại",
-      "description": "Tăng Máu, SMCK & SMPT; nâng cấp Sử Thi sau 4 vòng giao tranh.",
-      "color": "#38BDF8",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "tear",
-      "mechanicKey": "mythic"
-    },
-    {
-      "id": "heavenly",
-      "name": "Thiên Cung",
-      "description": "Toàn đội nhận thêm nhiều loại chỉ số cộng dồn theo số tướng Thiên Cung.",
-      "color": "#FEF08A",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 100,
-            "ad": 8,
-            "ap": 10,
-            "damageAmp": 0.06
-          }
-        },
-        {
-          "count": 4,
-          "label": "+200 Máu, +16 SMCK, +20 SMPT",
-          "tier": "silver",
-          "bonus": {
-            "hp": 200,
-            "ad": 16,
-            "ap": 20,
-            "damageAmp": 0.12
-          }
-        },
-        {
-          "count": 6,
-          "label": "+300 Máu, +24 SMCK, +30 SMPT",
-          "tier": "gold",
-          "bonus": {
-            "hp": 300,
-            "ad": 24,
-            "ap": 30,
-            "damageAmp": 0.18
-          }
-        }
-      ],
-      "emblemComponent": "vest",
-      "mechanicKey": "heavenly"
-    },
-    {
-      "id": "porcelain",
-      "name": "Sứ Thanh Hoa",
-      "description": "Sau khi tung chiêu, sôi sục tăng mạnh Tốc đánh & giảm sát thương nhận vào.",
-      "color": "#60A5FA",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+16% TĐ, +8% CM",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+32% TĐ, +16% CM",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+48% TĐ, +24% CM",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "porcelain"
-    },
-    {
-      "id": "ghostly",
-      "name": "U Hồn",
-      "description": "Triệu hồi linh hồn bay bám kẻ địch gây sát thương phép theo thời gian.",
-      "color": "#14B8A6",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+15% CM, +10% ST",
-          "tier": "bronze",
-          "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+45% CM, +30% ST",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
-          }
-        }
-      ],
-      "emblemComponent": "belt",
-      "mechanicKey": "ghostly"
-    },
-    {
-      "id": "umbral",
-      "name": "Hắc Nguyệt",
-      "description": "Tạo lá chắn hàng ngang & kết liễu kẻ địch đứng dưới ánh trăng.",
-      "color": "#A855F7",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+15% CM, +10% ST",
-          "tier": "bronze",
-          "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+45% CM, +30% ST",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
-          }
-        }
-      ],
-      "emblemComponent": "glove",
-      "mechanicKey": "umbral"
-    },
-    {
-      "id": "dragonlord",
-      "name": "Long Vương",
-      "description": "Ở giây thứ 8, Rồng Thiên lao xuống gây ST chuẩn, Choáng & buff TĐ toàn đội.",
-      "color": "#F97316",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+16% TĐ, +8% CM",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+32% TĐ, +16% CM",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+48% TĐ, +24% CM",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "sword",
-      "mechanicKey": "dragonlord"
-    },
-    {
-      "id": "fortune",
-      "name": "Thần Tài",
-      "description": "Nhận hộp quà Vàng & trang bị thưởng khi thắng sau chuỗi thua.",
-      "color": "#EF4444",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 100,
-            "ad": 8,
-            "ap": 10,
-            "damageAmp": 0.06
-          }
-        },
-        {
-          "count": 4,
-          "label": "+200 Máu, +16 SMCK, +20 SMPT",
-          "tier": "silver",
-          "bonus": {
-            "hp": 200,
-            "ad": 16,
-            "ap": 20,
-            "damageAmp": 0.12
-          }
-        },
-        {
-          "count": 6,
-          "label": "+300 Máu, +24 SMCK, +30 SMPT",
-          "tier": "gold",
-          "bonus": {
-            "hp": 300,
-            "ad": 24,
-            "ap": 30,
-            "damageAmp": 0.18
-          }
-        }
-      ],
-      "emblemComponent": "bow",
-      "mechanicKey": "econ_fortune"
-    },
-    {
-      "id": "dryad",
-      "name": "Thần Rừng",
-      "description": "Tăng Máu & SMPT; cộng dồn thêm Máu tối đa sau mỗi kẻ địch ngã xuống.",
-      "color": "#22C55E",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "rod",
-      "mechanicKey": "elderwood"
-    },
-    {
-      "id": "sage",
-      "name": "Hiền Giả",
-      "description": "Hàng trước nhận Hút máu toàn phần; hàng sau nhận mạnh SMPT.",
-      "color": "#F59E0B",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "emblemComponent": "tear",
-      "mechanicKey": "sage"
-    },
-    {
-      "id": "warden",
-      "name": "Cảnh Vệ",
-      "description": "Giảm mạnh sát thương nhận vào, tăng gấp đôi khi máu còn trên 50%.",
-      "color": "#94A3B8",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "tear",
-      "mechanicKey": "juggernaut"
-    },
-    {
-      "id": "bruiser",
-      "name": "Đấu Sĩ",
-      "description": "Toàn đội nhận thêm Máu; Đấu Sĩ nhận thêm theo % Máu tối đa.",
-      "color": "#22C55E",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "vest",
-      "mechanicKey": "bruiser"
-    },
-    {
-      "id": "behemoth",
-      "name": "Khổng Lồ",
-      "description": "Tăng mạnh Giáp/KP; khi một Khổng Lồ ngã xuống, Khổng Lồ gần nhất nhận thêm chỉ số.",
-      "color": "#64748B",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "behemoth"
-    },
-    {
-      "id": "arcanist",
-      "name": "Pháp Sư",
-      "description": "Tăng SMPT cho toàn đội, tướng Pháp Sư nhận thêm mạnh mẽ và cộng dồn.",
-      "color": "#A855F7",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "emblemComponent": "belt",
-      "mechanicKey": "arcanist"
-    },
-    {
-      "id": "invoker",
-      "name": "Thuật Sĩ",
-      "description": "Toàn đội liên tục được hồi Mana mỗi 3 giây.",
-      "color": "#38BDF8",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "emblemComponent": "glove",
-      "mechanicKey": "ocean"
-    },
-    {
-      "id": "duelist",
-      "name": "Song Đấu",
-      "description": "Mỗi đòn đánh tăng cộng dồn Tốc đánh lên đến 10 tầng.",
-      "color": "#FACC15",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+16% TĐ, +8% CM",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+32% TĐ, +16% CM",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+48% TĐ, +24% CM",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "sword",
-      "mechanicKey": "duelist"
+      ]
     },
     {
       "id": "reaper",
       "name": "Tử Thần",
-      "description": "Kỹ năng có thể chí mạng và gây thêm sát thương chuẩn theo thời gian.",
-      "color": "#DC2626",
+      "description": "Các kỹ năng của Tử Thần có thể chí mạng và chúng nhận thêm 25% Tỉ Lệ Chí Mạng. Ngoài ra, các tướng Tử Thần sẽ khiến kẻ địch chảy máu, gây thêm % sát thương chuẩn trong vòng 2 giây.",
+      "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+15% CM, +10% ST",
+          "label": "Các kỹ năng của Tử Thần có thể chí mạng và chúng nhận thêm 25% Tỉ Lệ Chí Mạng.",
           "tier": "bronze",
           "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
+            "critChance": 0.25
           }
         },
         {
           "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+45% CM, +30% ST",
+          "label": "Ngoài ra, các tướng Tử Thần sẽ khiến kẻ địch chảy máu, gây thêm 50% sát thương chuẩn trong vòng 2 giây.",
           "tier": "gold",
           "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
+            "critChance": 0.25
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicKey": "executioner"
+    },
+    {
+      "id": "sage",
+      "name": "Hiền Giả",
+      "description": "Bắt đầu giao tranh: Các đồng minh ở 2 hàng trên nhận thêm Hút Máu Toàn Phần. Các đồng minh ở 2 hàng sau nhận thêm Sức Mạnh Phép Thuật. 12% Hút Máu Toàn Phần, 15 SMPT",
+      "color": "#F59E0B",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "12% Hút Máu Toàn Phần, 15 SMPT",
+          "tier": "bronze",
+          "bonus": {
+            "lifesteal": 0.12
+          }
+        },
+        {
+          "count": 3,
+          "label": "20% Hút Máu Toàn Phần, 30 SMPT",
+          "tier": "silver",
+          "bonus": {
+            "lifesteal": 0.2
+          }
+        },
+        {
+          "count": 4,
+          "label": "30% Hút Máu Toàn Phần, 45 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "lifesteal": 0.3
+          }
+        },
+        {
+          "count": 5,
+          "label": "45% Hút Máu Toàn Phần, 75 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "lifesteal": 0.45
+          }
+        }
+      ],
+      "mechanicKey": "sage"
     },
     {
       "id": "sniper",
       "name": "Bắn Tỉa",
-      "description": "Tăng mạnh sát thương gây ra theo từng ô khoảng cách tới mục tiêu.",
-      "color": "#EF4444",
+      "description": "Nội Tại: Tướng Bắn Tỉa được tăng 1 Tầm Đánh. Tướng Bắn Tỉa gây thêm sát thương lên những kẻ địch ở xa. 8% sát thương cộng thêm mỗi ô. 8% sát thương cộng thêm mỗi ô. Tướng Bắn Tỉa được tăng thêm null Tầm Đánh.",
+      "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
+          "label": "8% sát thương cộng thêm mỗi ô.",
           "tier": "bronze",
           "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
+            "ad": 18,
+            "damageAmp": 0.08
           }
         },
         {
           "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
+          "label": "17.9% sát thương cộng thêm mỗi ô.",
           "tier": "silver",
           "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
+            "ad": 36,
+            "damageAmp": 0.16
           }
         },
         {
           "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
+          "label": "34.7% sát thương cộng thêm mỗi ô. Tướng Bắn Tỉa được tăng thêm 2 Tầm Đánh.",
           "tier": "gold",
           "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
+            "ad": 54,
+            "damageAmp": 0.24
           }
         }
       ],
-      "emblemComponent": "rod",
       "mechanicKey": "sniper"
     },
     {
-      "id": "trickshot",
-      "name": "Xạ Thuật",
-      "description": "Kỹ năng và đòn đánh nảy thêm sang kẻ địch gần đó.",
-      "color": "#F97316",
-      "isOrigin": false,
+      "id": "spirit_walker",
+      "name": "Lữ Khách",
+      "description": "Lần đầu tướng Lữ Khách xuống dưới 50% Máu, hắn giải phóng cơn thịnh nộ bên trong mình, hồi lại đầy Máu, nhận thêm tốc độ di chuyển, đồng thời đổi Kỹ Năng của mình từ Thiết Đầu Công thành Hổ Trảo.",
+      "color": "#EF4444",
+      "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
-          "tier": "silver",
-          "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
-          "tier": "gold",
-          "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "tear",
-      "mechanicKey": "sharpshooter"
-    },
-    {
-      "id": "altruist",
-      "name": "Quý Nhân",
-      "description": "Hồi máu cho đồng minh thấp máu nhất mỗi khi gây sát thương, tăng Giáp & KP cả đội.",
-      "color": "#34D399",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+12% HM, +110 Khiên",
-          "tier": "bronze",
-          "bonus": {
-            "lifesteal": 0.12,
-            "shield": 110
-          }
-        },
-        {
-          "count": 4,
-          "label": "+24% HM, +220 Khiên",
-          "tier": "silver",
-          "bonus": {
-            "lifesteal": 0.24,
-            "shield": 220
-          }
-        },
-        {
-          "count": 6,
-          "label": "+36% HM, +330 Khiên",
-          "tier": "gold",
-          "bonus": {
-            "lifesteal": 0.36,
-            "shield": 330
-          }
-        }
-      ],
-      "emblemComponent": "vest",
-      "mechanicKey": "altruist"
-    },
-    {
-      "id": "exalted",
-      "name": "Cao Quý",
-      "description": "Tăng Khuếch đại sát thương toàn đội và tích XP theo từng vòng đấu.",
-      "color": "#FEF08A",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT",
-          "tier": "bronze",
+          "count": 1,
+          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "tier": "prismatic",
           "bonus": {
             "hp": 100,
             "ad": 8,
             "ap": 10,
             "damageAmp": 0.06
           }
+        }
+      ]
+    },
+    {
+      "id": "storyweaver",
+      "name": "Sử Gia",
+      "description": "Tướng Sử Gia sẽ triệu hồi 1 Anh Hùng tên Kayle và tiến hóa cho cô ta. Tướng Sử Gia được tăng Máu tối đa. Chọn 1 hiệu ứng hỗ trợ. 60 Máu Chọn 1 hiệu ứng chiến đấu. 60 Máu Thăng Hoa. 60 Máu Mỗi cấp sao của tướng Sử Gia sẽ tăng Máu và Sức Mạnh Phép Thuật cho Kayle. Kayle nhận 15% Tốc Độ Đánh sau mỗi Giai Đoạn của trận...",
+      "color": "#22C55E",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "Chọn 1 hiệu ứng hỗ trợ. 60 Máu",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 60
+          }
+        },
+        {
+          "count": 5,
+          "label": "Chọn 1 hiệu ứng chiến đấu. 100 Máu",
+          "tier": "silver",
+          "bonus": {
+            "hp": 100
+          }
+        },
+        {
+          "count": 7,
+          "label": "Chọn 1 hiệu ứng chiến đấu. 150 Máu",
+          "tier": "gold",
+          "bonus": {
+            "hp": 150
+          }
+        },
+        {
+          "count": 10,
+          "label": "Thăng Hoa. 250 Máu",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 250
+          }
+        }
+      ],
+      "mechanicKey": "storyweaver",
+      "emblemComponent": "tear"
+    },
+    {
+      "id": "trickshot",
+      "name": "Xạ Thuật Sư",
+      "description": "Kỹ năng của các Xạ Thuật Sư sẽ nảy bật. Mỗi lần nảy sẽ gây một phần sát thương của lần nảy bật trước đó. 1 lần nảy; 45% lượng sát thương lần nảy trước",
+      "color": "#EC4899",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "1 lần nảy; 45% lượng sát thương lần nảy trước",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 22,
+            "manaPerSec": 1
+          }
         },
         {
           "count": 4,
-          "label": "+200 Máu, +16 SMCK, +20 SMPT",
+          "label": "2 lần nảy; 60% lượng sát thương lần nảy trước",
+          "tier": "gold",
+          "bonus": {
+            "ap": 44,
+            "manaPerSec": 2
+          }
+        }
+      ],
+      "mechanicKey": "sharpshooter"
+    },
+    {
+      "id": "umbral",
+      "name": "Hắc Ám",
+      "description": "Mặt trăng soi sáng các ô bàn đấu, tạo Lá Chắn cho tướng được đặt trên đó khi bắt đầu giao tranh. Tướng Hắc Ám đặt trên ô tỏa sáng sẽ hành quyết những kẻ địch thấp máu. 200 Lá Chắn; 10% ngưỡng Máu Hành Quyết 200 Lá Chắn; 10% ngưỡng Máu Hành Quyết. Thêm nhiều ô được tỏa sáng 200 Lá Chắn; 10% ngưỡng Máu Hành Quyết....",
+      "color": "#FACC15",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "200 Lá Chắn; 10% ngưỡng Máu Hành Quyết",
+          "tier": "bronze",
+          "bonus": {
+            "shield": 200
+          }
+        },
+        {
+          "count": 4,
+          "label": "450 Lá Chắn; 18% ngưỡng Máu Hành Quyết. Thêm nhiều ô được tỏa sáng",
           "tier": "silver",
           "bonus": {
-            "hp": 200,
-            "ad": 16,
-            "ap": 20,
-            "damageAmp": 0.12
+            "shield": 450
           }
         },
         {
           "count": 6,
-          "label": "+300 Máu, +24 SMCK, +30 SMPT",
+          "label": "900 Lá Chắn; 25% ngưỡng Máu Hành Quyết. Thắp sáng toàn bàn đấu",
           "tier": "gold",
           "bonus": {
-            "hp": 300,
-            "ad": 24,
-            "ap": 30,
-            "damageAmp": 0.18
+            "shield": 900
+          }
+        },
+        {
+          "count": 9,
+          "label": "Kẻ địch bị Hành Quyết có 100% cơ hội rớt ra báu vật; 60% ngưỡng Máu Hành Quyết",
+          "tier": "prismatic",
+          "bonus": {
+            "shield": 1000
           }
         }
-      ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "exalted"
+      ]
+    },
+    {
+      "id": "warden",
+      "name": "Cảnh Vệ",
+      "description": "Cảnh Vệ nhận ít sát thương hơn. Trong 10 giây đầu giao tranh, họ được giảm thêm 18% kháng sát thương. 10% kháng sát thương",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "10% kháng sát thương",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 22,
+            "mr": 22
+          }
+        },
+        {
+          "count": 4,
+          "label": "22% kháng sát thương",
+          "tier": "silver",
+          "bonus": {
+            "armor": 44,
+            "mr": 44
+          }
+        },
+        {
+          "count": 6,
+          "label": "35% kháng sát thương",
+          "tier": "gold",
+          "bonus": {
+            "armor": 66,
+            "mr": 66
+          }
+        },
+        {
+          "count": 8,
+          "label": "45% kháng sát thương",
+          "tier": "gold",
+          "bonus": {
+            "armor": 88,
+            "mr": 88
+          }
+        }
+      ]
     }
   ],
   "champions": [
+    {
+      "id": "s11_aatrox",
+      "name": "Aatrox",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "ghostly",
+        "inkshadow",
+        "bruiser"
+      ],
+      "hp": 819,
+      "ad": 53,
+      "attackSpeed": 0.73,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 290.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
     {
       "id": "s11_ahri",
       "name": "Ahri",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "storyweaver",
-        "bruiser"
+        "fated",
+        "arcanist"
       ],
       "hp": 571,
       "ad": 47,
@@ -990,13 +1105,247 @@
       }
     },
     {
+      "id": "s11_amumu",
+      "name": "Amumu",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "porcelain",
+        "warden"
+      ],
+      "hp": 945,
+      "ad": 59,
+      "attackSpeed": 0.74,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 345.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_annie",
+      "name": "Annie",
+      "cost": 4,
+      "shopTier": 4,
+      "traits": [
+        "fortune",
+        "invoker"
+      ],
+      "hp": 979,
+      "ad": 65,
+      "attackSpeed": 0.83,
+      "range": 4,
+      "armor": 49,
+      "mr": 47,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 430,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_aphelios",
+      "name": "Aphelios",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "fated",
+        "sniper"
+      ],
+      "hp": 784,
+      "ad": 56,
+      "attackSpeed": 0.76,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_ashe",
+      "name": "Ashe",
+      "cost": 4,
+      "shopTier": 4,
+      "traits": [
+        "porcelain",
+        "sniper"
+      ],
+      "hp": 1005,
+      "ad": 67,
+      "attackSpeed": 0.81,
+      "range": 4,
+      "armor": 49,
+      "mr": 47,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 430,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_alune",
+      "name": "Alune",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "umbral",
+        "invoker"
+      ],
+      "hp": 780,
+      "ad": 55,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Hộ Mệnh",
+        "type": "healTeam",
+        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
+        "power": 325,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.25,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_bard",
+      "name": "Bard",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "mythic",
+        "trickshot"
+      ],
+      "hp": 776,
+      "ad": 57,
+      "attackSpeed": 0.73,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Hộ Mệnh",
+        "type": "healTeam",
+        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
+        "power": 325,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.25,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_caitlyn",
       "name": "Caitlyn",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "inkshadow",
-        "invoker"
+        "ghostly",
+        "sniper"
       ],
       "hp": 627,
       "ad": 43,
@@ -1030,12 +1379,12 @@
     },
     {
       "id": "s11_chogath",
-      "name": "ChoGath",
+      "name": "Cho'Gath",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "fated",
-        "sniper"
+        "mythic",
+        "behemoth"
       ],
       "hp": 707,
       "ad": 45,
@@ -1073,8 +1422,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "mythic",
-        "exalted"
+        "umbral",
+        "duelist"
       ],
       "hp": 729,
       "ad": 46,
@@ -1102,1449 +1451,6 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 235.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_garen",
-      "name": "Garen",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "heavenly",
-        "behemoth"
-      ],
-      "hp": 698,
-      "ad": 41,
-      "attackSpeed": 0.66,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 235.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_jax",
-      "name": "Jax",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "porcelain",
-        "duelist"
-      ],
-      "hp": 671,
-      "ad": 39,
-      "attackSpeed": 0.71,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_khazix",
-      "name": "KhaZix",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "ghostly",
-        "trickshot"
-      ],
-      "hp": 654,
-      "ad": 41,
-      "attackSpeed": 0.71,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_kobuko",
-      "name": "Kobuko",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "umbral",
-        "warden"
-      ],
-      "hp": 729,
-      "ad": 45,
-      "attackSpeed": 0.72,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_kogmaw",
-      "name": "KogMaw",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "dragonlord",
-        "arcanist"
-      ],
-      "hp": 674,
-      "ad": 41,
-      "attackSpeed": 0.68,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_malphite",
-      "name": "Malphite",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "fortune",
-        "reaper"
-      ],
-      "hp": 714,
-      "ad": 41,
-      "attackSpeed": 0.66,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 235.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_reksai",
-      "name": "RekSai",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "dryad",
-        "altruist"
-      ],
-      "hp": 660,
-      "ad": 46,
-      "attackSpeed": 0.67,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_sivir",
-      "name": "Sivir",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "sage",
-        "bruiser"
-      ],
-      "hp": 602,
-      "ad": 40,
-      "attackSpeed": 0.67,
-      "range": 4,
-      "armor": 31,
-      "mr": 32,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_yasuo",
-      "name": "Yasuo",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "storyweaver",
-        "invoker"
-      ],
-      "hp": 682,
-      "ad": 42,
-      "attackSpeed": 0.68,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 235.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_aatrox",
-      "name": "Aatrox",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "inkshadow",
-        "trickshot"
-      ],
-      "hp": 819,
-      "ad": 53,
-      "attackSpeed": 0.73,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 290.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_gnar",
-      "name": "Gnar",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "fated",
-        "warden"
-      ],
-      "hp": 753,
-      "ad": 47,
-      "attackSpeed": 0.73,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "dragon",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Hơi Thở Long Thần",
-        "type": "meteorStrike",
-        "description": "Trút mưa lửa thiêu rụi đội hình địch.",
-        "power": 245,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": true,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_janna",
-      "name": "Janna",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "mythic",
-        "arcanist"
-      ],
-      "hp": 670,
-      "ad": 50,
-      "attackSpeed": 0.73,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "idol",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Khúc Ca Hộ Mệnh",
-        "type": "healTeam",
-        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
-        "power": 245,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.25,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_kindred",
-      "name": "Kindred",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "heavenly",
-        "reaper"
-      ],
-      "hp": 691,
-      "ad": 54,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_lux",
-      "name": "Lux",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "porcelain",
-        "altruist"
-      ],
-      "hp": 671,
-      "ad": 54,
-      "attackSpeed": 0.72,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 245,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_neeko",
-      "name": "Neeko",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "ghostly",
-        "bruiser"
-      ],
-      "hp": 651,
-      "ad": 54,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 245,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_qiyana",
-      "name": "Qiyana",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "umbral",
-        "invoker"
-      ],
-      "hp": 774,
-      "ad": 49,
-      "attackSpeed": 0.69,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "assassin",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Ảnh Kích",
-        "type": "assassinStrike",
-        "description": "Lao tới sau lưng và dồn ST chí mạng.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_riven",
-      "name": "Riven",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "dragonlord",
-        "sniper"
-      ],
-      "hp": 798,
-      "ad": 51,
-      "attackSpeed": 0.75,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_senna",
-      "name": "Senna",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "fortune",
-        "exalted"
-      ],
-      "hp": 667,
-      "ad": 53,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_shen",
-      "name": "Shen",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "dryad",
-        "behemoth"
-      ],
-      "hp": 766,
-      "ad": 50,
-      "attackSpeed": 0.74,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 290.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_teemo",
-      "name": "Teemo",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "sage",
-        "duelist"
-      ],
-      "hp": 792,
-      "ad": 49,
-      "attackSpeed": 0.72,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 290.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_yorick",
-      "name": "Yorick",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "storyweaver",
-        "trickshot"
-      ],
-      "hp": 799,
-      "ad": 50,
-      "attackSpeed": 0.73,
-      "range": 1,
-      "armor": 47,
-      "mr": 45,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 290.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_zyra",
-      "name": "Zyra",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "inkshadow",
-        "warden"
-      ],
-      "hp": 702,
-      "ad": 53,
-      "attackSpeed": 0.75,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 245,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_alune",
-      "name": "Alune",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "fated",
-        "invoker"
-      ],
-      "hp": 780,
-      "ad": 55,
-      "attackSpeed": 0.75,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "idol",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Khúc Ca Hộ Mệnh",
-        "type": "healTeam",
-        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
-        "power": 325,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.25,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_amumu",
-      "name": "Amumu",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "mythic",
-        "sniper"
-      ],
-      "hp": 945,
-      "ad": 59,
-      "attackSpeed": 0.74,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 345.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_aphelios",
-      "name": "Aphelios",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "heavenly",
-        "exalted"
-      ],
-      "hp": 784,
-      "ad": 56,
-      "attackSpeed": 0.76,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_bard",
-      "name": "Bard",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "porcelain",
-        "behemoth"
-      ],
-      "hp": 776,
-      "ad": 57,
-      "attackSpeed": 0.73,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "idol",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Khúc Ca Hộ Mệnh",
-        "type": "healTeam",
-        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
-        "power": 325,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.25,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_diana",
-      "name": "Diana",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "ghostly",
-        "duelist"
-      ],
-      "hp": 895,
-      "ad": 60,
-      "attackSpeed": 0.77,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "assassin",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Ảnh Kích",
-        "type": "assassinStrike",
-        "description": "Lao tới sau lưng và dồn ST chí mạng.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_illaoi",
-      "name": "Illaoi",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "umbral",
-        "trickshot"
-      ],
-      "hp": 933,
-      "ad": 55,
-      "attackSpeed": 0.75,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_soraka",
-      "name": "Soraka",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "dragonlord",
-        "warden"
-      ],
-      "hp": 812,
-      "ad": 61,
-      "attackSpeed": 0.79,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "idol",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Khúc Ca Hộ Mệnh",
-        "type": "healTeam",
-        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
-        "power": 325,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.25,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_tahmkench",
-      "name": "TahmKench",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "fortune",
-        "arcanist"
-      ],
-      "hp": 912,
-      "ad": 59,
-      "attackSpeed": 0.76,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_thresh",
-      "name": "Thresh",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "dryad",
-        "reaper"
-      ],
-      "hp": 950,
-      "ad": 59,
-      "attackSpeed": 0.73,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 345.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_tristana",
-      "name": "Tristana",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "sage",
-        "altruist"
-      ],
-      "hp": 823,
-      "ad": 57,
-      "attackSpeed": 0.76,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_volibear",
-      "name": "Volibear",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "storyweaver",
-        "bruiser"
-      ],
-      "hp": 870,
-      "ad": 59,
-      "attackSpeed": 0.79,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_yone",
-      "name": "Yone",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "inkshadow",
-        "invoker"
-      ],
-      "hp": 860,
-      "ad": 61,
-      "attackSpeed": 0.74,
-      "range": 1,
-      "armor": 53,
-      "mr": 50,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 325,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 345.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_zoe",
-      "name": "Zoe",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "fated",
-        "sniper"
-      ],
-      "hp": 816,
-      "ad": 63,
-      "attackSpeed": 0.77,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 325,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_annie",
-      "name": "Annie",
-      "cost": 4,
-      "shopTier": 4,
-      "traits": [
-        "mythic",
-        "warden"
-      ],
-      "hp": 979,
-      "ad": 65,
-      "attackSpeed": 0.83,
-      "range": 4,
-      "armor": 49,
-      "mr": 47,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 430,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_ashe",
-      "name": "Ashe",
-      "cost": 4,
-      "shopTier": 4,
-      "traits": [
-        "heavenly",
-        "arcanist"
-      ],
-      "hp": 1005,
-      "ad": 67,
-      "attackSpeed": 0.81,
-      "range": 4,
-      "armor": 49,
-      "mr": 47,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 430,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default"
       }
@@ -2555,8 +1461,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "porcelain",
-        "reaper"
+        "storyweaver",
+        "bruiser"
       ],
       "hp": 1052,
       "ad": 65,
@@ -2589,13 +1495,209 @@
       }
     },
     {
+      "id": "s11_garen",
+      "name": "Garen",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "storyweaver",
+        "warden"
+      ],
+      "hp": 698,
+      "ad": 41,
+      "attackSpeed": 0.66,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 235.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_hwei",
+      "name": "Hwei",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "mythic",
+        "artist"
+      ],
+      "hp": 1101,
+      "ad": 82,
+      "attackSpeed": 0.88,
+      "range": 4,
+      "armor": 55,
+      "mr": 52,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 575,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_illaoi",
+      "name": "Illaoi",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "ghostly",
+        "arcanist",
+        "warden"
+      ],
+      "hp": 933,
+      "ad": 55,
+      "attackSpeed": 0.75,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_irelia",
+      "name": "Irelia",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "storyweaver",
+        "duelist"
+      ],
+      "hp": 1251,
+      "ad": 84,
+      "attackSpeed": 0.89,
+      "range": 1,
+      "armor": 65,
+      "mr": 60,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 575,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 455.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_janna",
+      "name": "Janna",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "dragonlord",
+        "invoker"
+      ],
+      "hp": 670,
+      "ad": 50,
+      "attackSpeed": 0.73,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Hộ Mệnh",
+        "type": "healTeam",
+        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
+        "power": 245,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.25,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_kaisa",
-      "name": "KaiSa",
+      "name": "Kai'Sa",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "ghostly",
-        "altruist"
+        "inkshadow",
+        "trickshot"
       ],
       "hp": 997,
       "ad": 65,
@@ -2633,8 +1735,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "umbral",
-        "bruiser"
+        "ghostly",
+        "reaper"
       ],
       "hp": 1063,
       "ad": 73,
@@ -2667,13 +1769,132 @@
       }
     },
     {
+      "id": "s11_khazix",
+      "name": "Kha'Zix",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "heavenly",
+        "reaper"
+      ],
+      "hp": 654,
+      "ad": 41,
+      "attackSpeed": 0.71,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_kindred",
+      "name": "Kindred",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "fated",
+        "dryad",
+        "reaper"
+      ],
+      "hp": 691,
+      "ad": 54,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_kogmaw",
+      "name": "Kog'Maw",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "mythic",
+        "invoker",
+        "sniper"
+      ],
+      "hp": 674,
+      "ad": 41,
+      "attackSpeed": 0.68,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_leesin",
-      "name": "LeeSin",
+      "name": "Lee Sin",
       "cost": 4,
       "shopTier": 4,
       "traits": [
         "dragonlord",
-        "invoker"
+        "duelist"
       ],
       "hp": 1042,
       "ad": 73,
@@ -2711,8 +1932,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "fortune",
-        "sniper"
+        "mythic",
+        "invoker"
       ],
       "hp": 1050,
       "ad": 67,
@@ -2745,13 +1966,130 @@
       }
     },
     {
+      "id": "s11_lissandra",
+      "name": "Lissandra",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "porcelain",
+        "arcanist"
+      ],
+      "hp": 1124,
+      "ad": 79,
+      "attackSpeed": 0.92,
+      "range": 4,
+      "armor": 55,
+      "mr": 52,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 575,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_lux",
+      "name": "Lux",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "porcelain",
+        "arcanist"
+      ],
+      "hp": 671,
+      "ad": 54,
+      "attackSpeed": 0.72,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 245,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_malphite",
+      "name": "Malphite",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "heavenly",
+        "behemoth"
+      ],
+      "hp": 714,
+      "ad": 41,
+      "attackSpeed": 0.66,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 235.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_morgana",
       "name": "Morgana",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "dryad",
-        "exalted"
+        "ghostly",
+        "sage"
       ],
       "hp": 1079,
       "ad": 71,
@@ -2784,40 +2122,41 @@
       }
     },
     {
-      "id": "s11_nautilus",
-      "name": "Nautilus",
-      "cost": 4,
-      "shopTier": 4,
+      "id": "s11_neeko",
+      "name": "Neeko",
+      "cost": 2,
+      "shopTier": 2,
       "traits": [
-        "sage",
-        "behemoth"
+        "mythic",
+        "heavenly",
+        "arcanist"
       ],
-      "hp": 1078,
-      "ad": 72,
-      "attackSpeed": 0.79,
-      "range": 1,
-      "armor": 59,
-      "mr": 55,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "tank",
+      "hp": 651,
+      "ad": 54,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
       "accentColor": "#FACC15",
       "ability": {
-        "name": "Thành Lũy Thép",
-        "type": "shieldBuff",
-        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
-        "power": 430,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 245,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 400.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default"
       }
@@ -2828,8 +2167,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "storyweaver",
-        "duelist"
+        "dryad",
+        "behemoth"
       ],
       "hp": 1018,
       "ad": 71,
@@ -2862,13 +2201,288 @@
       }
     },
     {
+      "id": "s11_qiyana",
+      "name": "Qiyana",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "heavenly",
+        "duelist"
+      ],
+      "hp": 774,
+      "ad": 49,
+      "attackSpeed": 0.69,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Ảnh Kích",
+        "type": "assassinStrike",
+        "description": "Lao tới sau lưng và dồn ST chí mạng.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_senna",
+      "name": "Senna",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "inkshadow",
+        "sniper"
+      ],
+      "hp": 667,
+      "ad": 53,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_sett",
+      "name": "Sett",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "fated",
+        "umbral",
+        "warden"
+      ],
+      "hp": 1258,
+      "ad": 78,
+      "attackSpeed": 0.87,
+      "range": 1,
+      "armor": 65,
+      "mr": 60,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 575,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_shen",
+      "name": "Shen",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "ghostly",
+        "behemoth"
+      ],
+      "hp": 766,
+      "ad": 50,
+      "attackSpeed": 0.74,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 290.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_riven",
+      "name": "Riven",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "storyweaver",
+        "altruist",
+        "bruiser"
+      ],
+      "hp": 798,
+      "ad": 51,
+      "attackSpeed": 0.75,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_sivir",
+      "name": "Sivir",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "storyweaver",
+        "trickshot"
+      ],
+      "hp": 602,
+      "ad": 40,
+      "attackSpeed": 0.67,
+      "range": 4,
+      "armor": 31,
+      "mr": 32,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_soraka",
+      "name": "Soraka",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "heavenly",
+        "altruist"
+      ],
+      "hp": 812,
+      "ad": 61,
+      "attackSpeed": 0.79,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Hộ Mệnh",
+        "type": "healTeam",
+        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
+        "power": 325,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.25,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_sylas",
       "name": "Sylas",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "inkshadow",
-        "trickshot"
+        "umbral",
+        "bruiser"
       ],
       "hp": 1099,
       "ad": 68,
@@ -2907,7 +2521,7 @@
       "shopTier": 4,
       "traits": [
         "fated",
-        "warden"
+        "arcanist"
       ],
       "hp": 1010,
       "ad": 69,
@@ -2940,12 +2554,758 @@
       }
     },
     {
+      "id": "s11_tahmkench",
+      "name": "Tahm Kench",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "mythic",
+        "bruiser"
+      ],
+      "hp": 912,
+      "ad": 59,
+      "attackSpeed": 0.76,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_teemo",
+      "name": "Teemo",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "fortune",
+        "trickshot"
+      ],
+      "hp": 792,
+      "ad": 49,
+      "attackSpeed": 0.72,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 290.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_thresh",
+      "name": "Thresh",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "fated",
+        "behemoth"
+      ],
+      "hp": 950,
+      "ad": 59,
+      "attackSpeed": 0.73,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 345.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_tristana",
+      "name": "Tristana",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "fortune",
+        "duelist"
+      ],
+      "hp": 823,
+      "ad": 57,
+      "attackSpeed": 0.76,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_udyr",
+      "name": "Udyr",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "inkshadow",
+        "behemoth",
+        "spirit_walker"
+      ],
+      "hp": 1266,
+      "ad": 79,
+      "attackSpeed": 0.93,
+      "range": 1,
+      "armor": 65,
+      "mr": 60,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 575,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_volibear",
+      "name": "Volibear",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "inkshadow",
+        "duelist"
+      ],
+      "hp": 870,
+      "ad": 59,
+      "attackSpeed": 0.79,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_wukong",
+      "name": "Wukong",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "great",
+        "heavenly",
+        "sage"
+      ],
+      "hp": 1204,
+      "ad": 77,
+      "attackSpeed": 0.88,
+      "range": 1,
+      "armor": 65,
+      "mr": 60,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 575,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_yasuo",
+      "name": "Yasuo",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "fated",
+        "duelist"
+      ],
+      "hp": 682,
+      "ad": 42,
+      "attackSpeed": 0.68,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 235.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_yone",
+      "name": "Yone",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "umbral",
+        "reaper"
+      ],
+      "hp": 860,
+      "ad": 61,
+      "attackSpeed": 0.74,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Phong",
+        "type": "dashStrike",
+        "description": "Lướt chém gây sát thương & tạo lá chắn.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 345.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_yorick",
+      "name": "Yorick",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "umbral",
+        "behemoth"
+      ],
+      "hp": 799,
+      "ad": 50,
+      "attackSpeed": 0.73,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 290.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_zoe",
+      "name": "Zoe",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "fortune",
+        "storyweaver",
+        "arcanist"
+      ],
+      "hp": 816,
+      "ad": 63,
+      "attackSpeed": 0.77,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 325,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_zyra",
+      "name": "Zyra",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "storyweaver",
+        "sage"
+      ],
+      "hp": 702,
+      "ad": 53,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 245,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_kobuko",
+      "name": "Kobuko",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "fortune",
+        "bruiser"
+      ],
+      "hp": 729,
+      "ad": 45,
+      "attackSpeed": 0.72,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_reksai",
+      "name": "Rek'Sai",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "dryad",
+        "bruiser"
+      ],
+      "hp": 660,
+      "ad": 46,
+      "attackSpeed": 0.67,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_xayah",
+      "name": "Xayah",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "dragonlord",
+        "lovers",
+        "trickshot"
+      ],
+      "hp": 1126,
+      "ad": 83,
+      "attackSpeed": 0.87,
+      "range": 4,
+      "armor": 55,
+      "mr": 52,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 575,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_gnar",
+      "name": "Gnar",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "dryad",
+        "warden"
+      ],
+      "hp": 753,
+      "ad": 47,
+      "attackSpeed": 0.73,
+      "range": 1,
+      "armor": 47,
+      "mr": 45,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Hơi Thở Long Thần",
+        "type": "meteorStrike",
+        "description": "Trút mưa lửa thiêu rụi đội hình địch.",
+        "power": 245,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": true,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_rakan",
+      "name": "Rakan",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "dragonlord",
+        "lovers",
+        "altruist"
+      ],
+      "hp": 1095,
+      "ad": 82,
+      "attackSpeed": 0.93,
+      "range": 4,
+      "armor": 55,
+      "mr": 52,
+      "startMana": 25,
+      "maxMana": 75,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Hộ Mệnh",
+        "type": "healTeam",
+        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
+        "power": 575,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.25,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_jax",
+      "name": "Jax",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "inkshadow",
+        "warden"
+      ],
+      "hp": 671,
+      "ad": 39,
+      "attackSpeed": 0.71,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s11_diana",
+      "name": "Diana",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "dragonlord",
+        "sage"
+      ],
+      "hp": 895,
+      "ad": 60,
+      "attackSpeed": 0.77,
+      "range": 1,
+      "armor": 53,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Ảnh Kích",
+        "type": "assassinStrike",
+        "description": "Lao tới sau lưng và dồn ST chí mạng.",
+        "power": 325,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s11_azir",
       "name": "Azir",
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "mythic",
+        "dryad",
         "invoker"
       ],
       "hp": 1241,
@@ -2979,226 +3339,31 @@
       }
     },
     {
-      "id": "s11_hwei",
-      "name": "Hwei",
-      "cost": 5,
-      "shopTier": 5,
+      "id": "s11_nautilus",
+      "name": "Nautilus",
+      "cost": 4,
+      "shopTier": 4,
       "traits": [
-        "heavenly",
-        "sniper"
-      ],
-      "hp": 1101,
-      "ad": 82,
-      "attackSpeed": 0.88,
-      "range": 4,
-      "armor": 55,
-      "mr": 52,
-      "startMana": 25,
-      "maxMana": 75,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 575,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_irelia",
-      "name": "Irelia",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "porcelain",
-        "exalted"
-      ],
-      "hp": 1251,
-      "ad": 84,
-      "attackSpeed": 0.89,
-      "range": 1,
-      "armor": 65,
-      "mr": 60,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "knight",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Xung Phong",
-        "type": "dashStrike",
-        "description": "Lướt chém gây sát thương & tạo lá chắn.",
-        "power": 575,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 455.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_lissandra",
-      "name": "Lissandra",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "ghostly",
-        "behemoth"
-      ],
-      "hp": 1124,
-      "ad": 79,
-      "attackSpeed": 0.92,
-      "range": 4,
-      "armor": 55,
-      "mr": 52,
-      "startMana": 25,
-      "maxMana": 75,
-      "spriteArchetype": "mage",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 575,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_rakan",
-      "name": "Rakan",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "umbral",
-        "duelist"
-      ],
-      "hp": 1095,
-      "ad": 82,
-      "attackSpeed": 0.93,
-      "range": 4,
-      "armor": 55,
-      "mr": 52,
-      "startMana": 25,
-      "maxMana": 75,
-      "spriteArchetype": "idol",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Khúc Ca Hộ Mệnh",
-        "type": "healTeam",
-        "description": "Hồi máu & tăng sức mạnh cho đồng minh.",
-        "power": 575,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.25,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_sett",
-      "name": "Sett",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "dragonlord",
-        "trickshot"
-      ],
-      "hp": 1258,
-      "ad": 78,
-      "attackSpeed": 0.87,
-      "range": 1,
-      "armor": 65,
-      "mr": 60,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 575,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_udyr",
-      "name": "Udyr",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "fortune",
+        "mythic",
         "warden"
       ],
-      "hp": 1266,
-      "ad": 79,
-      "attackSpeed": 0.93,
+      "hp": 1078,
+      "ad": 72,
+      "attackSpeed": 0.79,
       "range": 1,
-      "armor": 65,
-      "mr": 60,
+      "armor": 59,
+      "mr": 55,
       "startMana": 15,
       "maxMana": 75,
-      "spriteArchetype": "brawler",
+      "spriteArchetype": "tank",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
       "accentColor": "#FACC15",
       "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 575,
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và hất tung kẻ địch gần.",
+        "power": 430,
         "isMagic": false,
         "radius": 1,
         "ccType": "stun",
@@ -3207,85 +3372,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_wukong",
-      "name": "Wukong",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "dryad",
-        "arcanist"
-      ],
-      "hp": 1204,
-      "ad": 77,
-      "attackSpeed": 0.88,
-      "range": 1,
-      "armor": 65,
-      "mr": 60,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Địa Chấn",
-        "type": "knockupSlam",
-        "description": "Đập mạnh xuống đất gây choáng mục tiêu.",
-        "power": 575,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s11_xayah",
-      "name": "Xayah",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "sage",
-        "reaper"
-      ],
-      "hp": 1126,
-      "ad": 83,
-      "attackSpeed": 0.87,
-      "range": 4,
-      "armor": 55,
-      "mr": 52,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 575,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
+        "shieldPower": 400.0,
         "asBuff": 0.0,
         "vfxStyle": "default"
       }

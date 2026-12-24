@@ -22,29 +22,38 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+12 SMCK/SMPT (+3/chiêu)",
+          "label": "+20 SMCK/SMPT (+10 khi dùng chiêu)",
           "tier": "bronze",
           "bonus": {
-            "ad": 12,
-            "ap": 12
+            "ad": 20,
+            "ap": 20
           }
         },
         {
           "count": 4,
-          "label": "+25 SMCK/SMPT (+5/chiêu)",
-          "tier": "gold",
+          "label": "+40 SMCK/SMPT (+20 khi dùng chiêu)",
+          "tier": "silver",
           "bonus": {
-            "ad": 25,
-            "ap": 25
+            "ad": 40,
+            "ap": 40
           }
         },
         {
           "count": 6,
-          "label": "+45 SMCK/SMPT (+9/chiêu)",
+          "label": "+70 SMCK/SMPT (+35 khi dùng chiêu)",
+          "tier": "gold",
+          "bonus": {
+            "ad": 70,
+            "ap": 70
+          }
+        },
+        {
+          "count": 8,
+          "label": "+120 SMCK/SMPT (+60 khi dùng chiêu)",
           "tier": "prismatic",
           "bonus": {
-            "ad": 45,
-            "ap": 45
+            "ad": 110,
+            "ap": 110
           }
         }
       ],
@@ -61,29 +70,38 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+25% TĐ, hồi 3% HP/s",
+          "label": "+20% TĐ, hồi 3% Máu/s khi <75% HP",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.18,
-            "damageReduction": 0.12
+            "attackSpeed": 0.2,
+            "damageReduction": 0.15
           }
         },
         {
           "count": 5,
-          "label": "+50% TĐ, hồi 5% HP/s",
-          "tier": "gold",
+          "label": "+40% TĐ, hồi 5% Máu/s",
+          "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.35,
-            "damageReduction": 0.18
+            "attackSpeed": 0.4,
+            "damageReduction": 0.2
           }
         },
         {
           "count": 7,
-          "label": "+90% TĐ, hồi 8% HP/s",
+          "label": "+65% TĐ, hồi 8% Máu/s",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.65,
+            "damageReduction": 0.25
+          }
+        },
+        {
+          "count": 9,
+          "label": "+110% TĐ, hồi 15% Máu/s",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.55,
-            "damageReduction": 0.25
+            "attackSpeed": 1.0,
+            "damageReduction": 0.35
           }
         }
       ],
@@ -100,7 +118,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+15% TĐ toàn đội",
+          "label": "+10% TĐ toàn đội (+5% mỗi Lõi)",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.15
@@ -108,18 +126,18 @@
         },
         {
           "count": 4,
-          "label": "+35% TĐ toàn đội",
-          "tier": "gold",
+          "label": "+30% TĐ toàn đội (+10% mỗi Lõi)",
+          "tier": "silver",
           "bonus": {
             "attackSpeed": 0.35
           }
         },
         {
           "count": 6,
-          "label": "+65% TĐ toàn đội",
-          "tier": "prismatic",
+          "label": "+55% TĐ toàn đội (+15% mỗi Lõi)",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.65
+            "attackSpeed": 0.6
           }
         }
       ],
@@ -135,18 +153,18 @@
       "tiers": [
         {
           "count": 2,
-          "label": "Khóa 1 kẻ địch 3s",
+          "label": "Giam giữ 1 địch nhiều máu nhất 4s",
           "tier": "bronze",
           "bonus": {
-            "hp": 120
+            "hp": 100
           }
         },
         {
           "count": 4,
-          "label": "Khóa 2 kẻ địch 3s",
+          "label": "Giam giữ thêm 1 địch gây ST cao nhất 4s",
           "tier": "gold",
           "bonus": {
-            "hp": 260
+            "hp": 220
           }
         }
       ],
@@ -162,7 +180,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+40% ST Đế Chế",
+          "label": "Bạo Chúa +75% ST",
           "tier": "bronze",
           "bonus": {
             "damageAmp": 0.3
@@ -170,15 +188,15 @@
         },
         {
           "count": 5,
-          "label": "+75% ST Đế Chế",
+          "label": "Toàn bộ Đế Chế +75% ST, Bạo Chúa +125%",
           "tier": "gold",
           "bonus": {
-            "damageAmp": 0.55
+            "damageAmp": 0.65
           }
         }
       ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "s1_imperial"
+      "mechanicKey": "s1_imperial",
+      "emblemComponent": "cloak"
     },
     {
       "id": "mercenary",
@@ -190,18 +208,27 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Rương vàng mỗi trận thắng",
+          "label": "Mở rương thưởng sau mỗi trận thắng",
           "tier": "bronze",
           "bonus": {
-            "ad": 12
+            "hp": 80
           }
         },
         {
           "count": 5,
-          "label": "Mưa kho báu cực lớn",
-          "tier": "gold",
+          "label": "Rương vàng giá trị hơn + đồ",
+          "tier": "silver",
           "bonus": {
-            "ad": 28
+            "hp": 160
+          }
+        },
+        {
+          "count": 7,
+          "label": "Rương Kim Cương siêu khủng",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 280,
+            "damageAmp": 0.2
           }
         }
       ],
@@ -217,34 +244,34 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+22% ST, +10% Hút máu",
+          "label": "Đột biến sức mạnh ngẫu nhiên mỗi trận",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.22,
-            "lifesteal": 0.1
+            "ad": 18,
+            "ap": 18
           }
         },
         {
           "count": 5,
-          "label": "+45% ST, +20% Hút máu",
-          "tier": "gold",
+          "label": "Đột biến nâng cấp mạnh",
+          "tier": "silver",
           "bonus": {
-            "damageAmp": 0.45,
-            "lifesteal": 0.2
+            "ad": 38,
+            "ap": 38
           }
         },
         {
           "count": 7,
-          "label": "+75% ST, +32% Hút máu",
+          "label": "Đột biến tối thượng",
           "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.75,
-            "lifesteal": 0.32
+            "ad": 65,
+            "ap": 65
           }
         }
       ],
-      "emblemComponent": "tear",
-      "mechanicKey": "mutant"
+      "mechanicKey": "mutant",
+      "emblemComponent": "tear"
     },
     {
       "id": "scrap",
@@ -256,26 +283,26 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+180 Khiên toàn đội",
+          "label": "+20 Khiên mỗi mảnh đồ toàn đội",
           "tier": "bronze",
           "bonus": {
-            "shield": 180
+            "shield": 120
           }
         },
         {
           "count": 4,
-          "label": "+340 Khiên toàn đội",
-          "tier": "gold",
+          "label": "+40 Khiên mỗi mảnh đồ toàn đội",
+          "tier": "silver",
           "bonus": {
-            "shield": 340
+            "shield": 240
           }
         },
         {
           "count": 6,
-          "label": "+540 Khiên toàn đội",
-          "tier": "prismatic",
+          "label": "+65 Khiên mỗi mảnh đồ toàn đội",
+          "tier": "gold",
           "bonus": {
-            "shield": 540
+            "shield": 400
           }
         }
       ],
@@ -291,16 +318,16 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+18% ST",
+          "label": "Ô ánh đèn: +15% ST",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.18
+            "damageAmp": 0.15
           }
         },
         {
           "count": 2,
-          "label": "+18% ST, +3 Mana/s",
-          "tier": "gold",
+          "label": "Thêm +3 Mana/s",
+          "tier": "silver",
           "bonus": {
             "damageAmp": 0.18,
             "manaPerSec": 3
@@ -308,12 +335,12 @@
         },
         {
           "count": 3,
-          "label": "+18% ST, +3 Mana/s, +25% HM",
-          "tier": "prismatic",
+          "label": "Thêm +33% Hút máu toàn phần",
+          "tier": "gold",
           "bonus": {
-            "damageAmp": 0.18,
+            "damageAmp": 0.22,
             "manaPerSec": 3,
-            "lifesteal": 0.25
+            "lifesteal": 0.28
           }
         }
       ],
@@ -329,27 +356,37 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+45 Giáp/KP, +15% HM",
+          "label": "1 Băng Đảng yếu nhất +50 Giáp/KP & 20% HM",
           "tier": "bronze",
           "bonus": {
-            "armor": 45,
-            "mr": 45,
-            "lifesteal": 0.15
+            "armor": 25,
+            "mr": 25,
+            "lifesteal": 0.12
           }
         },
         {
           "count": 5,
-          "label": "+75 Giáp/KP, +25% HM",
-          "tier": "gold",
+          "label": "Tất cả Băng Đảng nhận hiệu ứng",
+          "tier": "silver",
+          "bonus": {
+            "armor": 50,
+            "mr": 50,
+            "lifesteal": 0.2
+          }
+        },
+        {
+          "count": 7,
+          "label": "Hiệu ứng tăng +50%",
+          "tier": "prismatic",
           "bonus": {
             "armor": 75,
             "mr": 75,
-            "lifesteal": 0.25
+            "lifesteal": 0.3
           }
         }
       ],
-      "emblemComponent": "vest",
-      "mechanicKey": "syndicate"
+      "mechanicKey": "syndicate",
+      "emblemComponent": "vest"
     },
     {
       "id": "yordle",
@@ -361,20 +398,19 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+15% TĐ & SMPT",
+          "label": "+1 lượt Đổi Shop miễn phí mỗi vòng",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.15,
-            "ap": 15
+            "attackSpeed": 0.1
           }
         },
         {
           "count": 6,
-          "label": "+35% TĐ & SMPT",
+          "label": "Giảm 25% Mana tối đa cho Yordle",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.35,
-            "ap": 35
+            "manaPerSec": 4,
+            "attackSpeed": 0.2
           }
         }
       ],
@@ -390,10 +426,10 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+160 Khiên đồng minh",
+          "label": "Yuumi bám vào đồng minh gần nhất & cho khiên",
           "tier": "gold",
           "bonus": {
-            "shield": 160
+            "shield": 120
           }
         }
       ],
@@ -409,10 +445,10 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+300 Máu, +25 SMPT",
+          "label": "Tahm Kench nuốt chửng kẻ địch nhận chỉ số",
           "tier": "gold",
           "bonus": {
-            "hp": 300,
+            "hp": 240,
             "ap": 25
           }
         }
@@ -429,7 +465,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+25% TĐ & +150 Máu",
+          "label": "Vi tăng tầm, Jinx nhận +40% TĐ khi hạ gục",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.25,
@@ -449,11 +485,10 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+30 Giáp/KP & +20 SMCK",
+          "label": "Jayce đổi dạng Cận chiến (Giáp/KP) hoặc Đánh xa (ST)",
           "tier": "gold",
           "bonus": {
-            "armor": 30,
-            "mr": 30,
+            "armor": 20,
             "ad": 20
           }
         }
@@ -473,15 +508,15 @@
           "label": "Triệu hồi Bọ Máy",
           "tier": "bronze",
           "bonus": {
-            "ap": 15
+            "hp": 100
           }
         },
         {
           "count": 5,
           "label": "Triệu hồi Gấu Máy",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
-            "ap": 30
+            "hp": 220
           }
         },
         {
@@ -489,7 +524,7 @@
           "label": "Triệu hồi Rồng Hextech",
           "tier": "prismatic",
           "bonus": {
-            "ap": 55
+            "hp": 380
           }
         }
       ],
@@ -505,7 +540,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+25% TĐ",
+          "label": "+25% TĐ (nhân đôi khi hạ gục)",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.25
@@ -514,7 +549,7 @@
         {
           "count": 4,
           "label": "+55% TĐ",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
             "attackSpeed": 0.55
           }
@@ -522,9 +557,17 @@
         {
           "count": 6,
           "label": "+90% TĐ",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
             "attackSpeed": 0.9
+          }
+        },
+        {
+          "count": 8,
+          "label": "+145% TĐ",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 1.35
           }
         }
       ],
@@ -541,29 +584,38 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+70 Giáp, +150 Khiên",
+          "label": "+100 Giáp & tạo khiên đầu trận",
           "tier": "bronze",
           "bonus": {
-            "armor": 70,
+            "armor": 55,
             "shield": 150
           }
         },
         {
           "count": 4,
-          "label": "+140 Giáp, +320 Khiên",
-          "tier": "gold",
+          "label": "+200 Giáp & khiên lớn",
+          "tier": "silver",
           "bonus": {
-            "armor": 140,
-            "shield": 320
+            "armor": 95,
+            "shield": 300
           }
         },
         {
           "count": 6,
-          "label": "+250 Giáp, +550 Khiên",
+          "label": "+350 Giáp & khiên khủng",
+          "tier": "gold",
+          "bonus": {
+            "armor": 140,
+            "shield": 550
+          }
+        },
+        {
+          "count": 8,
+          "label": "+500 Giáp & khiên khổng lồ",
           "tier": "prismatic",
           "bonus": {
-            "armor": 250,
-            "shield": 550
+            "armor": 180,
+            "shield": 850
           }
         }
       ],
@@ -579,26 +631,34 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+180 Máu toàn đội",
+          "label": "+125 Máu (Đấu Sĩ ×2)",
           "tier": "bronze",
           "bonus": {
-            "hp": 180
+            "hp": 125
           }
         },
         {
           "count": 4,
-          "label": "+340 Máu toàn đội",
-          "tier": "gold",
+          "label": "+225 Máu (Đấu Sĩ ×2)",
+          "tier": "silver",
           "bonus": {
-            "hp": 340
+            "hp": 225
           }
         },
         {
           "count": 6,
-          "label": "+560 Máu toàn đội",
+          "label": "+350 Máu (Đấu Sĩ ×2)",
+          "tier": "gold",
+          "bonus": {
+            "hp": 350
+          }
+        },
+        {
+          "count": 8,
+          "label": "+700 Máu (Đấu Sĩ ×2)",
           "tier": "prismatic",
           "bonus": {
-            "hp": 560
+            "hp": 700
           }
         }
       ],
@@ -614,18 +674,26 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+22% ST khuếch đại",
+          "label": "+8% ST mỗi ô khoảng cách",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.22
+            "damageAmp": 0.14
           }
         },
         {
           "count": 4,
-          "label": "+45% ST khuếch đại",
+          "label": "+16% ST mỗi ô khoảng cách",
+          "tier": "silver",
+          "bonus": {
+            "damageAmp": 0.28
+          }
+        },
+        {
+          "count": 6,
+          "label": "+30% ST mỗi ô khoảng cách",
           "tier": "gold",
           "bonus": {
-            "damageAmp": 0.45
+            "damageAmp": 0.48
           }
         }
       ],
@@ -649,23 +717,31 @@
         },
         {
           "count": 4,
-          "label": "+50 SMPT toàn đội",
-          "tier": "gold",
+          "label": "+40 SMPT toàn đội (Pháp Sư +65)",
+          "tier": "silver",
           "bonus": {
-            "ap": 50
+            "ap": 40
           }
         },
         {
           "count": 6,
-          "label": "+85 SMPT toàn đội",
+          "label": "+60 SMPT toàn đội (Pháp Sư +100)",
+          "tier": "gold",
+          "bonus": {
+            "ap": 60
+          }
+        },
+        {
+          "count": 8,
+          "label": "+125 SMPT toàn đội",
           "tier": "prismatic",
           "bonus": {
-            "ap": 85
+            "ap": 125
           }
         }
       ],
-      "emblemComponent": "rod",
-      "mechanicKey": "arcanist"
+      "mechanicKey": "arcanist",
+      "emblemComponent": "rod"
     },
     {
       "id": "assassin",
@@ -677,28 +753,29 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+25% CM, nhảy hàng sau",
+          "label": "+10% CM, +20% STCM & nhảy hàng sau",
           "tier": "bronze",
           "bonus": {
-            "critChance": 0.25
+            "critChance": 0.18,
+            "ad": 12
           }
         },
         {
           "count": 4,
-          "label": "+45% CM, +18 SMCK",
-          "tier": "gold",
+          "label": "+30% CM, +40% STCM",
+          "tier": "silver",
           "bonus": {
-            "critChance": 0.45,
-            "ad": 18
+            "critChance": 0.35,
+            "ad": 26
           }
         },
         {
           "count": 6,
-          "label": "+70% CM, +35 SMCK",
-          "tier": "prismatic",
+          "label": "+50% CM, +60% STCM",
+          "tier": "gold",
           "bonus": {
-            "critChance": 0.7,
-            "ad": 35
+            "critChance": 0.55,
+            "ad": 45
           }
         }
       ],
@@ -715,18 +792,34 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+200 Khiên",
+          "label": "Khi tung chiêu tạo khiên 20% Máu tối đa",
           "tier": "bronze",
           "bonus": {
-            "shield": 200
+            "shield": 160
+          }
+        },
+        {
+          "count": 3,
+          "label": "Khiên 35% Máu tối đa",
+          "tier": "silver",
+          "bonus": {
+            "shield": 280
           }
         },
         {
           "count": 4,
-          "label": "+420 Khiên",
+          "label": "Khiên 45% Máu tối đa",
           "tier": "gold",
           "bonus": {
-            "shield": 420
+            "shield": 380
+          }
+        },
+        {
+          "count": 5,
+          "label": "Khiên 60% Máu tối đa",
+          "tier": "prismatic",
+          "bonus": {
+            "shield": 520
           }
         }
       ],
@@ -742,19 +835,19 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+25% giảm ST",
+          "label": "Chiếm 2 ô, miễn nhiễm CC",
           "tier": "silver",
           "bonus": {
-            "damageReduction": 0.25
+            "hp": 350
           }
         },
         {
           "count": 2,
-          "label": "+800 Máu toàn Khổng Lồ",
+          "label": "Nhận giảm 25% sát thương",
           "tier": "gold",
           "bonus": {
-            "hp": 800,
-            "damageReduction": 0.3
+            "hp": 550,
+            "damageReduction": 0.25
           }
         }
       ],
@@ -770,18 +863,38 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+28 KP toàn đội",
+          "label": "+25% Hồi máu/Khiên, +20 KP toàn đội",
           "tier": "bronze",
           "bonus": {
-            "mr": 28
+            "mr": 20,
+            "shield": 80
+          }
+        },
+        {
+          "count": 3,
+          "label": "+40% Hồi/Khiên, +35 KP toàn đội",
+          "tier": "silver",
+          "bonus": {
+            "mr": 35,
+            "shield": 140
           }
         },
         {
           "count": 4,
-          "label": "+60 KP toàn đội",
+          "label": "+60% Hồi/Khiên, +50 KP toàn đội",
           "tier": "gold",
           "bonus": {
-            "mr": 60
+            "mr": 50,
+            "shield": 210
+          }
+        },
+        {
+          "count": 5,
+          "label": "+100% Hồi/Khiên, +75 KP toàn đội",
+          "tier": "prismatic",
+          "bonus": {
+            "mr": 75,
+            "shield": 320
           }
         }
       ],
@@ -797,18 +910,26 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+4 Mana/s toàn đội",
+          "label": "+5 Mana mỗi 2s cho toàn đội",
           "tier": "bronze",
           "bonus": {
-            "manaPerSec": 4
+            "manaPerSec": 3
           }
         },
         {
           "count": 4,
-          "label": "+8 Mana/s toàn đội",
+          "label": "+10 Mana mỗi 2s cho toàn đội",
+          "tier": "silver",
+          "bonus": {
+            "manaPerSec": 5
+          }
+        },
+        {
+          "count": 6,
+          "label": "+20 Mana mỗi 2s cho toàn đội",
           "tier": "gold",
           "bonus": {
-            "manaPerSec": 8
+            "manaPerSec": 10
           }
         }
       ],
@@ -824,20 +945,29 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+20 SMCK, +15% TĐ",
+          "label": "+5 SMCK & 40% bắn thêm đạn",
           "tier": "bronze",
           "bonus": {
-            "ad": 20,
+            "ad": 12,
             "attackSpeed": 0.15
           }
         },
         {
           "count": 4,
-          "label": "+45 SMCK, +35% TĐ",
+          "label": "+30 SMCK & 55% bắn thêm đạn",
+          "tier": "silver",
+          "bonus": {
+            "ad": 30,
+            "attackSpeed": 0.28
+          }
+        },
+        {
+          "count": 6,
+          "label": "+60 SMCK & 70% bắn thêm đạn",
           "tier": "gold",
           "bonus": {
-            "ad": 45,
-            "attackSpeed": 0.35
+            "ad": 60,
+            "attackSpeed": 0.45
           }
         }
       ],

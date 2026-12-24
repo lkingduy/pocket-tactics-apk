@@ -870,7 +870,8 @@ class CombatEngine {
               (u.traits.contains('assassin') ||
                   u.traits.contains('infiltrator') ||
                   u.traits.contains('shade') ||
-                  u.traits.contains('hacker')));
+                  u.traits.contains('hacker') ||
+                  u.traits.contains('rogue')));
       if (isAss && !u.jumped && !u.isSummon) {
         final targetRow = u.team == 0 ? 0 : HexGrid.rows - 1;
         final occ = _occupiedSet(exclude: u);
@@ -1911,8 +1912,9 @@ class CombatEngine {
     if (attacker.hasLastWhisper) target.sunderTimer = 3.0;
 
     // Trait on-hit stacking & healing
-    if ((_teamMechanics[attacker.team]?['wild_fury'] ?? 0) > 0 &&
-        attacker.traits.contains('wild') &&
+    final wildTier = _teamMechanics[attacker.team]?['wild_fury'] ?? 0;
+    if (wildTier > 0 &&
+        (wildTier >= 2 || attacker.traits.contains('wild')) &&
         attacker.wildStacks < 5) {
       attacker.wildStacks++;
     }
@@ -1922,7 +1924,8 @@ class CombatEngine {
       attacker.duelistStacks++;
     }
     if (attacker.nobleBuffed && attacker.alive) {
-      _healUnit(attacker, attacker, 30.0);
+      final nobleTier = _teamMechanics[attacker.team]?['s1_noble'] ?? 1;
+      _healUnit(attacker, attacker, nobleTier >= 2 ? 35.0 : 30.0);
     }
 
     // Glacial freeze chance

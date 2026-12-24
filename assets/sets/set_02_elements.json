@@ -15,956 +15,765 @@
     {
       "id": "inferno",
       "name": "Hỏa Ngục",
-      "description": "Kỹ năng và đòn đánh chí mạng đốt cháy mặt đất gây ST phép theo thời gian.",
+      "description": "Thiêu đốt mặt đất dưới mục tiêu khi chí mạng/dùng chiêu, gây ST phép theo thời gian.",
       "color": "#EF4444",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "+70% ST thiêu đốt",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 20,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 6,
+          "label": "+140% ST thiêu đốt",
+          "tier": "gold",
+          "bonus": {
+            "ap": 45,
+            "damageAmp": 0.25
+          }
+        },
+        {
+          "count": 9,
+          "label": "+210% ST thiêu đốt",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 75,
+            "damageAmp": 0.42
+          }
+        }
+      ],
+      "mechanicKey": "inferno",
+      "emblemComponent": "sword"
+    },
+    {
+      "id": "ocean",
+      "name": "Đại Dương",
+      "description": "Hồi Mana cho toàn bộ đồng minh mỗi 4 giây trong giao tranh.",
+      "color": "#0EA5E9",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
+          "label": "+15 Mana/4s toàn đội",
           "tier": "bronze",
           "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
+            "manaPerSec": 4
           }
         },
         {
           "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
+          "label": "+30 Mana/4s toàn đội",
           "tier": "silver",
           "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
+            "manaPerSec": 7
           }
         },
         {
           "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
+          "label": "+60 Mana/4s toàn đội",
           "tier": "gold",
           "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
+            "manaPerSec": 12
           }
         }
       ],
-      "emblemComponent": "sword",
-      "mechanicKey": "inferno"
-    },
-    {
-      "id": "ocean",
-      "name": "Đại Dương",
-      "description": "Cả đội liên tục được hồi Mana mỗi 3 giây.",
-      "color": "#0EA5E9",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
-          "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "emblemComponent": "bow",
-      "mechanicKey": "ocean"
+      "mechanicKey": "ocean",
+      "emblemComponent": "rod"
     },
     {
       "id": "cloud",
       "name": "Gió",
-      "description": "Tăng tỉ lệ Né đòn đánh thường cho toàn đội.",
+      "description": "Tăng tỷ lệ né đòn đánh thường cho toàn bộ đồng minh.",
       "color": "#5EEAD4",
       "isOrigin": true,
-      "teamWide": false,
+      "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
+          "label": "15% Né đòn toàn đội",
           "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
+          "bonus": {}
+        },
+        {
+          "count": 3,
+          "label": "25% Né đòn toàn đội",
+          "tier": "silver",
+          "bonus": {}
         },
         {
           "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
+          "label": "40% Né đòn toàn đội",
           "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
+          "bonus": {}
         }
       ],
-      "emblemComponent": "rod",
       "mechanicKey": "cloud_dodge"
     },
     {
       "id": "mountain",
       "name": "Đất",
-      "description": "Đầu trận ban lá chắn đá khổng lồ 1000+ cho đồng minh tiền tuyến.",
+      "description": "Bắt đầu giao tranh, 1 đồng minh ngẫu nhiên nhận lá chắn đá 1500 Máu.",
       "color": "#D97706",
       "isOrigin": true,
-      "teamWide": false,
+      "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
+          "label": "1 đồng minh +1500 Khiên đá",
           "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
+          "bonus": {}
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "mountain"
     },
     {
       "id": "glacial",
       "name": "Băng Quốc",
-      "description": "Đòn đánh có tỷ lệ làm Choáng / Đóng băng mục tiêu 1.5 giây.",
+      "description": "Đòn đánh của Băng Quốc có tỷ lệ làm Choáng 1.5s và gây thêm ST phép.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+16% TĐ, +8% CM",
+          "label": "25% đóng băng, +75 ST phép",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
+            "hp": 80
           }
         },
         {
           "count": 4,
-          "label": "+32% TĐ, +16% CM",
-          "tier": "silver",
+          "label": "35% đóng băng, +175 ST phép",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
+            "hp": 180
           }
         },
         {
           "count": 6,
-          "label": "+48% TĐ, +24% CM",
-          "tier": "gold",
+          "label": "50% đóng băng, +350 ST phép",
+          "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
+            "hp": 320
           }
         }
       ],
-      "emblemComponent": "vest",
-      "mechanicKey": "glacial"
+      "mechanicKey": "glacial",
+      "emblemComponent": "tear"
     },
     {
       "id": "desert",
       "name": "Cát",
-      "description": "Giảm mạnh Giáp của toàn bộ kẻ địch giúp sát thương vật lý xuyên thủng.",
+      "description": "Giảm Giáp của toàn bộ kẻ địch trong giao tranh.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
+          "label": "Giảm 40% Giáp địch",
           "tier": "bronze",
           "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
+            "damageAmp": 0.14,
+            "ad": 12
           }
         },
         {
           "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
-          "tier": "silver",
-          "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
+          "label": "Giảm 90% Giáp địch",
           "tier": "gold",
           "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
+            "damageAmp": 0.3,
+            "ad": 28
           }
         }
       ],
-      "emblemComponent": "cloak",
       "mechanicKey": "desert"
     },
     {
       "id": "shadow",
       "name": "Bóng Tối",
-      "description": "Tăng mạnh Khuếch đại ST trong 5s đầu và đặt lại mỗi khi hạ gục.",
+      "description": "Gây thêm sát thương trong 6s đầu trận và làm mới khi hạ gục kẻ địch.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+15% CM, +10% ST",
+          "count": 3,
+          "label": "+65% ST trong 6s (khi hạ gục)",
           "tier": "bronze",
           "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
+            "damageAmp": 0.25
           }
         },
         {
           "count": 6,
-          "label": "+45% CM, +30% ST",
+          "label": "+165% ST, làm mới toàn tộc",
           "tier": "gold",
           "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
+            "damageAmp": 0.55
           }
         }
       ],
-      "emblemComponent": "belt",
       "mechanicKey": "shadow"
     },
     {
       "id": "light",
       "name": "Ánh Sáng",
-      "description": "Khi đồng minh Ánh Sáng chết, đồng minh còn lại hồi máu & tăng mạnh Tốc đánh.",
+      "description": "Khi 1 tướng Ánh Sáng ngã xuống, các đồng minh Ánh Sáng còn lại hồi 20% Máu tối đa & tăng Tốc đánh.",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+12% HM, +110 Khiên",
+          "count": 3,
+          "label": "+20% TĐ & hồi 20% Máu khi đồng minh chết",
           "tier": "bronze",
           "bonus": {
-            "lifesteal": 0.12,
-            "shield": 110
-          }
-        },
-        {
-          "count": 4,
-          "label": "+24% HM, +220 Khiên",
-          "tier": "silver",
-          "bonus": {
-            "lifesteal": 0.24,
-            "shield": 220
+            "attackSpeed": 0.18
           }
         },
         {
           "count": 6,
-          "label": "+36% HM, +330 Khiên",
+          "label": "+35% TĐ & hồi 20% Máu",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.36,
-            "shield": 330
+            "attackSpeed": 0.35
+          }
+        },
+        {
+          "count": 9,
+          "label": "+55% TĐ & hồi 20% Máu",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.55
           }
         }
       ],
-      "emblemComponent": "glove",
-      "mechanicKey": "light"
+      "mechanicKey": "light",
+      "emblemComponent": "bow"
     },
     {
       "id": "electric",
       "name": "Sấm Sét",
-      "description": "Khi chí mạng hoặc bị đánh chí mạng, phóng sét giật sát thương phép xung quanh.",
-      "color": "#FDE047",
+      "description": "Khi gây hoặc nhận đòn chí mạng, phóng sét gây ST phép lên kẻ địch xung quanh.",
+      "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+15% CM, +10% ST",
+          "label": "Sét 80 ST phép xung quanh",
           "tier": "bronze",
           "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
+            "critChance": 0.15
+          }
+        },
+        {
+          "count": 3,
+          "label": "Sét 250 ST phép xung quanh",
+          "tier": "silver",
+          "bonus": {
+            "critChance": 0.25
           }
         },
         {
           "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+45% CM, +30% ST",
+          "label": "Sét 550 ST phép xung quanh",
           "tier": "gold",
           "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
+            "critChance": 0.35
           }
         }
       ],
-      "emblemComponent": "sword",
-      "mechanicKey": "thorn_reflect"
+      "mechanicKey": "electric"
     },
     {
       "id": "woodland",
       "name": "Rừng",
-      "description": "Đầu trận tạo một bản sao của tướng Rừng ngẫu nhiên.",
+      "description": "Đầu trận tạo bản sao của tướng Rừng trên bàn đấu.",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
+          "count": 3,
+          "label": "Nhân bản 1 tướng Rừng ngẫu nhiên",
           "tier": "bronze",
           "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
+            "hp": 100
           }
         },
         {
           "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
+          "label": "Nhân bản toàn bộ tướng Rừng",
           "tier": "gold",
           "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
+            "hp": 250
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicKey": "woodland"
     },
     {
       "id": "poison",
       "name": "Độc",
-      "description": "Đòn đánh phủ độc khiến kẻ địch cần thêm 33% Mana để tung chiêu.",
+      "description": "Đòn đánh nhiễm độc tăng 33% lượng Mana cần dùng của mục tiêu.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
+          "count": 3,
+          "label": "Gây độc +33% chi phí Mana địch",
           "tier": "gold",
           "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
+            "damageAmp": 0.15,
+            "ap": 15
           }
         }
       ],
-      "emblemComponent": "rod",
       "mechanicKey": "poison"
     },
     {
       "id": "steel",
       "name": "Thép",
-      "description": "Lần đầu dưới 50% HP miễn nhiễm toàn bộ sát thương trong 2–3 giây.",
-      "color": "#94A3B8",
+      "description": "Miễn nhiễm sát thương trong vài giây khi máu tụt xuống dưới 50%.",
+      "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
+          "label": "Miễn ST 2s khi <50% Máu",
           "tier": "bronze",
           "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
+            "armor": 15
+          }
+        },
+        {
+          "count": 3,
+          "label": "Miễn ST 3s khi <50% Máu",
+          "tier": "silver",
+          "bonus": {
+            "armor": 25
           }
         },
         {
           "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
+          "label": "Miễn ST 4s khi <50% Máu",
           "tier": "gold",
           "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
+            "armor": 40
           }
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "steel_invuln"
     },
     {
       "id": "crystal",
       "name": "Pha Lê",
-      "description": "Giới hạn lượng sát thương tối đa có thể nhận từ mỗi đòn đánh đơn lẻ.",
-      "color": "#EC4899",
+      "description": "Giới hạn lượng sát thương tối đa phải nhận từ mỗi đòn đánh.",
+      "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
+          "label": "Tối đa 100 ST/đòn",
           "tier": "bronze",
           "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
+            "armor": 15,
+            "mr": 15
           }
         },
         {
           "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
+          "label": "Tối đa 60 ST/đòn",
           "tier": "gold",
           "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
+            "armor": 30,
+            "mr": 30
           }
         }
       ],
-      "emblemComponent": "vest",
       "mechanicKey": "crystal_cap"
+    },
+    {
+      "id": "lunar",
+      "name": "Nguyệt Tộc",
+      "description": "Mỗi 7 giây cả đội nhận thêm TLCM, STCM và SMPT (tối đa 4 tầng).",
+      "color": "#FB7185",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+15% CM, +15% STCM, +15 SMPT mỗi 7s",
+          "tier": "gold",
+          "bonus": {
+            "critChance": 0.15,
+            "ap": 15
+          }
+        }
+      ],
+      "mechanicKey": "lunar"
+    },
+    {
+      "id": "avatar",
+      "name": "Thế Thần",
+      "description": "Nguyên tố của Thế Thần Lux được tính gấp đôi (×2) cho tộc nguyên tố đó.",
+      "color": "#FBBF24",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Nguyên tố tính gấp đôi (×2)",
+          "tier": "prismatic",
+          "bonus": {
+            "ap": 30
+          }
+        }
+      ]
     },
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Tướng Pháp Sư tung kỹ năng 2 lần liên tiếp.",
-      "color": "#A855F7",
+      "description": "Khi tung chiêu, Pháp Sư có tỷ lệ thi triển kỹ năng 2 lần.",
+      "color": "#60A5FA",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "50% tung chiêu kép",
+          "tier": "bronze",
+          "bonus": {
+            "ap": 15
+          }
+        },
+        {
+          "count": 6,
+          "label": "100% tung chiêu kép +20 SMPT",
+          "tier": "gold",
+          "bonus": {
+            "ap": 45
+          }
+        }
+      ],
+      "mechanicKey": "mage",
+      "emblemComponent": "glove"
+    },
+    {
+      "id": "ranger",
+      "name": "Cung Thủ",
+      "description": "Mỗi 3 giây có tỷ lệ tăng vọt Tốc đánh trong 3 giây.",
+      "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
+          "label": "35% tăng gấp đôi TĐ",
           "tier": "bronze",
           "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
+            "attackSpeed": 0.2
           }
         },
         {
           "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
+          "label": "80% tăng gấp đôi TĐ",
+          "tier": "gold",
           "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
+            "attackSpeed": 0.4
           }
         },
         {
           "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
+          "label": "100% tăng ×2.5 TĐ",
+          "tier": "prismatic",
           "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
+            "attackSpeed": 0.65
           }
         }
       ],
-      "emblemComponent": "tear",
-      "mechanicKey": "mage"
+      "mechanicKey": "ranger",
+      "emblemComponent": "cloak"
     },
     {
-      "id": "ranger",
-      "name": "Xạ Thủ",
-      "description": "Mỗi 3 giây bùng nổ +65% Tốc đánh trong 2 giây.",
+      "id": "assassin",
+      "name": "Sát Thủ",
+      "description": "Nhảy ra hàng sau địch đầu trận; tăng TLCM & sát thương chí mạng.",
+      "color": "#10B981",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "+10% CM, +50% STCM",
+          "tier": "bronze",
+          "bonus": {
+            "critChance": 0.2,
+            "ad": 18
+          }
+        },
+        {
+          "count": 6,
+          "label": "+20% CM, +150% STCM",
+          "tier": "gold",
+          "bonus": {
+            "critChance": 0.45,
+            "ad": 40
+          }
+        }
+      ],
+      "mechanicKey": "assassin"
+    },
+    {
+      "id": "berserker",
+      "name": "Cuồng Chiến",
+      "description": "Đầu trận nhảy vào kẻ địch gần nhất; đòn đánh có tỷ lệ quét hình nón phía trước.",
+      "color": "#38BDF8",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "45% chém lan hình nón",
+          "tier": "bronze",
+          "bonus": {
+            "ad": 15,
+            "lifesteal": 0.1
+          }
+        },
+        {
+          "count": 6,
+          "label": "100% chém lan +25 SMCK",
+          "tier": "gold",
+          "bonus": {
+            "ad": 45,
+            "lifesteal": 0.2
+          }
+        }
+      ],
+      "mechanicKey": "skirmisher"
+    },
+    {
+      "id": "warden",
+      "name": "Hộ Vệ",
+      "description": "Tăng mạnh Giáp cho tướng Hộ Vệ.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+16% TĐ, +8% CM",
+          "label": "+150% Giáp",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
+            "armor": 45
           }
         },
         {
           "count": 4,
-          "label": "+32% TĐ, +16% CM",
+          "label": "+300% Giáp",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
+            "armor": 90
           }
         },
         {
           "count": 6,
-          "label": "+48% TĐ, +24% CM",
+          "label": "+999% Giáp",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
+            "armor": 150
           }
         }
       ],
-      "emblemComponent": "vest",
-      "mechanicKey": "ranger"
-    },
-    {
-      "id": "assassin",
-      "name": "Sát Thủ",
-      "description": "Đầu trận nhảy ra hàng sau địch; kỹ năng có thể chí mạng & tăng mạnh TLCM.",
-      "color": "#6366F1",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+15% CM, +10% ST",
-          "tier": "bronze",
-          "bonus": {
-            "critChance": 0.15,
-            "damageAmp": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+30% CM, +20% ST",
-          "tier": "silver",
-          "bonus": {
-            "critChance": 0.3,
-            "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+45% CM, +30% ST",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.45,
-            "damageAmp": 0.3
-          }
-        }
-      ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "assassin"
-    },
-    {
-      "id": "berserker",
-      "name": "Cuồng Chiến",
-      "description": "Đầu trận nhảy vào kẻ địch gần nhất; đòn đánh chém lan hình nón phía sau.",
-      "color": "#EF4444",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
-          "tier": "silver",
-          "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
-          "tier": "gold",
-          "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "belt",
-      "mechanicKey": "berserker"
-    },
-    {
-      "id": "warden",
-      "name": "Hộ Vệ",
-      "description": "Giảm mạnh sát thương nhận vào, tăng gấp đôi khi máu còn trên 50%.",
-      "color": "#64748B",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+150 Máu, +16 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "armor": 16,
-            "mr": 16
-          }
-        },
-        {
-          "count": 4,
-          "label": "+300 Máu, +32 Giáp/KP",
-          "tier": "silver",
-          "bonus": {
-            "hp": 300,
-            "armor": 32,
-            "mr": 32
-          }
-        },
-        {
-          "count": 6,
-          "label": "+450 Máu, +48 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "hp": 450,
-            "armor": 48,
-            "mr": 48
-          }
-        }
-      ],
-      "emblemComponent": "glove",
-      "mechanicKey": "juggernaut"
+      "mechanicKey": "juggernaut",
+      "emblemComponent": "vest"
     },
     {
       "id": "mystic",
       "name": "Bí Ẩn",
       "description": "Tăng mạnh Kháng phép cho toàn bộ đồng minh.",
-      "color": "#14B8A6",
+      "color": "#A855F7",
       "isOrigin": false,
-      "teamWide": false,
+      "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+12% HM, +110 Khiên",
+          "label": "+40 KP toàn đội",
           "tier": "bronze",
           "bonus": {
-            "lifesteal": 0.12,
-            "shield": 110
+            "mr": 40
           }
         },
         {
           "count": 4,
-          "label": "+24% HM, +220 Khiên",
-          "tier": "silver",
-          "bonus": {
-            "lifesteal": 0.24,
-            "shield": 220
-          }
-        },
-        {
-          "count": 6,
-          "label": "+36% HM, +330 Khiên",
+          "label": "+120 KP toàn đội",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.36,
-            "shield": 330
+            "mr": 120
           }
         }
       ],
-      "emblemComponent": "sword",
       "mechanicKey": "mystic"
     },
     {
       "id": "summoner",
       "name": "Triệu Hồi",
-      "description": "Tăng Máu & thời gian sống cho toàn bộ đơn vị triệu hồi.",
+      "description": "Đơn vị triệu hồi nhận thêm Máu và tồn tại lâu hơn.",
+      "color": "#EF4444",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "+30% Máu triệu hồi",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 140,
+            "ap": 15
+          }
+        },
+        {
+          "count": 6,
+          "label": "+120% Máu triệu hồi",
+          "tier": "gold",
+          "bonus": {
+            "hp": 320,
+            "ap": 40
+          }
+        }
+      ],
+      "mechanicKey": "summoner"
+    },
+    {
+      "id": "blademaster",
+      "name": "Kiếm Khách",
+      "description": "Đòn đánh có tỷ lệ kích hoạt thêm 1–3 đòn chém liên tiếp.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
+          "label": "40% chém bồi 1 đòn",
           "tier": "bronze",
           "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
+            "attackSpeed": 0.25
           }
         },
         {
           "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
+          "label": "40% chém bồi 2 đòn",
+          "tier": "gold",
           "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
+            "attackSpeed": 0.5
           }
         },
         {
           "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
-          "tier": "gold",
+          "label": "40% chém bồi 3 đòn",
+          "tier": "prismatic",
           "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
+            "attackSpeed": 0.85
           }
         }
       ],
-      "emblemComponent": "bow",
-      "mechanicKey": "summoner"
-    },
-    {
-      "id": "blademaster",
-      "name": "Kiếm Khách",
-      "description": "Đòn đánh có tỷ lệ chém bồi thêm 1–2 nhát liên tiếp.",
-      "color": "#FBBF24",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+16% TĐ, +8% CM",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.16,
-            "critChance": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+32% TĐ, +16% CM",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.32,
-            "critChance": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+48% TĐ, +24% CM",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.48,
-            "critChance": 0.24
-          }
-        }
-      ],
-      "emblemComponent": "rod",
-      "mechanicKey": "blademaster_extra"
+      "mechanicKey": "blademaster_extra",
+      "emblemComponent": "belt"
     },
     {
       "id": "predator",
       "name": "Mãnh Thú",
-      "description": "Tự động kết liễu kẻ địch khi máu chúng xuống dưới 15–20%.",
-      "color": "#DC2626",
+      "description": "Hạ gục ngay kẻ địch nhận sát thương khi còn dưới 25% Máu.",
+      "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
-          "count": 2,
-          "label": "+14 SMCK, +8% TĐ",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 14,
-            "attackSpeed": 0.08
-          }
-        },
-        {
-          "count": 4,
-          "label": "+28 SMCK, +16% TĐ",
-          "tier": "silver",
-          "bonus": {
-            "ad": 28,
-            "attackSpeed": 0.16
-          }
-        },
-        {
-          "count": 6,
-          "label": "+42 SMCK, +24% TĐ",
+          "count": 3,
+          "label": "Kết liễu địch dưới 25% Máu",
           "tier": "gold",
           "bonus": {
-            "ad": 42,
-            "attackSpeed": 0.24
+            "ad": 18,
+            "damageAmp": 0.12
           }
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "predator"
     },
     {
       "id": "druid",
       "name": "Tự Nhiên",
-      "description": "Tự động hồi máu đều đặn mỗi giây cho tướng Tự Nhiên.",
+      "description": "Hồi 45 Máu mỗi giây cho tất cả tướng Tự Nhiên.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+12% HM, +110 Khiên",
+          "label": "Hồi 45 Máu/giây",
           "tier": "bronze",
           "bonus": {
-            "lifesteal": 0.12,
-            "shield": 110
-          }
-        },
-        {
-          "count": 4,
-          "label": "+24% HM, +220 Khiên",
-          "tier": "silver",
-          "bonus": {
-            "lifesteal": 0.24,
-            "shield": 220
-          }
-        },
-        {
-          "count": 6,
-          "label": "+36% HM, +330 Khiên",
-          "tier": "gold",
-          "bonus": {
-            "lifesteal": 0.36,
-            "shield": 330
+            "hp": 120,
+            "lifesteal": 0.15
           }
         }
       ],
-      "emblemComponent": "vest",
       "mechanicKey": "preserver"
     },
     {
       "id": "alchemist",
       "name": "Giả Kim",
-      "description": "Giả Kim miễn nhiễm khống chế nhẹ và liên tục xả độc gây sát thương theo thời gian.",
-      "color": "#84CC16",
+      "description": "Singed không bao giờ ngừng di chuyển và bỏ qua va chạm.",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Di chuyển liên tục, rải độc",
+          "tier": "gold",
+          "bonus": {
+            "hp": 200,
+            "ap": 25
+          }
+        }
+      ],
+      "mechanicKey": "alchemist"
+    },
+    {
+      "id": "soulbound",
+      "name": "Linh Hồn",
+      "description": "Người đầu tiên ngã xuống tiếp tục chiến đấu không thể bị chọn mục tiêu khi đồng đội còn sống.",
+      "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+18 SMPT, +1 Mana/s",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 18,
-            "manaPerSec": 1
-          }
-        },
-        {
-          "count": 4,
-          "label": "+36 SMPT, +2 Mana/s",
-          "tier": "silver",
-          "bonus": {
-            "ap": 36,
-            "manaPerSec": 2
-          }
-        },
-        {
-          "count": 6,
-          "label": "+54 SMPT, +3 Mana/s",
+          "label": "Chiến đấu dạng linh hồn khi 1 người sống",
           "tier": "gold",
           "bonus": {
-            "ap": 54,
-            "manaPerSec": 3
+            "damageAmp": 0.18,
+            "shield": 200
           }
         }
       ],
-      "emblemComponent": "cloak",
-      "mechanicKey": "alchemist"
+      "mechanicKey": "soulbound"
     }
   ],
   "champions": [
@@ -975,7 +784,7 @@
       "shopTier": 1,
       "traits": [
         "inferno",
-        "ranger"
+        "assassin"
       ],
       "hp": 644,
       "ad": 43,
@@ -1013,8 +822,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "ocean",
-        "warden"
+        "woodland",
+        "druid"
       ],
       "hp": 704,
       "ad": 47,
@@ -1048,12 +857,12 @@
     },
     {
       "id": "s2_kogmaw",
-      "name": "KogMaw",
+      "name": "Kog'Maw",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "cloud",
-        "blademaster"
+        "poison",
+        "predator"
       ],
       "hp": 690,
       "ad": 45,
@@ -1086,13 +895,49 @@
       }
     },
     {
+      "id": "s2_leona",
+      "name": "Leona",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "lunar",
+        "warden"
+      ],
+      "hp": 670,
+      "ad": 42,
+      "attackSpeed": 0.68,
+      "range": 1,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 70,
+      "spriteArchetype": "tank",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thành Lũy Thép",
+        "type": "shieldBuff",
+        "description": "Tạo khiên lớn và làm choáng kẻ địch xung quanh.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.25,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 235.0,
+        "asBuff": 0.0
+      }
+    },
+    {
       "id": "s2_maokai",
       "name": "Maokai",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "mountain",
-        "alchemist"
+        "woodland",
+        "druid"
       ],
       "hp": 722,
       "ad": 41,
@@ -1130,8 +975,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "glacial",
-        "assassin"
+        "light",
+        "warden"
       ],
       "hp": 697,
       "ad": 47,
@@ -1169,8 +1014,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "desert",
-        "mystic"
+        "electric",
+        "warden"
       ],
       "hp": 685,
       "ad": 47,
@@ -1203,52 +1048,13 @@
       }
     },
     {
-      "id": "s2_reksai",
-      "name": "RekSai",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "shadow",
-        "predator"
-      ],
-      "hp": 697,
-      "ad": 39,
-      "attackSpeed": 0.66,
-      "range": 1,
-      "armor": 41,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "monster",
-      "primaryColor": "#F97316",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Nuốt Chửng",
-        "type": "executeStrike",
-        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
-        "power": 185,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": true,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
       "id": "s2_renekton",
       "name": "Renekton",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "light",
-        "mage"
+        "desert",
+        "berserker"
       ],
       "hp": 664,
       "ad": 46,
@@ -1286,8 +1092,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "electric",
-        "berserker"
+        "mountain",
+        "mage"
       ],
       "hp": 629,
       "ad": 41,
@@ -1325,8 +1131,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "woodland",
-        "summoner"
+        "light",
+        "ranger"
       ],
       "hp": 588,
       "ad": 43,
@@ -1364,8 +1170,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "poison",
-        "druid"
+        "ocean",
+        "mage"
       ],
       "hp": 690,
       "ad": 46,
@@ -1403,8 +1209,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "steel",
-        "ranger"
+        "glacial",
+        "predator"
       ],
       "hp": 729,
       "ad": 41,
@@ -1442,8 +1248,8 @@
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "crystal",
-        "warden"
+        "inferno",
+        "summoner"
       ],
       "hp": 614,
       "ad": 43,
@@ -1481,8 +1287,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "inferno",
-        "predator"
+        "glacial",
+        "warden"
       ],
       "hp": 802,
       "ad": 48,
@@ -1520,8 +1326,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "ocean",
-        "mage"
+        "light",
+        "berserker"
       ],
       "hp": 773,
       "ad": 48,
@@ -1559,8 +1365,9 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "cloud",
-        "berserker"
+        "woodland",
+        "assassin",
+        "mage"
       ],
       "hp": 823,
       "ad": 51,
@@ -1598,7 +1405,7 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "mountain",
+        "shadow",
         "summoner"
       ],
       "hp": 677,
@@ -1637,7 +1444,7 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "glacial",
+        "woodland",
         "druid"
       ],
       "hp": 702,
@@ -1671,13 +1478,91 @@
       }
     },
     {
+      "id": "s2_reksai",
+      "name": "Rek'Sai",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "steel",
+        "predator"
+      ],
+      "hp": 697,
+      "ad": 39,
+      "attackSpeed": 0.66,
+      "range": 1,
+      "armor": 41,
+      "mr": 40,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "monster",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nuốt Chửng",
+        "type": "executeStrike",
+        "description": "Cắn xé gây ST chuẩn lên kẻ địch thấp máu.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": true,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
+      "id": "s2_senna",
+      "name": "Senna",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "shadow",
+        "soulbound"
+      ],
+      "hp": 672,
+      "ad": 52,
+      "attackSpeed": 0.71,
+      "range": 4,
+      "armor": 37,
+      "mr": 37,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "archer",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
+        "power": 245,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s2_skarner",
       "name": "Skarner",
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "desert",
-        "ranger"
+        "crystal",
+        "predator"
       ],
       "hp": 745,
       "ad": 55,
@@ -1715,8 +1600,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "shadow",
-        "warden"
+        "ocean",
+        "mage"
       ],
       "hp": 681,
       "ad": 48,
@@ -1754,8 +1639,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "light",
-        "blademaster"
+        "ocean",
+        "warden"
       ],
       "hp": 743,
       "ad": 50,
@@ -1793,8 +1678,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "electric",
-        "alchemist"
+        "inferno",
+        "ranger"
       ],
       "hp": 708,
       "ad": 55,
@@ -1832,8 +1717,9 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "woodland",
-        "assassin"
+        "glacial",
+        "electric",
+        "berserker"
       ],
       "hp": 788,
       "ad": 55,
@@ -1871,8 +1757,8 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "poison",
-        "mystic"
+        "cloud",
+        "blademaster"
       ],
       "hp": 771,
       "ad": 50,
@@ -1905,52 +1791,13 @@
       }
     },
     {
-      "id": "s2_senna",
-      "name": "Senna",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "steel",
-        "predator"
-      ],
-      "hp": 672,
-      "ad": 52,
-      "attackSpeed": 0.71,
-      "range": 4,
-      "armor": 37,
-      "mr": 37,
-      "startMana": 15,
-      "maxMana": 75,
-      "spriteArchetype": "archer",
-      "primaryColor": "#F97316",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Loạt Tên Xuyên Phá",
-        "type": "multiShot",
-        "description": "Bắn nhiều mũi tên tốc độ cao vào kẻ địch.",
-        "power": 245,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
       "id": "s2_aatrox",
       "name": "Aatrox",
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "crystal",
-        "ranger"
+        "light",
+        "blademaster"
       ],
       "hp": 918,
       "ad": 55,
@@ -1988,8 +1835,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "inferno",
-        "warden"
+        "desert",
+        "summoner"
       ],
       "hp": 924,
       "ad": 56,
@@ -2023,12 +1870,12 @@
     },
     {
       "id": "s2_drmundo",
-      "name": "DrMundo",
+      "name": "Dr. Mundo",
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "ocean",
-        "blademaster"
+        "poison",
+        "berserker"
       ],
       "hp": 871,
       "ad": 57,
@@ -2066,8 +1913,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "cloud",
-        "alchemist"
+        "glacial",
+        "ranger"
       ],
       "hp": 773,
       "ad": 57,
@@ -2100,13 +1947,53 @@
       }
     },
     {
+      "id": "s2_karma",
+      "name": "Karma",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "lunar",
+        "mystic"
+      ],
+      "hp": 810,
+      "ad": 61,
+      "attackSpeed": 0.78,
+      "range": 4,
+      "armor": 43,
+      "mr": 42,
+      "startMana": 25,
+      "maxMana": 85,
+      "spriteArchetype": "mage",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bão Năng Lượng",
+        "type": "aoeBlast",
+        "description": "Gây ST phép diện rộng quanh mục tiêu.",
+        "power": 325,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
+    },
+    {
       "id": "s2_kindred",
       "name": "Kindred",
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "mountain",
-        "assassin"
+        "shadow",
+        "inferno",
+        "ranger"
       ],
       "hp": 822,
       "ad": 60,
@@ -2144,8 +2031,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "glacial",
-        "mystic"
+        "ocean",
+        "warden"
       ],
       "hp": 895,
       "ad": 55,
@@ -2183,8 +2070,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "desert",
-        "predator"
+        "steel",
+        "assassin"
       ],
       "hp": 925,
       "ad": 58,
@@ -2222,8 +2109,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "shadow",
-        "mage"
+        "cloud",
+        "assassin"
       ],
       "hp": 864,
       "ad": 58,
@@ -2261,7 +2148,7 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "light",
+        "shadow",
         "berserker"
       ],
       "hp": 872,
@@ -2300,8 +2187,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "electric",
-        "summoner"
+        "desert",
+        "blademaster"
       ],
       "hp": 836,
       "ad": 60,
@@ -2339,8 +2226,8 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "woodland",
-        "druid"
+        "light",
+        "mystic"
       ],
       "hp": 770,
       "ad": 61,
@@ -2378,50 +2265,11 @@
       "cost": 3,
       "shopTier": 3,
       "traits": [
-        "poison",
-        "ranger"
+        "shadow",
+        "mage"
       ],
       "hp": 829,
       "ad": 62,
-      "attackSpeed": 0.78,
-      "range": 4,
-      "armor": 43,
-      "mr": 42,
-      "startMana": 25,
-      "maxMana": 85,
-      "spriteArchetype": "mage",
-      "primaryColor": "#F97316",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FACC15",
-      "ability": {
-        "name": "Bão Năng Lượng",
-        "type": "aoeBlast",
-        "description": "Gây ST phép diện rộng quanh mục tiêu.",
-        "power": 325,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default"
-      }
-    },
-    {
-      "id": "s2_karma",
-      "name": "Karma",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "steel",
-        "warden"
-      ],
-      "hp": 810,
-      "ad": 61,
       "attackSpeed": 0.78,
       "range": 4,
       "armor": 43,
@@ -2456,8 +2304,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "crystal",
-        "predator"
+        "inferno",
+        "summoner"
       ],
       "hp": 979,
       "ad": 66,
@@ -2495,8 +2343,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "inferno",
-        "mage"
+        "crystal",
+        "ranger"
       ],
       "hp": 1001,
       "ad": 68,
@@ -2534,8 +2382,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "ocean",
-        "berserker"
+        "inferno",
+        "mage"
       ],
       "hp": 1006,
       "ad": 66,
@@ -2574,7 +2422,7 @@
       "shopTier": 4,
       "traits": [
         "cloud",
-        "summoner"
+        "mystic"
       ],
       "hp": 1003,
       "ad": 70,
@@ -2608,12 +2456,12 @@
     },
     {
       "id": "s2_khazix",
-      "name": "KhaZix",
+      "name": "Kha'Zix",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "mountain",
-        "druid"
+        "desert",
+        "assassin"
       ],
       "hp": 1053,
       "ad": 73,
@@ -2646,13 +2494,49 @@
       }
     },
     {
+      "id": "s2_lucian",
+      "name": "Lucian",
+      "cost": 4,
+      "shopTier": 4,
+      "traits": [
+        "light",
+        "soulbound"
+      ],
+      "hp": 950,
+      "ad": 68,
+      "attackSpeed": 0.82,
+      "range": 4,
+      "armor": 47,
+      "mr": 47,
+      "startMana": 15,
+      "maxMana": 70,
+      "spriteArchetype": "archer",
+      "primaryColor": "#F97316",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Loạt Tên Xuyên Phá",
+        "type": "multiShot",
+        "description": "Bắn nhiều phát tên tốc độ cao vào kẻ địch.",
+        "power": 430,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0
+      }
+    },
+    {
       "id": "s2_malphite",
       "name": "Malphite",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "glacial",
-        "ranger"
+        "mountain",
+        "warden"
       ],
       "hp": 1090,
       "ad": 72,
@@ -2690,8 +2574,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "desert",
-        "warden"
+        "glacial",
+        "berserker"
       ],
       "hp": 1038,
       "ad": 70,
@@ -2729,8 +2613,8 @@
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "shadow",
-        "blademaster"
+        "poison",
+        "ranger"
       ],
       "hp": 922,
       "ad": 72,
@@ -2769,7 +2653,7 @@
       "shopTier": 4,
       "traits": [
         "light",
-        "alchemist"
+        "summoner"
       ],
       "hp": 1020,
       "ad": 66,
@@ -2804,11 +2688,11 @@
     {
       "id": "s2_amumu",
       "name": "Amumu",
-      "cost": 4,
-      "shopTier": 4,
+      "cost": 5,
+      "shopTier": 5,
       "traits": [
-        "electric",
-        "assassin"
+        "inferno",
+        "warden"
       ],
       "hp": 1060,
       "ad": 72,
@@ -2842,12 +2726,13 @@
     },
     {
       "id": "s2_masteryi",
-      "name": "MasterYi",
+      "name": "Master Yi",
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "woodland",
-        "summoner"
+        "shadow",
+        "mystic",
+        "blademaster"
       ],
       "hp": 1204,
       "ad": 81,
@@ -2885,8 +2770,8 @@
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "poison",
-        "druid"
+        "ocean",
+        "mystic"
       ],
       "hp": 1111,
       "ad": 83,
@@ -2924,8 +2809,8 @@
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "steel",
-        "ranger"
+        "poison",
+        "alchemist"
       ],
       "hp": 1257,
       "ad": 77,
@@ -3002,8 +2887,9 @@
       "cost": 5,
       "shopTier": 5,
       "traits": [
-        "inferno",
-        "blademaster"
+        "electric",
+        "summoner",
+        "assassin"
       ],
       "hp": 1212,
       "ad": 84,
@@ -3041,8 +2927,7 @@
       "cost": 7,
       "shopTier": 5,
       "traits": [
-        "ocean",
-        "ranger"
+        "avatar"
       ],
       "hp": 1433,
       "ad": 108,
@@ -3072,7 +2957,8 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default"
-      }
+      },
+      "traitBonusCount": 2
     }
   ]
 }

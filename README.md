@@ -1,11 +1,27 @@
-# Pocket Tactics v4.4.1 (Sửa Kệ Đồ Không Che Sân • Gán Đồ Mượt • Công Thức Ghép Gọn Trong Kệ)
+# Pocket Tactics v4.5.0 (Chuẩn Hóa Toàn Bộ 19 Mùa TFT • Hệ Tộc, Hiệu Ứng & Danh Sách Tướng Chuẩn Bản Gốc)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.4.1)
-Tải trực tiếp file [`releases/pocket-tactics-v4.4.1.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.4.1.apk) (phiên bản `v4.4.1`, `61.3 MiB` / `64.3 MB`).
+## Tải file APK mới nhất (v4.5.0)
+Tải trực tiếp file [`releases/pocket-tactics-v4.5.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.5.0.apk) (phiên bản `v4.5.0`, `61.7 MiB` / `64.7 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v4.5.0 (Đồng Bộ Chính Xác Hệ Tộc, Hiệu Ứng & Tướng Cả 19 Mùa Theo Dữ Liệu Gốc TFT)
+- **Đồng bộ 100% dữ liệu gốc Riot TFT trên cả 19 mùa (`569` tộc/hệ, `1.208` tướng)** bằng script `tools/sync_authentic_tft_sets.py` từ dữ liệu chính thức (MetaTFT / CommunityDragon / tftset.com):
+  - **Loại bỏ hoàn toàn cách gán tộc/hệ bằng modulo giả** trước đây ở 14 mùa (Mùa 2, 3, 5, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19); toàn bộ tướng nay mang **đúng tộc/hệ gốc**, **đúng mốc kích hoạt (breakpoints)**, **đúng cờ `teamWide`** và **mô tả tiếng Việt sạch** (0 ký tự template `@`, `<br>`, `%i:`, 0 mô tả chung chung).
+  - **Sửa lỗi ở 5 mùa thủ công**:
+    - **Mùa 1**: đồng bộ lại mô tả, mốc & chỉ số cho *Quý Tộc* (mốc 3 cộng đúng `+50 Giáp/KP` & hồi `30 HP/đòn`, mốc 6 hồi `35 HP/đòn`), *Hộ Vệ*, *Yordle*, *Đế Chế*, *Hiệp Sĩ*, *Nhẫn Giả*, *Rồng*, *Hoang Dã 4* (cộng dồn cả đội). Giữ nguyên đủ 8 Ấn Xẻng Vàng chuẩn gốc (`emblem_glove` = *Ấn Yordle*).
+    - **Mùa 2 (Nguyên Tố Trỗi Dậy)**: cập nhật đầy đủ 56 tướng & 27 tộc/hệ chuẩn Patch 10.5 (*Nguyệt Tộc, Linh Hồn, Rừng, Đất, Thế Thần Lux 7g ×2 nguyên tố*, Amumu, Lucian, Senna, Karma, Leona...).
+    - **Mùa 5 (Ngày Phán Quyết)**: đồng bộ bản 5.0 chuẩn (58 tướng, 27 tộc/hệ gồm *Tiên Hắc Ám, Mộc Linh, Đồ Long, Thần Vương, Vĩnh Hằng, Tàn Nhẫn*).
+    - **Mùa 6 (Công Nghệ)**: chuẩn hóa mốc 2/4/6/8 & đánh dấu đúng 3 tướng *Khổng Lồ* chiếm 2 ô (*Cho'Gath, Sion, Galio*).
+    - **Mùa 7 (Vùng Đất Rồng)**: sửa **`Ornn` bổ sung hệ `Huyền Thoại` (`legend`)** giúp kích hoạt được mốc 3 (*Ornn + Anivia + Volibear*).
+    - **Mùa 10 (Siêu Sao)**: xóa hệ rỗng `Đa Sắc` (`exhibitionist`), sửa **`Kayn` bổ sung tộc `Heartsteel`**, chuẩn hóa ID `K/DA` (`kda` + `mechanicKey: 'kda'`) và giữ nguyên đủ 8 Ấn Xẻng Vàng chuẩn gốc.
+    - **Mùa 13 (Bước Vào Arcane)**: bổ sung 3 tướng **6 Vàng** chính thức (*Mel, Viktor, Warwick*) với tộc/hệ riêng.
+    - **Mùa 16–19**: cập nhật đầy đủ **Mùa 16** (`100` tướng, `48` tộc/hệ, `20` tướng mở khóa, *Baron Nashor* 2 ô), **Mùa 17** (`63` tướng, `36` tộc/hệ, *Chiêm Tinh* chuẩn), **Mùa 18** (`65` tướng, `35` tộc/hệ *Enchanted Wilds* thật gồm 10 *Quái Rừng*), **Mùa 19 Prismatic Tour** (`94` tướng, `47` tộc/hệ, `28` mở khóa, 4 tướng **7 Vàng**, *Baron Nashor* 2 ô, *Boy Band, Beach Pop 2/4/6, Collab 3/5, Composer, Emo, R&B*).
+  - **Loại bỏ unit không phải tướng shop** (trứng vàng, `Archive Of Augments`, `Hackerim`, các bản thể `Ryze` vùng đất trùng lặp, form biến hình trùng của Elise/Gnar/Nidalee/Shyvana).
+- **Bổ sung 18 chân dung pixel & sprite mới** từ CommunityDragon / Data Dragon `16.24.1` (`assets/art_manifest.json` khớp 1:1 **`1.208/1.208`** tướng).
+- **Cập nhật engine & icon**: bổ sung cơ chế tộc/hệ trong `TraitMechanics` (*Đất +1500 khiên*, *Rừng phân thân*, *Quái Rừng*, *Boy Band 2 phân thân*, *Emo*, *Composer*, *One Monster Band*, *Beach Pop*, *R&B*, *Collab*), nhảy hàng sau cho hệ *Vô Pháp (`rogue`)* trong `CombatEngine`, và mở rộng icon `TraitIcon` cho toàn bộ 19 mùa.
 
 ## Điểm mới ở bản v4.4.1 (Sửa Kệ Đồ Không Che Bàn Cờ)
 - **Không còn mở rộng bảng ghép đồ che mất sân khi chạm mảnh đồ**: khi chạm, hover hoặc kéo một mảnh đồ trong **KỆ ĐỒ**, độ rộng kệ giữ nguyên `176px` để bàn cờ luôn thoáng, dễ chạm hoặc kéo-thả gán đồ cho tướng ngay lập tức.

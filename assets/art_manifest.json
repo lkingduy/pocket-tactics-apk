@@ -239,6 +239,10 @@
     "portrait": "assets/portraits/dd_s6_kogmaw.png",
     "chibi": "assets/sprites/m3d_kogmaw.png"
   },
+  "s2_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
   "s2_maokai": {
     "portrait": "assets/portraits/dd_s4_maokai.png",
     "chibi": "assets/sprites/m3d_maokai.png"
@@ -250,10 +254,6 @@
   "s2_ornn": {
     "portrait": "assets/portraits/dd_s7_ornn.png",
     "chibi": "assets/sprites/m3d_ornn.png"
-  },
-  "s2_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
   },
   "s2_renekton": {
     "portrait": "assets/portraits/dd_renekton.png",
@@ -299,6 +299,14 @@
     "portrait": "assets/portraits/dd_s7_neeko.png",
     "chibi": "assets/sprites/m3d_neeko.png"
   },
+  "s2_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
+  },
+  "s2_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
   "s2_skarner": {
     "portrait": "assets/portraits/dd_s7_skarner.png",
     "chibi": "assets/sprites/m3d_skarner.png"
@@ -323,10 +331,6 @@
     "portrait": "assets/portraits/dd_s4_yasuo.png",
     "chibi": "assets/sprites/m3d_yasuo.png"
   },
-  "s2_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
   "s2_aatrox": {
     "portrait": "assets/portraits/dd_s1_aatrox.png",
     "chibi": "assets/sprites/m3d_aatrox.png"
@@ -342,6 +346,10 @@
   "s2_ezreal": {
     "portrait": "assets/portraits/dd_s4_ezreal.png",
     "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s2_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
   },
   "s2_kindred": {
     "portrait": "assets/portraits/dd_s1_kindred.png",
@@ -375,10 +383,6 @@
     "portrait": "assets/portraits/dd_s1_veigar.png",
     "chibi": "assets/sprites/m3d_veigar.png"
   },
-  "s2_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
-  },
   "s2_annie": {
     "portrait": "assets/portraits/dd_s4_annie.png",
     "chibi": "assets/sprites/m3d_annie.png"
@@ -398,6 +402,10 @@
   "s2_khazix": {
     "portrait": "assets/portraits/dd_s1_khazix.png",
     "chibi": "assets/sprites/m3d_khazix.png"
+  },
+  "s2_lucian": {
+    "portrait": "assets/portraits/dd_s1_lucian.png",
+    "chibi": "assets/sprites/m3d_lucian.png"
   },
   "s2_malphite": {
     "portrait": "assets/portraits/dd_malphite.png",
@@ -443,149 +451,209 @@
     "portrait": "assets/portraits/dd_s4_lux.png",
     "chibi": "assets/sprites/m3d_lux.png"
   },
-  "s3_caitlyn": {
-    "portrait": "assets/portraits/dd_s6_caitlyn.png",
-    "chibi": "assets/sprites/m3d_caitlyn.png"
-  },
-  "s3_fiora": {
-    "portrait": "assets/portraits/dd_s1_fiora.png",
-    "chibi": "assets/sprites/m3d_fiora.png"
-  },
-  "s3_graves": {
-    "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/m3d_graves.png"
-  },
-  "s3_jarvan": {
-    "portrait": "assets/portraits/dd_jarvan.png",
-    "chibi": "assets/sprites/m3d_jarvan.png"
-  },
-  "s3_khazix": {
-    "portrait": "assets/portraits/dd_s1_khazix.png",
-    "chibi": "assets/sprites/m3d_khazix.png"
-  },
-  "s3_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
-  },
-  "s3_malphite": {
-    "portrait": "assets/portraits/dd_malphite.png",
-    "chibi": "assets/sprites/m3d_malphite.png"
-  },
-  "s3_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s3_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
-  },
-  "s3_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
-  },
   "s3_ziggs": {
     "portrait": "assets/portraits/dd_s6_ziggs.png",
     "chibi": "assets/sprites/m3d_ziggs.png"
   },
-  "s3_zoe": {
-    "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/m3d_zoe.png"
+  "s3_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
   },
-  "s3_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
-  },
-  "s3_ahri": {
-    "portrait": "assets/portraits/dd_s4_ahri.png",
-    "chibi": "assets/sprites/m3d_ahri.png"
-  },
-  "s3_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
-  },
-  "s3_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
-  },
-  "s3_darius": {
-    "portrait": "assets/portraits/dd_s1_darius.png",
-    "chibi": "assets/sprites/m3d_darius.png"
-  },
-  "s3_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s3_lucian": {
-    "portrait": "assets/portraits/dd_s1_lucian.png",
-    "chibi": "assets/sprites/m3d_lucian.png"
-  },
-  "s3_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
-  },
-  "s3_rakan": {
-    "portrait": "assets/portraits/dd_rakan.png",
-    "chibi": "assets/sprites/m3d_rakan.png"
-  },
-  "s3_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s3_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
-  },
-  "s3_xinzhao": {
-    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
-    "chibi": "assets/sprites/m3d_xinzhao.png"
+  "s3_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
   },
   "s3_yasuo": {
     "portrait": "assets/portraits/dd_s4_yasuo.png",
     "chibi": "assets/sprites/m3d_yasuo.png"
   },
-  "s3_zed": {
-    "portrait": "assets/portraits/dd_s1_zed.png",
-    "chibi": "assets/sprites/m3d_zed.png"
-  },
-  "s3_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
-  },
-  "s3_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
-  },
-  "s3_jayce": {
-    "portrait": "assets/portraits/dd_s1_jayce.png",
-    "chibi": "assets/sprites/m3d_jayce.png"
-  },
-  "s3_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
+  "s3_malphite": {
+    "portrait": "assets/portraits/dd_malphite.png",
+    "chibi": "assets/sprites/m3d_malphite.png"
   },
   "s3_masteryi": {
     "portrait": "assets/portraits/dd_masteryi.png",
     "chibi": "assets/sprites/m3d_masteryi.png"
   },
-  "s3_neeko": {
-    "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/m3d_neeko.png"
+  "s3_aurelionsol": {
+    "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
+    "chibi": "assets/sprites/m3d_aurelionsol.png"
   },
-  "s3_rumble": {
-    "portrait": "assets/portraits/dd_rumble.png",
-    "chibi": "assets/sprites/m3d_rumble.png"
+  "s3_viktor": {
+    "portrait": "assets/portraits/dd_s6_viktor.png",
+    "chibi": "assets/sprites/m3d_viktor.png"
   },
-  "s3_shaco": {
-    "portrait": "assets/portraits/dd_s6_shaco.png",
-    "chibi": "assets/sprites/m3d_shaco.png"
+  "s3_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
+  "s3_urgot": {
+    "portrait": "assets/portraits/dd_s6_urgot.png",
+    "chibi": "assets/sprites/m3d_urgot.png"
+  },
+  "s3_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
+  },
+  "s3_fiora": {
+    "portrait": "assets/portraits/dd_s1_fiora.png",
+    "chibi": "assets/sprites/m3d_fiora.png"
+  },
+  "s3_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s3_irelia": {
+    "portrait": "assets/portraits/dd_s4_irelia.png",
+    "chibi": "assets/sprites/m3d_irelia.png"
+  },
+  "s3_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s3_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
+  },
+  "s3_ahri": {
+    "portrait": "assets/portraits/dd_s4_ahri.png",
+    "chibi": "assets/sprites/m3d_ahri.png"
   },
   "s3_syndra": {
     "portrait": "assets/portraits/dd_syndra.png",
     "chibi": "assets/sprites/m3d_syndra.png"
   },
-  "s3_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
+  "s3_neeko": {
+    "portrait": "assets/portraits/dd_s7_neeko.png",
+    "chibi": "assets/sprites/m3d_neeko.png"
+  },
+  "s3_gangplank": {
+    "portrait": "assets/portraits/dd_s1_gangplank.png",
+    "chibi": "assets/sprites/m3d_gangplank.png"
+  },
+  "s3_darius": {
+    "portrait": "assets/portraits/dd_s1_darius.png",
+    "chibi": "assets/sprites/m3d_darius.png"
+  },
+  "s3_jayce": {
+    "portrait": "assets/portraits/dd_s1_jayce.png",
+    "chibi": "assets/sprites/m3d_jayce.png"
+  },
+  "s3_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
+  },
+  "s3_fizz": {
+    "portrait": "assets/portraits/dd_fizz.png",
+    "chibi": "assets/sprites/m3d_fizz.png"
+  },
+  "s3_rumble": {
+    "portrait": "assets/portraits/dd_rumble.png",
+    "chibi": "assets/sprites/m3d_rumble.png"
+  },
+  "s3_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s3_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s3_wukong": {
+    "portrait": "assets/portraits/dd_s4_wukong.png",
+    "chibi": "assets/sprites/m3d_wukong.png"
+  },
+  "s3_thresh": {
+    "portrait": "assets/portraits/dd_s4_thresh.png",
+    "chibi": "assets/sprites/m3d_thresh.png"
+  },
+  "s3_caitlyn": {
+    "portrait": "assets/portraits/dd_s6_caitlyn.png",
+    "chibi": "assets/sprites/m3d_caitlyn.png"
+  },
+  "s3_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s3_xinzhao": {
+    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
+    "chibi": "assets/sprites/m3d_xinzhao.png"
+  },
+  "s3_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s3_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
+  },
+  "s3_rakan": {
+    "portrait": "assets/portraits/dd_rakan.png",
+    "chibi": "assets/sprites/m3d_rakan.png"
+  },
+  "s3_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
+  },
+  "s3_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s3_shaco": {
+    "portrait": "assets/portraits/dd_s6_shaco.png",
+    "chibi": "assets/sprites/m3d_shaco.png"
+  },
+  "s3_jarvan": {
+    "portrait": "assets/portraits/dd_jarvan.png",
+    "chibi": "assets/sprites/m3d_jarvan.png"
+  },
+  "s3_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
+  },
+  "s3_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s3_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
+  },
+  "s3_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  },
+  "s3_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s3_lucian": {
+    "portrait": "assets/portraits/dd_s1_lucian.png",
+    "chibi": "assets/sprites/m3d_lucian.png"
+  },
+  "s3_graves": {
+    "portrait": "assets/portraits/dd_s1_graves.png",
+    "chibi": "assets/sprites/m3d_graves.png"
+  },
+  "s3_xerath": {
+    "portrait": "assets/portraits/dd_xerath.png",
+    "chibi": "assets/sprites/m3d_xerath.png"
+  },
+  "s3_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
+  },
+  "s3_nautilus": {
+    "portrait": "assets/portraits/dd_nautilus.png",
+    "chibi": "assets/sprites/m3d_nautilus.png"
+  },
+  "s3_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s3_nocturne": {
+    "portrait": "assets/portraits/dd_nocturne.png",
+    "chibi": "assets/sprites/m3d_nocturne.png"
   },
   "s3_cassiopeia": {
     "portrait": "assets/portraits/dd_s4_cassiopeia.png",
@@ -595,85 +663,21 @@
     "portrait": "assets/portraits/dd_s1_vayne.png",
     "chibi": "assets/sprites/m3d_vayne.png"
   },
-  "s3_chogath": {
-    "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/m3d_chogath.png"
-  },
-  "s3_fizz": {
-    "portrait": "assets/portraits/dd_fizz.png",
-    "chibi": "assets/sprites/m3d_fizz.png"
-  },
-  "s3_irelia": {
-    "portrait": "assets/portraits/dd_s4_irelia.png",
-    "chibi": "assets/sprites/m3d_irelia.png"
-  },
-  "s3_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s3_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s3_kayle": {
-    "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/m3d_kayle.png"
+  "s3_janna": {
+    "portrait": "assets/portraits/dd_s4_janna.png",
+    "chibi": "assets/sprites/m3d_janna.png"
   },
   "s3_riven": {
     "portrait": "assets/portraits/dd_s4_riven.png",
     "chibi": "assets/sprites/m3d_riven.png"
   },
-  "s3_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
+  "s3_bard": {
+    "portrait": "assets/portraits/dd_s7_bard.png",
+    "chibi": "assets/sprites/m3d_bard.png"
   },
-  "s3_velkoz": {
-    "portrait": "assets/portraits/dd_velkoz.png",
-    "chibi": "assets/sprites/m3d_velkoz.png"
-  },
-  "s3_wukong": {
-    "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/m3d_wukong.png"
-  },
-  "s3_viktor": {
-    "portrait": "assets/portraits/dd_s6_viktor.png",
-    "chibi": "assets/sprites/m3d_viktor.png"
-  },
-  "s3_aurelionsol": {
-    "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
-    "chibi": "assets/sprites/m3d_aurelionsol.png"
-  },
-  "s3_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s3_gangplank": {
-    "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/m3d_gangplank.png"
-  },
-  "s3_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
-  },
-  "s3_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s3_missfortune": {
-    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/m3d_missfortune.png"
-  },
-  "s3_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
-  },
-  "s3_urgot": {
-    "portrait": "assets/portraits/dd_s6_urgot.png",
-    "chibi": "assets/sprites/m3d_urgot.png"
-  },
-  "s3_xerath": {
-    "portrait": "assets/portraits/dd_xerath.png",
-    "chibi": "assets/sprites/m3d_xerath.png"
+  "s3_zed": {
+    "portrait": "assets/portraits/dd_s1_zed.png",
+    "chibi": "assets/sprites/m3d_zed.png"
   },
   "s4_diana": {
     "portrait": "assets/portraits/dd_s4_diana.png",
@@ -907,61 +911,65 @@
     "portrait": "assets/portraits/dd_s4_zilean.png",
     "chibi": "assets/sprites/m3d_zilean.png"
   },
+  "s5_riven": {
+    "portrait": "assets/portraits/dd_s4_riven.png",
+    "chibi": "assets/sprites/m3d_riven.png"
+  },
+  "s5_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
+  },
   "s5_aatrox": {
     "portrait": "assets/portraits/dd_s1_aatrox.png",
     "chibi": "assets/sprites/m3d_aatrox.png"
   },
-  "s5_gragas": {
-    "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/m3d_gragas.png"
-  },
-  "s5_kalista": {
-    "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/m3d_kalista.png"
-  },
-  "s5_khazix": {
-    "portrait": "assets/portraits/dd_s1_khazix.png",
-    "chibi": "assets/sprites/m3d_khazix.png"
-  },
-  "s5_kled": {
-    "portrait": "assets/portraits/dd_kled.png",
-    "chibi": "assets/sprites/m3d_kled.png"
-  },
-  "s5_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
-  },
-  "s5_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s5_udyr": {
-    "portrait": "assets/portraits/dd_udyr.png",
-    "chibi": "assets/sprites/m3d_udyr.png"
-  },
-  "s5_vayne": {
-    "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/m3d_vayne.png"
-  },
-  "s5_vladimir": {
-    "portrait": "assets/portraits/dd_s7_vladimir.png",
-    "chibi": "assets/sprites/m3d_vladimir.png"
+  "s5_syndra": {
+    "portrait": "assets/portraits/dd_syndra.png",
+    "chibi": "assets/sprites/m3d_syndra.png"
   },
   "s5_warwick": {
     "portrait": "assets/portraits/dd_s1_warwick.png",
     "chibi": "assets/sprites/m3d_warwick.png"
   },
-  "s5_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
+  "s5_kalista": {
+    "portrait": "assets/portraits/dd_s4_kalista.png",
+    "chibi": "assets/sprites/m3d_kalista.png"
   },
-  "s5_olaf": {
-    "portrait": "assets/portraits/dd_s7_olaf.png",
-    "chibi": "assets/sprites/m3d_olaf.png"
+  "s5_gragas": {
+    "portrait": "assets/portraits/dd_s10_gragas.png",
+    "chibi": "assets/sprites/m3d_gragas.png"
+  },
+  "s5_trundle": {
+    "portrait": "assets/portraits/dd_s6_trundle.png",
+    "chibi": "assets/sprites/m3d_trundle.png"
+  },
+  "s5_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
   },
   "s5_brand": {
     "portrait": "assets/portraits/dd_s1_brand.png",
     "chibi": "assets/sprites/m3d_brand.png"
+  },
+  "s5_katarina": {
+    "portrait": "assets/portraits/dd_s1_katarina.png",
+    "chibi": "assets/sprites/m3d_katarina.png"
+  },
+  "s5_varus": {
+    "portrait": "assets/portraits/dd_s1_varus.png",
+    "chibi": "assets/sprites/m3d_varus.png"
+  },
+  "s5_velkoz": {
+    "portrait": "assets/portraits/dd_velkoz.png",
+    "chibi": "assets/sprites/m3d_velkoz.png"
+  },
+  "s5_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s5_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
   },
   "s5_hecarim": {
     "portrait": "assets/portraits/dd_s4_hecarim.png",
@@ -971,113 +979,69 @@
     "portrait": "assets/portraits/dd_s1_kennen.png",
     "chibi": "assets/sprites/m3d_kennen.png"
   },
-  "s5_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
-  },
-  "s5_nautilus": {
-    "portrait": "assets/portraits/dd_nautilus.png",
-    "chibi": "assets/sprites/m3d_nautilus.png"
-  },
-  "s5_sejuani": {
-    "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/m3d_sejuani.png"
-  },
-  "s5_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s5_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
-  },
-  "s5_syndra": {
-    "portrait": "assets/portraits/dd_syndra.png",
-    "chibi": "assets/sprites/m3d_syndra.png"
-  },
-  "s5_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
-  },
-  "s5_trundle": {
-    "portrait": "assets/portraits/dd_s6_trundle.png",
-    "chibi": "assets/sprites/m3d_trundle.png"
-  },
-  "s5_varus": {
-    "portrait": "assets/portraits/dd_s1_varus.png",
-    "chibi": "assets/sprites/m3d_varus.png"
-  },
-  "s5_viktor": {
-    "portrait": "assets/portraits/dd_s6_viktor.png",
-    "chibi": "assets/sprites/m3d_viktor.png"
-  },
-  "s5_katarina": {
-    "portrait": "assets/portraits/dd_s1_katarina.png",
-    "chibi": "assets/sprites/m3d_katarina.png"
+  "s5_nocturne": {
+    "portrait": "assets/portraits/dd_nocturne.png",
+    "chibi": "assets/sprites/m3d_nocturne.png"
   },
   "s5_leesin": {
     "portrait": "assets/portraits/dd_s4_lee_sin.png",
     "chibi": "assets/sprites/m3d_leesin.png"
   },
-  "s5_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
+  "s5_thresh": {
+    "portrait": "assets/portraits/dd_s4_thresh.png",
+    "chibi": "assets/sprites/m3d_thresh.png"
   },
-  "s5_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
+  "s5_viktor": {
+    "portrait": "assets/portraits/dd_s6_viktor.png",
+    "chibi": "assets/sprites/m3d_viktor.png"
   },
-  "s5_morgana": {
-    "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/m3d_morgana.png"
+  "s5_khazix": {
+    "portrait": "assets/portraits/dd_s1_khazix.png",
+    "chibi": "assets/sprites/m3d_khazix.png"
   },
-  "s5_nidalee": {
-    "portrait": "assets/portraits/dd_s1_nidalee.png",
-    "chibi": "assets/sprites/m3d_nidalee.png"
-  },
-  "s5_nocturne": {
-    "portrait": "assets/portraits/dd_nocturne.png",
-    "chibi": "assets/sprites/m3d_nocturne.png"
+  "s5_vayne": {
+    "portrait": "assets/portraits/dd_s1_vayne.png",
+    "chibi": "assets/sprites/m3d_vayne.png"
   },
   "s5_nunu": {
     "portrait": "assets/portraits/dd_s4_nunu.png",
     "chibi": "assets/sprites/m3d_nunu.png"
   },
-  "s5_pantheon": {
-    "portrait": "assets/portraits/dd_s1_pantheon.png",
-    "chibi": "assets/sprites/m3d_pantheon.png"
-  },
-  "s5_riven": {
-    "portrait": "assets/portraits/dd_s4_riven.png",
-    "chibi": "assets/sprites/m3d_riven.png"
+  "s5_diana": {
+    "portrait": "assets/portraits/dd_s4_diana.png",
+    "chibi": "assets/sprites/m3d_diana.png"
   },
   "s5_yasuo": {
     "portrait": "assets/portraits/dd_s4_yasuo.png",
     "chibi": "assets/sprites/m3d_yasuo.png"
   },
-  "s5_zyra": {
-    "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/m3d_zyra.png"
+  "s5_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
   },
-  "s5_missfortune": {
-    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/m3d_missfortune.png"
+  "s5_vladimir": {
+    "portrait": "assets/portraits/dd_s7_vladimir.png",
+    "chibi": "assets/sprites/m3d_vladimir.png"
   },
-  "s5_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
+  "s5_heimerdinger": {
+    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
+    "chibi": "assets/sprites/m3d_heimerdinger.png"
   },
-  "s5_diana": {
-    "portrait": "assets/portraits/dd_s4_diana.png",
-    "chibi": "assets/sprites/m3d_diana.png"
+  "s5_kled": {
+    "portrait": "assets/portraits/dd_kled.png",
+    "chibi": "assets/sprites/m3d_kled.png"
   },
-  "s5_draven": {
-    "portrait": "assets/portraits/dd_s1_draven.png",
-    "chibi": "assets/sprites/m3d_draven.png"
+  "s5_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
   },
-  "s5_ivern": {
-    "portrait": "assets/portraits/dd_ivern.png",
-    "chibi": "assets/sprites/m3d_ivern.png"
+  "s5_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s5_taric": {
+    "portrait": "assets/portraits/dd_s6_taric.png",
+    "chibi": "assets/sprites/m3d_taric.png"
   },
   "s5_jax": {
     "portrait": "assets/portraits/dd_s4_jax.png",
@@ -1087,33 +1051,33 @@
     "portrait": "assets/portraits/dd_s7_karma.png",
     "chibi": "assets/sprites/m3d_karma.png"
   },
-  "s5_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  "s5_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
   },
-  "s5_rell": {
-    "portrait": "assets/portraits/dd_rell.png",
-    "chibi": "assets/sprites/m3d_rell.png"
+  "s5_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
   },
   "s5_ryze": {
     "portrait": "assets/portraits/dd_s7_ryze.png",
     "chibi": "assets/sprites/m3d_ryze.png"
   },
-  "s5_taric": {
-    "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/m3d_taric.png"
+  "s5_ivern": {
+    "portrait": "assets/portraits/dd_ivern.png",
+    "chibi": "assets/sprites/m3d_ivern.png"
   },
-  "s5_velkoz": {
-    "portrait": "assets/portraits/dd_velkoz.png",
-    "chibi": "assets/sprites/m3d_velkoz.png"
+  "s5_pantheon": {
+    "portrait": "assets/portraits/dd_s1_pantheon.png",
+    "chibi": "assets/sprites/m3d_pantheon.png"
   },
-  "s5_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
+  "s5_volibear": {
+    "portrait": "assets/portraits/dd_s1_volibear.png",
+    "chibi": "assets/sprites/m3d_volibear.png"
   },
-  "s5_lucian": {
-    "portrait": "assets/portraits/dd_s1_lucian.png",
-    "chibi": "assets/sprites/m3d_lucian.png"
+  "s5_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
   },
   "s5_darius": {
     "portrait": "assets/portraits/dd_s1_darius.png",
@@ -1123,37 +1087,61 @@
     "portrait": "assets/portraits/dd_s4_garen.png",
     "chibi": "assets/sprites/m3d_garen.png"
   },
-  "s5_heimerdinger": {
-    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
-    "chibi": "assets/sprites/m3d_heimerdinger.png"
+  "s5_zyra": {
+    "portrait": "assets/portraits/dd_s6_zyra.png",
+    "chibi": "assets/sprites/m3d_zyra.png"
+  },
+  "s5_udyr": {
+    "portrait": "assets/portraits/dd_udyr.png",
+    "chibi": "assets/sprites/m3d_udyr.png"
   },
   "s5_kayle": {
     "portrait": "assets/portraits/dd_s1_kayle.png",
     "chibi": "assets/sprites/m3d_kayle.png"
   },
-  "s5_kindred": {
-    "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/m3d_kindred.png"
-  },
-  "s5_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
-  },
   "s5_viego": {
     "portrait": "assets/portraits/dd_s10_viego.png",
     "chibi": "assets/sprites/m3d_viego.png"
   },
-  "s5_volibear": {
-    "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/sprites/m3d_volibear.png"
+  "s5_draven": {
+    "portrait": "assets/portraits/dd_s1_draven.png",
+    "chibi": "assets/sprites/m3d_draven.png"
   },
-  "s5_akshan": {
-    "portrait": "assets/portraits/dd_akshan.png",
-    "chibi": "assets/sprites/m3d_akshan.png"
+  "s5_nautilus": {
+    "portrait": "assets/portraits/dd_nautilus.png",
+    "chibi": "assets/sprites/m3d_nautilus.png"
   },
-  "s5_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
+  "s5_lissandra": {
+    "portrait": "assets/portraits/dd_s1_lissandra.png",
+    "chibi": "assets/sprites/m3d_lissandra.png"
+  },
+  "s5_nidalee": {
+    "portrait": "assets/portraits/dd_s1_nidalee.png",
+    "chibi": "assets/sprites/m3d_nidalee.png"
+  },
+  "s5_morgana": {
+    "portrait": "assets/portraits/dd_s1_morgana.png",
+    "chibi": "assets/sprites/m3d_morgana.png"
+  },
+  "s5_kindred": {
+    "portrait": "assets/portraits/dd_s1_kindred.png",
+    "chibi": "assets/sprites/m3d_kindred.png"
+  },
+  "s5_rell": {
+    "portrait": "assets/portraits/dd_rell.png",
+    "chibi": "assets/sprites/m3d_rell.png"
+  },
+  "s5_sejuani": {
+    "portrait": "assets/portraits/dd_s1_sejuani.png",
+    "chibi": "assets/sprites/m3d_sejuani.png"
+  },
+  "s5_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s5_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
   },
   "s6_caitlyn": {
     "portrait": "assets/portraits/dd_s6_caitlyn.png",
@@ -1619,81 +1607,165 @@
     "portrait": "assets/portraits/dd_s1_shyvana.png",
     "chibi": "assets/sprites/m3d_shyvana.png"
   },
-  "s8_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
-  },
-  "s8_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
-  },
-  "s8_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
-  },
-  "s8_gangplank": {
-    "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/m3d_gangplank.png"
-  },
-  "s8_kayle": {
-    "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/m3d_kayle.png"
-  },
-  "s8_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s8_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
+  "s8_sylas": {
+    "portrait": "assets/portraits/dd_s4_sylas.png",
+    "chibi": "assets/sprites/m3d_sylas.png"
   },
   "s8_nasus": {
     "portrait": "assets/portraits/dd_nasus.png",
     "chibi": "assets/sprites/m3d_nasus.png"
   },
-  "s8_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
+  "s8_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
   },
-  "s8_renekton": {
-    "portrait": "assets/portraits/dd_renekton.png",
-    "chibi": "assets/sprites/m3d_renekton.png"
+  "s8_vayne": {
+    "portrait": "assets/portraits/dd_s1_vayne.png",
+    "chibi": "assets/sprites/m3d_vayne.png"
   },
-  "s8_sylas": {
-    "portrait": "assets/portraits/dd_s4_sylas.png",
-    "chibi": "assets/sprites/m3d_sylas.png"
+  "s8_riven": {
+    "portrait": "assets/portraits/dd_s4_riven.png",
+    "chibi": "assets/sprites/m3d_riven.png"
   },
-  "s8_talon": {
-    "portrait": "assets/portraits/dd_s4_talon.png",
-    "chibi": "assets/sprites/m3d_talon.png"
+  "s8_missfortune": {
+    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
+    "chibi": "assets/sprites/m3d_missfortune.png"
   },
-  "s8_wukong": {
-    "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/m3d_wukong.png"
+  "s8_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
   },
-  "s8_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
+  "s8_sivir": {
+    "portrait": "assets/portraits/dd_sivir.png",
+    "chibi": "assets/sprites/m3d_sivir.png"
   },
-  "s8_camille": {
-    "portrait": "assets/portraits/dd_s1_camille.png",
-    "chibi": "assets/sprites/m3d_camille.png"
+  "s8_janna": {
+    "portrait": "assets/portraits/dd_s4_janna.png",
+    "chibi": "assets/sprites/m3d_janna.png"
+  },
+  "s8_taliyah": {
+    "portrait": "assets/portraits/dd_taliyah.png",
+    "chibi": "assets/sprites/m3d_taliyah.png"
+  },
+  "s8_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s8_nilah": {
+    "portrait": "assets/portraits/dd_nilah.png",
+    "chibi": "assets/sprites/m3d_nilah.png"
+  },
+  "s8_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
+  },
+  "s8_rell": {
+    "portrait": "assets/portraits/dd_rell.png",
+    "chibi": "assets/sprites/m3d_rell.png"
+  },
+  "s8_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
+  },
+  "s8_syndra": {
+    "portrait": "assets/portraits/dd_syndra.png",
+    "chibi": "assets/sprites/m3d_syndra.png"
+  },
+  "s8_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
   },
   "s8_draven": {
     "portrait": "assets/portraits/dd_s1_draven.png",
     "chibi": "assets/sprites/m3d_draven.png"
   },
-  "s8_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
+  "s8_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s8_jax": {
+    "portrait": "assets/portraits/dd_s4_jax.png",
+    "chibi": "assets/sprites/m3d_jax.png"
+  },
+  "s8_sejuani": {
+    "portrait": "assets/portraits/dd_s1_sejuani.png",
+    "chibi": "assets/sprites/m3d_sejuani.png"
+  },
+  "s8_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
+  },
+  "s8_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
+  "s8_zed": {
+    "portrait": "assets/portraits/dd_s1_zed.png",
+    "chibi": "assets/sprites/m3d_zed.png"
+  },
+  "s8_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s8_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
   },
   "s8_fiora": {
     "portrait": "assets/portraits/dd_s1_fiora.png",
     "chibi": "assets/sprites/m3d_fiora.png"
   },
-  "s8_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
+  "s8_alistar": {
+    "portrait": "assets/portraits/dd_alistar.png",
+    "chibi": "assets/sprites/m3d_alistar.png"
+  },
+  "s8_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
+  "s8_viego": {
+    "portrait": "assets/portraits/dd_s10_viego.png",
+    "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s8_kayle": {
+    "portrait": "assets/portraits/dd_s1_kayle.png",
+    "chibi": "assets/sprites/m3d_kayle.png"
+  },
+  "s8_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s8_samira": {
+    "portrait": "assets/portraits/dd_s6_samira.png",
+    "chibi": "assets/sprites/m3d_samira.png"
+  },
+  "s8_sona": {
+    "portrait": "assets/portraits/dd_s7_sona.png",
+    "chibi": "assets/sprites/m3d_sona.png"
+  },
+  "s8_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s8_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
+  },
+  "s8_nunu": {
+    "portrait": "assets/portraits/dd_s4_nunu.png",
+    "chibi": "assets/sprites/m3d_nunu.png"
+  },
+  "s8_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  },
+  "s8_camille": {
+    "portrait": "assets/portraits/dd_s1_camille.png",
+    "chibi": "assets/sprites/m3d_camille.png"
+  },
+  "s8_gangplank": {
+    "portrait": "assets/portraits/dd_s1_gangplank.png",
+    "chibi": "assets/sprites/m3d_gangplank.png"
   },
   "s8_leesin": {
     "portrait": "assets/portraits/dd_s4_lee_sin.png",
@@ -1703,265 +1775,105 @@
     "portrait": "assets/portraits/dd_malphite.png",
     "chibi": "assets/sprites/m3d_malphite.png"
   },
-  "s8_rell": {
-    "portrait": "assets/portraits/dd_rell.png",
-    "chibi": "assets/sprites/m3d_rell.png"
-  },
-  "s8_sivir": {
-    "portrait": "assets/portraits/dd_sivir.png",
-    "chibi": "assets/sprites/m3d_sivir.png"
-  },
-  "s8_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
-  },
-  "s8_yasuo": {
-    "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/m3d_yasuo.png"
-  },
-  "s8_yuumi": {
-    "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/m3d_yuumi.png"
-  },
-  "s8_alistar": {
-    "portrait": "assets/portraits/dd_alistar.png",
-    "chibi": "assets/sprites/m3d_alistar.png"
+  "s8_velkoz": {
+    "portrait": "assets/portraits/dd_velkoz.png",
+    "chibi": "assets/sprites/m3d_velkoz.png"
   },
   "s8_chogath": {
     "portrait": "assets/portraits/dd_s1_chogath.png",
     "chibi": "assets/sprites/m3d_chogath.png"
   },
-  "s8_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
-  },
-  "s8_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s8_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
-  },
-  "s8_nilah": {
-    "portrait": "assets/portraits/dd_nilah.png",
-    "chibi": "assets/sprites/m3d_nilah.png"
+  "s8_aurelionsol": {
+    "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
+    "chibi": "assets/sprites/m3d_aurelionsol.png"
   },
   "s8_rammus": {
     "portrait": "assets/portraits/dd_rammus.png",
     "chibi": "assets/sprites/m3d_rammus.png"
   },
-  "s8_riven": {
-    "portrait": "assets/portraits/dd_s4_riven.png",
-    "chibi": "assets/sprites/m3d_riven.png"
-  },
-  "s8_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
-  "s8_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
-  },
-  "s8_vayne": {
-    "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/m3d_vayne.png"
-  },
-  "s8_velkoz": {
-    "portrait": "assets/portraits/dd_velkoz.png",
-    "chibi": "assets/sprites/m3d_velkoz.png"
-  },
-  "s8_zoe": {
-    "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/m3d_zoe.png"
-  },
-  "s8_aurelionsol": {
-    "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
-    "chibi": "assets/sprites/m3d_aurelionsol.png"
-  },
   "s8_belveth": {
     "portrait": "assets/portraits/dd_belveth.png",
     "chibi": "assets/sprites/m3d_belveth.png"
-  },
-  "s8_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s8_missfortune": {
-    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/m3d_missfortune.png"
-  },
-  "s8_samira": {
-    "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/m3d_samira.png"
-  },
-  "s8_sejuani": {
-    "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/m3d_sejuani.png"
-  },
-  "s8_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s8_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
-  },
-  "s8_taliyah": {
-    "portrait": "assets/portraits/dd_taliyah.png",
-    "chibi": "assets/sprites/m3d_taliyah.png"
-  },
-  "s8_viego": {
-    "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/m3d_viego.png"
-  },
-  "s8_zac": {
-    "portrait": "assets/portraits/dd_s6_zac.png",
-    "chibi": "assets/sprites/m3d_zac.png"
-  },
-  "s8_zed": {
-    "portrait": "assets/portraits/dd_s1_zed.png",
-    "chibi": "assets/sprites/m3d_zed.png"
-  },
-  "s8_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s8_fiddlesticks": {
-    "portrait": "assets/portraits/dd_fiddlesticks.png",
-    "chibi": "assets/sprites/m3d_fiddlesticks.png"
-  },
-  "s8_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
-  },
-  "s8_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
-  },
-  "s8_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
-  },
-  "s8_nunu": {
-    "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/m3d_nunu.png"
-  },
-  "s8_syndra": {
-    "portrait": "assets/portraits/dd_syndra.png",
-    "chibi": "assets/sprites/m3d_syndra.png"
   },
   "s8_urgot": {
     "portrait": "assets/portraits/dd_s6_urgot.png",
     "chibi": "assets/sprites/m3d_urgot.png"
   },
-  "s9_cassiopeia": {
-    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
-    "chibi": "assets/sprites/m3d_cassiopeia.png"
+  "s8_fiddlesticks": {
+    "portrait": "assets/portraits/dd_fiddlesticks.png",
+    "chibi": "assets/sprites/m3d_fiddlesticks.png"
   },
-  "s9_chogath": {
-    "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/m3d_chogath.png"
+  "s8_yuumi": {
+    "portrait": "assets/portraits/dd_s4_yuumi.png",
+    "chibi": "assets/sprites/m3d_yuumi.png"
   },
-  "s9_irelia": {
-    "portrait": "assets/portraits/dd_s4_irelia.png",
-    "chibi": "assets/sprites/m3d_irelia.png"
+  "s8_yasuo": {
+    "portrait": "assets/portraits/dd_s4_yasuo.png",
+    "chibi": "assets/sprites/m3d_yasuo.png"
   },
-  "s9_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s9_kayle": {
-    "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/m3d_kayle.png"
-  },
-  "s9_malzahar": {
-    "portrait": "assets/portraits/dd_s6_malzahar.png",
-    "chibi": "assets/sprites/m3d_malzahar.png"
-  },
-  "s9_maokai": {
-    "portrait": "assets/portraits/dd_s4_maokai.png",
-    "chibi": "assets/sprites/m3d_maokai.png"
-  },
-  "s9_orianna": {
-    "portrait": "assets/portraits/dd_s6_orianna.png",
-    "chibi": "assets/sprites/m3d_orianna.png"
-  },
-  "s9_poppy": {
+  "s8_poppy": {
     "portrait": "assets/portraits/dd_s1_poppy.png",
     "chibi": "assets/sprites/m3d_poppy.png"
   },
-  "s9_renekton": {
+  "s8_talon": {
+    "portrait": "assets/portraits/dd_s4_talon.png",
+    "chibi": "assets/sprites/m3d_talon.png"
+  },
+  "s8_renekton": {
     "portrait": "assets/portraits/dd_renekton.png",
     "chibi": "assets/sprites/m3d_renekton.png"
   },
-  "s9_samira": {
-    "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/m3d_samira.png"
+  "s8_wukong": {
+    "portrait": "assets/portraits/dd_s4_wukong.png",
+    "chibi": "assets/sprites/m3d_wukong.png"
+  },
+  "s8_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s8_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
+  },
+  "s8_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
   },
   "s9_tristana": {
     "portrait": "assets/portraits/dd_s1_tristana.png",
     "chibi": "assets/sprites/m3d_tristana.png"
   },
-  "s9_viego": {
-    "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/m3d_viego.png"
+  "s9_irelia": {
+    "portrait": "assets/portraits/dd_s4_irelia.png",
+    "chibi": "assets/sprites/m3d_irelia.png"
+  },
+  "s9_aatrox": {
+    "portrait": "assets/portraits/dd_s1_aatrox.png",
+    "chibi": "assets/sprites/m3d_aatrox.png"
+  },
+  "s9_ahri": {
+    "portrait": "assets/portraits/dd_s4_ahri.png",
+    "chibi": "assets/sprites/m3d_ahri.png"
+  },
+  "s9_akshan": {
+    "portrait": "assets/portraits/dd_akshan.png",
+    "chibi": "assets/sprites/m3d_akshan.png"
   },
   "s9_ashe": {
     "portrait": "assets/portraits/dd_s1_ashe.png",
     "chibi": "assets/sprites/m3d_ashe.png"
   },
-  "s9_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
+  "s9_azir": {
+    "portrait": "assets/portraits/dd_s4_azir.png",
+    "chibi": "assets/sprites/m3d_azir.png"
   },
-  "s9_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
+  "s9_belveth": {
+    "portrait": "assets/portraits/dd_belveth.png",
+    "chibi": "assets/sprites/m3d_belveth.png"
   },
-  "s9_kassadin": {
-    "portrait": "assets/portraits/dd_s1_kassadin.png",
-    "chibi": "assets/sprites/m3d_kassadin.png"
-  },
-  "s9_kled": {
-    "portrait": "assets/portraits/dd_kled.png",
-    "chibi": "assets/sprites/m3d_kled.png"
-  },
-  "s9_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s9_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
-  },
-  "s9_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s9_taliyah": {
-    "portrait": "assets/portraits/dd_taliyah.png",
-    "chibi": "assets/sprites/m3d_taliyah.png"
-  },
-  "s9_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
-  },
-  "s9_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
-  },
-  "s9_warwick": {
-    "portrait": "assets/portraits/dd_s1_warwick.png",
-    "chibi": "assets/sprites/m3d_warwick.png"
-  },
-  "s9_zed": {
-    "portrait": "assets/portraits/dd_s1_zed.png",
-    "chibi": "assets/sprites/m3d_zed.png"
-  },
-  "s9_akshan": {
-    "portrait": "assets/portraits/dd_akshan.png",
-    "chibi": "assets/sprites/m3d_akshan.png"
+  "s9_chogath": {
+    "portrait": "assets/portraits/dd_s1_chogath.png",
+    "chibi": "assets/sprites/m3d_chogath.png"
   },
   "s9_darius": {
     "portrait": "assets/portraits/dd_s1_darius.png",
@@ -1975,13 +1887,29 @@
     "portrait": "assets/portraits/dd_s4_garen.png",
     "chibi": "assets/sprites/m3d_garen.png"
   },
+  "s9_gwen": {
+    "portrait": "assets/portraits/dd_gwen.png",
+    "chibi": "assets/sprites/m3d_gwen.png"
+  },
+  "s9_heimerdinger": {
+    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
+    "chibi": "assets/sprites/m3d_heimerdinger.png"
+  },
+  "s9_jarvan": {
+    "portrait": "assets/portraits/dd_jarvan.png",
+    "chibi": "assets/sprites/m3d_jarvan.png"
+  },
   "s9_jayce": {
     "portrait": "assets/portraits/dd_s1_jayce.png",
     "chibi": "assets/sprites/m3d_jayce.png"
   },
-  "s9_kalista": {
-    "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/m3d_kalista.png"
+  "s9_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s9_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
   },
   "s9_karma": {
     "portrait": "assets/portraits/dd_s7_karma.png",
@@ -1991,97 +1919,45 @@
     "portrait": "assets/portraits/dd_s1_katarina.png",
     "chibi": "assets/sprites/m3d_katarina.png"
   },
-  "s9_lissandra": {
-    "portrait": "assets/portraits/dd_s1_lissandra.png",
-    "chibi": "assets/sprites/m3d_lissandra.png"
-  },
-  "s9_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
-  },
-  "s9_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
-  },
-  "s9_taric": {
-    "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/m3d_taric.png"
-  },
-  "s9_velkoz": {
-    "portrait": "assets/portraits/dd_velkoz.png",
-    "chibi": "assets/sprites/m3d_velkoz.png"
-  },
-  "s9_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s9_azir": {
-    "portrait": "assets/portraits/dd_s4_azir.png",
-    "chibi": "assets/sprites/m3d_azir.png"
-  },
-  "s9_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
-  },
-  "s9_jarvan": {
-    "portrait": "assets/portraits/dd_jarvan.png",
-    "chibi": "assets/sprites/m3d_jarvan.png"
-  },
-  "s9_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s9_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
-  },
-  "s9_nasus": {
-    "portrait": "assets/portraits/dd_nasus.png",
-    "chibi": "assets/sprites/m3d_nasus.png"
-  },
-  "s9_sejuani": {
-    "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/m3d_sejuani.png"
-  },
-  "s9_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s9_urgot": {
-    "portrait": "assets/portraits/dd_s6_urgot.png",
-    "chibi": "assets/sprites/m3d_urgot.png"
-  },
-  "s9_yasuo": {
-    "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/m3d_yasuo.png"
-  },
-  "s9_zeri": {
-    "portrait": "assets/portraits/dd_zeri.png",
-    "chibi": "assets/sprites/m3d_zeri.png"
-  },
-  "s9_aatrox": {
-    "portrait": "assets/portraits/dd_s1_aatrox.png",
-    "chibi": "assets/sprites/m3d_aatrox.png"
-  },
-  "s9_ahri": {
-    "portrait": "assets/portraits/dd_s4_ahri.png",
-    "chibi": "assets/sprites/m3d_ahri.png"
-  },
-  "s9_belveth": {
-    "portrait": "assets/portraits/dd_belveth.png",
-    "chibi": "assets/sprites/m3d_belveth.png"
-  },
-  "s9_heimerdinger": {
-    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
-    "chibi": "assets/sprites/m3d_heimerdinger.png"
+  "s9_kled": {
+    "portrait": "assets/portraits/dd_kled.png",
+    "chibi": "assets/sprites/m3d_kled.png"
   },
   "s9_ksante": {
     "portrait": "assets/portraits/dd_s10_ksante.png",
     "chibi": "assets/sprites/m3d_ksante.png"
   },
-  "s9_ryze": {
-    "portrait": "assets/portraits/dd_s7_ryze.png",
-    "chibi": "assets/sprites/m3d_ryze.png"
+  "s9_lissandra": {
+    "portrait": "assets/portraits/dd_s1_lissandra.png",
+    "chibi": "assets/sprites/m3d_lissandra.png"
+  },
+  "s9_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s9_orianna": {
+    "portrait": "assets/portraits/dd_s6_orianna.png",
+    "chibi": "assets/sprites/m3d_orianna.png"
+  },
+  "s9_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s9_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s9_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
+  },
+  "s9_renekton": {
+    "portrait": "assets/portraits/dd_renekton.png",
+    "chibi": "assets/sprites/m3d_renekton.png"
+  },
+  "s9_sejuani": {
+    "portrait": "assets/portraits/dd_s1_sejuani.png",
+    "chibi": "assets/sprites/m3d_sejuani.png"
   },
   "s9_senna": {
     "portrait": "assets/portraits/dd_s7_senna.png",
@@ -2090,6 +1966,114 @@
   "s9_sion": {
     "portrait": "assets/portraits/dd_s6_sion.png",
     "chibi": "assets/sprites/m3d_sion.png"
+  },
+  "s9_sona": {
+    "portrait": "assets/portraits/dd_s7_sona.png",
+    "chibi": "assets/sprites/m3d_sona.png"
+  },
+  "s9_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
+  },
+  "s9_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s9_taric": {
+    "portrait": "assets/portraits/dd_s6_taric.png",
+    "chibi": "assets/sprites/m3d_taric.png"
+  },
+  "s9_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
+  },
+  "s9_velkoz": {
+    "portrait": "assets/portraits/dd_velkoz.png",
+    "chibi": "assets/sprites/m3d_velkoz.png"
+  },
+  "s9_warwick": {
+    "portrait": "assets/portraits/dd_s1_warwick.png",
+    "chibi": "assets/sprites/m3d_warwick.png"
+  },
+  "s9_yasuo": {
+    "portrait": "assets/portraits/dd_s4_yasuo.png",
+    "chibi": "assets/sprites/m3d_yasuo.png"
+  },
+  "s9_zed": {
+    "portrait": "assets/portraits/dd_s1_zed.png",
+    "chibi": "assets/sprites/m3d_zed.png"
+  },
+  "s9_cassiopeia": {
+    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
+    "chibi": "assets/sprites/m3d_cassiopeia.png"
+  },
+  "s9_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s9_maokai": {
+    "portrait": "assets/portraits/dd_s4_maokai.png",
+    "chibi": "assets/sprites/m3d_maokai.png"
+  },
+  "s9_kayle": {
+    "portrait": "assets/portraits/dd_s1_kayle.png",
+    "chibi": "assets/sprites/m3d_kayle.png"
+  },
+  "s9_samira": {
+    "portrait": "assets/portraits/dd_s6_samira.png",
+    "chibi": "assets/sprites/m3d_samira.png"
+  },
+  "s9_urgot": {
+    "portrait": "assets/portraits/dd_s6_urgot.png",
+    "chibi": "assets/sprites/m3d_urgot.png"
+  },
+  "s9_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
+  "s9_zeri": {
+    "portrait": "assets/portraits/dd_zeri.png",
+    "chibi": "assets/sprites/m3d_zeri.png"
+  },
+  "s9_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
+  "s9_kalista": {
+    "portrait": "assets/portraits/dd_s4_kalista.png",
+    "chibi": "assets/sprites/m3d_kalista.png"
+  },
+  "s9_nasus": {
+    "portrait": "assets/portraits/dd_nasus.png",
+    "chibi": "assets/sprites/m3d_nasus.png"
+  },
+  "s9_malzahar": {
+    "portrait": "assets/portraits/dd_s6_malzahar.png",
+    "chibi": "assets/sprites/m3d_malzahar.png"
+  },
+  "s9_taliyah": {
+    "portrait": "assets/portraits/dd_taliyah.png",
+    "chibi": "assets/sprites/m3d_taliyah.png"
+  },
+  "s9_ryze": {
+    "portrait": "assets/portraits/dd_s7_ryze.png",
+    "chibi": "assets/sprites/m3d_ryze.png"
+  },
+  "s9_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s9_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s9_viego": {
+    "portrait": "assets/portraits/dd_s10_viego.png",
+    "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s9_kassadin": {
+    "portrait": "assets/portraits/dd_s1_kassadin.png",
+    "chibi": "assets/sprites/m3d_kassadin.png"
   },
   "s10_annie": {
     "portrait": "assets/portraits/dd_s4_annie.png",
@@ -2331,9 +2315,37 @@
     "portrait": "assets/portraits/dd_s6_ziggs.png",
     "chibi": "assets/sprites/m3d_ziggs.png"
   },
+  "s11_aatrox": {
+    "portrait": "assets/portraits/dd_s1_aatrox.png",
+    "chibi": "assets/sprites/m3d_aatrox.png"
+  },
   "s11_ahri": {
     "portrait": "assets/portraits/dd_s4_ahri.png",
     "chibi": "assets/sprites/m3d_ahri.png"
+  },
+  "s11_amumu": {
+    "portrait": "assets/portraits/dd_s10_amumu.png",
+    "chibi": "assets/sprites/m3d_amumu.png"
+  },
+  "s11_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
+  },
+  "s11_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
+  "s11_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
+  },
+  "s11_alune": {
+    "portrait": "assets/portraits/tft_alune.png",
+    "chibi": "assets/sprites/m3d_alune.png"
+  },
+  "s11_bard": {
+    "portrait": "assets/portraits/dd_s7_bard.png",
+    "chibi": "assets/sprites/m3d_bard.png"
   },
   "s11_caitlyn": {
     "portrait": "assets/portraits/dd_s6_caitlyn.png",
@@ -2347,157 +2359,29 @@
     "portrait": "assets/portraits/dd_s1_darius.png",
     "chibi": "assets/sprites/m3d_darius.png"
   },
+  "s11_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
   "s11_garen": {
     "portrait": "assets/portraits/dd_s4_garen.png",
     "chibi": "assets/sprites/m3d_garen.png"
   },
-  "s11_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
-  },
-  "s11_khazix": {
-    "portrait": "assets/portraits/dd_s1_khazix.png",
-    "chibi": "assets/sprites/m3d_khazix.png"
-  },
-  "s11_kobuko": {
-    "portrait": "assets/portraits/tft_kobuko.png",
-    "chibi": "assets/sprites/m3d_kobuko.png"
-  },
-  "s11_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
-  },
-  "s11_malphite": {
-    "portrait": "assets/portraits/dd_malphite.png",
-    "chibi": "assets/sprites/m3d_malphite.png"
-  },
-  "s11_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
-  },
-  "s11_sivir": {
-    "portrait": "assets/portraits/dd_sivir.png",
-    "chibi": "assets/sprites/m3d_sivir.png"
-  },
-  "s11_yasuo": {
-    "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/m3d_yasuo.png"
-  },
-  "s11_aatrox": {
-    "portrait": "assets/portraits/dd_s1_aatrox.png",
-    "chibi": "assets/sprites/m3d_aatrox.png"
-  },
-  "s11_gnar": {
-    "portrait": "assets/portraits/dd_s1_gnar.png",
-    "chibi": "assets/sprites/m3d_gnar.png"
-  },
-  "s11_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
-  },
-  "s11_kindred": {
-    "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/m3d_kindred.png"
-  },
-  "s11_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
-  },
-  "s11_neeko": {
-    "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/m3d_neeko.png"
-  },
-  "s11_qiyana": {
-    "portrait": "assets/portraits/dd_s7_qiyana.png",
-    "chibi": "assets/sprites/m3d_qiyana.png"
-  },
-  "s11_riven": {
-    "portrait": "assets/portraits/dd_s4_riven.png",
-    "chibi": "assets/sprites/m3d_riven.png"
-  },
-  "s11_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
-  "s11_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s11_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
-  },
-  "s11_yorick": {
-    "portrait": "assets/portraits/dd_s10_yorick.png",
-    "chibi": "assets/sprites/m3d_yorick.png"
-  },
-  "s11_zyra": {
-    "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/m3d_zyra.png"
-  },
-  "s11_alune": {
-    "portrait": "assets/portraits/tft_alune.png",
-    "chibi": "assets/sprites/m3d_alune.png"
-  },
-  "s11_amumu": {
-    "portrait": "assets/portraits/dd_s10_amumu.png",
-    "chibi": "assets/sprites/m3d_amumu.png"
-  },
-  "s11_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s11_bard": {
-    "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/m3d_bard.png"
-  },
-  "s11_diana": {
-    "portrait": "assets/portraits/dd_s4_diana.png",
-    "chibi": "assets/sprites/m3d_diana.png"
+  "s11_hwei": {
+    "portrait": "assets/portraits/dd_hwei.png",
+    "chibi": "assets/sprites/m3d_hwei.png"
   },
   "s11_illaoi": {
     "portrait": "assets/portraits/dd_s6_illaoi.png",
     "chibi": "assets/sprites/m3d_illaoi.png"
   },
-  "s11_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
+  "s11_irelia": {
+    "portrait": "assets/portraits/dd_s4_irelia.png",
+    "chibi": "assets/sprites/m3d_irelia.png"
   },
-  "s11_tahmkench": {
-    "portrait": "assets/portraits/dd_s4_tahm_kench.png",
-    "chibi": "assets/sprites/m3d_tahmkench.png"
-  },
-  "s11_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
-  },
-  "s11_tristana": {
-    "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/m3d_tristana.png"
-  },
-  "s11_volibear": {
-    "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/sprites/m3d_volibear.png"
-  },
-  "s11_yone": {
-    "portrait": "assets/portraits/dd_s4_yone.png",
-    "chibi": "assets/sprites/m3d_yone.png"
-  },
-  "s11_zoe": {
-    "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/m3d_zoe.png"
-  },
-  "s11_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
-  },
-  "s11_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
-  },
-  "s11_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
+  "s11_janna": {
+    "portrait": "assets/portraits/dd_s4_janna.png",
+    "chibi": "assets/sprites/m3d_janna.png"
   },
   "s11_kaisa": {
     "portrait": "assets/portraits/dd_s1_kaisa.png",
@@ -2507,6 +2391,18 @@
     "portrait": "assets/portraits/dd_s4_kayn.png",
     "chibi": "assets/sprites/m3d_kayn.png"
   },
+  "s11_khazix": {
+    "portrait": "assets/portraits/dd_s1_khazix.png",
+    "chibi": "assets/sprites/m3d_khazix.png"
+  },
+  "s11_kindred": {
+    "portrait": "assets/portraits/dd_s1_kindred.png",
+    "chibi": "assets/sprites/m3d_kindred.png"
+  },
+  "s11_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
   "s11_leesin": {
     "portrait": "assets/portraits/dd_s4_lee_sin.png",
     "chibi": "assets/sprites/m3d_leesin.png"
@@ -2515,17 +2411,57 @@
     "portrait": "assets/portraits/dd_s4_lillia.png",
     "chibi": "assets/sprites/m3d_lillia.png"
   },
+  "s11_lissandra": {
+    "portrait": "assets/portraits/dd_s1_lissandra.png",
+    "chibi": "assets/sprites/m3d_lissandra.png"
+  },
+  "s11_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s11_malphite": {
+    "portrait": "assets/portraits/dd_malphite.png",
+    "chibi": "assets/sprites/m3d_malphite.png"
+  },
   "s11_morgana": {
     "portrait": "assets/portraits/dd_s1_morgana.png",
     "chibi": "assets/sprites/m3d_morgana.png"
   },
-  "s11_nautilus": {
-    "portrait": "assets/portraits/dd_nautilus.png",
-    "chibi": "assets/sprites/m3d_nautilus.png"
+  "s11_neeko": {
+    "portrait": "assets/portraits/dd_s7_neeko.png",
+    "chibi": "assets/sprites/m3d_neeko.png"
   },
   "s11_ornn": {
     "portrait": "assets/portraits/dd_s7_ornn.png",
     "chibi": "assets/sprites/m3d_ornn.png"
+  },
+  "s11_qiyana": {
+    "portrait": "assets/portraits/dd_s7_qiyana.png",
+    "chibi": "assets/sprites/m3d_qiyana.png"
+  },
+  "s11_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
+  "s11_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s11_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s11_riven": {
+    "portrait": "assets/portraits/dd_s4_riven.png",
+    "chibi": "assets/sprites/m3d_riven.png"
+  },
+  "s11_sivir": {
+    "portrait": "assets/portraits/dd_sivir.png",
+    "chibi": "assets/sprites/m3d_sivir.png"
+  },
+  "s11_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
   },
   "s11_sylas": {
     "portrait": "assets/portraits/dd_s4_sylas.png",
@@ -2535,81 +2471,93 @@
     "portrait": "assets/portraits/dd_syndra.png",
     "chibi": "assets/sprites/m3d_syndra.png"
   },
-  "s11_azir": {
-    "portrait": "assets/portraits/dd_s4_azir.png",
-    "chibi": "assets/sprites/m3d_azir.png"
+  "s11_tahmkench": {
+    "portrait": "assets/portraits/dd_s4_tahm_kench.png",
+    "chibi": "assets/sprites/m3d_tahmkench.png"
   },
-  "s11_hwei": {
-    "portrait": "assets/portraits/dd_hwei.png",
-    "chibi": "assets/sprites/m3d_hwei.png"
+  "s11_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
   },
-  "s11_irelia": {
-    "portrait": "assets/portraits/dd_s4_irelia.png",
-    "chibi": "assets/sprites/m3d_irelia.png"
+  "s11_thresh": {
+    "portrait": "assets/portraits/dd_s4_thresh.png",
+    "chibi": "assets/sprites/m3d_thresh.png"
   },
-  "s11_lissandra": {
-    "portrait": "assets/portraits/dd_s1_lissandra.png",
-    "chibi": "assets/sprites/m3d_lissandra.png"
-  },
-  "s11_rakan": {
-    "portrait": "assets/portraits/dd_rakan.png",
-    "chibi": "assets/sprites/m3d_rakan.png"
-  },
-  "s11_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
+  "s11_tristana": {
+    "portrait": "assets/portraits/dd_s1_tristana.png",
+    "chibi": "assets/sprites/m3d_tristana.png"
   },
   "s11_udyr": {
     "portrait": "assets/portraits/dd_udyr.png",
     "chibi": "assets/sprites/m3d_udyr.png"
   },
+  "s11_volibear": {
+    "portrait": "assets/portraits/dd_s1_volibear.png",
+    "chibi": "assets/sprites/m3d_volibear.png"
+  },
   "s11_wukong": {
     "portrait": "assets/portraits/dd_s4_wukong.png",
     "chibi": "assets/sprites/m3d_wukong.png"
+  },
+  "s11_yasuo": {
+    "portrait": "assets/portraits/dd_s4_yasuo.png",
+    "chibi": "assets/sprites/m3d_yasuo.png"
+  },
+  "s11_yone": {
+    "portrait": "assets/portraits/dd_s4_yone.png",
+    "chibi": "assets/sprites/m3d_yone.png"
+  },
+  "s11_yorick": {
+    "portrait": "assets/portraits/dd_s10_yorick.png",
+    "chibi": "assets/sprites/m3d_yorick.png"
+  },
+  "s11_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
+  },
+  "s11_zyra": {
+    "portrait": "assets/portraits/dd_s6_zyra.png",
+    "chibi": "assets/sprites/m3d_zyra.png"
+  },
+  "s11_kobuko": {
+    "portrait": "assets/portraits/tft_kobuko.png",
+    "chibi": "assets/sprites/m3d_kobuko.png"
+  },
+  "s11_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
   },
   "s11_xayah": {
     "portrait": "assets/portraits/dd_s7_xayah.png",
     "chibi": "assets/sprites/m3d_xayah.png"
   },
-  "s12_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
+  "s11_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
   },
-  "s12_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  "s11_rakan": {
+    "portrait": "assets/portraits/dd_rakan.png",
+    "chibi": "assets/sprites/m3d_rakan.png"
   },
-  "s12_elise": {
-    "portrait": "assets/portraits/dd_s1_elise.png",
-    "chibi": "assets/sprites/m3d_elise.png"
-  },
-  "s12_jax": {
+  "s11_jax": {
     "portrait": "assets/portraits/dd_s4_jax.png",
     "chibi": "assets/sprites/m3d_jax.png"
   },
-  "s12_jayce": {
-    "portrait": "assets/portraits/dd_s1_jayce.png",
-    "chibi": "assets/sprites/m3d_jayce.png"
+  "s11_diana": {
+    "portrait": "assets/portraits/dd_s4_diana.png",
+    "chibi": "assets/sprites/m3d_diana.png"
   },
-  "s12_lillia": {
-    "portrait": "assets/portraits/dd_s4_lillia.png",
-    "chibi": "assets/sprites/m3d_lillia.png"
+  "s11_azir": {
+    "portrait": "assets/portraits/dd_s4_azir.png",
+    "chibi": "assets/sprites/m3d_azir.png"
   },
-  "s12_nomsy": {
-    "portrait": "assets/portraits/tft_nomsy.png",
-    "chibi": "assets/sprites/m3d_nomsy.png"
+  "s11_nautilus": {
+    "portrait": "assets/portraits/dd_nautilus.png",
+    "chibi": "assets/sprites/m3d_nautilus.png"
   },
-  "s12_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s12_seraphine": {
-    "portrait": "assets/portraits/dd_s6_seraphine.png",
-    "chibi": "assets/sprites/m3d_seraphine.png"
-  },
-  "s12_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
+  "s12_zilean": {
+    "portrait": "assets/portraits/dd_s4_zilean.png",
+    "chibi": "assets/sprites/m3d_zilean.png"
   },
   "s12_twitch": {
     "portrait": "assets/portraits/dd_s6_twitch.png",
@@ -2619,29 +2567,61 @@
     "portrait": "assets/portraits/dd_s1_warwick.png",
     "chibi": "assets/sprites/m3d_warwick.png"
   },
-  "s12_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
+  "s12_hwei": {
+    "portrait": "assets/portraits/dd_hwei.png",
+    "chibi": "assets/sprites/m3d_hwei.png"
+  },
+  "s12_diana": {
+    "portrait": "assets/portraits/dd_s4_diana.png",
+    "chibi": "assets/sprites/m3d_diana.png"
+  },
+  "s12_jax": {
+    "portrait": "assets/portraits/dd_s4_jax.png",
+    "chibi": "assets/sprites/m3d_jax.png"
+  },
+  "s12_vex": {
+    "portrait": "assets/portraits/dd_s6_vex.png",
+    "chibi": "assets/sprites/m3d_vex.png"
+  },
+  "s12_smolder": {
+    "portrait": "assets/portraits/dd_smolder.png",
+    "chibi": "assets/sprites/m3d_smolder.png"
+  },
+  "s12_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
+  },
+  "s12_camille": {
+    "portrait": "assets/portraits/dd_s1_camille.png",
+    "chibi": "assets/sprites/m3d_camille.png"
+  },
+  "s12_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  },
+  "s12_elise": {
+    "portrait": "assets/portraits/dd_s1_elise.png",
+    "chibi": "assets/sprites/m3d_elise.png"
+  },
+  "s12_jayce": {
+    "portrait": "assets/portraits/dd_s1_jayce.png",
+    "chibi": "assets/sprites/m3d_jayce.png"
+  },
+  "s12_tristana": {
+    "portrait": "assets/portraits/dd_s1_tristana.png",
+    "chibi": "assets/sprites/m3d_tristana.png"
+  },
+  "s12_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
   },
   "s12_zoe": {
     "portrait": "assets/portraits/dd_s7_zoe.png",
     "chibi": "assets/sprites/m3d_zoe.png"
   },
-  "s12_ahri": {
-    "portrait": "assets/portraits/dd_s4_ahri.png",
-    "chibi": "assets/sprites/m3d_ahri.png"
-  },
-  "s12_akali": {
-    "portrait": "assets/portraits/dd_s1_akali.png",
-    "chibi": "assets/sprites/m3d_akali.png"
-  },
-  "s12_cassiopeia": {
-    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
-    "chibi": "assets/sprites/m3d_cassiopeia.png"
-  },
-  "s12_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
+  "s12_nilah": {
+    "portrait": "assets/portraits/dd_nilah.png",
+    "chibi": "assets/sprites/m3d_nilah.png"
   },
   "s12_kassadin": {
     "portrait": "assets/portraits/dd_s1_kassadin.png",
@@ -2651,85 +2631,53 @@
     "portrait": "assets/portraits/dd_s6_kogmaw.png",
     "chibi": "assets/sprites/m3d_kogmaw.png"
   },
-  "s12_nilah": {
-    "portrait": "assets/portraits/dd_nilah.png",
-    "chibi": "assets/sprites/m3d_nilah.png"
-  },
-  "s12_nunu": {
-    "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/m3d_nunu.png"
-  },
-  "s12_rumble": {
-    "portrait": "assets/portraits/dd_rumble.png",
-    "chibi": "assets/sprites/m3d_rumble.png"
-  },
-  "s12_shyvana": {
-    "portrait": "assets/portraits/dd_s1_shyvana.png",
-    "chibi": "assets/sprites/m3d_shyvana.png"
+  "s12_cassiopeia": {
+    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
+    "chibi": "assets/sprites/m3d_cassiopeia.png"
   },
   "s12_syndra": {
     "portrait": "assets/portraits/dd_syndra.png",
     "chibi": "assets/sprites/m3d_syndra.png"
   },
-  "s12_tristana": {
-    "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/m3d_tristana.png"
-  },
-  "s12_zilean": {
-    "portrait": "assets/portraits/dd_s4_zilean.png",
-    "chibi": "assets/sprites/m3d_zilean.png"
-  },
-  "s12_bard": {
-    "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/m3d_bard.png"
-  },
-  "s12_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
-  },
-  "s12_hecarim": {
-    "portrait": "assets/portraits/dd_s4_hecarim.png",
-    "chibi": "assets/sprites/m3d_hecarim.png"
-  },
-  "s12_hwei": {
-    "portrait": "assets/portraits/dd_hwei.png",
-    "chibi": "assets/sprites/m3d_hwei.png"
-  },
-  "s12_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
+  "s12_nunu": {
+    "portrait": "assets/portraits/dd_s4_nunu.png",
+    "chibi": "assets/sprites/m3d_nunu.png"
   },
   "s12_katarina": {
     "portrait": "assets/portraits/dd_s1_katarina.png",
     "chibi": "assets/sprites/m3d_katarina.png"
   },
-  "s12_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  "s12_hecarim": {
+    "portrait": "assets/portraits/dd_s4_hecarim.png",
+    "chibi": "assets/sprites/m3d_hecarim.png"
   },
   "s12_neeko": {
     "portrait": "assets/portraits/dd_s7_neeko.png",
     "chibi": "assets/sprites/m3d_neeko.png"
   },
-  "s12_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
+  "s12_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
   },
-  "s12_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
+  "s12_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
   },
   "s12_veigar": {
     "portrait": "assets/portraits/dd_s1_veigar.png",
     "chibi": "assets/sprites/m3d_veigar.png"
   },
-  "s12_vex": {
-    "portrait": "assets/portraits/dd_s6_vex.png",
-    "chibi": "assets/sprites/m3d_vex.png"
+  "s12_bard": {
+    "portrait": "assets/portraits/dd_s7_bard.png",
+    "chibi": "assets/sprites/m3d_bard.png"
   },
-  "s12_wukong": {
-    "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/m3d_wukong.png"
+  "s12_lillia": {
+    "portrait": "assets/portraits/dd_s4_lillia.png",
+    "chibi": "assets/sprites/m3d_lillia.png"
+  },
+  "s12_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
   },
   "s12_fiora": {
     "portrait": "assets/portraits/dd_s1_fiora.png",
@@ -2739,317 +2687,353 @@
     "portrait": "assets/portraits/dd_gwen.png",
     "chibi": "assets/sprites/m3d_gwen.png"
   },
-  "s12_kalista": {
-    "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/m3d_kalista.png"
-  },
-  "s12_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
-  },
-  "s12_nami": {
-    "portrait": "assets/portraits/dd_s4_nami.png",
-    "chibi": "assets/sprites/m3d_nami.png"
-  },
-  "s12_nasus": {
-    "portrait": "assets/portraits/dd_nasus.png",
-    "chibi": "assets/sprites/m3d_nasus.png"
-  },
-  "s12_olaf": {
-    "portrait": "assets/portraits/dd_s7_olaf.png",
-    "chibi": "assets/sprites/m3d_olaf.png"
-  },
   "s12_rakan": {
     "portrait": "assets/portraits/dd_rakan.png",
     "chibi": "assets/sprites/m3d_rakan.png"
-  },
-  "s12_ryze": {
-    "portrait": "assets/portraits/dd_s7_ryze.png",
-    "chibi": "assets/sprites/m3d_ryze.png"
   },
   "s12_tahmkench": {
     "portrait": "assets/portraits/dd_s4_tahm_kench.png",
     "chibi": "assets/sprites/m3d_tahmkench.png"
   },
-  "s12_taric": {
-    "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/m3d_taric.png"
+  "s12_kalista": {
+    "portrait": "assets/portraits/dd_s4_kalista.png",
+    "chibi": "assets/sprites/m3d_kalista.png"
   },
-  "s12_varus": {
-    "portrait": "assets/portraits/dd_s1_varus.png",
-    "chibi": "assets/sprites/m3d_varus.png"
+  "s12_ryze": {
+    "portrait": "assets/portraits/dd_s7_ryze.png",
+    "chibi": "assets/sprites/m3d_ryze.png"
+  },
+  "s12_nami": {
+    "portrait": "assets/portraits/dd_s4_nami.png",
+    "chibi": "assets/sprites/m3d_nami.png"
   },
   "s12_briar": {
     "portrait": "assets/portraits/dd_briar.png",
     "chibi": "assets/sprites/m3d_briar.png"
   },
-  "s12_camille": {
-    "portrait": "assets/portraits/dd_s1_camille.png",
-    "chibi": "assets/sprites/m3d_camille.png"
-  },
-  "s12_diana": {
-    "portrait": "assets/portraits/dd_s4_diana.png",
-    "chibi": "assets/sprites/m3d_diana.png"
-  },
-  "s12_milio": {
-    "portrait": "assets/portraits/dd_milio.png",
-    "chibi": "assets/sprites/m3d_milio.png"
-  },
   "s12_morgana": {
     "portrait": "assets/portraits/dd_s1_morgana.png",
     "chibi": "assets/sprites/m3d_morgana.png"
-  },
-  "s12_norra": {
-    "portrait": "assets/portraits/tft_norra.png",
-    "chibi": "assets/sprites/m3d_norra.png"
-  },
-  "s12_smolder": {
-    "portrait": "assets/portraits/dd_smolder.png",
-    "chibi": "assets/sprites/m3d_smolder.png"
   },
   "s12_xerath": {
     "portrait": "assets/portraits/dd_xerath.png",
     "chibi": "assets/sprites/m3d_xerath.png"
   },
-  "s13_amumu": {
-    "portrait": "assets/portraits/dd_s10_amumu.png",
-    "chibi": "assets/sprites/m3d_amumu.png"
+  "s12_milio": {
+    "portrait": "assets/portraits/dd_milio.png",
+    "chibi": "assets/sprites/m3d_milio.png"
   },
-  "s13_darius": {
-    "portrait": "assets/portraits/dd_s1_darius.png",
-    "chibi": "assets/sprites/m3d_darius.png"
+  "s12_norrayuumi": {
+    "portrait": "assets/portraits/tft_norra.png",
+    "chibi": "assets/sprites/m3d_norra.png"
   },
-  "s13_draven": {
-    "portrait": "assets/portraits/dd_s1_draven.png",
-    "chibi": "assets/sprites/m3d_draven.png"
+  "s12_nomsy": {
+    "portrait": "assets/portraits/tft_nomsy.png",
+    "chibi": "assets/sprites/m3d_nomsy.png"
   },
-  "s13_irelia": {
-    "portrait": "assets/portraits/dd_s4_irelia.png",
-    "chibi": "assets/sprites/m3d_irelia.png"
+  "s12_varus": {
+    "portrait": "assets/portraits/dd_s1_varus.png",
+    "chibi": "assets/sprites/m3d_varus.png"
   },
-  "s13_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
+  "s12_nasus": {
+    "portrait": "assets/portraits/dd_nasus.png",
+    "chibi": "assets/sprites/m3d_nasus.png"
   },
-  "s13_maddie": {
-    "portrait": "assets/portraits/tft_maddie.png",
-    "chibi": "assets/sprites/m3d_maddie.png"
+  "s12_akali": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
   },
-  "s13_morgana": {
-    "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/m3d_morgana.png"
+  "s12_taric": {
+    "portrait": "assets/portraits/dd_s6_taric.png",
+    "chibi": "assets/sprites/m3d_taric.png"
   },
-  "s13_powder": {
-    "portrait": "assets/portraits/tft_powder.png",
-    "chibi": "assets/sprites/m3d_powder.png"
+  "s12_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
+  "s12_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s12_shyvana": {
+    "portrait": "assets/portraits/dd_s1_shyvana.png",
+    "chibi": "assets/sprites/m3d_shyvana.png"
+  },
+  "s12_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s12_rumble": {
+    "portrait": "assets/portraits/dd_rumble.png",
+    "chibi": "assets/sprites/m3d_rumble.png"
+  },
+  "s12_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s12_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s12_ahri": {
+    "portrait": "assets/portraits/dd_s4_ahri.png",
+    "chibi": "assets/sprites/m3d_ahri.png"
+  },
+  "s12_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
+  },
+  "s12_seraphine": {
+    "portrait": "assets/portraits/dd_s6_seraphine.png",
+    "chibi": "assets/sprites/m3d_seraphine.png"
+  },
+  "s12_olaf": {
+    "portrait": "assets/portraits/dd_s7_olaf.png",
+    "chibi": "assets/sprites/m3d_olaf.png"
+  },
+  "s12_wukong": {
+    "portrait": "assets/portraits/dd_s4_wukong.png",
+    "chibi": "assets/sprites/m3d_wukong.png"
   },
   "s13_singed": {
     "portrait": "assets/portraits/dd_s6_singed.png",
     "chibi": "assets/sprites/m3d_singed.png"
   },
-  "s13_steb": {
-    "portrait": "assets/portraits/tft_steb.png",
-    "chibi": "assets/sprites/m3d_steb.png"
-  },
-  "s13_trundle": {
-    "portrait": "assets/portraits/dd_s6_trundle.png",
-    "chibi": "assets/sprites/m3d_trundle.png"
-  },
-  "s13_vex": {
-    "portrait": "assets/portraits/dd_s6_vex.png",
-    "chibi": "assets/sprites/m3d_vex.png"
-  },
-  "s13_violet": {
-    "portrait": "assets/portraits/tft_violet.png",
-    "chibi": "assets/sprites/m3d_violet.png"
-  },
-  "s13_zyra": {
-    "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/m3d_zyra.png"
-  },
-  "s13_akali": {
-    "portrait": "assets/portraits/dd_s1_akali.png",
-    "chibi": "assets/sprites/m3d_akali.png"
-  },
-  "s13_camille": {
-    "portrait": "assets/portraits/dd_s1_camille.png",
-    "chibi": "assets/sprites/m3d_camille.png"
-  },
-  "s13_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
-  },
-  "s13_nocturne": {
-    "portrait": "assets/portraits/dd_nocturne.png",
-    "chibi": "assets/sprites/m3d_nocturne.png"
-  },
-  "s13_rell": {
-    "portrait": "assets/portraits/dd_rell.png",
-    "chibi": "assets/sprites/m3d_rell.png"
-  },
   "s13_renataglasc": {
     "portrait": "assets/portraits/dd_renataglasc.png",
     "chibi": "assets/sprites/m3d_renataglasc.png"
-  },
-  "s13_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s13_tristana": {
-    "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/m3d_tristana.png"
-  },
-  "s13_urgot": {
-    "portrait": "assets/portraits/dd_s6_urgot.png",
-    "chibi": "assets/sprites/m3d_urgot.png"
-  },
-  "s13_vander": {
-    "portrait": "assets/portraits/tft_vander.png",
-    "chibi": "assets/sprites/m3d_vander.png"
-  },
-  "s13_vladimir": {
-    "portrait": "assets/portraits/dd_s7_vladimir.png",
-    "chibi": "assets/sprites/m3d_vladimir.png"
-  },
-  "s13_zeri": {
-    "portrait": "assets/portraits/dd_zeri.png",
-    "chibi": "assets/sprites/m3d_zeri.png"
-  },
-  "s13_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
-  },
-  "s13_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
-  },
-  "s13_cassiopeia": {
-    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
-    "chibi": "assets/sprites/m3d_cassiopeia.png"
-  },
-  "s13_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
-  },
-  "s13_gangplank": {
-    "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/m3d_gangplank.png"
-  },
-  "s13_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
-  },
-  "s13_loris": {
-    "portrait": "assets/portraits/tft_loris.png",
-    "chibi": "assets/sprites/m3d_loris.png"
-  },
-  "s13_nami": {
-    "portrait": "assets/portraits/dd_s4_nami.png",
-    "chibi": "assets/sprites/m3d_nami.png"
-  },
-  "s13_nunu": {
-    "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/m3d_nunu.png"
-  },
-  "s13_renni": {
-    "portrait": "assets/portraits/tft_renni.png",
-    "chibi": "assets/sprites/m3d_renni.png"
-  },
-  "s13_scar": {
-    "portrait": "assets/portraits/tft_scar.png",
-    "chibi": "assets/sprites/m3d_scar.png"
-  },
-  "s13_smeech": {
-    "portrait": "assets/portraits/tft_smeech.png",
-    "chibi": "assets/sprites/m3d_smeech.png"
-  },
-  "s13_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s13_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
-  },
-  "s13_ambessa": {
-    "portrait": "assets/portraits/dd_ambessa.png",
-    "chibi": "assets/sprites/m3d_ambessa.png"
-  },
-  "s13_corki": {
-    "portrait": "assets/portraits/dd_s7_corki.png",
-    "chibi": "assets/sprites/m3d_corki.png"
-  },
-  "s13_drmundo": {
-    "portrait": "assets/portraits/dd_s6_drmundo.png",
-    "chibi": "assets/sprites/m3d_drmundo.png"
-  },
-  "s13_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s13_elise": {
-    "portrait": "assets/portraits/dd_s1_elise.png",
-    "chibi": "assets/sprites/m3d_elise.png"
-  },
-  "s13_garen": {
-    "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/m3d_garen.png"
-  },
-  "s13_heimerdinger": {
-    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
-    "chibi": "assets/sprites/m3d_heimerdinger.png"
-  },
-  "s13_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
   },
   "s13_silco": {
     "portrait": "assets/portraits/tft_silco.png",
     "chibi": "assets/sprites/m3d_silco.png"
   },
-  "s13_twitch": {
-    "portrait": "assets/portraits/dd_s6_twitch.png",
-    "chibi": "assets/sprites/m3d_twitch.png"
+  "s13_camille": {
+    "portrait": "assets/portraits/dd_s1_camille.png",
+    "chibi": "assets/sprites/m3d_camille.png"
+  },
+  "s13_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
   },
   "s13_vi": {
     "portrait": "assets/portraits/dd_s1_vi.png",
     "chibi": "assets/sprites/m3d_vi.png"
   },
-  "s13_zoe": {
-    "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/m3d_zoe.png"
-  },
   "s13_caitlyn": {
     "portrait": "assets/portraits/dd_s6_caitlyn.png",
     "chibi": "assets/sprites/m3d_caitlyn.png"
   },
-  "s13_jayce": {
-    "portrait": "assets/portraits/dd_s1_jayce.png",
-    "chibi": "assets/sprites/m3d_jayce.png"
+  "s13_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
   },
-  "s13_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s13_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
+  "s13_amumu": {
+    "portrait": "assets/portraits/dd_s10_amumu.png",
+    "chibi": "assets/sprites/m3d_amumu.png"
   },
   "s13_malzahar": {
     "portrait": "assets/portraits/dd_s6_malzahar.png",
     "chibi": "assets/sprites/m3d_malzahar.png"
   },
-  "s13_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  "s13_drmundo": {
+    "portrait": "assets/portraits/dd_s6_drmundo.png",
+    "chibi": "assets/sprites/m3d_drmundo.png"
+  },
+  "s13_twitch": {
+    "portrait": "assets/portraits/dd_s6_twitch.png",
+    "chibi": "assets/sprites/m3d_twitch.png"
+  },
+  "s13_akali": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
+  },
+  "s13_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s13_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s13_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s13_draven": {
+    "portrait": "assets/portraits/dd_s1_draven.png",
+    "chibi": "assets/sprites/m3d_draven.png"
+  },
+  "s13_rell": {
+    "portrait": "assets/portraits/dd_rell.png",
+    "chibi": "assets/sprites/m3d_rell.png"
+  },
+  "s13_cassiopeia": {
+    "portrait": "assets/portraits/dd_s4_cassiopeia.png",
+    "chibi": "assets/sprites/m3d_cassiopeia.png"
+  },
+  "s13_vladimir": {
+    "portrait": "assets/portraits/dd_s7_vladimir.png",
+    "chibi": "assets/sprites/m3d_vladimir.png"
+  },
+  "s13_elise": {
+    "portrait": "assets/portraits/dd_s1_elise.png",
+    "chibi": "assets/sprites/m3d_elise.png"
+  },
+  "s13_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
+  },
+  "s13_heimerdinger": {
+    "portrait": "assets/portraits/dd_s6_heimerdinger.png",
+    "chibi": "assets/sprites/m3d_heimerdinger.png"
+  },
+  "s13_jayce": {
+    "portrait": "assets/portraits/dd_s1_jayce.png",
+    "chibi": "assets/sprites/m3d_jayce.png"
+  },
+  "s13_trundle": {
+    "portrait": "assets/portraits/dd_s6_trundle.png",
+    "chibi": "assets/sprites/m3d_trundle.png"
+  },
+  "s13_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
   },
   "s13_rumble": {
     "portrait": "assets/portraits/dd_rumble.png",
     "chibi": "assets/sprites/m3d_rumble.png"
   },
+  "s13_smeech": {
+    "portrait": "assets/portraits/tft_smeech.png",
+    "chibi": "assets/sprites/m3d_smeech.png"
+  },
   "s13_sevika": {
     "portrait": "assets/portraits/tft_sevika.png",
     "chibi": "assets/sprites/m3d_sevika.png"
+  },
+  "s13_renni": {
+    "portrait": "assets/portraits/tft_renni.png",
+    "chibi": "assets/sprites/m3d_renni.png"
+  },
+  "s13_loris": {
+    "portrait": "assets/portraits/tft_loris.png",
+    "chibi": "assets/sprites/m3d_loris.png"
+  },
+  "s13_steb": {
+    "portrait": "assets/portraits/tft_steb.png",
+    "chibi": "assets/sprites/m3d_steb.png"
+  },
+  "s13_maddie": {
+    "portrait": "assets/portraits/tft_maddie.png",
+    "chibi": "assets/sprites/m3d_maddie.png"
+  },
+  "s13_powder": {
+    "portrait": "assets/portraits/tft_powder.png",
+    "chibi": "assets/sprites/m3d_powder.png"
+  },
+  "s13_vander": {
+    "portrait": "assets/portraits/tft_vander.png",
+    "chibi": "assets/sprites/m3d_vander.png"
+  },
+  "s13_scar": {
+    "portrait": "assets/portraits/tft_scar.png",
+    "chibi": "assets/sprites/m3d_scar.png"
+  },
+  "s13_nunu": {
+    "portrait": "assets/portraits/dd_s4_nunu.png",
+    "chibi": "assets/sprites/m3d_nunu.png"
+  },
+  "s13_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s13_zeri": {
+    "portrait": "assets/portraits/dd_zeri.png",
+    "chibi": "assets/sprites/m3d_zeri.png"
+  },
+  "s13_violet": {
+    "portrait": "assets/portraits/tft_violet.png",
+    "chibi": "assets/sprites/m3d_violet.png"
+  },
+  "s13_nami": {
+    "portrait": "assets/portraits/dd_s4_nami.png",
+    "chibi": "assets/sprites/m3d_nami.png"
+  },
+  "s13_corki": {
+    "portrait": "assets/portraits/dd_s7_corki.png",
+    "chibi": "assets/sprites/m3d_corki.png"
+  },
+  "s13_garen": {
+    "portrait": "assets/portraits/dd_s4_garen.png",
+    "chibi": "assets/sprites/m3d_garen.png"
+  },
+  "s13_vex": {
+    "portrait": "assets/portraits/dd_s6_vex.png",
+    "chibi": "assets/sprites/m3d_vex.png"
+  },
+  "s13_nocturne": {
+    "portrait": "assets/portraits/dd_nocturne.png",
+    "chibi": "assets/sprites/m3d_nocturne.png"
+  },
+  "s13_darius": {
+    "portrait": "assets/portraits/dd_s1_darius.png",
+    "chibi": "assets/sprites/m3d_darius.png"
+  },
+  "s13_irelia": {
+    "portrait": "assets/portraits/dd_s4_irelia.png",
+    "chibi": "assets/sprites/m3d_irelia.png"
+  },
+  "s13_ambessa": {
+    "portrait": "assets/portraits/dd_ambessa.png",
+    "chibi": "assets/sprites/m3d_ambessa.png"
+  },
+  "s13_zyra": {
+    "portrait": "assets/portraits/dd_s6_zyra.png",
+    "chibi": "assets/sprites/m3d_zyra.png"
+  },
+  "s13_gangplank": {
+    "portrait": "assets/portraits/dd_s1_gangplank.png",
+    "chibi": "assets/sprites/m3d_gangplank.png"
+  },
+  "s13_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s13_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
+  "s13_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s13_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s13_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s13_morgana": {
+    "portrait": "assets/portraits/dd_s1_morgana.png",
+    "chibi": "assets/sprites/m3d_morgana.png"
+  },
+  "s13_tristana": {
+    "portrait": "assets/portraits/dd_s1_tristana.png",
+    "chibi": "assets/sprites/m3d_tristana.png"
+  },
+  "s13_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s13_urgot": {
+    "portrait": "assets/portraits/dd_s6_urgot.png",
+    "chibi": "assets/sprites/m3d_urgot.png"
+  },
+  "s13_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
   },
   "s13_mel": {
     "portrait": "assets/portraits/dd_mel.png",
@@ -3059,117 +3043,21 @@
     "portrait": "assets/portraits/dd_s6_viktor.png",
     "chibi": "assets/sprites/m3d_viktor.png"
   },
-  "s14_alistar": {
-    "portrait": "assets/portraits/dd_alistar.png",
-    "chibi": "assets/sprites/m3d_alistar.png"
+  "s13_warwick": {
+    "portrait": "assets/portraits/dd_s1_warwick.png",
+    "chibi": "assets/sprites/m3d_warwick.png"
   },
-  "s14_drmundo": {
-    "portrait": "assets/portraits/dd_s6_drmundo.png",
-    "chibi": "assets/sprites/m3d_drmundo.png"
-  },
-  "s14_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
-  },
-  "s14_kindred": {
-    "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/m3d_kindred.png"
-  },
-  "s14_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
-  },
-  "s14_morgana": {
-    "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/m3d_morgana.png"
-  },
-  "s14_nidalee": {
-    "portrait": "assets/portraits/dd_s1_nidalee.png",
-    "chibi": "assets/sprites/m3d_nidalee.png"
-  },
-  "s14_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s14_seraphine": {
-    "portrait": "assets/portraits/dd_s6_seraphine.png",
-    "chibi": "assets/sprites/m3d_seraphine.png"
-  },
-  "s14_shaco": {
-    "portrait": "assets/portraits/dd_s6_shaco.png",
-    "chibi": "assets/sprites/m3d_shaco.png"
-  },
-  "s14_sylas": {
-    "portrait": "assets/portraits/dd_s4_sylas.png",
-    "chibi": "assets/sprites/m3d_sylas.png"
-  },
-  "s14_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
-  },
-  "s14_zyra": {
-    "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/m3d_zyra.png"
+  "s14_brand": {
+    "portrait": "assets/portraits/dd_s1_brand.png",
+    "chibi": "assets/sprites/m3d_brand.png"
   },
   "s14_darius": {
     "portrait": "assets/portraits/dd_s1_darius.png",
     "chibi": "assets/sprites/m3d_darius.png"
   },
-  "s14_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s14_graves": {
-    "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/m3d_graves.png"
-  },
-  "s14_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
-  },
-  "s14_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s14_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
-  },
-  "s14_naafiri": {
-    "portrait": "assets/portraits/dd_naafiri.png",
-    "chibi": "assets/sprites/m3d_naafiri.png"
-  },
-  "s14_rhaast": {
-    "portrait": "assets/portraits/tft_rhaast.png",
-    "chibi": "assets/sprites/m3d_rhaast.png"
-  },
-  "s14_shyvana": {
-    "portrait": "assets/portraits/dd_s1_shyvana.png",
-    "chibi": "assets/sprites/m3d_shyvana.png"
-  },
-  "s14_skarner": {
-    "portrait": "assets/portraits/dd_s7_skarner.png",
-    "chibi": "assets/sprites/m3d_skarner.png"
-  },
-  "s14_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
-  },
-  "s14_vayne": {
-    "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/m3d_vayne.png"
-  },
-  "s14_veigar": {
-    "portrait": "assets/portraits/dd_s1_veigar.png",
-    "chibi": "assets/sprites/m3d_veigar.png"
-  },
-  "s14_braum": {
-    "portrait": "assets/portraits/dd_s1_braum.png",
-    "chibi": "assets/sprites/m3d_braum.png"
-  },
-  "s14_draven": {
-    "portrait": "assets/portraits/dd_s1_draven.png",
-    "chibi": "assets/sprites/m3d_draven.png"
+  "s14_drmundo": {
+    "portrait": "assets/portraits/dd_s6_drmundo.png",
+    "chibi": "assets/sprites/m3d_drmundo.png"
   },
   "s14_elise": {
     "portrait": "assets/portraits/dd_s1_elise.png",
@@ -3183,77 +3071,61 @@
     "portrait": "assets/portraits/dd_s6_galio.png",
     "chibi": "assets/sprites/m3d_galio.png"
   },
-  "s14_gragas": {
-    "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/m3d_gragas.png"
+  "s14_garen": {
+    "portrait": "assets/portraits/dd_s4_garen.png",
+    "chibi": "assets/sprites/m3d_garen.png"
   },
-  "s14_jarvan": {
-    "portrait": "assets/portraits/dd_jarvan.png",
-    "chibi": "assets/sprites/m3d_jarvan.png"
-  },
-  "s14_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s14_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
-  },
-  "s14_rengar": {
-    "portrait": "assets/portraits/dd_s1_rengar.png",
-    "chibi": "assets/sprites/m3d_rengar.png"
-  },
-  "s14_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
-  "s14_varus": {
-    "portrait": "assets/portraits/dd_s1_varus.png",
-    "chibi": "assets/sprites/m3d_varus.png"
-  },
-  "s14_yuumi": {
-    "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/m3d_yuumi.png"
-  },
-  "s14_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
-  },
-  "s14_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s14_brand": {
-    "portrait": "assets/portraits/dd_s1_brand.png",
-    "chibi": "assets/sprites/m3d_brand.png"
-  },
-  "s14_chogath": {
-    "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/m3d_chogath.png"
-  },
-  "s14_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
+  "s14_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
   },
   "s14_missfortune": {
     "portrait": "assets/portraits/dd_s1_miss_fortune.png",
     "chibi": "assets/sprites/m3d_missfortune.png"
   },
+  "s14_morgana": {
+    "portrait": "assets/portraits/dd_s1_morgana.png",
+    "chibi": "assets/sprites/m3d_morgana.png"
+  },
   "s14_neeko": {
     "portrait": "assets/portraits/dd_s7_neeko.png",
     "chibi": "assets/sprites/m3d_neeko.png"
   },
-  "s14_sejuani": {
-    "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/m3d_sejuani.png"
+  "s14_renekton": {
+    "portrait": "assets/portraits/dd_renekton.png",
+    "chibi": "assets/sprites/m3d_renekton.png"
+  },
+  "s14_rengar": {
+    "portrait": "assets/portraits/dd_s1_rengar.png",
+    "chibi": "assets/sprites/m3d_rengar.png"
+  },
+  "s14_samira": {
+    "portrait": "assets/portraits/dd_s6_samira.png",
+    "chibi": "assets/sprites/m3d_samira.png"
+  },
+  "s14_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
+  "s14_shaco": {
+    "portrait": "assets/portraits/dd_s6_shaco.png",
+    "chibi": "assets/sprites/m3d_shaco.png"
+  },
+  "s14_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s14_varus": {
+    "portrait": "assets/portraits/dd_s1_varus.png",
+    "chibi": "assets/sprites/m3d_varus.png"
+  },
+  "s14_veigar": {
+    "portrait": "assets/portraits/dd_s1_veigar.png",
+    "chibi": "assets/sprites/m3d_veigar.png"
   },
   "s14_vex": {
     "portrait": "assets/portraits/dd_s6_vex.png",
     "chibi": "assets/sprites/m3d_vex.png"
-  },
-  "s14_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
   },
   "s14_zed": {
     "portrait": "assets/portraits/dd_s1_zed.png",
@@ -3263,209 +3135,165 @@
     "portrait": "assets/portraits/dd_zeri.png",
     "chibi": "assets/sprites/m3d_zeri.png"
   },
-  "s14_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
+  "s14_zyra": {
+    "portrait": "assets/portraits/dd_s6_zyra.png",
+    "chibi": "assets/sprites/m3d_zyra.png"
   },
-  "s14_aurora": {
-    "portrait": "assets/portraits/dd_aurora.png",
-    "chibi": "assets/sprites/m3d_aurora.png"
+  "s14_braum": {
+    "portrait": "assets/portraits/dd_s1_braum.png",
+    "chibi": "assets/sprites/m3d_braum.png"
   },
-  "s14_garen": {
-    "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/m3d_garen.png"
+  "s14_nidalee": {
+    "portrait": "assets/portraits/dd_s1_nidalee.png",
+    "chibi": "assets/sprites/m3d_nidalee.png"
+  },
+  "s14_shyvana": {
+    "portrait": "assets/portraits/dd_s1_shyvana.png",
+    "chibi": "assets/sprites/m3d_shyvana.png"
+  },
+  "s14_kindred": {
+    "portrait": "assets/portraits/dd_s1_kindred.png",
+    "chibi": "assets/sprites/m3d_kindred.png"
+  },
+  "s14_yuumi": {
+    "portrait": "assets/portraits/dd_s4_yuumi.png",
+    "chibi": "assets/sprites/m3d_yuumi.png"
+  },
+  "s14_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s14_seraphine": {
+    "portrait": "assets/portraits/dd_s6_seraphine.png",
+    "chibi": "assets/sprites/m3d_seraphine.png"
+  },
+  "s14_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
+  },
+  "s14_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s14_naafiri": {
+    "portrait": "assets/portraits/dd_naafiri.png",
+    "chibi": "assets/sprites/m3d_naafiri.png"
+  },
+  "s14_gragas": {
+    "portrait": "assets/portraits/dd_s10_gragas.png",
+    "chibi": "assets/sprites/m3d_gragas.png"
+  },
+  "s14_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
+  "s14_skarner": {
+    "portrait": "assets/portraits/dd_s7_skarner.png",
+    "chibi": "assets/sprites/m3d_skarner.png"
+  },
+  "s14_jax": {
+    "portrait": "assets/portraits/dd_s4_jax.png",
+    "chibi": "assets/sprites/m3d_jax.png"
   },
   "s14_kobuko": {
     "portrait": "assets/portraits/tft_kobuko.png",
     "chibi": "assets/sprites/m3d_kobuko.png"
   },
-  "s14_renekton": {
-    "portrait": "assets/portraits/dd_renekton.png",
-    "chibi": "assets/sprites/m3d_renekton.png"
+  "s14_sejuani": {
+    "portrait": "assets/portraits/dd_s1_sejuani.png",
+    "chibi": "assets/sprites/m3d_sejuani.png"
   },
-  "s14_samira": {
-    "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/m3d_samira.png"
+  "s14_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s14_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s14_chogath": {
+    "portrait": "assets/portraits/dd_s1_chogath.png",
+    "chibi": "assets/sprites/m3d_chogath.png"
   },
   "s14_urgot": {
     "portrait": "assets/portraits/dd_s6_urgot.png",
     "chibi": "assets/sprites/m3d_urgot.png"
   },
+  "s14_sylas": {
+    "portrait": "assets/portraits/dd_s4_sylas.png",
+    "chibi": "assets/sprites/m3d_sylas.png"
+  },
+  "s14_aurora": {
+    "portrait": "assets/portraits/dd_aurora.png",
+    "chibi": "assets/sprites/m3d_aurora.png"
+  },
+  "s14_vayne": {
+    "portrait": "assets/portraits/dd_s1_vayne.png",
+    "chibi": "assets/sprites/m3d_vayne.png"
+  },
+  "s14_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s14_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s14_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s14_alistar": {
+    "portrait": "assets/portraits/dd_alistar.png",
+    "chibi": "assets/sprites/m3d_alistar.png"
+  },
   "s14_viego": {
     "portrait": "assets/portraits/dd_s10_viego.png",
     "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s14_jarvan": {
+    "portrait": "assets/portraits/dd_jarvan.png",
+    "chibi": "assets/sprites/m3d_jarvan.png"
+  },
+  "s14_graves": {
+    "portrait": "assets/portraits/dd_s1_graves.png",
+    "chibi": "assets/sprites/m3d_graves.png"
+  },
+  "s14_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
+  },
+  "s14_rhaast": {
+    "portrait": "assets/portraits/tft_rhaast.png",
+    "chibi": "assets/sprites/m3d_rhaast.png"
+  },
+  "s14_draven": {
+    "portrait": "assets/portraits/dd_s1_draven.png",
+    "chibi": "assets/sprites/m3d_draven.png"
   },
   "s14_zac": {
     "portrait": "assets/portraits/dd_s6_zac.png",
     "chibi": "assets/sprites/m3d_zac.png"
   },
+  "s14_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s14_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
+  },
+  "s14_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
   "s15_aatrox": {
     "portrait": "assets/portraits/dd_s1_aatrox.png",
     "chibi": "assets/sprites/m3d_aatrox.png"
   },
-  "s15_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
-  },
-  "s15_garen": {
-    "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/m3d_garen.png"
-  },
-  "s15_gnar": {
-    "portrait": "assets/portraits/dd_s1_gnar.png",
-    "chibi": "assets/sprites/m3d_gnar.png"
-  },
-  "s15_kalista": {
-    "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/m3d_kalista.png"
-  },
-  "s15_kayle": {
-    "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/m3d_kayle.png"
-  },
-  "s15_kennen": {
-    "portrait": "assets/portraits/dd_s1_kennen.png",
-    "chibi": "assets/sprites/m3d_kennen.png"
-  },
-  "s15_lucian": {
-    "portrait": "assets/portraits/dd_s1_lucian.png",
-    "chibi": "assets/sprites/m3d_lucian.png"
-  },
-  "s15_malphite": {
-    "portrait": "assets/portraits/dd_malphite.png",
-    "chibi": "assets/sprites/m3d_malphite.png"
-  },
-  "s15_naafiri": {
-    "portrait": "assets/portraits/dd_naafiri.png",
-    "chibi": "assets/sprites/m3d_naafiri.png"
-  },
-  "s15_rell": {
-    "portrait": "assets/portraits/dd_rell.png",
-    "chibi": "assets/sprites/m3d_rell.png"
-  },
-  "s15_sivir": {
-    "portrait": "assets/portraits/dd_sivir.png",
-    "chibi": "assets/sprites/m3d_sivir.png"
-  },
-  "s15_syndra": {
-    "portrait": "assets/portraits/dd_syndra.png",
-    "chibi": "assets/sprites/m3d_syndra.png"
-  },
-  "s15_zac": {
-    "portrait": "assets/portraits/dd_s6_zac.png",
-    "chibi": "assets/sprites/m3d_zac.png"
-  },
-  "s15_drmundo": {
-    "portrait": "assets/portraits/dd_s6_drmundo.png",
-    "chibi": "assets/sprites/m3d_drmundo.png"
-  },
-  "s15_gangplank": {
-    "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/m3d_gangplank.png"
-  },
-  "s15_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
-  },
-  "s15_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s15_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s15_katarina": {
-    "portrait": "assets/portraits/dd_s1_katarina.png",
-    "chibi": "assets/sprites/m3d_katarina.png"
-  },
-  "s15_kobuko": {
-    "portrait": "assets/portraits/tft_kobuko.png",
-    "chibi": "assets/sprites/m3d_kobuko.png"
-  },
-  "s15_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
-  },
-  "s15_rakan": {
-    "portrait": "assets/portraits/dd_rakan.png",
-    "chibi": "assets/sprites/m3d_rakan.png"
-  },
-  "s15_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s15_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
-  },
-  "s15_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
-  },
-  "s15_xinzhao": {
-    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
-    "chibi": "assets/sprites/m3d_xinzhao.png"
-  },
   "s15_ahri": {
     "portrait": "assets/portraits/dd_s4_ahri.png",
     "chibi": "assets/sprites/m3d_ahri.png"
-  },
-  "s15_caitlyn": {
-    "portrait": "assets/portraits/dd_s6_caitlyn.png",
-    "chibi": "assets/sprites/m3d_caitlyn.png"
-  },
-  "s15_darius": {
-    "portrait": "assets/portraits/dd_s1_darius.png",
-    "chibi": "assets/sprites/m3d_darius.png"
-  },
-  "s15_jayce": {
-    "portrait": "assets/portraits/dd_s1_jayce.png",
-    "chibi": "assets/sprites/m3d_jayce.png"
-  },
-  "s15_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
-  },
-  "s15_malzahar": {
-    "portrait": "assets/portraits/dd_s6_malzahar.png",
-    "chibi": "assets/sprites/m3d_malzahar.png"
-  },
-  "s15_neeko": {
-    "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/m3d_neeko.png"
-  },
-  "s15_rammus": {
-    "portrait": "assets/portraits/dd_rammus.png",
-    "chibi": "assets/sprites/m3d_rammus.png"
-  },
-  "s15_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
-  "s15_smolder": {
-    "portrait": "assets/portraits/dd_smolder.png",
-    "chibi": "assets/sprites/m3d_smolder.png"
-  },
-  "s15_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s15_udyr": {
-    "portrait": "assets/portraits/dd_udyr.png",
-    "chibi": "assets/sprites/m3d_udyr.png"
-  },
-  "s15_viego": {
-    "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/m3d_viego.png"
-  },
-  "s15_yasuo": {
-    "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/m3d_yasuo.png"
-  },
-  "s15_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
   },
   "s15_akali": {
     "portrait": "assets/portraits/dd_s1_akali.png",
@@ -3475,25 +3303,117 @@
     "portrait": "assets/portraits/dd_s1_ashe.png",
     "chibi": "assets/sprites/m3d_ashe.png"
   },
+  "s15_braum": {
+    "portrait": "assets/portraits/dd_s1_braum.png",
+    "chibi": "assets/sprites/m3d_braum.png"
+  },
+  "s15_caitlyn": {
+    "portrait": "assets/portraits/dd_s6_caitlyn.png",
+    "chibi": "assets/sprites/m3d_caitlyn.png"
+  },
+  "s15_darius": {
+    "portrait": "assets/portraits/dd_s1_darius.png",
+    "chibi": "assets/sprites/m3d_darius.png"
+  },
+  "s15_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s15_garen": {
+    "portrait": "assets/portraits/dd_s4_garen.png",
+    "chibi": "assets/sprites/m3d_garen.png"
+  },
+  "s15_gwen": {
+    "portrait": "assets/portraits/dd_gwen.png",
+    "chibi": "assets/sprites/m3d_gwen.png"
+  },
+  "s15_janna": {
+    "portrait": "assets/portraits/dd_s4_janna.png",
+    "chibi": "assets/sprites/m3d_janna.png"
+  },
+  "s15_jarvan": {
+    "portrait": "assets/portraits/dd_jarvan.png",
+    "chibi": "assets/sprites/m3d_jarvan.png"
+  },
+  "s15_jayce": {
+    "portrait": "assets/portraits/dd_s1_jayce.png",
+    "chibi": "assets/sprites/m3d_jayce.png"
+  },
+  "s15_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
   "s15_jinx": {
     "portrait": "assets/portraits/dd_s4_jinx.png",
     "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s15_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
   },
   "s15_ksante": {
     "portrait": "assets/portraits/dd_s10_ksante.png",
     "chibi": "assets/sprites/m3d_ksante.png"
   },
+  "s15_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
+  },
+  "s15_kalista": {
+    "portrait": "assets/portraits/dd_s4_kalista.png",
+    "chibi": "assets/sprites/m3d_kalista.png"
+  },
+  "s15_katarina": {
+    "portrait": "assets/portraits/dd_s1_katarina.png",
+    "chibi": "assets/sprites/m3d_katarina.png"
+  },
+  "s15_kayle": {
+    "portrait": "assets/portraits/dd_s1_kayle.png",
+    "chibi": "assets/sprites/m3d_kayle.png"
+  },
+  "s15_kennen": {
+    "portrait": "assets/portraits/dd_s1_kennen.png",
+    "chibi": "assets/sprites/m3d_kennen.png"
+  },
+  "s15_kobuko": {
+    "portrait": "assets/portraits/tft_kobuko.png",
+    "chibi": "assets/sprites/m3d_kobuko.png"
+  },
+  "s15_leesin": {
+    "portrait": "assets/portraits/dd_s4_lee_sin.png",
+    "chibi": "assets/sprites/m3d_leesin.png"
+  },
   "s15_leona": {
     "portrait": "assets/portraits/dd_s1_leona.png",
     "chibi": "assets/sprites/m3d_leona.png"
   },
+  "s15_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s15_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s15_malphite": {
+    "portrait": "assets/portraits/dd_malphite.png",
+    "chibi": "assets/sprites/m3d_malphite.png"
+  },
+  "s15_malzahar": {
+    "portrait": "assets/portraits/dd_s6_malzahar.png",
+    "chibi": "assets/sprites/m3d_malzahar.png"
+  },
+  "s15_naafiri": {
+    "portrait": "assets/portraits/dd_naafiri.png",
+    "chibi": "assets/sprites/m3d_naafiri.png"
+  },
   "s15_poppy": {
     "portrait": "assets/portraits/dd_s1_poppy.png",
     "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s15_rakan": {
+    "portrait": "assets/portraits/dd_rakan.png",
+    "chibi": "assets/sprites/m3d_rakan.png"
+  },
+  "s15_rell": {
+    "portrait": "assets/portraits/dd_rell.png",
+    "chibi": "assets/sprites/m3d_rell.png"
   },
   "s15_ryze": {
     "portrait": "assets/portraits/dd_s7_ryze.png",
@@ -3503,161 +3423,249 @@
     "portrait": "assets/portraits/dd_s6_samira.png",
     "chibi": "assets/sprites/m3d_samira.png"
   },
-  "s15_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s15_volibear": {
-    "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/sprites/m3d_volibear.png"
-  },
-  "s15_yuumi": {
-    "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/m3d_yuumi.png"
-  },
-  "s15_jarvan": {
-    "portrait": "assets/portraits/dd_jarvan.png",
-    "chibi": "assets/sprites/m3d_jarvan.png"
-  },
-  "s15_braum": {
-    "portrait": "assets/portraits/dd_s1_braum.png",
-    "chibi": "assets/sprites/m3d_braum.png"
-  },
-  "s15_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
-  },
-  "s15_leesin": {
-    "portrait": "assets/portraits/dd_s4_lee_sin.png",
-    "chibi": "assets/sprites/m3d_leesin.png"
-  },
   "s15_seraphine": {
     "portrait": "assets/portraits/dd_s6_seraphine.png",
     "chibi": "assets/sprites/m3d_seraphine.png"
   },
-  "s15_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
+  "s15_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s15_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s15_syndra": {
+    "portrait": "assets/portraits/dd_syndra.png",
+    "chibi": "assets/sprites/m3d_syndra.png"
+  },
+  "s15_udyr": {
+    "portrait": "assets/portraits/dd_udyr.png",
+    "chibi": "assets/sprites/m3d_udyr.png"
   },
   "s15_varus": {
     "portrait": "assets/portraits/dd_s1_varus.png",
     "chibi": "assets/sprites/m3d_varus.png"
   },
+  "s15_viego": {
+    "portrait": "assets/portraits/dd_s10_viego.png",
+    "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s15_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
+  },
+  "s15_xinzhao": {
+    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
+    "chibi": "assets/sprites/m3d_xinzhao.png"
+  },
+  "s15_yasuo": {
+    "portrait": "assets/portraits/dd_s4_yasuo.png",
+    "chibi": "assets/sprites/m3d_yasuo.png"
+  },
   "s15_yone": {
     "portrait": "assets/portraits/dd_s4_yone.png",
     "chibi": "assets/sprites/m3d_yone.png"
+  },
+  "s15_yuumi": {
+    "portrait": "assets/portraits/dd_s4_yuumi.png",
+    "chibi": "assets/sprites/m3d_yuumi.png"
+  },
+  "s15_zac": {
+    "portrait": "assets/portraits/dd_s6_zac.png",
+    "chibi": "assets/sprites/m3d_zac.png"
+  },
+  "s15_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s15_volibear": {
+    "portrait": "assets/portraits/dd_s1_volibear.png",
+    "chibi": "assets/sprites/m3d_volibear.png"
+  },
+  "s15_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
+  "s15_smolder": {
+    "portrait": "assets/portraits/dd_smolder.png",
+    "chibi": "assets/sprites/m3d_smolder.png"
+  },
+  "s15_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
+  "s15_lucian": {
+    "portrait": "assets/portraits/dd_s1_lucian.png",
+    "chibi": "assets/sprites/m3d_lucian.png"
+  },
+  "s15_gangplank": {
+    "portrait": "assets/portraits/dd_s1_gangplank.png",
+    "chibi": "assets/sprites/m3d_gangplank.png"
+  },
+  "s15_drmundo": {
+    "portrait": "assets/portraits/dd_s6_drmundo.png",
+    "chibi": "assets/sprites/m3d_drmundo.png"
+  },
+  "s15_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
+  },
+  "s15_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
+  },
+  "s15_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s15_sivir": {
+    "portrait": "assets/portraits/dd_sivir.png",
+    "chibi": "assets/sprites/m3d_sivir.png"
+  },
+  "s15_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s15_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s15_rammus": {
+    "portrait": "assets/portraits/dd_rammus.png",
+    "chibi": "assets/sprites/m3d_rammus.png"
   },
   "s15_zyra": {
     "portrait": "assets/portraits/dd_s6_zyra.png",
     "chibi": "assets/sprites/m3d_zyra.png"
   },
-  "s16_anivia": {
-    "portrait": "assets/portraits/dd_s1_anivia.png",
-    "chibi": "assets/sprites/m3d_anivia.png"
-  },
-  "s16_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
-  },
-  "s16_briar": {
-    "portrait": "assets/portraits/dd_briar.png",
-    "chibi": "assets/sprites/m3d_briar.png"
-  },
-  "s16_caitlyn": {
-    "portrait": "assets/portraits/dd_s6_caitlyn.png",
-    "chibi": "assets/sprites/m3d_caitlyn.png"
-  },
-  "s16_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
-  },
-  "s16_jarvan": {
-    "portrait": "assets/portraits/dd_jarvan.png",
-    "chibi": "assets/sprites/m3d_jarvan.png"
-  },
-  "s16_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s16_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
-  },
-  "s16_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s16_qiyana": {
-    "portrait": "assets/portraits/dd_s7_qiyana.png",
-    "chibi": "assets/sprites/m3d_qiyana.png"
-  },
-  "s16_rumble": {
-    "portrait": "assets/portraits/dd_rumble.png",
-    "chibi": "assets/sprites/m3d_rumble.png"
-  },
-  "s16_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s16_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
-  },
-  "s16_viego": {
-    "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/m3d_viego.png"
-  },
-  "s16_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s16_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
-  },
-  "s16_chogath": {
-    "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/m3d_chogath.png"
-  },
-  "s16_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s16_neeko": {
+  "s15_neeko": {
     "portrait": "assets/portraits/dd_s7_neeko.png",
     "chibi": "assets/sprites/m3d_neeko.png"
-  },
-  "s16_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s16_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
-  },
-  "s16_sion": {
-    "portrait": "assets/portraits/dd_s6_sion.png",
-    "chibi": "assets/sprites/m3d_sion.png"
-  },
-  "s16_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
   },
   "s16_tristana": {
     "portrait": "assets/portraits/dd_s1_tristana.png",
     "chibi": "assets/sprites/m3d_tristana.png"
   },
+  "s16_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s16_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
+  },
+  "s16_rumble": {
+    "portrait": "assets/portraits/dd_rumble.png",
+    "chibi": "assets/sprites/m3d_rumble.png"
+  },
+  "s16_nautilus": {
+    "portrait": "assets/portraits/dd_nautilus.png",
+    "chibi": "assets/sprites/m3d_nautilus.png"
+  },
   "s16_twistedfate": {
     "portrait": "assets/portraits/dd_s1_twisted_fate.png",
     "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s16_gangplank": {
+    "portrait": "assets/portraits/dd_s1_gangplank.png",
+    "chibi": "assets/sprites/m3d_gangplank.png"
+  },
+  "s16_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s16_missfortune": {
+    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
+    "chibi": "assets/sprites/m3d_missfortune.png"
+  },
+  "s16_sion": {
+    "portrait": "assets/portraits/dd_s6_sion.png",
+    "chibi": "assets/sprites/m3d_sion.png"
+  },
+  "s16_briar": {
+    "portrait": "assets/portraits/dd_briar.png",
+    "chibi": "assets/sprites/m3d_briar.png"
+  },
+  "s16_draven": {
+    "portrait": "assets/portraits/dd_s1_draven.png",
+    "chibi": "assets/sprites/m3d_draven.png"
+  },
+  "s16_ambessa": {
+    "portrait": "assets/portraits/dd_ambessa.png",
+    "chibi": "assets/sprites/m3d_ambessa.png"
+  },
+  "s16_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
+  },
+  "s16_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s16_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
+  "s16_taric": {
+    "portrait": "assets/portraits/dd_s6_taric.png",
+    "chibi": "assets/sprites/m3d_taric.png"
+  },
+  "s16_jarvan": {
+    "portrait": "assets/portraits/dd_jarvan.png",
+    "chibi": "assets/sprites/m3d_jarvan.png"
+  },
+  "s16_sona": {
+    "portrait": "assets/portraits/dd_s7_sona.png",
+    "chibi": "assets/sprites/m3d_sona.png"
+  },
+  "s16_garen": {
+    "portrait": "assets/portraits/dd_s4_garen.png",
+    "chibi": "assets/sprites/m3d_garen.png"
+  },
+  "s16_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s16_anivia": {
+    "portrait": "assets/portraits/dd_s1_anivia.png",
+    "chibi": "assets/sprites/m3d_anivia.png"
+  },
+  "s16_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
+  },
+  "s16_braum": {
+    "portrait": "assets/portraits/dd_s1_braum.png",
+    "chibi": "assets/sprites/m3d_braum.png"
+  },
+  "s16_lissandra": {
+    "portrait": "assets/portraits/dd_s1_lissandra.png",
+    "chibi": "assets/sprites/m3d_lissandra.png"
+  },
+  "s16_milio": {
+    "portrait": "assets/portraits/dd_milio.png",
+    "chibi": "assets/sprites/m3d_milio.png"
+  },
+  "s16_neeko": {
+    "portrait": "assets/portraits/dd_s7_neeko.png",
+    "chibi": "assets/sprites/m3d_neeko.png"
+  },
+  "s16_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s16_caitlyn": {
+    "portrait": "assets/portraits/dd_s6_caitlyn.png",
+    "chibi": "assets/sprites/m3d_caitlyn.png"
   },
   "s16_vi": {
     "portrait": "assets/portraits/dd_s1_vi.png",
     "chibi": "assets/sprites/m3d_vi.png"
   },
-  "s16_xinzhao": {
-    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
-    "chibi": "assets/sprites/m3d_xinzhao.png"
+  "s16_seraphine": {
+    "portrait": "assets/portraits/dd_s6_seraphine.png",
+    "chibi": "assets/sprites/m3d_seraphine.png"
   },
   "s16_yasuo": {
     "portrait": "assets/portraits/dd_s4_yasuo.png",
@@ -3667,161 +3675,41 @@
     "portrait": "assets/portraits/dd_s4_ahri.png",
     "chibi": "assets/sprites/m3d_ahri.png"
   },
-  "s16_darius": {
-    "portrait": "assets/portraits/dd_s1_darius.png",
-    "chibi": "assets/sprites/m3d_darius.png"
+  "s16_wukong": {
+    "portrait": "assets/portraits/dd_s4_wukong.png",
+    "chibi": "assets/sprites/m3d_wukong.png"
   },
-  "s16_drmundo": {
-    "portrait": "assets/portraits/dd_s6_drmundo.png",
-    "chibi": "assets/sprites/m3d_drmundo.png"
-  },
-  "s16_draven": {
-    "portrait": "assets/portraits/dd_s1_draven.png",
-    "chibi": "assets/sprites/m3d_draven.png"
-  },
-  "s16_gangplank": {
-    "portrait": "assets/portraits/dd_s1_gangplank.png",
-    "chibi": "assets/sprites/m3d_gangplank.png"
-  },
-  "s16_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
-  },
-  "s16_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s16_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
-  },
-  "s16_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
+  "s16_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
   },
   "s16_malzahar": {
     "portrait": "assets/portraits/dd_s6_malzahar.png",
     "chibi": "assets/sprites/m3d_malzahar.png"
   },
-  "s16_milio": {
-    "portrait": "assets/portraits/dd_milio.png",
-    "chibi": "assets/sprites/m3d_milio.png"
+  "s16_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
   },
-  "s16_nautilus": {
-    "portrait": "assets/portraits/dd_nautilus.png",
-    "chibi": "assets/sprites/m3d_nautilus.png"
+  "s16_chogath": {
+    "portrait": "assets/portraits/dd_s1_chogath.png",
+    "chibi": "assets/sprites/m3d_chogath.png"
   },
-  "s16_sejuani": {
-    "portrait": "assets/portraits/dd_s1_sejuani.png",
-    "chibi": "assets/sprites/m3d_sejuani.png"
+  "s16_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
   },
-  "s16_vayne": {
-    "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/m3d_vayne.png"
+  "s16_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
   },
-  "s16_ambessa": {
-    "portrait": "assets/portraits/dd_ambessa.png",
-    "chibi": "assets/sprites/m3d_ambessa.png"
+  "s16_ornn": {
+    "portrait": "assets/portraits/dd_s7_ornn.png",
+    "chibi": "assets/sprites/m3d_ornn.png"
   },
-  "s16_belveth": {
-    "portrait": "assets/portraits/dd_belveth.png",
-    "chibi": "assets/sprites/m3d_belveth.png"
-  },
-  "s16_braum": {
-    "portrait": "assets/portraits/dd_s1_braum.png",
-    "chibi": "assets/sprites/m3d_braum.png"
-  },
-  "s16_fizz": {
-    "portrait": "assets/portraits/dd_fizz.png",
-    "chibi": "assets/sprites/m3d_fizz.png"
-  },
-  "s16_garen": {
-    "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/m3d_garen.png"
-  },
-  "s16_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s16_kalista": {
-    "portrait": "assets/portraits/dd_s4_kalista.png",
-    "chibi": "assets/sprites/m3d_kalista.png"
-  },
-  "s16_lissandra": {
-    "portrait": "assets/portraits/dd_s1_lissandra.png",
-    "chibi": "assets/sprites/m3d_lissandra.png"
-  },
-  "s16_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
-  },
-  "s16_missfortune": {
-    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/m3d_missfortune.png"
-  },
-  "s16_nasus": {
-    "portrait": "assets/portraits/dd_nasus.png",
-    "chibi": "assets/sprites/m3d_nasus.png"
-  },
-  "s16_renekton": {
-    "portrait": "assets/portraits/dd_renekton.png",
-    "chibi": "assets/sprites/m3d_renekton.png"
-  },
-  "s16_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s16_taric": {
-    "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/m3d_taric.png"
-  },
-  "s16_orianna": {
-    "portrait": "assets/portraits/dd_s6_orianna.png",
-    "chibi": "assets/sprites/m3d_orianna.png"
-  },
-  "s16_graves": {
-    "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/m3d_graves.png"
-  },
-  "s16_bard": {
-    "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/m3d_bard.png"
-  },
-  "s16_kobuko": {
-    "portrait": "assets/portraits/tft_kobuko.png",
-    "chibi": "assets/sprites/m3d_kobuko.png"
-  },
-  "s16_yorick": {
-    "portrait": "assets/portraits/dd_s10_yorick.png",
-    "chibi": "assets/sprites/m3d_yorick.png"
-  },
-  "s16_warwick": {
-    "portrait": "assets/portraits/dd_s1_warwick.png",
-    "chibi": "assets/sprites/m3d_warwick.png"
-  },
-  "s16_skarner": {
-    "portrait": "assets/portraits/dd_s7_skarner.png",
-    "chibi": "assets/sprites/m3d_skarner.png"
-  },
-  "s16_singed": {
-    "portrait": "assets/portraits/dd_s6_singed.png",
-    "chibi": "assets/sprites/m3d_singed.png"
-  },
-  "s16_nidalee": {
-    "portrait": "assets/portraits/dd_s1_nidalee.png",
-    "chibi": "assets/sprites/m3d_nidalee.png"
-  },
-  "s16_diana": {
-    "portrait": "assets/portraits/dd_s4_diana.png",
-    "chibi": "assets/sprites/m3d_diana.png"
-  },
-  "s16_yone": {
-    "portrait": "assets/portraits/dd_s4_yone.png",
-    "chibi": "assets/sprites/m3d_yone.png"
-  },
-  "s16_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
+  "s16_kindred": {
+    "portrait": "assets/portraits/dd_s1_kindred.png",
+    "chibi": "assets/sprites/m3d_kindred.png"
   },
   "s16_azir": {
     "portrait": "assets/portraits/dd_s4_azir.png",
@@ -3831,29 +3719,413 @@
     "portrait": "assets/portraits/dd_s4_zilean.png",
     "chibi": "assets/sprites/m3d_zilean.png"
   },
-  "s16_volibear": {
-    "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/sprites/m3d_volibear.png"
+  "s16_fiddlesticks": {
+    "portrait": "assets/portraits/dd_fiddlesticks.png",
+    "chibi": "assets/sprites/m3d_fiddlesticks.png"
+  },
+  "s16_shyvana": {
+    "portrait": "assets/portraits/dd_s1_shyvana.png",
+    "chibi": "assets/sprites/m3d_shyvana.png"
+  },
+  "s16_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
+  "s16_tahmkench": {
+    "portrait": "assets/portraits/dd_s4_tahm_kench.png",
+    "chibi": "assets/sprites/m3d_tahmkench.png"
+  },
+  "s16_sejuani": {
+    "portrait": "assets/portraits/dd_s1_sejuani.png",
+    "chibi": "assets/sprites/m3d_sejuani.png"
+  },
+  "s16_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s16_brock": {
+    "portrait": "assets/portraits/dd_brock.png",
+    "chibi": "assets/sprites/m3d_brock.png"
+  },
+  "s16_thex": {
+    "portrait": "assets/portraits/dd_thex.png",
+    "chibi": "assets/sprites/m3d_thex.png"
+  },
+  "s16_belveth": {
+    "portrait": "assets/portraits/dd_belveth.png",
+    "chibi": "assets/sprites/m3d_belveth.png"
+  },
+  "s16_singed": {
+    "portrait": "assets/portraits/dd_s6_singed.png",
+    "chibi": "assets/sprites/m3d_singed.png"
   },
   "s16_aurelionsol": {
     "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
     "chibi": "assets/sprites/m3d_aurelionsol.png"
   },
-  "s17_aatrox": {
+  "s16_veigar": {
+    "portrait": "assets/portraits/dd_s1_veigar.png",
+    "chibi": "assets/sprites/m3d_veigar.png"
+  },
+  "s16_baronnashor": {
+    "portrait": "assets/portraits/tft_baronnashor.png",
+    "chibi": "assets/sprites/m3d_baronnashor.png"
+  },
+  "s16_darius": {
+    "portrait": "assets/portraits/dd_s1_darius.png",
+    "chibi": "assets/sprites/m3d_darius.png"
+  },
+  "s16_yone": {
+    "portrait": "assets/portraits/dd_s4_yone.png",
+    "chibi": "assets/sprites/m3d_yone.png"
+  },
+  "s16_warwick": {
+    "portrait": "assets/portraits/dd_s1_warwick.png",
+    "chibi": "assets/sprites/m3d_warwick.png"
+  },
+  "s16_fizz": {
+    "portrait": "assets/portraits/dd_fizz.png",
+    "chibi": "assets/sprites/m3d_fizz.png"
+  },
+  "s16_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s16_kennen": {
+    "portrait": "assets/portraits/dd_s1_kennen.png",
+    "chibi": "assets/sprites/m3d_kennen.png"
+  },
+  "s16_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s16_aatrox": {
     "portrait": "assets/portraits/dd_s1_aatrox.png",
     "chibi": "assets/sprites/m3d_aatrox.png"
+  },
+  "s16_volibear": {
+    "portrait": "assets/portraits/dd_s1_volibear.png",
+    "chibi": "assets/sprites/m3d_volibear.png"
+  },
+  "s16_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s16_sylas": {
+    "portrait": "assets/portraits/dd_s4_sylas.png",
+    "chibi": "assets/sprites/m3d_sylas.png"
+  },
+  "s16_ryze": {
+    "portrait": "assets/portraits/dd_s7_ryze.png",
+    "chibi": "assets/sprites/m3d_ryze.png"
+  },
+  "s16_nidalee": {
+    "portrait": "assets/portraits/dd_s1_nidalee.png",
+    "chibi": "assets/sprites/m3d_nidalee.png"
+  },
+  "s16_tryndamere": {
+    "portrait": "assets/portraits/dd_tryndamere.png",
+    "chibi": "assets/sprites/m3d_tryndamere.png"
+  },
+  "s16_riftherald": {
+    "portrait": "assets/portraits/dd_riftherald.png",
+    "chibi": "assets/sprites/m3d_riftherald.png"
+  },
+  "s16_mel": {
+    "portrait": "assets/portraits/dd_mel.png",
+    "chibi": "assets/sprites/m3d_mel.png"
+  },
+  "s16_graves": {
+    "portrait": "assets/portraits/dd_s1_graves.png",
+    "chibi": "assets/sprites/m3d_graves.png"
+  },
+  "s16_skarner": {
+    "portrait": "assets/portraits/dd_s7_skarner.png",
+    "chibi": "assets/sprites/m3d_skarner.png"
+  },
+  "s16_diana": {
+    "portrait": "assets/portraits/dd_s4_diana.png",
+    "chibi": "assets/sprites/m3d_diana.png"
+  },
+  "s16_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
+  },
+  "s16_renekton": {
+    "portrait": "assets/portraits/dd_renekton.png",
+    "chibi": "assets/sprites/m3d_renekton.png"
+  },
+  "s16_nasus": {
+    "portrait": "assets/portraits/dd_nasus.png",
+    "chibi": "assets/sprites/m3d_nasus.png"
+  },
+  "s16_xerath": {
+    "portrait": "assets/portraits/dd_xerath.png",
+    "chibi": "assets/sprites/m3d_xerath.png"
+  },
+  "s16_thresh": {
+    "portrait": "assets/portraits/dd_s4_thresh.png",
+    "chibi": "assets/sprites/m3d_thresh.png"
+  },
+  "s16_gwen": {
+    "portrait": "assets/portraits/dd_gwen.png",
+    "chibi": "assets/sprites/m3d_gwen.png"
+  },
+  "s16_kalista": {
+    "portrait": "assets/portraits/dd_s4_kalista.png",
+    "chibi": "assets/sprites/m3d_kalista.png"
+  },
+  "s16_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
+  },
+  "s16_viego": {
+    "portrait": "assets/portraits/dd_s10_viego.png",
+    "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s16_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
+  },
+  "s16_bard": {
+    "portrait": "assets/portraits/dd_s7_bard.png",
+    "chibi": "assets/sprites/m3d_bard.png"
+  },
+  "s16_vayne": {
+    "portrait": "assets/portraits/dd_s1_vayne.png",
+    "chibi": "assets/sprites/m3d_vayne.png"
+  },
+  "s16_yunara": {
+    "portrait": "assets/portraits/dd_yunara.png",
+    "chibi": "assets/sprites/m3d_yunara.png"
+  },
+  "s16_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s16_xinzhao": {
+    "portrait": "assets/portraits/dd_s4_xin_zhao.png",
+    "chibi": "assets/sprites/m3d_xinzhao.png"
+  },
+  "s16_yorick": {
+    "portrait": "assets/portraits/dd_s10_yorick.png",
+    "chibi": "assets/sprites/m3d_yorick.png"
+  },
+  "s16_orianna": {
+    "portrait": "assets/portraits/dd_s6_orianna.png",
+    "chibi": "assets/sprites/m3d_orianna.png"
+  },
+  "s16_qiyana": {
+    "portrait": "assets/portraits/dd_s7_qiyana.png",
+    "chibi": "assets/sprites/m3d_qiyana.png"
+  },
+  "s16_loris": {
+    "portrait": "assets/portraits/tft_loris.png",
+    "chibi": "assets/sprites/m3d_loris.png"
+  },
+  "s16_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  },
+  "s16_drmundo": {
+    "portrait": "assets/portraits/dd_s6_drmundo.png",
+    "chibi": "assets/sprites/m3d_drmundo.png"
+  },
+  "s16_zaahen": {
+    "portrait": "assets/portraits/dd_zaahen.png",
+    "chibi": "assets/sprites/m3d_zaahen.png"
+  },
+  "s16_luciansenna": {
+    "portrait": "assets/portraits/dd_s1_lucian.png",
+    "chibi": "assets/sprites/m3d_lucian.png"
+  },
+  "s16_kobukoyuumi": {
+    "portrait": "assets/portraits/tft_kobuko.png",
+    "chibi": "assets/sprites/m3d_kobuko.png"
   },
   "s17_briar": {
     "portrait": "assets/portraits/dd_briar.png",
     "chibi": "assets/sprites/m3d_briar.png"
   },
+  "s17_belveth": {
+    "portrait": "assets/portraits/dd_belveth.png",
+    "chibi": "assets/sprites/m3d_belveth.png"
+  },
+  "s17_missfortune": {
+    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
+    "chibi": "assets/sprites/m3d_missfortune.png"
+  },
+  "s17_akali": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
+  },
+  "s17_bard": {
+    "portrait": "assets/portraits/dd_s7_bard.png",
+    "chibi": "assets/sprites/m3d_bard.png"
+  },
+  "s17_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s17_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s17_aurora": {
+    "portrait": "assets/portraits/dd_aurora.png",
+    "chibi": "assets/sprites/m3d_aurora.png"
+  },
+  "s17_fiora": {
+    "portrait": "assets/portraits/dd_s1_fiora.png",
+    "chibi": "assets/sprites/m3d_fiora.png"
+  },
+  "s17_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
+  },
+  "s17_fizz": {
+    "portrait": "assets/portraits/dd_fizz.png",
+    "chibi": "assets/sprites/m3d_fizz.png"
+  },
+  "s17_rammus": {
+    "portrait": "assets/portraits/dd_rammus.png",
+    "chibi": "assets/sprites/m3d_rammus.png"
+  },
+  "s17_poppy": {
+    "portrait": "assets/portraits/dd_s1_poppy.png",
+    "chibi": "assets/sprites/m3d_poppy.png"
+  },
+  "s17_corki": {
+    "portrait": "assets/portraits/dd_s7_corki.png",
+    "chibi": "assets/sprites/m3d_corki.png"
+  },
+  "s17_veigar": {
+    "portrait": "assets/portraits/dd_s1_veigar.png",
+    "chibi": "assets/sprites/m3d_veigar.png"
+  },
+  "s17_aatrox": {
+    "portrait": "assets/portraits/dd_s1_aatrox.png",
+    "chibi": "assets/sprites/m3d_aatrox.png"
+  },
   "s17_caitlyn": {
     "portrait": "assets/portraits/dd_s6_caitlyn.png",
     "chibi": "assets/sprites/m3d_caitlyn.png"
   },
-  "s17_chogath": {
-    "portrait": "assets/portraits/dd_s1_chogath.png",
-    "chibi": "assets/sprites/m3d_chogath.png"
+  "s17_maokai": {
+    "portrait": "assets/portraits/dd_s4_maokai.png",
+    "chibi": "assets/sprites/m3d_maokai.png"
+  },
+  "s17_kindred": {
+    "portrait": "assets/portraits/dd_s1_kindred.png",
+    "chibi": "assets/sprites/m3d_kindred.png"
+  },
+  "s17_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
+  },
+  "s17_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
+  },
+  "s17_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s17_urgot": {
+    "portrait": "assets/portraits/dd_s6_urgot.png",
+    "chibi": "assets/sprites/m3d_urgot.png"
+  },
+  "s17_aurelionsol": {
+    "portrait": "assets/portraits/dd_s1_aurelion_sol.png",
+    "chibi": "assets/sprites/m3d_aurelionsol.png"
+  },
+  "s17_themightymech": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
+  "s17_viktor": {
+    "portrait": "assets/portraits/dd_s6_viktor.png",
+    "chibi": "assets/sprites/m3d_viktor.png"
+  },
+  "s17_pyke": {
+    "portrait": "assets/portraits/dd_s1_pyke.png",
+    "chibi": "assets/sprites/m3d_pyke.png"
+  },
+  "s17_masteryi": {
+    "portrait": "assets/portraits/dd_masteryi.png",
+    "chibi": "assets/sprites/m3d_masteryi.png"
+  },
+  "s17_gragas": {
+    "portrait": "assets/portraits/dd_s10_gragas.png",
+    "chibi": "assets/sprites/m3d_gragas.png"
+  },
+  "s17_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
+  },
+  "s17_nasus": {
+    "portrait": "assets/portraits/dd_nasus.png",
+    "chibi": "assets/sprites/m3d_nasus.png"
+  },
+  "s17_gwen": {
+    "portrait": "assets/portraits/dd_gwen.png",
+    "chibi": "assets/sprites/m3d_gwen.png"
+  },
+  "s17_samira": {
+    "portrait": "assets/portraits/dd_s6_samira.png",
+    "chibi": "assets/sprites/m3d_samira.png"
+  },
+  "s17_ornn": {
+    "portrait": "assets/portraits/dd_s7_ornn.png",
+    "chibi": "assets/sprites/m3d_ornn.png"
+  },
+  "s17_nami": {
+    "portrait": "assets/portraits/dd_s4_nami.png",
+    "chibi": "assets/sprites/m3d_nami.png"
+  },
+  "s17_blitzcrank": {
+    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
+    "chibi": "assets/sprites/m3d_blitzcrank.png"
+  },
+  "s17_sona": {
+    "portrait": "assets/portraits/dd_s7_sona.png",
+    "chibi": "assets/sprites/m3d_sona.png"
+  },
+  "s17_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s17_talon": {
+    "portrait": "assets/portraits/dd_s4_talon.png",
+    "chibi": "assets/sprites/m3d_talon.png"
+  },
+  "s17_jax": {
+    "portrait": "assets/portraits/dd_s4_jax.png",
+    "chibi": "assets/sprites/m3d_jax.png"
+  },
+  "s17_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s17_nunu": {
+    "portrait": "assets/portraits/dd_s4_nunu.png",
+    "chibi": "assets/sprites/m3d_nunu.png"
+  },
+  "s17_vex": {
+    "portrait": "assets/portraits/dd_s6_vex.png",
+    "chibi": "assets/sprites/m3d_vex.png"
+  },
+  "s17_riven": {
+    "portrait": "assets/portraits/dd_s4_riven.png",
+    "chibi": "assets/sprites/m3d_riven.png"
+  },
+  "s17_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
+  },
+  "s17_milio": {
+    "portrait": "assets/portraits/dd_milio.png",
+    "chibi": "assets/sprites/m3d_milio.png"
   },
   "s17_ezreal": {
     "portrait": "assets/portraits/dd_s4_ezreal.png",
@@ -3863,577 +4135,373 @@
     "portrait": "assets/portraits/dd_s1_leona.png",
     "chibi": "assets/sprites/m3d_leona.png"
   },
-  "s17_lissandra": {
-    "portrait": "assets/portraits/dd_s1_lissandra.png",
-    "chibi": "assets/sprites/m3d_lissandra.png"
-  },
-  "s17_nasus": {
-    "portrait": "assets/portraits/dd_nasus.png",
-    "chibi": "assets/sprites/m3d_nasus.png"
-  },
-  "s17_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s17_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
-  },
-  "s17_talon": {
-    "portrait": "assets/portraits/dd_s4_talon.png",
-    "chibi": "assets/sprites/m3d_talon.png"
-  },
-  "s17_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
-  },
-  "s17_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
-  },
-  "s17_veigar": {
-    "portrait": "assets/portraits/dd_s1_veigar.png",
-    "chibi": "assets/sprites/m3d_veigar.png"
-  },
-  "s17_akali": {
-    "portrait": "assets/portraits/dd_s1_akali.png",
-    "chibi": "assets/sprites/m3d_akali.png"
-  },
-  "s17_belveth": {
-    "portrait": "assets/portraits/dd_belveth.png",
-    "chibi": "assets/sprites/m3d_belveth.png"
-  },
-  "s17_gragas": {
-    "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/m3d_gragas.png"
-  },
-  "s17_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
-  },
-  "s17_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
-  },
-  "s17_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s17_meepsie": {
-    "portrait": "assets/portraits/tft_meepsie.png",
-    "chibi": "assets/sprites/m3d_meepsie.png"
-  },
-  "s17_milio": {
-    "portrait": "assets/portraits/dd_milio.png",
-    "chibi": "assets/sprites/m3d_milio.png"
-  },
-  "s17_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
-  },
-  "s17_pantheon": {
-    "portrait": "assets/portraits/dd_s1_pantheon.png",
-    "chibi": "assets/sprites/m3d_pantheon.png"
-  },
-  "s17_pyke": {
-    "portrait": "assets/portraits/dd_s1_pyke.png",
-    "chibi": "assets/sprites/m3d_pyke.png"
-  },
   "s17_zoe": {
     "portrait": "assets/portraits/dd_s7_zoe.png",
     "chibi": "assets/sprites/m3d_zoe.png"
-  },
-  "s17_aurora": {
-    "portrait": "assets/portraits/dd_aurora.png",
-    "chibi": "assets/sprites/m3d_aurora.png"
   },
   "s17_diana": {
     "portrait": "assets/portraits/dd_s4_diana.png",
     "chibi": "assets/sprites/m3d_diana.png"
   },
-  "s17_fizz": {
-    "portrait": "assets/portraits/dd_fizz.png",
-    "chibi": "assets/sprites/m3d_fizz.png"
-  },
-  "s17_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
-  },
-  "s17_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s17_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s17_maokai": {
-    "portrait": "assets/portraits/dd_s4_maokai.png",
-    "chibi": "assets/sprites/m3d_maokai.png"
-  },
-  "s17_missfortune": {
-    "portrait": "assets/portraits/dd_s1_miss_fortune.png",
-    "chibi": "assets/sprites/m3d_missfortune.png"
-  },
-  "s17_ornn": {
-    "portrait": "assets/portraits/dd_s7_ornn.png",
-    "chibi": "assets/sprites/m3d_ornn.png"
-  },
-  "s17_rhaast": {
-    "portrait": "assets/portraits/tft_rhaast.png",
-    "chibi": "assets/sprites/m3d_rhaast.png"
-  },
-  "s17_samira": {
-    "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/m3d_samira.png"
-  },
-  "s17_urgot": {
-    "portrait": "assets/portraits/dd_s6_urgot.png",
-    "chibi": "assets/sprites/m3d_urgot.png"
-  },
-  "s17_viktor": {
-    "portrait": "assets/portraits/dd_s6_viktor.png",
-    "chibi": "assets/sprites/m3d_viktor.png"
-  },
-  "s17_corki": {
-    "portrait": "assets/portraits/dd_s7_corki.png",
-    "chibi": "assets/sprites/m3d_corki.png"
-  },
-  "s17_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
-  },
-  "s17_kindred": {
-    "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/m3d_kindred.png"
-  },
   "s17_leblanc": {
     "portrait": "assets/portraits/dd_leblanc.png",
     "chibi": "assets/sprites/m3d_leblanc.png"
   },
-  "s17_masteryi": {
-    "portrait": "assets/portraits/dd_masteryi.png",
-    "chibi": "assets/sprites/m3d_masteryi.png"
+  "s17_chogath": {
+    "portrait": "assets/portraits/dd_s1_chogath.png",
+    "chibi": "assets/sprites/m3d_chogath.png"
   },
-  "s17_nami": {
-    "portrait": "assets/portraits/dd_s4_nami.png",
-    "chibi": "assets/sprites/m3d_nami.png"
-  },
-  "s17_nunu": {
-    "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/m3d_nunu.png"
-  },
-  "s17_rammus": {
-    "portrait": "assets/portraits/dd_rammus.png",
-    "chibi": "assets/sprites/m3d_rammus.png"
-  },
-  "s17_riven": {
-    "portrait": "assets/portraits/dd_s4_riven.png",
-    "chibi": "assets/sprites/m3d_riven.png"
-  },
-  "s17_tahmkench": {
-    "portrait": "assets/portraits/dd_s4_tahm_kench.png",
-    "chibi": "assets/sprites/m3d_tahmkench.png"
-  },
-  "s17_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
-  },
-  "s17_zac": {
-    "portrait": "assets/portraits/dd_s6_zac.png",
-    "chibi": "assets/sprites/m3d_zac.png"
-  },
-  "s17_bard": {
-    "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/m3d_bard.png"
-  },
-  "s17_blitzcrank": {
-    "portrait": "assets/portraits/dd_s1_blitzcrank.png",
-    "chibi": "assets/sprites/m3d_blitzcrank.png"
-  },
-  "s17_fiora": {
-    "portrait": "assets/portraits/dd_s1_fiora.png",
-    "chibi": "assets/sprites/m3d_fiora.png"
-  },
-  "s17_graves": {
-    "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/m3d_graves.png"
-  },
-  "s17_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s17_morgana": {
-    "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/m3d_morgana.png"
-  },
-  "s17_shen": {
-    "portrait": "assets/portraits/dd_s1_shen.png",
-    "chibi": "assets/sprites/m3d_shen.png"
-  },
-  "s17_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
-  },
-  "s17_vex": {
-    "portrait": "assets/portraits/dd_s6_vex.png",
-    "chibi": "assets/sprites/m3d_vex.png"
+  "s17_lissandra": {
+    "portrait": "assets/portraits/dd_s1_lissandra.png",
+    "chibi": "assets/sprites/m3d_lissandra.png"
   },
   "s17_zed": {
     "portrait": "assets/portraits/dd_s1_zed.png",
     "chibi": "assets/sprites/m3d_zed.png"
   },
-  "s18_amumu": {
-    "portrait": "assets/portraits/dd_s10_amumu.png",
-    "chibi": "assets/sprites/m3d_amumu.png"
+  "s17_meepsie": {
+    "portrait": "assets/portraits/tft_meepsie.png",
+    "chibi": "assets/sprites/m3d_meepsie.png"
   },
-  "s18_gnar": {
-    "portrait": "assets/portraits/dd_s1_gnar.png",
-    "chibi": "assets/sprites/m3d_gnar.png"
+  "s17_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
   },
-  "s18_ivern": {
-    "portrait": "assets/portraits/dd_ivern.png",
-    "chibi": "assets/sprites/m3d_ivern.png"
+  "s17_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
   },
-  "s18_kennen": {
-    "portrait": "assets/portraits/dd_s1_kennen.png",
-    "chibi": "assets/sprites/m3d_kennen.png"
+  "s17_graves": {
+    "portrait": "assets/portraits/dd_s1_graves.png",
+    "chibi": "assets/sprites/m3d_graves.png"
   },
-  "s18_kogmaw": {
-    "portrait": "assets/portraits/dd_s6_kogmaw.png",
-    "chibi": "assets/sprites/m3d_kogmaw.png"
+  "s17_tahmkench": {
+    "portrait": "assets/portraits/dd_s4_tahm_kench.png",
+    "chibi": "assets/sprites/m3d_tahmkench.png"
   },
-  "s18_lillia": {
-    "portrait": "assets/portraits/dd_s4_lillia.png",
-    "chibi": "assets/sprites/m3d_lillia.png"
+  "s17_rhaast": {
+    "portrait": "assets/portraits/tft_rhaast.png",
+    "chibi": "assets/sprites/m3d_rhaast.png"
   },
-  "s18_maokai": {
-    "portrait": "assets/portraits/dd_s4_maokai.png",
-    "chibi": "assets/sprites/m3d_maokai.png"
+  "s17_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
   },
-  "s18_neeko": {
-    "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/m3d_neeko.png"
+  "s17_pantheon": {
+    "portrait": "assets/portraits/dd_s1_pantheon.png",
+    "chibi": "assets/sprites/m3d_pantheon.png"
   },
-  "s18_nidalee": {
-    "portrait": "assets/portraits/dd_s1_nidalee.png",
-    "chibi": "assets/sprites/m3d_nidalee.png"
-  },
-  "s18_poppy": {
-    "portrait": "assets/portraits/dd_s1_poppy.png",
-    "chibi": "assets/sprites/m3d_poppy.png"
-  },
-  "s18_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
-  },
-  "s18_warwick": {
-    "portrait": "assets/portraits/dd_s1_warwick.png",
-    "chibi": "assets/sprites/m3d_warwick.png"
-  },
-  "s18_zyra": {
-    "portrait": "assets/portraits/dd_s6_zyra.png",
-    "chibi": "assets/sprites/m3d_zyra.png"
+  "s17_morgana": {
+    "portrait": "assets/portraits/dd_s1_morgana.png",
+    "chibi": "assets/sprites/m3d_morgana.png"
   },
   "s18_ahri": {
     "portrait": "assets/portraits/dd_s4_ahri.png",
     "chibi": "assets/sprites/m3d_ahri.png"
   },
-  "s18_braum": {
-    "portrait": "assets/portraits/dd_s1_braum.png",
-    "chibi": "assets/sprites/m3d_braum.png"
+  "s18_akali": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
   },
-  "s18_elise": {
-    "portrait": "assets/portraits/dd_s1_elise.png",
-    "chibi": "assets/sprites/m3d_elise.png"
+  "s18_alistar": {
+    "portrait": "assets/portraits/dd_alistar.png",
+    "chibi": "assets/sprites/m3d_alistar.png"
   },
-  "s18_kindred": {
-    "portrait": "assets/portraits/dd_s1_kindred.png",
-    "chibi": "assets/sprites/m3d_kindred.png"
+  "s18_alune": {
+    "portrait": "assets/portraits/tft_alune.png",
+    "chibi": "assets/sprites/m3d_alune.png"
   },
-  "s18_leblanc": {
-    "portrait": "assets/portraits/dd_leblanc.png",
-    "chibi": "assets/sprites/m3d_leblanc.png"
+  "s18_amumu": {
+    "portrait": "assets/portraits/dd_s10_amumu.png",
+    "chibi": "assets/sprites/m3d_amumu.png"
   },
-  "s18_nami": {
-    "portrait": "assets/portraits/dd_s4_nami.png",
-    "chibi": "assets/sprites/m3d_nami.png"
-  },
-  "s18_rakan": {
-    "portrait": "assets/portraits/dd_rakan.png",
-    "chibi": "assets/sprites/m3d_rakan.png"
-  },
-  "s18_reksai": {
-    "portrait": "assets/portraits/dd_s1_reksai.png",
-    "chibi": "assets/sprites/m3d_reksai.png"
-  },
-  "s18_soraka": {
-    "portrait": "assets/portraits/dd_s7_soraka.png",
-    "chibi": "assets/sprites/m3d_soraka.png"
-  },
-  "s18_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s18_tristana": {
-    "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/m3d_tristana.png"
-  },
-  "s18_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
-  },
-  "s18_yuumi": {
-    "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/m3d_yuumi.png"
+  "s18_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
   },
   "s18_ashe": {
     "portrait": "assets/portraits/dd_s1_ashe.png",
     "chibi": "assets/sprites/m3d_ashe.png"
   },
-  "s18_bard": {
-    "portrait": "assets/portraits/dd_s7_bard.png",
-    "chibi": "assets/sprites/m3d_bard.png"
+  "s18_azir": {
+    "portrait": "assets/portraits/dd_s4_azir.png",
+    "chibi": "assets/sprites/m3d_azir.png"
+  },
+  "s18_brambleback": {
+    "portrait": "assets/portraits/dd_brambleback.png",
+    "chibi": "assets/sprites/m3d_brambleback.png"
+  },
+  "s18_caitlyn": {
+    "portrait": "assets/portraits/dd_s6_caitlyn.png",
+    "chibi": "assets/sprites/m3d_caitlyn.png"
+  },
+  "s18_camille": {
+    "portrait": "assets/portraits/dd_s1_camille.png",
+    "chibi": "assets/sprites/m3d_camille.png"
   },
   "s18_cassiopeia": {
     "portrait": "assets/portraits/dd_s4_cassiopeia.png",
     "chibi": "assets/sprites/m3d_cassiopeia.png"
   },
-  "s18_evelynn": {
-    "portrait": "assets/portraits/dd_s1_evelynn.png",
-    "chibi": "assets/sprites/m3d_evelynn.png"
+  "s18_cinderling": {
+    "portrait": "assets/portraits/dd_cinderling.png",
+    "chibi": "assets/sprites/m3d_cinderling.png"
   },
-  "s18_hecarim": {
-    "portrait": "assets/portraits/dd_s4_hecarim.png",
-    "chibi": "assets/sprites/m3d_hecarim.png"
-  },
-  "s18_karma": {
-    "portrait": "assets/portraits/dd_s7_karma.png",
-    "chibi": "assets/sprites/m3d_karma.png"
-  },
-  "s18_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s18_malphite": {
-    "portrait": "assets/portraits/dd_malphite.png",
-    "chibi": "assets/sprites/m3d_malphite.png"
-  },
-  "s18_morgana": {
-    "portrait": "assets/portraits/dd_s1_morgana.png",
-    "chibi": "assets/sprites/m3d_morgana.png"
-  },
-  "s18_nunu": {
-    "portrait": "assets/portraits/dd_s4_nunu.png",
-    "chibi": "assets/sprites/m3d_nunu.png"
-  },
-  "s18_ornn": {
-    "portrait": "assets/portraits/dd_s7_ornn.png",
-    "chibi": "assets/sprites/m3d_ornn.png"
-  },
-  "s18_sivir": {
-    "portrait": "assets/portraits/dd_sivir.png",
-    "chibi": "assets/sprites/m3d_sivir.png"
-  },
-  "s18_veigar": {
-    "portrait": "assets/portraits/dd_s1_veigar.png",
-    "chibi": "assets/sprites/m3d_veigar.png"
-  },
-  "s18_aatrox": {
-    "portrait": "assets/portraits/dd_s1_aatrox.png",
-    "chibi": "assets/sprites/m3d_aatrox.png"
-  },
-  "s18_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
+  "s18_mamabeak": {
+    "portrait": "assets/portraits/dd_mamabeak.png",
+    "chibi": "assets/sprites/m3d_mamabeak.png"
   },
   "s18_diana": {
     "portrait": "assets/portraits/dd_s4_diana.png",
     "chibi": "assets/sprites/m3d_diana.png"
   },
+  "s18_draven": {
+    "portrait": "assets/portraits/dd_s1_draven.png",
+    "chibi": "assets/sprites/m3d_draven.png"
+  },
+  "s18_elderdragon": {
+    "portrait": "assets/portraits/dd_elderdragon.png",
+    "chibi": "assets/sprites/m3d_elderdragon.png"
+  },
+  "s18_elise": {
+    "portrait": "assets/portraits/dd_s1_elise.png",
+    "chibi": "assets/sprites/m3d_elise.png"
+  },
+  "s18_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
   "s18_fiddlesticks": {
     "portrait": "assets/portraits/dd_fiddlesticks.png",
     "chibi": "assets/sprites/m3d_fiddlesticks.png"
   },
-  "s18_gragas": {
-    "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/m3d_gragas.png"
+  "s18_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
   },
-  "s18_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
+  "s18_gromp": {
+    "portrait": "assets/portraits/dd_gromp.png",
+    "chibi": "assets/sprites/m3d_gromp.png"
   },
-  "s18_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
+  "s18_hecarim": {
+    "portrait": "assets/portraits/dd_s4_hecarim.png",
+    "chibi": "assets/sprites/m3d_hecarim.png"
+  },
+  "s18_ivern": {
+    "portrait": "assets/portraits/dd_ivern.png",
+    "chibi": "assets/sprites/m3d_ivern.png"
+  },
+  "s18_karma": {
+    "portrait": "assets/portraits/dd_s7_karma.png",
+    "chibi": "assets/sprites/m3d_karma.png"
   },
   "s18_kayle": {
     "portrait": "assets/portraits/dd_s1_kayle.png",
     "chibi": "assets/sprites/m3d_kayle.png"
   },
+  "s18_kennen": {
+    "portrait": "assets/portraits/dd_s1_kennen.png",
+    "chibi": "assets/sprites/m3d_kennen.png"
+  },
+  "s18_khazix": {
+    "portrait": "assets/portraits/dd_s1_khazix.png",
+    "chibi": "assets/sprites/m3d_khazix.png"
+  },
+  "s18_kobuko": {
+    "portrait": "assets/portraits/tft_kobuko.png",
+    "chibi": "assets/sprites/m3d_kobuko.png"
+  },
+  "s18_kogmaw": {
+    "portrait": "assets/portraits/dd_s6_kogmaw.png",
+    "chibi": "assets/sprites/m3d_kogmaw.png"
+  },
+  "s18_krug": {
+    "portrait": "assets/portraits/dd_krug.png",
+    "chibi": "assets/sprites/m3d_krug.png"
+  },
+  "s18_leblanc": {
+    "portrait": "assets/portraits/dd_leblanc.png",
+    "chibi": "assets/sprites/m3d_leblanc.png"
+  },
+  "s18_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s18_lillia": {
+    "portrait": "assets/portraits/dd_s4_lillia.png",
+    "chibi": "assets/sprites/m3d_lillia.png"
+  },
+  "s18_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s18_malphite": {
+    "portrait": "assets/portraits/dd_malphite.png",
+    "chibi": "assets/sprites/m3d_malphite.png"
+  },
+  "s18_maokai": {
+    "portrait": "assets/portraits/dd_s4_maokai.png",
+    "chibi": "assets/sprites/m3d_maokai.png"
+  },
+  "s18_masteryi": {
+    "portrait": "assets/portraits/dd_masteryi.png",
+    "chibi": "assets/sprites/m3d_masteryi.png"
+  },
+  "s18_morgana": {
+    "portrait": "assets/portraits/dd_s1_morgana.png",
+    "chibi": "assets/sprites/m3d_morgana.png"
+  },
+  "s18_murkwolf": {
+    "portrait": "assets/portraits/dd_murkwolf.png",
+    "chibi": "assets/sprites/m3d_murkwolf.png"
+  },
+  "s18_nidalee": {
+    "portrait": "assets/portraits/dd_s1_nidalee.png",
+    "chibi": "assets/sprites/m3d_nidalee.png"
+  },
+  "s18_ornn": {
+    "portrait": "assets/portraits/dd_s7_ornn.png",
+    "chibi": "assets/sprites/m3d_ornn.png"
+  },
+  "s18_rakan": {
+    "portrait": "assets/portraits/dd_rakan.png",
+    "chibi": "assets/sprites/m3d_rakan.png"
+  },
+  "s18_rammus": {
+    "portrait": "assets/portraits/dd_rammus.png",
+    "chibi": "assets/sprites/m3d_rammus.png"
+  },
+  "s18_reksai": {
+    "portrait": "assets/portraits/dd_s1_reksai.png",
+    "chibi": "assets/sprites/m3d_reksai.png"
+  },
   "s18_rengar": {
     "portrait": "assets/portraits/dd_s1_rengar.png",
     "chibi": "assets/sprites/m3d_rengar.png"
+  },
+  "s18_scuttlecrab": {
+    "portrait": "assets/portraits/dd_scuttlecrab.png",
+    "chibi": "assets/sprites/m3d_scuttlecrab.png"
   },
   "s18_sejuani": {
     "portrait": "assets/portraits/dd_s1_sejuani.png",
     "chibi": "assets/sprites/m3d_sejuani.png"
   },
-  "s18_syndra": {
-    "portrait": "assets/portraits/dd_syndra.png",
-    "chibi": "assets/sprites/m3d_syndra.png"
+  "s18_sentinel": {
+    "portrait": "assets/portraits/dd_sentinel.png",
+    "chibi": "assets/sprites/m3d_sentinel.png"
   },
-  "s18_volibear": {
-    "portrait": "assets/portraits/dd_s1_volibear.png",
-    "chibi": "assets/sprites/m3d_volibear.png"
+  "s18_pebbles": {
+    "portrait": "assets/portraits/dd_pebbles.png",
+    "chibi": "assets/sprites/m3d_pebbles.png"
   },
-  "s18_azir": {
-    "portrait": "assets/portraits/dd_s4_azir.png",
-    "chibi": "assets/sprites/m3d_azir.png"
+  "s18_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
   },
-  "s18_hwei": {
-    "portrait": "assets/portraits/dd_hwei.png",
-    "chibi": "assets/sprites/m3d_hwei.png"
+  "s18_shen": {
+    "portrait": "assets/portraits/dd_s1_shen.png",
+    "chibi": "assets/sprites/m3d_shen.png"
   },
-  "s18_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
+  "s18_sivir": {
+    "portrait": "assets/portraits/dd_sivir.png",
+    "chibi": "assets/sprites/m3d_sivir.png"
   },
-  "s18_milio": {
-    "portrait": "assets/portraits/dd_milio.png",
-    "chibi": "assets/sprites/m3d_milio.png"
-  },
-  "s18_norra": {
-    "portrait": "assets/portraits/tft_norra.png",
-    "chibi": "assets/sprites/m3d_norra.png"
+  "s18_soraka": {
+    "portrait": "assets/portraits/dd_s7_soraka.png",
+    "chibi": "assets/sprites/m3d_soraka.png"
   },
   "s18_taric": {
     "portrait": "assets/portraits/dd_s6_taric.png",
     "chibi": "assets/sprites/m3d_taric.png"
   },
-  "s18_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
+  "s18_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
   },
-  "s18_udyr": {
-    "portrait": "assets/portraits/dd_udyr.png",
-    "chibi": "assets/sprites/m3d_udyr.png"
+  "s18_tristana": {
+    "portrait": "assets/portraits/dd_s1_tristana.png",
+    "chibi": "assets/sprites/m3d_tristana.png"
   },
-  "s18_wukong": {
-    "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/m3d_wukong.png"
-  },
-  "s19_elise": {
-    "portrait": "assets/portraits/dd_s1_elise.png",
-    "chibi": "assets/sprites/m3d_elise.png"
-  },
-  "s19_gnar": {
-    "portrait": "assets/portraits/dd_s1_gnar.png",
-    "chibi": "assets/sprites/m3d_gnar.png"
-  },
-  "s19_katarina": {
-    "portrait": "assets/portraits/dd_s1_katarina.png",
-    "chibi": "assets/sprites/m3d_katarina.png"
-  },
-  "s19_kayn": {
-    "portrait": "assets/portraits/dd_s4_kayn.png",
-    "chibi": "assets/sprites/m3d_kayn.png"
-  },
-  "s19_kennen": {
-    "portrait": "assets/portraits/dd_s1_kennen.png",
-    "chibi": "assets/sprites/m3d_kennen.png"
-  },
-  "s19_lillia": {
-    "portrait": "assets/portraits/dd_s4_lillia.png",
-    "chibi": "assets/sprites/m3d_lillia.png"
-  },
-  "s19_neeko": {
-    "portrait": "assets/portraits/dd_s7_neeko.png",
-    "chibi": "assets/sprites/m3d_neeko.png"
-  },
-  "s19_olaf": {
-    "portrait": "assets/portraits/dd_s7_olaf.png",
-    "chibi": "assets/sprites/m3d_olaf.png"
-  },
-  "s19_sett": {
-    "portrait": "assets/portraits/dd_s4_sett.png",
-    "chibi": "assets/sprites/m3d_sett.png"
-  },
-  "s19_taric": {
-    "portrait": "assets/portraits/dd_s6_taric.png",
-    "chibi": "assets/sprites/m3d_taric.png"
-  },
-  "s19_varus": {
+  "s18_varus": {
     "portrait": "assets/portraits/dd_s1_varus.png",
     "chibi": "assets/sprites/m3d_varus.png"
   },
-  "s19_ziggs": {
-    "portrait": "assets/portraits/dd_s6_ziggs.png",
-    "chibi": "assets/sprites/m3d_ziggs.png"
+  "s18_veigar": {
+    "portrait": "assets/portraits/dd_s1_veigar.png",
+    "chibi": "assets/sprites/m3d_veigar.png"
   },
-  "s19_zoe": {
-    "portrait": "assets/portraits/dd_s7_zoe.png",
-    "chibi": "assets/sprites/m3d_zoe.png"
+  "s18_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
   },
-  "s19_annie": {
-    "portrait": "assets/portraits/dd_s4_annie.png",
-    "chibi": "assets/sprites/m3d_annie.png"
+  "s18_warwick": {
+    "portrait": "assets/portraits/dd_s1_warwick.png",
+    "chibi": "assets/sprites/m3d_warwick.png"
   },
-  "s19_camille": {
-    "portrait": "assets/portraits/dd_s1_camille.png",
-    "chibi": "assets/sprites/m3d_camille.png"
+  "s18_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
   },
-  "s19_ezreal": {
-    "portrait": "assets/portraits/dd_s4_ezreal.png",
-    "chibi": "assets/sprites/m3d_ezreal.png"
+  "s18_yorick": {
+    "portrait": "assets/portraits/dd_s10_yorick.png",
+    "chibi": "assets/sprites/m3d_yorick.png"
   },
-  "s19_gragas": {
-    "portrait": "assets/portraits/dd_s10_gragas.png",
-    "chibi": "assets/sprites/m3d_gragas.png"
+  "s18_yunara": {
+    "portrait": "assets/portraits/dd_yunara.png",
+    "chibi": "assets/sprites/m3d_yunara.png"
   },
-  "s19_illaoi": {
-    "portrait": "assets/portraits/dd_s6_illaoi.png",
-    "chibi": "assets/sprites/m3d_illaoi.png"
+  "s18_zyra": {
+    "portrait": "assets/portraits/dd_s6_zyra.png",
+    "chibi": "assets/sprites/m3d_zyra.png"
   },
-  "s19_jax": {
-    "portrait": "assets/portraits/dd_s4_jax.png",
-    "chibi": "assets/sprites/m3d_jax.png"
+  "s19_ahri": {
+    "portrait": "assets/portraits/dd_s4_ahri.png",
+    "chibi": "assets/sprites/m3d_ahri.png"
   },
-  "s19_karthus": {
-    "portrait": "assets/portraits/dd_s1_karthus.png",
-    "chibi": "assets/sprites/m3d_karthus.png"
+  "s19_akali_kda": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
   },
-  "s19_lucian": {
-    "portrait": "assets/portraits/dd_s1_lucian.png",
-    "chibi": "assets/sprites/m3d_lucian.png"
+  "s19_akali_td": {
+    "portrait": "assets/portraits/dd_s1_akali.png",
+    "chibi": "assets/sprites/m3d_akali.png"
   },
-  "s19_lux": {
-    "portrait": "assets/portraits/dd_s4_lux.png",
-    "chibi": "assets/sprites/m3d_lux.png"
+  "s19_alistar": {
+    "portrait": "assets/portraits/dd_alistar.png",
+    "chibi": "assets/sprites/m3d_alistar.png"
   },
-  "s19_nasus": {
-    "portrait": "assets/portraits/dd_nasus.png",
-    "chibi": "assets/sprites/m3d_nasus.png"
-  },
-  "s19_qiyana": {
-    "portrait": "assets/portraits/dd_s7_qiyana.png",
-    "chibi": "assets/sprites/m3d_qiyana.png"
-  },
-  "s19_renataglasc": {
-    "portrait": "assets/portraits/dd_renataglasc.png",
-    "chibi": "assets/sprites/m3d_renataglasc.png"
-  },
-  "s19_renekton": {
-    "portrait": "assets/portraits/dd_renekton.png",
-    "chibi": "assets/sprites/m3d_renekton.png"
+  "s19_alune": {
+    "portrait": "assets/portraits/tft_alune.png",
+    "chibi": "assets/sprites/m3d_alune.png"
   },
   "s19_amumu": {
     "portrait": "assets/portraits/dd_s10_amumu.png",
     "chibi": "assets/sprites/m3d_amumu.png"
   },
+  "s19_annie": {
+    "portrait": "assets/portraits/dd_s4_annie.png",
+    "chibi": "assets/sprites/m3d_annie.png"
+  },
+  "s19_aphelios": {
+    "portrait": "assets/portraits/dd_s4_aphelios.png",
+    "chibi": "assets/sprites/m3d_aphelios.png"
+  },
+  "s19_ashe": {
+    "portrait": "assets/portraits/dd_s1_ashe.png",
+    "chibi": "assets/sprites/m3d_ashe.png"
+  },
+  "s19_aurora": {
+    "portrait": "assets/portraits/dd_aurora.png",
+    "chibi": "assets/sprites/m3d_aurora.png"
+  },
   "s19_bard": {
     "portrait": "assets/portraits/dd_s7_bard.png",
     "chibi": "assets/sprites/m3d_bard.png"
+  },
+  "s19_baronnashor": {
+    "portrait": "assets/portraits/tft_baronnashor.png",
+    "chibi": "assets/sprites/m3d_baronnashor.png"
   },
   "s19_braum": {
     "portrait": "assets/portraits/dd_s1_braum.png",
@@ -4443,101 +4511,161 @@
     "portrait": "assets/portraits/dd_briar.png",
     "chibi": "assets/sprites/m3d_briar.png"
   },
+  "s19_camille": {
+    "portrait": "assets/portraits/dd_s1_camille.png",
+    "chibi": "assets/sprites/m3d_camille.png"
+  },
   "s19_draven": {
     "portrait": "assets/portraits/dd_s1_draven.png",
     "chibi": "assets/sprites/m3d_draven.png"
-  },
-  "s19_ekko": {
-    "portrait": "assets/portraits/dd_s6_ekko.png",
-    "chibi": "assets/sprites/m3d_ekko.png"
-  },
-  "s19_galio": {
-    "portrait": "assets/portraits/dd_s6_galio.png",
-    "chibi": "assets/sprites/m3d_galio.png"
-  },
-  "s19_kaisa": {
-    "portrait": "assets/portraits/dd_s1_kaisa.png",
-    "chibi": "assets/sprites/m3d_kaisa.png"
-  },
-  "s19_ksante": {
-    "portrait": "assets/portraits/dd_s10_ksante.png",
-    "chibi": "assets/sprites/m3d_ksante.png"
-  },
-  "s19_malzahar": {
-    "portrait": "assets/portraits/dd_s6_malzahar.png",
-    "chibi": "assets/sprites/m3d_malzahar.png"
-  },
-  "s19_senna": {
-    "portrait": "assets/portraits/dd_s7_senna.png",
-    "chibi": "assets/sprites/m3d_senna.png"
-  },
-  "s19_swain": {
-    "portrait": "assets/portraits/dd_s1_swain.png",
-    "chibi": "assets/sprites/m3d_swain.png"
-  },
-  "s19_syndra": {
-    "portrait": "assets/portraits/dd_syndra.png",
-    "chibi": "assets/sprites/m3d_syndra.png"
-  },
-  "s19_viego": {
-    "portrait": "assets/portraits/dd_s10_viego.png",
-    "chibi": "assets/sprites/m3d_viego.png"
-  },
-  "s19_ahri": {
-    "portrait": "assets/portraits/dd_s4_ahri.png",
-    "chibi": "assets/sprites/m3d_ahri.png"
-  },
-  "s19_aurora": {
-    "portrait": "assets/portraits/dd_aurora.png",
-    "chibi": "assets/sprites/m3d_aurora.png"
-  },
-  "s19_garen": {
-    "portrait": "assets/portraits/dd_s4_garen.png",
-    "chibi": "assets/sprites/m3d_garen.png"
-  },
-  "s19_graves": {
-    "portrait": "assets/portraits/dd_s1_graves.png",
-    "chibi": "assets/sprites/m3d_graves.png"
-  },
-  "s19_jhin": {
-    "portrait": "assets/portraits/dd_s4_jhin.png",
-    "chibi": "assets/sprites/m3d_jhin.png"
-  },
-  "s19_leona": {
-    "portrait": "assets/portraits/dd_s1_leona.png",
-    "chibi": "assets/sprites/m3d_leona.png"
-  },
-  "s19_mel": {
-    "portrait": "assets/portraits/dd_mel.png",
-    "chibi": "assets/sprites/m3d_mel.png"
-  },
-  "s19_shyvana": {
-    "portrait": "assets/portraits/dd_s1_shyvana.png",
-    "chibi": "assets/sprites/m3d_shyvana.png"
-  },
-  "s19_xayah": {
-    "portrait": "assets/portraits/dd_s7_xayah.png",
-    "chibi": "assets/sprites/m3d_xayah.png"
-  },
-  "s19_yorick": {
-    "portrait": "assets/portraits/dd_s10_yorick.png",
-    "chibi": "assets/sprites/m3d_yorick.png"
-  },
-  "s19_yuumi": {
-    "portrait": "assets/portraits/dd_s4_yuumi.png",
-    "chibi": "assets/sprites/m3d_yuumi.png"
-  },
-  "s19_akali": {
-    "portrait": "assets/portraits/dd_s1_akali.png",
-    "chibi": "assets/sprites/m3d_akali.png"
   },
   "s19_drmundo": {
     "portrait": "assets/portraits/dd_s6_drmundo.png",
     "chibi": "assets/sprites/m3d_drmundo.png"
   },
+  "s19_ekko": {
+    "portrait": "assets/portraits/dd_s6_ekko.png",
+    "chibi": "assets/sprites/m3d_ekko.png"
+  },
+  "s19_elise": {
+    "portrait": "assets/portraits/dd_s1_elise.png",
+    "chibi": "assets/sprites/m3d_elise.png"
+  },
+  "s19_evelynn": {
+    "portrait": "assets/portraits/dd_s1_evelynn.png",
+    "chibi": "assets/sprites/m3d_evelynn.png"
+  },
+  "s19_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
+  },
+  "s19_galio": {
+    "portrait": "assets/portraits/dd_s6_galio.png",
+    "chibi": "assets/sprites/m3d_galio.png"
+  },
+  "s19_garen": {
+    "portrait": "assets/portraits/dd_s4_garen.png",
+    "chibi": "assets/sprites/m3d_garen.png"
+  },
+  "s19_gnar": {
+    "portrait": "assets/portraits/dd_s1_gnar.png",
+    "chibi": "assets/sprites/m3d_gnar.png"
+  },
+  "s19_gragas": {
+    "portrait": "assets/portraits/dd_s10_gragas.png",
+    "chibi": "assets/sprites/m3d_gragas.png"
+  },
+  "s19_graves": {
+    "portrait": "assets/portraits/dd_s1_graves.png",
+    "chibi": "assets/sprites/m3d_graves.png"
+  },
+  "s19_gwen": {
+    "portrait": "assets/portraits/dd_gwen.png",
+    "chibi": "assets/sprites/m3d_gwen.png"
+  },
+  "s19_illaoi": {
+    "portrait": "assets/portraits/dd_s6_illaoi.png",
+    "chibi": "assets/sprites/m3d_illaoi.png"
+  },
+  "s19_janna": {
+    "portrait": "assets/portraits/dd_s4_janna.png",
+    "chibi": "assets/sprites/m3d_janna.png"
+  },
+  "s19_jax": {
+    "portrait": "assets/portraits/dd_s4_jax.png",
+    "chibi": "assets/sprites/m3d_jax.png"
+  },
+  "s19_jhin": {
+    "portrait": "assets/portraits/dd_s4_jhin.png",
+    "chibi": "assets/sprites/m3d_jhin.png"
+  },
+  "s19_jinx": {
+    "portrait": "assets/portraits/dd_s4_jinx.png",
+    "chibi": "assets/sprites/m3d_jinx.png"
+  },
+  "s19_kaisa": {
+    "portrait": "assets/portraits/dd_s1_kaisa.png",
+    "chibi": "assets/sprites/m3d_kaisa.png"
+  },
+  "s19_karthus": {
+    "portrait": "assets/portraits/dd_s1_karthus.png",
+    "chibi": "assets/sprites/m3d_karthus.png"
+  },
+  "s19_katarina": {
+    "portrait": "assets/portraits/dd_s1_katarina.png",
+    "chibi": "assets/sprites/m3d_katarina.png"
+  },
+  "s19_kayle": {
+    "portrait": "assets/portraits/dd_s1_kayle.png",
+    "chibi": "assets/sprites/m3d_kayle.png"
+  },
+  "s19_kayn": {
+    "portrait": "assets/portraits/dd_s4_kayn.png",
+    "chibi": "assets/sprites/m3d_kayn.png"
+  },
+  "s19_kennen": {
+    "portrait": "assets/portraits/dd_s1_kennen.png",
+    "chibi": "assets/sprites/m3d_kennen.png"
+  },
+  "s19_kobuko": {
+    "portrait": "assets/portraits/tft_kobuko.png",
+    "chibi": "assets/sprites/m3d_kobuko.png"
+  },
+  "s19_ksante": {
+    "portrait": "assets/portraits/dd_s10_ksante.png",
+    "chibi": "assets/sprites/m3d_ksante.png"
+  },
+  "s19_leesin": {
+    "portrait": "assets/portraits/dd_s4_lee_sin.png",
+    "chibi": "assets/sprites/m3d_leesin.png"
+  },
+  "s19_leona": {
+    "portrait": "assets/portraits/dd_s1_leona.png",
+    "chibi": "assets/sprites/m3d_leona.png"
+  },
+  "s19_lillia": {
+    "portrait": "assets/portraits/dd_s4_lillia.png",
+    "chibi": "assets/sprites/m3d_lillia.png"
+  },
+  "s19_locke": {
+    "portrait": "assets/portraits/dd_locke.png",
+    "chibi": "assets/sprites/m3d_locke.png"
+  },
+  "s19_lucian": {
+    "portrait": "assets/portraits/dd_s1_lucian.png",
+    "chibi": "assets/sprites/m3d_lucian.png"
+  },
+  "s19_lulu": {
+    "portrait": "assets/portraits/dd_s1_lulu.png",
+    "chibi": "assets/sprites/m3d_lulu.png"
+  },
+  "s19_lux": {
+    "portrait": "assets/portraits/dd_s4_lux.png",
+    "chibi": "assets/sprites/m3d_lux.png"
+  },
+  "s19_malzahar": {
+    "portrait": "assets/portraits/dd_s6_malzahar.png",
+    "chibi": "assets/sprites/m3d_malzahar.png"
+  },
+  "s19_mel": {
+    "portrait": "assets/portraits/dd_mel.png",
+    "chibi": "assets/sprites/m3d_mel.png"
+  },
   "s19_missfortune": {
     "portrait": "assets/portraits/dd_s1_miss_fortune.png",
     "chibi": "assets/sprites/m3d_missfortune.png"
+  },
+  "s19_mordekaiser": {
+    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
+    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  },
+  "s19_nasus": {
+    "portrait": "assets/portraits/dd_nasus.png",
+    "chibi": "assets/sprites/m3d_nasus.png"
+  },
+  "s19_neeko": {
+    "portrait": "assets/portraits/dd_s7_neeko.png",
+    "chibi": "assets/sprites/m3d_neeko.png"
   },
   "s19_nidalee": {
     "portrait": "assets/portraits/dd_s1_nidalee.png",
@@ -4547,132 +4675,160 @@
     "portrait": "assets/portraits/dd_s4_nunu.png",
     "chibi": "assets/sprites/m3d_nunu.png"
   },
-  "s19_rell": {
-    "portrait": "assets/portraits/dd_rell.png",
-    "chibi": "assets/sprites/m3d_rell.png"
-  },
-  "s19_twistedfate": {
-    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
-    "chibi": "assets/sprites/m3d_twistedfate.png"
-  },
-  "s19_vi": {
-    "portrait": "assets/portraits/dd_s1_vi.png",
-    "chibi": "assets/sprites/m3d_vi.png"
-  },
-  "s19_zeri": {
-    "portrait": "assets/portraits/dd_zeri.png",
-    "chibi": "assets/sprites/m3d_zeri.png"
-  },
-  "s19_kobuko": {
-    "portrait": "assets/portraits/tft_kobuko.png",
-    "chibi": "assets/sprites/m3d_kobuko.png"
-  },
-  "s19_ashe": {
-    "portrait": "assets/portraits/dd_s1_ashe.png",
-    "chibi": "assets/sprites/m3d_ashe.png"
-  },
-  "s19_lulu": {
-    "portrait": "assets/portraits/dd_s1_lulu.png",
-    "chibi": "assets/sprites/m3d_lulu.png"
-  },
-  "s19_samira": {
-    "portrait": "assets/portraits/dd_s6_samira.png",
-    "chibi": "assets/sprites/m3d_samira.png"
-  },
-  "s19_seraphine": {
-    "portrait": "assets/portraits/dd_s6_seraphine.png",
-    "chibi": "assets/sprites/m3d_seraphine.png"
-  },
-  "s19_tristana": {
-    "portrait": "assets/portraits/dd_s1_tristana.png",
-    "chibi": "assets/sprites/m3d_tristana.png"
-  },
-  "s19_evelynn": {
-    "portrait": "assets/portraits/dd_s1_evelynn.png",
-    "chibi": "assets/sprites/m3d_evelynn.png"
-  },
-  "s19_alistar": {
-    "portrait": "assets/portraits/dd_alistar.png",
-    "chibi": "assets/sprites/m3d_alistar.png"
-  },
-  "s19_jinx": {
-    "portrait": "assets/portraits/dd_s4_jinx.png",
-    "chibi": "assets/sprites/m3d_jinx.png"
-  },
-  "s19_kayle": {
-    "portrait": "assets/portraits/dd_s1_kayle.png",
-    "chibi": "assets/sprites/m3d_kayle.png"
-  },
-  "s19_thresh": {
-    "portrait": "assets/portraits/dd_s4_thresh.png",
-    "chibi": "assets/sprites/m3d_thresh.png"
-  },
-  "s19_vayne": {
-    "portrait": "assets/portraits/dd_s1_vayne.png",
-    "chibi": "assets/sprites/m3d_vayne.png"
-  },
-  "s19_wukong": {
-    "portrait": "assets/portraits/dd_s4_wukong.png",
-    "chibi": "assets/sprites/m3d_wukong.png"
-  },
-  "s19_yasuo": {
-    "portrait": "assets/portraits/dd_s4_yasuo.png",
-    "chibi": "assets/sprites/m3d_yasuo.png"
-  },
-  "s19_zac": {
-    "portrait": "assets/portraits/dd_s6_zac.png",
-    "chibi": "assets/sprites/m3d_zac.png"
-  },
-  "s19_aphelios": {
-    "portrait": "assets/portraits/dd_s4_aphelios.png",
-    "chibi": "assets/sprites/m3d_aphelios.png"
-  },
-  "s19_gwen": {
-    "portrait": "assets/portraits/dd_gwen.png",
-    "chibi": "assets/sprites/m3d_gwen.png"
-  },
-  "s19_janna": {
-    "portrait": "assets/portraits/dd_s4_janna.png",
-    "chibi": "assets/sprites/m3d_janna.png"
-  },
-  "s19_leesin": {
-    "portrait": "assets/portraits/dd_s4_lee_sin.png",
-    "chibi": "assets/sprites/m3d_leesin.png"
-  },
-  "s19_mordekaiser": {
-    "portrait": "assets/portraits/dd_s1_mordekaiser.png",
-    "chibi": "assets/sprites/m3d_mordekaiser.png"
+  "s19_olaf": {
+    "portrait": "assets/portraits/dd_s7_olaf.png",
+    "chibi": "assets/sprites/m3d_olaf.png"
   },
   "s19_pyke": {
     "portrait": "assets/portraits/dd_s1_pyke.png",
     "chibi": "assets/sprites/m3d_pyke.png"
   },
-  "s19_taliyah": {
-    "portrait": "assets/portraits/dd_taliyah.png",
-    "chibi": "assets/sprites/m3d_taliyah.png"
+  "s19_qiyana": {
+    "portrait": "assets/portraits/dd_s7_qiyana.png",
+    "chibi": "assets/sprites/m3d_qiyana.png"
   },
-  "s19_teemo": {
-    "portrait": "assets/portraits/dd_s4_teemo.png",
-    "chibi": "assets/sprites/m3d_teemo.png"
+  "s19_rakan": {
+    "portrait": "assets/portraits/dd_rakan.png",
+    "chibi": "assets/sprites/m3d_rakan.png"
   },
-  "s19_vladimir": {
-    "portrait": "assets/portraits/dd_s7_vladimir.png",
-    "chibi": "assets/sprites/m3d_vladimir.png"
+  "s19_rell": {
+    "portrait": "assets/portraits/dd_rell.png",
+    "chibi": "assets/sprites/m3d_rell.png"
   },
-  "s19_baronnashor": {
-    "portrait": "assets/portraits/tft_baronnashor.png",
-    "chibi": "assets/sprites/m3d_baronnashor.png"
+  "s19_renataglasc": {
+    "portrait": "assets/portraits/dd_renataglasc.png",
+    "chibi": "assets/sprites/m3d_renataglasc.png"
   },
-  "s19_sona": {
-    "portrait": "assets/portraits/dd_s7_sona.png",
-    "chibi": "assets/sprites/m3d_sona.png"
+  "s19_renekton": {
+    "portrait": "assets/portraits/dd_renekton.png",
+    "chibi": "assets/sprites/m3d_renekton.png"
+  },
+  "s19_samira": {
+    "portrait": "assets/portraits/dd_s6_samira.png",
+    "chibi": "assets/sprites/m3d_samira.png"
+  },
+  "s19_senna": {
+    "portrait": "assets/portraits/dd_s7_senna.png",
+    "chibi": "assets/sprites/m3d_senna.png"
+  },
+  "s19_seraphine": {
+    "portrait": "assets/portraits/dd_s6_seraphine.png",
+    "chibi": "assets/sprites/m3d_seraphine.png"
+  },
+  "s19_sett": {
+    "portrait": "assets/portraits/dd_s4_sett.png",
+    "chibi": "assets/sprites/m3d_sett.png"
+  },
+  "s19_shyvana": {
+    "portrait": "assets/portraits/dd_s1_shyvana.png",
+    "chibi": "assets/sprites/m3d_shyvana.png"
   },
   "s19_smeech": {
     "portrait": "assets/portraits/tft_smeech.png",
     "chibi": "assets/sprites/m3d_smeech.png"
   },
-  "s19_rakan": {
-    "portrait": "assets/portraits/dd_rakan.png",
-    "chibi": "assets/sprites/m3d_rakan.png"
+  "s19_sona": {
+    "portrait": "assets/portraits/dd_s7_sona.png",
+    "chibi": "assets/sprites/m3d_sona.png"
+  },
+  "s19_swain": {
+    "portrait": "assets/portraits/dd_s1_swain.png",
+    "chibi": "assets/sprites/m3d_swain.png"
+  },
+  "s19_syndra": {
+    "portrait": "assets/portraits/dd_syndra.png",
+    "chibi": "assets/sprites/m3d_syndra.png"
+  },
+  "s19_taliyah": {
+    "portrait": "assets/portraits/dd_taliyah.png",
+    "chibi": "assets/sprites/m3d_taliyah.png"
+  },
+  "s19_taric": {
+    "portrait": "assets/portraits/dd_s6_taric.png",
+    "chibi": "assets/sprites/m3d_taric.png"
+  },
+  "s19_teemo": {
+    "portrait": "assets/portraits/dd_s4_teemo.png",
+    "chibi": "assets/sprites/m3d_teemo.png"
+  },
+  "s19_thresh": {
+    "portrait": "assets/portraits/dd_s4_thresh.png",
+    "chibi": "assets/sprites/m3d_thresh.png"
+  },
+  "s19_tibbers": {
+    "portrait": "assets/portraits/dd_tibbers.png",
+    "chibi": "assets/sprites/m3d_tibbers.png"
+  },
+  "s19_tristana": {
+    "portrait": "assets/portraits/dd_s1_tristana.png",
+    "chibi": "assets/sprites/m3d_tristana.png"
+  },
+  "s19_twistedfate": {
+    "portrait": "assets/portraits/dd_s1_twisted_fate.png",
+    "chibi": "assets/sprites/m3d_twistedfate.png"
+  },
+  "s19_varus": {
+    "portrait": "assets/portraits/dd_s1_varus.png",
+    "chibi": "assets/sprites/m3d_varus.png"
+  },
+  "s19_vayne": {
+    "portrait": "assets/portraits/dd_s1_vayne.png",
+    "chibi": "assets/sprites/m3d_vayne.png"
+  },
+  "s19_vi": {
+    "portrait": "assets/portraits/dd_s1_vi.png",
+    "chibi": "assets/sprites/m3d_vi.png"
+  },
+  "s19_viego": {
+    "portrait": "assets/portraits/dd_s10_viego.png",
+    "chibi": "assets/sprites/m3d_viego.png"
+  },
+  "s19_vladimir": {
+    "portrait": "assets/portraits/dd_s7_vladimir.png",
+    "chibi": "assets/sprites/m3d_vladimir.png"
+  },
+  "s19_wukong": {
+    "portrait": "assets/portraits/dd_s4_wukong.png",
+    "chibi": "assets/sprites/m3d_wukong.png"
+  },
+  "s19_xayah": {
+    "portrait": "assets/portraits/dd_s7_xayah.png",
+    "chibi": "assets/sprites/m3d_xayah.png"
+  },
+  "s19_yasuo": {
+    "portrait": "assets/portraits/dd_s4_yasuo.png",
+    "chibi": "assets/sprites/m3d_yasuo.png"
+  },
+  "s19_yone": {
+    "portrait": "assets/portraits/dd_s4_yone.png",
+    "chibi": "assets/sprites/m3d_yone.png"
+  },
+  "s19_yorick": {
+    "portrait": "assets/portraits/dd_s10_yorick.png",
+    "chibi": "assets/sprites/m3d_yorick.png"
+  },
+  "s19_yunara": {
+    "portrait": "assets/portraits/dd_yunara.png",
+    "chibi": "assets/sprites/m3d_yunara.png"
+  },
+  "s19_yuumi": {
+    "portrait": "assets/portraits/dd_s4_yuumi.png",
+    "chibi": "assets/sprites/m3d_yuumi.png"
+  },
+  "s19_zac": {
+    "portrait": "assets/portraits/dd_s6_zac.png",
+    "chibi": "assets/sprites/m3d_zac.png"
+  },
+  "s19_zeri": {
+    "portrait": "assets/portraits/dd_zeri.png",
+    "chibi": "assets/sprites/m3d_zeri.png"
+  },
+  "s19_ziggs": {
+    "portrait": "assets/portraits/dd_s6_ziggs.png",
+    "chibi": "assets/sprites/m3d_ziggs.png"
+  },
+  "s19_zoe": {
+    "portrait": "assets/portraits/dd_s7_zoe.png",
+    "chibi": "assets/sprites/m3d_zoe.png"
   }
 }

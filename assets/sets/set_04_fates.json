@@ -15,14 +15,14 @@
     {
       "id": "cultist",
       "name": "Cuồng Giáo",
-      "description": "Triệu hồi Chúa Tể Galio khi đội mất máu.",
+      "description": "Khi cả đội mất 50% tổng lượng Máu, Galio sẽ được hiệu triệu, giáng xuống vị trí có nhiều kẻ địch đang tụ tập nhất và Làm Choáng chúng. Sức mạnh của Galio sẽ gia tăng dựa theo tổng cấp sao của các Cuồng Giáo đang hiện diện. Galio Bạo Chúa Galio Ma Vương Galio Chúa Tể Địa Ngục Quỷ Vương Tận Thế",
       "color": "#B91C1C",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 3,
-          "label": "Triệu hồi Galio Hắc Ám",
+          "label": "Galio Bạo Chúa",
           "tier": "bronze",
           "bonus": {
             "shield": 180
@@ -30,7 +30,7 @@
         },
         {
           "count": 6,
-          "label": "Galio Bạo Chúa mạnh hơn",
+          "label": "Galio Ma Vương",
           "tier": "gold",
           "bonus": {
             "shield": 320,
@@ -39,7 +39,7 @@
         },
         {
           "count": 9,
-          "label": "Galio Chúa Tể hủy diệt",
+          "label": "Galio Chúa Tể Địa Ngục",
           "tier": "prismatic",
           "bonus": {
             "shield": 500,
@@ -52,14 +52,14 @@
     {
       "id": "elderwood",
       "name": "Thần Rừng",
-      "description": "Mỗi 2s cộng dồn Giáp, KP, SMCK và SMPT.",
+      "description": "Sau mỗi 2 giây, tất cả tướng Thần Rừng tăng kích cỡ và nhận thêm chỉ số. Hiệu ứng này cộng dồn tối đa 5 lần. 15 Giáp/KP, 8 SMCK/SMPT",
       "color": "#22C55E",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "+15 Giáp/KP, +5 SMCK/SMPT/2s",
+          "label": "15 Giáp/KP, 8 SMCK/SMPT",
           "tier": "bronze",
           "bonus": {
             "armor": 15,
@@ -68,7 +68,7 @@
         },
         {
           "count": 6,
-          "label": "+25 Giáp/KP, +10 SMCK/SMPT/2s",
+          "label": "20 Giáp/KP, 12 SMCK/SMPT",
           "tier": "gold",
           "bonus": {
             "armor": 25,
@@ -77,7 +77,7 @@
         },
         {
           "count": 9,
-          "label": "+40 Giáp/KP, +20 SMCK/SMPT/2s",
+          "label": "30 Giáp/KP, 20 SMCK/SMPT",
           "tier": "prismatic",
           "bonus": {
             "armor": 40,
@@ -91,14 +91,14 @@
     {
       "id": "warlord",
       "name": "Chiến Tướng",
-      "description": "Tăng Máu & SMPT theo số trận thắng.",
+      "description": "Chiến Tướng nhận thêm Máu Máu và SMPT Sức Mạnh Phép Thuật. Mỗi lần thắng giao tranh người chơi sẽ cường hóa chỉ số này thêm 10%, cộng dồn tối đa 5 lần. 300 Máu và 30% SMPT 300 Máu và 30% SMPT Bắt Đầu Giao Tranh: Đội quân của Chiến Tướng tham gia chiến đấu.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "+220 Máu, +20 SMPT",
+          "label": "300 Máu và 30% SMPT",
           "tier": "bronze",
           "bonus": {
             "hp": 220,
@@ -107,7 +107,7 @@
         },
         {
           "count": 6,
-          "label": "+480 Máu, +45 SMPT",
+          "label": "450 Máu và 45% SMPT",
           "tier": "gold",
           "bonus": {
             "hp": 480,
@@ -116,7 +116,7 @@
         },
         {
           "count": 9,
-          "label": "+850 Máu, +75 SMPT",
+          "label": "700 Máu và 70% SMPT",
           "tier": "prismatic",
           "bonus": {
             "hp": 850,
@@ -130,14 +130,14 @@
     {
       "id": "spirit",
       "name": "Linh Hồn",
-      "description": "Lần tung chiêu đầu tiên buff Tốc đánh cả đội.",
+      "description": "Lần đầu tiên mỗi tướng Linh Hồn tung chiêu, tất cả đồng minh nhận thêm Tốc đánh Tốc Độ Đánh. 15% Tốc đánh",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+22% TĐ toàn đội",
+          "label": "15% Tốc đánh",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.22
@@ -145,7 +145,7 @@
         },
         {
           "count": 4,
-          "label": "+42% TĐ toàn đội",
+          "label": "25% Tốc đánh",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.42
@@ -157,14 +157,14 @@
     {
       "id": "enlightened",
       "name": "Khai Sáng",
-      "description": "Tăng tốc độ hồi năng lượng khi đánh/bị đánh.",
+      "description": "Tướng Khai Sáng tăng Năng lượng nhiều hơn tướng bình thường. Nhiều hơn 50% Năng lượng",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+40% hồi Mana (+3/s)",
+          "label": "Nhiều hơn 50% Năng lượng",
           "tier": "bronze",
           "bonus": {
             "manaPerSec": 3
@@ -172,7 +172,7 @@
         },
         {
           "count": 4,
-          "label": "+75% hồi Mana (+6/s)",
+          "label": "Nhiều hơn 100% Năng lượng",
           "tier": "gold",
           "bonus": {
             "manaPerSec": 6
@@ -180,7 +180,7 @@
         },
         {
           "count": 6,
-          "label": "+120% hồi Mana (+10/s)",
+          "label": "Nhiều hơn 150% Năng lượng",
           "tier": "prismatic",
           "bonus": {
             "manaPerSec": 10
@@ -192,14 +192,14 @@
     {
       "id": "divine",
       "name": "Thánh Thần",
-      "description": "Giảm sát thương nhận và gây thêm sát thương chuẩn.",
+      "description": "Sau khi tấn công 6 lần hoặc khi Máu xuống dưới 50%, tướng Thánh Thần loại bỏ tất cả hiệu ứng khống chế và thăng hoa, nhận Chống chịu Chống Chịu và gây thêm sát thương chuẩn trong 6 giây. 25% Chống chịu và 25% sát thương chuẩn",
       "color": "#FEF08A",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+20% ST chuẩn, 15% giảm ST",
+          "label": "25% Chống chịu và 25% sát thương chuẩn",
           "tier": "bronze",
           "bonus": {
             "damageAmp": 0.18,
@@ -208,7 +208,7 @@
         },
         {
           "count": 4,
-          "label": "+35% ST chuẩn, 25% giảm ST",
+          "label": "40% Chống chịu và 40% sát thương chuẩn",
           "tier": "gold",
           "bonus": {
             "damageAmp": 0.3,
@@ -217,7 +217,7 @@
         },
         {
           "count": 6,
-          "label": "+50% ST chuẩn, 35% giảm ST",
+          "label": "55% Chống chịu và 55% sát thương chuẩn",
           "tier": "prismatic",
           "bonus": {
             "damageAmp": 0.45,
@@ -231,14 +231,14 @@
     {
       "id": "dusk",
       "name": "U Hồn",
-      "description": "Tăng Sức mạnh phép thuật cho cả đội.",
+      "description": "Tướng U Hồn tăng Sát thương Kỹ năng cho đồng đội. Tất cả đồng minh nhận 20% Sát thương Kỹ năng Và tướng U Hồn nhận thêm None% 20% Sát thương Kỹ năng cho tất cả, tướng U Hồn nhận thêm None%",
       "color": "#8B5CF6",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+20% SMPT toàn đội",
+          "label": "Tất cả đồng minh nhận 20% Sát thương Kỹ năng",
           "tier": "bronze",
           "bonus": {
             "ap": 20
@@ -246,7 +246,7 @@
         },
         {
           "count": 4,
-          "label": "+50% SMPT toàn đội",
+          "label": "Và tướng U Hồn nhận thêm 50%",
           "tier": "gold",
           "bonus": {
             "ap": 50
@@ -254,27 +254,27 @@
         },
         {
           "count": 6,
-          "label": "+90% SMPT toàn đội",
+          "label": "40% Sát thương Kỹ năng cho tất cả, tướng U Hồn nhận thêm 70%",
           "tier": "prismatic",
           "bonus": {
             "ap": 90
           }
         }
       ],
-      "emblemComponent": "rod",
-      "mechanicKey": "dusk"
+      "mechanicKey": "dusk",
+      "emblemComponent": "rod"
     },
     {
       "id": "fortune",
       "name": "Thần Tài",
-      "description": "Thưởng thêm Vàng và vật phẩm khi kết thúc chuỗi thua.",
+      "description": "Thắng giao tranh người chơi sẽ cho bạn thêm báu vật. Không nhận được báu vật trong thời gian càng lâu, phần thưởng sẽ càng lớn! Chiến thắng sẽ cho thêm 1 ngọc báu vật hiếm. Huyền thoại kể rằng có ngày Cây Tiền Tài sẽ nổi dậy để chiến đấu.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Thưởng vàng lớn khi thắng",
+          "label": "Thắng giao tranh người chơi sẽ cho bạn thêm báu vật. Không nhận được báu vật trong thời gian càng lâu, phần thưởng sẽ càng lớn!",
           "tier": "bronze",
           "bonus": {
             "hp": 120
@@ -282,7 +282,7 @@
         },
         {
           "count": 6,
-          "label": "Mưa kho báu cực lớn",
+          "label": "Chiến thắng sẽ cho thêm 1 ngọc báu vật hiếm.",
           "tier": "gold",
           "bonus": {
             "hp": 280
@@ -294,14 +294,14 @@
     {
       "id": "moonlight",
       "name": "Nguyệt Tộc",
-      "description": "Tăng bậc sao cho tướng thấp sao nhất.",
+      "description": "Khi bắt đầu giao tranh, một số tướng Nguyệt Tộc sẽ được tăng thêm sao đến khi giao tranh kết thúc. (Ưu tiên tướng có cấp sao thấp nhất. Nếu cùng cấp sao, vị tướng mang nhiều trang bị hơn sẽ được chọn.) 1 Tướng",
       "color": "#C4B5FD",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "+1 sao cho tướng thấp nhất",
+          "label": "1 Tướng",
           "tier": "gold",
           "bonus": {
             "hp": 180,
@@ -314,14 +314,14 @@
     {
       "id": "ninja",
       "name": "Nhẫn Giả",
-      "description": "Chỉ kích hoạt khi có 1 hoặc 4 Nhẫn Giả.",
+      "description": "Nhẫn Giả nhận thêm SMCK Sức Mạnh Công Kích và SMPT Sức Mạnh Phép Thuật. Đặc tính này chỉ kích hoạt khi bạn có 1 hoặc 4 tướng Nhẫn Giả khác nhau. Nhẫn Giả nhận 50% SMCK và 50 SMPT Tất cả Nhẫn Giả 50% SMCK và 50 SMPT",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+50 SMCK & SMPT",
+          "label": "Nhẫn Giả nhận 50% SMCK và 50 SMPT",
           "tier": "silver",
           "bonus": {
             "ad": 40,
@@ -330,7 +330,7 @@
         },
         {
           "count": 4,
-          "label": "+120 SMCK & SMPT",
+          "label": "Tất cả Nhẫn Giả 140% SMCK và 140 SMPT",
           "tier": "gold",
           "bonus": {
             "ad": 95,
@@ -343,14 +343,14 @@
     {
       "id": "exile",
       "name": "Độc Hành",
-      "description": "Nhận lá chắn lớn nếu đứng tách biệt.",
+      "description": "Nếu tướng Độc Hành không có đồng minh liền kề khi bắt đầu giao tranh, họ nhận được: Lá chắn bằng 50% Máu tối đa VÀ None% Hút máu toàn phần",
       "color": "#E2E8F0",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+450 Khiên đầu trận",
+          "label": "Lá chắn bằng 50% Máu tối đa",
           "tier": "silver",
           "bonus": {
             "shield": 450
@@ -358,7 +358,7 @@
         },
         {
           "count": 2,
-          "label": "+450 Khiên & +80% Hút máu",
+          "label": "VÀ 60% Hút máu toàn phần",
           "tier": "gold",
           "bonus": {
             "shield": 450,
@@ -371,7 +371,7 @@
     {
       "id": "emperor",
       "name": "Hoàng Đế",
-      "description": "Azir triệu hồi 2 Lính Cát bảo vệ.",
+      "description": "Azir được triển khai với 2 Lính Cát có thể được đặt ở bất cứ đâu trên chiến trận. Chúng chỉ đứng yên, không tấn công và sẽ biến mất nếu Azir bị hạ gục.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
@@ -390,7 +390,7 @@
     {
       "id": "tormented",
       "name": "Quái Nhân",
-      "description": "Biến hóa kỹ năng theo giao tranh.",
+      "description": "Tướng Biến Thể có thể chọn dạng tiến hóa sau 3 trận chiến, cường hóa khả năng của bản thân.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -410,7 +410,7 @@
     {
       "id": "boss",
       "name": "Đại Ca",
-      "description": "Dưới 40% máu ngồi gập bụng hồi phục đầy máu.",
+      "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn sẽ rời khỏi giao tranh để gập bụng. Mỗi cú gập bụng sẽ hồi lại 15% Máu tối đa và cho hắn thêm 40% Tốc Độ Đánh và Tốc Độ Di Chuyển. Nếu hồi được đầy Máu, trở lại trận chiến ở trạng thái Máu Chiến: toàn bộ sát thương từ đòn đánh và kỹ năng sẽ là sát thương chuẩn. Nếu tất cả...",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -430,14 +430,14 @@
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Tăng mạnh Giáp cho Tiên Phong.",
+      "description": "Tướng Tiên Phong nhận thêm Giáp Giáp và Kháng phép Kháng Phép. 125 Giáp và 20 Kháng phép",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+50 Giáp",
+          "label": "125 Giáp và 20 Kháng phép",
           "tier": "bronze",
           "bonus": {
             "armor": 50
@@ -445,7 +445,7 @@
         },
         {
           "count": 4,
-          "label": "+120 Giáp",
+          "label": "275 Giáp và 40 Kháng phép",
           "tier": "gold",
           "bonus": {
             "armor": 120
@@ -453,27 +453,27 @@
         },
         {
           "count": 6,
-          "label": "+220 Giáp",
+          "label": "450 Giáp và 60 Kháng phép",
           "tier": "prismatic",
           "bonus": {
             "armor": 220
           }
         }
       ],
-      "emblemComponent": "sword",
-      "mechanicKey": "vanguard"
+      "mechanicKey": "vanguard",
+      "emblemComponent": "sword"
     },
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Tung chiêu 2 lần liên tiếp.",
+      "description": "Phù Thủy sẽ tung Kỹ Năng hai lần, với tổng SMPT Sức Mạnh Phép Thuật được thay đổi. 80% SMPT 80% SMPT, các Phù Thủy sẽ tung chiêu thường xuyên hơn RẤT NHIỀU",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Tung chiêu 2 lần (80% lực)",
+          "label": "80% SMPT",
           "tier": "bronze",
           "bonus": {
             "ap": 20
@@ -502,14 +502,14 @@
     {
       "id": "sharpshooter",
       "name": "Thiện Xạ",
-      "description": "Đòn đánh và kỹ năng nảy sang kẻ địch gần.",
+      "description": "Đòn đánh và kỹ năng của tướng Thiện Xạ sẽ nảy bật vào những mục tiêu cạnh đó, gây một phần sát thương. nảy bật 1 lần, sát thương giảm đi 55%",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Nảy 1 lần (45% ST)",
+          "label": "nảy bật 1 lần, sát thương giảm đi 55%",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.18
@@ -517,7 +517,7 @@
         },
         {
           "count": 4,
-          "label": "Nảy 2 lần (55% ST)",
+          "label": "nảy bật 2 lần, sát thương giảm đi 50%",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.35
@@ -525,7 +525,7 @@
         },
         {
           "count": 6,
-          "label": "Nảy 3 lần (65% ST)",
+          "label": "nảy bật 3 lần, sát thương giảm đi 45%",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.55
@@ -537,14 +537,14 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nhảy hàng sau và tăng Chí mạng kỹ năng.",
+      "description": "Nội Tại: Nhảy vào hàng sau đội hình địch khi giao tranh bắt đầu. Kỹ năng của Sát Thủ có thể chí mạng và họ nhận thêm TLCM Tỉ Lệ Chí Mạng và STCM Sát Thương Chí Mạng. 10% TLCM và 25% STCM",
       "color": "#F43F5E",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+25% CM, nhảy hàng sau",
+          "label": "10% TLCM và 25% STCM",
           "tier": "bronze",
           "bonus": {
             "critChance": 0.25
@@ -552,7 +552,7 @@
         },
         {
           "count": 4,
-          "label": "+45% CM, +20% ST",
+          "label": "30% TLCM và 55% STCM",
           "tier": "gold",
           "bonus": {
             "critChance": 0.45,
@@ -561,7 +561,7 @@
         },
         {
           "count": 6,
-          "label": "+70% CM, +40% ST",
+          "label": "50% TLCM và 90% STCM",
           "tier": "prismatic",
           "bonus": {
             "critChance": 0.7,
@@ -575,14 +575,14 @@
     {
       "id": "adept",
       "name": "Đại Sư",
-      "description": "Làm chậm Tốc đánh kẻ địch đầu trận.",
+      "description": "Đại Sư kìm hãm nhịp độ trận chiến, giảm Tốc độ Đánh tất cả kẻ địch đi 50% trong một vài giây đầu tiên của trận chiến. 2 giây",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "Chậm 50% TĐ địch (2s)",
+          "label": "2 giây",
           "tier": "bronze",
           "bonus": {
             "mr": 25
@@ -590,7 +590,7 @@
         },
         {
           "count": 3,
-          "label": "Chậm 50% TĐ địch (3.5s)",
+          "label": "3.5 giây",
           "tier": "gold",
           "bonus": {
             "mr": 45
@@ -598,7 +598,7 @@
         },
         {
           "count": 4,
-          "label": "Chậm 50% TĐ địch (6s)",
+          "label": "6 giây",
           "tier": "prismatic",
           "bonus": {
             "mr": 75
@@ -610,14 +610,14 @@
     {
       "id": "mystic",
       "name": "Bí Ẩn",
-      "description": "Tăng Kháng phép cho cả đội.",
+      "description": "Đội của bạn nhận thêm Kháng phép Kháng Phép. 40 Kháng phép",
       "color": "#2DD4BF",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+40 KP toàn đội",
+          "label": "40 Kháng phép",
           "tier": "bronze",
           "bonus": {
             "mr": 40
@@ -625,7 +625,7 @@
         },
         {
           "count": 4,
-          "label": "+95 KP toàn đội",
+          "label": "150 Kháng phép",
           "tier": "gold",
           "bonus": {
             "mr": 95
@@ -645,14 +645,14 @@
     {
       "id": "keeper",
       "name": "Hộ Pháp",
-      "description": "Đầu trận tạo lá chắn cho bản thân & đồng minh.",
+      "description": "Khi bắt đầu giao tranh, tướng Hộ Pháp tạo Lá chắn cho bản thân và tất cả đồng minh quanh mình trong vài giây. Lá chắn này mạnh hơn 50% trên các Hộ Pháp. 175 Lá chắn, 12 giây",
       "color": "#FBBF24",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+175 Khiên toàn đội",
+          "label": "175 Lá chắn, 12 giây",
           "tier": "bronze",
           "bonus": {
             "shield": 175
@@ -660,7 +660,7 @@
         },
         {
           "count": 4,
-          "label": "+310 Khiên toàn đội",
+          "label": "225 Lá chắn, 12 giây",
           "tier": "gold",
           "bonus": {
             "shield": 310
@@ -668,7 +668,7 @@
         },
         {
           "count": 6,
-          "label": "+500 Khiên toàn đội",
+          "label": "275 Lá chắn, 12 giây",
           "tier": "prismatic",
           "bonus": {
             "shield": 500
@@ -680,14 +680,14 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Tăng lượng lớn Máu tối đa.",
+      "description": "Đấu Sĩ nhận thêm Máu Máu và SMCK Sức Mạnh Công Kích. 400 Máu và 10% SMCK",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+350 Máu",
+          "label": "400 Máu và 10% SMCK",
           "tier": "bronze",
           "bonus": {
             "hp": 350
@@ -695,7 +695,7 @@
         },
         {
           "count": 4,
-          "label": "+750 Máu",
+          "label": "700 Máu và 20% SMCK",
           "tier": "gold",
           "bonus": {
             "hp": 750
@@ -703,7 +703,7 @@
         },
         {
           "count": 6,
-          "label": "+1200 Máu",
+          "label": "1000 Máu và 40% SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 1200
@@ -715,14 +715,14 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Cộng dồn Tốc đánh mỗi đòn.",
+      "description": "Thiên Phú: Tướng Song Đấu di chuyển nhanh hơn. Đòn đánh của tướng Song Đấu cho thêm Tốc đánh Tốc Độ Đánh, tối đa 10 cộng dồn. 10% Tốc đánh mỗi cộng dồn",
       "color": "#0EA5E9",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+12% TĐ mỗi đòn",
+          "label": "10% Tốc đánh mỗi cộng dồn",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.25
@@ -730,7 +730,7 @@
         },
         {
           "count": 4,
-          "label": "+22% TĐ mỗi đòn",
+          "label": "15% Tốc đánh mỗi cộng dồn",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.5
@@ -738,27 +738,27 @@
         },
         {
           "count": 6,
-          "label": "+35% TĐ mỗi đòn",
+          "label": "25% Tốc đánh mỗi cộng dồn",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.8
           }
         }
       ],
-      "emblemComponent": "bow",
-      "mechanicKey": "duelist"
+      "mechanicKey": "duelist",
+      "emblemComponent": "bow"
     },
     {
       "id": "hunter",
       "name": "Thợ Săn",
-      "description": "Định kỳ bắn phát bonus vào kẻ địch thấp máu.",
+      "description": "Mỗi vài giây, các Thợ Săn sẽ tấn công vào kẻ địch thấp Máu nhất, gây thêm sát thương. Thêm 125% sát thương mỗi 3.5 giây",
       "color": "#A3E635",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+25% ST mục tiêu yếu",
+          "label": "Thêm 125% sát thương mỗi 3.5 giây",
           "tier": "bronze",
           "bonus": {
             "ad": 20
@@ -766,7 +766,7 @@
         },
         {
           "count": 3,
-          "label": "+40% ST mục tiêu yếu",
+          "label": "Thêm 150% sát thương mỗi 3 giây",
           "tier": "silver",
           "bonus": {
             "ad": 35
@@ -774,7 +774,7 @@
         },
         {
           "count": 4,
-          "label": "+60% ST mục tiêu yếu",
+          "label": "Thêm 175% sát thương mỗi 2.5 giây",
           "tier": "gold",
           "bonus": {
             "ad": 55
@@ -786,14 +786,14 @@
     {
       "id": "dazzler",
       "name": "Mê Hoặc",
-      "description": "Kỹ năng làm giảm sát thương kẻ địch.",
+      "description": "Kỹ năng của tướng Mê Hoặc giảm Sức Mạnh Công Kích của kẻ địch trúng chiêu trong 8 giây. Giảm 40% Sức Mạnh Công Kích",
       "color": "#34D399",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Giảm 30% ST địch",
+          "label": "Giảm 40% Sức Mạnh Công Kích",
           "tier": "bronze",
           "bonus": {
             "ap": 20
@@ -801,7 +801,7 @@
         },
         {
           "count": 4,
-          "label": "Giảm 50% ST địch",
+          "label": "Giảm 80% Sức Mạnh Công Kích",
           "tier": "gold",
           "bonus": {
             "ap": 45
@@ -813,14 +813,14 @@
     {
       "id": "shade",
       "name": "Bóng Ma",
-      "description": "Mỗi 3 đòn ẩn thân ra sau kẻ địch.",
+      "description": "Nội tại: Khi bắt đầu giao tranh, các Bóng Ma dịch chuyển ra tuyến sau đội hình kẻ địch. Các tướng Bóng Ma sẽ lẩn khuất vào trong bóng tối sau mỗi 3 đòn đánh, trở nên tàng hình đồng thời khiến đòn đánh tiếp theo gây thêm sát thương phép. Thêm 125 sát thương",
       "color": "#475569",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+20% ST & CM",
+          "label": "Thêm 125 sát thương",
           "tier": "bronze",
           "bonus": {
             "damageAmp": 0.18,
@@ -829,7 +829,7 @@
         },
         {
           "count": 4,
-          "label": "+45% ST & CM",
+          "label": "Thêm 750 sát thương",
           "tier": "gold",
           "bonus": {
             "damageAmp": 0.38,
