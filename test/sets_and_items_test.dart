@@ -82,10 +82,10 @@ void main() {
       expect(AugmentsData.hextechPortals.length, 4);
     });
 
-    test('art_manifest maps all 1208 champions to existing portraits AND non-null chibi sprites', () {
+    test('art_manifest maps all 1209 champions to existing portraits AND non-null chibi sprites', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-      expect(manifest.length, 1208);
+      expect(manifest.length, 1209);
       for (final entry in manifest.entries) {
         final m = entry.value as Map<String, dynamic>;
         expect(File(m['portrait'] as String).existsSync(), isTrue,

@@ -164,42 +164,52 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Tinh Linh được nâng cấp, 12% SMCK/SMPT",
+          "label": "Tinh Linh được nâng cấp, +12% SMCK/SMPT",
           "tier": "bronze",
           "bonus": {
-            "hp": 220
+            "hp": 220,
+            "ad": 12,
+            "ap": 12
           }
         },
         {
           "count": 5,
-          "label": "Tinh Linh luôn xuất hiện trong cửa hàng, 30% SMCK/SMPT",
+          "label": "Tinh Linh luôn xuất hiện trong cửa hàng, +30% SMCK/SMPT",
           "tier": "silver",
           "bonus": {
-            "hp": 440
+            "hp": 440,
+            "ad": 30,
+            "ap": 30
           }
         },
         {
           "count": 7,
-          "label": "Nhận 4 vàng sau khi mua Tinh Linh, 55% SMCK/SMPT",
+          "label": "Nhận 4 vàng sau khi mua Tinh Linh, +55% SMCK/SMPT",
           "tier": "gold",
           "bonus": {
-            "hp": 660
+            "hp": 660,
+            "ad": 55,
+            "ap": 55
           }
         },
         {
           "count": 9,
-          "label": "Bạn có thể mua 2 Tinh Linh mỗi vòng, 65% SMCK/SMPT",
+          "label": "Bạn có thể mua 2 Tinh Linh mỗi vòng, +65% SMCK/SMPT",
           "tier": "gold",
           "bonus": {
-            "hp": 880
+            "hp": 880,
+            "ad": 65,
+            "ap": 65
           }
         },
         {
           "count": 11,
-          "label": "Tinh Linh tràn ngập sức mạnh, 100% SMCK/SMPT",
+          "label": "Tinh Linh tràn ngập sức mạnh, +100% SMCK/SMPT",
           "tier": "prismatic",
           "bonus": {
-            "hp": 1100
+            "hp": 1100,
+            "ad": 100,
+            "ap": 100
           }
         }
       ],
@@ -817,7 +827,7 @@
           }
         }
       ],
-      "mechanicKey": "moonlight"
+      "mechanicKey": "s18_lunar"
     },
     {
       "id": "monolith",
@@ -1610,7 +1620,7 @@
       "armor": 30,
       "mr": 30,
       "startMana": 15,
-      "maxMana": 3,
+      "maxMana": 60,
       "spriteArchetype": "archer",
       "primaryColor": "#22C55E",
       "secondaryColor": "#1E293B",
@@ -2667,7 +2677,7 @@
       "armor": 55,
       "mr": 55,
       "startMana": 15,
-      "maxMana": 3,
+      "maxMana": 55,
       "spriteArchetype": "knight",
       "primaryColor": "#22C55E",
       "secondaryColor": "#1E293B",

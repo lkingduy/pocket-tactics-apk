@@ -1,11 +1,26 @@
-# Pocket Tactics v4.5.0 (Chuẩn Hóa Toàn Bộ 19 Mùa TFT • Hệ Tộc, Hiệu Ứng & Danh Sách Tướng Chuẩn Bản Gốc)
+# Pocket Tactics v5.0.0 (Đồ Hoạ & Hiệu Ứng 2.5D • Giảm 30% Buff Ác Mộng/Huyền Thoại • Chuẩn Hóa Toàn Bộ Tộc/Hệ & Tướng 19 Mùa)
 
-Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **16-bit Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
+Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v4.5.0)
-Tải trực tiếp file [`releases/pocket-tactics-v4.5.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v4.5.0.apk) (phiên bản `v4.5.0`, `61.7 MiB` / `64.7 MB`).
+## Tải file APK mới nhất (v5.0.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.0.0.apk) (phiên bản `v5.0.0`, `61.9 MiB` / `64.9 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.0.0 (Đồ Hoạ & Hiệu Ứng 2.5D • Giảm 30% Buff Độ Khó Cao • Rà Soát 19 Mùa Tộc/Hệ & Tướng)
+- **Giảm 30% buff cho độ khó Ác Mộng & Huyền Thoại (`buff_mới = buff_cũ × 0.70`)**:
+  - **Chỉ số PvP & PvE**: giảm tương ứng máu/công/AP/tốc đánh/kháng của bot và quái PvE (*Ác Mộng*: `+7%` chỉ số PvP, `+10.5%` PvE; *Huyền Thoại*: `+14%` máu / `+12.6%` công PvP, `+21%` máu / `+19.6%` công PvE).
+  - **Kinh tế & tài nguyên AI**: điều chỉnh giảm lượng vàng/XP/mảnh đồ/lượt roll miễn phí theo Stage, tỷ lệ Lucky Shop (`8.4%` Ác Mộng / `12.6%` Huyền Thoại), phần thưởng Đền Rồng Kho Báu và Máy Nhân Bản rơi từ PvE cho bot; cập nhật mô tả độ khó cho khớp số liệu mới.
+- **Nâng cấp lớn về đồ hoạ & hiệu ứng theo phong cách 2.5D**:
+  - **Lưới lục giác & sàn đấu 2.5D**: chiếu phối cảnh nghiêng (`HexLayout` mới với `tiltY = 0.74`, `farScale = 0.80`, `nearScale = 1.08`), `hitTest` elip chính xác cho toàn bộ 56 ô; dựng khối sàn đấu nổi 3D với vách đá phía trước, ô hex đùn khối vát cạnh, đường phân chia giữa sân phát sáng, tia sáng god-rays và hạt môi trường 2 lớp parallax.
+  - **Tướng & thanh máu 2.5D**: bóng đổ định hướng 2 lớp kết hợp AO tiếp đất, bệ nâng 3D dưới chân tướng, tỉ lệ thu phóng theo chiều sâu `perspectiveScaleAt`, và thanh máu bóng mờ trắng/vàng trễ (`displayHp`) mượt khi nhận sát thương.
+  - **Pipeline VFX 2 lớp & vật lý 3D**: tách lớp hiệu ứng mặt đất / trên không (vệt sáng sàn dưới `laserBeam`, cột ánh sáng thể tích trên ô tiêu điểm/hover), đạn bay quỹ đạo parabol có bóng dưới sàn và hạt vật lý nảy 3D khi chạm đất.
+  - **Vòng Đi Chợ 2.5D**: bục xoay tròn đùn khối nhiều tầng có bóng đổ, vòng sáng, vạch nan hoa xoay, sắp xếp thứ tự vẽ theo chiều sâu Y, bệ tướng 3D và đèn rọi thể tích cho ô đang theo dõi.
+- **Rà soát & sửa lỗi toàn bộ tộc/hệ và tướng trên cả 19 mùa (`1.209` tướng khớp `assets/art_manifest.json`)**:
+  - **Sửa dữ liệu gốc 10 mùa**: chỉnh mana/chỉ số sai (*S16 Seraphine, S17 Gnar, S18 Caitlyn/Master Yi, S19 Locke*); bổ sung **`Ezreal Tối Thượng` (5g)** để kích hoạt mốc `parallel` (2) Mùa 8; sửa mốc/hệ và `mechanicKey` cho *S9 (deadeye, vanquisher, slayer), S11 (dragonlord, mythic, reaper), S12 (scholar), S13 (emissary, family), S15 (mentor), S16 (demacia, shurima, yordle), S17 (mecha, nova, timebreaker), S18 (s18_lunar, blossom)*.
+  - **Sửa logic đếm & kích hoạt tộc/hệ**: hỗ trợ tộc `collab` động xuyên suốt UI & combat, đếm tổng sao `kda` Mùa 19 (lên tới 21+ sao), luật kích hoạt đúng 1 hoặc 4 tướng cho `emissary` Mùa 13.
+  - **Sửa lỗi engine & bổ sung cơ chế thiếu**: sửa lệch ID (`ranger`, `skirmisher`, `duelist`, `sharpshooter`) qua `unitHasMechanic`; sửa lỗi `spirit`, đảo ngược `steel_invuln`, `pentakill`, `challenger`/`edgelord` và cân bằng `mage` double-cast; triển khai đầy đủ loạt tộc/hệ còn thiếu (*gunslinger, cannoneer, warrior, poison, whispers, star_guardian, protector, coven, starcaller + hồi máu Linh Thú PvP, demolitionist, dazzler, inferno, slayer, scalescorn, juggernaut, electric, thorn_reflect, predator, boss, divine, revenant, soulbound, light, dark_star, hellion*).
+  - **Kiểm thử tự động**: bổ sung `test/v10_update_audit_test.dart`; vượt qua **`79/79` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v4.5.0 (Đồng Bộ Chính Xác Hệ Tộc, Hiệu Ứng & Tướng Cả 19 Mùa Theo Dữ Liệu Gốc TFT)
 - **Đồng bộ 100% dữ liệu gốc Riot TFT trên cả 19 mùa (`569` tộc/hệ, `1.208` tướng)** bằng script `tools/sync_authentic_tft_sets.py` từ dữ liệu chính thức (MetaTFT / CommunityDragon / tftset.com):

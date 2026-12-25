@@ -253,7 +253,8 @@
             "ad": 32
           }
         }
-      ]
+      ],
+      "mechanicKey": "dragonlord"
     },
     {
       "id": "dryad",
@@ -666,34 +667,43 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+8% Máu, 11% SMPTSMCK",
+          "label": "+8% Máu, +11% SMCK/SMPT",
           "tier": "bronze",
           "bonus": {
+            "hp": 90,
+            "ad": 11,
             "ap": 11
           }
         },
         {
           "count": 5,
-          "label": "+18% Máu, 22% SMPTSMCK",
+          "label": "+18% Máu, +22% SMCK/SMPT",
           "tier": "silver",
           "bonus": {
+            "hp": 200,
+            "ad": 22,
             "ap": 22
           }
         },
         {
           "count": 7,
-          "label": "+25% Máu, 35% SMPTSMCK",
+          "label": "+25% Máu, +35% SMCK/SMPT",
           "tier": "gold",
           "bonus": {
+            "hp": 320,
+            "ad": 35,
             "ap": 35
           }
         },
         {
           "count": 10,
-          "label": "Hóa thành Sử Thi ngay lập tức. Tăng các chỉ số thêm 250%.",
+          "label": "Hóa thành Sử Thi ngay lập tức. Tăng mạnh toàn bộ chỉ số!",
           "tier": "prismatic",
           "bonus": {
-            "ap": 35
+            "hp": 680,
+            "ad": 75,
+            "ap": 85,
+            "damageAmp": 0.25
           }
         }
       ],
@@ -754,7 +764,8 @@
           "label": "Ngoài ra, các tướng Tử Thần sẽ khiến kẻ địch chảy máu, gây thêm 50% sát thương chuẩn trong vòng 2 giây.",
           "tier": "gold",
           "bonus": {
-            "critChance": 0.25
+            "critChance": 0.35,
+            "damageAmp": 0.25
           }
         }
       ],

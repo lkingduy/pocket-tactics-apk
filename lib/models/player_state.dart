@@ -27,8 +27,8 @@ enum BotDifficulty {
         BotDifficulty.easy => 'Bot đánh thư giãn, ít xoay bài, phù hợp tập đội hình & lên 3★.',
         BotDifficulty.hard => 'Bot giữ lợi tức chuẩn TFT, lên cấp đúng nhịp & ghép tộc/hệ tốt.',
         BotDifficulty.veryHard => 'Bot meta Cao Thủ: khóa khung tộc/hệ, chuyển đồ sang chủ lực & roll-down đúng mốc.',
-        BotDifficulty.nightmare => 'Bot Thách Đấu SIÊU GẮT: AI tối ưu BIS + khắc chế, quái PvE & bot được tăng tốc mạnh (+10% chỉ số).',
-        BotDifficulty.legendary => 'Bot Chung Kết TG ÁC CHIẾN: AI cực gắt, full BIS + counter vị trí, thưởng kinh tế & +20% máu/công.',
+        BotDifficulty.nightmare => 'Bot Thách Đấu SIÊU GẮT: AI tối ưu BIS + khắc chế, quái PvE & bot được tăng tốc mạnh (+7% chỉ số).',
+        BotDifficulty.legendary => 'Bot Chung Kết TG ÁC CHIẾN: AI cực gắt, full BIS + counter vị trí, thưởng kinh tế & +14% máu/công.',
       };
 
   static BotDifficulty fromString(String? value) => switch (value) {

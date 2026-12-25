@@ -278,8 +278,11 @@ class GameController extends ChangeNotifier {
 
   bool get isScouting => scoutedPlayerId != null && scoutedPlayerId != human.id;
 
-  SynergyResult get viewedSynergies =>
-      SynergyCalculator.calculate(viewedPlayer.boardUnits, set);
+  SynergyResult get viewedSynergies => SynergyCalculator.calculate(
+        viewedPlayer.boardUnits,
+        set,
+        collabChampionIds: match.collabChampionIds,
+      );
 
   int get humanUsedSlots => ShopManager.usedTeamSlots(human, set);
 
@@ -1431,7 +1434,11 @@ class GameController extends ChangeNotifier {
   // --- Sets 16 & 19: Unlockable Champions ---
   String? checkUnlocks(PlayerState p) {
     if (!set.features.hasUnlocks) return null;
-    final syn = SynergyCalculator.calculate(p.boardUnits, set);
+    final syn = SynergyCalculator.calculate(
+      p.boardUnits,
+      set,
+      collabChampionIds: match.collabChampionIds,
+    );
     final activeTraitCount = syn.traits.where((t) => t.isActive).length;
     final equippedItemsCount =
         p.units.fold<int>(0, (sum, u) => sum + u.itemIds.length);
@@ -1516,12 +1523,17 @@ class GameController extends ChangeNotifier {
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       final isHigh = match.difficulty == BotDifficulty.nightmare ||
           match.difficulty == BotDifficulty.legendary;
-      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 4 : 0);
+      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 3 : 0);
       b.itemBag.add(ItemsData.standardComponentIds[
           _rng.nextInt(ItemsData.standardComponentIds.length)]);
       if (isHigh) {
-        b.itemBag.add(ItemsData.combinedItems[
-            _rng.nextInt(ItemsData.combinedItems.length)].id);
+        if (_rng.nextDouble() < 0.70) {
+          b.itemBag.add(ItemsData.combinedItems[
+              _rng.nextInt(ItemsData.combinedItems.length)].id);
+        } else {
+          b.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
       } else if (match.difficulty == BotDifficulty.veryHard) {
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
@@ -1723,6 +1735,7 @@ class GameController extends ChangeNotifier {
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
+        collabChampionIds: match.collabChampionIds,
         difficulty: match.difficulty,
       );
     } else {
@@ -1735,6 +1748,7 @@ class GameController extends ChangeNotifier {
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
+        collabChampionIds: match.collabChampionIds,
         difficulty: match.difficulty,
       );
     }
@@ -2060,9 +2074,19 @@ class GameController extends ChangeNotifier {
         roundResultIsWin = false;
       }
 
+      // Set 7 Starcaller (Soraka) tactician heal in PvP!
+      if (res.starcallerHealTeam0 > 0 && human.alive) {
+        human.hp = min(100, human.hp + res.starcallerHealTeam0);
+        humanTactician.displayHp = human.hp;
+        showToast('TINH NỮ! Hồi +${res.starcallerHealTeam0} HP Linh Thú!');
+      }
+
       if (set.mechanic == SetMechanic.headliner) {
-        final hsActive = SynergyCalculator.calculate(human.boardUnits, set)
-            .isTraitActive('heartsteel');
+        final hsActive = SynergyCalculator.calculate(
+          human.boardUnits,
+          set,
+          collabChampionIds: match.collabChampionIds,
+        ).isTraitActive('heartsteel');
         if (hsActive) {
           final base = res.winnerTeam == 0 ? 12 : 26;
           final mult = human.heartsteelRaisedStakes ? 2 : 1;
@@ -2074,7 +2098,11 @@ class GameController extends ChangeNotifier {
       // Apply all season-accurate PvP economy traits (Pirate, Space Pirate, Fortune, Yordle S6, Punk, etc.)
       TraitMechanics.applyPostPvPRoundEcon(
         player: human,
-        syn: SynergyCalculator.calculate(human.boardUnits, set),
+        syn: SynergyCalculator.calculate(
+          human.boardUnits,
+          set,
+          collabChampionIds: match.collabChampionIds,
+        ),
         wonRound: res.winnerTeam == 0,
         stage: match.stage,
         rng: _rng,
@@ -2095,6 +2123,7 @@ class GameController extends ChangeNotifier {
           pveRound: match.round,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          collabChampionIds: match.collabChampionIds,
           difficulty: match.difficulty,
           seed: _rng.nextInt(1 << 20),
         );
@@ -2103,7 +2132,7 @@ class GameController extends ChangeNotifier {
         final goldGain = match.stage == 1
             ? (match.round <= 2 ? 3 : 4)
             : (match.stage >= 4 ? 8 : 6);
-        b.gold += goldGain + (match.difficulty == BotDifficulty.legendary ? 2 : 0);
+        b.gold += goldGain + (match.difficulty == BotDifficulty.legendary ? 1 : 0);
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
         if (match.stage >= 2 && (isVeryHard || isHigh)) {
@@ -2113,7 +2142,7 @@ class GameController extends ChangeNotifier {
         if (match.stage >= 4 && isHigh) {
           b.itemBag.add(ItemsData.combinedItems[
               _rng.nextInt(ItemsData.combinedItems.length)].id);
-          if (_rng.nextDouble() < (match.difficulty == BotDifficulty.legendary ? 0.45 : 0.25)) {
+          if (_rng.nextDouble() < (match.difficulty == BotDifficulty.legendary ? 0.315 : 0.175)) {
             b.itemBag.add('duplicator');
           }
         }
@@ -2137,6 +2166,7 @@ class GameController extends ChangeNotifier {
           enemyPlayer: b,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          collabChampionIds: match.collabChampionIds,
           difficulty: match.difficulty,
           seed: _rng.nextInt(1 << 20),
         );
@@ -2173,6 +2203,7 @@ class GameController extends ChangeNotifier {
             enemyPlayer: ghost,
             stage: match.stage,
             spotlightHexes: match.spotlightHexes,
+            collabChampionIds: match.collabChampionIds,
             difficulty: match.difficulty,
             seed: _rng.nextInt(1 << 20),
           );

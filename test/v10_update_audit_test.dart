@@ -1,0 +1,184 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pocket_tactics/engine/combat_engine.dart';
+import 'package:pocket_tactics/engine/hex_grid.dart';
+import 'package:pocket_tactics/engine/synergy_calculator.dart';
+import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/set_definition.dart';
+import 'package:pocket_tactics/models/unit_instance.dart';
+import 'package:pocket_tactics/services/set_repository.dart';
+
+SetDefinition _loadSet(String filename) => SetDefinition.fromJson(
+      jsonDecode(File('assets/sets/$filename').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+
+PlayerState _player(String id, List<UnitInstance> units) => PlayerState(
+      id: id,
+      name: id,
+      isHuman: id == 'p0',
+      avatarColorHex: '#38BDF8',
+      units: units,
+    );
+
+void main() {
+  group('v5.0.0 Update Pillar 1: -30% Nightmare & Legendary difficulty buffs', () {
+    test('Nightmare and Legendary PvP/PvE buffs match exact -30% reduction', () {
+      final s1 = _loadSet('set_01_classic.json');
+      final human = _player('p0', [
+        UnitInstance(id: 'h1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
+      ]);
+      final bot = _player('p1', [
+        UnitInstance(id: 'b1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
+      ]);
+
+      final easy = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.easy, seed: 1);
+      final nm = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.nightmare, seed: 1);
+      final leg = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.legendary, seed: 1);
+
+      final eEasy = easy.units.firstWhere((u) => u.team == 1);
+      final eNm = nm.units.firstWhere((u) => u.team == 1);
+      final eLeg = leg.units.firstWhere((u) => u.team == 1);
+
+      expect(eNm.maxHp / eEasy.maxHp, closeTo(1.07, 0.005));
+      expect(eNm.ad / eEasy.ad, closeTo(1.07, 0.005));
+      expect(eNm.ap - eEasy.ap, closeTo(7.0, 0.05));
+      expect(eNm.armor - eEasy.armor, closeTo(4.2, 0.05));
+
+      expect(eLeg.maxHp / eEasy.maxHp, closeTo(1.14, 0.005));
+      expect(eLeg.ad / eEasy.ad, closeTo(1.126, 0.005));
+      expect(eLeg.ap - eEasy.ap, closeTo(12.6, 0.05));
+      expect(eLeg.armor - eEasy.armor, closeTo(8.4, 0.05));
+
+      final pveEasy = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
+      final pveNm = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.nightmare, seed: 1);
+      final pveLeg = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.legendary, seed: 1);
+
+      final peEasy = pveEasy.units.firstWhere((u) => u.isPvE);
+      final peNm = pveNm.units.firstWhere((u) => u.isPvE);
+      final peLeg = pveLeg.units.firstWhere((u) => u.isPvE);
+
+      expect(peNm.maxHp / peEasy.maxHp, closeTo(1.105, 0.005));
+      expect(peLeg.maxHp / peEasy.maxHp, closeTo(1.21, 0.005));
+    });
+  });
+
+  group('v5.0.0 Update Pillar 2: 2.5D HexLayout perspective & hitTest accuracy', () {
+    test('perspectiveScaleAt increases from far row 0 to near row 7 and hitTest hits all 56 hexes', () {
+      for (final size in const [Size(844, 390), Size(960, 540), Size(640, 320)]) {
+        final layout = HexGrid.computeLayout(size);
+        expect(layout.perspectiveScaleAt(7), greaterThan(layout.perspectiveScaleAt(0)));
+        expect(layout.centerOf(7, 3).dy, greaterThan(layout.centerOf(0, 3).dy));
+
+        for (int r = 0; r < HexGrid.rows; r++) {
+          for (int c = 0; c < HexGrid.cols; c++) {
+            final pt = layout.centerOf(r.toDouble(), c.toDouble());
+            final hit = layout.hitTest(pt);
+            expect(hit, HexCoord(r, c), reason: 'Failed hitTest at ($r,$c) for $size');
+          }
+        }
+      }
+    });
+  });
+
+  group('v5.0.0 Update Pillar 3: 19-set data & trait engine audit', () {
+    test('all 19 sets have valid mana, AD >= 20, non-empty traits, and reachable min tiers', () {
+      for (final path in SetRepository.bundledSetAssets) {
+        final s = _loadSet(path.split('/').last);
+        for (final c in s.champions) {
+          expect(c.startMana, lessThanOrEqualTo(c.maxMana),
+              reason: '${s.id}:${c.id} startMana > maxMana');
+          expect(c.maxMana, greaterThanOrEqualTo(20),
+              reason: '${s.id}:${c.id} maxMana < 20');
+          expect(c.ad, greaterThanOrEqualTo(20),
+              reason: '${s.id}:${c.id} ad < 20');
+        }
+        for (final t in s.traits) {
+          final maxCount = s.champions
+              .where((c) => c.traits.contains(t.id))
+              .fold<int>(0, (sum, c) => sum + (c.traits.first == t.id ? c.traitBonusCount : 1));
+          expect(maxCount, greaterThan(0), reason: '${s.id}:${t.id} empty');
+          if (!(s.seasonNumber == 19 && t.id == 'collab')) {
+            expect(maxCount, greaterThanOrEqualTo(t.tiers.first.count),
+                reason: '${s.id}:${t.id} unreachable min tier');
+          }
+        }
+      }
+    });
+
+    test('S8 parallel, S11 dragonlord, S13 emissary, S19 collab & K/DA star count, S2 steel vs S5 ironclad', () {
+      // S8 Parallel (2) reachable with Ezreal + Ultimate Ezreal
+      final s8 = _loadSet('set_08_monsters.json');
+      final syn8 = SynergyCalculator.calculate([
+        UnitInstance(id: 'u1', championId: 's8_ezreal', starLevel: 1, boardRow: 6, boardCol: 2),
+        UnitInstance(id: 'u2', championId: 's8_ultimate_ezreal', starLevel: 1, boardRow: 6, boardCol: 4),
+      ], s8);
+      expect(syn8.isTraitActive('parallel'), isTrue);
+
+      // S11 Dragonlord has mechanicKey
+      final s11 = _loadSet('set_11_inkborn.json');
+      expect(s11.getTrait('dragonlord')!.mechanicKey, 'dragonlord');
+
+      // S13 Emissary enforces exact 1 or 4
+      final s13 = _loadSet('set_13_arcane.json');
+      final em1 = SynergyCalculator.calculate([
+        UnitInstance(id: 'e1', championId: 's13_nami', starLevel: 1, boardRow: 6, boardCol: 1),
+      ], s13);
+      final em2 = SynergyCalculator.calculate([
+        UnitInstance(id: 'e1', championId: 's13_nami', starLevel: 1, boardRow: 6, boardCol: 1),
+        UnitInstance(id: 'e2', championId: 's13_garen', starLevel: 1, boardRow: 4, boardCol: 2),
+      ], s13);
+      final em4 = SynergyCalculator.calculate([
+        UnitInstance(id: 'e1', championId: 's13_nami', starLevel: 1, boardRow: 6, boardCol: 1),
+        UnitInstance(id: 'e2', championId: 's13_garen', starLevel: 1, boardRow: 4, boardCol: 2),
+        UnitInstance(id: 'e3', championId: 's13_ambessa', starLevel: 1, boardRow: 4, boardCol: 3),
+        UnitInstance(id: 'e4', championId: 's13_tristana', starLevel: 1, boardRow: 6, boardCol: 3),
+      ], s13);
+      expect(em1.isTraitActive('emissary'), isTrue);
+      expect(em2.isTraitActive('emissary'), isFalse);
+      expect(em4.isTraitActive('emissary'), isTrue);
+
+      // S19 Collab activates dynamically with collabChampionIds
+      final s19 = _loadSet('set_19_prismatic.json');
+      final collabIds = ['s19_ahri', 's19_garen'];
+      final synCollab = SynergyCalculator.calculate([
+        UnitInstance(id: 'c1', championId: 's19_sona', starLevel: 1, boardRow: 6, boardCol: 2),
+        UnitInstance(id: 'c2', championId: 's19_ahri', starLevel: 1, boardRow: 6, boardCol: 3),
+        UnitInstance(id: 'c3', championId: 's19_garen', starLevel: 1, boardRow: 4, boardCol: 3),
+      ], s19, collabChampionIds: collabIds);
+      expect(synCollab.isTraitActive('collab'), isTrue);
+
+      // S19 K/DA counts total star levels across unique units (7x 3★ = 21!)
+      final kdaChamps = s19.champions.where((c) => c.traits.contains('kda')).take(7).toList();
+      final kdaSyn = SynergyCalculator.calculate(
+        [
+          for (int i = 0; i < kdaChamps.length; i++)
+            UnitInstance(id: 'k$i', championId: kdaChamps[i].id, starLevel: 3, boardRow: 5, boardCol: i),
+        ],
+        s19,
+      );
+      final kdaTrait = kdaSyn.traits.firstWhere((t) => t.trait.id == 'kda');
+      expect(kdaTrait.count, 21);
+      expect(kdaTrait.activeTierIndex, 7);
+
+      // S13 Quickstriker stacks Duelist stacks in CombatEngine
+      final quickIds = s13.champions.where((c) => c.traits.contains('quickstriker')).take(2).toList();
+      final pQ = _player('p0', [
+        for (int i = 0; i < quickIds.length; i++)
+          UnitInstance(id: 'q$i', championId: quickIds[i].id, starLevel: 1, boardRow: 4, boardCol: 2 + i),
+      ]);
+      final eQ = _player('p1', [
+        UnitInstance(id: 'eq1', championId: 's13_garen', starLevel: 2, boardRow: 4, boardCol: 3),
+      ]);
+      final engQ = CombatEngine(set: s13, player: pQ, enemyPlayer: eQ, seed: 3);
+      for (int t = 0; t < 180; t++) {
+        if (engQ.finished) break;
+        engQ.tick(1 / 30);
+      }
+      expect(engQ.units.any((u) => u.team == 0 && u.duelistStacks > 0), isTrue);
+    });
+  });
+}

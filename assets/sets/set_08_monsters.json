@@ -3309,6 +3309,45 @@
         "asBuff": 0.0,
         "vfxStyle": "default"
       }
+    },
+    {
+      "id": "s8_ultimate_ezreal",
+      "name": "Ezreal Tối Thượng",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "parallel",
+        "sureshot"
+      ],
+      "hp": 920,
+      "ad": 72,
+      "attackSpeed": 0.85,
+      "range": 4,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "archer",
+      "primaryColor": "#38BDF8",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Cung Ánh Sáng Thời Không",
+        "type": "lineLaser",
+        "description": "Triệu hồi các bản sao thời không bắn tia năng lượng xuyên toàn đội hình địch.",
+        "power": 420,
+        "isMagic": false,
+        "radius": 3,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default"
+      }
     }
   ]
 }

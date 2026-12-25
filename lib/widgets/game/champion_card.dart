@@ -137,6 +137,7 @@ void showChampionDetailDialog({
   CombatUnit? liveUnit,
   Listenable? liveListenable,
   List<String> bagItemIds = const [],
+  List<String> collabChampionIds = const [],
   bool readOnly = true,
   int duplicators = 0,
   int removers = 0,
@@ -164,7 +165,11 @@ void showChampionDetailDialog({
           final traitIds = liveUnit != null
               ? liveUnit.traits
               : unit != null
-                  ? SynergyCalculator.effectiveTraitsOf(unit, set)
+                  ? SynergyCalculator.effectiveTraitsOf(
+                      unit,
+                      set,
+                      collabChampionIds: collabChampionIds,
+                    )
                   : champion.traits;
           final itemIds = liveUnit != null
               ? liveUnit.itemIds

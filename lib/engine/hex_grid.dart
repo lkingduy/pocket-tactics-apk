@@ -131,19 +131,44 @@ class HexGrid {
     return HexCoord(rows - 1 - row, cols - 1 - col);
   }
 
-  /// Computes flat-to-pointy hex geometry fitted nicely inside [size].
+  /// Computes 2.5D perspective hex geometry fitted cleanly inside [size].
   static HexLayout computeLayout(Size size) {
     const sqrt3 = 1.7320508075688772;
-    final horizFactor = cols * sqrt3 + sqrt3 * 0.5;
-    final vertFactor = rows * 1.5 + 0.5;
-    final maxRByW = (size.width - 16) / horizFactor;
-    final maxRByH = (size.height - 16) / vertFactor;
+    const double tiltY = 0.74;
+    const double farScale = 0.80;
+    const double nearScale = 1.08;
+
+    double scaleAt(double row) =>
+        farScale + (nearScale - farScale) * (row / (rows - 1)).clamp(0.0, 1.0);
+
+    final normYs = List<double>.filled(rows, 0.0);
+    for (int r = 1; r < rows; r++) {
+      final avgSc = 0.5 * (scaleAt((r - 1).toDouble()) + scaleAt(r.toDouble()));
+      normYs[r] = normYs[r - 1] + 1.5 * tiltY * avgSc;
+    }
+
+    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 0.55;
+    final vertFactor = normYs[rows - 1] + (farScale + nearScale) * tiltY + 0.35;
+    final maxRByW = (size.width - 20) / horizFactor;
+    final maxRByH = (size.height - 26) / vertFactor;
     final radius = math.max(10.0, math.min(maxRByW, maxRByH));
-    final boardW = horizFactor * radius;
-    final boardH = vertFactor * radius;
-    final originX = (size.width - boardW) / 2.0 + (sqrt3 * radius / 2.0);
-    final originY = (size.height - boardH) / 2.0 + radius;
-    return HexLayout(radius: radius, originX: originX, originY: originY);
+
+    final boardH = (normYs[rows - 1] + (farScale + nearScale) * tiltY) * radius;
+    final deckFrontPad = math.min(10.0, size.height * 0.02);
+    final topY = (size.height - boardH) / 2.0 - deckFrontPad + farScale * tiltY * radius;
+    final boardCenterX = size.width / 2.0;
+
+    final originX = boardCenterX - sqrt3 * radius * 3.25;
+    return HexLayout(
+      radius: radius,
+      originX: originX,
+      originY: topY,
+      boardCenterX: boardCenterX,
+      tiltY: tiltY,
+      farScale: farScale,
+      nearScale: nearScale,
+      normRowYs: normYs,
+    );
   }
 }
 
@@ -151,18 +176,55 @@ class HexLayout {
   final double radius;
   final double originX;
   final double originY;
+  final double boardCenterX;
+  final double tiltY;
+  final double farScale;
+  final double nearScale;
+  final List<double> normRowYs;
 
   const HexLayout({
     required this.radius,
     required this.originX,
     required this.originY,
+    this.boardCenterX = 0.0,
+    this.tiltY = 0.74,
+    this.farScale = 0.80,
+    this.nearScale = 1.08,
+    this.normRowYs = const [],
   });
 
   static const double _sqrt3 = 1.7320508075688772;
+  static const double _midCol = 3.25;
+
+  /// Perspective depth scale multiplier for a given grid row (0 = far, 7 = near).
+  double perspectiveScaleAt(double row) {
+    final t = (row / (HexGrid.rows - 1)).clamp(0.0, 1.0);
+    return farScale + (nearScale - farScale) * t;
+  }
+
+  double _yForFloatRow(double row) {
+    if (normRowYs.length < HexGrid.rows) {
+      return originY + 1.5 * radius * tiltY * row;
+    }
+    final clamped = row.clamp(0.0, (HexGrid.rows - 1).toDouble());
+    final r0 = clamped.floor();
+    final r1 = clamped.ceil();
+    final f = clamped - r0;
+    final ny = normRowYs[r0] + (normRowYs[r1] - normRowYs[r0]) * f;
+    final extra = row < 0
+        ? row * 1.5 * tiltY * farScale
+        : (row > HexGrid.rows - 1
+            ? (row - (HexGrid.rows - 1)) * 1.5 * tiltY * nearScale
+            : 0.0);
+    return originY + (ny + extra) * radius;
+  }
 
   Offset centerOf(double row, double col) {
-    final x = originX + _sqrt3 * radius * (col + (row.round().isOdd ? 0.5 : 0.0));
-    final y = originY + 1.5 * radius * row;
+    final sc = perspectiveScaleAt(row);
+    final stagger = row.round().isOdd ? 0.5 : 0.0;
+    final cx = boardCenterX > 0 ? boardCenterX : originX + _sqrt3 * radius * _midCol;
+    final x = cx + _sqrt3 * radius * sc * (col + stagger - _midCol);
+    final y = _yForFloatRow(row);
     return Offset(x, y);
   }
 
@@ -170,20 +232,29 @@ class HexLayout {
     final rowFloor = row.floor();
     final rowCeil = row.ceil();
     final frac = row - rowFloor;
-    final xFloor = _sqrt3 * radius * (col + (rowFloor.isOdd ? 0.5 : 0.0));
-    final xCeil = _sqrt3 * radius * (col + (rowCeil.isOdd ? 0.5 : 0.0));
-    final x = originX + xFloor + (xCeil - xFloor) * frac;
-    final y = originY + 1.5 * radius * row;
+    final sc = perspectiveScaleAt(row);
+    final staggerFloor = rowFloor.isOdd ? 0.5 : 0.0;
+    final staggerCeil = rowCeil.isOdd ? 0.5 : 0.0;
+    final stagger = staggerFloor + (staggerCeil - staggerFloor) * frac;
+    final cx = boardCenterX > 0 ? boardCenterX : originX + _sqrt3 * radius * _midCol;
+    final x = cx + _sqrt3 * radius * sc * (col + stagger - _midCol);
+    final y = _yForFloatRow(row);
     return Offset(x, y);
   }
 
+  /// Perspective-accurate elliptical hit-test for all 56 hex tiles.
   HexCoord? hitTest(Offset point) {
     HexCoord? best;
-    double bestDist = radius * 0.98;
+    double bestDist = 0.98;
     for (int r = 0; r < HexGrid.rows; r++) {
+      final sc = perspectiveScaleAt(r.toDouble());
+      final rx = radius * sc;
+      final ry = rx * tiltY;
       for (int c = 0; c < HexGrid.cols; c++) {
         final center = centerOf(r.toDouble(), c.toDouble());
-        final d = (point - center).distance;
+        final dx = (point.dx - center.dx) / rx;
+        final dy = (point.dy - center.dy) / ry;
+        final d = math.sqrt(dx * dx + dy * dy);
         if (d < bestDist) {
           bestDist = d;
           best = HexCoord(r, c);
@@ -193,13 +264,14 @@ class HexLayout {
     return best;
   }
 
-  Path hexPath(Offset center, {double scale = 0.95}) {
-    final r = radius * scale;
+  /// Returns a perspective-tilted hexagon path centered at [center].
+  Path hexPath(Offset center, {double scale = 0.95, double depthScale = 1.0}) {
+    final r = radius * scale * depthScale;
     final path = Path();
     for (int i = 0; i < 6; i++) {
       final angle = (60 * i - 30) * math.pi / 180.0;
       final px = center.dx + r * math.cos(angle);
-      final py = center.dy + r * math.sin(angle);
+      final py = center.dy + r * tiltY * math.sin(angle);
       if (i == 0) {
         path.moveTo(px, py);
       } else {
@@ -208,5 +280,73 @@ class HexLayout {
     }
     path.close();
     return path;
+  }
+
+  /// Returns the 2.5D perspective-projected hexagon path for grid coordinate ([row], [col]).
+  Path hexPathAt(double row, double col, {double scale = 0.94, double yOffset = 0.0}) {
+    final center = centerOfFloat(row, col) + Offset(0, yOffset);
+    return hexPath(center, scale: scale, depthScale: perspectiveScaleAt(row));
+  }
+
+  /// Returns the 3 front-facing 3D extrusion side-wall quads (bottom-right, bottom, bottom-left)
+  /// of the beveled hex tile at ([row], [col]).
+  List<Path> hexExtrusionFaces(
+    double row,
+    double col, {
+    double scale = 0.94,
+    double thickness = 5.5,
+  }) {
+    final sc = perspectiveScaleAt(row);
+    final center = centerOfFloat(row, col);
+    final r = radius * scale * sc;
+    final h = thickness * sc;
+    final pts = List<Offset>.generate(6, (i) {
+      final angle = (60 * i - 30) * math.pi / 180.0;
+      return Offset(
+        center.dx + r * math.cos(angle),
+        center.dy + r * tiltY * math.sin(angle),
+      );
+    });
+    // Bottom-facing edges in screen space: (0->1), (1->2), (2->3)
+    Path quad(Offset a, Offset b) => Path()
+      ..moveTo(a.dx, a.dy)
+      ..lineTo(b.dx, b.dy)
+      ..lineTo(b.dx, b.dy + h)
+      ..lineTo(a.dx, a.dy + h)
+      ..close();
+    return [quad(pts[0], pts[1]), quad(pts[1], pts[2]), quad(pts[2], pts[3])];
+  }
+
+  /// Trapezoidal 2.5D deck corners: [topLeft, topRight, bottomRight, bottomLeft].
+  List<Offset> boardDeckCorners({double marginX = 0.72, double marginY = 0.62}) {
+    final topLeft = centerOf(0, -marginX) +
+        Offset(-radius * farScale * 0.48, -radius * farScale * tiltY * (1.0 + marginY * 0.48));
+    final topRight = centerOf(0, (HexGrid.cols - 1) + marginX) +
+        Offset(radius * farScale * 0.48, -radius * farScale * tiltY * (1.0 + marginY * 0.48));
+    final bottomRight = centerOf((HexGrid.rows - 1).toDouble(), (HexGrid.cols - 1) + marginX * 0.95) +
+        Offset(radius * nearScale * 0.46, radius * nearScale * tiltY * (1.0 + marginY * 0.45));
+    final bottomLeft = centerOf((HexGrid.rows - 1).toDouble(), -marginX * 0.95) +
+        Offset(-radius * nearScale * 0.46, radius * nearScale * tiltY * (1.0 + marginY * 0.45));
+    return [topLeft, topRight, bottomRight, bottomLeft];
+  }
+
+  Path boardDeckTopPath({double marginX = 0.72, double marginY = 0.62}) {
+    final c = boardDeckCorners(marginX: marginX, marginY: marginY);
+    return Path()
+      ..moveTo(c[0].dx, c[0].dy)
+      ..lineTo(c[1].dx, c[1].dy)
+      ..lineTo(c[2].dx, c[2].dy)
+      ..lineTo(c[3].dx, c[3].dy)
+      ..close();
+  }
+
+  Path boardDeckFrontWallPath({double thickness = 16.0}) {
+    final c = boardDeckCorners();
+    return Path()
+      ..moveTo(c[3].dx, c[3].dy)
+      ..lineTo(c[2].dx, c[2].dy)
+      ..lineTo(c[2].dx, c[2].dy + thickness)
+      ..lineTo(c[3].dx, c[3].dy + thickness)
+      ..close();
   }
 }

@@ -408,23 +408,28 @@
         },
         {
           "count": 2,
-          "label": "Các tướng Sensei nhận toàn bộ hiệu ứng thưởng và được nâng cấp kỹ năng. Các đồng minh khác không nhận được gì.",
+          "label": "Các tướng Sensei nhận thêm chỉ số thưởng.",
           "tier": "silver",
           "bonus": {
-            "damageReduction": 0.06,
-            "attackSpeed": 0.1
+            "damageReduction": 0.1,
+            "attackSpeed": 0.18,
+            "ad": 12,
+            "ap": 12
           }
         },
         {
           "count": 4,
-          "label": "Các tướng Sensei nhận toàn bộ hiệu ứng thưởng và được nâng cấp kỹ năng. Các đồng minh khác không nhận được gì.",
+          "label": "Các tướng Sensei nhận toàn bộ hiệu ứng thưởng và được nâng cấp kỹ năng.",
           "tier": "prismatic",
           "bonus": {
-            "damageReduction": 0.06,
-            "attackSpeed": 0.1
+            "damageReduction": 0.15,
+            "attackSpeed": 0.28,
+            "ad": 25,
+            "ap": 25
           }
         }
-      ]
+      ],
+      "mechanicKey": "mentor"
     },
     {
       "id": "mighty_mech",

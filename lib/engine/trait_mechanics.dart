@@ -12,13 +12,47 @@ import 'synergy_calculator.dart';
 /// S1 Elementalist Golem vs S6 Innovator, S1 Yordle Dodge vs S6 Yordle Free Reroll
 /// vs S9 Yordle 4-Star, S1 Void True Damage vs S9/S16 Void Summon).
 class TraitMechanics {
+  /// Maps each [TraitDefinition.mechanicKey] in [set] to all trait IDs that use it.
+  /// Prevents renamed traits across seasons (e.g. quickstriker/rapidfire/hunter/berserker/trickshot)
+  /// from silently missing their engine mechanics.
+  static Map<String, Set<String>> buildMechanicTraitMap(SetDefinition set) {
+    final map = <String, Set<String>>{};
+    for (final t in set.traits) {
+      final mk = t.mechanicKey;
+      if (mk == null || mk.isEmpty) continue;
+      map.putIfAbsent(mk, () => <String>{}).add(t.id);
+    }
+    return map;
+  }
+
+  /// Returns true if [u] possesses any trait ID bound to [mechKey] in the active set.
+  static bool unitHasMechanic(
+    CombatUnit u,
+    String mechKey,
+    Map<String, Set<String>> mechTraitIds,
+  ) {
+    final ids = mechTraitIds[mechKey];
+    if (ids != null && ids.isNotEmpty) {
+      for (final tid in u.traits) {
+        if (ids.contains(tid)) return true;
+      }
+      return false;
+    }
+    return u.traits.contains(mechKey);
+  }
+
   /// Applies per-unit spawn stats driven by active team mechanics.
   static void applySpawnStats(
     CombatUnit u,
     Map<String, int> teamMechs, {
     required bool isTeamWideWild4,
+    Map<String, Set<String>> mechTraitIds = const {},
+    int activeTraitCount = 0,
+    bool hasTeamDragon = false,
+    bool isSet19Kda = false,
   }) {
     bool has(String tid) => u.traits.contains(tid);
+    bool hasMech(String mk) => unitHasMechanic(u, mk, mechTraitIds);
     int mech(String key) => teamMechs[key] ?? 0;
 
     // Robot: start combat with full Mana!
@@ -28,7 +62,7 @@ class TraitMechanics {
 
     // Yordle (S1 dodge) & Cloud (S2 dodge)
     final yDodge = mech('yordle_dodge');
-    if (yDodge > 0 && (has('yordle') || has('sprykin'))) {
+    if (yDodge > 0 && (hasMech('yordle_dodge') || has('yordle') || has('sprykin'))) {
       u.dodgeChance = max(u.dodgeChance, yDodge >= 2 ? 0.60 : 0.30);
     }
     final cDodge = mech('cloud_dodge');
@@ -64,7 +98,8 @@ class TraitMechanics {
     // Sniper / Deadeye / Longshot / Swiftshot: bonus damage per hex distance
     final snTier = mech('sniper');
     if (snTier > 0 &&
-        (has('sniper') ||
+        (hasMech('sniper') ||
+            has('sniper') ||
             has('deadeye') ||
             has('longshot') ||
             has('swiftshot') ||
@@ -74,19 +109,19 @@ class TraitMechanics {
 
     // Blademaster / Multistriker extra strike chance
     final bmTier = mech('blademaster_extra');
-    if (bmTier > 0 && (has('blademaster') || has('multistriker'))) {
+    if (bmTier > 0 && (hasMech('blademaster_extra') || has('blademaster') || has('multistriker'))) {
       u.extraStrikeChance = bmTier >= 3 ? 0.65 : (bmTier == 2 ? 0.45 : 0.30);
     }
 
     // Void (S1/S3) & Void Born true damage
     final vtTier = mech('void_truedmg');
-    if (vtTier > 0 && (has('void') || has('void_born'))) {
+    if (vtTier > 0 && (hasMech('void_truedmg') || has('void') || has('void_born'))) {
       u.trueDamageRatio = max(u.trueDamageRatio, vtTier >= 2 ? 0.45 : 0.25);
     }
 
     // Bastion (double AR/MR for first 10s)
     final basTier = mech('bastion');
-    if (basTier > 0 && (has('bastion') || has('celestial_guard') || has('rock'))) {
+    if (basTier > 0 && (hasMech('bastion') || has('bastion') || has('celestial_guard') || has('rock'))) {
       u.bastionActive = true;
       u.bastionBonusArmor = 25.0 * basTier;
       u.bastionBonusMr = 25.0 * basTier;
@@ -96,7 +131,8 @@ class TraitMechanics {
 
     // Executioner / Reaper / Vanquisher / Ambusher: spell crit
     if (mech('executioner') > 0 &&
-        (has('executioner') ||
+        (hasMech('executioner') ||
+            has('executioner') ||
             has('reaper') ||
             has('vanquisher') ||
             has('ambusher') ||
@@ -105,17 +141,66 @@ class TraitMechanics {
       u.hasSpellCrit = true;
     }
 
-    // Astro / Family: reduced maxMana
+    // Astro / Family: reduced maxMana (scaled by Family tier 3/4/5!)
     if (mech('astro') > 0 && has('astro')) {
       u.maxMana = max(20.0, u.maxMana - 25.0);
     }
-    if (mech('family') > 0 && has('family')) {
-      u.maxMana = max(20.0, u.maxMana * 0.78);
+    final famTier = mech('family');
+    if (famTier > 0 && has('family')) {
+      final mult = famTier >= 3 ? 0.60 : (famTier == 2 ? 0.70 : 0.75);
+      u.maxMana = max(20.0, u.maxMana * mult);
+    }
+
+    // Enlightened (S4): bonus mana regen
+    final enlTier = mech('enlightened');
+    if (enlTier > 0 && has('enlightened')) {
+      u.manaPerSec += 2.5 * enlTier;
+    }
+
+    // Targon (S9/S16): boost team healing & shields
+    final tarTier = mech('targon');
+    if (tarTier > 0) {
+      u.healingShieldMult = max(u.healingShieldMult, 1.18 + (tarTier - 1) * 0.12);
+    }
+
+    // Cavalier (S7): damage reduction for Cavaliers
+    final cavTier = mech('cavalier');
+    if (cavTier > 0 && has('cavalier')) {
+      u.damageReduction = (u.damageReduction + 0.10 + 0.05 * cavTier).clamp(0.0, 0.70);
+    }
+
+    // Jazz (S10/S19): bonus HP & damageAmp per active trait!
+    final jazzTier = mech('jazz');
+    if (jazzTier > 0 && activeTraitCount > 0) {
+      final bonusPct = (0.015 + 0.008 * jazzTier) * activeTraitCount;
+      u.maxHp *= (1.0 + bonusPct);
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+      u.damageAmp += 0.01 * jazzTier * activeTraitCount;
+    }
+
+    // Scalescorn (S7): bonus damage amp when no Dragon on team
+    final scTier = mech('scalescorn');
+    if (scTier > 0 && has('scalescorn') && !hasTeamDragon) {
+      u.scalescornEligible = true;
+      u.damageReduction = (u.damageReduction + 0.15).clamp(0.0, 0.65);
+    }
+
+    // Blackthorn / thorn_reflect (S18)
+    final thornTier = mech('thorn_reflect');
+    if (thornTier > 0 && hasMech('thorn_reflect')) {
+      u.thornReflectRatio = max(u.thornReflectRatio, 0.12 + 0.08 * thornTier);
+    }
+
+    // Desert (S2): armor shred on attacks via bonus damageAmp proxy
+    final desTier = mech('desert');
+    if (desTier > 0 && has('desert')) {
+      u.damageAmp += 0.08 * desTier;
     }
 
     // Form Swapper / Strategist / Sage positional bonuses (front vs back)
     final isFront = u.team == 0 ? u.row <= 5 : u.row >= 2;
-    if (mech('form_swapper') > 0 && (has('form_swapper') || has('transformer'))) {
+    if (mech('form_swapper') > 0 && (hasMech('form_swapper') || has('form_swapper') || has('transformer'))) {
       if (isFront) {
         u.armor += 35;
         u.mr += 35;
@@ -126,7 +211,7 @@ class TraitMechanics {
     }
     if (mech('strategist') > 0 && has('strategist')) {
       if (isFront) {
-        u.shield += 260;
+        u.shield += 260 * u.healingShieldMult;
       } else {
         u.ap += 35;
       }
@@ -144,6 +229,7 @@ class TraitMechanics {
     if (cybTier > 0 && has('cybernetic') && u.itemIds.isNotEmpty) {
       u.maxHp += 260.0 * cybTier;
       u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
       u.ad += 24.0 * cybTier;
     }
 
@@ -151,6 +237,7 @@ class TraitMechanics {
     if (mech('threat') > 0 && has('threat')) {
       u.maxHp += 150;
       u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
       u.ad += 15;
       u.ap += 15;
     }
@@ -168,13 +255,13 @@ class TraitMechanics {
     // Vanguard opening shield
     final vanTier = mech('vanguard');
     if (vanTier > 0 && has('vanguard')) {
-      u.shield += u.maxHp * (0.16 + 0.08 * vanTier);
+      u.shield += u.maxHp * (0.16 + 0.08 * vanTier) * u.healingShieldMult;
     }
 
     // Bodyguard shield + armor
     final bgTier = mech('bodyguard');
     if (bgTier > 0 && has('bodyguard')) {
-      u.shield += 180.0 * bgTier;
+      u.shield += 180.0 * bgTier * u.healingShieldMult;
     }
 
     // Set 18 Riftbeast empower
@@ -182,6 +269,7 @@ class TraitMechanics {
     if (rbTier > 0 && has('riftbeast')) {
       u.maxHp += 140.0 * rbTier;
       u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
       u.damageAmp += 0.08 * rbTier;
     }
 
@@ -201,6 +289,23 @@ class TraitMechanics {
     if (collabTier > 0 && has('collab')) {
       u.ad += collabTier >= 2 ? 25.0 : 12.0;
       u.ap += collabTier >= 2 ? 25.0 : 12.0;
+    }
+
+    // Set 19 K/DA song-based power scaling (total star levels!)
+    final kdaTier = mech('kda');
+    if (isSet19Kda && kdaTier > 0 && has('kda')) {
+      u.kdaTier = kdaTier;
+      final boostMult = kdaTier >= 4 ? 1.25 : 1.0;
+      if (kdaTier >= 1) {
+        u.maxMana = max(20.0, u.maxMana * (1.0 - 0.08 * boostMult));
+      }
+      if (kdaTier >= 2) {
+        u.shield += u.maxHp * 0.12 * boostMult * u.healingShieldMult;
+      }
+      if (kdaTier >= 3) {
+        u.kdaDecayAsTimer = 8.0;
+        u.kdaDecayAsAmount = 0.45 * boostMult;
+      }
     }
   }
 
@@ -675,6 +780,55 @@ class TraitMechanics {
           a.damageReduction = (a.damageReduction + 0.08 * rnbTier).clamp(0.0, 0.65);
         }
       }
+
+      // Set 18 Lunar: Lunar units & adjacent allies gain AS + AP (Lunar units gain 2x!)
+      final s18LunarTier = mechs['s18_lunar'] ?? 0;
+      if (s18LunarTier > 0) {
+        final lunars = allies.where((x) => x.traits.contains('lunar')).toList();
+        final apBonus = 7.0 + (s18LunarTier - 1) * 4.5;
+        final asBonus = 0.08 + (s18LunarTier - 1) * 0.04;
+        final buffed = <String>{};
+        for (final l in lunars) {
+          if (buffed.add(l.uid)) {
+            l.ap += apBonus * 2.0;
+            l.baseAttackSpeed = min(4.5, l.baseAttackSpeed * (1.0 + asBonus * 2.0));
+          }
+          for (final a in allies) {
+            if (a.uid != l.uid &&
+                HexGrid.hexDistance(l.row, l.col, a.row, a.col) == 1 &&
+                buffed.add(a.uid)) {
+              a.ap += apBonus;
+              a.baseAttackSpeed = min(4.5, a.baseAttackSpeed * (1.0 + asBonus));
+            }
+          }
+        }
+      }
+
+      // Coven (S5/S18): designate Coven Leader closest to center of Coven units
+      if ((mechs['coven'] ?? 0) > 0) {
+        final covens = allies.where((x) => x.traits.contains('coven')).toList();
+        if (covens.isNotEmpty) {
+          final leader = covens.reduce((a, b) =>
+              (a.itemIds.length > b.itemIds.length || (a.itemIds.length == b.itemIds.length && a.cost >= b.cost))
+                  ? a
+                  : b);
+          leader.covenLeader = true;
+          leader.ap += 35.0;
+          floatingTexts.add(FloatingText(
+            text: 'THỦ LĨNH TIÊN',
+            row: leader.visualRow,
+            col: leader.visualCol,
+            color: const Color(0xFFC084FC),
+          ));
+        }
+      }
+
+      // Set 19 K/DA tier 7 (21 stars): GIRLS! empower all K/DA units to 4-star strength!
+      if ((mechs['kda'] ?? 0) >= 7) {
+        for (final k in allies.where((x) => x.kdaTier >= 7)) {
+          _empowerStarInCombat(k, floatingTexts, 'K/DA 4★!');
+        }
+      }
     }
   }
 
@@ -685,6 +839,7 @@ class TraitMechanics {
   ) {
     u.maxHp *= 1.45;
     u.hp = u.maxHp;
+    u.displayHp = u.maxHp;
     u.ad *= 1.40;
     u.ap += 35;
     u.modelScale = max(u.modelScale, 1.24);

@@ -53,10 +53,19 @@ class SynergyResult {
 }
 
 class SynergyCalculator {
-  /// Returns all traits a unit counts as having (innate + equipped Spatula Emblems).
-  static Set<String> effectiveTraitsOf(UnitInstance unit, SetDefinition set) {
+  /// Returns all traits a unit counts as having (innate + equipped Spatula Emblems + S19 Collab).
+  static Set<String> effectiveTraitsOf(
+    UnitInstance unit,
+    SetDefinition set, {
+    List<String> collabChampionIds = const [],
+  }) {
     final champ = set.getChampion(unit.championId);
     final res = <String>{if (champ != null) ...champ.traits};
+    if (set.features.hasCollabTrait &&
+        collabChampionIds.contains(unit.championId) &&
+        set.getTrait('collab') != null) {
+      res.add('collab');
+    }
     for (final itemId in unit.itemIds) {
       final emTrait = set.emblemTraitFor(itemId);
       if (emTrait != null) res.add(emTrait.id);
@@ -66,37 +75,68 @@ class SynergyCalculator {
 
   static SynergyResult calculate(
     List<UnitInstance> boardUnits,
-    SetDefinition set,
-  ) {
+    SetDefinition set, {
+    List<String> collabChampionIds = const [],
+  }) {
     final uniqueChamps = <String>{};
     final counts = <String, int>{};
+    final isS19Kda = set.seasonNumber == 19 && set.getTrait('kda') != null;
+    final kdaStarsByChamp = <String, int>{};
 
     for (final unit in boardUnits) {
       final champ = set.getChampion(unit.championId);
       if (champ == null) continue;
       final firstCopy = uniqueChamps.add(champ.id);
+      final hasCollab = set.features.hasCollabTrait &&
+          collabChampionIds.contains(champ.id) &&
+          set.getTrait('collab') != null;
+
       if (firstCopy) {
         for (int i = 0; i < champ.traits.length; i++) {
           final tid = champ.traits[i];
+          if (isS19Kda && tid == 'kda') {
+            kdaStarsByChamp[champ.id] = unit.starLevel;
+            continue;
+          }
           final add = (i == 0 && champ.traitBonusCount > 1)
               ? champ.traitBonusCount
               : 1;
           counts[tid] = (counts[tid] ?? 0) + add;
         }
+        if (hasCollab && !champ.traits.contains('collab')) {
+          counts['collab'] = (counts['collab'] ?? 0) + 1;
+        }
+      } else if (isS19Kda && champ.traits.contains('kda')) {
+        final prev = kdaStarsByChamp[champ.id] ?? 0;
+        if (unit.starLevel > prev) kdaStarsByChamp[champ.id] = unit.starLevel;
       }
+
       // Equipped Spatula emblems grant +1 to the emblem trait even on duplicate units
       // if the emblem wasn't already innate to that champion.
       for (final itemId in unit.itemIds) {
         final emTrait = set.emblemTraitFor(itemId);
         if (emTrait != null && (!firstCopy || !champ.traits.contains(emTrait.id))) {
-          counts[emTrait.id] = (counts[emTrait.id] ?? 0) + 1;
+          if (isS19Kda && emTrait.id == 'kda') {
+            final prev = kdaStarsByChamp[unit.id] ?? 0;
+            if (unit.starLevel > prev) kdaStarsByChamp[unit.id] = unit.starLevel;
+          } else {
+            counts[emTrait.id] = (counts[emTrait.id] ?? 0) + 1;
+          }
         }
       }
       // Chosen / Headliner adds +1 to its bonus trait even if another copy exists.
       if (unit.isChosen && unit.bonusTraitId != null) {
         final tid = unit.bonusTraitId!;
-        counts[tid] = (counts[tid] ?? 0) + 1;
+        if (isS19Kda && tid == 'kda') {
+          kdaStarsByChamp['${unit.id}_chosen'] = 1;
+        } else {
+          counts[tid] = (counts[tid] ?? 0) + 1;
+        }
       }
+    }
+
+    if (kdaStarsByChamp.isNotEmpty) {
+      counts['kda'] = kdaStarsByChamp.values.fold(0, (a, b) => a + b);
     }
 
     final list = <ActiveTrait>[];
@@ -122,6 +162,11 @@ class SynergyCalculator {
       }
       // Authentic TFT Ninja rule: activates ONLY at exact 1 or 4 Ninjas!
       if (trait.id == 'ninja' && c != 1 && c != 4) {
+        active = null;
+        activeIdx = 0;
+      }
+      // Authentic TFT Set 13 Emissary rule: activates ONLY at exact 1 or 4 Emissaries!
+      if (trait.id == 'emissary' && c != 1 && c != 4) {
         active = null;
         activeIdx = 0;
       }

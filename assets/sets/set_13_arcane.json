@@ -409,18 +409,20 @@
           "label": "Nhận hiệu ứng thưởng của Sứ Giả đó.",
           "tier": "bronze",
           "bonus": {
-            "hp": 200
+            "hp": 180
           }
         },
         {
           "count": 4,
-          "label": "Nhận tất cả hiệu ứng thưởng. Các tướng Sứ Giả nhận 200 Máu và 20% Khuếch đại ST",
+          "label": "Nhận tất cả hiệu ứng thưởng. Các tướng Sứ Giả nhận 250 Máu và 20% Khuếch đại ST",
           "tier": "prismatic",
           "bonus": {
-            "hp": 200
+            "hp": 250,
+            "damageAmp": 0.2
           }
         }
-      ]
+      ],
+      "mechanicKey": "emissary"
     },
     {
       "id": "enforcer",
@@ -523,29 +525,29 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Giảm 25%, tăng 20% Chống chịu",
-          "tier": "prismatic",
+          "label": "Giảm 25% năng lượng, tăng 20% Chống chịu",
+          "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.2,
+            "attackSpeed": 0.15,
             "damageReduction": 0.2
           }
         },
         {
           "count": 4,
-          "label": "Giảm 30%, tăng 20% Tốc đánh",
-          "tier": "prismatic",
+          "label": "Giảm 30% năng lượng, tăng 20% Tốc đánh",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.2,
-            "damageReduction": 0.2
+            "attackSpeed": 0.25,
+            "damageReduction": 0.22
           }
         },
         {
           "count": 5,
-          "label": "Giảm 40%, cướp bóc ở khu trên! Sau mỗi giao tranh, tăng tiến trình cướp bóc, tăng nhiều hơn với mỗi thành viên Gia Đình sống sót!",
+          "label": "Giảm 40% năng lượng, cướp bóc ở khu trên & +35% TĐ",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.2,
-            "damageReduction": 0.2
+            "attackSpeed": 0.35,
+            "damageReduction": 0.25
           }
         }
       ],

@@ -182,11 +182,11 @@
           }
         },
         {
-          "count": 6,
-          "label": "+150% sát thương",
+          "count": 5,
+          "label": "+115% sát thương",
           "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.95
+            "damageAmp": 1.15
           }
         }
       ],
@@ -700,26 +700,29 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+6% sát thương tăng thêm",
+          "label": "+12% Hút máu, +6% Khuếch đại ST",
           "tier": "bronze",
           "bonus": {
-            "lifesteal": 0.12
+            "lifesteal": 0.12,
+            "damageAmp": 0.06
           }
         },
         {
           "count": 4,
-          "label": "+20% sát thương tăng thêm",
+          "label": "+12% Hút máu, +20% Khuếch đại ST",
           "tier": "silver",
           "bonus": {
-            "lifesteal": 0.12
+            "lifesteal": 0.12,
+            "damageAmp": 0.2
           }
         },
         {
           "count": 6,
-          "label": "+40% sát thương tăng thêm",
+          "label": "+12% Hút máu, +40% Khuếch đại ST",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.12
+            "lifesteal": 0.12,
+            "damageAmp": 0.4
           }
         }
       ],
@@ -879,7 +882,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "% TLCM, % STCM",
+          "label": "+20% TLCM, +10% Khuếch đại ST",
           "tier": "bronze",
           "bonus": {
             "critChance": 0.2,
@@ -887,21 +890,12 @@
           }
         },
         {
-          "count": 4,
-          "label": "% TLCM, % STCM",
+          "count": 3,
+          "label": "+40% TLCM, +20% Khuếch đại ST",
           "tier": "gold",
           "bonus": {
             "critChance": 0.4,
             "damageAmp": 0.2
-          }
-        },
-        {
-          "count": 6,
-          "label": "% TLCM, % STCM",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.6,
-            "damageAmp": 0.3
           }
         }
       ],
@@ -1238,7 +1232,8 @@
       "shopTier": 2,
       "traits": [
         "freljord",
-        "vanquisher"
+        "vanquisher",
+        "deadeye"
       ],
       "hp": 663,
       "ad": 55,
@@ -2889,7 +2884,7 @@
       "shopTier": 4,
       "traits": [
         "targon",
-        "gunner"
+        "deadeye"
       ],
       "hp": 1008,
       "ad": 67,
@@ -3240,7 +3235,8 @@
       "shopTier": 1,
       "traits": [
         "ionia",
-        "vanquisher"
+        "vanquisher",
+        "deadeye"
       ],
       "hp": 596,
       "ad": 45,

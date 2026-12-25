@@ -4830,5 +4830,9 @@
   "s19_zoe": {
     "portrait": "assets/portraits/dd_s7_zoe.png",
     "chibi": "assets/sprites/m3d_zoe.png"
+  },
+  "s8_ultimate_ezreal": {
+    "portrait": "assets/portraits/dd_s4_ezreal.png",
+    "chibi": "assets/sprites/m3d_ezreal.png"
   }
 }

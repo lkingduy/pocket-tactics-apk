@@ -34,6 +34,7 @@ class CombatUnit {
   // Combat stats
   double maxHp;
   double hp;
+  double displayHp; // Delayed white/gold ghost HP bar for 2.5D TFT combat polish
   double shield;
   double ad;
   double ap; // 100 base = 1.0x multiplier
@@ -174,6 +175,23 @@ class CombatUnit {
   bool isMageDoubleCast;
   bool spiritBuffSent;
   bool krugEnraged;
+  double healingShieldMult;
+  int cannoneerCounter;
+  int whispersStacks;
+  double dazzledTimer;
+  double poisonTimer;
+  bool bossTriggered;
+  bool divineAscended;
+  bool soulboundSpirit;
+  bool covenLeader;
+  bool scalescornEligible;
+  int kdaTier;
+  double kdaDecayAsTimer;
+  double kdaDecayAsAmount;
+  double mascotTimer;
+  bool starcallerSent;
+  bool hellionRevived;
+  double thornReflectRatio;
 
   // Damage meter stats
   double physDamageDealt;
@@ -371,6 +389,23 @@ class CombatUnit {
     this.isMageDoubleCast = false,
     this.spiritBuffSent = false,
     this.krugEnraged = false,
+    this.healingShieldMult = 1.0,
+    this.cannoneerCounter = 0,
+    this.whispersStacks = 0,
+    this.dazzledTimer = 0.0,
+    this.poisonTimer = 0.0,
+    this.bossTriggered = false,
+    this.divineAscended = false,
+    this.soulboundSpirit = false,
+    this.covenLeader = false,
+    this.scalescornEligible = false,
+    this.kdaTier = 0,
+    this.kdaDecayAsTimer = 0.0,
+    this.kdaDecayAsAmount = 0.0,
+    this.mascotTimer = 2.0,
+    this.starcallerSent = false,
+    this.hellionRevived = false,
+    this.thornReflectRatio = 0.0,
     this.physDamageDealt = 0,
     this.magicDamageDealt = 0,
     this.trueDamageDealt = 0,
@@ -415,6 +450,7 @@ class CombatUnit {
             ),
         baseAttackSpeed = attackSpeed,
         hp = maxHp,
+        displayHp = maxHp,
         visualRow = row.toDouble(),
         visualCol = col.toDouble(),
         attackTargetRow = row.toDouble(),
@@ -431,6 +467,7 @@ class CombatUnit {
     double asMult = 1.0 + guinsooStacks * 0.05 + wildStacks * 0.10 + duelistStacks * 0.12;
     if (nashorTimer > 0) asMult += 0.40;
     if (asBuffTimer > 0) asMult += asBuffAmount;
+    if (kdaDecayAsTimer > 0) asMult += kdaDecayAsAmount * (kdaDecayAsTimer / 8.0).clamp(0.0, 1.0);
     if (challengerBuffTimer > 0) asMult += 0.55;
     if (rangerSurgeActive) asMult += 0.65;
     if (chillTimer > 0) asMult *= 0.70;
@@ -529,6 +566,7 @@ class CombatParticle {
   final double vRot;
   final ParticleShape shape;
   final bool additive;
+  final bool bounceOnGround;
 
   CombatParticle({
     required this.row,
@@ -549,6 +587,7 @@ class CombatParticle {
     this.vRot = 0.0,
     this.shape = ParticleShape.spark,
     this.additive = true,
+    this.bounceOnGround = false,
   });
 
   double get t => (age / duration).clamp(0.0, 1.0);
@@ -675,6 +714,8 @@ class CombatResult {
   final int damageToLoser;
   final bool isOvertime;
   final double duration;
+  final int starcallerHealTeam0;
+  final int starcallerHealTeam1;
 
   const CombatResult({
     required this.winnerTeam,
@@ -683,5 +724,7 @@ class CombatResult {
     required this.damageToLoser,
     required this.isOvertime,
     required this.duration,
+    this.starcallerHealTeam0 = 0,
+    this.starcallerHealTeam1 = 0,
   });
 }

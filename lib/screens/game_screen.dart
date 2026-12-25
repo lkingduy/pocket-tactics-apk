@@ -497,6 +497,7 @@ class _GameScreenState extends State<GameScreen>
       trait: trait,
       player: gc.viewedPlayer,
       activeTrait: effectiveActive,
+      collabChampionIds: gc.match.collabChampionIds,
     );
   }
 
@@ -511,6 +512,7 @@ class _GameScreenState extends State<GameScreen>
       champion: champ,
       unit: unit,
       bagItemIds: gc.human.itemBag,
+      collabChampionIds: gc.match.collabChampionIds,
       readOnly: readOnly,
       duplicators: gc.human.duplicatorCount,
       removers: gc.human.removerCount,

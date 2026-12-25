@@ -126,8 +126,8 @@ void main() {
     test('nightmare & legendary receive escalating stage bonuses on stage >= 2 round 1', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
       final expectations = {
-        BotDifficulty.nightmare: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
-        BotDifficulty.legendary: (minBonusXp: 6, minFreeRolls: 1, minItems: 2),
+        BotDifficulty.nightmare: (minBonusXp: 3, minFreeRolls: 1, minItems: 0),
+        BotDifficulty.legendary: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
       };
       for (final entry in expectations.entries) {
         final diff = entry.key;

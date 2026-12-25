@@ -17,18 +17,25 @@ void showTraitDetailDialog({
   required TraitDefinition trait,
   PlayerState? player,
   ActiveTrait? activeTrait,
+  List<String> collabChampionIds = const [],
   void Function(ChampionDefinition champ)? onChampionTap,
 }) {
-  // Collect champions belonging to this trait (native or via player's bonusTraitId/emblem)
+  // Collect champions belonging to this trait (native or via player's bonusTraitId/emblem/S19 Collab)
   final ownedBoardIds = <String>{};
   final ownedBenchIds = <String>{};
   final bonusHolderIds = <String>{};
+  final isDynamicCollab =
+      trait.id == 'collab' && set.features.hasCollabTrait && collabChampionIds.isNotEmpty;
 
   if (player != null) {
     for (final u in player.boardUnits) {
       ownedBoardIds.add(u.championId);
       if (u.bonusTraitId == trait.id ||
-          SynergyCalculator.effectiveTraitsOf(u, set).contains(trait.id)) {
+          SynergyCalculator.effectiveTraitsOf(
+            u,
+            set,
+            collabChampionIds: collabChampionIds,
+          ).contains(trait.id)) {
         final c = set.getChampion(u.championId);
         if (c != null && !c.traits.contains(trait.id)) {
           bonusHolderIds.add(u.championId);
@@ -41,7 +48,10 @@ void showTraitDetailDialog({
   }
 
   final champs = set.champions
-      .where((c) => c.traits.contains(trait.id) || bonusHolderIds.contains(c.id))
+      .where((c) =>
+          c.traits.contains(trait.id) ||
+          bonusHolderIds.contains(c.id) ||
+          (isDynamicCollab && collabChampionIds.contains(c.id)))
       .toList()
     ..sort((a, b) {
       final byCost = a.cost.compareTo(b.cost);

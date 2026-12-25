@@ -79,20 +79,20 @@ class BotAI {
           bot.gold += 3;
           ShopManager.addXp(bot, 2);
         case BotDifficulty.nightmare:
+          bot.gold += 3;
+          ShopManager.addXp(bot, 3);
+          if (match.stage == 2 || (match.stage == 4 && rng.nextDouble() < 0.40)) {
+            bot.itemBag.add(ItemsData.standardComponentIds[
+                rng.nextInt(ItemsData.standardComponentIds.length)]);
+          }
+        case BotDifficulty.legendary:
           bot.gold += 4;
           ShopManager.addXp(bot, 4);
           if (match.stage == 2 || match.stage == 4) {
             bot.itemBag.add(ItemsData.standardComponentIds[
                 rng.nextInt(ItemsData.standardComponentIds.length)]);
           }
-        case BotDifficulty.legendary:
-          bot.gold += 6;
-          ShopManager.addXp(bot, 6);
-          if (match.stage == 2 || match.stage == 3 || match.stage == 4) {
-            bot.itemBag.add(ItemsData.standardComponentIds[
-                rng.nextInt(ItemsData.standardComponentIds.length)]);
-          }
-          if (match.stage == 4) {
+          if (match.stage == 4 && rng.nextDouble() < 0.70) {
             final radiant = ItemsData.radiantItems;
             if (radiant.isNotEmpty) {
               bot.itemBag.add(radiant[rng.nextInt(radiant.length)].id);
@@ -105,9 +105,9 @@ class BotAI {
 
     // Extra free rerolls to sustain aggressive tempo on Nightmare/Legendary.
     if (diff == BotDifficulty.nightmare && match.stage >= 3) {
-      bot.freeRerolls += 1;
+      if (rng.nextDouble() < 0.70) bot.freeRerolls += 1;
     } else if (diff == BotDifficulty.legendary && match.stage >= 2) {
-      bot.freeRerolls += match.stage >= 4 ? 2 : 1;
+      bot.freeRerolls += (match.stage >= 4 && rng.nextDouble() < 0.70) ? 2 : 1;
     }
 
     // 2. Determine leveling curve, gold reserve & roll-down budgets.
@@ -183,8 +183,8 @@ class BotAI {
 
     // 4. Roll & buy units (core vertical synergies, pairs, 4/5-cost carries — fair pool without denying human).
     final luckyChance = switch (diff) {
-      BotDifficulty.legendary => 0.18,
-      BotDifficulty.nightmare => 0.12,
+      BotDifficulty.legendary => 0.126,
+      BotDifficulty.nightmare => 0.084,
       BotDifficulty.veryHard => 0.06,
       _ => 0.0,
     };

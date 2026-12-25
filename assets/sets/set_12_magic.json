@@ -783,7 +783,8 @@
           "label": "3 Mana mỗi đòn đánh, 10 SMPT",
           "tier": "bronze",
           "bonus": {
-            "ap": 10
+            "ap": 10,
+            "manaPerSec": 2
           }
         },
         {
@@ -791,15 +792,18 @@
           "label": "5 Mana mỗi đòn đánh, 20 SMPT",
           "tier": "silver",
           "bonus": {
-            "ap": 20
+            "ap": 20,
+            "manaPerSec": 4
           }
         },
         {
           "count": 6,
-          "label": "10 Mana mỗi đòn đánh, 20 SMPT, đồng thời các Kỹ Năng sẽ hồi máu cho một đồng minh bằng 10% sát thương gây ra",
+          "label": "10 Mana mỗi đòn đánh, 35 SMPT, đồng thời Kỹ Năng hồi máu cho đồng minh bằng 10% sát thương gây ra",
           "tier": "prismatic",
           "bonus": {
-            "ap": 20
+            "ap": 35,
+            "manaPerSec": 7,
+            "lifesteal": 0.1
           }
         }
       ],

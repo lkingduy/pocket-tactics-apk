@@ -566,11 +566,12 @@
         },
         {
           "count": 6,
-          "label": "Cơ Khí Chuẩn Xác: +1 số lượng tướng tối đa",
+          "label": "Cơ Khí Chuẩn Xác: +65% SMCK/SMPT & +1 sức mạnh cơ giới",
           "tier": "prismatic",
           "bonus": {
-            "ad": 40,
-            "ap": 40
+            "ad": 65,
+            "ap": 65,
+            "hp": 300
           }
         }
       ],
@@ -629,20 +630,21 @@
       "tiers": [
         {
           "count": 2,
-          "label": "6 giây sau khi bắt đầu giao tranh, tướng N.O.V.A. trao đột phá sức mạnh cho đồng minh tùy theo tướng.",
+          "label": "6 giây sau khi bắt đầu giao tranh, tướng N.O.V.A. trao đột phá sức mạnh cho đồng minh.",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.2,
-            "shield": 800
+            "shield": 500
           }
         },
         {
           "count": 5,
-          "label": "Nhận 1 bộ chọn Tiến Công. Tướng N.O.V.A. được chọn sẽ kích hoạt Tiến Công của họ trong khi đột phá sức mạnh.",
+          "label": "Tướng N.O.V.A. kích hoạt Tiến Công toàn diện, +800 Lá chắn & +40% TĐ.",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.2,
-            "shield": 800
+            "attackSpeed": 0.4,
+            "shield": 800,
+            "damageAmp": 0.15
           }
         }
       ]
@@ -1073,18 +1075,18 @@
         },
         {
           "count": 3,
-          "label": "VÀ Khi bạn thua, nhận lượt làm mới miễn phí. Khi bạn thắng, tích trữ XP trong một Lõi Thời Không (tăng theo giai đoạn).",
+          "label": "+22% TĐ & Thưởng lượt đổi khi thua / XP khi thắng.",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.12
+            "attackSpeed": 0.22
           }
         },
         {
           "count": 4,
-          "label": "VÀ Tướng Thời Không nhận thêm 50% Tốc Độ Đánh",
+          "label": "Tướng Thời Không nhận thêm 50% Tốc Độ Đánh.",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.12
+            "attackSpeed": 0.5
           }
         }
       ],
@@ -1568,7 +1570,7 @@
       "armor": 20,
       "mr": 20,
       "startMana": 25,
-      "maxMana": 5,
+      "maxMana": 70,
       "spriteArchetype": "dragon",
       "primaryColor": "#60A5FA",
       "secondaryColor": "#1E293B",

@@ -371,11 +371,12 @@
         },
         {
           "count": 7,
-          "label": "35 Giáp/KP. Khi Hiệu Triệu, trừng phạt các kẻ địch một lượng tương đương 5% Máu tối đa của chúng.",
-          "tier": "prismatic",
+          "label": "55 Giáp/KP. Khi Hiệu Triệu, trừng phạt kẻ địch 5% Máu tối đa.",
+          "tier": "gold",
           "bonus": {
-            "armor": 35,
-            "mr": 35
+            "armor": 55,
+            "mr": 55,
+            "damageAmp": 0.1
           }
         },
         {
@@ -384,7 +385,8 @@
           "tier": "prismatic",
           "bonus": {
             "armor": 150,
-            "mr": 150
+            "mr": 150,
+            "damageAmp": 0.25
           }
         }
       ],
@@ -1097,29 +1099,34 @@
       "tiers": [
         {
           "count": 2,
-          "label": "20% Máu tối đa",
+          "label": "+20% Máu tối đa, +25 Kháng phép",
           "tier": "bronze",
           "bonus": {
+            "hp": 180,
             "mr": 25,
             "damageReduction": 0.06
           }
         },
         {
           "count": 3,
-          "label": "50 Giáp và Kháng Phép",
-          "tier": "prismatic",
+          "label": "+50 Giáp và Kháng Phép",
+          "tier": "gold",
           "bonus": {
+            "hp": 280,
             "armor": 50,
-            "mr": 50
+            "mr": 50,
+            "damageReduction": 0.1
           }
         },
         {
           "count": 4,
-          "label": "1 tướng Shurima hóa thành THẦN mỗi 3 giây Chỉ khả dụng khi Nasus, Renekton và Xerath đã được mở khóa.",
+          "label": "1 tướng Shurima hóa thành THẦN mỗi 3 giây",
           "tier": "prismatic",
           "bonus": {
-            "armor": 50,
-            "mr": 50
+            "hp": 420,
+            "armor": 75,
+            "mr": 75,
+            "damageReduction": 0.15
           }
         }
       ],
@@ -1408,7 +1415,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "Tướng Yordle nhận 40 Máu và 5% Tốc Độ Đánh với mỗi tướng Yordle khác nhau được triển khai. Tướng Yordle 3 sao nhận thêm 120% nữa!",
+          "label": "+40 Máu, +5% TĐ mỗi tướng Yordle",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.05,
@@ -1417,42 +1424,43 @@
         },
         {
           "count": 4,
-          "label": "VÀ cửa hàng đầu tiên của bạn mỗi vòng sẽ có 1 tướng Yordle!",
+          "label": "+120 Máu, +12% TĐ & xuất hiện Yordle trong shop",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.05,
-            "hp": 40
+            "attackSpeed": 0.12,
+            "hp": 120
           }
         },
         {
           "count": 6,
-          "label": "VÀ nhận 1 lượt đổi miễn phí mỗi vòng!",
-          "tier": "silver",
+          "label": "+220 Máu, +20% TĐ & +1 lượt đổi miễn phí mỗi vòng",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.05,
-            "hp": 40
+            "attackSpeed": 0.2,
+            "hp": 220
           }
         },
         {
           "count": 8,
-          "label": "VÀ nhận 1 Gói Yordle mỗi vòng!",
+          "label": "+360 Máu, +32% TĐ & nhận Gói Yordle mỗi vòng",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.05,
-            "hp": 40
+            "attackSpeed": 0.32,
+            "hp": 360
           }
         },
         {
           "count": 10,
-          "label": "+40 Máu, +5% TĐ",
+          "label": "+520 Máu, +45% TĐ",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.05,
-            "hp": 40
+            "attackSpeed": 0.45,
+            "hp": 520
           }
         }
       ],
-      "emblemComponent": "sword"
+      "emblemComponent": "sword",
+      "mechanicKey": "yordle_free_unit"
     },
     {
       "id": "zaun",
@@ -2678,7 +2686,7 @@
       "armor": 30,
       "mr": 30,
       "startMana": 25,
-      "maxMana": 20,
+      "maxMana": 70,
       "spriteArchetype": "idol",
       "primaryColor": "#A855F7",
       "secondaryColor": "#1E293B",
