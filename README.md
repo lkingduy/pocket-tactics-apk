@@ -1,11 +1,31 @@
-# Pocket Tactics v5.3.0 (Giao Diện Chuẩn TFT Mobile & Tối Ưu 60 FPS)
+# Pocket Tactics v5.4.0 (Hoàn Thiện UX Chuẩn TFT Mobile & Sân Đấu Mới)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.3.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.3.0.apk) (phiên bản `v5.3.0`, `62.5 MiB` / `65.5 MB`).
+## Tải file APK mới nhất (v5.4.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.4.0.apk) (phiên bản `v5.4.0`, `62.5 MiB` / `65.5 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.4.0 (Hoàn Thiện UX Chuẩn TFT Mobile & Sân Đấu Mới)
+- **Nút `CHIẾN!` bo tròn, đổi chỗ với `Đổi lại` & tăng kích thước cả 3 nút góc dưới**:
+  - Chuyển [`TftCombatActionButton`](lib/widgets/game/tft_corner_controls.dart) (`CHIẾN!`) sang **hình tròn** đồng bộ với `Mua KN` và `Đổi lại`.
+  - Hoán đổi vị trí: **`CHIẾN!`** ở góc dưới-phải, **`Đổi lại`** nằm gọn ngay phía trên (bấm `Đổi lại` khi Shop đang thu gọn sẽ tự mở Shop ngay).
+  - Phóng to cả 3 nút góc (`Mua KN`, `Đổi lại`, `CHIẾN!`) lên **`66dp` / `76dp`** dễ bấm hơn trên màn hình ngang & tay cầm.
+- **Xoá vòng tròn / đế trụ dưới chân Linh Thú và Tướng**:
+  - Gỡ bỏ hoàn toàn đế trụ kim loại tròn và vòng viền tròn dưới chân **Linh Thú** lẫn **Tướng** trên cả bàn cờ chính ([`BoardPainter`](lib/rendering/board_painter.dart)) lẫn vòng Đi Chợ ([`CarouselPainter`](lib/rendering/carousel_painter.dart)).
+  - Giữ lại bóng đổ mềm tự nhiên sát mặt sân (cùng hạt sao lấp lánh nhẹ cho tướng 3★/4★ và VFX chiêu thức/trang bị).
+- **Tự động mở/đóng Shop theo nhịp trận đấu giống TFT Mobile**:
+  - Tự động **mở danh sách thẻ tướng** khi vào pha chuẩn bị (`planning`) trước trận đấu và tự động **đóng gọn** ngay khi trận đấu bắt đầu (`combat`). Người chơi vẫn có thể chủ động mở/đóng thủ công bất kỳ lúc nào.
+- **Gộp Kệ Đồ chung với thanh Tộc/Hệ bên trái (`LeftTftRail`)**:
+  - Hợp nhất thành cụm **2 tab gọn (`TỘC/HỆ` | `KỆ ĐỒ`)** ở bên trái giống TFT Mobile, nổi phía trên Shop khi mở để thao tác lắp/ghép đồ nhanh, kéo-thả và xem công thức inline; giữ badge số lượng đồ & vật phẩm tiêu thụ.
+  - Làm gọn thanh bên phải ([`RightPlayerRail`](lib/widgets/game/right_player_rail.dart)) chỉ còn nút **SÁT THƯƠNG** và cột Avatar HP.
+- **Sửa lỗi Máu Linh Thú bị cắt chữ số (`10` thay vì `100`)**:
+  - Mở rộng cột Avatar HP bên phải từ `50dp` → **`64dp`**, bọc chỉ số HP bằng `FittedBox` không xuống dòng và thêm thanh máu mảnh ngay dưới từng người chơi để luôn hiển thị trọn vẹn `100` / `125` HP.
+- **Thiết kế lại bàn cờ giống TFT Mobile & bỏ đường gạch ngang giữa sân**:
+  - Xoá hoàn toàn đường rãnh chia ngang `_paintBattleDivider` và viền đậm giữa hàng 3–4.
+  - Chuyển khối bàn cờ chữ nhật/gạch nổi cứng nhắc sang **sân đấu bát giác bo góc hữu cơ** với hoa văn vòng tròn cổ ngữ chìm ở tâm, trụ pha lê góc thấp gọn và **56 ô lục giác phẳng mờ** tự hòa thành đấu trường mở liền mạch trong giao tranh.
+- **Kiểm thử tự động**: mở rộng `test/v13_tft_mobile_ui_test.dart`, cập nhật `v7`/`v8` test; vượt qua **`104/104` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.3.0 (Giao Diện Chuẩn TFT Mobile & Tối Ưu Render 60 FPS)
 - **Giao diện trong trận thiết kế lại giống hệt TFT Mobile gốc**:

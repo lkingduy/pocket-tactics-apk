@@ -36,29 +36,33 @@ void main() {
 
         expect(tester.takeException(), isNull, reason: 'Overflow at $size');
 
-        // 1. Item Shelf & Damage Meter buttons are large & easy to tap
+        // 1. Merged left Item Shelf tab & right Damage Meter button are easy to tap
         final itemBtn = tester.getRect(find.byKey(const Key('btn_item_shelf')));
         final dmgBtn = tester.getRect(find.byKey(const Key('btn_damage_meter')));
-        expect(itemBtn.width, greaterThanOrEqualTo(60));
-        expect(itemBtn.height, greaterThanOrEqualTo(44));
-        expect(dmgBtn.width, greaterThanOrEqualTo(60));
+        expect(itemBtn.right, lessThan(size.width * 0.35),
+            reason: 'Kệ Đồ tab must live on the left merged rail at $size');
+        expect(dmgBtn.left, greaterThan(size.width * 0.65),
+            reason: 'Sát Thương button must stay on the right rail at $size');
+        expect(dmgBtn.width, greaterThanOrEqualTo(56));
         expect(dmgBtn.height, greaterThanOrEqualTo(44));
-        expect(dmgBtn.top - itemBtn.bottom, greaterThanOrEqualTo(6));
 
-        // 2. Official TFT Mobile corner placement: Buy XP bottom-left, Reroll medallion bottom-right, CHIẾN! cleanly above Reroll
+        // 2. Swapped circular corner medallions: Buy XP bottom-left, CHIẾN! bottom-right, Đổi lại cleanly above CHIẾN!
         final xpRect = tester.getRect(find.byKey(const Key('btn_buy_xp')));
         final rollRect = tester.getRect(find.byKey(const Key('btn_reroll_shop')));
         final fightRect = tester.getRect(find.byKey(const Key('btn_start_combat')));
         expect(xpRect.right, lessThan(size.width * 0.5),
             reason: 'Mua KN medallion must be on the bottom-left at $size');
         expect(rollRect.left, greaterThan(size.width * 0.5),
-            reason: 'Đổi lại medallion must be on the bottom-right at $size');
+            reason: 'Đổi lại medallion must be on the right side at $size');
         expect(fightRect.left, greaterThan(size.width * 0.5),
-            reason: 'CHIẾN! must be on the right side at $size');
-        expect(xpRect.height, greaterThanOrEqualTo(52));
-        expect(rollRect.height, greaterThanOrEqualTo(52));
-        expect(rollRect.top - fightRect.bottom, greaterThanOrEqualTo(6),
-            reason: 'CHIẾN! must sit cleanly above Đổi lại with a clear gap');
+            reason: 'CHIẾN! medallion must be on the bottom-right at $size');
+        expect(fightRect.width, closeTo(fightRect.height, 0.5),
+            reason: 'CHIẾN! button must be circular at $size');
+        expect(xpRect.height, greaterThanOrEqualTo(64));
+        expect(rollRect.height, greaterThanOrEqualTo(64));
+        expect(fightRect.height, greaterThanOrEqualTo(64));
+        expect(fightRect.top - rollRect.bottom, greaterThanOrEqualTo(6),
+            reason: 'Đổi lại must sit cleanly above CHIẾN! with a clear gap');
       }
     });
 

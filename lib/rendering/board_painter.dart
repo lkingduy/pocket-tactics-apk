@@ -193,7 +193,7 @@ class BoardPainter extends CustomPainter {
       }
     }
 
-    // 4. High-Contrast 3D Extruded Beveled Hex Grid (drawn back-to-front row 0 -> 7)
+    // 4. Seamless TFT Mobile Inlaid Hex Grid (drawn back-to-front row 0 -> 7, no center divider)
     for (int r = 0; r < HexGrid.rows; r++) {
       final sc = layout.perspectiveScaleAt(r.toDouble());
       final isPlayer = HexGrid.isPlayerSide(r);
@@ -208,130 +208,82 @@ class BoardPainter extends CustomPainter {
             HexGrid.hexDistance(rangeOrigin.row, rangeOrigin.col, r, c) <= rangeRadius &&
             HexGrid.hexDistance(rangeOrigin.row, rangeOrigin.col, r, c) > 0;
 
-        // Interactive hover/spotlight elevation!
-        final liftY = isHover ? -3.5 * sc : (isSpot ? -1.8 * sc : 0.0);
+        final liftY = isHover ? -2.2 * sc : 0.0;
         final center = layout.centerOf(r.toDouble(), c.toDouble()) + Offset(0, liftY);
-        final pts = layout.hexVerticesAt(r.toDouble(), c.toDouble(), scale: 0.92, yOffset: liftY);
-        final path = layout.hexPathAt(r.toDouble(), c.toDouble(), scale: 0.92, yOffset: liftY);
-        final innerPath = layout.hexPathAt(r.toDouble(), c.toDouble(), scale: 0.77, yOffset: liftY);
+        final path = layout.hexPathAt(r.toDouble(), c.toDouble(), scale: 0.94, yOffset: liftY);
 
-        Color baseTop = isPlayer
-            ? Color.lerp(set.tileAColor, const Color(0xFF1F2E44), 0.25)!
-                .withValues(alpha: (r + c).isEven ? 0.90 : 0.80)
-            : Color.lerp(const Color(0xFF0E1726), set.tileBColor, 0.42)!
-                .withValues(alpha: (r + c).isEven ? 0.88 : 0.78);
+        // Soft inlaid tile fill: fades gently into open arena during combat
+        final Color baseTint = isPlayer
+            ? Color.lerp(set.tileAColor, set.primaryColor, 0.14)!
+            : Color.lerp(set.tileBColor, const Color(0xFF0E1726), 0.35)!;
+        final double fillAlpha = isCombat
+            ? ((r + c).isEven ? 0.08 : 0.05)
+            : (isPlayer
+                ? ((r + c).isEven ? 0.24 : 0.18)
+                : ((r + c).isEven ? 0.13 : 0.09));
+        Color tileFill = baseTint.withValues(alpha: fillAlpha);
 
         if (inRange) {
-          baseTop = Color.lerp(baseTop, const Color(0xFF38BDF8), 0.30)!;
+          tileFill = Color.lerp(tileFill, const Color(0xFF38BDF8), 0.28)!
+              .withValues(alpha: 0.32);
         }
         if (highlightPlayerSide && isPlayer) {
-          baseTop = Color.lerp(baseTop, set.primaryColor, 0.20)!;
+          tileFill = Color.lerp(tileFill, set.primaryColor, 0.22)!
+              .withValues(alpha: 0.34);
         }
         if (isHover) {
-          baseTop = const Color(0xCCFACC15);
+          tileFill = const Color(0x66FACC15);
         }
         if (isSpot) {
           final pulse = 0.5 + 0.5 * math.sin(animTime * 3.8 + c);
-          baseTop = Color.lerp(const Color(0xBBE879F9), const Color(0xBB22D3EE), pulse)!;
+          tileFill = Color.lerp(const Color(0x55E879F9), const Color(0x5522D3EE), pulse)!;
         }
 
-        // High-contrast 3-tone 3D extruded tile side faces (bottom-right, bottom, bottom-left)
-        final wallThickness = isHover ? 10.5 : (isSpot ? 9.2 : (isPlayer ? 7.8 : 6.4));
-        final faces = layout.hexExtrusionFaces(
-          r.toDouble(),
-          c.toDouble(),
-          scale: 0.92,
-          thickness: wallThickness,
-          yOffset: liftY,
-        );
-        // Distinct 3-tone lighting: lit left-bottom face, mid front face, deep shadowed right-bottom face
-        final darkWall = Color.lerp(baseTop, const Color(0xFF020408), 0.76)!
-            .withValues(alpha: 0.96);
-        final midWall = Color.lerp(baseTop, const Color(0xFF050A14), 0.52)!
-            .withValues(alpha: 0.96);
-        final litWall = Color.lerp(
-          Color.lerp(baseTop, const Color(0xFF94A3B8), 0.22)!,
-          const Color(0xFF0B1324),
-          0.32,
-        )!.withValues(alpha: 0.96);
-        canvas.drawPath(faces[0], Paint()..color = darkWall);
-        canvas.drawPath(faces[1], Paint()..color = midWall);
-        canvas.drawPath(faces[2], Paint()..color = litWall);
+        canvas.drawPath(path, Paint()..color = tileFill);
 
-        // Top face directional shading gradient (lit from top-left)
-        final topRect = Rect.fromCenter(
-          center: center,
-          width: layout.radius * 2.0 * sc,
-          height: layout.radius * 2.0 * sc * layout.tiltY,
-        );
-        canvas.drawPath(
-          path,
-          Paint()
-            ..shader = LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.lerp(baseTop, const Color(0xFFFFFFFF), 0.20)!,
-                baseTop,
-                Color.lerp(baseTop, const Color(0xFF02050A), 0.28)!,
-              ],
-            ).createShader(topRect),
-        );
+        // Subtle inlaid top sheen on active/hovered/player planning tiles
+        if (isHover || isSpot || (highlightPlayerSide && isPlayer)) {
+          final innerPath = layout.hexPathAt(r.toDouble(), c.toDouble(), scale: 0.80, yOffset: liftY);
+          canvas.drawPath(
+            innerPath,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.85 * sc
+              ..color = isHover
+                  ? const Color(0xAAFEF9C3)
+                  : isSpot
+                      ? const Color(0x88FFFFFF)
+                      : set.primaryColor.withValues(alpha: 0.36),
+          );
+        }
 
-        // Inset carved inner hex facet for sculpted stone-tile depth
-        canvas.drawPath(
-          innerPath,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.85 * sc
-            ..color = isSpot || isHover
-                ? const Color(0x44FFFFFF)
-                : (isPlayer ? const Color(0x1EFFFFFF) : const Color(0x12FFFFFF)),
-        );
-
-        // Crisp top-left specular bevel edges (vertices 4 -> 5 -> 0)
-        final specBevel = Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.25 * sc
-          ..strokeCap = StrokeCap.round
-          ..color = isHover
-              ? const Color(0xEEFEF9C3)
-              : isSpot
-                  ? const Color(0xCCFFFFFF)
-                  : (isPlayer ? const Color(0x55FFFFFF) : const Color(0x30FFFFFF));
-        canvas.drawLine(pts[4], pts[5], specBevel);
-        canvas.drawLine(pts[5], pts[0], specBevel);
-
-        // Dark bottom-right inner rim bevel (vertices 1 -> 2 -> 3)
-        final darkBevel = Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.1 * sc
-          ..color = const Color(0x8802050A);
-        canvas.drawLine(pts[1], pts[2], darkBevel);
-        canvas.drawLine(pts[2], pts[3], darkBevel);
-
-        final stroke = isSpot
+        final Color stroke = isSpot
             ? Color.lerp(const Color(0xFFE879F9), const Color(0xFF22D3EE),
                 0.5 + 0.5 * math.sin(animTime * 4))!
             : isHover
                 ? const Color(0xFFFDE047)
-                : (r == HexGrid.playerMinRow)
-                    ? set.primaryColor.withValues(alpha: 0.78)
-                    : set.borderColor.withValues(alpha: isPlayer ? 0.62 : 0.36);
+                : isCombat
+                    ? set.borderColor.withValues(alpha: 0.14)
+                    : (highlightPlayerSide && isPlayer)
+                        ? set.primaryColor.withValues(alpha: 0.62)
+                        : (isPlayer
+                            ? Color.lerp(set.borderColor, set.primaryColor, 0.25)!
+                                .withValues(alpha: 0.42)
+                            : set.borderColor.withValues(alpha: 0.18));
 
         canvas.drawPath(
           path,
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = (isSpot || isHover ? 2.2 : 1.0) * sc
+            ..strokeWidth = (isSpot || isHover ? 2.0 : (isCombat ? 0.65 : 0.95)) * sc
             ..color = stroke,
         );
 
-        // Volumetric floor light column on special/spotlight/hover tiles
+        // Soft floor glow on special/spotlight/hover tiles
         if (isSpot || isHover) {
           final beamColor = isHover ? const Color(0xFFFACC15) : stroke;
-          final beamW = layout.radius * 1.45 * sc;
-          final beamH = layout.radius * 1.75 * sc;
+          final beamW = layout.radius * 1.35 * sc;
+          final beamH = layout.radius * 1.45 * sc;
           canvas.drawRect(
             Rect.fromLTRB(center.dx - beamW * 0.5, center.dy - beamH, center.dx + beamW * 0.5, center.dy),
             Paint()
@@ -340,7 +292,7 @@ class BoardPainter extends CustomPainter {
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  beamColor.withValues(alpha: 0.25),
+                  beamColor.withValues(alpha: 0.20),
                   beamColor.withValues(alpha: 0.0),
                 ],
               ).createShader(
@@ -354,17 +306,14 @@ class BoardPainter extends CustomPainter {
             layout.hexPathAt(r.toDouble(), c.toDouble(), scale: 0.98, yOffset: liftY),
             Paint()
               ..style = PaintingStyle.stroke
-              ..strokeWidth = 2.8 * sc
+              ..strokeWidth = 2.6 * sc
               ..color = const Color(0xFFFACC15),
           );
         }
       }
     }
 
-    // 3D recessed center divider trench separating enemy half (0..3) and player half (4..7)
-    _paintBattleDivider(canvas, layout);
-
-    // Front 2 corner 3D stone pillars & animated braziers (in foreground framing deck)
+    // Front 2 low-profile corner lanterns framing the arena deck
     _paintCornerPillars3D(canvas, layout, isFront: true);
 
     // 5. Ground-layer 2.5D VFX (scorch, cracks, rune circles, warning rings UNDER units!)
@@ -712,88 +661,15 @@ class BoardPainter extends CustomPainter {
     final sz = math.min(size.width, size.height) * 0.15;
     final pedCenter = pos + Offset(0, sz * 0.36);
     final ringColor = isHuman ? const Color(0xFFFACC15) : const Color(0xFFF43F5E);
-    final ringDark = isHuman ? const Color(0xFF78350F) : const Color(0xFF6B0F26);
 
-    // Attack charging aura ellipse around firing Tactician
-    if (t.attackAnim > 0.05 && t.animState != TacticianAnimState.eliminated) {
-      final auraR = sz * (0.58 + (1.0 - t.attackAnim) * 0.38);
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: pedCenter,
-          width: auraR * 2.1,
-          height: auraR * 0.84,
-        ),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..color = ringColor.withValues(alpha: t.attackAnim * 0.28),
-      );
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: pedCenter,
-          width: auraR * 2.1,
-          height: auraR * 0.84,
-        ),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.6 * t.attackAnim
-          ..color = ringColor.withValues(alpha: t.attackAnim * 0.92),
-      );
-    }
-
-    // 3D sculpted royal pedestal cylinder (drop shadow + extruded side wall + top disc + specular arc)
-    final pedW = sz * 0.88;
-    final pedH = sz * 0.31;
-    final pedWall = sz * 0.13;
-    canvas.drawOval(
-      Rect.fromCenter(center: pedCenter + Offset(sz * 0.08, pedWall + 3.0), width: pedW * 1.16, height: pedH * 1.12),
-      Paint()..color = const Color(0x78000000),
-    );
-    final wallRect = Rect.fromLTRB(
-      pedCenter.dx - pedW * 0.5,
-      pedCenter.dy,
-      pedCenter.dx + pedW * 0.5,
-      pedCenter.dy + pedWall,
-    );
-    final wallPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [ringDark, ringColor, ringDark],
-        stops: const [0.0, 0.38, 1.0],
-      ).createShader(wallRect);
-    canvas.drawRect(wallRect, wallPaint);
-    canvas.drawOval(
-      Rect.fromCenter(center: pedCenter + Offset(0, pedWall), width: pedW, height: pedH),
-      wallPaint,
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: pedCenter, width: pedW, height: pedH),
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.25, -0.35),
-          colors: [
-            Color.lerp(ringColor, const Color(0xFFFFFFFF), 0.35)!,
-            Color.lerp(ringColor, const Color(0xFF0A0F1A), 0.60)!,
-            const Color(0xFF070B14),
-          ],
-        ).createShader(Rect.fromCenter(center: pedCenter, width: pedW, height: pedH)),
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: pedCenter, width: pedW, height: pedH),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.9
-        ..color = ringColor,
-    );
-    // Tight contact AO oval under feet
+    // Soft borderless ground shadow beneath Tactician feet (no circular pedestal/ring)
     canvas.drawOval(
       Rect.fromCenter(
-        center: pedCenter,
-        width: pedW * 0.64 * (1.0 - hop * 0.02).clamp(0.65, 1.0),
-        height: pedH * 0.58 * (1.0 - hop * 0.02).clamp(0.65, 1.0),
+        center: pedCenter + const Offset(1.5, 1.5),
+        width: sz * 0.62 * (1.0 - hop * 0.02).clamp(0.65, 1.0),
+        height: sz * 0.20 * (1.0 - hop * 0.02).clamp(0.65, 1.0),
       ),
-      Paint()..color = const Color(0xC8000000),
+      Paint()..color = const Color(0x30000000),
     );
 
     final img = PixelAssetCache.instance.getTactician(t.tacticianId);
@@ -1143,246 +1019,240 @@ class BoardPainter extends CustomPainter {
     }
   }
 
-  void _paintArenaDeck3D(Canvas canvas, HexLayout layout) {
-    final s = (layout.radius / 22.0).clamp(0.65, 1.10);
-    final corners = layout.boardDeckCorners();
-    final deckTop = layout.boardDeckTopPath();
-    final plinth = layout.outerPlinthCorners(yDrop: 9.0 * s);
-    final deckThick = 15.0 * s;
-    final plinthThick = 7.0 * s;
-    final frontWall = layout.boardDeckFrontWallPath(thickness: deckThick);
-    final leftWall = layout.boardDeckLeftWallPath(thickness: deckThick, bevelInset: 8.5 * s);
-    final rightWall = layout.boardDeckRightWallPath(thickness: deckThick, bevelInset: 8.5 * s);
+  /// Builds a chamfered octagonal 2.5D polygon from a 4-corner perspective quad
+  /// [topLeft, topRight, bottomRight, bottomLeft] so the arena feels organic
+  /// like TFT Mobile instead of a harsh sharp-cornered rectangle.
+  Path _chamferedQuadPath(List<Offset> c, {double chamfer = 0.14}) {
+    Offset lerpPt(Offset a, Offset b, double t) =>
+        Offset(a.dx + (b.dx - a.dx) * t, a.dy + (b.dy - a.dy) * t);
 
-    // 1. Deep floating platform ambient drop shadow
-    final plinthTop = Path()
-      ..moveTo(plinth[0].dx, plinth[0].dy)
-      ..lineTo(plinth[1].dx, plinth[1].dy)
-      ..lineTo(plinth[2].dx, plinth[2].dy)
-      ..lineTo(plinth[3].dx, plinth[3].dy)
-      ..close();
-    canvas.save();
-    canvas.translate(8.0, deckThick + plinthThick + 8.0);
-    canvas.drawPath(plinthTop, Paint()..color = const Color(0x88000000));
-    canvas.restore();
-    canvas.save();
-    canvas.translate(4.0, deckThick + plinthThick + 3.0);
-    canvas.drawPath(plinthTop, Paint()..color = const Color(0x66000000));
-    canvas.restore();
+    final pts = <Offset>[
+      lerpPt(c[0], c[1], chamfer),
+      lerpPt(c[1], c[0], chamfer),
+      lerpPt(c[1], c[2], chamfer * 1.15),
+      lerpPt(c[2], c[1], chamfer * 1.15),
+      lerpPt(c[2], c[3], chamfer),
+      lerpPt(c[3], c[2], chamfer),
+      lerpPt(c[3], c[0], chamfer * 1.15),
+      lerpPt(c[0], c[3], chamfer * 1.15),
+    ];
 
-    // 2. Lower Terraced Stone Plinth (front + left + right walls + top ledge)
-    final pFront = Path()
-      ..moveTo(plinth[3].dx, plinth[3].dy + deckThick - 5)
-      ..lineTo(plinth[2].dx, plinth[2].dy + deckThick - 5)
-      ..lineTo(plinth[2].dx, plinth[2].dy + deckThick + plinthThick - 5)
-      ..lineTo(plinth[3].dx, plinth[3].dy + deckThick + plinthThick - 5)
-      ..close();
-    final pLeft = Path()
-      ..moveTo(plinth[0].dx, plinth[0].dy + 6)
-      ..lineTo(plinth[3].dx, plinth[3].dy + deckThick - 5)
-      ..lineTo(plinth[3].dx - 6, plinth[3].dy + deckThick + plinthThick - 5)
-      ..lineTo(plinth[0].dx - 4, plinth[0].dy + 6 + plinthThick * 0.65)
-      ..close();
-    final pRight = Path()
-      ..moveTo(plinth[1].dx, plinth[1].dy + 6)
-      ..lineTo(plinth[2].dx, plinth[2].dy + deckThick - 5)
-      ..lineTo(plinth[2].dx + 6, plinth[2].dy + deckThick + plinthThick - 5)
-      ..lineTo(plinth[1].dx + 4, plinth[1].dy + 6 + plinthThick * 0.65)
-      ..close();
-
-    canvas.drawPath(
-      pLeft,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [Color(0xFF283448), Color(0xFF0A0F1A)],
-        ).createShader(pLeft.getBounds()),
-    );
-    canvas.drawPath(
-      pRight,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [Color(0xFF131B2A), Color(0xFF04070D)],
-        ).createShader(pRight.getBounds()),
-    );
-    canvas.drawPath(
-      pFront,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [Color(0xFF1C273A), Color(0xFF05080F)],
-        ).createShader(pFront.getBounds()),
-    );
-    // Masonry divider lines on lower plinth front wall
-    for (int i = 1; i < 8; i++) {
-      final frac = i / 8.0;
-      final lx = plinth[3].dx + (plinth[2].dx - plinth[3].dx) * frac;
-      final ly = plinth[3].dy + deckThick - 5;
-      canvas.drawLine(
-        Offset(lx, ly),
-        Offset(lx, ly + plinthThick),
-        Paint()..strokeWidth = 1.2..color = const Color(0xAA020408),
-      );
-    }
-
-    // 3. Main Combat Deck Angled 3D Left & Right Cliff Walls
-    canvas.drawPath(
-      leftWall,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(set.borderColor, const Color(0xFF64748B), 0.34)!,
-            const Color(0xFF0C1320),
-          ],
-        ).createShader(leftWall.getBounds()),
-    );
-    canvas.drawPath(
-      rightWall,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(set.borderColor, const Color(0xFF060912), 0.56)!,
-            const Color(0xFF030509),
-          ],
-        ).createShader(rightWall.getBounds()),
-    );
-    // Subtle metallic trim along upper side walls
-    canvas.drawLine(
-      corners[0],
-      corners[3],
-      Paint()..strokeWidth = 2.0..color = Color.lerp(set.primaryColor, const Color(0xFFFFFFFF), 0.25)!.withValues(alpha: 0.55),
-    );
-    canvas.drawLine(
-      corners[1],
-      corners[2],
-      Paint()..strokeWidth = 1.6..color = set.primaryColor.withValues(alpha: 0.35),
-    );
-
-    // 4. Extruded Front Cliff Wall with carved pilasters & glowing seasonal rune gems
-    final wallBounds = frontWall.getBounds();
-    canvas.drawPath(
-      frontWall,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(set.borderColor, const Color(0xFF334155), 0.22)!,
-            Color.lerp(set.borderColor, const Color(0xFF080D16), 0.65)!,
-            const Color(0xFF03050A),
-          ],
-          stops: const [0.0, 0.52, 1.0],
-        ).createShader(wallBounds),
-    );
-    // Bright top metallic bevel trim + recessed shadow groove under the lip
-    canvas.drawLine(
-      corners[3] + const Offset(0, 1.2),
-      corners[2] + const Offset(0, 1.2),
-      Paint()
-        ..strokeWidth = 2.6
-        ..color = Color.lerp(set.primaryColor, const Color(0xFFFFFFFF), 0.28)!.withValues(alpha: 0.85),
-    );
-    canvas.drawLine(
-      corners[3] + const Offset(0, 4.4),
-      corners[2] + const Offset(0, 4.4),
-      Paint()
-        ..strokeWidth = 2.0
-        ..color = const Color(0xCC020408),
-    );
-    // Carved vertical pilasters & pulsing rune gems spaced evenly along front fascia
-    const pilasters = 7;
-    for (int i = 0; i <= pilasters; i++) {
-      final frac = i / pilasters;
-      final px = corners[3].dx + (corners[2].dx - corners[3].dx) * frac;
-      final py = corners[3].dy;
-      canvas.drawRect(
-        Rect.fromLTWH(px - 2.5, py + 4.5, 5.0, deckThick - 6.0),
-        Paint()..color = const Color(0xAA0C1320),
-      );
-      canvas.drawLine(
-        Offset(px - 2.5, py + 4.5),
-        Offset(px - 2.5, py + deckThick - 1.5),
-        Paint()..strokeWidth = 1.0..color = const Color(0x38FFFFFF),
-      );
-      if (i < pilasters) {
-        final gx = corners[3].dx + (corners[2].dx - corners[3].dx) * ((i + 0.5) / pilasters);
-        final gy = py + deckThick * 0.56;
-        final pulse = 0.60 + 0.40 * math.sin(animTime * 2.8 + i * 0.9);
-        canvas.save();
-        canvas.translate(gx, gy);
-        canvas.rotate(math.pi / 4);
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset.zero, width: 6.2, height: 6.2),
-          Paint()..color = const Color(0xDD020408),
-        );
-        canvas.drawRect(
-          Rect.fromCenter(center: Offset.zero, width: 3.8, height: 3.8),
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..color = set.primaryColor.withValues(alpha: 0.72 * pulse),
-        );
-        canvas.restore();
+    final path = Path()..moveTo(pts[0].dx, pts[0].dy);
+    for (int i = 1; i < pts.length; i++) {
+      final prev = pts[i - 1];
+      final curr = pts[i];
+      if (i.isOdd) {
+        path.lineTo(curr.dx, curr.dy);
+      } else {
+        final ctrl = lerpPt(prev, curr, 0.5);
+        path.quadraticBezierTo(ctrl.dx, ctrl.dy, curr.dx, curr.dy);
       }
     }
-    // Bottom foundation rim line
-    canvas.drawLine(
-      corners[3] + Offset(0, deckThick),
-      corners[2] + Offset(0, deckThick),
-      Paint()..strokeWidth = 1.6..color = const Color(0xFF020408),
+    // Close smoothly across the last chamfer corner (pts[7] -> pts[0])
+    final closeCtrl = lerpPt(pts[7], pts[0], 0.5);
+    path.quadraticBezierTo(closeCtrl.dx, closeCtrl.dy, pts[0].dx, pts[0].dy);
+    path.close();
+    return path;
+  }
+
+  void _paintArenaDeck3D(Canvas canvas, HexLayout layout) {
+    final s = (layout.radius / 22.0).clamp(0.65, 1.10);
+    final innerCorners = layout.boardDeckCorners(marginX: 0.78, marginY: 0.68);
+    final outerCorners = layout.boardDeckCorners(marginX: 1.24, marginY: 1.08);
+    final terrainCorners = layout.boardDeckCorners(marginX: 1.62, marginY: 1.38);
+
+    final innerArena = _chamferedQuadPath(innerCorners, chamfer: 0.11);
+    final outerRim = _chamferedQuadPath(outerCorners, chamfer: 0.16);
+    final terrainShelf = _chamferedQuadPath(terrainCorners, chamfer: 0.22);
+
+    // 1. Soft atmospheric ambient shadow grounding the whole island arena
+    canvas.save();
+    canvas.translate(0, 12.0 * s);
+    canvas.drawPath(
+      terrainShelf,
+      Paint()
+        ..color = const Color(0x66000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
+    );
+    canvas.restore();
+
+    // 2. Wide organic seasonal outer terrain skirt blending gently into backdrop
+    final shelfBounds = terrainShelf.getBounds();
+    final outerBase = Color.lerp(set.tileBColor, const Color(0xFF0A111E), 0.58)!;
+    final outerEdge = Color.lerp(set.primaryColor, const Color(0xFF060A13), 0.80)!;
+    canvas.drawPath(
+      terrainShelf,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.05),
+          radius: 0.78,
+          colors: [
+            outerBase.withValues(alpha: 0.92),
+            outerEdge.withValues(alpha: 0.72),
+            const Color(0x0004070E),
+          ],
+          stops: const [0.0, 0.72, 1.0],
+        ).createShader(shelfBounds),
     );
 
-    // 5. Recessed Dark Top Deck Mortar Bed (makes extruded 3D hex tiles pop sharply!)
-    final topBounds = deckTop.getBounds();
+    // 3. Softly extruded beveled stone border lip (subtle depth, no heavy boxy cliff walls)
+    final lipDrop = 8.5 * s;
+    canvas.save();
+    canvas.translate(0, lipDrop);
     canvas.drawPath(
-      deckTop,
+      outerRim,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: const [
-            Color(0xE605080F),
-            Color(0xEE080D16),
-            Color(0xF00B1220),
+          colors: [
+            Color.lerp(set.borderColor, const Color(0xFF050810), 0.58)!,
+            const Color(0xFF04070D),
           ],
-        ).createShader(topBounds),
+        ).createShader(outerRim.getBounds()),
     );
-    // Inner subtle metallic recessed border frame
-    final innerDeck = layout.boardDeckTopPath(marginX: 0.60, marginY: 0.50);
+    canvas.restore();
+
+    // 4. Elevated seasonal outer stone terrace
+    final rimBounds = outerRim.getBounds();
+    final terraceHi = Color.lerp(set.tileAColor, const Color(0xFF334155), 0.42)!;
+    final terraceLo = Color.lerp(set.tileBColor, const Color(0xFF0F172A), 0.62)!;
     canvas.drawPath(
-      innerDeck,
+      outerRim,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            terraceHi.withValues(alpha: 0.95),
+            terraceLo.withValues(alpha: 0.96),
+          ],
+        ).createShader(rimBounds),
+    );
+    // Subtle gold-tinted beveled border contour
+    canvas.drawPath(
+      outerRim,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = set.primaryColor.withValues(alpha: 0.25),
+        ..strokeWidth = 1.6 * s
+        ..color = Color.lerp(set.primaryColor, const Color(0xFFC8AA6E), 0.35)!
+            .withValues(alpha: 0.46),
     );
+
+    // 5. Continuous seamless TFT Mobile arena floor surface (one unified battleground)
+    final floorBounds = innerArena.getBounds();
+    final floorCenterColor = Color.lerp(set.tileAColor, set.primaryColor, 0.16)!;
+    final floorMidColor = Color.lerp(set.tileAColor, set.tileBColor, 0.50)!;
+    final floorEdgeColor = Color.lerp(set.tileBColor, const Color(0xFF0B1220), 0.48)!;
     canvas.drawPath(
-      deckTop,
+      innerArena,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.06),
+          radius: 0.85,
+          colors: [
+            Color.lerp(floorCenterColor, const Color(0xFF1F2B3F), 0.36)!,
+            Color.lerp(floorMidColor, const Color(0xFF121C2C), 0.46)!,
+            floorEdgeColor,
+          ],
+          stops: const [0.0, 0.58, 1.0],
+        ).createShader(floorBounds),
+    );
+
+    // Soft top-down key-light wash across the battlefield
+    canvas.save();
+    canvas.clipPath(innerArena);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(layout.boardCenterX, floorBounds.top + floorBounds.height * 0.42),
+        width: floorBounds.width * 0.86,
+        height: floorBounds.height * 0.68,
+      ),
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..shader = RadialGradient(
+          colors: [
+            set.primaryColor.withValues(alpha: 0.08),
+            const Color(0x00000000),
+          ],
+        ).createShader(floorBounds),
+    );
+
+    // Subtle organic stone texture patches along the outer margin
+    final patchPaint = Paint()..color = const Color(0x14000000);
+    for (int i = 0; i < 6; i++) {
+      final a = i * (math.pi / 3) + 0.35;
+      final px = layout.boardCenterX + math.cos(a) * floorBounds.width * 0.34;
+      final py = floorBounds.center.dy + math.sin(a) * floorBounds.height * 0.30;
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(px, py), width: 46 * s, height: 22 * s),
+        patchPaint,
+      );
+    }
+
+    // 6. Subtle recessed circular centerpiece emblem (replaces ugly horizontal divider line!)
+    final arenaMid = layout.centerOfFloat(3.5, 3.0);
+    final embRx = layout.radius * 2.55;
+    final embRy = embRx * layout.tiltY;
+    final pulse = 0.82 + 0.18 * math.sin(animTime * 2.0);
+    final embColor = Color.lerp(set.primaryColor, const Color(0xFFC8AA6E), 0.45)!;
+
+    canvas.drawOval(
+      Rect.fromCenter(center: arenaMid, width: embRx * 2.0, height: embRy * 2.0),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.4
-        ..color = set.primaryColor.withValues(alpha: 0.65),
+        ..strokeWidth = 1.6 * s
+        ..color = embColor.withValues(alpha: 0.13 * pulse),
     );
-    // Crisp top bevel specular edge
-    canvas.drawLine(
-      corners[0],
-      corners[1],
+    canvas.drawOval(
+      Rect.fromCenter(center: arenaMid, width: embRx * 1.48, height: embRy * 1.48),
       Paint()
-        ..strokeWidth = 1.8
-        ..color = const Color(0x88FFFFFF),
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0 * s
+        ..color = embColor.withValues(alpha: 0.10),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(center: arenaMid, width: embRx * 0.56, height: embRy * 0.56),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0 * s
+        ..color = embColor.withValues(alpha: 0.11),
+    );
+    // 8 delicate compass ticks around the centerpiece medallion (purely radial, no midline bar)
+    for (int i = 0; i < 8; i++) {
+      final a = i * (math.pi / 4) + math.pi / 8;
+      final p0 = Offset(
+        arenaMid.dx + math.cos(a) * embRx * 0.74,
+        arenaMid.dy + math.sin(a) * embRy * 0.74,
+      );
+      final p1 = Offset(
+        arenaMid.dx + math.cos(a) * embRx * 0.98,
+        arenaMid.dy + math.sin(a) * embRy * 0.98,
+      );
+      canvas.drawLine(
+        p0,
+        p1,
+        Paint()
+          ..strokeWidth = 1.1 * s
+          ..strokeCap = StrokeCap.round
+          ..color = embColor.withValues(alpha: 0.10),
+      );
+    }
+    canvas.restore();
+
+    // Inner recessed edge line separating terrain terrace from battleground floor
+    canvas.drawPath(
+      innerArena,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5 * s
+        ..color = embColor.withValues(alpha: 0.34),
     );
   }
 
   void _paintCornerPillars3D(Canvas canvas, HexLayout layout, {required bool isFront}) {
-    final c = layout.boardDeckCorners();
-    final flameColor = switch (set.mechanic) {
+    final c = layout.boardDeckCorners(marginX: 1.08, marginY: 0.92);
+    final crystalColor = switch (set.mechanic) {
       SetMechanic.chosen => const Color(0xFFF472B6),
       SetMechanic.augments => const Color(0xFF38BDF8),
       SetMechanic.dragons => const Color(0xFFF97316),
@@ -1390,174 +1260,70 @@ class BoardPainter extends CustomPainter {
       SetMechanic.reckoning => const Color(0xFFFACC15),
       _ => const Color(0xFFFB923C),
     };
-    final flameCore = Color.lerp(flameColor, const Color(0xFFFFFFFF), 0.72)!;
+    final crystalCore = Color.lerp(crystalColor, const Color(0xFFFFFFFF), 0.72)!;
 
     final targets = isFront
-        ? [(c[3] + const Offset(-14, 2), layout.nearScale * 0.90), (c[2] + const Offset(14, 2), layout.nearScale * 0.90)]
-        : [(c[0] + const Offset(-11, 2), layout.farScale * 0.80), (c[1] + const Offset(11, 2), layout.farScale * 0.80)];
+        ? [
+            (c[3] + const Offset(-10, -2), layout.nearScale * 0.78),
+            (c[2] + const Offset(10, -2), layout.nearScale * 0.78),
+          ]
+        : [
+            (c[0] + const Offset(-8, 4), layout.farScale * 0.72),
+            (c[1] + const Offset(8, 4), layout.farScale * 0.72),
+          ];
 
     for (int idx = 0; idx < targets.length; idx++) {
       final (basePos, sc) = targets[idx];
-      final isLeft = idx == 0;
-      final pW = 11.5 * sc;
-      final pH = 22.0 * sc;
-      final flick = math.sin(animTime * 9.0 + idx * 2.3 + (isFront ? 1.1 : 0.0));
+      final flick = math.sin(animTime * 4.5 + idx * 2.1 + (isFront ? 1.0 : 0.0));
 
-      // Warm additive light pool cast on adjacent deck surface
-      final lightPool = Rect.fromCenter(
-        center: basePos + Offset(isLeft ? 10 * sc : -10 * sc, -4 * sc),
-        width: 68 * sc,
-        height: 36 * sc,
+      // Warm soft ambient pool on surrounding arena edge
+      final poolRect = Rect.fromCenter(
+        center: basePos,
+        width: 52 * sc,
+        height: 26 * sc,
       );
       canvas.drawOval(
-        lightPool,
+        poolRect,
         Paint()
           ..blendMode = BlendMode.plus
           ..shader = RadialGradient(
             colors: [
-              flameColor.withValues(alpha: 0.22 + flick * 0.04),
+              crystalColor.withValues(alpha: 0.16 + flick * 0.03),
               const Color(0x00000000),
             ],
-          ).createShader(lightPool),
+          ).createShader(poolRect),
       );
 
-      // Pillar ground shadow
+      // Soft low-profile stone plinth & floating seasonal crystal lantern
       canvas.drawOval(
-        Rect.fromCenter(
-          center: basePos + Offset(4.0 * sc, 4.0 * sc),
-          width: pW * 1.9,
-          height: pW * 0.72,
-        ),
-        Paint()..color = const Color(0x99000000),
+        Rect.fromCenter(center: basePos + Offset(0, 2.5 * sc), width: 13 * sc, height: 5.5 * sc),
+        Paint()..color = const Color(0x55000000),
       );
-
-      // 3D beveled stone pedestal base
-      final baseRect = Rect.fromCenter(center: basePos, width: pW * 1.38, height: 7.0 * sc);
-      canvas.drawRect(baseRect, Paint()..color = const Color(0xFF1E293B));
-      canvas.drawLine(
-        baseRect.topLeft,
-        baseRect.topRight,
-        Paint()..strokeWidth = 1.4 * sc..color = const Color(0x66FFFFFF),
-      );
-
-      // Faceted two-tone stone shaft (lit left face, shadowed right face)
-      final shaftTop = basePos.dy - pH;
-      canvas.drawRect(
-        Rect.fromLTRB(basePos.dx - pW * 0.5, shaftTop, basePos.dx, basePos.dy - 2.0 * sc),
-        Paint()..color = const Color(0xFF334155),
-      );
-      canvas.drawRect(
-        Rect.fromLTRB(basePos.dx, shaftTop, basePos.dx + pW * 0.5, basePos.dy - 2.0 * sc),
-        Paint()..color = const Color(0xFF141C2B),
-      );
-      // Glowing carved rune slit
-      canvas.drawRect(
-        Rect.fromCenter(
-          center: Offset(basePos.dx, basePos.dy - pH * 0.45),
-          width: 2.2 * sc,
-          height: 8.5 * sc,
-        ),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..color = set.primaryColor.withValues(alpha: 0.72),
-      );
-
-      // Flared stone capital & metallic brazier bowl
-      final capRect = Rect.fromCenter(
-        center: Offset(basePos.dx, shaftTop),
-        width: pW * 1.32,
-        height: 5.5 * sc,
-      );
-      canvas.drawRect(capRect, Paint()..color = const Color(0xFF475569));
-      canvas.drawLine(
-        capRect.topLeft,
-        capRect.topRight,
-        Paint()..strokeWidth = 1.2 * sc..color = const Color(0x88FFFFFF),
-      );
-      final bowlCenter = Offset(basePos.dx, shaftTop - 3.5 * sc);
       canvas.drawOval(
-        Rect.fromCenter(center: bowlCenter, width: pW * 1.15, height: 5.0 * sc),
-        Paint()..color = const Color(0xFF0A0F1A),
+        Rect.fromCenter(center: basePos, width: 10.5 * sc, height: 4.5 * sc),
+        Paint()..color = const Color(0xFF1F2937),
       );
 
-      // Animated multi-layer brazier flame / seasonal crystal
-      final fTop = bowlCenter.dy - (11.5 + flick * 2.2) * sc;
-      final flameOuter = Path()
-        ..moveTo(bowlCenter.dx - 5.2 * sc, bowlCenter.dy)
-        ..quadraticBezierTo(bowlCenter.dx - 6.0 * sc, bowlCenter.dy - 7 * sc, bowlCenter.dx + flick * 1.6 * sc, fTop)
-        ..quadraticBezierTo(bowlCenter.dx + 6.0 * sc, bowlCenter.dy - 7 * sc, bowlCenter.dx + 5.2 * sc, bowlCenter.dy)
+      final hoverY = (-8.5 + flick * 1.4) * sc;
+      final crystalPos = basePos + Offset(0, hoverY);
+      final gem = Path()
+        ..moveTo(crystalPos.dx, crystalPos.dy - 7.5 * sc)
+        ..lineTo(crystalPos.dx + 4.4 * sc, crystalPos.dy)
+        ..lineTo(crystalPos.dx, crystalPos.dy + 5.2 * sc)
+        ..lineTo(crystalPos.dx - 4.4 * sc, crystalPos.dy)
         ..close();
       canvas.drawCircle(
-        bowlCenter + Offset(0, -6 * sc),
-        14 * sc,
+        crystalPos,
+        9.5 * sc,
         Paint()
           ..blendMode = BlendMode.plus
-          ..color = flameColor.withValues(alpha: 0.28 + flick * 0.05),
+          ..color = crystalColor.withValues(alpha: 0.22 + flick * 0.04),
       );
-      canvas.drawPath(flameOuter, Paint()..blendMode = BlendMode.plus..color = flameColor);
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: bowlCenter + Offset(flick * 0.6 * sc, -3.5 * sc),
-          width: 4.5 * sc,
-          height: 6.5 * sc,
-        ),
-        Paint()..blendMode = BlendMode.plus..color = flameCore,
-      );
-    }
-  }
-
-  void _paintBattleDivider(Canvas canvas, HexLayout layout) {
-    final sc = layout.perspectiveScaleAt(3.5);
-    final leftPt = layout.centerOfFloat(3.5, -0.52);
-    final rightPt = layout.centerOfFloat(3.5, (HexGrid.cols - 1) + 0.60);
-    final pulse = 0.58 + 0.30 * math.sin(animTime * 2.6);
-
-    // 3D recessed dark trench groove across center line
-    canvas.drawLine(
-      leftPt + const Offset(0, 1.5),
-      rightPt + const Offset(0, 1.5),
-      Paint()
-        ..strokeWidth = 7.2 * sc
-        ..color = const Color(0xCC020408)
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawLine(
-      leftPt + Offset(0, -2.0 * sc),
-      rightPt + Offset(0, -2.0 * sc),
-      Paint()
-        ..strokeWidth = 1.0 * sc
-        ..color = const Color(0x44FFFFFF),
-    );
-    // Glowing energy core
-    canvas.drawLine(
-      leftPt,
-      rightPt,
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..strokeWidth = 6.2 * sc
-        ..color = set.primaryColor.withValues(alpha: 0.18 * pulse)
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawLine(
-      leftPt,
-      rightPt,
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..strokeWidth = 1.9 * sc
-        ..color = set.primaryColor.withValues(alpha: 0.68 * pulse)
-        ..strokeCap = StrokeCap.round,
-    );
-    // Metallic 3D end caps on left/right edges
-    for (final pt in [leftPt, rightPt]) {
-      canvas.drawRect(
-        Rect.fromCenter(center: pt, width: 7.0 * sc, height: 8.5 * sc),
-        Paint()..color = const Color(0xFF1E293B),
-      );
-      canvas.drawRect(
-        Rect.fromCenter(center: pt, width: 3.6 * sc, height: 3.6 * sc),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..color = set.primaryColor.withValues(alpha: 0.90),
+      canvas.drawPath(gem, Paint()..color = crystalColor.withValues(alpha: 0.88));
+      canvas.drawCircle(
+        crystalPos + Offset(-0.8 * sc, -1.6 * sc),
+        2.0 * sc,
+        Paint()..blendMode = BlendMode.plus..color = crystalCore,
       );
     }
   }
@@ -2023,110 +1789,20 @@ class BoardPainter extends CustomPainter {
     final isDead = animState == UnitAnimState.death;
     final alpha = isDead ? (1.0 - deathProgress).clamp(0.0, 1.0) : 1.0;
 
-    // 2.5D Sculpted 3D Cylindrical Metallic Pedestal + Directional Cast Shadow + Contact AO
+    // Soft borderless ground shadow beneath unit (no circular pedestal/foot ring)
     if (!isDead) {
       final sc = shadowCenter ?? center;
       final shadowScale = (1.0 - jumpHeight * 0.014).clamp(0.48, 1.0);
       final shadowAlpha = (1.0 - jumpHeight * 0.016).clamp(0.32, 1.0);
-      final baseCenter = Offset(sc.dx, sc.dy + radius * 0.45);
-      final pedW = radius * 1.24;
-      final pedH = radius * 0.40;
-      final pedWall = math.max(3.6, radius * 0.15);
 
-      final ringColor = pveSpriteKey != null
-          ? const Color(0xFFF59E0B)
-          : starLevel >= 4
-              ? const Color(0xFF38BDF8)
-              : isChosen
-                  ? const Color(0xFFFBBF24)
-                  : onSpotlight
-                      ? const Color(0xFFE879F9)
-                      : starLevel >= 3
-                          ? const Color(0xFFFACC15)
-                          : starLevel == 2
-                              ? const Color(0xFFCBD5E1)
-                              : (team == 0
-                                  ? const Color(0xFF38BDF8)
-                                  : const Color(0xFFF43F5E));
-      final wallDark = pveSpriteKey != null
-          ? const Color(0xFF1F0A0A)
-          : Color.lerp(ringColor, const Color(0xFF04070D), 0.72)!;
-      final wallMid = pveSpriteKey != null
-          ? const Color(0xFF7C2D12)
-          : Color.lerp(ringColor, const Color(0xFF0F172A), 0.28)!;
-
-      // Long soft directional cast shadow beneath pedestal (top-left light -> bottom-right)
+      // Subtle borderless contact shadow directly under feet
       canvas.drawOval(
         Rect.fromCenter(
-          center: baseCenter + Offset(radius * 0.20, pedWall + radius * 0.07),
-          width: pedW * 1.18 * shadowScale,
-          height: pedH * 1.14 * shadowScale,
-        ),
-        Paint()..color = const Color(0x66000000).withValues(alpha: 0.42 * shadowAlpha),
-      );
-
-      // Extruded cylindrical pedestal side wall (connecting band + bottom ellipse)
-      final wallRect = Rect.fromLTRB(
-        baseCenter.dx - pedW * 0.5,
-        baseCenter.dy,
-        baseCenter.dx + pedW * 0.5,
-        baseCenter.dy + pedWall,
-      );
-      final wallPaint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [wallDark, wallMid, wallDark],
-          stops: const [0.0, 0.36, 1.0],
-        ).createShader(wallRect);
-      canvas.drawRect(wallRect, wallPaint);
-      canvas.drawOval(
-        Rect.fromCenter(center: baseCenter + Offset(0, pedWall), width: pedW, height: pedH),
-        wallPaint,
-      );
-
-      // Top beveled metallic pedestal disc
-      final topDiscRect = Rect.fromCenter(center: baseCenter, width: pedW, height: pedH);
-      canvas.drawOval(
-        topDiscRect,
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(-0.28, -0.35),
-            radius: 0.95,
-            colors: [
-              Color.lerp(ringColor, const Color(0xFFFFFFFF), 0.28)!.withValues(alpha: 0.48),
-              Color.lerp(ringColor, const Color(0xFF0B1220), 0.65)!.withValues(alpha: 0.92),
-              const Color(0xEE060911),
-            ],
-          ).createShader(topDiscRect),
-      );
-      // Inner carved ring on pedestal face
-      canvas.drawOval(
-        Rect.fromCenter(center: baseCenter, width: pedW * 0.78, height: pedH * 0.74),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.9
-          ..color = const Color(0x38FFFFFF),
-      );
-      // Top-left specular highlight arc
-      canvas.drawArc(
-        topDiscRect.deflate(0.8),
-        math.pi * 1.05,
-        math.pi * 0.72,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4
-          ..color = const Color(0x66FFFFFF),
-      );
-      // Tight dark contact ambient occlusion oval directly under feet
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: baseCenter,
-          width: radius * 0.92 * shadowScale,
+          center: Offset(sc.dx, sc.dy + radius * 0.45),
+          width: radius * 0.88 * shadowScale,
           height: radius * 0.24 * shadowScale,
         ),
-        Paint()..color = const Color(0xCC000000).withValues(alpha: 0.80 * shadowAlpha),
+        Paint()..color = const Color(0x40000000).withValues(alpha: 0.34 * shadowAlpha),
       );
 
       // On-unit 2-hex aura items (Ionic Spark purple / Evenshroud blue)
@@ -2142,7 +1818,7 @@ class BoardPainter extends CustomPainter {
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 1.4
-              ..color = const Color(0xFFA855F7).withValues(alpha: 0.28 + ip * 0.18),
+              ..color = const Color(0xFFA855F7).withValues(alpha: 0.22 + ip * 0.14),
           );
         }
         if (liveUnit.hasEvenshroud) {
@@ -2156,143 +1832,66 @@ class BoardPainter extends CustomPainter {
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 1.4
-              ..color = const Color(0xFF60A5FA).withValues(alpha: 0.26 + ep * 0.18),
+              ..color = const Color(0xFF60A5FA).withValues(alpha: 0.20 + ep * 0.14),
           );
         }
-        // Titan's Resolve golden power ring scaling with stacks
-        if (liveUnit.hasTitans && liveUnit.titanStacks > 0) {
-          final frac = (liveUnit.titanStacks / 25.0).clamp(0.0, 1.0);
-          final isMax = liveUnit.titanStacks >= 25;
-          canvas.drawOval(
-            Rect.fromCenter(
-              center: Offset(sc.dx, sc.dy + radius * 0.44),
-              width: radius * (1.28 + frac * 0.38),
-              height: radius * (0.42 + frac * 0.16),
-            ),
-            Paint()
-              ..blendMode = BlendMode.plus
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = isMax ? 2.8 : 1.6
-              ..color = const Color(0xFFFACC15).withValues(alpha: isMax ? 0.90 : (0.28 + frac * 0.45)),
-          );
-          if (isMax) {
-            for (int k = 0; k < 4; k++) {
-              final a = animTime * 5.2 + k * (math.pi / 2);
-              final sx = sc.dx + math.cos(a) * radius * 0.80;
-              final sy = sc.dy + radius * 0.28 + math.sin(a) * radius * 0.28;
-              canvas.drawCircle(
-                Offset(sx, sy),
-                2.8,
-                Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFEF08A),
-              );
-            }
+        // Titan's Resolve max-stack sparkles
+        if (liveUnit.hasTitans && liveUnit.titanStacks >= 25) {
+          for (int k = 0; k < 4; k++) {
+            final a = animTime * 5.2 + k * (math.pi / 2);
+            final sx = sc.dx + math.cos(a) * radius * 0.78;
+            final sy = sc.dy + radius * 0.26 + math.sin(a) * radius * 0.24;
+            canvas.drawCircle(
+              Offset(sx, sy),
+              2.6,
+              Paint()..blendMode = BlendMode.plus..color = const Color(0xFFFEF08A),
+            );
           }
         }
       }
 
-      // 4-star prismatic cyan halo + 6 diamond sparkles, or 3-star golden prestige halo
+      // Subtle floating diamond sparkles for 4★ and 3★ prestige units (no oval foot halo)
       if (starLevel >= 4) {
-        final haloPulse = 0.72 + 0.28 * math.sin(animTime * 5.5);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(sc.dx, sc.dy + radius * 0.45),
-            width: radius * 1.82,
-            height: radius * 0.64,
-          ),
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..color = const Color(0xFF38BDF8).withValues(alpha: 0.30 * haloPulse),
-        );
         for (int s = 0; s < 6; s++) {
           final a = animTime * 3.4 + s * (math.pi / 3);
-          final sx = sc.dx + math.cos(a) * radius * 0.86;
-          final sy = sc.dy + radius * 0.44 + math.sin(a) * radius * 0.28;
+          final sx = sc.dx + math.cos(a) * radius * 0.80;
+          final sy = sc.dy + radius * 0.30 + math.sin(a) * radius * 0.22;
           canvas.save();
           canvas.translate(sx, sy);
           canvas.rotate(math.pi / 4);
           canvas.drawRect(
-            Rect.fromCenter(center: Offset.zero, width: 4.8, height: 4.8),
+            Rect.fromCenter(center: Offset.zero, width: 4.4, height: 4.4),
             Paint()
               ..blendMode = BlendMode.plus
               ..color = (s.isEven ? const Color(0xFF38BDF8) : const Color(0xFFE0F2FE))
-                  .withValues(alpha: 0.92),
+                  .withValues(alpha: 0.85),
           );
           canvas.restore();
         }
       } else if (starLevel >= 3) {
-        final haloPulse = 0.72 + 0.28 * math.sin(animTime * 4.5);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(sc.dx, sc.dy + radius * 0.45),
-            width: radius * 1.56,
-            height: radius * 0.56,
-          ),
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..color = const Color(0xFFFACC15).withValues(alpha: 0.22 * haloPulse),
-        );
         for (int s = 0; s < 4; s++) {
           final a = animTime * 2.6 + s * (math.pi / 2);
-          final sx = sc.dx + math.cos(a) * radius * 0.74;
-          final sy = sc.dy + radius * 0.45 + math.sin(a) * radius * 0.24;
+          final sx = sc.dx + math.cos(a) * radius * 0.70;
+          final sy = sc.dy + radius * 0.32 + math.sin(a) * radius * 0.20;
           canvas.drawRect(
-            Rect.fromCenter(center: Offset(sx, sy), width: 3.5, height: 3.5),
+            Rect.fromCenter(center: Offset(sx, sy), width: 3.2, height: 3.2),
             Paint()
               ..blendMode = BlendMode.plus
-              ..color = const Color(0xFFFEF08A).withValues(alpha: 0.85),
+              ..color = const Color(0xFFFEF08A).withValues(alpha: 0.82),
           );
         }
       }
 
-      // Mana >= 85% cast-readiness pulsing ring!
-      if (manaRatio >= 0.85) {
-        final mp = 0.5 + 0.5 * math.sin(animTime * 9.0);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: Offset(sc.dx, sc.dy + radius * 0.46),
-            width: radius * (1.30 + mp * 0.14),
-            height: radius * (0.44 + mp * 0.06),
-          ),
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.0
-            ..color = const Color(0xFF38BDF8).withValues(alpha: 0.55 + mp * 0.35),
-        );
-      }
-
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(sc.dx, sc.dy + radius * 0.46),
-          width: radius * 1.22,
-          height: radius * 0.38,
-        ),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = isChosen || onSpotlight || starLevel >= 3 ? 2.4 : 1.6
-          ..color = starLevel >= 4
-              ? const Color(0xFF38BDF8)
-              : isChosen
-                  ? const Color(0xFFFBBF24)
-                  : onSpotlight
-                      ? const Color(0xFFE879F9)
-                      : starLevel >= 3
-                          ? const Color(0xFFFDE047)
-                          : (team == 0
-                              ? const Color(0xFF38BDF8).withValues(alpha: 0.85)
-                              : const Color(0xFFF43F5E).withValues(alpha: 0.85)),
-      );
-
-      // Bramble Vest thorn spikes around the base ring
+      // Bramble Vest thorn spikes
       if (liveUnit != null && liveUnit.hasBramble) {
         for (int k = 0; k < 6; k++) {
           final a = k * (math.pi / 3) + animTime * 0.8;
-          final inner = Offset(sc.dx + math.cos(a) * radius * 0.58, sc.dy + radius * 0.44 + math.sin(a) * radius * 0.18);
-          final outer = Offset(sc.dx + math.cos(a) * radius * 0.78, sc.dy + radius * 0.44 + math.sin(a) * radius * 0.25);
+          final inner = Offset(sc.dx + math.cos(a) * radius * 0.54, sc.dy + radius * 0.42 + math.sin(a) * radius * 0.16);
+          final outer = Offset(sc.dx + math.cos(a) * radius * 0.72, sc.dy + radius * 0.42 + math.sin(a) * radius * 0.22);
           canvas.drawLine(
             inner,
             outer,
-            Paint()..strokeWidth = 2.2..color = const Color(0xFFEF4444),
+            Paint()..strokeWidth = 2.0..color = const Color(0xFFEF4444),
           );
         }
       }

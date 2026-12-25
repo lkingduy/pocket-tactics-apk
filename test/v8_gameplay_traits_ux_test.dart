@@ -18,7 +18,7 @@ import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/screens/game_screen.dart';
 import 'package:pocket_tactics/widgets/game/champion_card.dart';
-import 'package:pocket_tactics/widgets/game/right_player_rail.dart';
+import 'package:pocket_tactics/widgets/game/trait_rail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 SetDefinition _loadSet(String filename) => SetDefinition.fromJson(
@@ -85,9 +85,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 120));
         expect(tester.takeException(), isNull, reason: 'Overflow opening Kệ Đồ at $size');
 
-        final drawerWidthBefore = tester.getRect(find.byType(RightPlayerRail)).width;
+        final drawerWidthBefore = tester.getRect(find.byType(LeftTftRail)).width;
         expect(gc.human.itemBag, equals(['cloak', 'sword']));
-        expect(drawerWidthBefore, greaterThan(250), reason: 'Kệ Đồ drawer should be open at $size (got width=$drawerWidthBefore)');
+        expect(drawerWidthBefore, greaterThanOrEqualTo(170), reason: 'Kệ Đồ drawer should be open at $size (got width=$drawerWidthBefore)');
         expect(find.text('Chạm/kéo lên tướng • Giữ: ghép'), findsOneWidget);
 
         // Tap component: selects it for equipping WITHOUT expanding recipes onto the board!
@@ -99,7 +99,7 @@ void main() {
         expect(find.byKey(const Key('selected_item_footer')), findsOneWidget);
         expect(find.byKey(const Key('btn_component_recipes')), findsOneWidget);
         expect(
-          tester.getRect(find.byType(RightPlayerRail)).width,
+          tester.getRect(find.byType(LeftTftRail)).width,
           drawerWidthBefore,
           reason: 'Selecting a component must not expand over the board at $size',
         );
@@ -111,7 +111,7 @@ void main() {
         expect(find.byKey(const Key('component_recipes_panel')), findsOneWidget);
         expect(find.text('GHÉP'), findsWidgets);
         expect(
-          tester.getRect(find.byType(RightPlayerRail)).width,
+          tester.getRect(find.byType(LeftTftRail)).width,
           drawerWidthBefore,
           reason: 'Inline recipes panel must stay within Kệ Đồ width at $size',
         );
@@ -136,7 +136,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         expect(gc.selectedItemId, isNotNull);
         expect(
-          tester.getRect(find.byType(RightPlayerRail)).width,
+          tester.getRect(find.byType(LeftTftRail)).width,
           drawerWidthBefore,
         );
         if (gc.human.units.isNotEmpty) {

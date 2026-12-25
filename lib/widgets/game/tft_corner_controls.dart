@@ -20,7 +20,7 @@ class TftBuyXpMedallion extends StatefulWidget {
     required this.xpNeeded,
     required this.isMaxLevel,
     required this.enabled,
-    this.size = 64,
+    this.size = 76,
     this.onTap,
   });
 
@@ -140,7 +140,7 @@ class _TftBuyXpMedallionState extends State<TftBuyXpMedallion> {
                     'Lv.${widget.level}',
                     style: const TextStyle(
                       color: PixelTheme.cyan,
-                      fontSize: 8.8,
+                      fontSize: 9.2,
                       fontWeight: FontWeight.w900,
                       height: 1.0,
                     ),
@@ -213,7 +213,7 @@ class TftRerollMedallion extends StatefulWidget {
     super.key,
     required this.freeRerolls,
     required this.enabled,
-    this.size = 64,
+    this.size = 76,
     this.onTap,
   });
 
@@ -341,18 +341,16 @@ class _TftRerollMedallionState extends State<TftRerollMedallion> {
   }
 }
 
-/// Sleek TFT Hextech combat trigger button positioned cleanly above the Reroll medallion.
+/// Circular TFT Hextech combat trigger medallion positioned at the bottom-right corner.
 class TftCombatActionButton extends StatefulWidget {
   final bool inCombat;
-  final double width;
-  final double height;
+  final double size;
   final VoidCallback? onTap;
 
   const TftCombatActionButton({
     super.key,
     required this.inCombat,
-    this.width = 76,
-    this.height = 36,
+    this.size = 76,
     this.onTap,
   });
 
@@ -366,6 +364,7 @@ class _TftCombatActionButtonState extends State<TftCombatActionButton> {
   @override
   Widget build(BuildContext context) {
     final active = !widget.inCombat && widget.onTap != null;
+    final sz = widget.size;
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -379,71 +378,76 @@ class _TftCombatActionButtonState extends State<TftCombatActionButton> {
       onTapCancel: active ? () => setState(() => _pressed = false) : null,
       child: AnimatedScale(
         duration: const Duration(milliseconds: 70),
-        scale: _pressed ? 0.94 : 1.0,
+        scale: _pressed ? 0.93 : 1.0,
         child: Container(
-          width: widget.width,
-          height: widget.height,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: widget.inCombat
-                  ? const [Color(0xD82A241A), Color(0xE816130E)]
-                  : const [Color(0xFF22A06B), Color(0xFF136B46)],
-            ),
-            border: Border.all(
-              color: widget.inCombat
-                  ? PixelTheme.tftGoldDeep
-                  : PixelTheme.tftGoldBright,
-              width: widget.inCombat ? 1.2 : 1.6,
-            ),
-            boxShadow: [
-              const BoxShadow(
-                color: Color(0xAA000000),
-                offset: Offset(0, 2.5),
-                blurRadius: 6,
-              ),
-              if (active)
-                BoxShadow(
-                  color: PixelTheme.green.withValues(alpha: 0.42),
-                  blurRadius: 9,
-                ),
-            ],
+          width: sz,
+          height: sz,
+          padding: const EdgeInsets.all(2.8),
+          decoration: PixelTheme.tftCircleMedallion(
+            topColor: widget.inCombat
+                ? const Color(0xFF333B48)
+                : const Color(0xFF28B579),
+            bottomColor: widget.inCombat
+                ? const Color(0xFF141820)
+                : const Color(0xFF0D4A31),
+            borderColor: widget.inCombat
+                ? PixelTheme.tftGoldDeep
+                : const Color(0xFF86EFAC),
+            borderWidth: widget.inCombat ? 1.8 : 2.2,
+            glowColor: active ? PixelTheme.green : null,
           ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
+          child: Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: widget.inCombat
+                    ? const Color(0x885C4B2C)
+                    : const Color(0xAA4ADE80),
+                width: 1.1,
+              ),
+              gradient: RadialGradient(
+                center: const Alignment(0, -0.3),
+                radius: 0.9,
+                colors: widget.inCombat
+                    ? const [Color(0xFF252B36), Color(0xFF10141C)]
+                    : const [Color(0xFF1F8A5B), Color(0xFF0E3E2A)],
+              ),
+            ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    widget.inCombat
-                        ? Icons.hourglass_top_rounded
-                        : Icons.sports_mma_rounded,
-                    size: widget.inCombat ? 12 : 14,
-                    color: widget.inCombat
-                        ? const Color(0xFF94A3B8)
-                        : Colors.white,
-                  ),
-                  const SizedBox(width: 3),
-                  Text(
-                    widget.inCombat ? 'ĐANG ĐÁNH' : 'CHIẾN!',
-                    style: TextStyle(
+              padding: const EdgeInsets.all(4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      widget.inCombat
+                          ? Icons.hourglass_top_rounded
+                          : Icons.sports_mma_rounded,
+                      size: sz * 0.30,
                       color: widget.inCombat
                           ? const Color(0xFF94A3B8)
                           : Colors.white,
-                      fontSize: widget.inCombat ? 8.8 : 11.2,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.3,
-                      shadows: const [
-                        Shadow(color: Colors.black87, blurRadius: 2),
-                      ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 1.5),
+                    Text(
+                      widget.inCombat ? 'ĐANG ĐÁNH' : 'CHIẾN!',
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: widget.inCombat
+                            ? const Color(0xFF94A3B8)
+                            : Colors.white,
+                        fontSize: widget.inCombat ? sz * 0.13 : sz * 0.175,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.2,
+                        height: 1.05,
+                        shadows: const [
+                          Shadow(color: Colors.black87, blurRadius: 2),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

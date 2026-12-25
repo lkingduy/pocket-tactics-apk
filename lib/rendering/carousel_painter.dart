@@ -321,71 +321,15 @@ class CarouselPainter extends CustomPainter {
         );
       }
 
-      // 3D cylindrical metallic pedestal + directional shadow
+      // Soft borderless ground shadow beneath champion (no circular pedestal/ring)
       final pedCenter = pos + Offset(0, unitSz * 0.36);
-      final pedW = unitSz * 0.98;
-      final pedH = unitSz * 0.35;
-      final pedWall = math.max(4.5, unitSz * 0.13);
-      final wallDark = Color.lerp(costColor, const Color(0xFF04070D), 0.72)!;
-      final wallMid = Color.lerp(costColor, const Color(0xFF0F172A), 0.25)!;
-
       canvas.drawOval(
-        Rect.fromCenter(center: pedCenter + Offset(3.5, pedWall + 4.5), width: pedW * 1.12, height: pedH * 1.12),
-        Paint()..color = const Color(0x88000000),
-      );
-      final pWallRect = Rect.fromLTRB(pedCenter.dx - pedW * 0.5, pedCenter.dy, pedCenter.dx + pedW * 0.5, pedCenter.dy + pedWall);
-      final pWallPaint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [wallDark, wallMid, wallDark],
-          stops: const [0.0, 0.38, 1.0],
-        ).createShader(pWallRect);
-      canvas.drawRect(pWallRect, pWallPaint);
-      canvas.drawOval(Rect.fromCenter(center: pedCenter + Offset(0, pedWall), width: pedW, height: pedH), pWallPaint);
-
-      if (isTracked) {
-        final lockPulse = 0.85 + 0.15 * math.sin(animTime * 10);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: pedCenter,
-            width: unitSz * 1.32 * lockPulse,
-            height: unitSz * 0.52 * lockPulse,
-          ),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3.0
-            ..color = const Color(0xFFFACC15),
-        );
-      }
-      final pTopRect = Rect.fromCenter(center: pedCenter, width: pedW, height: pedH);
-      canvas.drawOval(
-        pTopRect,
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(-0.25, -0.35),
-            colors: [
-              Color.lerp(costColor, const Color(0xFFFFFFFF), 0.3)!.withValues(alpha: 0.52),
-              Color.lerp(costColor, const Color(0xFF0A0F1A), 0.65)!.withValues(alpha: 0.94),
-            ],
-          ).createShader(pTopRect),
-      );
-      canvas.drawOval(
-        pTopRect,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = isTracked ? 2.4 : 1.8
-          ..color = isTracked ? const Color(0xFFFACC15) : costColor,
-      );
-      canvas.drawArc(
-        pTopRect.deflate(0.8),
-        math.pi * 1.05,
-        math.pi * 0.72,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
-          ..color = const Color(0x66FFFFFF),
+        Rect.fromCenter(
+          center: pedCenter + const Offset(2.0, 2.0),
+          width: unitSz * 0.72,
+          height: unitSz * 0.22,
+        ),
+        Paint()..color = const Color(0x38000000),
       );
 
       final chibi = PixelAssetCache.instance.getChibi(slot.championId);
@@ -473,7 +417,7 @@ class CarouselPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       final lblRect = Rect.fromCenter(
-        center: Offset(pos.dx, pedCenter.dy + pedWall + lbl.height * 0.5 + 3.5),
+        center: Offset(pos.dx, pedCenter.dy + lbl.height * 0.5 + 5.0),
         width: lbl.width + 7.0,
         height: lbl.height + 2.5,
       );
@@ -524,51 +468,16 @@ class CarouselPainter extends CustomPainter {
               ],
             ).createShader(beamRect),
         );
-        // Double pulsing golden aura rings under feet
-        final ringPulse = 0.85 + 0.20 * math.sin(animTime * 6.0);
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: pedCenter,
-            width: drawSz * 1.25 * ringPulse,
-            height: drawSz * 0.46 * ringPulse,
-          ),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.6
-            ..color = const Color(0xCCFACC15),
-        );
       }
 
-      // 3D cylindrical pedestal under each tactician
-      final pedColor = a.isHuman ? const Color(0xFFFACC15) : const Color(0xFF64748B);
-      final pedDark = Color.lerp(pedColor, const Color(0xFF04070D), 0.72)!;
-      final pw = drawSz * 0.82;
-      final ph = drawSz * 0.28;
-      final pWall = a.isHuman ? 5.0 : 3.5;
+      // Soft borderless ground shadow beneath tactician (no circular pedestal/ring)
       canvas.drawOval(
-        Rect.fromCenter(center: pedCenter + Offset(2.5, pWall + 2.5), width: pw * 1.12, height: ph * 1.1),
-        Paint()..color = const Color(0x99000000),
-      );
-      final twRect = Rect.fromLTRB(pedCenter.dx - pw * 0.5, pedCenter.dy, pedCenter.dx + pw * 0.5, pedCenter.dy + pWall);
-      final twPaint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [pedDark, pedColor, pedDark],
-          stops: const [0.0, 0.4, 1.0],
-        ).createShader(twRect);
-      canvas.drawRect(twRect, twPaint);
-      canvas.drawOval(Rect.fromCenter(center: pedCenter + Offset(0, pWall), width: pw, height: ph), twPaint);
-      canvas.drawOval(
-        Rect.fromCenter(center: pedCenter, width: pw, height: ph),
-        Paint()..color = const Color(0xDD0F172A),
-      );
-      canvas.drawOval(
-        Rect.fromCenter(center: pedCenter, width: pw, height: ph),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = a.isHuman ? 2.4 : 1.3
-          ..color = pedColor,
+        Rect.fromCenter(
+          center: pedCenter + const Offset(1.5, 1.5),
+          width: drawSz * 0.58,
+          height: drawSz * 0.18,
+        ),
+        Paint()..color = const Color(0x34000000),
       );
 
       if (img != null) {

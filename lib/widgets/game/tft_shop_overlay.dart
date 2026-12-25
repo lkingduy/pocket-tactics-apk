@@ -40,8 +40,8 @@ class TftShopOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCompact = screenHeight < 430;
     final cardRowHeight = isCompact ? 82.0 : 106.0;
-    // Leave safe horizontal space for TraitRail on left & RightPlayerRail buttons on right.
-    final overlayWidth = math.max(260.0, math.min(620.0, screenWidth - 248.0));
+    // Leave safe horizontal space for LeftTftRail on left & RightPlayerRail (64dp HP + 58dp DMG btn) on right.
+    final overlayWidth = math.max(260.0, math.min(620.0, screenWidth - 260.0));
 
     return Center(
       child: AnimatedSize(

@@ -43,6 +43,7 @@ class _GameScreenState extends State<GameScreen>
   final ValueNotifier<double> _animNotifier = ValueNotifier<double>(0.0);
   int _lastTimerSec = -1;
   bool _shopExpanded = true;
+  late MatchPhase _lastPhase;
   final FocusNode _focusNode = FocusNode();
 
   // Gamepad cursor state
@@ -78,6 +79,7 @@ class _GameScreenState extends State<GameScreen>
   HexCoord? _hoverHex;
   Offset? _dragPointer; // in board space
   Size _boardSize = Size.zero;
+  LeftRailTab _leftTab = LeftRailTab.traits;
   RightDrawerMode _rightDrawer = RightDrawerMode.none;
 
   GameController get gc => widget.controller;
@@ -85,6 +87,8 @@ class _GameScreenState extends State<GameScreen>
   @override
   void initState() {
     super.initState();
+    _lastPhase = gc.match.phase;
+    _shopExpanded = gc.match.phase == MatchPhase.planning;
     gc.addListener(_onChanged);
     _ticker = createTicker((elapsed) {
       final dt = _lastElapsed == Duration.zero
@@ -121,7 +125,16 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _onChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    if (gc.match.phase != _lastPhase) {
+      _lastPhase = gc.match.phase;
+      if (gc.match.phase == MatchPhase.combat) {
+        _shopExpanded = false;
+      } else if (gc.match.phase == MatchPhase.planning) {
+        _shopExpanded = true;
+      }
+    }
+    setState(() {});
   }
 
   void _resetCamera() {
@@ -212,6 +225,7 @@ class _GameScreenState extends State<GameScreen>
         gc.buyXp();
       case GameInputAction.reroll:
         gc.rerollShop();
+        _shopExpanded = true;
       case GameInputAction.startCombat:
         gc.startCombatNow();
       case GameInputAction.zoomIn:
@@ -227,7 +241,7 @@ class _GameScreenState extends State<GameScreen>
           final order = FocusZone.values;
           _focusZone = order[(order.indexOf(_focusZone) + 1) % order.length];
           if (_focusZone == FocusZone.items) {
-            _rightDrawer = RightDrawerMode.items;
+            _leftTab = LeftRailTab.items;
           }
           gc.showToast('Khu vực: ${_zoneLabel(_focusZone)}');
         }
@@ -235,6 +249,7 @@ class _GameScreenState extends State<GameScreen>
         gc.selectUnit(null);
         gc.selectItem(null);
         gc.setScout(null);
+        _leftTab = LeftRailTab.traits;
         _rightDrawer = RightDrawerMode.none;
       case GameInputAction.sellOrInspect:
         _handleSellOrInspectAtCursor();
@@ -754,9 +769,9 @@ class _GameScreenState extends State<GameScreen>
               final isCompact = screenH < 430;
               final topHudH = isCompact ? 30.0 : 34.0;
               final benchH = isCompact ? 42.0 : 48.0;
-              final medallionSize = isCompact ? 56.0 : 64.0;
+              final medallionSize = isCompact ? 66.0 : 76.0;
               final sellZoneSize = isCompact ? 96.0 : 114.0;
-              final cornerPad = medallionSize + 20.0;
+              final cornerPad = medallionSize + 22.0;
 
               return Stack(
                 key: _stackKey,
@@ -822,23 +837,7 @@ class _GameScreenState extends State<GameScreen>
                   ),
 
                   if (!isCarousel) ...[
-                    // 3. Left Floating Trait Rail
-                    Positioned(
-                      top: topHudH + 2,
-                      bottom: medallionSize + 14,
-                      left: 4,
-                      child: RepaintBoundary(
-                        child: TraitRail(
-                          traits: gc.viewedSynergies.traits,
-                          onTraitTap: (at) => _openTraitDetail(
-                            at.trait,
-                            activeTrait: at,
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    // 4. Floating Top-Center Collapsible TFT Shop Overlay + Tier Odds Pill
+                    // 3. Floating Top-Center Collapsible TFT Shop Overlay + Tier Odds Pill
                     Positioned(
                       top: topHudH + 2,
                       left: 0,
@@ -867,29 +866,26 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
 
-                    // 5. Right Floating Player HP Strip + Collapsible Item/Damage Drawers
-                    // Placed after TftShopOverlay so open drawers layer cleanly above the floating shop.
+                    // 4. Merged Left Rail (Traits | Item Shelf drawer) — placed after Shop so open Kệ Đồ layers cleanly above it
                     Positioned(
                       top: topHudH + 2,
-                      bottom: benchH + 2,
-                      right: 0,
+                      bottom: medallionSize + 20,
+                      left: 4,
                       child: RepaintBoundary(
-                        child: RightPlayerRail(
+                        child: LeftTftRail(
+                          traits: gc.viewedSynergies.traits,
+                          onTraitTap: (at) => _openTraitDetail(
+                            at.trait,
+                            activeTrait: at,
+                          ),
+                          activeTab: _leftTab,
+                          onSelectTab: (tab) => setState(() => _leftTab = tab),
                           set: gc.set,
-                          match: gc.match,
                           human: gc.human,
-                          viewedPlayer: gc.viewedPlayer,
-                          damageEntries: gc.activeCombat != null
-                              ? gc.activeCombat!.liveDamageMeter
-                              : gc.lastDamageMeter,
-                          drawerMode: _rightDrawer,
                           selectedItemId: gc.selectedItemId,
                           gamepadItemsActive: _gamepadActive &&
                               _focusZone == FocusZone.items,
                           itemCursor: _itemCursor,
-                          onScout: (pid) => gc.setScout(pid),
-                          onToggleDrawer: (mode) =>
-                              setState(() => _rightDrawer = mode),
                           onSelectItem: (iid) => gc.selectItem(iid),
                           onItemDragStart: (data) =>
                               setState(() => gc.selectedItemId = data.itemId),
@@ -905,7 +901,27 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
 
-                    // 6. Corner Controls (Buy XP, Reroll, CHIẾN!) OR Dual Curved Sell Zones
+                    // 5. Right Floating Player HP Strip (64dp) + Damage Meter Drawer
+                    Positioned(
+                      top: topHudH + 2,
+                      bottom: benchH + 2,
+                      right: 0,
+                      child: RepaintBoundary(
+                        child: RightPlayerRail(
+                          match: gc.match,
+                          viewedPlayer: gc.viewedPlayer,
+                          damageEntries: gc.activeCombat != null
+                              ? gc.activeCombat!.liveDamageMeter
+                              : gc.lastDamageMeter,
+                          drawerMode: _rightDrawer,
+                          onScout: (pid) => gc.setScout(pid),
+                          onToggleDrawer: (mode) =>
+                              setState(() => _rightDrawer = mode),
+                        ),
+                      ),
+                    ),
+
+                    // 6. Corner Circular Medallions (Buy XP bottom-left, circular CHIẾN! bottom-right, Reroll above CHIẾN!) OR Dual Curved Sell Zones
                     if (_draggingUnit == null) ...[
                       Positioned(
                         left: 8,
@@ -927,12 +943,13 @@ class _GameScreenState extends State<GameScreen>
                         right: 8,
                         bottom: 6,
                         child: RepaintBoundary(
-                          child: TftRerollMedallion(
-                            key: const Key('btn_reroll_shop'),
-                            freeRerolls: h.freeRerolls,
-                            enabled: canReroll,
+                          child: TftCombatActionButton(
+                            key: const Key('btn_start_combat'),
+                            inCombat: gc.match.phase == MatchPhase.combat,
                             size: medallionSize,
-                            onTap: gc.rerollShop,
+                            onTap: gc.match.phase == MatchPhase.planning
+                                ? gc.startCombatNow
+                                : null,
                           ),
                         ),
                       ),
@@ -940,14 +957,17 @@ class _GameScreenState extends State<GameScreen>
                         right: 8,
                         bottom: medallionSize + 14,
                         child: RepaintBoundary(
-                          child: TftCombatActionButton(
-                            key: const Key('btn_start_combat'),
-                            inCombat: gc.match.phase == MatchPhase.combat,
-                            width: isCompact ? 74 : 82,
-                            height: isCompact ? 34 : 38,
-                            onTap: gc.match.phase == MatchPhase.planning
-                                ? gc.startCombatNow
-                                : null,
+                          child: TftRerollMedallion(
+                            key: const Key('btn_reroll_shop'),
+                            freeRerolls: h.freeRerolls,
+                            enabled: canReroll,
+                            size: medallionSize,
+                            onTap: () {
+                              gc.rerollShop();
+                              if (!_shopExpanded) {
+                                setState(() => _shopExpanded = true);
+                              }
+                            },
                           ),
                         ),
                       ),

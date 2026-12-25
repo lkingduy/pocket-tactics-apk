@@ -65,15 +65,15 @@ void main() {
         expect(shopRect.bottom, lessThan(size.height * 0.55),
             reason: 'Floating shop must stay in top half at $size');
 
-        final traitRect = tester.getRect(find.byType(TraitRail));
-        final itemBtnRect =
-            tester.getRect(find.byKey(const Key('btn_item_shelf')));
-        expect(shopRect.left, greaterThanOrEqualTo(traitRect.right),
-            reason: 'Shop must not overlap TraitRail at $size');
-        expect(shopRect.right, lessThanOrEqualTo(itemBtnRect.left),
-            reason: 'Shop must not overlap Item Shelf button at $size');
+        final leftRailRect = tester.getRect(find.byType(LeftTftRail));
+        final dmgBtnRect =
+            tester.getRect(find.byKey(const Key('btn_damage_meter')));
+        expect(shopRect.left, greaterThanOrEqualTo(leftRailRect.right),
+            reason: 'Shop must not overlap LeftTftRail at $size');
+        expect(shopRect.right, lessThanOrEqualTo(dmgBtnRect.left),
+            reason: 'Shop must not overlap RightPlayerRail Damage button at $size');
 
-        // Check corner medallions placement
+        // Check swapped enlarged circular corner medallions
         final xpRect = tester.getRect(find.byKey(const Key('btn_buy_xp')));
         final rollRect =
             tester.getRect(find.byKey(const Key('btn_reroll_shop')));
@@ -81,7 +81,21 @@ void main() {
             tester.getRect(find.byKey(const Key('btn_start_combat')));
         expect(xpRect.right, lessThan(size.width * 0.5));
         expect(rollRect.left, greaterThan(size.width * 0.5));
-        expect(fightRect.bottom, lessThanOrEqualTo(rollRect.top - 6));
+        expect(fightRect.left, greaterThan(size.width * 0.5));
+        expect(fightRect.width, closeTo(fightRect.height, 0.5),
+            reason: 'CHIẾN! must be circular at $size');
+        expect(rollRect.bottom, lessThanOrEqualTo(fightRect.top - 6),
+            reason: 'Đổi lại must sit cleanly above CHIẾN! at $size');
+        final expectedMin = size.height < 430 ? 64.0 : 74.0;
+        expect(xpRect.height, greaterThanOrEqualTo(expectedMin));
+        expect(rollRect.height, greaterThanOrEqualTo(expectedMin));
+        expect(fightRect.height, greaterThanOrEqualTo(expectedMin));
+
+        // Verify RightPlayerRail HP strip is wide enough for 3-digit HP '100'
+        expect(find.text('100'), findsWidgets);
+        final hpRect = tester.getRect(find.text('100').first);
+        expect(hpRect.width, greaterThanOrEqualTo(14.0),
+            reason: '100 HP label must not be clipped at $size');
 
         // Verify no thin 1-2px top overlay dash bars
         final thinBars = find.byWidgetPredicate((w) {
@@ -134,6 +148,85 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 260));
       expect(find.byKey(const Key('tft_shop_overlay')), findsOneWidget);
+    });
+
+    testWidgets(
+        'shop auto-opens in planning, auto-closes when combat starts, and reopens on next planning phase',
+        (tester) async {
+      const size = Size(960, 540);
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final s1 = _loadSet1();
+      final gc = GameController.newMatch(s1, tacticianId: 'pengu');
+      gc.finishCarouselNow();
+      gc.human.units
+        ..clear()
+        ..add(UnitInstance(
+          id: 'g_phase',
+          championId: 's1_garen',
+          starLevel: 1,
+          boardRow: 5,
+          boardCol: 3,
+        ));
+
+      await tester.pumpWidget(MaterialApp(home: GameScreen(controller: gc)));
+      await tester.pump(const Duration(milliseconds: 100));
+      // Planning phase -> shop auto-expanded
+      expect(find.byKey(const Key('tft_shop_overlay')), findsOneWidget);
+
+      // Start combat -> shop auto-collapses
+      await tester.tap(find.byKey(const Key('btn_start_combat')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 260));
+      expect(find.byKey(const Key('tft_shop_overlay')), findsNothing);
+
+      // Pressing Reroll re-opens the shop immediately
+      gc.human.gold = 20;
+      await tester.tap(find.byKey(const Key('btn_reroll_shop')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 260));
+      expect(find.byKey(const Key('tft_shop_overlay')), findsOneWidget);
+    });
+
+    testWidgets(
+        'LeftTftRail merges Traits and Item Shelf cleanly across landscape sizes',
+        (tester) async {
+      final s1 = _loadSet1();
+      for (final size in const [
+        Size(844, 390),
+        Size(960, 540),
+        Size(1280, 720),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final gc = GameController.newMatch(s1, tacticianId: 'pengu');
+        gc.finishCarouselNow();
+        gc.human.itemBag
+          ..clear()
+          ..addAll(['sword', 'cloak']);
+
+        await tester.pumpWidget(
+          MaterialApp(home: GameScreen(key: ValueKey('rail_$size'), controller: gc)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const Key('tab_traits')), findsOneWidget);
+        expect(find.byKey(const Key('btn_item_shelf')), findsOneWidget);
+        expect(find.byType(TraitRail), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('btn_item_shelf')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(tester.takeException(), isNull, reason: 'Overflow on Kệ Đồ tab at $size');
+        expect(find.byKey(const Key('bag_item_0')), findsOneWidget);
+
+        // Toggle back to traits tab
+        await tester.tap(find.byKey(const Key('tab_traits')));
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(find.byType(TraitRail), findsOneWidget);
+      }
     });
 
     testWidgets(
