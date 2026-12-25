@@ -48,25 +48,24 @@ class TraitRail extends StatelessWidget {
               borderRadius: BorderRadius.circular(7),
               child: Container(
                 height: 34,
+                margin: const EdgeInsets.only(bottom: 2.0),
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                  color: active
-                      ? const Color(0xE0131B2A)
-                      : const Color(0xBD0A0E17),
-                  borderRadius: BorderRadius.circular(7),
-                  border: Border.all(
-                    color: active ? tc : PixelTheme.border.withValues(alpha: 0.72),
-                    width: active ? 1.5 : 0.9,
-                  ),
-                  boxShadow: active
-                      ? [
-                          BoxShadow(
-                            color: tc.withValues(alpha: 0.25),
-                            blurRadius: 4,
-                          ),
-                        ]
-                      : null,
-                ),
+                decoration: active
+                    ? PixelTheme.raised25D(
+                        base: const Color(0xEB182336),
+                        borderColor: tc,
+                        radius: 7,
+                        borderWidth: 1.5,
+                        depth: 2.4,
+                        glowColor: tc,
+                      )
+                    : PixelTheme.raised25D(
+                        base: const Color(0xD20C1220),
+                        borderColor: PixelTheme.border.withValues(alpha: 0.78),
+                        radius: 7,
+                        borderWidth: 0.9,
+                        depth: 1.6,
+                      ),
                 child: Row(
                   children: [
                     TraitIcon(
@@ -139,21 +138,21 @@ class TraitRail extends StatelessWidget {
                     ),
                     const SizedBox(width: 2),
                     Container(
-                      constraints: const BoxConstraints(minWidth: 16),
+                      constraints: const BoxConstraints(minWidth: 17),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 3, vertical: 1),
+                          horizontal: 3, vertical: 1.5),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: active
-                            ? tc.withValues(alpha: 0.20)
-                            : const Color(0xAA0A0E17),
-                        borderRadius: BorderRadius.circular(4),
+                      decoration: PixelTheme.recessed25D(
+                        base: active ? Color.lerp(tc, Colors.black, 0.72)! : const Color(0xAA070B12),
+                        borderColor: active ? tc.withValues(alpha: 0.7) : PixelTheme.border.withValues(alpha: 0.5),
+                        radius: 4,
+                        borderWidth: 0.9,
                       ),
                       child: Text(
                         '${at.count}',
                         style: TextStyle(
                           color: active ? tc : PixelTheme.textPrimary,
-                          fontSize: 10.5,
+                          fontSize: 10.2,
                           fontWeight: FontWeight.w900,
                           height: 1.0,
                         ),

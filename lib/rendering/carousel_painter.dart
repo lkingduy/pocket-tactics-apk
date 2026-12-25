@@ -50,72 +50,120 @@ class CarouselPainter extends CustomPainter {
     final ringRx = size.width * CarouselEngine.ringRadius;
     final ringRy = size.height * CarouselEngine.ringRadius * 0.80;
 
-    // 2. 2.5D Extruded Rotating Carousel Dais (drop shadow + thick side wall + tiered floor)
-    const daisWallH = 18.0;
-    final daisRect = Rect.fromCenter(center: center + const Offset(0, 6), width: ringRx * 2.28, height: ringRy * 2.28);
-    // Floor cast shadow
+    // 2. 2-Tier 2.5D Extruded Rotating Stone & Brass Carousel Turntable Dais
+    const daisWallH = 22.0;
+    const baseWallH = 11.0;
+    final daisCenter = center + const Offset(0, 6);
+    final daisRect = Rect.fromCenter(center: daisCenter, width: ringRx * 2.28, height: ringRy * 2.28);
+    final plinthRect = Rect.fromCenter(center: daisCenter + const Offset(0, daisWallH + 2), width: ringRx * 2.48, height: ringRy * 2.48);
+
+    // Deep floor cast shadow
     canvas.drawOval(
-      daisRect.shift(const Offset(0, daisWallH + 10)),
+      plinthRect.shift(const Offset(5, baseWallH + 10)),
       Paint()..color = const Color(0x99000000),
     );
-    // 3D dais extruded side cylinder
-    canvas.drawOval(
-      daisRect.shift(const Offset(0, daisWallH)),
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: const [Color(0xFF091224), Color(0xFF1D3354), Color(0xFF0A1426)],
-        ).createShader(daisRect.shift(const Offset(0, daisWallH))),
+    // Lower wider stone plinth cylinder
+    final plinthWallPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: const [Color(0xFF070C16), Color(0xFF1E293B), Color(0xFF060A12)],
+      ).createShader(plinthRect);
+    canvas.drawOval(plinthRect.shift(const Offset(0, baseWallH)), plinthWallPaint);
+    canvas.drawRect(
+      Rect.fromLTRB(plinthRect.left, plinthRect.center.dy, plinthRect.right, plinthRect.center.dy + baseWallH),
+      plinthWallPaint,
     );
+    canvas.drawOval(
+      plinthRect,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0xFF1E293B), Color(0xFF0B1220)],
+        ).createShader(plinthRect),
+    );
+
+    // Upper 3D dais extruded side cylinder with brass trim
+    final daisWallPaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: const [Color(0xFF0A1426), Color(0xFF284670), Color(0xFF091224)],
+        stops: const [0.0, 0.36, 1.0],
+      ).createShader(daisRect.shift(const Offset(0, daisWallH)));
+    canvas.drawOval(daisRect.shift(const Offset(0, daisWallH)), daisWallPaint);
     canvas.drawRect(
       Rect.fromLTRB(daisRect.left, daisRect.center.dy, daisRect.right, daisRect.center.dy + daisWallH),
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: const [Color(0xFF091224), Color(0xFF1E3A5F), Color(0xFF091224)],
-        ).createShader(daisRect),
+      daisWallPaint,
     );
+    // Rotating beveled rim teeth/cogs along front side wall
+    for (int i = 0; i < 16; i++) {
+      final a = state.rotationAngle + i * (math.pi / 8);
+      if (math.sin(a) < 0) continue; // only front-facing half
+      final tx = daisCenter.dx + math.cos(a) * ringRx * 1.13;
+      final ty = daisCenter.dy + math.sin(a) * ringRy * 1.13;
+      canvas.drawRect(
+        Rect.fromLTWH(tx - 3.5, ty + 4.0, 7.0, daisWallH - 7.5),
+        Paint()..color = const Color(0xAA0C1320),
+      );
+      canvas.drawRect(
+        Rect.fromCenter(center: Offset(tx, ty + daisWallH * 0.52), width: 3.0, height: 3.0),
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..color = set.primaryColor.withValues(alpha: 0.65),
+      );
+    }
+
     // Top dais surface + glowing rotating concentric rings
     canvas.drawOval(
       daisRect,
       Paint()
-        ..shader = RadialGradient(
-          colors: const [Color(0xCC1E293B), Color(0xDD0F172A), Color(0xEE0B1220)],
+        ..shader = const RadialGradient(
+          center: Alignment(-0.22, -0.32),
+          colors: [Color(0xEE283850), Color(0xEE111B2D), Color(0xF5090E18)],
         ).createShader(daisRect),
+    );
+    // Top-left specular rim arc
+    canvas.drawArc(
+      daisRect.deflate(1.2),
+      math.pi * 1.02,
+      math.pi * 0.78,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..color = const Color(0x77FFFFFF),
     );
     canvas.drawOval(
       daisRect,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.6
-        ..color = set.primaryColor.withValues(alpha: 0.72),
+        ..color = set.primaryColor.withValues(alpha: 0.78),
     );
     canvas.drawOval(
-      Rect.fromCenter(center: center + const Offset(0, 6), width: ringRx * 1.15, height: ringRy * 1.15),
+      Rect.fromCenter(center: daisCenter, width: ringRx * 1.15, height: ringRy * 1.15),
       Paint()
         ..blendMode = BlendMode.plus
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.0
-        ..color = const Color(0xFF38BDF8).withValues(alpha: 0.38),
+        ..strokeWidth = 2.2
+        ..color = const Color(0xFF38BDF8).withValues(alpha: 0.42),
     );
     // Glowing rotating spoke ticks on dais top
     for (int i = 0; i < 8; i++) {
       final a = state.rotationAngle + i * (math.pi / 4);
-      final p0 = Offset(center.dx + math.cos(a) * ringRx * 0.56, center.dy + 6 + math.sin(a) * ringRy * 0.56);
-      final p1 = Offset(center.dx + math.cos(a) * ringRx * 1.12, center.dy + 6 + math.sin(a) * ringRy * 1.12);
+      final p0 = Offset(daisCenter.dx + math.cos(a) * ringRx * 0.56, daisCenter.dy + math.sin(a) * ringRy * 0.56);
+      final p1 = Offset(daisCenter.dx + math.cos(a) * ringRx * 1.12, daisCenter.dy + math.sin(a) * ringRy * 1.12);
       canvas.drawLine(
         p0,
         p1,
         Paint()
           ..blendMode = BlendMode.plus
-          ..strokeWidth = 1.6
-          ..color = const Color(0xFF38BDF8).withValues(alpha: 0.24),
+          ..strokeWidth = 2.0
+          ..color = const Color(0xFF38BDF8).withValues(alpha: 0.28),
       );
     }
 
-    // 3. Barrier rings around outer lane (colored by release order!)
+    // 3. 2.5D Cylindrical Energy Barrier Domes around outer lane (colored by release order!)
     for (final actor in state.actors) {
       if (actor.released || actor.hasPicked) continue;
       final ax = (0.5 + math.cos(actor.homeAngle) * CarouselEngine.outerBarrierRadius) * size.width;
@@ -125,18 +173,38 @@ class CarouselPainter extends CustomPainter {
           ? const Color(0xFFFACC15)
           : const Color(0xFF38BDF8);
       final barrierR = math.min(size.width, size.height) * (actor.isHuman ? 0.105 : 0.082);
-      canvas.drawCircle(
-        Offset(ax, ay),
-        barrierR,
-        Paint()..color = barrierColor.withValues(alpha: actor.isHuman ? 0.24 : 0.14),
+      final baseRy = barrierR * 0.52;
+      final wallH = barrierR * 0.85;
+      final baseRect = Rect.fromCenter(center: Offset(ax, ay + barrierR * 0.18), width: barrierR * 2.0, height: baseRy * 2.0);
+      final topRect = baseRect.shift(Offset(0, -wallH));
+
+      // Translucent vertical energy cylinder wall
+      canvas.drawRect(
+        Rect.fromLTRB(baseRect.left, topRect.center.dy, baseRect.right, baseRect.center.dy),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: [
+              barrierColor.withValues(alpha: actor.isHuman ? 0.28 : 0.15),
+              barrierColor.withValues(alpha: 0.02),
+            ],
+          ).createShader(Rect.fromLTRB(baseRect.left, topRect.center.dy, baseRect.right, baseRect.center.dy)),
       );
-      canvas.drawCircle(
-        Offset(ax, ay),
-        barrierR,
+      canvas.drawOval(baseRect, Paint()..color = barrierColor.withValues(alpha: actor.isHuman ? 0.20 : 0.11));
+      canvas.drawOval(
+        baseRect,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = actor.isHuman ? 3.2 : 1.5
+          ..strokeWidth = actor.isHuman ? 3.0 : 1.6
           ..color = barrierColor.withValues(alpha: actor.isHuman ? 0.95 : 0.72),
+      );
+      canvas.drawOval(
+        topRect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = actor.isHuman ? 1.8 : 1.0
+          ..color = barrierColor.withValues(alpha: actor.isHuman ? 0.65 : 0.35),
       );
       final tp = TextPainter(
         text: TextSpan(
@@ -150,7 +218,7 @@ class CarouselPainter extends CustomPainter {
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      tp.paint(canvas, Offset(ax - tp.width / 2, ay + barrierR + 3));
+      tp.paint(canvas, Offset(ax - tp.width / 2, baseRect.bottom + 3));
     }
 
     // 4. Human dashed path & destination / tracked slot indicator
@@ -189,9 +257,8 @@ class CarouselPainter extends CustomPainter {
           }
         }
         final pulse = 0.78 + 0.22 * math.sin(animTime * 8);
-        canvas.drawCircle(
-          targetPos,
-          12 * pulse,
+        canvas.drawOval(
+          Rect.fromCenter(center: targetPos, width: 26 * pulse, height: 15 * pulse),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.4
@@ -200,7 +267,7 @@ class CarouselPainter extends CustomPainter {
       }
     }
 
-    // 5. Rotating 9 Champions + held Item icons
+    // 5. Rotating 9 Champions + 3D pedestals, cast shadows, depth backing & held Item plaques
     final unitSz = math.min(size.width, size.height) * 0.125;
     final visibleSlots = state.slots.where((s) => !s.isTaken).toList()
       ..sort((a, b) {
@@ -233,31 +300,44 @@ class CarouselPainter extends CustomPainter {
           beam,
           Paint()
             ..blendMode = BlendMode.plus
-            ..shader = LinearGradient(
+            ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: const [Color(0x00FACC15), Color(0x3CFACC15)],
+              colors: [Color(0x00FACC15), Color(0x40FACC15)],
             ).createShader(Rect.fromLTRB(pos.dx - unitSz, 0, pos.dx + unitSz, pos.dy + unitSz * 0.4)),
         );
       }
 
-      // 3D raised pedestal wall + directional shadow
+      // 3D cylindrical metallic pedestal + directional shadow
       final pedCenter = pos + Offset(0, unitSz * 0.36);
+      final pedW = unitSz * 0.98;
+      final pedH = unitSz * 0.35;
+      final pedWall = math.max(4.5, unitSz * 0.13);
+      final wallDark = Color.lerp(costColor, const Color(0xFF04070D), 0.72)!;
+      final wallMid = Color.lerp(costColor, const Color(0xFF0F172A), 0.25)!;
+
       canvas.drawOval(
-        Rect.fromCenter(center: pedCenter + const Offset(2, 5.5), width: unitSz * 1.04, height: unitSz * 0.36),
+        Rect.fromCenter(center: pedCenter + Offset(3.5, pedWall + 4.5), width: pedW * 1.12, height: pedH * 1.12),
         Paint()..color = const Color(0x88000000),
       );
-      canvas.drawOval(
-        Rect.fromCenter(center: pedCenter + const Offset(0, 3.5), width: unitSz * 0.96, height: unitSz * 0.34),
-        Paint()..color = Color.lerp(costColor, const Color(0xFF04070D), 0.72)!,
-      );
+      final pWallRect = Rect.fromLTRB(pedCenter.dx - pedW * 0.5, pedCenter.dy, pedCenter.dx + pedW * 0.5, pedCenter.dy + pedWall);
+      final pWallPaint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [wallDark, wallMid, wallDark],
+          stops: const [0.0, 0.38, 1.0],
+        ).createShader(pWallRect);
+      canvas.drawRect(pWallRect, pWallPaint);
+      canvas.drawOval(Rect.fromCenter(center: pedCenter + Offset(0, pedWall), width: pedW, height: pedH), pWallPaint);
+
       if (isTracked) {
         final lockPulse = 0.85 + 0.15 * math.sin(animTime * 10);
         canvas.drawOval(
           Rect.fromCenter(
             center: pedCenter,
-            width: unitSz * 1.28 * lockPulse,
-            height: unitSz * 0.50 * lockPulse,
+            width: unitSz * 1.32 * lockPulse,
+            height: unitSz * 0.52 * lockPulse,
           ),
           Paint()
             ..style = PaintingStyle.stroke
@@ -265,31 +345,68 @@ class CarouselPainter extends CustomPainter {
             ..color = const Color(0xFFFACC15),
         );
       }
+      final pTopRect = Rect.fromCenter(center: pedCenter, width: pedW, height: pedH);
       canvas.drawOval(
-        Rect.fromCenter(center: pedCenter, width: unitSz * 0.9, height: unitSz * 0.32),
-        Paint()..color = costColor.withValues(alpha: 0.35),
+        pTopRect,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-0.25, -0.35),
+            colors: [
+              Color.lerp(costColor, const Color(0xFFFFFFFF), 0.3)!.withValues(alpha: 0.52),
+              Color.lerp(costColor, const Color(0xFF0A0F1A), 0.65)!.withValues(alpha: 0.94),
+            ],
+          ).createShader(pTopRect),
       );
       canvas.drawOval(
-        Rect.fromCenter(center: pedCenter, width: unitSz * 0.96, height: unitSz * 0.36),
+        pTopRect,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = isTracked ? 2.4 : 1.8
           ..color = isTracked ? const Color(0xFFFACC15) : costColor,
       );
+      canvas.drawArc(
+        pTopRect.deflate(0.8),
+        math.pi * 1.05,
+        math.pi * 0.72,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2
+          ..color = const Color(0x66FFFFFF),
+      );
 
       final chibi = PixelAssetCache.instance.getChibi(slot.championId);
       if (chibi != null) {
-        final bob = math.sin(animTime * 4 + slot.index) * 2.0;
+        final bob = math.sin(animTime * 4 + slot.index) * 2.2;
+        final srcRect = Rect.fromLTWH(0, 0, chibi.width.toDouble(), chibi.height.toDouble());
         final dst = Rect.fromCenter(center: pos + Offset(0, bob), width: unitSz, height: unitSz);
+        // Projected ground silhouette cast shadow
+        canvas.save();
+        canvas.translate(pedCenter.dx, pedCenter.dy);
+        canvas.transform(Matrix4.skewX(0.46).storage);
+        canvas.scale(0.88, 0.30);
         canvas.drawImageRect(
           chibi,
-          Rect.fromLTWH(0, 0, chibi.width.toDouble(), chibi.height.toDouble()),
-          dst,
-          Paint()..filterQuality = FilterQuality.none,
+          srcRect,
+          Rect.fromCenter(center: Offset(0, -unitSz * 0.44), width: unitSz, height: unitSz),
+          Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = const ColorFilter.mode(Color(0x66000000), BlendMode.srcIn),
         );
+        canvas.restore();
+        // 2.5D depth backing silhouette
+        canvas.drawImageRect(
+          chibi,
+          srcRect,
+          dst.shift(const Offset(1.6, 1.5)),
+          Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = const ColorFilter.mode(Color(0x9904070D), BlendMode.srcIn),
+        );
+        canvas.drawImageRect(chibi, srcRect, dst, Paint()..filterQuality = FilterQuality.none);
       }
 
-      // Held item floating cleanly above champion!
+      // 3D beveled held item plaque floating cleanly above champion!
       final itemImg = PixelAssetCache.instance.getItem(slot.itemId);
       final itemSz = math.max(15.0, unitSz * 0.44);
       final itemRect = Rect.fromCenter(
@@ -297,12 +414,22 @@ class CarouselPainter extends CustomPainter {
         width: itemSz,
         height: itemSz,
       );
+      final plaqueRect = itemRect.inflate(2.4);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(itemRect.inflate(2), const Radius.circular(4)),
-        Paint()..color = const Color(0xDD0A0E17),
+        RRect.fromRectAndRadius(plaqueRect.shift(const Offset(0, 2.2)), const Radius.circular(4.5)),
+        Paint()..color = const Color(0xCC020408),
       );
       canvas.drawRRect(
-        RRect.fromRectAndRadius(itemRect.inflate(2), const Radius.circular(4)),
+        RRect.fromRectAndRadius(plaqueRect, const Radius.circular(4.5)),
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xEE1E293B), Color(0xEE090E18)],
+          ).createShader(plaqueRect),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(plaqueRect, const Radius.circular(4.5)),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.2
@@ -319,7 +446,7 @@ class CarouselPainter extends CustomPainter {
         );
       }
 
-      // Compact name + item label
+      // 3D beveled cost + item label pill
       final itemName = ItemsData.byId(slot.itemId)?.shortName ?? '';
       final lbl = TextPainter(
         text: TextSpan(
@@ -328,15 +455,27 @@ class CarouselPainter extends CustomPainter {
             color: costColor,
             fontSize: 8.5,
             fontWeight: FontWeight.w900,
-            shadows: const [Shadow(color: Color(0xFF000000), blurRadius: 3)],
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      lbl.paint(canvas, Offset(pos.dx - lbl.width / 2, pos.dy + unitSz * 0.48));
+      final lblRect = Rect.fromCenter(
+        center: Offset(pos.dx, pedCenter.dy + pedWall + lbl.height * 0.5 + 3.5),
+        width: lbl.width + 7.0,
+        height: lbl.height + 2.5,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(lblRect.shift(const Offset(0, 1.5)), const Radius.circular(3.5)),
+        Paint()..color = const Color(0xCC020408),
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(lblRect, const Radius.circular(3.5)),
+        Paint()..color = const Color(0xE00A0E17),
+      );
+      lbl.paint(canvas, Offset(pos.dx - lbl.width / 2, lblRect.top + 1.25));
     }
 
-    // 6. All 8 moving Pixel Tacticians (human always drawn on top with spotlight!)
+    // 6. All 8 moving 2.5D Pixel Tacticians (human always drawn on top with spotlight!)
     final tactSz = math.min(size.width, size.height) * 0.135;
     final sortedActors = List<CarouselActor>.from(state.actors)
       ..sort((a, b) {
@@ -345,9 +484,10 @@ class CarouselPainter extends CustomPainter {
       });
     for (final a in sortedActors) {
       final pos = Offset(a.x * size.width, a.y * size.height);
-      final hop = a.released && !a.hasPicked ? math.sin(a.walkCycle).abs() * 3.5 : 0.0;
+      final hop = a.released && !a.hasPicked ? math.sin(a.walkCycle).abs() * 3.8 : 0.0;
       final img = PixelAssetCache.instance.getTactician(a.tacticianId);
       final drawSz = a.isHuman ? tactSz * 1.20 : tactSz * 0.94;
+      final pedCenter = pos + Offset(0, drawSz * 0.36);
 
       if (a.isHuman) {
         // Golden spotlight beam shining down on the player's tactician!
@@ -360,10 +500,11 @@ class CarouselPainter extends CustomPainter {
         canvas.drawRect(
           beamRect,
           Paint()
-            ..shader = LinearGradient(
+            ..blendMode = BlendMode.plus
+            ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: const [
+              colors: [
                 Color(0x00FACC15),
                 Color(0x28FACC15),
                 Color(0x44FACC15),
@@ -374,7 +515,7 @@ class CarouselPainter extends CustomPainter {
         final ringPulse = 0.85 + 0.20 * math.sin(animTime * 6.0);
         canvas.drawOval(
           Rect.fromCenter(
-            center: pos + Offset(0, drawSz * 0.36),
+            center: pedCenter,
             width: drawSz * 1.25 * ringPulse,
             height: drawSz * 0.46 * ringPulse,
           ),
@@ -383,42 +524,79 @@ class CarouselPainter extends CustomPainter {
             ..strokeWidth = 2.6
             ..color = const Color(0xCCFACC15),
         );
-        canvas.drawOval(
-          Rect.fromCenter(
-            center: pos + Offset(0, drawSz * 0.36),
-            width: drawSz * 0.96,
-            height: drawSz * 0.35,
-          ),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.6
-            ..color = const Color(0xFFFEF08A),
-        );
       }
 
+      // 3D cylindrical pedestal under each tactician
+      final pedColor = a.isHuman ? const Color(0xFFFACC15) : const Color(0xFF64748B);
+      final pedDark = Color.lerp(pedColor, const Color(0xFF04070D), 0.72)!;
+      final pw = drawSz * 0.82;
+      final ph = drawSz * 0.28;
+      final pWall = a.isHuman ? 5.0 : 3.5;
       canvas.drawOval(
-        Rect.fromCenter(center: pos + Offset(0, drawSz * 0.36), width: drawSz * 0.72, height: drawSz * 0.24),
+        Rect.fromCenter(center: pedCenter + Offset(2.5, pWall + 2.5), width: pw * 1.12, height: ph * 1.1),
         Paint()..color = const Color(0x99000000),
       );
+      final twRect = Rect.fromLTRB(pedCenter.dx - pw * 0.5, pedCenter.dy, pedCenter.dx + pw * 0.5, pedCenter.dy + pWall);
+      final twPaint = Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [pedDark, pedColor, pedDark],
+          stops: const [0.0, 0.4, 1.0],
+        ).createShader(twRect);
+      canvas.drawRect(twRect, twPaint);
+      canvas.drawOval(Rect.fromCenter(center: pedCenter + Offset(0, pWall), width: pw, height: ph), twPaint);
+      canvas.drawOval(
+        Rect.fromCenter(center: pedCenter, width: pw, height: ph),
+        Paint()..color = const Color(0xDD0F172A),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: pedCenter, width: pw, height: ph),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = a.isHuman ? 2.4 : 1.3
+          ..color = pedColor,
+      );
+
       if (img != null) {
+        final srcRect = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
         final dst = Rect.fromCenter(center: pos + Offset(0, -hop), width: drawSz, height: drawSz);
+        // Projected cast silhouette shadow
+        canvas.save();
+        canvas.translate(pedCenter.dx, pedCenter.dy);
+        canvas.transform(Matrix4.skewX(0.46).storage);
+        canvas.scale(a.facingRight ? 0.86 : -0.86, 0.28);
+        canvas.drawImageRect(
+          img,
+          srcRect,
+          Rect.fromCenter(center: Offset(0, -drawSz * 0.44), width: drawSz, height: drawSz),
+          Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = const ColorFilter.mode(Color(0x66000000), BlendMode.srcIn),
+        );
+        canvas.restore();
+
         canvas.save();
         if (!a.facingRight) {
           canvas.translate(dst.center.dx, dst.center.dy);
           canvas.scale(-1, 1);
           canvas.translate(-dst.center.dx, -dst.center.dy);
         }
+        // 2.5D depth backing
         canvas.drawImageRect(
           img,
-          Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
-          dst,
-          Paint()..filterQuality = FilterQuality.none,
+          srcRect,
+          dst.shift(const Offset(1.5, 1.4)),
+          Paint()
+            ..filterQuality = FilterQuality.none
+            ..colorFilter = const ColorFilter.mode(Color(0x9904070D), BlendMode.srcIn),
         );
+        canvas.drawImageRect(img, srcRect, dst, Paint()..filterQuality = FilterQuality.none);
         canvas.restore();
       }
 
       if (a.isHuman) {
-        // High-contrast "★ BẠN" badge + bouncing arrow above head
+        // High-contrast 3D beveled "★ BẠN Ở ĐÂY" badge + bouncing arrow above head
         final arrowBob = math.sin(animTime * 7.0) * 3.5;
         final badgeCenterY = pos.dy - drawSz * 0.78 + arrowBob;
         const badgeText = '★ BẠN Ở ĐÂY';
@@ -434,17 +612,26 @@ class CarouselPainter extends CustomPainter {
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        final badgeRect = RRect.fromRectAndRadius(
-          Rect.fromCenter(
-            center: Offset(pos.dx, badgeCenterY),
-            width: btp.width + 12,
-            height: btp.height + 5,
-          ),
-          const Radius.circular(6),
+        final badgeRect = Rect.fromCenter(
+          center: Offset(pos.dx, badgeCenterY),
+          width: btp.width + 12,
+          height: btp.height + 5,
         );
-        canvas.drawRRect(badgeRect, Paint()..color = const Color(0xEE0A0E17));
         canvas.drawRRect(
-          badgeRect,
+          RRect.fromRectAndRadius(badgeRect.shift(const Offset(0, 2.5)), const Radius.circular(6)),
+          Paint()..color = const Color(0xFF78350F),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(badgeRect, const Radius.circular(6)),
+          Paint()
+            ..shader = const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xF51E293B), Color(0xF50A0E17)],
+            ).createShader(badgeRect),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(badgeRect, const Radius.circular(6)),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.8
@@ -453,7 +640,7 @@ class CarouselPainter extends CustomPainter {
         btp.paint(canvas, Offset(pos.dx - btp.width / 2, badgeCenterY - btp.height / 2));
 
         // Downward pointer triangle
-        final triTop = badgeRect.bottom + 1.5;
+        final triTop = badgeRect.bottom + 2.5;
         final tri = Path()
           ..moveTo(pos.dx - 6, triTop)
           ..lineTo(pos.dx + 6, triTop)

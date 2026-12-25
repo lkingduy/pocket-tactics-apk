@@ -1,11 +1,33 @@
-# Pocket Tactics v5.0.0 (Đồ Hoạ & Hiệu Ứng 2.5D • Giảm 30% Buff Ác Mộng/Huyền Thoại • Chuẩn Hóa Toàn Bộ Tộc/Hệ & Tướng 19 Mùa)
+# Pocket Tactics v5.1.0 (Full 2.5D Sân Đấu, Tướng/Quái, Linh Thú & UI • Sắp Xếp Tướng Tăng Dần Ở Màn Hình Chính)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.0.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.0.0.apk) (phiên bản `v5.0.0`, `61.9 MiB` / `64.9 MB`).
+## Tải file APK mới nhất (v5.1.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.1.0.apk) (phiên bản `v5.1.0`, `62.1 MiB` / `65.1 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.1.0 (Full 2.5D Sân Đấu, Tướng/Quái, Linh Thú & UI • Sắp Xếp Tướng Tăng Dần Ở Màn Hình Chính)
+- **Sân đấu Full 2.5D (`HexGrid` & `BoardPainter`)**:
+  - **Phối cảnh sâu hơn & `hitTest` chính xác 56 ô**: nâng độ nghiêng phối cảnh (`tiltY = 0.68`, `farScale = 0.76`, `nearScale = 1.12`) kèm sương mù chân trời và ánh phản chiếu nền ấm dưới bệ sàn.
+  - **Bệ sàn đấu nổi nhiều tầng 3D**: thêm tầng đá bậc thang phía dưới, 2 vách đá nghiêng trái/phải, vách trước dày `22px` đùn khối 3D với gờ vát cạnh, rãnh bóng, 7 trụ khắc nổi và ngọc rune phát sáng theo mùa.
+  - **4 trụ cột góc 3D & chậu lửa động**: 2 trụ hậu cảnh phía sau lưới và 2 trụ tiền cảnh phía trước với đế vát cạnh, thân đá 2 sắc độ, khe rune phát sáng, chậu lửa nhiều lớp chuyển động và vùng sáng ấm trên sàn.
+  - **Từng ô lục giác đùn khối 3 mặt vát cạnh**: độ dày tường ô phân tầng theo trạng thái (`hover` `10.5`, `spotlight` `9.2`, `player` `7.8`, `enemy` `6.4`), nhô lên khi hover/tiêu điểm, mặt trong khắc nổi kèm cạnh sáng trên-trái và viền tối dưới-phải.
+  - **Rãnh chia giữa sân & vật phẩm sân đấu 3D**: rãnh ngăn đội lõm 3D có lõi năng lượng và nắp kim loại 2 đầu; chén lợi tức 3D và cầu rơi đồ nổi 2.5D kèm bóng elip, cột sáng và hạt lấp lánh xoay quanh.
+- **Tướng, Quái PvE & Linh Thú 2.5D**:
+  - **Tướng & Quái PvE**: bệ trụ kim loại 3D phân tầng theo bậc sao (`1★`/`2★`/`3★`/`4★`/Siêu Sao/Boss PvE), bóng đổ hình chiếu nghiêng trực tiếp từ sprite (`Matrix4.skewX`), lớp viền chiều sâu `2.5D` và ánh sáng viền trên-trái.
+  - **Thanh chỉ số, huy chương & ô đồ 3D**: thanh máu/khiên/mana đặt trong khung 3D bóng mượt (giữ nguyên vạch chia `250/1000 HP` & bóng mờ `displayHp`), huy chương sao kim loại 3D và ô trang bị có khung viền nổi 3D.
+  - **Linh Thú 2.5D**: vòng gợn sóng khi chạm & vòng đích đi bộ dạng elip phối cảnh, bệ hoàng gia 3D, bóng đổ hình chiếu, lớp chiều sâu và thanh máu/bảng tên 3D.
+- **Vòng Đi Chợ 2.5D (`CarouselPainter`)**:
+  - Bục xoay 2 tầng đá & đồng có răng xoay vát cạnh, viền phản sáng và bóng đổ sâu; lồng năng lượng hình trụ 2.5D cho tướng/Linh Thú bị khóa; bệ trụ 3D, bóng đổ hình chiếu cho mọi tướng/Linh Thú và nhãn **`★ BẠN Ở ĐÂY`** nổi 3D.
+- **Toàn bộ nút bấm, thẻ tướng & giao diện 2.5D**:
+  - Thống nhất ngôn ngữ thiết kế `PixelTheme.raised25D` / `recessed25D` và `Bevel25DSurface` trên toàn bộ game.
+  - **Hiệu ứng nhấn lún vật lý**: áp dụng cho `PixelButton`, nút Shop (`Mua XP`, `Đổi Shop`, `CHIẾN!`), thẻ menu trang chủ và các nút điều khiển nổi.
+  - **Đồng bộ toàn màn hình**: thẻ tướng Shop 2.5D (gờ viền đùn khối theo bậc hiếm, bóng kính phía trên, bệ tên nổi), thanh HUD trên, cột Tộc/Hệ lục giác 3D (`TraitIcon`/`TraitRail`), nút & ngăn kéo **Kệ Đồ / Sát Thương** (`RightPlayerRail`), khay Hàng Chờ, hộp thoại (`showChampionDetailDialog`, `showTraitDetailDialog`, `showItemRecipesDialog`, `showControlsDialog`) và toàn bộ overlay cơ chế mùa.
+- **Sắp xếp tướng theo sao/bậc tăng dần ở màn hình chính**:
+  - Tự động sắp xếp tướng từ thấp tới cao (`cost` tăng dần, cùng bậc xếp theo tên A→Z) tại cả **Màn Hình Chính** (`HomeScreen.sortedPreviewChampions`) và **Màn Chọn Mùa** (`SeasonSelectScreen.sortedChampionsAscending`) trên toàn bộ **19 mùa (`1.209` tướng)**.
+  - Bổ sung vùng cuộn gọn cho danh sách tộc/hệ ở màn chọn mùa (khắc phục tràn khung với mùa có 47–48 tộc/hệ như Set 19) và nhấn vào thẻ tướng để mở ngay bảng chi tiết 2.5D.
+- **Kiểm thử tự động**: bổ sung `test/v11_full_25d_and_sort_test.dart`; vượt qua **`87/87` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.0.0 (Đồ Hoạ & Hiệu Ứng 2.5D • Giảm 30% Buff Độ Khó Cao • Rà Soát 19 Mùa Tộc/Hệ & Tướng)
 - **Giảm 30% buff cho độ khó Ác Mộng & Huyền Thoại (`buff_mới = buff_cũ × 0.70`)**:

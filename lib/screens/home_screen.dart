@@ -11,6 +11,42 @@ import 'season_select_screen.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// Returns up to [count] preview champions covering ascending cost tiers
+  /// (1g -> 5g...), sorted strictly ascending by [ChampionDefinition.cost]
+  /// then alphabetically by [ChampionDefinition.name].
+  static List<ChampionDefinition> sortedPreviewChampions(
+    List<ChampionDefinition> champions, {
+    int count = 5,
+  }) {
+    if (champions.isEmpty || count <= 0) return const [];
+    final sorted = List<ChampionDefinition>.from(champions)
+      ..sort((a, b) {
+        final byCost = a.cost.compareTo(b.cost);
+        if (byCost != 0) return byCost;
+        return a.name.compareTo(b.name);
+      });
+    final picked = <ChampionDefinition>[];
+    final seenCosts = <int>{};
+    for (final c in sorted) {
+      if (picked.length >= count) break;
+      if (seenCosts.add(c.cost)) {
+        picked.add(c);
+      }
+    }
+    if (picked.length < count) {
+      for (final c in sorted) {
+        if (picked.length >= count) break;
+        if (!picked.contains(c)) picked.add(c);
+      }
+    }
+    picked.sort((a, b) {
+      final byCost = a.cost.compareTo(b.cost);
+      if (byCost != 0) return byCost;
+      return a.name.compareTo(b.name);
+    });
+    return picked;
+  }
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -80,8 +116,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final previewChamps = _sets.isNotEmpty
-        ? _sets.first.champions.where((c) => c.cost >= 3).take(5).toList()
-        : [];
+        ? HomeScreen.sortedPreviewChampions(_sets.first.champions, count: 5)
+        : const <ChampionDefinition>[];
+    final totalChamps = _sets.fold<int>(0, (sum, s) => sum + s.champions.length);
 
     return Scaffold(
       backgroundColor: PixelTheme.bg,
@@ -95,16 +132,16 @@ class _HomeScreenState extends State<HomeScreen> {
             filterQuality: FilterQuality.none,
             errorBuilder: (_, _, _) => Container(color: PixelTheme.bg),
           ),
-          // Gradient overlay for razor-sharp UI readability
+          // 2.5D atmospheric gradient overlay for razor-sharp UI readability
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color(0xD9070B14),
-                  Color(0x990A1020),
-                  Color(0xCC070B14),
+                  Color(0xE0070B14),
+                  Color(0x9E0A1020),
+                  Color(0xD5070B14),
                 ],
               ),
             ),
@@ -127,19 +164,19 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
+                                  horizontal: 9,
+                                  vertical: 3.5,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xCC111827),
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: PixelTheme.gold,
-                                    width: 1.3,
-                                  ),
+                                decoration: PixelTheme.raised25D(
+                                  base: const Color(0xE6141F33),
+                                  borderColor: PixelTheme.gold,
+                                  borderWidth: 1.4,
+                                  radius: 5,
+                                  depth: 2.4,
+                                  glowColor: PixelTheme.gold,
                                 ),
                                 child: const Text(
-                                  'V3.0 • CHUẨN TFT MOBILE PIXEL',
+                                  'V5.1 • FULL 2.5D PIXEL TFT',
                                   style: TextStyle(
                                     color: PixelTheme.gold,
                                     fontSize: 10,
@@ -159,20 +196,30 @@ class _HomeScreenState extends State<HomeScreen> {
                                   letterSpacing: 2.2,
                                   shadows: [
                                     Shadow(
-                                      color: Color(0xFF000000),
-                                      offset: Offset(3, 4),
-                                      blurRadius: 4,
+                                      color: Color(0xFF0E2A47),
+                                      offset: Offset(2, 2),
+                                      blurRadius: 0,
+                                    ),
+                                    Shadow(
+                                      color: Color(0xFF071321),
+                                      offset: Offset(3.5, 4.5),
+                                      blurRadius: 0,
+                                    ),
+                                    Shadow(
+                                      color: Color(0xCC000000),
+                                      offset: Offset(5, 7),
+                                      blurRadius: 6,
                                     ),
                                     Shadow(
                                       color: PixelTheme.cyan,
-                                      blurRadius: 16,
+                                      blurRadius: 18,
                                     ),
                                   ],
                                 ),
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '${_sets.length} Mùa gốc (291 Tướng) • Linh Thú • Vòng Đi Chợ\n36+ Đồ & Xẻng Vàng • Lv.10 • Bảng Sát Thương • Tay cầm',
+                                '${_sets.length} Mùa TFT ($totalChamps tướng) • Linh Thú • Vòng Đi Chợ\nSân đấu, Tướng, Quái & UI 2.5D • Dễ → Huyền Thoại',
                                 style: const TextStyle(
                                   color: Color(0xFFDCE5F2),
                                   fontSize: 11.5,
@@ -185,31 +232,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 12),
                               if (previewChamps.isNotEmpty)
                                 Row(
                                   children: [
                                     for (final c in previewChamps)
-                                      Container(
-                                        margin: const EdgeInsets.only(right: 8),
-                                        padding: const EdgeInsets.all(2),
-                                        decoration: BoxDecoration(
-                                          color: PixelTheme.panel,
-                                          borderRadius: BorderRadius.circular(6),
-                                          border: Border.all(
-                                            color: PixelTheme.costColor(c.cost),
-                                            width: 1.8,
-                                          ),
-                                          boxShadow: const [
-                                            BoxShadow(
-                                              color: Color(0x99000000),
-                                              blurRadius: 4,
-                                              offset: Offset(0, 2),
-                                            ),
-                                          ],
-                                        ),
-                                        child: PixelUnitIcon(champion: c, size: 40),
-                                      ),
+                                      _Preview25DChampCard(champion: c),
                                   ],
                                 ),
                             ],
@@ -237,7 +265,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               _MenuCard(
                                 title: 'CHƠI MỚI • CHỌN MÙA',
                                 subtitle:
-                                    'Mùa 1, 4, 6, 7, 10 • Dễ / Khó / Rất Khó',
+                                    '${_sets.length} Mùa TFT • Dễ / Khó / Rất Khó / Ác Mộng / Huyền Thoại',
                                 color: PixelTheme.gold,
                                 icon: Icons.grid_view_rounded,
                                 onTap: _openSeasonSelect,
@@ -249,7 +277,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: PixelButton(
                                       label: 'Bảng ghép đồ',
                                       icon: Icons.auto_fix_high,
-                                      color: const Color(0xE6131B2A),
+                                      color: const Color(0xE6182338),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10),
                                       onPressed: () => showItemRecipesDialog(
@@ -263,7 +291,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: PixelButton(
                                       label: 'Điều khiển',
                                       icon: Icons.gamepad,
-                                      color: const Color(0xE6131B2A),
+                                      color: const Color(0xE6182338),
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 10),
                                       onPressed: () =>
@@ -285,7 +313,52 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _MenuCard extends StatelessWidget {
+class _Preview25DChampCard extends StatelessWidget {
+  final ChampionDefinition champion;
+  const _Preview25DChampCard({required this.champion});
+
+  @override
+  Widget build(BuildContext context) {
+    final costCol = PixelTheme.costColor(champion.shopTier);
+    return Container(
+      margin: const EdgeInsets.only(right: 8, bottom: 3),
+      padding: const EdgeInsets.all(2.5),
+      decoration: PixelTheme.raised25D(
+        base: PixelTheme.panel,
+        borderColor: costCol,
+        borderWidth: 1.8,
+        radius: 7,
+        depth: 3.0,
+        glowColor: champion.cost >= 5 ? costCol : null,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          PixelUnitIcon(champion: champion, size: 38),
+          const SizedBox(height: 2),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 0.5),
+            decoration: BoxDecoration(
+              color: Color.lerp(costCol, Colors.black, 0.72),
+              borderRadius: BorderRadius.circular(3.5),
+              border: Border.all(color: costCol.withValues(alpha: 0.8), width: 0.8),
+            ),
+            child: Text(
+              '${champion.cost}g',
+              style: TextStyle(
+                color: costCol,
+                fontSize: 8.2,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MenuCard extends StatefulWidget {
   final String title;
   final String subtitle;
   final Color color;
@@ -301,71 +374,102 @@ class _MenuCard extends StatelessWidget {
   });
 
   @override
+  State<_MenuCard> createState() => _MenuCardState();
+}
+
+class _MenuCardState extends State<_MenuCard> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0xE6111927),
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: color, width: 2.0),
-            gradient: LinearGradient(
-              colors: [
-                color.withValues(alpha: 0.22),
-                const Color(0xE6111927),
+    final baseCol = Color.lerp(widget.color, const Color(0xFF0E1626), 0.74)!;
+    final lipDepth = _pressed ? 1.5 : 4.2;
+    final pressOffset = _pressed ? 2.5 : 0.0;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        widget.onTap();
+      },
+      onTapCancel: () => setState(() => _pressed = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 65),
+        curve: Curves.easeOut,
+        margin: const EdgeInsets.only(bottom: 4.0),
+        transform: Matrix4.translationValues(0, pressOffset, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        decoration: PixelTheme.raised25D(
+          base: baseCol,
+          borderColor: widget.color,
+          borderWidth: 2.0,
+          radius: 10,
+          depth: lipDepth,
+          lipColor: Color.lerp(widget.color, Colors.black, 0.62)!,
+          glowColor: widget.color,
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              top: -8,
+              left: 8,
+              right: 8,
+              child: IgnorePointer(
+                child: Container(
+                  height: 1.5,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(1),
+                    color: const Color(0x44FFFFFF),
+                  ),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: PixelTheme.recessed25D(
+                    base: widget.color.withValues(alpha: 0.22),
+                    borderColor: widget.color.withValues(alpha: 0.7),
+                    radius: 8,
+                    borderWidth: 1.1,
+                  ),
+                  child: Icon(widget.icon, color: widget.color, size: 24),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.title,
+                        style: TextStyle(
+                          color: widget.color,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          shadows: const [
+                            Shadow(color: Colors.black, offset: Offset(0, 1.5), blurRadius: 2),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        widget.subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFFCBD5E1),
+                          fontSize: 10.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: widget.color, size: 20),
               ],
             ),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x99000000),
-                offset: Offset(0, 3),
-                blurRadius: 6,
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.22),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(icon, color: color, size: 24),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: color,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Color(0xFFCBD5E1),
-                        fontSize: 10.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right, color: color, size: 20),
-            ],
-          ),
+          ],
         ),
       ),
     );

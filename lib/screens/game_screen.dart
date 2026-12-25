@@ -534,14 +534,19 @@ class _GameScreenState extends State<GameScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) => Dialog(
-          backgroundColor: PixelTheme.panel,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: PixelTheme.gold, width: 1.8),
-          ),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 350),
-            child: SingleChildScrollView(
+            child: Container(
+              decoration: PixelTheme.raised25D(
+                base: PixelTheme.panel,
+                borderColor: PixelTheme.gold,
+                borderWidth: 1.8,
+                radius: 12,
+                depth: 5.5,
+              ),
+              child: SingleChildScrollView(
               padding: const EdgeInsets.all(14),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -661,6 +666,7 @@ class _GameScreenState extends State<GameScreen>
                   ),
                 ],
               ),
+            ),
             ),
           ),
         ),
@@ -788,17 +794,19 @@ class _GameScreenState extends State<GameScreen>
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 20, vertical: 7),
-                        decoration: BoxDecoration(
-                          color: gc.roundResultIsWin
-                              ? const Color(0xEE0D3B22)
-                              : const Color(0xEE4A0E16),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: gc.roundResultIsWin
-                                ? PixelTheme.green
-                                : PixelTheme.red,
-                            width: 2.0,
-                          ),
+                        decoration: PixelTheme.raised25D(
+                          base: gc.roundResultIsWin
+                              ? const Color(0xF00D3B22)
+                              : const Color(0xF04A0E16),
+                          borderColor: gc.roundResultIsWin
+                              ? PixelTheme.green
+                              : PixelTheme.red,
+                          borderWidth: 2.0,
+                          radius: 10,
+                          depth: 3.5,
+                          glowColor: gc.roundResultIsWin
+                              ? PixelTheme.green
+                              : PixelTheme.red,
                         ),
                         child: Text(
                           gc.roundResultBanner!,
@@ -824,10 +832,12 @@ class _GameScreenState extends State<GameScreen>
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: const Color(0xE6111827),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: PixelTheme.gold, width: 1.4),
+                        decoration: PixelTheme.raised25D(
+                          base: const Color(0xEE141E30),
+                          borderColor: PixelTheme.gold,
+                          borderWidth: 1.4,
+                          radius: 12,
+                          depth: 2.8,
                         ),
                         child: Text(
                           gc.statusToast!,
@@ -857,10 +867,13 @@ class _GameScreenState extends State<GameScreen>
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xEE0F172A),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: col, width: 1.8),
+                        decoration: PixelTheme.raised25D(
+                          base: const Color(0xF2121C2E),
+                          borderColor: col,
+                          borderWidth: 1.8,
+                          radius: 8,
+                          depth: 3.0,
+                          glowColor: col,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -933,10 +946,12 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _buildZoomControls() {
     return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xAA0A0E17),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: PixelTheme.border.withValues(alpha: 0.7)),
+      decoration: PixelTheme.raised25D(
+        base: const Color(0xE0111A2B),
+        borderColor: PixelTheme.border,
+        borderWidth: 1.1,
+        radius: 8,
+        depth: 2.2,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1433,14 +1448,20 @@ class _GameScreenState extends State<GameScreen>
       height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: const BoxDecoration(
-        color: Color(0xCC0D1320),
-        border: Border(top: BorderSide(color: PixelTheme.border, width: 0.9)),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xEE182235), Color(0xEE0D1320), Color(0xF5070A12)],
+        ),
+        border: Border(
+          top: BorderSide(color: Color(0x40FFFFFF), width: 1.0),
+          bottom: BorderSide(color: Color(0xAA020408), width: 1.2),
+        ),
       ),
       child: Row(
         children: [
           for (int i = 0; i < PlayerState.maxBenchSize; i++)
             Expanded(child: _buildBenchSlot(i, bench.unitAtBench(i))),
-
         ],
       ),
     );
@@ -1477,48 +1498,62 @@ class _GameScreenState extends State<GameScreen>
       },
       builder: (_, cand, _) {
         final highlighted = isBoardHover || cand.isNotEmpty;
+        final borderCol = highlighted || isCursor || isSelected
+            ? PixelTheme.gold
+            : unit?.isChosen == true
+                ? const Color(0xFFFBBF24)
+                : (champ != null
+                    ? PixelTheme.costColor(champ.shopTier)
+                    : PixelTheme.border.withValues(alpha: 0.70));
+
         Widget content = Container(
           key: _benchSlotKeys[index],
-          margin: const EdgeInsets.symmetric(horizontal: 2),
-          decoration: BoxDecoration(
-            color: highlighted
-                ? PixelTheme.gold.withValues(alpha: 0.30)
-                : isSelected
-                    ? PixelTheme.gold.withValues(alpha: 0.25)
-                    : PixelTheme.bg.withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(
-              color: highlighted || isCursor || isSelected
-                  ? PixelTheme.gold
-                  : unit?.isChosen == true
-                      ? const Color(0xFFFBBF24)
-                      : (champ != null
-                          ? PixelTheme.costColor(champ.shopTier)
-                          : PixelTheme.border.withValues(alpha: 0.65)),
-              width: (highlighted || isCursor || isSelected) ? 2.4 : 1.1,
-            ),
-          ),
+          margin: const EdgeInsets.fromLTRB(2, 0, 2, 2.5),
+          decoration: (champ != null && unit != null) || highlighted
+              ? PixelTheme.raised25D(
+                  base: highlighted
+                      ? const Color(0xFF47370A)
+                      : isSelected
+                          ? const Color(0xFF3E310B)
+                          : const Color(0xFF141E30),
+                  borderColor: borderCol,
+                  radius: 6,
+                  borderWidth: (highlighted || isCursor || isSelected) ? 2.2 : 1.3,
+                  depth: 2.4,
+                  glowColor: (highlighted || isSelected) ? PixelTheme.gold : null,
+                )
+              : PixelTheme.recessed25D(
+                  base: const Color(0xCC090E18),
+                  borderColor: borderCol,
+                  radius: 6,
+                  borderWidth: (highlighted || isCursor) ? 2.0 : 1.0,
+                ),
           child: champ != null && unit != null
               ? Stack(
                   alignment: Alignment.center,
                   children: [
-                    PixelUnitIcon(champion: champ, size: 36),
+                    PixelUnitIcon(champion: champ, size: 34),
                     Positioned(
                       top: 0,
-                      child: Text(
-                        '★' * unit.starLevel,
-                        style: TextStyle(
-                          fontSize: 8.5,
-                          shadows: const [
-                            Shadow(color: Colors.black, blurRadius: 2),
-                          ],
-                          color: unit.starLevel >= 4
-                              ? PixelTheme.cyan
-                              : unit.starLevel == 3
-                                  ? PixelTheme.gold
-                                  : unit.starLevel == 2
-                                      ? Colors.white
-                                      : const Color(0xFFD97706),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 2.5),
+                        decoration: BoxDecoration(
+                          color: const Color(0xCC080D16),
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Text(
+                          '★' * unit.starLevel,
+                          style: TextStyle(
+                            fontSize: 8.2,
+                            fontWeight: FontWeight.w900,
+                            color: unit.starLevel >= 4
+                                ? PixelTheme.cyan
+                                : unit.starLevel == 3
+                                    ? PixelTheme.gold
+                                    : unit.starLevel == 2
+                                        ? Colors.white
+                                        : const Color(0xFFD97706),
+                          ),
                         ),
                       ),
                     ),
@@ -1597,8 +1632,22 @@ class _GameScreenState extends State<GameScreen>
       height: 100,
       padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
       decoration: const BoxDecoration(
-        color: PixelTheme.panel,
-        border: Border(top: BorderSide(color: PixelTheme.gold, width: 1.5)),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF1A253A), Color(0xFF111827), Color(0xFF0A0F1A)],
+          stops: [0.0, 0.35, 1.0],
+        ),
+        border: Border(
+          top: BorderSide(color: PixelTheme.gold, width: 1.8),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xAA000000),
+            offset: Offset(0, -3),
+            blurRadius: 8,
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -1622,15 +1671,22 @@ class _GameScreenState extends State<GameScreen>
                       ),
                       const SizedBox(width: 5),
                       Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(3.5),
-                          child: LinearProgressIndicator(
-                            value: isMaxLv
-                                ? 1
-                                : (h.xp / xpNeed).clamp(0.0, 1.0),
-                            backgroundColor: PixelTheme.bg,
-                            color: PixelTheme.cyan,
-                            minHeight: 7,
+                        child: Container(
+                          height: 8,
+                          decoration: PixelTheme.recessed25D(radius: 4, borderWidth: 0.9),
+                          clipBehavior: Clip.antiAlias,
+                          child: FractionallySizedBox(
+                            alignment: Alignment.centerLeft,
+                            widthFactor: isMaxLv ? 1.0 : (h.xp / xpNeed).clamp(0.0, 1.0),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [Color(0xFFBAE6FD), Color(0xFF38BDF8), Color(0xFF0369A1)],
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -1652,15 +1708,15 @@ class _GameScreenState extends State<GameScreen>
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: _shopActionTile(
+                        child: _Tactile25DShopButton(
                           key: const Key('btn_buy_xp'),
                           icon: Icons.upgrade_rounded,
                           title: isMaxLv ? 'MAX LV' : 'Mua XP',
                           costText: isMaxLv ? 'Cấp 10' : '4g',
                           enabled: canBuyXp,
-                          topColor: const Color(0xFF2563EB),
+                          topColor: const Color(0xFF3B82F6),
                           bottomColor: const Color(0xFF1E3A8A),
-                          borderColor: const Color(0xFF60A5FA),
+                          borderColor: const Color(0xFF93C5FD),
                           onTap: isMaxLv ? null : gc.buyXp,
                         ),
                       ),
@@ -1678,21 +1734,21 @@ class _GameScreenState extends State<GameScreen>
                         ),
                       ),
                       Expanded(
-                        child: _shopActionTile(
+                        child: _Tactile25DShopButton(
                           key: const Key('btn_reroll_shop'),
                           icon: Icons.refresh_rounded,
                           title: 'Đổi Shop',
                           costText: hasFreeRoll ? 'FREE (${h.freeRerolls})' : '2g',
                           enabled: canReroll,
                           topColor: hasFreeRoll
-                              ? const Color(0xFF16A34A)
-                              : const Color(0xFFD97706),
+                              ? const Color(0xFF22C55E)
+                              : const Color(0xFFF59E0B),
                           bottomColor: hasFreeRoll
                               ? const Color(0xFF14532D)
                               : const Color(0xFF92400E),
                           borderColor: hasFreeRoll
-                              ? const Color(0xFF4ADE80)
-                              : const Color(0xFFFBBF24),
+                              ? const Color(0xFF86EFAC)
+                              : const Color(0xFFFDE047),
                           onTap: gc.rerollShop,
                         ),
                       ),
@@ -1721,16 +1777,17 @@ class _GameScreenState extends State<GameScreen>
                     },
                     builder: (_, cand, _) => Container(
                       key: _sellZoneKey,
+                      margin: const EdgeInsets.only(bottom: 3.5),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: (_hoverSellZone || cand.isNotEmpty)
-                            ? const Color(0xEEEF4444)
-                            : const Color(0xB37F1D1D),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: const Color(0xFFFCA5A5),
-                          width: (_hoverSellZone || cand.isNotEmpty) ? 3.0 : 2.2,
-                        ),
+                      decoration: PixelTheme.raised25D(
+                        base: (_hoverSellZone || cand.isNotEmpty)
+                            ? const Color(0xFFEF4444)
+                            : const Color(0xFF991B1B),
+                        borderColor: const Color(0xFFFCA5A5),
+                        radius: 8,
+                        borderWidth: (_hoverSellZone || cand.isNotEmpty) ? 3.0 : 2.2,
+                        depth: 3.5,
+                        glowColor: PixelTheme.red,
                       ),
                       child: Text(
                         'THẢ ĐỂ BÁN (+${sellVal}g)',
@@ -1789,53 +1846,62 @@ class _GameScreenState extends State<GameScreen>
                   child: Row(
                     children: [
                       Expanded(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.monetization_on,
-                                color: PixelTheme.gold, size: 15),
-                            const SizedBox(width: 2),
-                            Text(
-                              '${h.gold}',
-                              style: const TextStyle(
-                                color: PixelTheme.gold,
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w900,
+                        child: Container(
+                          height: 24,
+                          margin: const EdgeInsets.only(right: 4),
+                          decoration: PixelTheme.recessed25D(
+                            borderColor: PixelTheme.gold.withValues(alpha: 0.55),
+                            radius: 6,
+                            borderWidth: 1.0,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.monetization_on,
+                                  color: PixelTheme.gold, size: 13),
+                              const SizedBox(width: 2),
+                              Text(
+                                '${h.gold}',
+                                style: const TextStyle(
+                                  color: PixelTheme.gold,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 3),
-                            Text(
-                              '+${h.currentInterest}',
-                              style: const TextStyle(
-                                color: PixelTheme.green,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
+                              const SizedBox(width: 2),
+                              Text(
+                                '+${h.currentInterest}',
+                                style: const TextStyle(
+                                  color: PixelTheme.green,
+                                  fontSize: 9.2,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                      InkWell(
+                      GestureDetector(
                         onTap: gc.toggleShopLock,
-                        borderRadius: BorderRadius.circular(6),
                         child: Container(
-                          width: 30,
-                          height: 26,
+                          width: 28,
+                          height: 24,
+                          margin: const EdgeInsets.only(bottom: 2),
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: h.shopLocked
-                                ? PixelTheme.cyan.withValues(alpha: 0.25)
+                          decoration: PixelTheme.raised25D(
+                            base: h.shopLocked
+                                ? const Color(0xFF0E4563)
                                 : PixelTheme.panelLight,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: h.shopLocked
-                                  ? PixelTheme.cyan
-                                  : PixelTheme.border,
-                            ),
+                            borderColor: h.shopLocked
+                                ? PixelTheme.cyan
+                                : PixelTheme.border,
+                            radius: 6,
+                            borderWidth: 1.2,
+                            depth: 2.0,
                           ),
                           child: Icon(
                             h.shopLocked ? Icons.lock : Icons.lock_open,
-                            size: 15,
+                            size: 14,
                             color: h.shopLocked
                                 ? PixelTheme.cyan
                                 : PixelTheme.textMuted,
@@ -1876,98 +1942,22 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  Widget _shopActionTile({
-    Key? key,
-    required IconData icon,
-    required String title,
-    required String costText,
-    required bool enabled,
-    required Color topColor,
-    required Color bottomColor,
-    required Color borderColor,
-    required VoidCallback? onTap,
-  }) {
-    return Opacity(
-      opacity: enabled ? 1.0 : 0.48,
-      child: Material(
-        key: key,
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(9),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(9),
-          child: Ink(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [topColor, bottomColor],
-              ),
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(
-                color: enabled ? borderColor : PixelTheme.border,
-                width: enabled ? 1.8 : 1.0,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: 19, color: Colors.white),
-                const SizedBox(height: 1),
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 10.8,
-                    fontWeight: FontWeight.w900,
-                    height: 1.05,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: const Color(0x66000000),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    costText,
-                    maxLines: 1,
-                    style: const TextStyle(
-                      color: PixelTheme.gold,
-                      fontSize: 9.2,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildShopCard(int index, ShopSlot slot) {
     final isCursor =
         _gamepadActive && _focusZone == FocusZone.shop && _shopCursor == index;
     if (slot.isEmpty) {
       return Container(
-        margin: const EdgeInsets.symmetric(horizontal: 2.5),
-        decoration: BoxDecoration(
-          color: PixelTheme.bg.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(7),
-          border: Border.all(
-            color: isCursor ? PixelTheme.gold : PixelTheme.border,
-            width: isCursor ? 2 : 1,
-          ),
+        margin: const EdgeInsets.fromLTRB(2.5, 0, 2.5, 3.5),
+        decoration: PixelTheme.recessed25D(
+          base: const Color(0x99070B14),
+          borderColor: isCursor ? PixelTheme.gold : PixelTheme.border.withValues(alpha: 0.7),
+          radius: 7,
+          borderWidth: isCursor ? 2 : 1,
         ),
         child: const Center(
           child: Text(
             'ĐÃ MUA',
-            style: TextStyle(color: Colors.white24, fontSize: 10),
+            style: TextStyle(color: Colors.white24, fontSize: 10, fontWeight: FontWeight.w800),
           ),
         ),
       );
@@ -2091,12 +2081,15 @@ class _GameScreenState extends State<GameScreen>
           for (final o in gc.match.treasureOffers)
             Container(
               width: 132,
-              margin: const EdgeInsets.symmetric(horizontal: 5),
+              margin: const EdgeInsets.fromLTRB(5, 0, 5, 4),
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: PixelTheme.panel,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: PixelTheme.green, width: 1.8),
+              decoration: PixelTheme.raised25D(
+                base: PixelTheme.panel,
+                borderColor: PixelTheme.green,
+                borderWidth: 1.8,
+                radius: 10,
+                depth: 3.5,
+                glowColor: PixelTheme.green,
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -2176,29 +2169,33 @@ class _GameScreenState extends State<GameScreen>
     required bool focused,
     required VoidCallback onTap,
   }) {
+    final borderCol = focused ? PixelTheme.gold : color;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
       child: Container(
         width: 184,
         height: 158,
+        margin: const EdgeInsets.only(bottom: 4.5),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: PixelTheme.panel,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: focused ? PixelTheme.gold : color,
-            width: focused ? 3.0 : 2.0,
-          ),
+        decoration: PixelTheme.raised25D(
+          base: PixelTheme.panel,
+          borderColor: borderCol,
+          borderWidth: focused ? 3.0 : 2.0,
+          radius: 10,
+          depth: 4.2,
+          glowColor: borderCol,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(4),
+              decoration: PixelTheme.recessed25D(
+                base: color.withValues(alpha: 0.22),
+                borderColor: color.withValues(alpha: 0.65),
+                radius: 4,
+                borderWidth: 0.9,
               ),
               child: Text(
                 badge,
@@ -2237,21 +2234,22 @@ class _GameScreenState extends State<GameScreen>
   Widget _buildGameOverOverlay() {
     final rank = gc.match.rankOf(gc.human.id);
     final isWin = rank <= 4;
+    final accent = rank == 1
+        ? PixelTheme.gold
+        : (isWin ? PixelTheme.green : PixelTheme.red);
     return Container(
       color: const Color(0xDD060912),
       alignment: Alignment.center,
       child: Container(
         width: 440,
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: PixelTheme.panel,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: rank == 1
-                ? PixelTheme.gold
-                : (isWin ? PixelTheme.green : PixelTheme.red),
-            width: 2.2,
-          ),
+        decoration: PixelTheme.raised25D(
+          base: PixelTheme.panel,
+          borderColor: accent,
+          borderWidth: 2.2,
+          radius: 12,
+          depth: 5.5,
+          glowColor: accent,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -2259,11 +2257,10 @@ class _GameScreenState extends State<GameScreen>
             Text(
               rank == 1 ? 'QUÁN QUÂN • HẠNG 1!' : 'KẾT THÚC • HẠNG #$rank',
               style: TextStyle(
-                color: rank == 1
-                    ? PixelTheme.gold
-                    : (isWin ? PixelTheme.green : PixelTheme.red),
+                color: accent,
                 fontSize: 21,
                 fontWeight: FontWeight.w900,
+                shadows: const [Shadow(color: Colors.black, offset: Offset(0, 2), blurRadius: 3)],
               ),
             ),
             const SizedBox(height: 4),
@@ -2358,6 +2355,147 @@ class _GameScreenState extends State<GameScreen>
   }
 }
 
+class _Tactile25DShopButton extends StatefulWidget {
+  final IconData icon;
+  final String title;
+  final String costText;
+  final bool enabled;
+  final Color topColor;
+  final Color bottomColor;
+  final Color borderColor;
+  final VoidCallback? onTap;
+
+  const _Tactile25DShopButton({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.costText,
+    required this.enabled,
+    required this.topColor,
+    required this.bottomColor,
+    required this.borderColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_Tactile25DShopButton> createState() => _Tactile25DShopButtonState();
+}
+
+class _Tactile25DShopButtonState extends State<_Tactile25DShopButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.enabled && widget.onTap != null;
+    final lipDepth = enabled ? (_pressed ? 1.2 : 3.5) : 1.5;
+    final pressOffset = enabled && _pressed ? 2.0 : 0.0;
+    final lipColor = Color.lerp(widget.bottomColor, Colors.black, 0.52)!;
+
+    return Opacity(
+      opacity: widget.enabled ? 1.0 : 0.48,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
+        onTapUp: enabled
+            ? (_) {
+                setState(() => _pressed = false);
+                widget.onTap?.call();
+              }
+            : null,
+        onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 60),
+          curve: Curves.easeOut,
+          margin: const EdgeInsets.only(bottom: 3.5),
+          transform: Matrix4.translationValues(0, pressOffset, 0),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [widget.topColor, widget.bottomColor],
+            ),
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(
+              color: widget.enabled ? widget.borderColor : PixelTheme.border,
+              width: widget.enabled ? 1.7 : 1.0,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: lipColor,
+                offset: Offset(0, lipDepth),
+                blurRadius: 0,
+              ),
+              if (widget.enabled)
+                BoxShadow(
+                  color: const Color(0x88000000),
+                  offset: Offset(0, lipDepth + 2.5),
+                  blurRadius: 6,
+                ),
+            ],
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // Crisp top glass specular sheen
+              Positioned(
+                top: 1.5,
+                left: 8,
+                right: 8,
+                child: IgnorePointer(
+                  child: Container(
+                    height: 1.8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(1),
+                      color: const Color(0x55FFFFFF),
+                    ),
+                  ),
+                ),
+              ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(widget.icon, size: 19, color: Colors.white),
+                  const SizedBox(height: 1),
+                  Text(
+                    widget.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.6,
+                      fontWeight: FontWeight.w900,
+                      height: 1.05,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: PixelTheme.recessed25D(
+                      base: const Color(0x88000000),
+                      borderColor: const Color(0x33FFFFFF),
+                      radius: 6,
+                      borderWidth: 0.7,
+                    ),
+                    child: Text(
+                      widget.costText,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        color: PixelTheme.gold,
+                        fontSize: 9.0,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ModalBackdrop extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -2387,6 +2525,7 @@ class _ModalBackdrop extends StatelessWidget {
               fontSize: 16,
               fontWeight: FontWeight.w900,
               letterSpacing: 0.8,
+              shadows: [Shadow(color: Colors.black, offset: Offset(0, 2), blurRadius: 3)],
             ),
           ),
           const SizedBox(height: 4),

@@ -207,17 +207,20 @@ void showChampionDetailDialog({
           final bisIds = recommendedItemsFor(champion);
 
           return Dialog(
-            backgroundColor: PixelTheme.panel,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(
-                color: starLevel >= 4 ? PixelTheme.cyan : costColor,
-                width: starLevel >= 4 ? 2.6 : 2.2,
-              ),
-            ),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 510, maxHeight: 500),
-              child: SingleChildScrollView(
+              child: Container(
+                decoration: PixelTheme.raised25D(
+                  base: PixelTheme.panel,
+                  borderColor: starLevel >= 4 ? PixelTheme.cyan : costColor,
+                  borderWidth: starLevel >= 4 ? 2.6 : 2.2,
+                  radius: 12,
+                  depth: 5.5,
+                  glowColor: starLevel >= 4 ? PixelTheme.cyan : (isChosen ? PixelTheme.gold : null),
+                ),
+                child: SingleChildScrollView(
                 padding: const EdgeInsets.all(13),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -228,10 +231,12 @@ void showChampionDetailDialog({
                       children: [
                         Container(
                           padding: const EdgeInsets.all(3),
-                          decoration: BoxDecoration(
-                            color: PixelTheme.bg,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: costColor, width: 2),
+                          decoration: PixelTheme.raised25D(
+                            base: PixelTheme.bg,
+                            borderColor: costColor,
+                            borderWidth: 2,
+                            radius: 8,
+                            depth: 3.0,
                           ),
                           child: Stack(
                             children: [
@@ -814,6 +819,7 @@ void showChampionDetailDialog({
                   ],
                 ),
               ),
+              ),
             ),
           );
         }
@@ -837,15 +843,29 @@ Widget _liveBar({
   required Color color,
   double height = 12,
 }) {
-  return ClipRRect(
-    borderRadius: BorderRadius.circular(4),
+  return Container(
+    decoration: PixelTheme.recessed25D(radius: 4, borderWidth: 0.9),
+    clipBehavior: Clip.antiAlias,
     child: Stack(
       alignment: Alignment.centerLeft,
       children: [
-        Container(height: height, color: const Color(0xFF0A0E17)),
+        Container(height: height, color: Colors.transparent),
         FractionallySizedBox(
           widthFactor: ratio.clamp(0.0, 1.0),
-          child: Container(height: height, color: color),
+          child: Container(
+            height: height,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(color, Colors.white, 0.28)!,
+                  color,
+                  Color.lerp(color, Colors.black, 0.30)!,
+                ],
+              ),
+            ),
+          ),
         ),
         if (shieldRatio > 0)
           FractionallySizedBox(
@@ -1087,22 +1107,31 @@ class ChampionShopCard extends StatelessWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 2.5),
+        margin: const EdgeInsets.fromLTRB(2.5, 0, 2.5, 3.5),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(7),
+          borderRadius: BorderRadius.circular(8),
           color: PixelTheme.bg,
           border: Border.all(
             color: borderColor,
             width: (isFocused || mergeStar > 0 || isChosen) ? 2.4 : 1.6,
           ),
-          boxShadow: mergeStar > 0
-              ? [
-                  BoxShadow(
-                    color: PixelTheme.gold.withValues(alpha: 0.45),
-                    blurRadius: 6,
-                  ),
-                ]
-              : null,
+          boxShadow: [
+            BoxShadow(
+              color: Color.lerp(borderColor, Colors.black, 0.58)!,
+              offset: const Offset(0, 3.2),
+              blurRadius: 0,
+            ),
+            const BoxShadow(
+              color: Color(0x88000000),
+              offset: Offset(0, 5.5),
+              blurRadius: 6,
+            ),
+            if (mergeStar > 0)
+              BoxShadow(
+                color: PixelTheme.gold.withValues(alpha: 0.52),
+                blurRadius: 8,
+              ),
+          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Opacity(
@@ -1114,6 +1143,27 @@ class ChampionShopCard extends StatelessWidget {
               Positioned.fill(
                 bottom: 20,
                 child: PixelUnitIcon(champion: champion, size: 96),
+              ),
+              // 1b. Crisp top bevel glass specular sheen across card top edge
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 16,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.white.withValues(alpha: 0.24),
+                          Colors.white.withValues(alpha: 0.0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
               // 2. Dark bottom gradient scrim so trait icons & name pop
               const Positioned.fill(
@@ -1207,7 +1257,7 @@ class ChampionShopCard extends StatelessWidget {
                   ],
                 ),
               ),
-              // 5. Cost-colored bottom bar with Name + Gold Coin Cost
+              // 5. Raised 2.5D metallic bottom plinth with Name + Gold Coin Cost
               Positioned(
                 left: 0,
                 right: 0,
@@ -1217,15 +1267,19 @@ class ChampionShopCard extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 5),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
                       colors: [
-                        Color.lerp(costColor, Colors.black, 0.58)!,
-                        Color.lerp(costColor, Colors.black, 0.72)!,
+                        Color.lerp(costColor, Colors.black, 0.36)!,
+                        Color.lerp(costColor, Colors.black, 0.62)!,
+                        Color.lerp(costColor, Colors.black, 0.78)!,
                       ],
                     ),
                     border: Border(
                       top: BorderSide(
-                        color: costColor.withValues(alpha: 0.8),
-                        width: 1,
+                        color: Color.lerp(costColor, Colors.white, 0.32)!
+                            .withValues(alpha: 0.90),
+                        width: 1.2,
                       ),
                     ),
                   ),
@@ -1271,9 +1325,12 @@ class ChampionShopCard extends StatelessWidget {
   Widget _badge(String text, Color bg, Color fg) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(3),
+      decoration: PixelTheme.raised25D(
+        base: bg,
+        borderColor: Color.lerp(bg, Colors.white, 0.4)!,
+        radius: 3.5,
+        borderWidth: 0.9,
+        depth: 1.6,
       ),
       child: Text(
         text,

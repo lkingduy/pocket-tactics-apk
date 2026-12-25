@@ -134,9 +134,9 @@ class HexGrid {
   /// Computes 2.5D perspective hex geometry fitted cleanly inside [size].
   static HexLayout computeLayout(Size size) {
     const sqrt3 = 1.7320508075688772;
-    const double tiltY = 0.74;
-    const double farScale = 0.80;
-    const double nearScale = 1.08;
+    const double tiltY = 0.68;
+    const double farScale = 0.76;
+    const double nearScale = 1.12;
 
     double scaleAt(double row) =>
         farScale + (nearScale - farScale) * (row / (rows - 1)).clamp(0.0, 1.0);
@@ -147,14 +147,14 @@ class HexGrid {
       normYs[r] = normYs[r - 1] + 1.5 * tiltY * avgSc;
     }
 
-    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 0.55;
-    final vertFactor = normYs[rows - 1] + (farScale + nearScale) * tiltY + 0.35;
-    final maxRByW = (size.width - 20) / horizFactor;
-    final maxRByH = (size.height - 26) / vertFactor;
+    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 0.95;
+    final vertFactor = normYs[rows - 1] + (farScale + nearScale) * tiltY + 0.65;
+    final maxRByW = (size.width - 28) / horizFactor;
+    final maxRByH = (size.height - 44) / vertFactor;
     final radius = math.max(10.0, math.min(maxRByW, maxRByH));
 
     final boardH = (normYs[rows - 1] + (farScale + nearScale) * tiltY) * radius;
-    final deckFrontPad = math.min(10.0, size.height * 0.02);
+    final deckFrontPad = math.min(18.0, size.height * 0.042);
     final topY = (size.height - boardH) / 2.0 - deckFrontPad + farScale * tiltY * radius;
     final boardCenterX = size.width / 2.0;
 
@@ -187,9 +187,9 @@ class HexLayout {
     required this.originX,
     required this.originY,
     this.boardCenterX = 0.0,
-    this.tiltY = 0.74,
-    this.farScale = 0.80,
-    this.nearScale = 1.08,
+    this.tiltY = 0.68,
+    this.farScale = 0.76,
+    this.nearScale = 1.12,
     this.normRowYs = const [],
   });
 
@@ -282,6 +282,25 @@ class HexLayout {
     return path;
   }
 
+  /// Returns the 6 screen-space projected vertices of the hexagon at ([row], [col]).
+  List<Offset> hexVerticesAt(
+    double row,
+    double col, {
+    double scale = 0.94,
+    double yOffset = 0.0,
+  }) {
+    final sc = perspectiveScaleAt(row);
+    final center = centerOfFloat(row, col) + Offset(0, yOffset);
+    final r = radius * scale * sc;
+    return List<Offset>.generate(6, (i) {
+      final angle = (60 * i - 30) * math.pi / 180.0;
+      return Offset(
+        center.dx + r * math.cos(angle),
+        center.dy + r * tiltY * math.sin(angle),
+      );
+    });
+  }
+
   /// Returns the 2.5D perspective-projected hexagon path for grid coordinate ([row], [col]).
   Path hexPathAt(double row, double col, {double scale = 0.94, double yOffset = 0.0}) {
     final center = centerOfFloat(row, col) + Offset(0, yOffset);
@@ -295,18 +314,11 @@ class HexLayout {
     double col, {
     double scale = 0.94,
     double thickness = 5.5,
+    double yOffset = 0.0,
   }) {
     final sc = perspectiveScaleAt(row);
-    final center = centerOfFloat(row, col);
-    final r = radius * scale * sc;
     final h = thickness * sc;
-    final pts = List<Offset>.generate(6, (i) {
-      final angle = (60 * i - 30) * math.pi / 180.0;
-      return Offset(
-        center.dx + r * math.cos(angle),
-        center.dy + r * tiltY * math.sin(angle),
-      );
-    });
+    final pts = hexVerticesAt(row, col, scale: scale, yOffset: yOffset);
     // Bottom-facing edges in screen space: (0->1), (1->2), (2->3)
     Path quad(Offset a, Offset b) => Path()
       ..moveTo(a.dx, a.dy)
@@ -330,6 +342,17 @@ class HexLayout {
     return [topLeft, topRight, bottomRight, bottomLeft];
   }
 
+  /// Wider lower terraced plinth corners sitting beneath the main raised deck.
+  List<Offset> outerPlinthCorners({double yDrop = 10.0}) {
+    final c = boardDeckCorners(marginX: 1.05, marginY: 0.92);
+    return [
+      c[0] + Offset(-4.0, yDrop * 0.45),
+      c[1] + Offset(4.0, yDrop * 0.45),
+      c[2] + Offset(8.0, yDrop),
+      c[3] + Offset(-8.0, yDrop),
+    ];
+  }
+
   Path boardDeckTopPath({double marginX = 0.72, double marginY = 0.62}) {
     final c = boardDeckCorners(marginX: marginX, marginY: marginY);
     return Path()
@@ -340,13 +363,45 @@ class HexLayout {
       ..close();
   }
 
-  Path boardDeckFrontWallPath({double thickness = 16.0}) {
+  Path boardDeckFrontWallPath({double thickness = 22.0}) {
     final c = boardDeckCorners();
     return Path()
       ..moveTo(c[3].dx, c[3].dy)
       ..lineTo(c[2].dx, c[2].dy)
       ..lineTo(c[2].dx, c[2].dy + thickness)
       ..lineTo(c[3].dx, c[3].dy + thickness)
+      ..close();
+  }
+
+  /// Angled 3D left cliff wall quad along the left deck edge.
+  Path boardDeckLeftWallPath({
+    double thickness = 22.0,
+    double bevelInset = 10.0,
+    double marginX = 0.72,
+    double marginY = 0.62,
+  }) {
+    final c = boardDeckCorners(marginX: marginX, marginY: marginY);
+    return Path()
+      ..moveTo(c[0].dx, c[0].dy)
+      ..lineTo(c[3].dx, c[3].dy)
+      ..lineTo(c[3].dx - bevelInset, c[3].dy + thickness)
+      ..lineTo(c[0].dx - bevelInset * 0.62, c[0].dy + thickness * 0.62)
+      ..close();
+  }
+
+  /// Angled 3D right cliff wall quad along the right deck edge.
+  Path boardDeckRightWallPath({
+    double thickness = 22.0,
+    double bevelInset = 10.0,
+    double marginX = 0.72,
+    double marginY = 0.62,
+  }) {
+    final c = boardDeckCorners(marginX: marginX, marginY: marginY);
+    return Path()
+      ..moveTo(c[1].dx, c[1].dy)
+      ..lineTo(c[2].dx, c[2].dy)
+      ..lineTo(c[2].dx + bevelInset, c[2].dy + thickness)
+      ..lineTo(c[1].dx + bevelInset * 0.62, c[1].dy + thickness * 0.62)
       ..close();
   }
 }

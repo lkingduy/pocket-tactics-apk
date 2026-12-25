@@ -64,14 +64,19 @@ void showTraitDetailDialog({
   showDialog<void>(
     context: context,
     builder: (ctx) => Dialog(
-      backgroundColor: PixelTheme.panel,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: trait.color, width: 2.0),
-      ),
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520, maxHeight: 420),
-        child: Padding(
+        child: Container(
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.panel,
+            borderColor: trait.color,
+            borderWidth: 2.0,
+            radius: 12,
+            depth: 5.5,
+            glowColor: trait.color,
+          ),
           padding: const EdgeInsets.all(14),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -333,25 +338,27 @@ class _TraitChampionTile extends StatelessWidget {
     final owned = onBoard || onBench;
     final costColor = PixelTheme.costColor(champion.shopTier);
     final dimmed = hasAnyPlayerContext && !owned;
+    final borderCol = onBoard
+        ? PixelTheme.gold
+        : owned
+            ? PixelTheme.green
+            : costColor;
 
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: Opacity(
-        opacity: dimmed ? 0.45 : 1.0,
+        opacity: dimmed ? 0.48 : 1.0,
         child: Container(
           width: 78,
-          decoration: BoxDecoration(
-            color: PixelTheme.bg,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: onBoard
-                  ? PixelTheme.gold
-                  : owned
-                      ? PixelTheme.green
-                      : costColor,
-              width: owned ? 2.2 : 1.3,
-            ),
+          margin: const EdgeInsets.only(bottom: 3.0),
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.bg,
+            borderColor: borderCol,
+            borderWidth: owned ? 2.2 : 1.3,
+            radius: 8,
+            depth: 2.8,
+            glowColor: onBoard ? PixelTheme.gold : null,
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(

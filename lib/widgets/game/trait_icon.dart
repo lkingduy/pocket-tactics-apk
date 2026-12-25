@@ -98,24 +98,65 @@ class _HexBadgePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
-    final cy = h / 2;
-    final rx = w * 0.46;
-    final ry = h * 0.48;
-    final path = Path()
-      ..moveTo(cx, cy - ry)
-      ..lineTo(cx + rx, cy - ry * 0.48)
-      ..lineTo(cx + rx, cy + ry * 0.48)
-      ..lineTo(cx, cy + ry)
-      ..lineTo(cx - rx, cy + ry * 0.48)
-      ..lineTo(cx - rx, cy - ry * 0.48)
-      ..close();
+    final cy = h / 2 - 0.5;
+    final rx = w * 0.45;
+    final ry = h * 0.45;
 
-    canvas.drawPath(path, Paint()..color = fill);
+    final pts = <Offset>[
+      Offset(cx, cy - ry),
+      Offset(cx + rx, cy - ry * 0.48),
+      Offset(cx + rx, cy + ry * 0.48),
+      Offset(cx, cy + ry),
+      Offset(cx - rx, cy + ry * 0.48),
+      Offset(cx - rx, cy - ry * 0.48),
+    ];
+
+    Path buildPath(double dy) {
+      final p = Path()..moveTo(pts[0].dx, pts[0].dy + dy);
+      for (int i = 1; i < 6; i++) {
+        p.lineTo(pts[i].dx, pts[i].dy + dy);
+      }
+      return p..close();
+    }
+
+    final lipPath = buildPath(2.0);
+    final topPath = buildPath(0.0);
+
+    // Extruded dark bottom lip
     canvas.drawPath(
-      path,
+      lipPath,
+      Paint()..color = Color.lerp(stroke, const Color(0xFF000000), 0.65)!,
+    );
+
+    // Top-left to bottom-right metallic gradient face
+    canvas.drawPath(
+      topPath,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(fill, Colors.white, 0.20)!,
+            fill,
+            Color.lerp(fill, Colors.black, 0.30)!,
+          ],
+        ).createShader(Rect.fromCenter(center: Offset(cx, cy), width: w, height: h)),
+    );
+
+    // Top-left specular bevel edges (5 -> 0 -> 1)
+    final spec = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = const Color(0x66FFFFFF);
+    canvas.drawLine(pts[5], pts[0], spec);
+    canvas.drawLine(pts[0], pts[1], spec);
+
+    // Outer metallic stroke
+    canvas.drawPath(
+      topPath,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
+        ..strokeWidth = 1.5
         ..color = stroke,
     );
   }

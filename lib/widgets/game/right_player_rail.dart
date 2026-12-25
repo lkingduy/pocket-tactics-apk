@@ -153,12 +153,16 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
           width: 56,
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
           decoration: const BoxDecoration(
-            color: Color(0xBF0A0E17),
-            border: Border(left: BorderSide(color: PixelTheme.border, width: 0.8)),
+            gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [Color(0xCF0D1422), Color(0xDF070A12)],
+            ),
+            border: Border(left: BorderSide(color: Color(0xFF475569), width: 1.0)),
           ),
           child: ListView.separated(
             itemCount: match.rankedPlayers.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 3),
+            separatorBuilder: (_, _) => const SizedBox(height: 3.5),
             itemBuilder: (_, idx) {
               final p = match.rankedPlayers[idx];
               final isViewed = viewedPlayer.id == p.id;
@@ -169,6 +173,18 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                   : p.hp > 20
                       ? PixelTheme.gold
                       : PixelTheme.red;
+              final borderCol = p.isHuman
+                  ? PixelTheme.gold
+                  : isCurrentOpp
+                      ? PixelTheme.red
+                      : isViewed
+                          ? PixelTheme.cyan
+                          : PixelTheme.border;
+              final baseCol = p.lastHpDelta < 0
+                  ? const Color(0xFF5A1616)
+                  : isViewed
+                      ? const Color(0xFF10344A)
+                      : const Color(0xE0162033);
 
               return Tooltip(
                 message: '${p.name}: ${p.hp} HP',
@@ -176,27 +192,15 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                   onTap: () => widget.onScout(p.id),
                   borderRadius: BorderRadius.circular(6),
                   child: Container(
+                    margin: const EdgeInsets.only(bottom: 1.5),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 2, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: p.lastHpDelta < 0
-                          ? const Color(0x66EF4444)
-                          : isViewed
-                              ? PixelTheme.cyan.withValues(alpha: 0.22)
-                              : const Color(0xCC131B2A),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: p.isHuman
-                            ? PixelTheme.gold
-                            : isCurrentOpp
-                                ? PixelTheme.red
-                                : isViewed
-                                    ? PixelTheme.cyan
-                                    : PixelTheme.border,
-                        width: (p.isHuman || isViewed || isCurrentOpp)
-                            ? 1.6
-                            : 0.8,
-                      ),
+                    decoration: PixelTheme.raised25D(
+                      base: baseCol,
+                      borderColor: borderCol,
+                      radius: 6,
+                      borderWidth: (p.isHuman || isViewed || isCurrentOpp) ? 1.6 : 0.9,
+                      depth: (p.isHuman || isViewed || isCurrentOpp) ? 2.2 : 1.5,
                     ),
                     child: Opacity(
                       opacity: p.alive ? 1.0 : 0.35,
@@ -242,103 +246,112 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return Material(
+    final baseCol = active
+        ? Color.lerp(color, const Color(0xFF0E1624), 0.62)!
+        : const Color(0xE8131E32);
+    return GestureDetector(
       key: key,
-      color: active ? color.withValues(alpha: 0.28) : const Color(0xDD111A2B),
-      borderRadius: BorderRadius.circular(10),
-      elevation: active ? 4 : 2,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          width: 68,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: active ? color : color.withValues(alpha: 0.55),
-              width: active ? 2.0 : 1.3,
-            ),
-            boxShadow: active
-                ? [
-                    BoxShadow(
-                      color: color.withValues(alpha: 0.35),
-                      blurRadius: 8,
-                    ),
-                  ]
-                : null,
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      icon,
-                      size: 20,
-                      color: active ? color : PixelTheme.textPrimary,
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: active ? color : PixelTheme.textPrimary,
-                        fontSize: 8.6,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.1,
-                      ),
-                    ),
-                  ],
+      onTap: onTap,
+      child: Container(
+        width: 68,
+        height: 48,
+        margin: const EdgeInsets.only(bottom: 3),
+        decoration: PixelTheme.raised25D(
+          base: baseCol,
+          borderColor: active ? color : color.withValues(alpha: 0.62),
+          radius: 10,
+          borderWidth: active ? 2.0 : 1.3,
+          depth: active ? 2.0 : 3.5,
+          glowColor: active ? color : null,
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+              top: 1.5,
+              left: 10,
+              right: 10,
+              child: IgnorePointer(
+                child: Container(
+                  height: 1.2,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(1),
+                    color: const Color(0x48FFFFFF),
+                  ),
                 ),
               ),
-              if (badge != null)
-                Positioned(
-                  top: 2,
-                  right: 3,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
-                    decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(7),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: 20,
+                    color: active ? color : PixelTheme.textPrimary,
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: active ? color : PixelTheme.textPrimary,
+                      fontSize: 8.6,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.1,
                     ),
-                    child: Text(
-                      badge,
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w900,
-                      ),
+                  ),
+                ],
+              ),
+            ),
+            if (badge != null)
+              Positioned(
+                top: 2,
+                right: 3,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
+                  decoration: PixelTheme.raised25D(
+                    base: color,
+                    borderColor: Color.lerp(color, Colors.white, 0.45)!,
+                    radius: 7,
+                    borderWidth: 0.8,
+                    depth: 1.5,
+                  ),
+                  child: Text(
+                    badge,
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
                 ),
-              if (subBadge != null)
-                Positioned(
-                  top: 2,
-                  left: 3,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      color: const Color(0xCC0A0E17),
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(color: PixelTheme.cyan, width: 0.7),
-                    ),
-                    child: Text(
-                      subBadge,
-                      style: const TextStyle(
-                        color: PixelTheme.cyan,
-                        fontSize: 7.2,
-                        fontWeight: FontWeight.w900,
-                      ),
+              ),
+            if (subBadge != null)
+              Positioned(
+                top: 2,
+                left: 3,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  decoration: PixelTheme.recessed25D(
+                    base: const Color(0xCC0A0E17),
+                    borderColor: PixelTheme.cyan,
+                    radius: 5,
+                    borderWidth: 0.7,
+                  ),
+                  child: Text(
+                    subBadge,
+                    style: const TextStyle(
+                      color: PixelTheme.cyan,
+                      fontSize: 7.2,
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
@@ -357,10 +370,21 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
       width: isDamage ? 224 : 176,
       padding: const EdgeInsets.all(6),
       decoration: const BoxDecoration(
-        color: Color(0xF0101726),
-        border: Border(
-          left: BorderSide(color: PixelTheme.gold, width: 1.5),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xF5162034), Color(0xF50B101C)],
         ),
+        border: Border(
+          left: BorderSide(color: PixelTheme.gold, width: 1.6),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xAA000000),
+            offset: Offset(-4, 0),
+            blurRadius: 10,
+          ),
+        ],
       ),
       child: widget.drawerMode == RightDrawerMode.items
           ? (recipeCompId != null
@@ -671,16 +695,18 @@ class _DamageDrawerState extends State<_DamageDrawer> {
         onTap: onTap,
         borderRadius: BorderRadius.circular(5),
         child: Container(
+          margin: const EdgeInsets.only(bottom: 1.5),
           padding: const EdgeInsets.symmetric(vertical: 3),
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: active ? color.withValues(alpha: 0.25) : PixelTheme.bg,
-            borderRadius: BorderRadius.circular(5),
-            border: Border.all(
-              color: active ? color : PixelTheme.border,
-              width: active ? 1.3 : 0.8,
-            ),
-          ),
+          decoration: active
+              ? PixelTheme.raised25D(
+                  base: Color.lerp(color, const Color(0xFF0A0E17), 0.65)!,
+                  borderColor: color,
+                  radius: 5,
+                  borderWidth: 1.3,
+                  depth: 1.8,
+                )
+              : PixelTheme.recessed25D(radius: 5, borderWidth: 0.8),
           child: Text(
             label,
             maxLines: 1,
@@ -1045,22 +1071,23 @@ class _ItemsDrawerState extends State<_ItemsDrawer> {
                         ItemsData.displayDescriptionFor(iid, widget.set);
 
                     final tile = Container(
+                      margin: const EdgeInsets.only(bottom: 2.0),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: (isHover && isCombineReady)
-                            ? PixelTheme.gold.withValues(alpha: 0.25)
+                      decoration: PixelTheme.raised25D(
+                        base: (isHover && isCombineReady)
+                            ? const Color(0xFF47370A)
                             : isSel
-                                ? PixelTheme.green.withValues(alpha: 0.28)
+                                ? const Color(0xFF0E3D22)
                                 : item.isConsumable
-                                    ? item.color.withValues(alpha: 0.14)
-                                    : PixelTheme.bg,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: borderColor,
-                          width: (isSel || isCombineReady || item.isConsumable)
-                              ? 1.9
-                              : 1.0,
-                        ),
+                                    ? Color.lerp(item.color, const Color(0xFF0B111E), 0.72)!
+                                    : const Color(0xFF131D30),
+                        borderColor: borderColor,
+                        radius: 6,
+                        borderWidth: (isSel || isCombineReady || item.isConsumable)
+                            ? 1.9
+                            : 1.0,
+                        depth: (isSel || isCombineReady) ? 2.4 : 1.8,
+                        glowColor: (isHover && isCombineReady) ? PixelTheme.gold : null,
                       ),
                       child: PixelItemIcon(item: item, size: 28),
                     );

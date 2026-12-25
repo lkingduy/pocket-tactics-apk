@@ -40,6 +40,118 @@ class PixelTheme {
       ],
     );
   }
+
+  /// Pseudo-2.5D raised beveled surface with top highlight, extruded bottom lip, and soft drop shadow.
+  static BoxDecoration raised25D({
+    required Color base,
+    Color? topColor,
+    Color? bottomColor,
+    Color? borderColor,
+    Color? lipColor,
+    double radius = 8,
+    double borderWidth = 1.5,
+    double depth = 3.5,
+    Color? glowColor,
+  }) {
+    final top = topColor ?? Color.lerp(base, Colors.white, 0.14)!;
+    final bottom = bottomColor ?? Color.lerp(base, Colors.black, 0.20)!;
+    final border = borderColor ?? Color.lerp(base, Colors.white, 0.28)!;
+    final lip = lipColor ?? Color.lerp(base, Colors.black, 0.56)!;
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [top, base, bottom],
+        stops: const [0.0, 0.48, 1.0],
+      ),
+      border: Border.all(color: border, width: borderWidth),
+      boxShadow: [
+        if (depth > 0)
+          BoxShadow(
+            color: lip,
+            offset: Offset(0, depth),
+            blurRadius: 0,
+          ),
+        BoxShadow(
+          color: const Color(0x88000000),
+          offset: Offset(0, depth + 3.0),
+          blurRadius: 7,
+        ),
+        if (glowColor != null)
+          BoxShadow(
+            color: glowColor.withValues(alpha: 0.38),
+            blurRadius: 9,
+          ),
+      ],
+    );
+  }
+
+  /// Pseudo-2.5D recessed slot/cavity carved into a panel console.
+  static BoxDecoration recessed25D({
+    Color base = const Color(0xFF090E18),
+    Color borderColor = PixelTheme.border,
+    double radius = 6,
+    double borderWidth = 1.1,
+  }) {
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(radius),
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Color.lerp(base, Colors.black, 0.35)!,
+          base,
+          Color.lerp(base, Colors.white, 0.05)!,
+        ],
+      ),
+      border: Border.all(color: borderColor, width: borderWidth),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x33FFFFFF),
+          offset: Offset(0, 0.8),
+          blurRadius: 0,
+        ),
+      ],
+    );
+  }
+}
+
+/// Optional thin specular top highlight overlay for crisp 2.5D beveled cards/dialogs.
+class Bevel25DSurface extends StatelessWidget {
+  final Widget child;
+  final double radius;
+  final Color highlightColor;
+
+  const Bevel25DSurface({
+    super.key,
+    required this.child,
+    this.radius = 8,
+    this.highlightColor = const Color(0x40FFFFFF),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        child,
+        Positioned(
+          top: 1.0,
+          left: radius * 0.6,
+          right: radius * 0.6,
+          child: IgnorePointer(
+            child: Container(
+              height: 1.5,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(1),
+                color: highlightColor,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 /// Commercial 16-bit Pixel Portrait Widget (sharp nearest-neighbor rendering).
@@ -136,7 +248,7 @@ class PixelTacticianIcon extends StatelessWidget {
   }
 }
 
-class PixelButton extends StatelessWidget {
+class PixelButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final Color color;
@@ -157,56 +269,116 @@ class PixelButton extends StatelessWidget {
   });
 
   @override
+  State<PixelButton> createState() => _PixelButtonState();
+}
+
+class _PixelButtonState extends State<PixelButton> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    final enabled = onPressed != null;
-    return Material(
-      color: enabled ? color : color.withValues(alpha: 0.45),
-      borderRadius: BorderRadius.circular(6),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(6),
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(
-              color: enabled
-                  ? Color.lerp(color, Colors.white, 0.34)!
-                  : PixelTheme.border,
-              width: 1.5,
-            ),
-            boxShadow: enabled
+    final enabled = widget.onPressed != null;
+    final baseColor = enabled ? widget.color : widget.color.withValues(alpha: 0.45);
+    final lipDepth = enabled ? (_pressed ? 1.2 : 3.5) : 1.5;
+    final pressOffset = enabled && _pressed ? 2.0 : 0.0;
+    final lipColor = enabled
+        ? Color.lerp(widget.color, Colors.black, 0.50)!
+        : const Color(0x88000000);
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
+      onTapUp: enabled
+          ? (_) {
+              setState(() => _pressed = false);
+              widget.onPressed?.call();
+            }
+          : null,
+      onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 60),
+        curve: Curves.easeOut,
+        margin: const EdgeInsets.only(bottom: 3.5),
+        transform: Matrix4.translationValues(0, pressOffset, 0),
+        padding: widget.padding,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: enabled
                 ? [
-                    BoxShadow(
-                      color: const Color(0x66000000),
-                      offset: const Offset(0, 2),
-                      blurRadius: 0,
-                    ),
+                    Color.lerp(baseColor, Colors.white, 0.18)!,
+                    baseColor,
+                    Color.lerp(baseColor, Colors.black, 0.22)!,
                   ]
-                : null,
+                : [baseColor, baseColor],
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: fontSize + 2, color: textColor),
-                const SizedBox(width: 4),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: enabled ? textColor : PixelTheme.textMuted,
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.w800,
+          border: Border.all(
+            color: enabled
+                ? Color.lerp(widget.color, Colors.white, 0.36)!
+                : PixelTheme.border,
+            width: 1.4,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: lipColor,
+              offset: Offset(0, lipDepth),
+              blurRadius: 0,
+            ),
+            if (enabled)
+              BoxShadow(
+                color: const Color(0x66000000),
+                offset: Offset(0, lipDepth + 2.5),
+                blurRadius: 5,
+              ),
+          ],
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            if (enabled)
+              Positioned(
+                top: 0,
+                left: 6,
+                right: 6,
+                child: IgnorePointer(
+                  child: Container(
+                    height: 1.2,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(1),
+                      color: const Color(0x55FFFFFF),
+                    ),
                   ),
                 ),
               ),
-            ],
-          ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (widget.icon != null) ...[
+                  Icon(
+                    widget.icon,
+                    size: widget.fontSize + 2,
+                    color: enabled ? widget.textColor : PixelTheme.textMuted,
+                  ),
+                  const SizedBox(width: 4),
+                ],
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: enabled ? widget.textColor : PixelTheme.textMuted,
+                      fontSize: widget.fontSize,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -233,14 +405,18 @@ void showItemRecipesDialog(
         builder: (ctx, setState) {
           final sel = ItemsData.byId(selectedId)!;
           return Dialog(
-            backgroundColor: PixelTheme.panel,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-              side: const BorderSide(color: PixelTheme.gold, width: 1.8),
-            ),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 700, maxHeight: 400),
-              child: Padding(
+              child: Container(
+                decoration: PixelTheme.raised25D(
+                  base: PixelTheme.panel,
+                  borderColor: PixelTheme.gold,
+                  borderWidth: 1.8,
+                  radius: 11,
+                  depth: 5,
+                ),
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,25 +456,22 @@ void showItemRecipesDialog(
                           children: [
                             for (final s in seasonOptions)
                               Padding(
-                                padding: const EdgeInsets.only(right: 6),
+                                padding: const EdgeInsets.only(right: 6, bottom: 2),
                                 child: InkWell(
                                   onTap: () => setState(() => activeSet = s),
                                   borderRadius: BorderRadius.circular(6),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 3),
-                                    decoration: BoxDecoration(
-                                      color: activeSet?.id == s.id
-                                          ? PixelTheme.cyan
-                                              .withValues(alpha: 0.25)
-                                          : PixelTheme.bg,
-                                      borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(
-                                        color: activeSet?.id == s.id
-                                            ? PixelTheme.cyan
-                                            : PixelTheme.border,
-                                      ),
-                                    ),
+                                    decoration: activeSet?.id == s.id
+                                        ? PixelTheme.raised25D(
+                                            base: const Color(0xFF153147),
+                                            borderColor: PixelTheme.cyan,
+                                            radius: 6,
+                                            borderWidth: 1.3,
+                                            depth: 2.0,
+                                          )
+                                        : PixelTheme.recessed25D(radius: 6),
                                     child: Text(
                                       'Mùa ${s.seasonNumber}',
                                       style: TextStyle(
@@ -328,17 +501,21 @@ void showItemRecipesDialog(
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: c.id == selectedId
-                                    ? PixelTheme.gold.withValues(alpha: 0.22)
-                                    : PixelTheme.panelLight,
-                                borderRadius: BorderRadius.circular(6),
-                                border: Border.all(
-                                  color: c.id == selectedId
-                                      ? PixelTheme.gold
-                                      : PixelTheme.border,
-                                ),
-                              ),
+                              decoration: c.id == selectedId
+                                  ? PixelTheme.raised25D(
+                                      base: const Color(0xFF3A3013),
+                                      borderColor: PixelTheme.gold,
+                                      radius: 6,
+                                      borderWidth: 1.4,
+                                      depth: 2.2,
+                                    )
+                                  : PixelTheme.raised25D(
+                                      base: PixelTheme.panelLight,
+                                      borderColor: PixelTheme.border,
+                                      radius: 6,
+                                      borderWidth: 1.0,
+                                      depth: 1.8,
+                                    ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -364,7 +541,7 @@ void showItemRecipesDialog(
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          mainAxisExtent: 48,
+                          mainAxisExtent: 50,
                           crossAxisSpacing: 8,
                           mainAxisSpacing: 6,
                         ),
@@ -387,16 +564,17 @@ void showItemRecipesDialog(
                               : result.description;
 
                           return Container(
+                            margin: const EdgeInsets.only(bottom: 2.5),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: PixelTheme.panelLight,
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(
-                                color: emblemTrait != null
-                                    ? emblemTrait.color.withValues(alpha: 0.7)
-                                    : PixelTheme.border,
-                              ),
+                            decoration: PixelTheme.raised25D(
+                              base: PixelTheme.panelLight,
+                              borderColor: emblemTrait != null
+                                  ? emblemTrait.color.withValues(alpha: 0.78)
+                                  : PixelTheme.border,
+                              radius: 6,
+                              borderWidth: 1.1,
+                              depth: 2.2,
                             ),
                             child: Row(
                               children: [
@@ -484,14 +662,18 @@ void showControlsDialog(BuildContext context) {
   showDialog<void>(
     context: context,
     builder: (ctx) => Dialog(
-      backgroundColor: PixelTheme.panel,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: const BorderSide(color: PixelTheme.cyan, width: 1.8),
-      ),
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560, maxHeight: 340),
-        child: Padding(
+        child: Container(
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.panel,
+            borderColor: PixelTheme.cyan,
+            borderWidth: 1.8,
+            radius: 11,
+            depth: 5,
+          ),
           padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -527,10 +709,12 @@ void showControlsDialog(BuildContext context) {
                       Container(
                         width: 170,
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: PixelTheme.panelLight,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: PixelTheme.border),
+                        decoration: PixelTheme.raised25D(
+                          base: PixelTheme.panelLight,
+                          borderColor: PixelTheme.border,
+                          radius: 5,
+                          borderWidth: 1.1,
+                          depth: 2.0,
                         ),
                         child: Text(
                           rows[i].$1,

@@ -53,17 +53,33 @@ class TopHud extends StatelessWidget {
       height: 36,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: const BoxDecoration(
-        color: Color(0xD90A0E17),
-        border: Border(bottom: BorderSide(color: PixelTheme.border, width: 1)),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xF0151E30), Color(0xF00B111E), Color(0xF2060911)],
+        ),
+        border: Border(
+          top: BorderSide(color: Color(0x28FFFFFF), width: 1),
+          bottom: BorderSide(color: Color(0xFF475569), width: 1.3),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x99000000),
+            offset: Offset(0, 3),
+            blurRadius: 6,
+          ),
+        ],
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: set.primaryColor.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: set.primaryColor, width: 1.1),
+            decoration: PixelTheme.raised25D(
+              base: Color.lerp(set.primaryColor, const Color(0xFF0A0E17), 0.72)!,
+              borderColor: set.primaryColor,
+              radius: 5,
+              borderWidth: 1.1,
+              depth: 1.8,
             ),
             child: Text(
               set.mechanic.shortBadge,
@@ -81,6 +97,7 @@ class TopHud extends StatelessWidget {
               color: PixelTheme.gold,
               fontSize: 13.5,
               fontWeight: FontWeight.w900,
+              shadows: [Shadow(color: Colors.black, offset: Offset(0, 1.5), blurRadius: 2)],
             ),
           ),
           const SizedBox(width: 6),
@@ -120,10 +137,12 @@ class TopHud extends StatelessWidget {
             const SizedBox(width: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(
-                color: const Color(0x44EC4899),
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(color: const Color(0xFFF472B6)),
+              decoration: PixelTheme.raised25D(
+                base: const Color(0xFF4A1935),
+                borderColor: const Color(0xFFF472B6),
+                radius: 5,
+                borderWidth: 1.0,
+                depth: 1.6,
               ),
               child: Text(
                 '♥$heartsteelHearts ($heartsteelRounds/4)',
@@ -139,17 +158,16 @@ class TopHud extends StatelessWidget {
             const SizedBox(width: 5),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: match.difficulty.name == 'legendary'
-                    ? const Color(0x3338BDF8)
-                    : const Color(0x33A855F7),
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(
-                  color: match.difficulty.name == 'legendary'
-                      ? const Color(0xFF38BDF8)
-                      : const Color(0xFFA855F7),
-                  width: 1.1,
-                ),
+              decoration: PixelTheme.raised25D(
+                base: match.difficulty.name == 'legendary'
+                    ? const Color(0xFF0E344C)
+                    : const Color(0xFF31194A),
+                borderColor: match.difficulty.name == 'legendary'
+                    ? const Color(0xFF38BDF8)
+                    : const Color(0xFFA855F7),
+                radius: 5,
+                borderWidth: 1.1,
+                depth: 1.6,
               ),
               child: Text(
                 match.difficulty.shortLabel,
@@ -167,10 +185,12 @@ class TopHud extends StatelessWidget {
             const SizedBox(width: 5),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: const Color(0x33F97316),
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(color: const Color(0xFFF97316)),
+              decoration: PixelTheme.raised25D(
+                base: const Color(0xFF472108),
+                borderColor: const Color(0xFFF97316),
+                radius: 5,
+                borderWidth: 1.0,
+                depth: 1.6,
               ),
               child: Text(
                 'Ô ${match.elementalHexType!.toUpperCase()}',
@@ -186,10 +206,12 @@ class TopHud extends StatelessWidget {
             const SizedBox(width: 5),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: const Color(0x3338BDF8),
-                borderRadius: BorderRadius.circular(5),
-                border: Border.all(color: const Color(0xFF38BDF8)),
+              decoration: PixelTheme.raised25D(
+                base: const Color(0xFF0E344C),
+                borderColor: const Color(0xFF38BDF8),
+                radius: 5,
+                borderWidth: 1.0,
+                depth: 1.6,
               ),
               child: const Text(
                 '🌌',
@@ -204,10 +226,12 @@ class TopHud extends StatelessWidget {
               borderRadius: BorderRadius.circular(5),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
-                  color: PixelTheme.cyan.withValues(alpha: 0.24),
-                  borderRadius: BorderRadius.circular(5),
-                  border: Border.all(color: PixelTheme.cyan),
+                decoration: PixelTheme.raised25D(
+                  base: const Color(0xFF0E3A54),
+                  borderColor: PixelTheme.cyan,
+                  radius: 5,
+                  borderWidth: 1.2,
+                  depth: 1.8,
                 ),
                 child: Text(
                   'Soi: $viewedPlayerName ✕',
@@ -232,13 +256,10 @@ class TopHud extends StatelessWidget {
           ],
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-            decoration: BoxDecoration(
-              color: PixelTheme.bg,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(
-                color: usedSlots < maxSlots ? PixelTheme.gold : PixelTheme.green,
-                width: 1.2,
-              ),
+            decoration: PixelTheme.recessed25D(
+              borderColor: usedSlots < maxSlots ? PixelTheme.gold : PixelTheme.green,
+              borderWidth: 1.2,
+              radius: 6,
             ),
             child: Text(
               '$usedSlots/$maxSlots',
@@ -254,7 +275,7 @@ class TopHud extends StatelessWidget {
             label: '${match.combatSpeed.toInt()}×',
             color: match.combatSpeed > 1 ? PixelTheme.gold : PixelTheme.textPrimary,
             bg: match.combatSpeed > 1
-                ? PixelTheme.gold.withValues(alpha: 0.2)
+                ? const Color(0xFF47370A)
                 : PixelTheme.panelLight,
             onTap: onToggleSpeed,
           ),
@@ -277,37 +298,36 @@ class TopHud extends StatelessWidget {
     Color? bg,
     required VoidCallback onTap,
   }) {
-    return Material(
-      color: bg ?? PixelTheme.panelLight,
-      borderRadius: BorderRadius.circular(6),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
-        child: Container(
-          height: 28,
-          constraints: const BoxConstraints(minWidth: 32),
-          padding: const EdgeInsets.symmetric(horizontal: 7),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: color.withValues(alpha: 0.55), width: 1.1),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) Icon(icon, size: 15, color: color),
-              if (icon != null && label != null) const SizedBox(width: 2),
-              if (label != null)
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: color,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w900,
-                  ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 26,
+        margin: const EdgeInsets.only(bottom: 2),
+        constraints: const BoxConstraints(minWidth: 32),
+        padding: const EdgeInsets.symmetric(horizontal: 7),
+        alignment: Alignment.center,
+        decoration: PixelTheme.raised25D(
+          base: bg ?? PixelTheme.panelLight,
+          borderColor: color.withValues(alpha: 0.65),
+          radius: 6,
+          borderWidth: 1.1,
+          depth: 2.0,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) Icon(icon, size: 14, color: color),
+            if (icon != null && label != null) const SizedBox(width: 2),
+            if (label != null)
+              Text(
+                label,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w900,
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
@@ -323,7 +343,7 @@ class TopHud extends StatelessWidget {
     Color bg = PixelTheme.bg;
     if (res == 'W') bg = const Color(0xFF15803D);
     if (res == 'L') bg = const Color(0xFFB91C1C);
-    if (isCurrent) bg = PixelTheme.gold.withValues(alpha: 0.28);
+    if (isCurrent) bg = const Color(0xFF52400B);
 
     final glyph = isCarousel
         ? '◎'
@@ -334,16 +354,17 @@ class TopHud extends StatelessWidget {
     return Container(
       width: 17,
       height: 17,
-      margin: const EdgeInsets.symmetric(horizontal: 1),
+      margin: const EdgeInsets.fromLTRB(1, 0, 1, 1.5),
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(
-          color: isCurrent ? PixelTheme.gold : PixelTheme.border,
-          width: isCurrent ? 1.6 : 0.8,
-        ),
-      ),
+      decoration: (isCurrent || res != null)
+          ? PixelTheme.raised25D(
+              base: bg,
+              borderColor: isCurrent ? PixelTheme.gold : Color.lerp(bg, Colors.white, 0.3)!,
+              radius: 4,
+              borderWidth: isCurrent ? 1.4 : 0.9,
+              depth: 1.5,
+            )
+          : PixelTheme.recessed25D(radius: 4, borderWidth: 0.8),
       child: Text(
         glyph,
         style: TextStyle(

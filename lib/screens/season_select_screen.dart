@@ -6,6 +6,7 @@ import '../models/player_state.dart';
 import '../models/set_definition.dart';
 import '../services/pixel_asset_cache.dart';
 import '../services/set_repository.dart';
+import '../widgets/game/champion_card.dart';
 import '../widgets/game/trait_detail_dialog.dart';
 import '../widgets/game/trait_icon.dart';
 import '../widgets/pixel_widgets.dart';
@@ -20,6 +21,20 @@ class SeasonSelectScreen extends StatefulWidget {
     required this.initialSets,
     required this.onSetsChanged,
   });
+
+  /// Returns a new list sorted strictly ascending by [ChampionDefinition.cost]
+  /// (smallest tier/star first -> largest), tie-breaking alphabetically by name.
+  static List<ChampionDefinition> sortedChampionsAscending(
+    List<ChampionDefinition> champions,
+  ) {
+    final copy = List<ChampionDefinition>.from(champions);
+    copy.sort((a, b) {
+      final byCost = a.cost.compareTo(b.cost);
+      if (byCost != 0) return byCost;
+      return a.name.compareTo(b.name);
+    });
+    return copy;
+  }
 
   @override
   State<SeasonSelectScreen> createState() => _SeasonSelectScreenState();
@@ -101,14 +116,18 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => Dialog(
-          backgroundColor: PixelTheme.panel,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(color: PixelTheme.cyan, width: 1.8),
-          ),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 580, maxHeight: 340),
-            child: Padding(
+            child: Container(
+              decoration: PixelTheme.raised25D(
+                base: PixelTheme.panel,
+                borderColor: PixelTheme.cyan,
+                borderWidth: 1.8,
+                radius: 11,
+                depth: 5.0,
+              ),
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,16 +299,16 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                       borderRadius: BorderRadius.circular(5),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                        margin: const EdgeInsets.only(right: 4),
-                        decoration: BoxDecoration(
-                          color: _eraFilter == era.$1
-                              ? PixelTheme.cyan.withValues(alpha: 0.24)
-                              : PixelTheme.panel,
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            color: _eraFilter == era.$1 ? PixelTheme.cyan : PixelTheme.border,
-                          ),
-                        ),
+                        margin: const EdgeInsets.only(right: 4, bottom: 2),
+                        decoration: _eraFilter == era.$1
+                            ? PixelTheme.raised25D(
+                                base: const Color(0xFF14354B),
+                                borderColor: PixelTheme.cyan,
+                                radius: 5,
+                                borderWidth: 1.3,
+                                depth: 2.0,
+                              )
+                            : PixelTheme.recessed25D(radius: 5, borderWidth: 0.9),
                         child: Text(
                           era.$2,
                           style: TextStyle(
@@ -326,17 +345,24 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                             onTap: () => setState(() => _selectedIndex = idx),
                             borderRadius: BorderRadius.circular(8),
                             child: Container(
+                              margin: const EdgeInsets.only(bottom: 2),
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-                              decoration: BoxDecoration(
-                                color: isSel
-                                    ? s.primaryColor.withValues(alpha: 0.22)
-                                    : PixelTheme.panel,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: isSel ? s.primaryColor : PixelTheme.border,
-                                  width: isSel ? 2 : 1,
-                                ),
-                              ),
+                              decoration: isSel
+                                  ? PixelTheme.raised25D(
+                                      base: Color.lerp(s.primaryColor, const Color(0xFF101827), 0.72)!,
+                                      borderColor: s.primaryColor,
+                                      borderWidth: 2.0,
+                                      radius: 8,
+                                      depth: 2.8,
+                                      glowColor: s.primaryColor,
+                                    )
+                                  : PixelTheme.raised25D(
+                                      base: PixelTheme.panel,
+                                      borderColor: PixelTheme.border,
+                                      borderWidth: 1.0,
+                                      radius: 8,
+                                      depth: 1.8,
+                                    ),
                               child: Row(
                                 children: [
                                   ClipRRect(
@@ -392,274 +418,314 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                     // Right details card with arena banner & difficulty picker
                     if (selected != null)
                       Expanded(
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: PixelTheme.panel,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: selected.primaryColor, width: 1.8),
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              Opacity(
-                                opacity: 0.25,
-                                child: Image.asset(
-                                  'assets/arenas/${selected.id}.png',
-                                  fit: BoxFit.cover,
-                                  filterQuality: FilterQuality.none,
-                                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        child: Builder(builder: (_) {
+                          final sortedChamps =
+                              SeasonSelectScreen.sortedChampionsAscending(
+                            selected.champions,
+                          );
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 4),
+                            decoration: PixelTheme.raised25D(
+                              base: PixelTheme.panel,
+                              borderColor: selected.primaryColor,
+                              borderWidth: 1.8,
+                              radius: 10,
+                              depth: 4.0,
+                              glowColor: selected.primaryColor,
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Opacity(
+                                  opacity: 0.25,
+                                  child: Image.asset(
+                                    'assets/arenas/${selected.id}.png',
+                                    fit: BoxFit.cover,
+                                    filterQuality: FilterQuality.none,
+                                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                                  ),
                                 ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                Padding(
+                                  padding: const EdgeInsets.all(12),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  selected.name,
+                                                  style: TextStyle(
+                                                    color: selected.primaryColor,
+                                                    fontSize: 17,
+                                                    fontWeight: FontWeight.w900,
+                                                    shadows: const [
+                                                      Shadow(color: Colors.black, offset: Offset(0, 1.5), blurRadius: 2),
+                                                    ],
+                                                  ),
+                                                ),
+                                                Text(
+                                                  _seasonFeatureTag(selected.mechanic),
+                                                  style: const TextStyle(
+                                                    color: PixelTheme.textPrimary,
+                                                    fontSize: 10.5,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          if (selected.isCustom)
+                                            IconButton(
+                                              onPressed: () async {
+                                                await SetRepository.deleteCustomSet(selected.id);
+                                                await _reloadSets();
+                                              },
+                                              icon: const Icon(Icons.delete_outline, color: PixelTheme.red, size: 20),
+                                            ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 6),
+                                      ConstrainedBox(
+                                        constraints: const BoxConstraints(maxHeight: 96),
+                                        child: SingleChildScrollView(
+                                          child: Wrap(
+                                            spacing: 5,
+                                            runSpacing: 4,
                                             children: [
-                                              Text(
-                                                selected.name,
-                                                style: TextStyle(
-                                                  color: selected.primaryColor,
-                                                  fontSize: 17,
-                                                  fontWeight: FontWeight.w900,
+                                              for (final t in selected.traits)
+                                                InkWell(
+                                                  onTap: () => showTraitDetailDialog(
+                                                    context: context,
+                                                    set: selected,
+                                                    trait: t,
+                                                  ),
+                                                  borderRadius: BorderRadius.circular(5),
+                                                  child: Container(
+                                                    margin: const EdgeInsets.only(bottom: 1.5),
+                                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                                                    decoration: PixelTheme.raised25D(
+                                                      base: Color.lerp(t.color, const Color(0xFF0A0E17), 0.78)!,
+                                                      borderColor: t.color.withValues(alpha: 0.78),
+                                                      radius: 5,
+                                                      borderWidth: 1.0,
+                                                      depth: 1.8,
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisSize: MainAxisSize.min,
+                                                      children: [
+                                                        TraitIcon(trait: t, size: 13),
+                                                        const SizedBox(width: 4),
+                                                        Text(
+                                                          t.name,
+                                                          style: TextStyle(
+                                                            color: t.color,
+                                                            fontSize: 10,
+                                                            fontWeight: FontWeight.bold,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
                                                 ),
-                                              ),
-                                              Text(
-                                                _seasonFeatureTag(selected.mechanic),
-                                                style: const TextStyle(
-                                                  color: PixelTheme.textPrimary,
-                                                  fontSize: 10.5,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
                                             ],
                                           ),
                                         ),
-                                        if (selected.isCustom)
-                                          IconButton(
-                                            onPressed: () async {
-                                              await SetRepository.deleteCustomSet(selected.id);
-                                              await _reloadSets();
-                                            },
-                                            icon: const Icon(Icons.delete_outline, color: PixelTheme.red, size: 20),
-                                          ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Wrap(
-                                      spacing: 5,
-                                      runSpacing: 4,
-                                      children: [
-                                        for (final t in selected.traits)
-                                          InkWell(
-                                            onTap: () => showTraitDetailDialog(
-                                              context: context,
-                                              set: selected,
-                                              trait: t,
-                                            ),
-                                            borderRadius: BorderRadius.circular(5),
-                                            child: Container(
-                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                                              decoration: BoxDecoration(
-                                                color: t.color.withValues(alpha: 0.18),
-                                                borderRadius: BorderRadius.circular(5),
-                                                border: Border.all(color: t.color.withValues(alpha: 0.7)),
-                                              ),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  TraitIcon(trait: t, size: 13),
-                                                  const SizedBox(width: 4),
-                                                  Text(
-                                                    t.name,
-                                                    style: TextStyle(
-                                                      color: t.color,
-                                                      fontSize: 10,
-                                                      fontWeight: FontWeight.bold,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-                                    // Portrait showcase strip
-                                    Expanded(
-                                      child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: selected.champions.length,
-                                        itemBuilder: (_, ci) {
-                                          final c = selected.champions[ci];
-                                          return Container(
-                                            width: 58,
-                                            margin: const EdgeInsets.only(right: 6),
-                                            padding: const EdgeInsets.all(3),
-                                            decoration: BoxDecoration(
-                                              color: const Color(0xCC0A0E17),
-                                              borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(
-                                                color: PixelTheme.costColor(c.cost),
-                                                width: 1.4,
-                                              ),
-                                            ),
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                PixelUnitIcon(champion: c, size: 42),
-                                                const SizedBox(height: 2),
-                                                Text(
-                                                  c.name,
-                                                  maxLines: 1,
-                                                  overflow: TextOverflow.ellipsis,
-                                                  style: const TextStyle(
-                                                    color: PixelTheme.textPrimary,
-                                                    fontSize: 8.2,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  c.isDragon ? '${c.cost}g • 2ô' : '${c.cost}g',
-                                                  style: TextStyle(
-                                                    color: PixelTheme.costColor(c.cost),
-                                                    fontSize: 7.8,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        },
                                       ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    // Tactician Selector Strip (6 pixel Little Legends!)
-                                    Row(
-                                      children: [
-                                        const Text(
-                                          'LINH THÚ:',
-                                          style: TextStyle(
-                                            color: PixelTheme.textMuted,
-                                            fontSize: 9.5,
-                                            fontWeight: FontWeight.w900,
-                                          ),
+                                      const SizedBox(height: 8),
+                                      // Portrait showcase strip (sorted strictly ascending by cost/tier!)
+                                      Expanded(
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount: sortedChamps.length,
+                                          itemBuilder: (_, ci) {
+                                            final c = sortedChamps[ci];
+                                            final costCol = PixelTheme.costColor(c.shopTier);
+                                            return InkWell(
+                                              onTap: () => showChampionDetailDialog(
+                                                context: context,
+                                                set: selected,
+                                                champion: c,
+                                                readOnly: true,
+                                                onTraitTap: (t) => showTraitDetailDialog(
+                                                  context: context,
+                                                  set: selected,
+                                                  trait: t,
+                                                ),
+                                              ),
+                                              borderRadius: BorderRadius.circular(7),
+                                              child: Container(
+                                                width: 60,
+                                                margin: const EdgeInsets.fromLTRB(0, 0, 6, 3.5),
+                                                padding: const EdgeInsets.all(3),
+                                                decoration: PixelTheme.raised25D(
+                                                  base: const Color(0xE00C1220),
+                                                  borderColor: costCol,
+                                                  borderWidth: 1.5,
+                                                  radius: 7,
+                                                  depth: 2.6,
+                                                ),
+                                                child: Column(
+                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                  children: [
+                                                    Flexible(
+                                                      child: FittedBox(
+                                                        fit: BoxFit.contain,
+                                                        child: PixelUnitIcon(champion: c, size: 42),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 2),
+                                                    Text(
+                                                      c.name,
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                        color: PixelTheme.textPrimary,
+                                                        fontSize: 8.2,
+                                                        fontWeight: FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      c.isDragon ? '${c.cost}g • 2ô' : '${c.cost}g',
+                                                      style: TextStyle(
+                                                        color: costCol,
+                                                        fontSize: 7.8,
+                                                        fontWeight: FontWeight.w900,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          },
                                         ),
-                                        const SizedBox(width: 6),
-                                        Expanded(
-                                          child: SingleChildScrollView(
-                                            scrollDirection: Axis.horizontal,
-                                            child: Row(
-                                              children: [
-                                                for (final t in TacticiansData.all)
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(right: 5),
-                                                    child: InkWell(
-                                                      onTap: () => _setTactician(t.id),
-                                                      borderRadius: BorderRadius.circular(6),
-                                                      child: Container(
-                                                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
-                                                        decoration: BoxDecoration(
-                                                          color: _tacticianId == t.id
-                                                              ? t.primaryColor.withValues(alpha: 0.25)
-                                                              : PixelTheme.bg,
-                                                          borderRadius: BorderRadius.circular(6),
-                                                          border: Border.all(
-                                                            color: _tacticianId == t.id ? t.accentColor : PixelTheme.border,
-                                                            width: _tacticianId == t.id ? 2.0 : 1.0,
-                                                          ),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisSize: MainAxisSize.min,
-                                                          children: [
-                                                            PixelTacticianIcon(tacticianId: t.id, size: 22),
-                                                            const SizedBox(width: 4),
-                                                            Text(
-                                                              t.name.split(' ').first,
-                                                              style: TextStyle(
-                                                                color: _tacticianId == t.id ? t.accentColor : PixelTheme.textPrimary,
-                                                                fontSize: 8.8,
-                                                                fontWeight: FontWeight.w800,
+                                      ),
+                                      const SizedBox(height: 8),
+                                      // Tactician Selector Strip (6 pixel Little Legends!)
+                                      Row(
+                                        children: [
+                                          const Text(
+                                            'LINH THÚ:',
+                                            style: TextStyle(
+                                              color: PixelTheme.textMuted,
+                                              fontSize: 9.5,
+                                              fontWeight: FontWeight.w900,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Expanded(
+                                            child: SingleChildScrollView(
+                                              scrollDirection: Axis.horizontal,
+                                              child: Row(
+                                                children: [
+                                                  for (final t in TacticiansData.all)
+                                                    Padding(
+                                                      padding: const EdgeInsets.only(right: 5, bottom: 2),
+                                                      child: InkWell(
+                                                        onTap: () => _setTactician(t.id),
+                                                        borderRadius: BorderRadius.circular(6),
+                                                        child: Container(
+                                                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                                                          decoration: _tacticianId == t.id
+                                                              ? PixelTheme.raised25D(
+                                                                  base: Color.lerp(t.primaryColor, const Color(0xFF0A0E17), 0.65)!,
+                                                                  borderColor: t.accentColor,
+                                                                  radius: 6,
+                                                                  borderWidth: 1.8,
+                                                                  depth: 2.2,
+                                                                  glowColor: t.accentColor,
+                                                                )
+                                                              : PixelTheme.recessed25D(radius: 6, borderWidth: 0.9),
+                                                          child: Row(
+                                                            mainAxisSize: MainAxisSize.min,
+                                                            children: [
+                                                              PixelTacticianIcon(tacticianId: t.id, size: 22),
+                                                              const SizedBox(width: 4),
+                                                              Text(
+                                                                t.name.split(' ').first,
+                                                                style: TextStyle(
+                                                                  color: _tacticianId == t.id ? t.accentColor : PixelTheme.textPrimary,
+                                                                  fontSize: 8.8,
+                                                                  fontWeight: FontWeight.w800,
+                                                                ),
                                                               ),
-                                                            ),
-                                                          ],
+                                                            ],
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 6),
-                                    // Difficulty Selector + Start Button Row
-                                    Row(
-                                      children: [
-                                        const Text(
-                                          'ĐỘ KHÓ BOT:',
-                                          style: TextStyle(
-                                            color: PixelTheme.textMuted,
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Expanded(
-                                          child: SingleChildScrollView(
-                                            scrollDirection: Axis.horizontal,
-                                            child: Row(
-                                              children: [
-                                                for (final d in BotDifficulty.values) ...[
-                                                  _DifficultyChip(
-                                                    difficulty: d,
-                                                    selected: _difficulty == d,
-                                                    onTap: () => _setDifficulty(d),
-                                                  ),
-                                                  const SizedBox(width: 4),
                                                 ],
-                                              ],
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        const SizedBox(width: 6),
-                                        PixelButton(
-                                          label: _starting ? 'ĐANG NẠP...' : 'BẮT ĐẦU',
-                                          icon: Icons.play_arrow_rounded,
-                                          color: selected.primaryColor,
-                                          textColor: Colors.black,
-                                          fontSize: 13,
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 18,
-                                            vertical: 10,
-                                          ),
-                                          onPressed: _starting ? null : () => _startMatch(selected),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      '${selected.champions.length} tướng • ${selected.traits.length} tộc/hệ • ${_difficulty.description}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        color: PixelTheme.textMuted,
-                                        fontSize: 9.2,
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(height: 6),
+                                      // Difficulty Selector + Start Button Row
+                                      Row(
+                                        children: [
+                                          const Text(
+                                            'ĐỘ KHÓ BOT:',
+                                            style: TextStyle(
+                                              color: PixelTheme.textMuted,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w900,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Expanded(
+                                            child: SingleChildScrollView(
+                                              scrollDirection: Axis.horizontal,
+                                              child: Row(
+                                                children: [
+                                                  for (final d in BotDifficulty.values) ...[
+                                                    _DifficultyChip(
+                                                      difficulty: d,
+                                                      selected: _difficulty == d,
+                                                      onTap: () => _setDifficulty(d),
+                                                    ),
+                                                    const SizedBox(width: 4),
+                                                  ],
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          PixelButton(
+                                            label: _starting ? 'ĐANG NẠP...' : 'BẮT ĐẦU',
+                                            icon: Icons.play_arrow_rounded,
+                                            color: selected.primaryColor,
+                                            textColor: Colors.black,
+                                            fontSize: 13,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 18,
+                                              vertical: 10,
+                                            ),
+                                            onPressed: _starting ? null : () => _startMatch(selected),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        '${selected.champions.length} tướng • ${selected.traits.length} tộc/hệ • ${_difficulty.description}',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: PixelTheme.textMuted,
+                                          fontSize: 9.2,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
+                              ],
+                            ),
+                          );
+                        }),
                       ),
                   ],
                 ),
@@ -693,23 +759,25 @@ class _DifficultyChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final borderCol = selected
+        ? (difficulty == BotDifficulty.legendary ? PixelTheme.gold : _color)
+        : PixelTheme.border;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(5),
       child: Container(
+        margin: const EdgeInsets.only(bottom: 2),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? _color.withValues(alpha: 0.25) : PixelTheme.bg,
-          borderRadius: BorderRadius.circular(5),
-          border: Border.all(
-            color: selected
-                ? (difficulty == BotDifficulty.legendary
-                    ? PixelTheme.gold
-                    : _color)
-                : PixelTheme.border,
-            width: selected ? 2.0 : 1.0,
-          ),
-        ),
+        decoration: selected
+            ? PixelTheme.raised25D(
+                base: Color.lerp(_color, const Color(0xFF0A0E17), 0.68)!,
+                borderColor: borderCol,
+                radius: 5,
+                borderWidth: 2.0,
+                depth: 2.2,
+                glowColor: _color,
+              )
+            : PixelTheme.recessed25D(radius: 5, borderWidth: 0.9),
         child: Text(
           difficulty.displayName,
           style: TextStyle(

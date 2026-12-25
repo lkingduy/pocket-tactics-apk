@@ -23,10 +23,13 @@ class SeasonalOverlays {
           constraints: const BoxConstraints(maxWidth: 680, maxHeight: 330),
           child: Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: PixelTheme.panel,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: accent, width: 2.0),
+            decoration: PixelTheme.raised25D(
+              base: PixelTheme.panel,
+              borderColor: accent,
+              borderWidth: 2.0,
+              radius: 12,
+              depth: 5.5,
+              glowColor: accent,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -83,11 +86,14 @@ class SeasonalOverlays {
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
                   width: 148,
+                  margin: const EdgeInsets.only(bottom: 3),
                   padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: PixelTheme.bg,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Color(l.colorValue), width: 1.6),
+                  decoration: PixelTheme.raised25D(
+                    base: PixelTheme.bg,
+                    borderColor: Color(l.colorValue),
+                    borderWidth: 1.6,
+                    radius: 8,
+                    depth: 3.0,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,17 +139,20 @@ class SeasonalOverlays {
                 final it = ItemsData.byId(id);
                 if (it == null) return const SizedBox.shrink();
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  padding: const EdgeInsets.fromLTRB(5, 0, 5, 4),
                   child: InkWell(
                     onTap: () => gc.pickArmoryItem(id),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       width: 148,
                       padding: const EdgeInsets.all(9),
-                      decoration: BoxDecoration(
-                        color: PixelTheme.bg,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: it.category.color, width: 1.8),
+                      decoration: PixelTheme.raised25D(
+                        base: PixelTheme.bg,
+                        borderColor: it.category.color,
+                        borderWidth: 1.8,
+                        radius: 8,
+                        depth: 3.5,
+                        glowColor: it.category.color,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -277,11 +286,14 @@ class SeasonalOverlays {
                         onTap: () => gc.pickAnomaly(id),
                         borderRadius: BorderRadius.circular(8),
                         child: Container(
+                          margin: const EdgeInsets.only(bottom: 3),
                           padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: PixelTheme.bg,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: Color(a.colorValue), width: 1.7),
+                          decoration: PixelTheme.raised25D(
+                            base: PixelTheme.bg,
+                            borderColor: Color(a.colorValue),
+                            borderWidth: 1.7,
+                            radius: 8,
+                            depth: 3.0,
                           ),
                           child: Column(
                             children: [
@@ -339,16 +351,18 @@ class SeasonalOverlays {
               if (p == null) return const SizedBox.shrink();
               return Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.fromLTRB(4, 0, 4, 3),
                   child: InkWell(
                     onTap: () => gc.pickPowerUp(id),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
                       padding: const EdgeInsets.all(9),
-                      decoration: BoxDecoration(
-                        color: PixelTheme.bg,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Color(p.colorValue), width: 1.8),
+                      decoration: PixelTheme.raised25D(
+                        base: PixelTheme.bg,
+                        borderColor: Color(p.colorValue),
+                        borderWidth: 1.8,
+                        radius: 8,
+                        depth: 3.2,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -391,16 +405,18 @@ class SeasonalOverlays {
           for (int i = 0; i < gc.match.pendingHackOptions.length; i++)
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 3),
                 child: InkWell(
                   onTap: () => gc.pickHackChoice(i),
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: PixelTheme.bg,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: const Color(0xFF06B6D4), width: 1.7),
+                    decoration: PixelTheme.raised25D(
+                      base: PixelTheme.bg,
+                      borderColor: const Color(0xFF06B6D4),
+                      borderWidth: 1.7,
+                      radius: 8,
+                      depth: 3.2,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -442,19 +458,19 @@ class SeasonalOverlays {
           for (final off in gc.match.pendingGodOfferings)
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+                padding: const EdgeInsets.fromLTRB(6, 0, 6, 4),
                 child: InkWell(
                   onTap: () => gc.pickGodOffering(off['godId'] as String),
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
                     padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
-                      color: PixelTheme.bg,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Color(off['colorValue'] as int),
-                        width: 2.0,
-                      ),
+                    decoration: PixelTheme.raised25D(
+                      base: PixelTheme.bg,
+                      borderColor: Color(off['colorValue'] as int),
+                      borderWidth: 2.0,
+                      radius: 10,
+                      depth: 3.8,
+                      glowColor: Color(off['colorValue'] as int),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
