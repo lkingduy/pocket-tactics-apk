@@ -1,11 +1,26 @@
-# Pocket Tactics v5.2.0 (Sửa Lỗi Nút Bấm, Sân 2.5D Toàn Bàn Cờ, Rà Soát Chuẩn 19 Mùa Tộc/Hệ/Tướng/Đồ/Lõi)
+# Pocket Tactics v5.3.0 (Giao Diện Chuẩn TFT Mobile & Tối Ưu 60 FPS)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.2.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.2.0.apk) (phiên bản `v5.2.0`, `62.3 MiB` / `65.4 MB`).
+## Tải file APK mới nhất (v5.3.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.3.0.apk) (phiên bản `v5.3.0`, `62.5 MiB` / `65.5 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.3.0 (Giao Diện Chuẩn TFT Mobile & Tối Ưu Render 60 FPS)
+- **Giao diện trong trận thiết kế lại giống hệt TFT Mobile gốc**:
+  - **Bảng Shop nổi phía trên có thể thu gọn (`TftShopOverlay`)**: 5 thẻ tướng (`ChampionShopCard`) dùng bảng màu viền & bệ tên kim loại chuẩn TFT (Xám/Lục/Lam/Tím/Vàng), viền sáng vàng rực & sao vàng góc trên-trái khi đủ ghép (`★★`/`★★★`), danh sách tộc/hệ rõ nét, nút khóa shop (`btn_shop_lock`) và **viên tỉ lệ roll bán trong suốt** với 5 biểu tượng hình học màu theo bậc tiền ngay bên dưới.
+  - **Thanh HUD trên siêu gọn (`TopHud`)**: tông màu Obsidian + Vàng cổ (`#C8AA6E`), tích hợp cụm **Zoom (`-`/`1×`/`+`)**, nhãn vòng đấu + dấu chấm lịch sử + **thanh tiến độ/thời gian màu xanh dương TFT**, nút **Vàng + Thu gọn/Mở Shop (`btn_toggle_shop`)**, số ô đội hình, tốc độ `1×`/`2×` và nút cài đặt tròn.
+  - **Cột Tộc/Hệ lục giác kim loại (`TraitRail` & `TraitIcon`)**: gọn `104dp` nổi bên trái, huy hiệu lục giác phủ bóng kim loại theo bậc (`Kim Cương`/`Vàng`/`Bạc`/`Đồng`), hiển thị tên tộc/hệ và **tỉ lệ mốc `số_hiện_tại/mốc_tiếp`** rõ ràng ngay trên sân đấu.
+  - **Cụm nút tròn 2 góc dưới (`tft_corner_controls.dart`)**:
+    - Góc trái dưới: nút tròn **`Mua KN`** (`btn_buy_xp`) tích hợp vòng tiến độ **XP xanh dương** chạy quanh viền vàng và nhãn **`Lv.X`** phía trên.
+    - Góc phải dưới: nút tròn **`Đổi lại`** (`btn_reroll_shop`) màu vàng đồng chuẩn TFT gốc, và nút **`CHIẾN!`** (`btn_start_combat`) nằm gọn phía trên có khoảng cách rõ ràng chống bấm nhầm.
+  - **2 vùng bán tướng cong 2 góc dưới (`TftCurvedSellZone`)**: khi kéo tướng (từ bàn cờ hoặc hàng chờ), 2 góc phần tư cong **`🗑 +X vàng`** tự động hiện ra ở cả góc trái và góc phải để bán nhanh bằng một thao tác vuốt.
+  - **Hàng chờ 9 ô gỗ/đồng ở chính giữa & Cột HP tinh gọn (`RightPlayerRail`)**: căn giữa bàn cờ chừa thoáng 2 góc cho nút tròn; cột HP `50dp` và 2 nút **Kệ Đồ / SÁT THƯƠNG** đồng bộ phong cách Obsidian/Vàng cổ (khi mở ngăn kéo sẽ đè lên Shop để thao tác mượt mà).
+- **Tối ưu hiệu năng 60 FPS & bố cục không tràn khung**:
+  - Chuyển hoạt ảnh `BoardPainter` và `CarouselPainter` sang **`ValueNotifier<double>`** truyền qua `super(repaint: animNotifier)` kết hợp **`RepaintBoundary`** riêng cho từng lớp HUD/bàn cờ/hàng chờ → loại bỏ hoàn toàn việc `setState` rebuild cả cây widget 60 lần/giây trong pha chuẩn bị (chỉ cập nhật bộ đếm giây tối đa 1 lần/giây).
+  - Bỏ `BackdropFilter` nặng GPU; hỗ trợ bố cục đáp ứng mượt mà trên `844×390`, `960×540` và `1280×720`.
+- **Kiểm thử tự động**: bổ sung `test/v13_tft_mobile_ui_test.dart`; vượt qua **`102/102` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.2.0 (Sửa Lỗi Nút Bấm, Sân 2.5D Full Bàn Cờ & Rà Soát Toàn Diện 19 Mùa)
 - **Sửa lỗi dấu gạch ngang trắng trên đầu nút bấm**:

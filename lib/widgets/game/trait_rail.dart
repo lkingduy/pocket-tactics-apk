@@ -17,11 +17,19 @@ class TraitRail extends StatelessWidget {
   });
 
   static Color tierColor(String? tier) => switch (tier) {
-        'prismatic' => const Color(0xFFC084FC),
-        'gold' => const Color(0xFFFACC15),
+        'prismatic' => const Color(0xFFD8B4FE),
+        'gold' => const Color(0xFFE9C46A),
         'silver' => const Color(0xFFCBD5E1),
-        'bronze' => const Color(0xFFD97706),
-        _ => PixelTheme.textMuted,
+        'bronze' => const Color(0xFFD4884B),
+        _ => const Color(0xFF7B8591),
+      };
+
+  static Color tierBadgeFill(String? tier) => switch (tier) {
+        'prismatic' => const Color(0xFF6B21A8),
+        'gold' => const Color(0xFF9C6D1F),
+        'silver' => const Color(0xFF526072),
+        'bronze' => const Color(0xFF7C4422),
+        _ => const Color(0xFF141820),
       };
 
   @override
@@ -31,132 +39,134 @@ class TraitRail extends StatelessWidget {
     }
 
     return SizedBox(
-      width: 118,
+      width: 104,
       child: ListView.separated(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
+        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 2),
         itemCount: traits.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 3.5),
+        separatorBuilder: (_, _) => const SizedBox(height: 3),
         itemBuilder: (_, idx) {
           final at = traits[idx];
           final active = at.isActive;
           final tc = tierColor(at.activeTier?.tier);
+          final fillCol = tierBadgeFill(at.activeTier?.tier);
+
+          final nextTierCount = at.trait.tiers
+              .where((t) => t.count > at.count)
+              .map((t) => t.count)
+              .firstOrNull;
+          final maxTierCount = at.trait.tiers.isNotEmpty
+              ? at.trait.tiers.last.count
+              : at.count;
+          final targetCount = nextTierCount ?? maxTierCount;
 
           return Tooltip(
             message: at.trait.name,
             child: InkWell(
               onTap: () => onTraitTap(at),
-              borderRadius: BorderRadius.circular(7),
-              child: Container(
-                height: 34,
-                margin: const EdgeInsets.only(bottom: 2.0),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: active
-                    ? PixelTheme.raised25D(
-                        base: const Color(0xEB182336),
-                        borderColor: tc,
-                        radius: 7,
-                        borderWidth: 1.5,
-                        depth: 2.4,
-                        glowColor: tc,
-                      )
-                    : PixelTheme.raised25D(
-                        base: const Color(0xD20C1220),
-                        borderColor: PixelTheme.border.withValues(alpha: 0.78),
-                        radius: 7,
-                        borderWidth: 0.9,
-                        depth: 1.6,
-                      ),
-                child: Row(
+              borderRadius: BorderRadius.circular(5),
+              child: SizedBox(
+                height: 29,
+                child: Stack(
+                  alignment: Alignment.centerLeft,
                   children: [
-                    TraitIcon(
-                      trait: at.trait,
-                      size: 20,
-                      showHexFrame: true,
-                      frameFill: active
-                          ? tc.withValues(alpha: 0.25)
-                          : const Color(0xCC0A0E17),
-                      frameColor:
-                          active ? tc : at.trait.color.withValues(alpha: 0.65),
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            at.trait.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: active
-                                  ? PixelTheme.textPrimary
-                                  : PixelTheme.textMuted,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w800,
-                              height: 1.05,
-                            ),
+                    // Dark translucent TFT obsidian ribbon starting under the hex crest
+                    Positioned(
+                      left: 12,
+                      right: 0,
+                      top: 1.5,
+                      bottom: 1.5,
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(14, 1, 5, 1),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? const Color(0xDD11151E)
+                              : const Color(0xB80B0E15),
+                          borderRadius: const BorderRadius.only(
+                            topRight: Radius.circular(5),
+                            bottomRight: Radius.circular(5),
                           ),
-                          const SizedBox(height: 1),
-                          RichText(
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            text: TextSpan(
+                          border: Border.all(
+                            color: active
+                                ? tc.withValues(alpha: 0.72)
+                                : const Color(0xFF333B48),
+                            width: active ? 1.0 : 0.8,
+                          ),
+                          boxShadow: active
+                              ? const [
+                                  BoxShadow(
+                                    color: Color(0x66000000),
+                                    offset: Offset(0, 1.5),
+                                    blurRadius: 3,
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              at.trait.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: active
+                                    ? PixelTheme.tftGoldBright
+                                    : const Color(0xFF94A3B8),
+                                fontSize: 8.8,
+                                fontWeight: FontWeight.w800,
+                                height: 1.05,
+                              ),
+                            ),
+                            Row(
                               children: [
-                                for (int t = 0; t < at.trait.tiers.length; t++) ...[
-                                  if (t > 0)
-                                    const TextSpan(
-                                      text: ' › ',
+                                Text(
+                                  '${at.count}/$targetCount',
+                                  style: TextStyle(
+                                    color: active
+                                        ? tc
+                                        : const Color(0xFFCBD5E1),
+                                    fontSize: 8.2,
+                                    fontWeight: FontWeight.w900,
+                                    height: 1.05,
+                                  ),
+                                ),
+                                if (at.trait.tiers.length > 1) ...[
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      at.trait.tiers
+                                          .map((t) => '${t.count}')
+                                          .join('›'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        color: Color(0xFF475569),
-                                        fontSize: 7.5,
+                                        color: active
+                                            ? const Color(0x99F0E6D2)
+                                            : const Color(0xFF64748B),
+                                        fontSize: 6.9,
                                         fontWeight: FontWeight.w700,
+                                        height: 1.05,
                                       ),
-                                    ),
-                                  TextSpan(
-                                    text: '${at.trait.tiers[t].count}',
-                                    style: TextStyle(
-                                      color: at.activeTier?.count ==
-                                              at.trait.tiers[t].count
-                                          ? tc
-                                          : at.count >= at.trait.tiers[t].count
-                                              ? PixelTheme.textPrimary
-                                              : const Color(0xFF64748B),
-                                      fontSize: 7.8,
-                                      fontWeight: at.activeTier?.count ==
-                                              at.trait.tiers[t].count
-                                          ? FontWeight.w900
-                                          : FontWeight.w700,
                                     ),
                                   ),
                                 ],
                               ],
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 2),
-                    Container(
-                      constraints: const BoxConstraints(minWidth: 17),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 3, vertical: 1.5),
-                      alignment: Alignment.center,
-                      decoration: PixelTheme.recessed25D(
-                        base: active ? Color.lerp(tc, Colors.black, 0.72)! : const Color(0xAA070B12),
-                        borderColor: active ? tc.withValues(alpha: 0.7) : PixelTheme.border.withValues(alpha: 0.5),
-                        radius: 4,
-                        borderWidth: 0.9,
-                      ),
-                      child: Text(
-                        '${at.count}',
-                        style: TextStyle(
-                          color: active ? tc : PixelTheme.textPrimary,
-                          fontSize: 10.2,
-                          fontWeight: FontWeight.w900,
-                          height: 1.0,
+                          ],
                         ),
                       ),
+                    ),
+                    // Metallic hexagonal TFT emblem badge overlapping left edge of ribbon
+                    TraitIcon(
+                      trait: at.trait,
+                      size: 24,
+                      tint: active
+                          ? const Color(0xFFFDF6E3)
+                          : const Color(0xFF94A3B8),
+                      showHexFrame: true,
+                      frameFill: fillCol,
+                      frameColor: active ? tc : const Color(0xFF475569),
                     ),
                   ],
                 ),

@@ -1111,9 +1111,11 @@ class ChampionShopCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final costColor = PixelTheme.costColor(champion.shopTier);
-    final borderColor = isFocused || mergeStar > 0
-        ? PixelTheme.gold
+    final costColor = PixelTheme.tftCostColor(champion.shopTier);
+    final isMerge = mergeStar >= 2;
+    final isHighlight = isFocused || isMerge;
+    final borderColor = isHighlight
+        ? const Color(0xFFFFF3B0)
         : isChosen
             ? const Color(0xFFFDE047)
             : costColor;
@@ -1121,238 +1123,280 @@ class ChampionShopCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       onLongPress: onLongPress,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(2.5, 0, 2.5, 3.5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: PixelTheme.bg,
-          border: Border.all(
-            color: borderColor,
-            width: (isFocused || mergeStar > 0 || isChosen) ? 2.4 : 1.6,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Color.lerp(borderColor, Colors.black, 0.58)!,
-              offset: const Offset(0, 3.2),
-              blurRadius: 0,
-            ),
-            const BoxShadow(
-              color: Color(0x88000000),
-              offset: Offset(0, 5.5),
-              blurRadius: 6,
-            ),
-            if (mergeStar > 0)
-              BoxShadow(
-                color: PixelTheme.gold.withValues(alpha: 0.52),
-                blurRadius: 8,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isCompact = constraints.maxHeight < 88;
+          final footerH = isCompact ? 18.0 : 21.0;
+          final traitFontSize = isCompact ? 8.0 : 8.8;
+          final nameFontSize = isCompact ? 9.6 : 10.6;
+          final traitIconSize = isCompact ? 11.0 : 12.0;
+
+          return Container(
+            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(3.5),
+              color: const Color(0xFF0A0D14),
+              border: Border.all(
+                color: borderColor,
+                width: (isHighlight || isChosen) ? 2.6 : 2.0,
               ),
-          ],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Opacity(
-          opacity: canAfford ? 1.0 : 0.62,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // 1. Full-bleed pixel portrait
-              Positioned.fill(
-                bottom: 20,
-                child: PixelUnitIcon(champion: champion, size: 96),
-              ),
-              // 1b. Crisp top bevel glass specular sheen across card top edge
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 16,
-                child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.white.withValues(alpha: 0.24),
-                          Colors.white.withValues(alpha: 0.0),
+              boxShadow: [
+                const BoxShadow(
+                  color: Color(0xAA000000),
+                  offset: Offset(0, 3),
+                  blurRadius: 6,
+                ),
+                if (isMerge || isFocused)
+                  BoxShadow(
+                    color: const Color(0xFFFACC15).withValues(alpha: 0.65),
+                    blurRadius: 10,
+                    spreadRadius: 0.5,
+                  )
+                else if (champion.shopTier == 5)
+                  BoxShadow(
+                    color: costColor.withValues(alpha: 0.35),
+                    blurRadius: 8,
+                  ),
+              ],
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Opacity(
+              opacity: canAfford ? 1.0 : 0.60,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  // 1. Full-bleed dark-backed pixel portrait
+                  Positioned.fill(
+                    bottom: footerH,
+                    child: PixelUnitIcon(champion: champion, size: 108),
+                  ),
+                  // 2. Smooth dark bottom gradient scrim so traits & portrait stay readable
+                  const Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0x00000000),
+                            Color(0x66080C14),
+                            Color(0xE6080C14),
+                          ],
+                          stops: [0.22, 0.56, 0.86],
+                        ),
+                      ),
+                    ),
+                  ),
+                  // 3. Top-left indicators (Merge golden stars / Chosen / Dragon 2-slot)
+                  if (isMerge || isChosen || champion.isDragon)
+                    Positioned(
+                      top: 2,
+                      left: 3,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (isMerge)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 3, vertical: 0.5),
+                              decoration: BoxDecoration(
+                                color: const Color(0xB80A0D14),
+                                borderRadius: BorderRadius.circular(3),
+                                border: Border.all(
+                                  color: const Color(0xFFFFF3B0)
+                                      .withValues(alpha: 0.7),
+                                  width: 0.7,
+                                ),
+                              ),
+                              child: Text(
+                                '★' * mergeStar.clamp(2, 4),
+                                style: TextStyle(
+                                  color: mergeStar >= 4
+                                      ? PixelTheme.cyan
+                                      : const Color(0xFFFFE066),
+                                  fontSize: isCompact ? 8.5 : 10.0,
+                                  fontWeight: FontWeight.w900,
+                                  height: 1.0,
+                                  shadows: const [
+                                    Shadow(color: Colors.black, blurRadius: 3),
+                                  ],
+                                ),
+                              ),
+                            )
+                          else if (isChosen)
+                            _badge(
+                              set.mechanic == SetMechanic.headliner
+                                  ? 'SIÊU SAO'
+                                  : 'TINH ANH',
+                              const Color(0xFFD6941E),
+                              Colors.black,
+                            ),
+                          if (champion.isDragon)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1.5),
+                              child: _badge(
+                                '2 Ô',
+                                const Color(0xFF1B8A5A),
+                                Colors.white,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  // 4. Trait emblem + white name stack (bottom-left above footer)
+                  Positioned(
+                    left: 3,
+                    right: 3,
+                    bottom: footerH + 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final tid in champion.traits.take(3))
+                          if (set.getTrait(tid) != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 1),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  TraitIcon(
+                                    trait: set.getTrait(tid)!,
+                                    size: traitIconSize,
+                                    tint: bonusTraitId == tid
+                                        ? const Color(0xFFFFE066)
+                                        : Colors.white,
+                                    showHexFrame: true,
+                                    frameFill: const Color(0xCC0A0D14),
+                                    frameColor: bonusTraitId == tid
+                                        ? const Color(0xFFFFE066)
+                                        : const Color(0xAAD8DEE9),
+                                  ),
+                                  const SizedBox(width: 2.5),
+                                  Flexible(
+                                    child: Text(
+                                      '${set.getTrait(tid)!.name}${bonusTraitId == tid ? '+' : ''}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: bonusTraitId == tid
+                                            ? const Color(0xFFFFE066)
+                                            : PixelTheme.tftGoldBright,
+                                        fontSize: traitFontSize,
+                                        fontWeight: FontWeight.w800,
+                                        height: 1.05,
+                                        shadows: const [
+                                          Shadow(
+                                            color: Colors.black,
+                                            blurRadius: 3,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                      ],
+                    ),
+                  ),
+                  // 5. Solid metallic TFT tier-colored footer bar (Name + Coin Cost)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: Container(
+                      height: footerH,
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            Color.lerp(costColor, Colors.black, 0.28)!,
+                            costColor,
+                            Color.lerp(costColor, Colors.black, 0.22)!,
+                          ],
+                        ),
+                        border: Border(
+                          top: BorderSide(
+                            color: Color.lerp(costColor, Colors.white, 0.35)!
+                                .withValues(alpha: 0.75),
+                            width: 0.8,
+                          ),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              champion.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: nameFontSize,
+                                fontWeight: FontWeight.w900,
+                                height: 1.0,
+                                shadows: const [
+                                  Shadow(
+                                    color: Colors.black87,
+                                    offset: Offset(0, 1),
+                                    blurRadius: 2,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          Icon(
+                            Icons.monetization_on,
+                            color: PixelTheme.tftGoldBright,
+                            size: isCompact ? 10.0 : 11.0,
+                          ),
+                          const SizedBox(width: 1),
+                          Text(
+                            '$cost',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: nameFontSize,
+                              fontWeight: FontWeight.w900,
+                              height: 1.0,
+                              shadows: const [
+                                Shadow(color: Colors.black87, blurRadius: 2),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
-              // 2. Dark bottom gradient scrim so trait icons & name pop
-              const Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x00000000),
-                        Color(0x55080D16),
-                        Color(0xE6080D16),
-                      ],
-                      stops: [0.22, 0.58, 0.85],
-                    ),
-                  ),
-                ),
-              ),
-              // 3. Top-left badges (Merge / Chosen / Dragon 2-slot)
-              if (mergeStar > 0 || isChosen || champion.isDragon)
-                Positioned(
-                  top: 2.5,
-                  left: 2.5,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (mergeStar > 0)
-                        _badge('★$mergeStar!', PixelTheme.gold, Colors.black)
-                      else if (isChosen)
-                        _badge(
-                          set.mechanic == SetMechanic.headliner
-                              ? 'SIÊU SAO'
-                              : 'TINH ANH',
-                          const Color(0xFFF59E0B),
-                          Colors.black,
-                        ),
-                      if (champion.isDragon)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 1.5),
-                          child: _badge('2 Ô', PixelTheme.green, Colors.black),
-                        ),
-                    ],
-                  ),
-                ),
-              // 4. Trait icon + name stack on left (authentic TFT shop layout)
-              Positioned(
-                left: 3,
-                right: 3,
-                bottom: 22,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final tid in champion.traits.take(3))
-                      if (set.getTrait(tid) != null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 1),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TraitIcon(
-                                trait: set.getTrait(tid)!,
-                                size: 12,
-                                showHexFrame: true,
-                                frameFill: const Color(0xCC0A0E17),
-                                frameColor: bonusTraitId == tid
-                                    ? PixelTheme.gold
-                                    : set.getTrait(tid)!.color,
-                              ),
-                              const SizedBox(width: 2.5),
-                              Flexible(
-                                child: Text(
-                                  '${set.getTrait(tid)!.name}${bonusTraitId == tid ? '+' : ''}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: bonusTraitId == tid
-                                        ? PixelTheme.gold
-                                        : const Color(0xFFF1F5F9),
-                                    fontSize: 8.5,
-                                    fontWeight: FontWeight.w800,
-                                    shadows: const [
-                                      Shadow(color: Colors.black, blurRadius: 3),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                  ],
-                ),
-              ),
-              // 5. Raised 2.5D metallic bottom plinth with Name + Gold Coin Cost
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  height: 20,
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Color.lerp(costColor, Colors.black, 0.36)!,
-                        Color.lerp(costColor, Colors.black, 0.62)!,
-                        Color.lerp(costColor, Colors.black, 0.78)!,
-                      ],
-                    ),
-                    border: Border(
-                      top: BorderSide(
-                        color: Color.lerp(costColor, Colors.white, 0.32)!
-                            .withValues(alpha: 0.90),
-                        width: 1.2,
-                      ),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          champion.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w900,
-                            shadows: [
-                              Shadow(color: Colors.black, blurRadius: 2),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      const Icon(Icons.monetization_on,
-                          color: PixelTheme.gold, size: 11),
-                      Text(
-                        '$cost',
-                        style: const TextStyle(
-                          color: PixelTheme.gold,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
 
   Widget _badge(String text, Color bg, Color fg) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-      decoration: PixelTheme.raised25D(
-        base: bg,
-        borderColor: Color.lerp(bg, Colors.white, 0.4)!,
-        radius: 3.5,
-        borderWidth: 0.9,
-        depth: 1.6,
+      padding: const EdgeInsets.symmetric(horizontal: 3.5, vertical: 1),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(2.5),
+        border: Border.all(
+          color: Color.lerp(bg, Colors.white, 0.45)!,
+          width: 0.7,
+        ),
       ),
       child: Text(
         text,
         style: TextStyle(
           color: fg,
-          fontSize: 7.5,
+          fontSize: 7.2,
           fontWeight: FontWeight.w900,
+          height: 1.0,
         ),
       ),
     );

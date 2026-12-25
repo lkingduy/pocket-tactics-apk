@@ -39,7 +39,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('v4.4.0 UI & UX improvements', () {
-    testWidgets('Shop bar swap: Mua XP & Đổi Shop on LEFT, CHIẾN! on RIGHT at 844x390 and 960x540', (tester) async {
+    testWidgets('TFT Mobile corners: Buy XP on LEFT, Reroll & CHIẾN! on RIGHT at 844x390 and 960x540', (tester) async {
       final s1 = _loadSet('set_01_classic.json');
       for (final size in const [Size(844, 390), Size(960, 540)]) {
         tester.view.physicalSize = size;
@@ -57,7 +57,7 @@ void main() {
         final rollRect = tester.getRect(find.byKey(const Key('btn_reroll_shop')));
         final fightRect = tester.getRect(find.byKey(const Key('btn_start_combat')));
         expect(xpRect.right, lessThan(size.width * 0.5));
-        expect(rollRect.right, lessThan(size.width * 0.5));
+        expect(rollRect.left, greaterThan(size.width * 0.5));
         expect(fightRect.left, greaterThan(size.width * 0.5));
       }
     });

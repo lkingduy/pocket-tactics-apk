@@ -45,20 +45,20 @@ void main() {
         expect(dmgBtn.height, greaterThanOrEqualTo(44));
         expect(dmgBtn.top - itemBtn.bottom, greaterThanOrEqualTo(6));
 
-        // 2. Mua XP and Đổi Shop sit on the LEFT side, tall, and clearly separated; CHIẾN! sits on the RIGHT side!
+        // 2. Official TFT Mobile corner placement: Buy XP bottom-left, Reroll medallion bottom-right, CHIẾN! cleanly above Reroll
         final xpRect = tester.getRect(find.byKey(const Key('btn_buy_xp')));
         final rollRect = tester.getRect(find.byKey(const Key('btn_reroll_shop')));
         final fightRect = tester.getRect(find.byKey(const Key('btn_start_combat')));
         expect(xpRect.right, lessThan(size.width * 0.5),
-            reason: 'Mua XP must be on the left side at $size');
-        expect(rollRect.right, lessThan(size.width * 0.5),
-            reason: 'Đổi Shop must be on the left side at $size');
+            reason: 'Mua KN medallion must be on the bottom-left at $size');
+        expect(rollRect.left, greaterThan(size.width * 0.5),
+            reason: 'Đổi lại medallion must be on the bottom-right at $size');
         expect(fightRect.left, greaterThan(size.width * 0.5),
             reason: 'CHIẾN! must be on the right side at $size');
         expect(xpRect.height, greaterThanOrEqualTo(52));
         expect(rollRect.height, greaterThanOrEqualTo(52));
-        expect(rollRect.left - xpRect.right, greaterThanOrEqualTo(10),
-            reason: 'Mua XP and Đổi Shop must have a clear gap between them');
+        expect(rollRect.top - fightRect.bottom, greaterThanOrEqualTo(6),
+            reason: 'CHIẾN! must sit cleanly above Đổi lại with a clear gap');
       }
     });
 

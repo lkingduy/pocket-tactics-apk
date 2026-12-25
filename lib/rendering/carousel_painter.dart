@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import '../data/items_data.dart';
 import '../engine/carousel_engine.dart';
@@ -9,13 +10,17 @@ import '../services/pixel_asset_cache.dart';
 class CarouselPainter extends CustomPainter {
   final SetDefinition set;
   final CarouselState state;
-  final double animTime;
+  final double _animTime;
+  final ValueNotifier<double>? animNotifier;
+
+  double get animTime => animNotifier?.value ?? _animTime;
 
   CarouselPainter({
     required this.set,
     required this.state,
-    required this.animTime,
-  });
+    this._animTime = 0,
+    this.animNotifier,
+  }) : super(repaint: animNotifier);
 
   @override
   void paint(Canvas canvas, Size size) {

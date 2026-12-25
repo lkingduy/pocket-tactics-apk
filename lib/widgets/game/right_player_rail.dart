@@ -97,17 +97,19 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
     final itemCount = human.itemBag.length;
     final legacyConsumables =
         human.duplicators + human.removers + human.reforgers;
+    final isCompact = MediaQuery.sizeOf(context).height < 430;
+    final hpBottomClearance = isCompact ? 108.0 : 122.0;
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (drawerMode != RightDrawerMode.none) _buildDrawer(context),
-        // Floating large touch buttons placed to the left of the HP strip
+        // Floating TFT Hextech action pills to the left of the HP strip
         Align(
           alignment: Alignment.topCenter,
           child: Padding(
-            padding: const EdgeInsets.only(top: 6, right: 6),
+            padding: const EdgeInsets.only(top: 4, right: 6),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -118,7 +120,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                   badge: itemCount > 0 ? '$itemCount' : null,
                   subBadge: legacyConsumables > 0 ? '+$legacyConsumables' : null,
                   active: drawerMode == RightDrawerMode.items,
-                  color: PixelTheme.gold,
+                  color: PixelTheme.tftGold,
                   onTap: () {
                     _clearRecipeView();
                     widget.onToggleDrawer(
@@ -128,7 +130,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                     );
                   },
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 _floatingActionBtn(
                   key: const Key('btn_damage_meter'),
                   icon: Icons.bar_chart_rounded,
@@ -148,19 +150,17 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
             ),
           ),
         ),
-        // Compact Player Avatar HP Strip (gets full vertical height!)
+        // Slim 50dp Player Avatar HP Strip (avatars stop cleanly above bottom-right medallions)
         Container(
-          width: 56,
-          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 3),
+          width: 50,
           decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: [Color(0xCF0D1422), Color(0xDF070A12)],
+            color: Color(0xCC090D15),
+            border: Border(
+              left: BorderSide(color: PixelTheme.tftGoldDeep, width: 0.9),
             ),
-            border: Border(left: BorderSide(color: Color(0xFF475569), width: 1.0)),
           ),
           child: ListView.separated(
+            padding: EdgeInsets.fromLTRB(3, 4, 3, hpBottomClearance),
             itemCount: match.rankedPlayers.length,
             separatorBuilder: (_, _) => const SizedBox(height: 3.5),
             itemBuilder: (_, idx) {
@@ -169,38 +169,40 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
               final isCurrentOpp =
                   !match.isPvERound && match.currentOpponentId == p.id;
               final hpColor = p.hp > 50
-                  ? PixelTheme.green
+                  ? const Color(0xFF4ADE80)
                   : p.hp > 20
-                      ? PixelTheme.gold
-                      : PixelTheme.red;
+                      ? const Color(0xFFFACC15)
+                      : const Color(0xFFF87171);
               final borderCol = p.isHuman
-                  ? PixelTheme.gold
+                  ? PixelTheme.tftGoldBright
                   : isCurrentOpp
                       ? PixelTheme.red
                       : isViewed
                           ? PixelTheme.cyan
-                          : PixelTheme.border;
+                          : const Color(0xFF3E4656);
               final baseCol = p.lastHpDelta < 0
-                  ? const Color(0xFF5A1616)
+                  ? const Color(0xFF4F1414)
                   : isViewed
                       ? const Color(0xFF10344A)
-                      : const Color(0xE0162033);
+                      : const Color(0xE6111621);
 
               return Tooltip(
                 message: '${p.name}: ${p.hp} HP',
                 child: InkWell(
                   onTap: () => widget.onScout(p.id),
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(5),
                   child: Container(
-                    margin: const EdgeInsets.only(bottom: 1.5),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 2, vertical: 2),
-                    decoration: PixelTheme.raised25D(
-                      base: baseCol,
-                      borderColor: borderCol,
-                      radius: 6,
-                      borderWidth: (p.isHuman || isViewed || isCurrentOpp) ? 1.6 : 0.9,
-                      depth: (p.isHuman || isViewed || isCurrentOpp) ? 2.2 : 1.5,
+                    decoration: BoxDecoration(
+                      color: baseCol,
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
+                        color: borderCol,
+                        width: (p.isHuman || isViewed || isCurrentOpp)
+                            ? 1.4
+                            : 0.85,
+                      ),
                     ),
                     child: Opacity(
                       opacity: p.alive ? 1.0 : 0.35,
@@ -209,7 +211,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                         children: [
                           PixelTacticianIcon(
                             tacticianId: p.tacticianId,
-                            size: 20,
+                            size: 18,
                           ),
                           const SizedBox(width: 2),
                           Flexible(
@@ -218,7 +220,7 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                               maxLines: 1,
                               style: TextStyle(
                                 color: hpColor,
-                                fontSize: 10.5,
+                                fontSize: 9.8,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -246,36 +248,34 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
     required Color color,
     required VoidCallback onTap,
   }) {
-    final baseCol = active
-        ? Color.lerp(color, const Color(0xFF0E1624), 0.62)!
-        : const Color(0xE8131E32);
+    final bgCol = active
+        ? Color.lerp(color, const Color(0xFF0A0F18), 0.68)!
+        : const Color(0xE00C131F);
     return GestureDetector(
       key: key,
       onTap: onTap,
       child: Container(
-        width: 68,
-        height: 48,
-        margin: const EdgeInsets.only(bottom: 3),
-        decoration: PixelTheme.raised25D(
-          base: baseCol,
-          borderColor: active ? color : color.withValues(alpha: 0.62),
-          radius: 10,
-          borderWidth: active ? 2.0 : 1.3,
-          depth: active ? 2.0 : 3.5,
+        width: 62,
+        height: 44,
+        decoration: PixelTheme.tftPanel(
+          base: bgCol,
+          borderColor: active ? color : color.withValues(alpha: 0.65),
+          radius: 8,
+          borderWidth: active ? 1.6 : 1.1,
           glowColor: active ? color : null,
         ),
         child: Stack(
           alignment: Alignment.center,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     icon,
-                    size: 20,
-                    color: active ? color : PixelTheme.textPrimary,
+                    size: 18,
+                    color: active ? color : PixelTheme.tftGoldBright,
                   ),
                   const SizedBox(height: 1),
                   Text(
@@ -283,8 +283,8 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: active ? color : PixelTheme.textPrimary,
-                      fontSize: 8.6,
+                      color: active ? color : PixelTheme.tftGoldBright,
+                      fontSize: 7.9,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0.1,
                     ),
@@ -295,21 +295,22 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
             if (badge != null)
               Positioned(
                 top: 2,
-                right: 3,
+                right: 2.5,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
-                  decoration: PixelTheme.raised25D(
-                    base: color,
-                    borderColor: Color.lerp(color, Colors.white, 0.45)!,
-                    radius: 7,
-                    borderWidth: 0.8,
-                    depth: 1.5,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFACC15),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: const Color(0xFFFFF3B0),
+                      width: 0.7,
+                    ),
                   ),
                   child: Text(
                     badge,
                     style: const TextStyle(
                       color: Colors.black,
-                      fontSize: 9,
+                      fontSize: 8.5,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -318,20 +319,19 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
             if (subBadge != null)
               Positioned(
                 top: 2,
-                left: 3,
+                left: 2.5,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: PixelTheme.recessed25D(
-                    base: const Color(0xCC0A0E17),
-                    borderColor: PixelTheme.cyan,
-                    radius: 5,
-                    borderWidth: 0.7,
+                  decoration: BoxDecoration(
+                    color: const Color(0xDD0A0E17),
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(color: PixelTheme.cyan, width: 0.7),
                   ),
                   child: Text(
                     subBadge,
                     style: const TextStyle(
                       color: PixelTheme.cyan,
-                      fontSize: 7.2,
+                      fontSize: 7.0,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -356,17 +356,13 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
       width: isDamage ? 224 : 176,
       padding: const EdgeInsets.all(6),
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xF5162034), Color(0xF50B101C)],
-        ),
+        color: Color(0xF20B0F17),
         border: Border(
-          left: BorderSide(color: PixelTheme.gold, width: 1.6),
+          left: BorderSide(color: PixelTheme.tftGold, width: 1.4),
         ),
         boxShadow: [
           BoxShadow(
-            color: Color(0xAA000000),
+            color: Color(0xB3000000),
             offset: Offset(-4, 0),
             blurRadius: 10,
           ),

@@ -19,6 +19,25 @@ class PixelTheme {
   static const Color textPrimary = Color(0xFFF1F5F9);
   static const Color textMuted = Color(0xFF94A3B8);
 
+  // Authentic TFT Mobile Hextech obsidian + antique gold palette
+  static const Color tftObsidian = Color(0xE60B0F17);
+  static const Color tftObsidianSolid = Color(0xFF0E131D);
+  static const Color tftGold = Color(0xFFC8AA6E);
+  static const Color tftGoldBright = Color(0xFFF0E6D2);
+  static const Color tftGoldDeep = Color(0xFF785A28);
+  static const Color tftBronze = Color(0xFF4A3820);
+  static const Color tftTeal = Color(0xFF1A4B56);
+
+  /// Official TFT Mobile shop card border & metallic footer colors by tier.
+  static Color tftCostColor(int cost) => switch (cost) {
+        1 => const Color(0xFF7B8591),
+        2 => const Color(0xFF1B8A5A),
+        3 => const Color(0xFF1E6FB8),
+        4 => const Color(0xFFA8209C),
+        5 => const Color(0xFFD6941E),
+        _ => const Color(0xFF7B8591),
+      };
+
   static Color costColor(int cost) => switch (cost) {
         1 => const Color(0xFF94A3B8),
         2 => const Color(0xFF22C55E),
@@ -27,6 +46,64 @@ class PixelTheme {
         5 => const Color(0xFFF59E0B),
         _ => const Color(0xFF94A3B8),
       };
+
+  /// Lightweight GPU-friendly TFT Hextech dark obsidian panel with antique gold trim.
+  static BoxDecoration tftPanel({
+    Color base = tftObsidian,
+    Color borderColor = tftGold,
+    double radius = 6,
+    double borderWidth = 1.2,
+    Color? glowColor,
+  }) {
+    return BoxDecoration(
+      color: base,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: borderColor, width: borderWidth),
+      boxShadow: [
+        const BoxShadow(
+          color: Color(0x99000000),
+          offset: Offset(0, 2.5),
+          blurRadius: 6,
+        ),
+        if (glowColor != null)
+          BoxShadow(
+            color: glowColor.withValues(alpha: 0.42),
+            blurRadius: 8,
+          ),
+      ],
+    );
+  }
+
+  /// Lightweight GPU-friendly circular TFT Hextech medallion decoration.
+  static BoxDecoration tftCircleMedallion({
+    required Color topColor,
+    required Color bottomColor,
+    Color borderColor = tftGold,
+    double borderWidth = 2.0,
+    Color? glowColor,
+  }) {
+    return BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: RadialGradient(
+        center: const Alignment(0, -0.35),
+        radius: 0.95,
+        colors: [topColor, bottomColor],
+      ),
+      border: Border.all(color: borderColor, width: borderWidth),
+      boxShadow: [
+        const BoxShadow(
+          color: Color(0xB3000000),
+          offset: Offset(0, 3),
+          blurRadius: 7,
+        ),
+        if (glowColor != null)
+          BoxShadow(
+            color: glowColor.withValues(alpha: 0.45),
+            blurRadius: 10,
+          ),
+      ],
+    );
+  }
 
   static LinearGradient costGradient(int cost) {
     final c = costColor(cost);

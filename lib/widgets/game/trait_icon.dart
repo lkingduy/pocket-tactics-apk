@@ -98,65 +98,66 @@ class _HexBadgePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final cx = w / 2;
-    final cy = h / 2 - 0.5;
+    final cy = h / 2;
     final rx = w * 0.45;
-    final ry = h * 0.45;
+    final ry = h * 0.47;
 
-    final pts = <Offset>[
-      Offset(cx, cy - ry),
-      Offset(cx + rx, cy - ry * 0.48),
-      Offset(cx + rx, cy + ry * 0.48),
-      Offset(cx, cy + ry),
-      Offset(cx - rx, cy + ry * 0.48),
-      Offset(cx - rx, cy - ry * 0.48),
-    ];
-
-    Path buildPath(double dy) {
-      final p = Path()..moveTo(pts[0].dx, pts[0].dy + dy);
+    Path hexAt(double scaleX, double scaleY, double dy) {
+      final p = Path();
+      final pts = <Offset>[
+        Offset(cx, cy - ry * scaleY + dy),
+        Offset(cx + rx * scaleX, cy - ry * scaleY * 0.48 + dy),
+        Offset(cx + rx * scaleX, cy + ry * scaleY * 0.48 + dy),
+        Offset(cx, cy + ry * scaleY + dy),
+        Offset(cx - rx * scaleX, cy + ry * scaleY * 0.48 + dy),
+        Offset(cx - rx * scaleX, cy - ry * scaleY * 0.48 + dy),
+      ];
+      p.moveTo(pts[0].dx, pts[0].dy);
       for (int i = 1; i < 6; i++) {
-        p.lineTo(pts[i].dx, pts[i].dy + dy);
+        p.lineTo(pts[i].dx, pts[i].dy);
       }
       return p..close();
     }
 
-    final lipPath = buildPath(2.0);
-    final topPath = buildPath(0.0);
+    final outerPath = hexAt(1.0, 1.0, 0.0);
+    final innerPath = hexAt(0.84, 0.84, 0.0);
 
-    // Extruded dark bottom lip
+    // Subtle dark drop base for crisp separation over the arena
     canvas.drawPath(
-      lipPath,
-      Paint()..color = Color.lerp(stroke, const Color(0xFF000000), 0.65)!,
+      hexAt(1.0, 1.0, 1.3),
+      Paint()..color = const Color(0x99000000),
     );
 
-    // Top-left to bottom-right metallic gradient face
+    // Metallic radial-ish linear gradient fill
     canvas.drawPath(
-      topPath,
+      outerPath,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color.lerp(fill, Colors.white, 0.20)!,
+            Color.lerp(fill, Colors.white, 0.24)!,
             fill,
-            Color.lerp(fill, Colors.black, 0.30)!,
+            Color.lerp(fill, Colors.black, 0.36)!,
           ],
         ).createShader(Rect.fromCenter(center: Offset(cx, cy), width: w, height: h)),
     );
 
-    // Top-left specular bevel edges (5 -> 0 -> 1)
-    final spec = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0
-      ..color = const Color(0x66FFFFFF);
-    canvas.drawLine(pts[5], pts[0], spec);
-    canvas.drawLine(pts[0], pts[1], spec);
-
-    // Outer metallic stroke
+    // Delicate inner metallic bevel rim
     canvas.drawPath(
-      topPath,
+      innerPath,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5
+        ..strokeWidth = 0.7
+        ..color = Colors.white.withValues(alpha: 0.22),
+    );
+
+    // Crisp outer hex border
+    canvas.drawPath(
+      outerPath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
         ..color = stroke,
     );
   }

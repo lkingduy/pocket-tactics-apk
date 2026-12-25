@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import '../data/champion_combat_profiles.dart';
 import '../data/items_data.dart';
@@ -38,10 +39,13 @@ class BoardPainter extends CustomPainter {
   final List<TacticianDamagePopup> tacticianPopups;
   final List<TacticianTapRipple> tapRipples;
   final List<VisualEffect> planningEffects;
-  final double animTime;
+  final double _animTime;
+  final ValueNotifier<double>? animNotifier;
   final BoardCamera? camera;
   final double leftSafe;
   final double rightSafe;
+
+  double get animTime => animNotifier?.value ?? _animTime;
 
   BoardPainter({
     required this.set,
@@ -65,11 +69,12 @@ class BoardPainter extends CustomPainter {
     this.tacticianPopups = const [],
     this.tapRipples = const [],
     this.planningEffects = const [],
-    this.animTime = 0,
+    this._animTime = 0,
+    this.animNotifier,
     this.camera,
     this.leftSafe = 0.0,
     this.rightSafe = 0.0,
-  });
+  }) : super(repaint: animNotifier);
 
   bool _isSpotlight(int r, int c) =>
       spotlightHexes.any((h) => h.length == 2 && h[0] == r && h[1] == c);
