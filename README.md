@@ -1,11 +1,28 @@
-# Pocket Tactics v5.1.0 (Full 2.5D Sân Đấu, Tướng/Quái, Linh Thú & UI • Sắp Xếp Tướng Tăng Dần Ở Màn Hình Chính)
+# Pocket Tactics v5.2.0 (Sửa Lỗi Nút Bấm, Sân 2.5D Toàn Bàn Cờ, Rà Soát Chuẩn 19 Mùa Tộc/Hệ/Tướng/Đồ/Lõi)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.1.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.1.0.apk) (phiên bản `v5.1.0`, `62.1 MiB` / `65.1 MB`).
+## Tải file APK mới nhất (v5.2.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.2.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.2.0.apk) (phiên bản `v5.2.0`, `62.3 MiB` / `65.4 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.2.0 (Sửa Lỗi Nút Bấm, Sân 2.5D Full Bàn Cờ & Rà Soát Toàn Diện 19 Mùa)
+- **Sửa lỗi dấu gạch ngang trắng trên đầu nút bấm**:
+  - Loại bỏ hoàn toàn dải sáng mảnh `Positioned` (1.2–1.8px) chồng phía trên trong `Bevel25DSurface`, `PixelButton`, nút Shop (`_Tactile25DShopButton`), nút nổi `RightPlayerRail` và thẻ menu `HomeScreen`.
+  - Ghim cố định hàng nút thao tác (**Tháo hết đồ**, **Nhân Bản**, **Búa Rèn**, **Gỡ Đồ**, **Bán**, **Đóng**) ở chân hộp thoại chi tiết tướng để luôn bấm được trên màn hình ngang `540px`.
+- **Chỉ dùng 1 sân đấu 2.5D toàn bàn cờ & không mất hình tướng ở góc**:
+  - Bỏ lớp nền ảnh 2D PNG cũ trong cả `BoardPainter` và `CarouselPainter`, thay bằng nền bầu trời → vực sâu 2.5D theo mùa đồng nhất (giữ nguyên `assets/arenas/carousel_arena.png` cho tương thích).
+  - Bổ sung khoảng an toàn `leftSafe` / `rightSafe` cho `HexGrid.computeLayout` và `BoardPainter`, cân chỉnh đệm trên/dưới (`topPad = max(36, H × 0.16)`, `bottomPad = max(34, H × 0.145)`), thu gọn độ dày bệ đá, đẩy 4 trụ góc ra ngoài và dời nút Zoom lên góc trên-trái → **cả 4 tướng 3★ ở 4 góc `(0,0)`, `(0,6)`, `(7,0)`, `(7,6)` hiển thị trọn vẹn**, `hitTest` chính xác 56/56 ô trên mọi kích thước màn hình ngang.
+- **Rà soát cực chi tiết cả 19 mùa (Tộc/Hệ, Tướng, Kỹ năng, Trang bị & Lõi công nghệ)**:
+  - **19 mùa (`1.209` tướng, `569` tộc/hệ)**: đối chiếu với dữ liệu chính thức CommunityDragon & MetaTFT qua `tools/audit_and_sync_all_19_sets.py` — sửa tầm đánh (vd. `s16_teemo` `1 → 6`), mana (vd. `s16_seraphine` `0/20`), SMCK (vd. `s16_brock` `270 → 200`), khôi phục kỹ năng gốc (`s1_fiora` *Phản Đòn*, giữ nguyên tên gốc `s15_yone` *Tuyệt Kỹ Song Kiếm: Tâm Ảnh*), làm sạch toàn bộ mô tả lỗi ký tự (`@`, `<br>`, `%i:`, `{`, `}`, `\u00a0`, `(Tổng: )`) và 0 kỹ năng placeholder.
+  - **Cơ chế tộc/hệ (195/195 `mechanicKey`, 0 thiếu)**: bổ sung đủ 47 `mechanicKey` chưa xử lý trong `TraitMechanics`, luật kích hoạt đúng `1` hoặc `4` cho **Sư Phụ (`mentor`) Mùa 15**, sửa lỗi thiếu `mechanicKey: "illbeats"` ở Mùa 10 (triệu hồi 2 Xúc Tu), sửa `exile` Mùa 1/4 chỉ cộng khiên (và +60% hút máu mốc 2 Mùa 4) khi **đứng một mình**, và `emperor` Mùa 4 triệu hồi 2 Lính Cát.
+  - **Trang bị & Tạo Tác**: chuẩn hóa chỉ số 8 mảnh cơ bản & 8 Ấn Xẻng Vàng; thêm `StatBonus.startMana` cho Nước Mắt & toàn bộ đồ ghép từ Nước Mắt (*Bùa Xanh, Shojin, Dao Điện, Quyền Trượng, Lời Thề, Mũ Thích Nghi, Dây Chuyền, Bàn Tay Công Lý*); cập nhật hiệu ứng % máu cho *Giáp Máu Warmog / Ánh Sáng*, *Giáp Gai*, *Vuốt Rồng*; triển khai đủ nội tại *Tự thiêu Đồ Bóng Tối*, *Áo Choàng Quân Sư* (+1g/10s), *Khiên Quân Sư* (khiên đầu trận), *Kính Nhắm Ma Pháp*, *Chùy Bạch Ngân*, *Gương Lừa Gạt*, *Đồng Hồ Cát Zhonya*, *Giáp Đại Hãn*, *Bùa Thăng Hoa*, *Máy Thu Gom*, *Vọng Âm Luden*.
+  - **Lõi Công Nghệ & Lõi Anh Hùng**: rà soát và chỉnh khớp 100% phần thưởng trong `GameController._applyAugment` với mô tả (`s7_astral_gift`, `s9_leg_tahm`, `s9_leg_tf`, `s9_leg_leesin`, `s11_ink_arsenal`, `s13_shimmer_empire`, `s16_quick_unlock` đổi sang nhận 1 lần `+10g & +4 lượt Đổi`, `s19_quest_kda/heartsteel` trả đúng Ấn hệ tương ứng...), sửa Lõi Anh Hùng đơn thể (`s8_hero_carry_blade`, `s8_hero_carry_spell`, `s8_hero_tank_titan`) chỉ buff đúng 1 tướng mạnh nhất/chống chịu nhất thay vì cả đội.
+  - Sửa lỗi `hitStopTimer` giữ đứng `deathProgress` khi trận đấu kết thúc ở đòn chí mạng.
+- **Kiểm tra debuff tỉ lệ roll tướng ở độ khó cao**:
+  - **Không có debuff tỉ lệ roll tướng cho người chơi** ở bất kỳ độ khó nào (`ShopManager.shopOddsByLevel` và `rollShop` dùng chung duy nhất 1 bảng tỉ lệ không phụ thuộc `BotDifficulty`; đã thêm test tự động xác nhận).
+- **Kiểm thử tự động**: bổ sung `test/v12_ui_board_and_full_audit_test.dart`; vượt qua **`98/98` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.1.0 (Full 2.5D Sân Đấu, Tướng/Quái, Linh Thú & UI • Sắp Xếp Tướng Tăng Dần Ở Màn Hình Chính)
 - **Sân đấu Full 2.5D (`HexGrid` & `BoardPainter`)**:

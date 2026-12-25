@@ -321,6 +321,7 @@ class StatBonus {
   final double manaPerSec;
   final double damageAmp; // additive multiplier e.g. 0.15 = +15% dmg
   final double damageReduction; // 0..0.6
+  final double startMana;
 
   const StatBonus({
     this.hp = 0,
@@ -335,6 +336,7 @@ class StatBonus {
     this.manaPerSec = 0,
     this.damageAmp = 0,
     this.damageReduction = 0,
+    this.startMana = 0,
   });
 
   factory StatBonus.fromJson(Map<String, dynamic> json) {
@@ -351,6 +353,7 @@ class StatBonus {
       manaPerSec: (json['manaPerSec'] as num?)?.toDouble() ?? 0,
       damageAmp: (json['damageAmp'] as num?)?.toDouble() ?? 0,
       damageReduction: (json['damageReduction'] as num?)?.toDouble() ?? 0,
+      startMana: (json['startMana'] as num?)?.toDouble() ?? 0,
     );
   }
 
@@ -367,6 +370,7 @@ class StatBonus {
         if (manaPerSec != 0) 'manaPerSec': manaPerSec,
         if (damageAmp != 0) 'damageAmp': damageAmp,
         if (damageReduction != 0) 'damageReduction': damageReduction,
+        if (startMana != 0) 'startMana': startMana,
       };
 
   StatBonus operator +(StatBonus other) => StatBonus(
@@ -383,6 +387,7 @@ class StatBonus {
         damageAmp: damageAmp + other.damageAmp,
         damageReduction:
             (damageReduction + other.damageReduction).clamp(0.0, 0.6),
+        startMana: startMana + other.startMana,
       );
 }
 

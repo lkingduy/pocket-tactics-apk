@@ -131,12 +131,18 @@ class HexGrid {
     return HexCoord(rows - 1 - row, cols - 1 - col);
   }
 
-  /// Computes 2.5D perspective hex geometry fitted cleanly inside [size].
-  static HexLayout computeLayout(Size size) {
+  /// Computes 2.5D perspective hex geometry fitted cleanly inside [size]
+  /// (and inside optional [leftSafe]/[rightSafe] margins so floating HUD rails
+  /// never obscure corner units).
+  static HexLayout computeLayout(
+    Size size, {
+    double leftSafe = 0.0,
+    double rightSafe = 0.0,
+  }) {
     const sqrt3 = 1.7320508075688772;
     const double tiltY = 0.68;
-    const double farScale = 0.76;
-    const double nearScale = 1.12;
+    const double farScale = 0.78;
+    const double nearScale = 1.08;
 
     double scaleAt(double row) =>
         farScale + (nearScale - farScale) * (row / (rows - 1)).clamp(0.0, 1.0);
@@ -147,16 +153,22 @@ class HexGrid {
       normYs[r] = normYs[r - 1] + 1.5 * tiltY * avgSc;
     }
 
-    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 0.95;
-    final vertFactor = normYs[rows - 1] + (farScale + nearScale) * tiltY + 0.65;
-    final maxRByW = (size.width - 28) / horizFactor;
-    final maxRByH = (size.height - 44) / vertFactor;
+    // Reserve headroom for row-0 HP bars/crests and bottom room for row-7 full
+    // champion sprites, pedestals, item sockets, and the 3D deck front lip.
+    final topPad = math.max(36.0, size.height * 0.16);
+    final bottomPad = math.max(34.0, size.height * 0.145);
+    final usableW = math.max(120.0, size.width - leftSafe - rightSafe - 24.0);
+    final usableH = math.max(80.0, size.height - topPad - bottomPad);
+
+    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 1.55;
+    final vertFactor = normYs[rows - 1] + (farScale * 0.6 + nearScale * 0.7) * tiltY;
+    final maxRByW = usableW / horizFactor;
+    final maxRByH = usableH / vertFactor;
     final radius = math.max(10.0, math.min(maxRByW, maxRByH));
 
-    final boardH = (normYs[rows - 1] + (farScale + nearScale) * tiltY) * radius;
-    final deckFrontPad = math.min(18.0, size.height * 0.042);
-    final topY = (size.height - boardH) / 2.0 - deckFrontPad + farScale * tiltY * radius;
-    final boardCenterX = size.width / 2.0;
+    final boardSpanY = normYs[rows - 1] * radius;
+    final topY = topPad + (usableH - boardSpanY) / 2.0;
+    final boardCenterX = leftSafe + math.max(0.0, size.width - leftSafe - rightSafe) / 2.0;
 
     final originX = boardCenterX - sqrt3 * radius * 3.25;
     return HexLayout(

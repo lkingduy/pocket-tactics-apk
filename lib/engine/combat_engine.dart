@@ -10,6 +10,7 @@ import '../models/augment.dart';
 import '../models/combat_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
+import '../models/unit_instance.dart';
 import 'hex_grid.dart';
 import 'synergy_calculator.dart';
 import 'trait_mechanics.dart';
@@ -59,6 +60,7 @@ class CombatEngine {
   final Map<int, double> _discoTimer = {0: 3.0, 1: 3.0};
   final Map<int, double> _skirmisherTimer = {0: 1.0, 1: 1.0};
   final Map<int, bool> _teamHasZephyr = {0: false, 1: false};
+  final Map<int, int> combatBonusGold = {0: 0, 1: 0};
 
   double elapsed = 0;
   bool isOvertime = false;
@@ -215,9 +217,16 @@ class CombatEngine {
   bool _isSpotlight(int row, int col) =>
       spotlightHexes.any((h) => h.length == 2 && h[0] == row && h[1] == col);
 
+  static const Set<String> _singleUnitHeroAugmentIds = {
+    's8_hero_carry_blade',
+    's8_hero_carry_spell',
+    's8_hero_tank_titan',
+  };
+
   StatBonus _augmentBonus(PlayerState p) {
     var b = const StatBonus();
     for (final aid in p.augmentIds) {
+      if (_singleUnitHeroAugmentIds.contains(aid)) continue;
       final a = AugmentsData.byId(aid);
       if (a != null &&
           (a.effectType == AugmentEffectType.combatStats ||
@@ -250,12 +259,20 @@ class CombatEngine {
     if (boon != null) {
       b = b + boon.boonBonus;
     }
-    // Support items grant team-wide aura bonus
+    // Support items grant distinct team-wide aura bonuses
     for (final u in p.boardUnits) {
       for (final iid in u.itemIds) {
         final it = ItemsData.byId(iid);
         if (it?.passiveKey == 'support_aura') {
-          b = b + const StatBonus(hp: 60, attackSpeed: 0.06, armor: 8, mr: 8);
+          if (iid == 'sup_zekes') {
+            b = b + const StatBonus(attackSpeed: 0.25);
+          } else if (iid == 'sup_locket') {
+            b = b + const StatBonus(shield: 200, armor: 15, mr: 15);
+          } else if (iid == 'sup_chalice') {
+            b = b + const StatBonus(ap: 25, manaPerSec: 2);
+          } else {
+            b = b + const StatBonus(hp: 60, attackSpeed: 0.06, armor: 8, mr: 8);
+          }
         }
       }
     }
@@ -274,6 +291,41 @@ class CombatEngine {
     final isSet19Kda = set.seasonNumber == 19 && set.getTrait('kda') != null;
     final augBonus = _augmentBonus(p);
     _teamMechanics[team] = Map<String, int>.from(syn.activeMechanics);
+
+    final heroAugmentIds = p.augmentIds
+        .where((aid) => _singleUnitHeroAugmentIds.contains(aid))
+        .toList();
+    String? carryHeroUnitId;
+    String? tankHeroUnitId;
+    if (heroAugmentIds.isNotEmpty && board.isNotEmpty) {
+      final explicit = board.where((u) => u.heroAugmentActive).firstOrNull;
+      if (explicit != null) {
+        carryHeroUnitId = explicit.id;
+        tankHeroUnitId = explicit.id;
+      } else {
+        final byCarry = List<UnitInstance>.from(board)
+          ..sort((a, b) {
+            final scoreA = (set.getChampion(a.championId)?.cost ?? 1) * 10 +
+                a.itemIds.length * 6 +
+                a.starLevel * 8;
+            final scoreB = (set.getChampion(b.championId)?.cost ?? 1) * 10 +
+                b.itemIds.length * 6 +
+                b.starLevel * 8;
+            return scoreB.compareTo(scoreA);
+          });
+        carryHeroUnitId = byCarry.first.id;
+
+        final byTank = List<UnitInstance>.from(board)
+          ..sort((a, b) {
+            final ca = set.getChampion(a.championId);
+            final cb = set.getChampion(b.championId);
+            final scoreA = ((ca?.range ?? 1) <= 1 ? 1000 : 0) + (ca?.hp ?? 500) + a.starLevel * 200;
+            final scoreB = ((cb?.range ?? 1) <= 1 ? 1000 : 0) + (cb?.hp ?? 500) + b.starLevel * 200;
+            return scoreB.compareTo(scoreA);
+          });
+        tankHeroUnitId = byTank.first.id;
+      }
+    }
 
     for (final u in board) {
       final champ = set.getChampion(u.championId);
@@ -336,6 +388,19 @@ class CombatEngine {
       bool hasQuicksilver = false;
       bool hasSteadfast = false;
       bool hasGuardbreaker = false;
+      bool hasWarmogs = false;
+      bool hasRadiantWarmogs = false;
+      bool hasShadowSelfBurn = false;
+      bool hasTacticiansCape = false;
+      bool hasTacticiansShield = false;
+      bool hasZhonyas = false;
+      bool hasAscension = false;
+      bool hasTrickstersClone = false;
+      bool hasGoldCollector = false;
+      bool hasSnipersFocus = false;
+      bool hasLudens = false;
+      bool hasMogulsMail = false;
+      bool hasSilvermere = false;
       double hojBonusAmp = 0;
       double hojBonusLs = 0;
       double adaptiveArMr = 0;
@@ -410,12 +475,32 @@ class CombatEngine {
             hasSteadfast = true;
           case 'guardbreaker':
             hasGuardbreaker = true;
+          case 'warmogs':
+            hasWarmogs = true;
+          case 'rad_warmogs':
+            hasRadiantWarmogs = true;
+          case 'shadow_burn_self':
+            hasShadowSelfBurn = true;
+          case 'tacticians_cape':
+            hasTacticiansCape = true;
+          case 'tacticians_shield':
+            hasTacticiansShield = true;
           case 'artifact_zhonyas':
-            hasEdgeOfNight = true;
+            hasZhonyas = true;
           case 'artifact_ascension':
-            hasSteraks = true;
+            hasAscension = true;
           case 'artifact_clone':
-            hasCrownguard = true;
+            hasTrickstersClone = true;
+          case 'artifact_gold_collector':
+            hasGoldCollector = true;
+          case 'artifact_snipers':
+            hasSnipersFocus = true;
+          case 'artifact_ludens':
+            hasLudens = true;
+          case 'artifact_moguls':
+            hasMogulsMail = true;
+          case 'artifact_silvermere':
+            hasSilvermere = true;
           case 'support_zephyr':
             _teamHasZephyr[team] = true;
           case 'support_shroud':
@@ -434,6 +519,18 @@ class CombatEngine {
               adaptiveAp += 20;
               adaptiveMps += 5;
             }
+        }
+      }
+
+      // Single-unit S8 Hero Augment bonuses apply ONLY to the designated hero unit!
+      for (final aid in heroAugmentIds) {
+        final a = AugmentsData.byId(aid);
+        if (a == null) continue;
+        final isTarget = aid == 's8_hero_tank_titan'
+            ? u.id == tankHeroUnitId
+            : u.id == carryHeroUnitId;
+        if (isTarget) {
+          itemBonus = itemBonus + a.combatBonus;
         }
       }
 
@@ -551,10 +648,14 @@ class CombatEngine {
               : (difficulty == BotDifficulty.nightmare ? 4.2 : 0.0))
           : 0.0;
 
-      final maxHp = max(
+      var maxHp = max(
         100.0,
         ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult * diffHpMult,
       );
+      if (hasWarmogs) maxHp *= 1.12;
+      if (hasRadiantWarmogs) maxHp *= 1.18;
+      if (hasBramble) maxHp *= 1.07;
+      if (hasDragonsClaw) maxHp *= 1.09;
       final ad = ((champ.ad * starMult) + totalBonus.ad + bonusAd) * diffAdMult;
       final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp + diffApFlat;
       final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd + diffAsFlat))
@@ -614,10 +715,10 @@ class CombatEngine {
         ad: ad,
         ap: ap,
         attackSpeed: aspd,
-        range: champ.range,
+        range: champ.range + (hasSnipersFocus ? 1 : 0),
         armor: champ.armor + totalBonus.armor + adaptiveArMr + diffResFlat,
         mr: champ.mr + totalBonus.mr + adaptiveArMr + diffResFlat,
-        mana: champ.startMana.toDouble().clamp(0, maxMana),
+        mana: (champ.startMana + totalBonus.startMana).clamp(0.0, maxMana),
         maxMana: maxMana,
         shield: startShield,
         lifesteal: (totalBonus.lifesteal + hojBonusLs).clamp(0.0, 0.80),
@@ -655,7 +756,20 @@ class CombatEngine {
         hasQuicksilver: hasQuicksilver,
         hasSteadfast: hasSteadfast,
         hasGuardbreaker: hasGuardbreaker,
-        ccImmuneTimer: hasQuicksilver ? 14.0 : 0.0,
+        hasWarmogs: hasWarmogs,
+        hasRadiantWarmogs: hasRadiantWarmogs,
+        hasShadowSelfBurn: hasShadowSelfBurn,
+        hasTacticiansCape: hasTacticiansCape,
+        hasTacticiansShield: hasTacticiansShield,
+        hasZhonyas: hasZhonyas,
+        hasAscension: hasAscension,
+        hasTrickstersClone: hasTrickstersClone,
+        hasGoldCollector: hasGoldCollector,
+        hasSnipersFocus: hasSnipersFocus,
+        hasLudens: hasLudens,
+        hasMogulsMail: hasMogulsMail,
+        hasSilvermere: hasSilvermere,
+        ccImmuneTimer: hasSilvermere ? 99.0 : (hasQuicksilver ? 14.0 : 0.0),
         glacialFreezeChance: isGlacial
             ? 15 + (syn.activeMechanics['glacial'] ?? 1) * 12
             : 0,
@@ -666,6 +780,9 @@ class CombatEngine {
         rangerTimer: isRanger ? 3.0 : 999.0,
         facingRight: team == 0,
       );
+      if (hasSnipersFocus) {
+        spawned.sniperBonusPerHex = max(spawned.sniperBonusPerHex, 0.09);
+      }
       TraitMechanics.applySpawnStats(
         spawned,
         syn.activeMechanics,
@@ -976,6 +1093,29 @@ class CombatEngine {
           ));
         }
       }
+      // Tactician's Shield: team-wide opening shield
+      if (units.any((u) => u.alive && u.team == team && u.hasTacticiansShield)) {
+        for (final ally in units.where((u) => u.alive && u.team == team)) {
+          ally.shield += 100.0 * ally.healingShieldMult;
+        }
+      }
+      // Trickster's Glass: spawn a 70% HP/AD clone for each holder
+      final cloneHolders = units
+          .where((u) => u.alive && u.team == team && !u.isSummon && u.hasTrickstersClone)
+          .toList();
+      for (final holder in cloneHolders) {
+        _spawnSummonNear(
+          team: team,
+          name: '${holder.name} (Phân Thân)',
+          spriteKey: holder.spriteArchetype,
+          row: holder.row,
+          col: holder.col,
+          hp: holder.maxHp * 0.70,
+          ad: holder.ad * 0.70,
+          range: holder.range,
+          color: holder.primaryColor,
+        );
+      }
     }
   }
 
@@ -1039,7 +1179,7 @@ class CombatEngine {
       particles.removeWhere((p) => p.done);
     }
 
-    if (hitStopTimer > 0) {
+    if (!finished && hitStopTimer > 0) {
       hitStopTimer = max(0.0, hitStopTimer - dt);
       for (final fx in effects) {
         fx.age += dt;
@@ -1669,6 +1809,59 @@ class CombatEngine {
         }
       }
 
+      // Radiant Warmog's Pride (heal 2% maxHp every 1s)
+      if (u.hasRadiantWarmogs) {
+        u.warmogsRegenTimer -= dt;
+        if (u.warmogsRegenTimer <= 0) {
+          u.warmogsRegenTimer += 1.0;
+          _healUnit(u, u, u.maxHp * 0.02);
+        }
+      }
+
+      // Shadow item self-burn (1% maxHp per second, non-lethal)
+      if (u.hasShadowSelfBurn) {
+        final burn = u.maxHp * 0.01 * dt;
+        if (u.hp > 1.0) {
+          u.hp = max(1.0, u.hp - burn);
+        }
+      }
+
+      // Tactician's Cape (+1 bonus gold every 10s of combat)
+      if (u.hasTacticiansCape) {
+        u.capeGoldTimer -= dt;
+        if (u.capeGoldTimer <= 0) {
+          u.capeGoldTimer += 10.0;
+          combatBonusGold[u.team] = (combatBonusGold[u.team] ?? 0) + 1;
+          floatingTexts.add(FloatingText(
+            text: '+1g',
+            row: u.visualRow - 0.15,
+            col: u.visualCol,
+            color: const Color(0xFFFACC15),
+          ));
+        }
+      }
+
+      // Talisman of Ascension (double maxHp + 30% DA after 22s)
+      if (u.hasAscension && !u.ascensionTriggered) {
+        u.ascensionTimer -= dt;
+        if (u.ascensionTimer <= 0) {
+          u.ascensionTriggered = true;
+          final add = u.maxHp;
+          u.maxHp += add;
+          u.hp += add;
+          u.displayHp = u.hp;
+          u.damageAmp += 0.30;
+          u.modelScale = max(u.modelScale, 1.28);
+          floatingTexts.add(FloatingText(
+            text: 'THĂNG HOA!',
+            row: u.visualRow - 0.15,
+            col: u.visualCol,
+            color: const Color(0xFFFDE047),
+            isBig: true,
+          ));
+        }
+      }
+
       // Elderwood 2s stacking
       final ewTier = _teamMechanics[u.team]?['elderwood'] ?? 0;
       if (ewTier > 0 && u.traits.contains('elderwood') && u.elderwoodStacks < 5) {
@@ -2220,6 +2413,9 @@ class CombatEngine {
     attacker.animState = UnitAnimState.attack;
 
     if (attacker.hasStatikk) attacker.statikkCounter = attacker.attackCount % 3;
+    if (attacker.hasSilvermere && attacker.attackCount % 3 == 0) {
+      _applyCc(target, CcType.stun, 0.8);
+    }
     if (attacker.hasGuinsoo) attacker.guinsooStacks++;
     if (attacker.hasTitans && attacker.titanStacks < 25) {
       attacker.titanStacks++;
@@ -4343,6 +4539,35 @@ class CombatEngine {
       target.armor += 20;
       target.mr += 20;
     }
+    if (!isDot && target.alive && target.hasMogulsMail && target.mogulsStacks < 35) {
+      target.mogulsStacks++;
+      target.armor += 2;
+      target.mr += 2;
+      target.maxHp += 15;
+      target.hp += 15;
+    }
+    if (target.alive && hpPct <= 0.40 && !target.zhonyasTriggered && target.hasZhonyas) {
+      target.zhonyasTriggered = true;
+      target.untargetableTimer = max(target.untargetableTimer, 2.5);
+      target.shield += target.maxHp * 0.20 * target.healingShieldMult;
+      for (final enemy in units.where((x) => x.targetId == target.uid)) {
+        enemy.targetId = null;
+      }
+      floatingTexts.add(FloatingText(
+        text: 'NGƯNG ĐỌNG!',
+        row: target.visualRow - 0.15,
+        col: target.visualCol,
+        color: const Color(0xFFFDE047),
+        isBig: true,
+      ));
+    }
+    if (attacker != null &&
+        attacker.hasGoldCollector &&
+        target.alive &&
+        target.hp > 0 &&
+        target.hp <= target.maxHp * 0.12) {
+      target.hp = 0;
+    }
 
     // Lifesteal & Hextech Gunblade ally heal
     if (attacker != null && dmg > 0) {
@@ -4531,9 +4756,39 @@ class CombatEngine {
         }
       }
 
-      // Takedown bonuses: Blue Buff, Challenger/Edgelord dash, Pentakill ramp
+      // Takedown bonuses: Blue Buff, Gold Collector, Luden's, Challenger/Edgelord dash, Pentakill ramp
       if (attacker != null && attacker.alive) {
         if (attacker.hasBlueBuff) attacker.damageAmp += 0.08;
+        if (attacker.hasGoldCollector && _rng.nextDouble() < 0.5) {
+          combatBonusGold[attacker.team] = (combatBonusGold[attacker.team] ?? 0) + 1;
+          floatingTexts.add(FloatingText(
+            text: '+1g',
+            row: target.visualRow - 0.15,
+            col: target.visualCol,
+            color: const Color(0xFFFACC15),
+          ));
+        }
+        if (attacker.hasLudens) {
+          final splashDmg = 140.0 + 0.8 * attacker.ap;
+          final nearby = units
+              .where((e) =>
+                  e.alive &&
+                  e.team != attacker.team &&
+                  HexGrid.hexDistance(target.row, target.col, e.row, e.col) <= 1)
+              .toList();
+          for (final e in nearby) {
+            if (!e.alive) continue;
+            _applyDamage(attacker, e, splashDmg, isMagic: true, canCrit: false);
+          }
+          effects.add(VisualEffect(
+            type: VfxType.burst,
+            row: target.visualRow,
+            col: target.visualCol,
+            radiusHex: 1.15,
+            color: const Color(0xFFA855F7),
+            duration: 0.32,
+          ));
+        }
         if (TraitMechanics.unitHasMechanic(attacker, 'pentakill', _mechTraitIds) &&
             (_teamMechanics[attacker.team]?['pentakill'] ?? 0) > 0) {
           attacker.pentakillTakedowns++;

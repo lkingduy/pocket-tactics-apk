@@ -955,11 +955,23 @@ class GameController extends ChangeNotifier {
     switch (aug.effectType) {
       case AugmentEffectType.goldNow:
         p.gold += aug.value.round();
+        if (aug.id == 's7_astral_gift' || aug.id == 's14_cypher_payout') {
+          p.freeRerolls += 2;
+        } else if (aug.id == 's12_charm_master' || aug.id == 's18_wisp_caller') {
+          p.freeRerolls += 3;
+        } else if (aug.id == 's16_quick_unlock') {
+          p.freeRerolls += 4;
+        } else if (aug.id == 's11_fortune_rain' || aug.id == 's17_celestial_gold') {
+          p.hp = (p.hp + 10).clamp(1, 125);
+          if (p.isHuman) humanTactician.displayHp = p.hp;
+        }
       case AugmentEffectType.xpNow:
         ShopManager.addXp(p, aug.value.round());
       case AugmentEffectType.extraMaxUnits:
         p.bonusMaxUnits += aug.value.round();
-        p.gold += 12;
+        if (aug.id == 'pris_new_recruit') {
+          p.gold += 12;
+        }
       case AugmentEffectType.bonusComponents:
         for (int i = 0; i < aug.value.round(); i++) {
           p.itemBag.add(ItemsData.standardComponentIds[
@@ -967,7 +979,7 @@ class GameController extends ChangeNotifier {
         }
       case AugmentEffectType.bonusInterestCap:
         p.bonusInterestCap += aug.value.round();
-        p.gold += 16;
+        p.gold += aug.id == 's9_leg_tahm' ? 22 : 16;
       case AugmentEffectType.freeRerollsPerRound:
         p.freeRerolls += aug.value.round();
       case AugmentEffectType.hpRegenPlayer:
@@ -983,7 +995,14 @@ class GameController extends ChangeNotifier {
       case AugmentEffectType.bonusRadiant:
         p.itemBag.add(ItemsData.radiantItems[
             _rng.nextInt(ItemsData.radiantItems.length)].id);
-        p.gold += 10;
+        if (aug.id == 's9_leg_tf') {
+          for (int i = 0; i < 2; i++) {
+            p.itemBag.add(ItemsData.standardComponentIds[
+                _rng.nextInt(ItemsData.standardComponentIds.length)]);
+          }
+        } else if (aug.id == 's8_hero_anvil' || aug.id == 's17_cosmic_offering') {
+          p.gold += 10;
+        }
       case AugmentEffectType.bonusSupport:
         p.itemBag.add(ItemsData.supportItems[
             _rng.nextInt(ItemsData.supportItems.length)].id);
@@ -999,7 +1018,9 @@ class GameController extends ChangeNotifier {
       case AugmentEffectType.bonusEmblem:
         final em = ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
         p.itemBag.add(em.id);
-        p.gold += 8;
+        if (aug.id == 's9_leg_urf') {
+          p.gold += 8;
+        }
       case AugmentEffectType.bonusFryingPan:
         p.itemBag.add('frying_pan');
         if (aug.value >= 2) {
@@ -1008,8 +1029,18 @@ class GameController extends ChangeNotifier {
           p.gold += 8;
         }
       case AugmentEffectType.bonusDuplicator:
-        for (int i = 0; i < aug.value.round(); i++) { p.itemBag.add('duplicator'); }
-        p.gold += 16;
+        for (int i = 0; i < aug.value.round(); i++) {
+          p.itemBag.add('duplicator');
+        }
+        if (aug.id == 's9_leg_leesin') {
+          p.freeRerolls += 3;
+        } else if (aug.id == 's10_heartsteel_beat') {
+          p.gold += 18;
+        } else if (aug.id == 's15_crystal_gambit') {
+          p.gold += 20;
+        } else {
+          p.gold += 16;
+        }
       case AugmentEffectType.bonusPowerSnax:
         p.powerSnaxCount += aug.value.round();
         if (aug.value >= 2) p.gold += 12;
@@ -1021,21 +1052,32 @@ class GameController extends ChangeNotifier {
         if (pool.isNotEmpty) {
           p.itemBag.add(pool[_rng.nextInt(pool.length)].id);
         }
-        if (aug.value >= 2) {
+        if (aug.id == 's7_dragon_hoard') {
           p.itemBag.add('duplicator');
-        } else {
+        } else if (aug.id == 's11_ink_arsenal') {
+          p.itemBag.add(ItemsData.artifactItems[
+              _rng.nextInt(ItemsData.artifactItems.length)].id);
+        } else if (aug.id == 's13_shimmer_empire') {
+          p.gold += 12;
+        } else if (aug.id == 's7_shimmer_crown') {
           p.gold += 8;
         }
       case AugmentEffectType.prismaticQuest:
         p.prismaticQuestProgress += 1;
-        if (aug.id == 's19_quest_heartsteel') {
-          p.gold += 25;
-          p.itemBag.add(ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)].id);
+        if (aug.id == 's19_quest_kda' || aug.id == 's19_quest_heartsteel') {
+          final matchingEmblems = ItemsData.emblems
+              .where((e) => set.emblemTraitFor(e.id)?.id == aug.traitId)
+              .toList();
+          final pick = matchingEmblems.isNotEmpty
+              ? matchingEmblems[_rng.nextInt(matchingEmblems.length)]
+              : ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
+          p.itemBag.add(pick.id);
+          if (aug.id == 's19_quest_heartsteel') {
+            p.gold += 25;
+          }
         } else if (aug.id == 's19_quest_ionicspark') {
           p.itemBag.add(ItemsData.radiantItems[
               _rng.nextInt(ItemsData.radiantItems.length)].id);
-        } else {
-          p.itemBag.add(ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)].id);
         }
       case AugmentEffectType.hackedDual:
         p.gold += aug.value.round();
@@ -1977,6 +2019,16 @@ class GameController extends ChangeNotifier {
     final res = activeCombat!.result!;
     lastDamageMeter = activeCombat!.liveDamageMeter;
     final isPvE = match.isPvERound;
+    final bonusGold0 = activeCombat!.combatBonusGold[0] ?? 0;
+    final bonusGold1 = activeCombat!.combatBonusGold[1] ?? 0;
+    if (bonusGold0 > 0) {
+      human.gold += bonusGold0;
+      showToast('Nhận +$bonusGold0 Vàng từ Trang Bị!');
+    }
+    if (!isPvE && bonusGold1 > 0) {
+      final opp = _getCurrentOpponent();
+      if (opp != null) opp.gold += bonusGold1;
+    }
     match.roundFeed.clear();
     tacticianPopups.clear();
 

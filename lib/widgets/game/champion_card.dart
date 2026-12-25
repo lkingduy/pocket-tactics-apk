@@ -220,12 +220,17 @@ void showChampionDetailDialog({
                   depth: 5.5,
                   glowColor: starLevel >= 4 ? PixelTheme.cyan : (isChosen ? PixelTheme.gold : null),
                 ),
-                child: SingleChildScrollView(
-                padding: const EdgeInsets.all(13),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Flexible(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(13, 13, 13, 8),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -722,8 +727,18 @@ void showChampionDetailDialog({
                         ],
                       ),
                     ],
-                    const SizedBox(height: 10),
-                    Wrap(
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(13, 8, 13, 11),
+              decoration: const BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: PixelTheme.border, width: 1),
+                ),
+              ),
+              child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       alignment: WrapAlignment.end,
@@ -816,9 +831,9 @@ void showChampionDetailDialog({
                         ),
                       ],
                     ),
+                    ),
                   ],
                 ),
-              ),
               ),
             ),
           );

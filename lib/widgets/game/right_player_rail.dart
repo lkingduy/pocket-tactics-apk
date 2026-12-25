@@ -267,20 +267,6 @@ class _RightPlayerRailState extends State<RightPlayerRail> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Positioned(
-              top: 1.5,
-              left: 10,
-              right: 10,
-              child: IgnorePointer(
-                child: Container(
-                  height: 1.2,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(1),
-                    color: const Color(0x48FFFFFF),
-                  ),
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
               child: Column(

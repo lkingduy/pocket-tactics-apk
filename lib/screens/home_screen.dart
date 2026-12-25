@@ -409,66 +409,48 @@ class _MenuCardState extends State<_MenuCard> {
           lipColor: Color.lerp(widget.color, Colors.black, 0.62)!,
           glowColor: widget.color,
         ),
-        child: Stack(
+        child: Row(
           children: [
-            Positioned(
-              top: -8,
-              left: 8,
-              right: 8,
-              child: IgnorePointer(
-                child: Container(
-                  height: 1.5,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(1),
-                    color: const Color(0x44FFFFFF),
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: PixelTheme.recessed25D(
+                base: widget.color.withValues(alpha: 0.22),
+                borderColor: widget.color.withValues(alpha: 0.7),
+                radius: 8,
+                borderWidth: 1.1,
+              ),
+              child: Icon(widget.icon, color: widget.color, size: 24),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.title,
+                    style: TextStyle(
+                      color: widget.color,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w900,
+                      shadows: const [
+                        Shadow(color: Colors.black, offset: Offset(0, 1.5), blurRadius: 2),
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 2),
+                  Text(
+                    widget.subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Color(0xFFCBD5E1),
+                      fontSize: 10.2,
+                    ),
+                  ),
+                ],
               ),
             ),
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: PixelTheme.recessed25D(
-                    base: widget.color.withValues(alpha: 0.22),
-                    borderColor: widget.color.withValues(alpha: 0.7),
-                    radius: 8,
-                    borderWidth: 1.1,
-                  ),
-                  child: Icon(widget.icon, color: widget.color, size: 24),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.title,
-                        style: TextStyle(
-                          color: widget.color,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w900,
-                          shadows: const [
-                            Shadow(color: Colors.black, offset: Offset(0, 1.5), blurRadius: 2),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        widget.subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFFCBD5E1),
-                          fontSize: 10.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_right, color: widget.color, size: 20),
-              ],
-            ),
+            Icon(Icons.chevron_right, color: widget.color, size: 20),
           ],
         ),
       ),

@@ -132,25 +132,7 @@ class Bevel25DSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        child,
-        Positioned(
-          top: 1.0,
-          left: radius * 0.6,
-          right: radius * 0.6,
-          child: IgnorePointer(
-            child: Container(
-              height: 1.5,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(1),
-                color: highlightColor,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
+    return child;
   }
 }
 
@@ -334,49 +316,29 @@ class _PixelButtonState extends State<PixelButton> {
               ),
           ],
         ),
-        child: Stack(
-          alignment: Alignment.center,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (enabled)
-              Positioned(
-                top: 0,
-                left: 6,
-                right: 6,
-                child: IgnorePointer(
-                  child: Container(
-                    height: 1.2,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(1),
-                      color: const Color(0x55FFFFFF),
-                    ),
-                  ),
+            if (widget.icon != null) ...[
+              Icon(
+                widget.icon,
+                size: widget.fontSize + 2,
+                color: enabled ? widget.textColor : PixelTheme.textMuted,
+              ),
+              const SizedBox(width: 4),
+            ],
+            Flexible(
+              child: Text(
+                widget.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: enabled ? widget.textColor : PixelTheme.textMuted,
+                  fontSize: widget.fontSize,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (widget.icon != null) ...[
-                  Icon(
-                    widget.icon,
-                    size: widget.fontSize + 2,
-                    color: enabled ? widget.textColor : PixelTheme.textMuted,
-                  ),
-                  const SizedBox(width: 4),
-                ],
-                Flexible(
-                  child: Text(
-                    widget.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: enabled ? widget.textColor : PixelTheme.textMuted,
-                      fontSize: widget.fontSize,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ],
             ),
           ],
         ),

@@ -314,6 +314,20 @@ class _GameScreenState extends State<GameScreen>
     if (unit != null) _showUnitInspector(unit);
   }
 
+  (double, double) _boardInsets(Size size) {
+    if (size.width <= 0) return (0.0, 0.0);
+    final leftSafe =
+        size.width >= 600 ? 116.0 : (size.width * 0.17).clamp(0.0, 116.0);
+    final rightSafe =
+        size.width >= 600 ? 124.0 : (size.width * 0.18).clamp(0.0, 124.0);
+    return (leftSafe, rightSafe);
+  }
+
+  HexLayout _boardLayout(Size size) {
+    final (leftSafe, rightSafe) = _boardInsets(size);
+    return HexGrid.computeLayout(size, leftSafe: leftSafe, rightSafe: rightSafe);
+  }
+
   void _onBoardTap(
     int row,
     int col, {
@@ -322,7 +336,7 @@ class _GameScreenState extends State<GameScreen>
   }) {
     if (gc.match.phase == MatchPhase.combat && gc.activeCombat != null) {
       if (boardPos != null && _boardSize.width > 0) {
-        final layout = HexGrid.computeLayout(_boardSize);
+        final layout = _boardLayout(_boardSize);
         final hitUnit = _findCombatUnitAt(boardPos, layout);
         if (hitUnit != null) {
           _showCombatUnitInspector(hitUnit);
@@ -772,10 +786,10 @@ class _GameScreenState extends State<GameScreen>
                                   ),
                                 ),
                               ),
-                              // Compact Zoom Controls (bottom-left above bench, subtle)
+                              // Compact Zoom Controls (top-left beside TraitRail, never covering corner units!)
                               Positioned(
                                 left: 122,
-                                bottom: 52,
+                                top: 6,
                                 child: _buildZoomControls(),
                               ),
                             ],
@@ -1195,7 +1209,8 @@ class _GameScreenState extends State<GameScreen>
       builder: (ctx, constraints) {
         _boardSize = constraints.biggest;
         _camera.clamp(_boardSize);
-        final layout = HexGrid.computeLayout(_boardSize);
+        final (leftSafe, rightSafe) = _boardInsets(_boardSize);
+        final layout = _boardLayout(_boardSize);
         final enemy = gc.match.isPvERound
             ? null
             : gc.match.findPlayer(gc.match.currentOpponentId ?? '');
@@ -1430,6 +1445,8 @@ class _GameScreenState extends State<GameScreen>
                 planningEffects: gc.planningEffects,
                 animTime: _animTime,
                 camera: _camera,
+                leftSafe: leftSafe,
+                rightSafe: rightSafe,
               ),
             ),
           ),
@@ -2433,60 +2450,40 @@ class _Tactile25DShopButtonState extends State<_Tactile25DShopButton> {
                 ),
             ],
           ),
-          child: Stack(
-            alignment: Alignment.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Crisp top glass specular sheen
-              Positioned(
-                top: 1.5,
-                left: 8,
-                right: 8,
-                child: IgnorePointer(
-                  child: Container(
-                    height: 1.8,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(1),
-                      color: const Color(0x55FFFFFF),
-                    ),
-                  ),
+              Icon(widget.icon, size: 19, color: Colors.white),
+              const SizedBox(height: 1),
+              Text(
+                widget.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 10.6,
+                  fontWeight: FontWeight.w900,
+                  height: 1.05,
                 ),
               ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(widget.icon, size: 19, color: Colors.white),
-                  const SizedBox(height: 1),
-                  Text(
-                    widget.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10.6,
-                      fontWeight: FontWeight.w900,
-                      height: 1.05,
-                    ),
+              const SizedBox(height: 2),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                decoration: PixelTheme.recessed25D(
+                  base: const Color(0x88000000),
+                  borderColor: const Color(0x33FFFFFF),
+                  radius: 6,
+                  borderWidth: 0.7,
+                ),
+                child: Text(
+                  widget.costText,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: PixelTheme.gold,
+                    fontSize: 9.0,
+                    fontWeight: FontWeight.w900,
                   ),
-                  const SizedBox(height: 2),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                    decoration: PixelTheme.recessed25D(
-                      base: const Color(0x88000000),
-                      borderColor: const Color(0x33FFFFFF),
-                      radius: 6,
-                      borderWidth: 0.7,
-                    ),
-                    child: Text(
-                      widget.costText,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        color: PixelTheme.gold,
-                        fontSize: 9.0,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),

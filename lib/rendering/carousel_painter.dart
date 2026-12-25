@@ -24,27 +24,35 @@ class CarouselPainter extends CustomPainter {
     canvas.save();
     canvas.clipRRect(clip);
 
-    // 1. Pixel Carousel Arena Backdrop + depth vignette
-    final bg = PixelAssetCache.instance.getCarouselArena();
-    if (bg != null) {
-      paintImage(
-        canvas: canvas,
-        rect: rect,
-        image: bg,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.none,
-      );
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..shader = RadialGradient(
-            radius: 0.9,
-            colors: const [Color(0x10050A14), Color(0x8803060C)],
-          ).createShader(rect),
-      );
-    } else {
-      canvas.drawRect(rect, Paint()..color = const Color(0xFF0A1020));
-    }
+    // 1. Cohesive 2.5D Procedural Seasonal Backdrop (no flat 2D arena underneath!)
+    final horizonColor = Color.lerp(set.tileAColor, set.primaryColor, 0.24)!;
+    final midColor = Color.lerp(set.tileBColor, const Color(0xFF0A1222), 0.58)!;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(horizonColor, const Color(0xFF091326), 0.48)!,
+            midColor,
+            const Color(0xFF050811),
+          ],
+          stops: const [0.0, 0.46, 1.0],
+        ).createShader(rect),
+    );
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.05),
+          radius: 0.92,
+          colors: [
+            set.primaryColor.withValues(alpha: 0.14),
+            const Color(0x9902050B),
+          ],
+        ).createShader(rect),
+    );
 
     final center = Offset(size.width * 0.5, size.height * 0.51);
     final ringRx = size.width * CarouselEngine.ringRadius;

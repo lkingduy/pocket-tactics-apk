@@ -170,6 +170,11 @@ class SynergyCalculator {
         active = null;
         activeIdx = 0;
       }
+      // Authentic TFT Set 15 Mentor (Sensei) rule: activates ONLY at exact 1 or 4 Mentors!
+      if (trait.id == 'mentor' && c != 1 && c != 4) {
+        active = null;
+        activeIdx = 0;
+      }
 
       if (active != null) {
         if (trait.teamWide) {

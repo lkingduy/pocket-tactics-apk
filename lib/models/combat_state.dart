@@ -83,6 +83,19 @@ class CombatUnit {
   bool hasQuicksilver;
   bool hasSteadfast;
   bool hasGuardbreaker;
+  bool hasWarmogs;
+  bool hasRadiantWarmogs;
+  bool hasShadowSelfBurn;
+  bool hasTacticiansCape;
+  bool hasTacticiansShield;
+  bool hasZhonyas;
+  bool hasAscension;
+  bool hasTrickstersClone;
+  bool hasGoldCollector;
+  bool hasSnipersFocus;
+  bool hasLudens;
+  bool hasMogulsMail;
+  bool hasSilvermere;
 
   // Item stack counters & timers
   int guinsooStacks;
@@ -91,6 +104,7 @@ class CombatUnit {
   int gargoyleTargetCount;
   int qssStacks;
   int statikkCounter;
+  int mogulsStacks;
   double archangelTimer;
   int attackCount;
   double sunfireTimer;
@@ -104,6 +118,9 @@ class CombatUnit {
   double crownguardTriggerAnim;
   double redemptionTimer;
   double dclawTimer;
+  double warmogsRegenTimer;
+  double capeGoldTimer;
+  double ascensionTimer;
   double brambleCd;
   double qssTickTimer;
   bool edgeOfNightTriggered;
@@ -111,6 +128,8 @@ class CombatUnit {
   bool sterakTriggered;
   bool vowTriggered;
   bool crownguardTriggered;
+  bool zhonyasTriggered;
+  bool ascensionTriggered;
   double crownguardTimer;
   double nashorTimer;
   double guardbreakerTimer;
@@ -303,12 +322,26 @@ class CombatUnit {
     this.hasQuicksilver = false,
     this.hasSteadfast = false,
     this.hasGuardbreaker = false,
+    this.hasWarmogs = false,
+    this.hasRadiantWarmogs = false,
+    this.hasShadowSelfBurn = false,
+    this.hasTacticiansCape = false,
+    this.hasTacticiansShield = false,
+    this.hasZhonyas = false,
+    this.hasAscension = false,
+    this.hasTrickstersClone = false,
+    this.hasGoldCollector = false,
+    this.hasSnipersFocus = false,
+    this.hasLudens = false,
+    this.hasMogulsMail = false,
+    this.hasSilvermere = false,
     this.guinsooStacks = 0,
     this.titanStacks = 0,
     this.archangelStacks = 0,
     this.gargoyleTargetCount = 0,
     this.qssStacks = 0,
     this.statikkCounter = 0,
+    this.mogulsStacks = 0,
     this.archangelTimer = 0,
     this.attackCount = 0,
     this.sunfireTimer = 0.8,
@@ -322,6 +355,9 @@ class CombatUnit {
     this.crownguardTriggerAnim = 0,
     this.redemptionTimer = 2.5,
     this.dclawTimer = 2.0,
+    this.warmogsRegenTimer = 1.0,
+    this.capeGoldTimer = 10.0,
+    this.ascensionTimer = 12.0,
     this.brambleCd = 0,
     this.qssTickTimer = 2.0,
     this.edgeOfNightTriggered = false,
@@ -329,6 +365,8 @@ class CombatUnit {
     this.sterakTriggered = false,
     this.vowTriggered = false,
     this.crownguardTriggered = false,
+    this.zhonyasTriggered = false,
+    this.ascensionTriggered = false,
     this.crownguardTimer = 8.0,
     this.nashorTimer = 0,
     this.guardbreakerTimer = 0,

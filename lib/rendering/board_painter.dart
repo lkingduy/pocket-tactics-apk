@@ -40,6 +40,8 @@ class BoardPainter extends CustomPainter {
   final List<VisualEffect> planningEffects;
   final double animTime;
   final BoardCamera? camera;
+  final double leftSafe;
+  final double rightSafe;
 
   BoardPainter({
     required this.set,
@@ -65,6 +67,8 @@ class BoardPainter extends CustomPainter {
     this.planningEffects = const [],
     this.animTime = 0,
     this.camera,
+    this.leftSafe = 0.0,
+    this.rightSafe = 0.0,
   });
 
   bool _isSpotlight(int r, int c) =>
@@ -87,73 +91,74 @@ class BoardPainter extends CustomPainter {
       canvas.translate(sx, sy);
     }
 
-    // 1. Arena Backdrop with 2.5D aerial perspective haze, depth vignette & volumetric god-rays
-    final arenaImg = PixelAssetCache.instance.getArena(set.id);
-    if (arenaImg != null) {
-      paintImage(
-        canvas: canvas,
-        rect: rect,
-        image: arenaImg,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.none,
-      );
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: const [
-              Color(0x52122038), // cool aerial horizon mist at far top
-              Color(0x10080C16),
-              Color(0x4A03060C),
-            ],
-            stops: const [0.0, 0.45, 1.0],
-          ).createShader(rect),
-      );
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(0, -0.10),
-            radius: 0.92,
-            colors: const [Color(0x0A060A12), Color(0x9903060C)],
-          ).createShader(rect),
-      );
-    } else {
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(0, -0.2),
-            radius: 0.95,
-            colors: [
-              Color.lerp(set.tileAColor, set.primaryColor, 0.24)!,
-              const Color(0xFF060912),
-            ],
-          ).createShader(rect),
-      );
-    }
+    // 1. Pure 2.5D Procedural Seasonal Backdrop (single unified arena — no 2D PNG grid behind!)
+    final skyTop = Color.lerp(set.primaryColor, const Color(0xFF0A1426), 0.72)!;
+    final skyMid = Color.lerp(set.tileAColor, set.tileBColor, 0.45)!;
+    final horizonGlow = Color.lerp(set.primaryColor, set.borderColor, 0.35)!;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            skyTop,
+            Color.lerp(skyMid, const Color(0xFF0C1528), 0.60)!,
+            const Color(0xFF070C17),
+            const Color(0xFF04070E),
+          ],
+          stops: const [0.0, 0.30, 0.68, 1.0],
+        ).createShader(rect),
+    );
+    // Distant soft atmospheric horizon mist band behind the 3D arena
+    final mistRect = Rect.fromLTWH(0, size.height * 0.04, size.width, size.height * 0.42);
+    canvas.drawRect(
+      mistRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            horizonGlow.withValues(alpha: 0.0),
+            horizonGlow.withValues(alpha: 0.14),
+            horizonGlow.withValues(alpha: 0.0),
+          ],
+        ).createShader(mistRect),
+    );
+    // Deep radial depth vignette around edges
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.06),
+          radius: 0.94,
+          colors: const [Color(0x08060A12), Color(0xB002050A)],
+        ).createShader(rect),
+    );
 
-    // Subtle warm/seasonal floor reflection beneath floating arena dais
+    final layout = HexGrid.computeLayout(
+      size,
+      leftSafe: leftSafe,
+      rightSafe: rightSafe,
+    );
+
+    // Subtle warm/seasonal floor reflection beneath floating 2.5D arena dais
+    final glowCenter = Offset(layout.boardCenterX, size.height * 0.56);
+    final glowRect = Rect.fromCenter(
+      center: glowCenter,
+      width: math.max(180.0, (size.width - leftSafe - rightSafe) * 0.95),
+      height: size.height * 0.72,
+    );
     canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(size.width * 0.5, size.height * 0.58),
-        width: size.width * 0.88,
-        height: size.height * 0.62,
-      ),
+      glowRect,
       Paint()
         ..blendMode = BlendMode.plus
         ..shader = RadialGradient(
           colors: [
-            set.primaryColor.withValues(alpha: 0.08),
+            set.primaryColor.withValues(alpha: 0.14),
             const Color(0x00000000),
           ],
-        ).createShader(Rect.fromCenter(
-          center: Offset(size.width * 0.5, size.height * 0.58),
-          width: size.width * 0.88,
-          height: size.height * 0.62,
-        )),
+        ).createShader(glowRect),
     );
 
     // Diagonal volumetric god-rays from top-left key light
@@ -162,7 +167,6 @@ class BoardPainter extends CustomPainter {
     // 2. Far-layer ambient particles (behind floating deck)
     _paintAmbientParticlesLayer(canvas, size, isNear: false);
 
-    final layout = HexGrid.computeLayout(size);
     final highlightPlayerSide = !isCombat &&
         !isScouting &&
         (selectedUnitId != null || hoverHex != null || draggingUnit != null);
@@ -457,10 +461,10 @@ class BoardPainter extends CustomPainter {
       );
     }
 
-    // 11. Screen-pinned Gold Interest Orbs along arena edges
-    _paintInterestOrbs(canvas, size, viewedPlayer, isLeft: true);
+    // 11. Screen-pinned Gold Interest Orbs cleanly beside the 2.5D deck edges
+    _paintInterestOrbs(canvas, size, layout, viewedPlayer, isLeft: true);
     if (enemyPlayer != null) {
-      _paintInterestOrbs(canvas, size, enemyPlayer!, isLeft: false);
+      _paintInterestOrbs(canvas, size, layout, enemyPlayer!, isLeft: false);
     }
 
     canvas.restore(); // End clip
@@ -473,12 +477,21 @@ class BoardPainter extends CustomPainter {
     );
   }
 
-  void _paintInterestOrbs(Canvas canvas, Size size, PlayerState p, {required bool isLeft}) {
+  void _paintInterestOrbs(
+    Canvas canvas,
+    Size size,
+    HexLayout layout,
+    PlayerState p, {
+    required bool isLeft,
+  }) {
     final cap = p.interestCap.clamp(5, 7);
     final lit = p.currentInterest;
-    final x = isLeft ? 16.0 : size.width - 16.0;
+    final deckCorners = layout.boardDeckCorners();
+    final x = isLeft
+        ? math.max(leftSafe + 10.0, deckCorners[3].dx - 16.0)
+        : math.min(size.width - rightSafe - 10.0, deckCorners[2].dx + 16.0);
     final spacing = 19.5;
-    final startY = isLeft ? size.height * 0.54 : size.height * 0.16;
+    final startY = isLeft ? size.height * 0.42 : size.height * 0.16;
 
     for (int i = 0; i < cap; i++) {
       final y = startY + i * spacing;
@@ -1126,14 +1139,15 @@ class BoardPainter extends CustomPainter {
   }
 
   void _paintArenaDeck3D(Canvas canvas, HexLayout layout) {
+    final s = (layout.radius / 22.0).clamp(0.65, 1.10);
     final corners = layout.boardDeckCorners();
     final deckTop = layout.boardDeckTopPath();
-    final plinth = layout.outerPlinthCorners(yDrop: 12.0);
-    const deckThick = 22.0;
-    const plinthThick = 14.0;
+    final plinth = layout.outerPlinthCorners(yDrop: 9.0 * s);
+    final deckThick = 15.0 * s;
+    final plinthThick = 7.0 * s;
     final frontWall = layout.boardDeckFrontWallPath(thickness: deckThick);
-    final leftWall = layout.boardDeckLeftWallPath(thickness: deckThick, bevelInset: 10.0);
-    final rightWall = layout.boardDeckRightWallPath(thickness: deckThick, bevelInset: 10.0);
+    final leftWall = layout.boardDeckLeftWallPath(thickness: deckThick, bevelInset: 8.5 * s);
+    final rightWall = layout.boardDeckRightWallPath(thickness: deckThick, bevelInset: 8.5 * s);
 
     // 1. Deep floating platform ambient drop shadow
     final plinthTop = Path()
@@ -1315,8 +1329,8 @@ class BoardPainter extends CustomPainter {
     }
     // Bottom foundation rim line
     canvas.drawLine(
-      corners[3] + const Offset(0, deckThick),
-      corners[2] + const Offset(0, deckThick),
+      corners[3] + Offset(0, deckThick),
+      corners[2] + Offset(0, deckThick),
       Paint()..strokeWidth = 1.6..color = const Color(0xFF020408),
     );
 
@@ -1374,14 +1388,14 @@ class BoardPainter extends CustomPainter {
     final flameCore = Color.lerp(flameColor, const Color(0xFFFFFFFF), 0.72)!;
 
     final targets = isFront
-        ? [(c[3] + const Offset(-10, -2), layout.nearScale), (c[2] + const Offset(10, -2), layout.nearScale)]
-        : [(c[0] + const Offset(-8, 2), layout.farScale * 0.85), (c[1] + const Offset(8, 2), layout.farScale * 0.85)];
+        ? [(c[3] + const Offset(-14, 2), layout.nearScale * 0.90), (c[2] + const Offset(14, 2), layout.nearScale * 0.90)]
+        : [(c[0] + const Offset(-11, 2), layout.farScale * 0.80), (c[1] + const Offset(11, 2), layout.farScale * 0.80)];
 
     for (int idx = 0; idx < targets.length; idx++) {
       final (basePos, sc) = targets[idx];
       final isLeft = idx == 0;
-      final pW = 14.0 * sc;
-      final pH = 26.0 * sc;
+      final pW = 11.5 * sc;
+      final pH = 22.0 * sc;
       final flick = math.sin(animTime * 9.0 + idx * 2.3 + (isFront ? 1.1 : 0.0));
 
       // Warm additive light pool cast on adjacent deck surface
