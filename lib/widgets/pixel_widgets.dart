@@ -714,7 +714,7 @@ void showItemRecipesDialog(
                           child: Text(
                             activeSet != null
                                 ? 'BẢNG GHÉP TRANG BỊ • ${activeSet!.name.toUpperCase()}'
-                                : 'BẢNG GHÉP TRANG BỊ (36 + XẺNG VÀNG)',
+                                : 'BẢNG GHÉP TRANG BỊ (36 + XẺNG & CHẢO VÀNG)',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -899,15 +899,53 @@ void showItemRecipesDialog(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          resultName,
-                                          softWrap: true,
-                                          style: TextStyle(
-                                            color: emblemTrait?.color ??
-                                                PixelTheme.gold,
-                                            fontSize: 11.4,
-                                            fontWeight: FontWeight.w900,
-                                          ),
+                                        Row(
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                resultName,
+                                                softWrap: true,
+                                                style: TextStyle(
+                                                  color: emblemTrait?.color ??
+                                                      PixelTheme.gold,
+                                                  fontSize: 11.4,
+                                                  fontWeight: FontWeight.w900,
+                                                ),
+                                              ),
+                                            ),
+                                            if (result.isEmblem) ...[
+                                              const SizedBox(width: 5),
+                                              Container(
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 4, vertical: 1),
+                                                decoration: BoxDecoration(
+                                                  color: result.isFryingPanEmblem
+                                                      ? const Color(0x44F59E0B)
+                                                      : const Color(0x44FACC15),
+                                                  borderRadius:
+                                                      BorderRadius.circular(4),
+                                                  border: Border.all(
+                                                    color: result.isFryingPanEmblem
+                                                        ? const Color(0xFFF59E0B)
+                                                        : const Color(0xFFFACC15),
+                                                    width: 0.7,
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  result.isFryingPanEmblem
+                                                      ? 'Ấn Chảo'
+                                                      : 'Ấn Xẻng',
+                                                  style: TextStyle(
+                                                    color: result.isFryingPanEmblem
+                                                        ? const Color(0xFFFCD34D)
+                                                        : const Color(0xFFFEF08A),
+                                                    fontSize: 8.2,
+                                                    fontWeight: FontWeight.w900,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ],
                                         ),
                                         const SizedBox(height: 2),
                                         Text(

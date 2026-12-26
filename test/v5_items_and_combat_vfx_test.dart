@@ -36,10 +36,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('TFT 32x32 pixel item icons', () {
-    test('all 50 TFT item PNGs exist and are exactly 32x32 pixels', () {
+    test('all 50 legacy TFT item PNGs are 32x32 and promoted Frying Pan items are 64x64', () {
+      const hdCoreIds = {'frying_pan', 'tacticians_cape', 'tacticians_shield'};
       final expectedIds = <String>{
         for (final item in ItemsData.allItems)
-          item.isEmblem ? 'emblem_gold' : item.id,
+          if (!hdCoreIds.contains(item.id))
+            item.isEmblem ? 'emblem_gold' : item.id,
         'duplicator',
         'remover',
         'reforger',
@@ -53,6 +55,12 @@ void main() {
         expect(file.existsSync(), isTrue, reason: 'Missing item icon: ${file.path}');
         final (w, h) = _readPngDimensions(file);
         expect((w, h), (32, 32), reason: 'Expected 32x32 PNG for $id, got ${w}x$h');
+      }
+      for (final id in hdCoreIds) {
+        final file = File('assets/items/$id.png');
+        expect(file.existsSync(), isTrue, reason: 'Missing HD item icon: ${file.path}');
+        final (w, h) = _readPngDimensions(file);
+        expect((w, h), (64, 64), reason: 'Expected 64x64 PNG for $id, got ${w}x$h');
       }
     });
   });

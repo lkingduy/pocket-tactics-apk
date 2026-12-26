@@ -4,6 +4,8 @@ import '../../models/match_state.dart';
 import '../../models/player_state.dart';
 import '../pixel_widgets.dart';
 
+import 'augment_bar.dart';
+
 enum RightDrawerMode { none, damage }
 
 /// Compact right-side TFT avatar HP strip + toggle button for the collapsible
@@ -11,6 +13,8 @@ enum RightDrawerMode { none, damage }
 class RightPlayerRail extends StatelessWidget {
   final MatchState match;
   final PlayerState viewedPlayer;
+  final PlayerState? enemyPlayer;
+  final bool isCombat;
   final List<DamageMeterEntry> damageEntries;
   final RightDrawerMode drawerMode;
   final void Function(String playerId) onScout;
@@ -20,6 +24,8 @@ class RightPlayerRail extends StatelessWidget {
     super.key,
     required this.match,
     required this.viewedPlayer,
+    this.enemyPlayer,
+    this.isCombat = false,
     required this.damageEntries,
     required this.drawerMode,
     required this.onScout,
@@ -55,7 +61,7 @@ class RightPlayerRail extends StatelessWidget {
             ),
           ),
         ),
-        // 64dp Player Avatar HP Strip (fits 3-digit HP like 100 / 125 without clipping)
+        // 64dp Player Avatar HP Strip (with dedicated top slot for enemy Augments during combat)
         Container(
           width: 64,
           decoration: const BoxDecoration(
@@ -64,10 +70,29 @@ class RightPlayerRail extends StatelessWidget {
               left: BorderSide(color: PixelTheme.tftGoldDeep, width: 0.9),
             ),
           ),
-          child: ListView.separated(
-            padding: EdgeInsets.fromLTRB(3, 4, 3, hpBottomClearance),
-            itemCount: match.rankedPlayers.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 3.5),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (isCombat &&
+                  enemyPlayer != null &&
+                  enemyPlayer!.augmentIds.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(3, 4, 3, 2),
+                  child: TftAugmentBar(
+                    key: const Key('enemy_augment_bar'),
+                    player: enemyPlayer!,
+                    opponent: viewedPlayer,
+                    isCombat: true,
+                    showEmptySlots: false,
+                    compact: true,
+                    miniHeader: true,
+                  ),
+                ),
+              Expanded(
+                child: ListView.separated(
+                  padding: EdgeInsets.fromLTRB(3, 4, 3, hpBottomClearance),
+                  itemCount: match.rankedPlayers.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 3.5),
             itemBuilder: (_, idx) {
               final p = match.rankedPlayers[idx];
               final isViewed = viewedPlayer.id == p.id;
@@ -161,6 +186,9 @@ class RightPlayerRail extends StatelessWidget {
                 ),
               );
             },
+          ),
+              ),
+            ],
           ),
         ),
       ],

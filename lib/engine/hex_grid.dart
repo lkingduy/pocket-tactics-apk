@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+import '../rendering/arena_3d_projection.dart';
 
 /// 7 columns x 8 rows odd-r offset hex grid (rows 0-3 enemy, 4-7 player).
 class HexCoord {
@@ -131,9 +132,9 @@ class HexGrid {
     return HexCoord(rows - 1 - row, cols - 1 - col);
   }
 
-  /// Computes 2.5D perspective hex geometry fitted cleanly inside [size]
+  /// Computes true 3D pinhole-projected hex geometry fitted cleanly inside [size]
   /// (and inside optional [leftSafe]/[rightSafe]/[topSafe]/[bottomSafe] margins
-  /// so floating HUD rails and the raised bench never obscure corner units).
+  /// so floating HUD rails, Augment bars, and the raised bench never obscure units).
   static HexLayout computeLayout(
     Size size, {
     double leftSafe = 0.0,
@@ -143,47 +144,33 @@ class HexGrid {
   }) {
     const sqrt3 = 1.7320508075688772;
     const double tiltY = 0.64;
-    const double farScale = 0.72;
-    const double nearScale = 1.14;
 
-    double scaleAt(double row) =>
-        farScale + (nearScale - farScale) * (row / (rows - 1)).clamp(0.0, 1.0);
+    final cam = Arena3DCamera.fitBoard(
+      size,
+      leftSafe: leftSafe,
+      rightSafe: rightSafe,
+      topSafe: topSafe,
+      bottomSafe: bottomSafe,
+      pitchDegrees: 41.0,
+      fovDegrees: 34.0,
+    );
 
-    final normYs = List<double>.filled(rows, 0.0);
-    for (int r = 1; r < rows; r++) {
-      final avgSc = 0.5 * (scaleAt((r - 1).toDouble()) + scaleAt(r.toDouble()));
-      normYs[r] = normYs[r - 1] + 1.5 * tiltY * avgSc;
-    }
+    final radius = math.max(10.0, cam.baseScale);
+    final farProj = cam.project(0.0, 0.0, -3.5 * 1.5);
+    final nearProj = cam.project(0.0, 0.0, 3.5 * 1.5);
+    final farScale = (farProj.scale / radius).clamp(0.55, 0.98);
+    final nearScale = (nearProj.scale / radius).clamp(1.02, 1.45);
+    final originX = cam.screenCenterX - sqrt3 * radius * 3.25;
 
-    // Reserve headroom for row-0 HP bars/crests and bottom room for row-7 full
-    // champion sprites, pedestals, item sockets, and the raised 3D bench trough.
-    final topPad = topSafe > 0.0 ? topSafe + 10.0 : math.max(36.0, size.height * 0.13);
-    final bottomPad = bottomSafe > 0.0
-        ? bottomSafe + 12.0
-        : math.max(58.0, size.height * 0.185);
-    final usableW = math.max(120.0, size.width - leftSafe - rightSafe - 16.0);
-    final usableH = math.max(80.0, size.height - topPad - bottomPad);
-
-    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 1.45;
-    final vertFactor = normYs[rows - 1] + (farScale * 0.6 + nearScale * 0.7) * tiltY;
-    final maxRByW = usableW / horizFactor;
-    final maxRByH = usableH / vertFactor;
-    final radius = math.max(10.0, math.min(maxRByW, maxRByH));
-
-    final boardSpanY = normYs[rows - 1] * radius;
-    final topY = topPad + (usableH - boardSpanY) / 2.0;
-    final boardCenterX = leftSafe + math.max(0.0, size.width - leftSafe - rightSafe) / 2.0;
-
-    final originX = boardCenterX - sqrt3 * radius * 3.25;
     return HexLayout(
       radius: radius,
       originX: originX,
-      originY: topY,
-      boardCenterX: boardCenterX,
+      originY: farProj.screen.dy,
+      boardCenterX: cam.screenCenterX,
       tiltY: tiltY,
       farScale: farScale,
       nearScale: nearScale,
-      normRowYs: normYs,
+      camera3D: cam,
     );
   }
 }
@@ -197,23 +184,53 @@ class HexLayout {
   final double farScale;
   final double nearScale;
   final List<double> normRowYs;
+  final Arena3DCamera? camera3D;
 
   const HexLayout({
     required this.radius,
     required this.originX,
     required this.originY,
     this.boardCenterX = 0.0,
-    this.tiltY = 0.68,
+    this.tiltY = 0.64,
     this.farScale = 0.76,
     this.nearScale = 1.12,
     this.normRowYs = const [],
+    this.camera3D,
   });
 
   static const double _sqrt3 = 1.7320508075688772;
   static const double _midCol = 3.25;
+  static const double _midRow = 3.5;
+
+  /// World-space `(wx, wz)` position of odd-r hex coordinate ([row], [col]).
+  static ({double x, double z}) worldPosOf(double row, double col) {
+    final stagger = row.round().isOdd ? 0.5 : 0.0;
+    return (
+      x: _sqrt3 * (col + stagger - _midCol),
+      z: 1.5 * (row - _midRow),
+    );
+  }
+
+  /// Continuous world-space `(wx, wz)` position for animated movement / projectiles.
+  static ({double x, double z}) worldPosOfFloat(double row, double col) {
+    final rowFloor = row.floor();
+    final rowCeil = row.ceil();
+    final frac = row - rowFloor;
+    final staggerFloor = rowFloor.isOdd ? 0.5 : 0.0;
+    final staggerCeil = rowCeil.isOdd ? 0.5 : 0.0;
+    final stagger = staggerFloor + (staggerCeil - staggerFloor) * frac;
+    return (
+      x: _sqrt3 * (col + stagger - _midCol),
+      z: 1.5 * (row - _midRow),
+    );
+  }
 
   /// Perspective depth scale multiplier for a given grid row (0 = far, 7 = near).
   double perspectiveScaleAt(double row) {
+    if (camera3D != null) {
+      final wz = 1.5 * (row - _midRow);
+      return (camera3D!.project(0.0, 0.0, wz).scale / radius).clamp(0.45, 2.0);
+    }
     final t = (row / (HexGrid.rows - 1)).clamp(0.0, 1.0);
     return farScale + (nearScale - farScale) * t;
   }
@@ -236,6 +253,10 @@ class HexLayout {
   }
 
   Offset centerOf(double row, double col) {
+    if (camera3D != null) {
+      final wp = worldPosOf(row, col);
+      return camera3D!.project(wp.x, 0.0, wp.z).screen;
+    }
     final sc = perspectiveScaleAt(row);
     final stagger = row.round().isOdd ? 0.5 : 0.0;
     final cx = boardCenterX > 0 ? boardCenterX : originX + _sqrt3 * radius * _midCol;
@@ -245,6 +266,10 @@ class HexLayout {
   }
 
   Offset centerOfFloat(double row, double col) {
+    if (camera3D != null) {
+      final wp = worldPosOfFloat(row, col);
+      return camera3D!.project(wp.x, 0.0, wp.z).screen;
+    }
     final rowFloor = row.floor();
     final rowCeil = row.ceil();
     final frac = row - rowFloor;
@@ -258,8 +283,26 @@ class HexLayout {
     return Offset(x, y);
   }
 
-  /// Perspective-accurate elliptical hit-test for all 56 hex tiles.
+  /// Exact 3D ground-plane raycast hit-test for all 56 hex tiles.
   HexCoord? hitTest(Offset point) {
+    if (camera3D != null) {
+      final wp = camera3D!.unprojectGround(point);
+      HexCoord? best;
+      double bestDist = 0.96;
+      for (int r = 0; r < HexGrid.rows; r++) {
+        for (int c = 0; c < HexGrid.cols; c++) {
+          final hc = worldPosOf(r.toDouble(), c.toDouble());
+          final dx = wp.x - hc.x;
+          final dz = wp.z - hc.z;
+          final d = math.sqrt(dx * dx + dz * dz);
+          if (d < bestDist) {
+            bestDist = d;
+            best = HexCoord(r, c);
+          }
+        }
+      }
+      return best;
+    }
     HexCoord? best;
     double bestDist = 0.98;
     for (int r = 0; r < HexGrid.rows; r++) {
@@ -278,6 +321,26 @@ class HexLayout {
       }
     }
     return best;
+  }
+
+  /// Returns the screen bounding box covering all 56 hex tiles (useful for zero-overlap layout tests).
+  Rect boardHexBounds() {
+    double minX = double.infinity;
+    double minY = double.infinity;
+    double maxX = double.negativeInfinity;
+    double maxY = double.negativeInfinity;
+    for (int r = 0; r < HexGrid.rows; r++) {
+      for (int c = 0; c < HexGrid.cols; c++) {
+        final verts = hexVerticesAt(r.toDouble(), c.toDouble(), scale: 0.98);
+        for (final v in verts) {
+          if (v.dx < minX) minX = v.dx;
+          if (v.dy < minY) minY = v.dy;
+          if (v.dx > maxX) maxX = v.dx;
+          if (v.dy > maxY) maxY = v.dy;
+        }
+      }
+    }
+    return Rect.fromLTRB(minX, minY, maxX, maxY);
   }
 
   /// Returns a perspective-tilted hexagon path centered at [center].
@@ -299,12 +362,23 @@ class HexLayout {
   }
 
   /// Returns the 6 screen-space projected vertices of the hexagon at ([row], [col]).
+  /// Uses true 3D vertex projection when [camera3D] is attached so adjacent edges align seamlessly.
   List<Offset> hexVerticesAt(
     double row,
     double col, {
     double scale = 0.94,
     double yOffset = 0.0,
+    double elevationY = 0.0,
   }) {
+    if (camera3D != null) {
+      final wp = worldPosOfFloat(row, col);
+      return List<Offset>.generate(6, (i) {
+        final angle = (60 * i - 30) * math.pi / 180.0;
+        final vx = wp.x + scale * math.cos(angle);
+        final vz = wp.z + scale * math.sin(angle);
+        return camera3D!.project(vx, elevationY, vz).screen + Offset(0, yOffset);
+      });
+    }
     final sc = perspectiveScaleAt(row);
     final center = centerOfFloat(row, col) + Offset(0, yOffset);
     final r = radius * scale * sc;
@@ -317,8 +391,29 @@ class HexLayout {
     });
   }
 
-  /// Returns the 2.5D perspective-projected hexagon path for grid coordinate ([row], [col]).
-  Path hexPathAt(double row, double col, {double scale = 0.94, double yOffset = 0.0}) {
+  /// Returns the true 3D perspective-projected hexagon path for grid coordinate ([row], [col]).
+  Path hexPathAt(
+    double row,
+    double col, {
+    double scale = 0.94,
+    double yOffset = 0.0,
+    double elevationY = 0.0,
+  }) {
+    if (camera3D != null) {
+      final pts = hexVerticesAt(
+        row,
+        col,
+        scale: scale,
+        yOffset: yOffset,
+        elevationY: elevationY,
+      );
+      final path = Path()..moveTo(pts[0].dx, pts[0].dy);
+      for (int i = 1; i < 6; i++) {
+        path.lineTo(pts[i].dx, pts[i].dy);
+      }
+      path.close();
+      return path;
+    }
     final center = centerOfFloat(row, col) + Offset(0, yOffset);
     return hexPath(center, scale: scale, depthScale: perspectiveScaleAt(row));
   }
@@ -335,7 +430,6 @@ class HexLayout {
     final sc = perspectiveScaleAt(row);
     final h = thickness * sc;
     final pts = hexVerticesAt(row, col, scale: scale, yOffset: yOffset);
-    // Bottom-facing edges in screen space: (0->1), (1->2), (2->3)
     Path quad(Offset a, Offset b) => Path()
       ..moveTo(a.dx, a.dy)
       ..lineTo(b.dx, b.dy)
@@ -345,8 +439,23 @@ class HexLayout {
     return [quad(pts[0], pts[1]), quad(pts[1], pts[2]), quad(pts[2], pts[3])];
   }
 
-  /// Trapezoidal 2.5D deck corners: [topLeft, topRight, bottomRight, bottomLeft].
-  List<Offset> boardDeckCorners({double marginX = 0.72, double marginY = 0.62}) {
+  /// True 3D projected arena deck corners: [topLeft, topRight, bottomRight, bottomLeft].
+  List<Offset> boardDeckCorners({
+    double marginX = 0.72,
+    double marginY = 0.62,
+    double y = 0.0,
+  }) {
+    if (camera3D != null) {
+      final halfW = _sqrt3 * (3.25 + marginX);
+      final zTop = -1.5 * _midRow - (1.0 + marginY * 0.45);
+      final zBot = 1.5 * _midRow + (1.0 + marginY * 0.48);
+      return camera3D!.projectPoints([
+        (-halfW, y, zTop),
+        (halfW, y, zTop),
+        (halfW, y, zBot),
+        (-halfW, y, zBot),
+      ]);
+    }
     final topLeft = centerOf(0, -marginX) +
         Offset(-radius * farScale * 0.48, -radius * farScale * tiltY * (1.0 + marginY * 0.48));
     final topRight = centerOf(0, (HexGrid.cols - 1) + marginX) +
@@ -358,8 +467,12 @@ class HexLayout {
     return [topLeft, topRight, bottomRight, bottomLeft];
   }
 
-  /// Wider lower terraced plinth corners sitting beneath the main raised deck.
+  /// Wider lower terraced plinth corners sitting beneath the main raised 3D island deck.
   List<Offset> outerPlinthCorners({double yDrop = 10.0}) {
+    if (camera3D != null) {
+      final worldDrop = -yDrop / math.max(12.0, radius);
+      return boardDeckCorners(marginX: 1.05, marginY: 0.92, y: worldDrop);
+    }
     final c = boardDeckCorners(marginX: 1.05, marginY: 0.92);
     return [
       c[0] + Offset(-4.0, yDrop * 0.45),
@@ -381,6 +494,16 @@ class HexLayout {
 
   Path boardDeckFrontWallPath({double thickness = 22.0}) {
     final c = boardDeckCorners();
+    if (camera3D != null) {
+      final worldDepth = thickness / math.max(12.0, radius);
+      final b = boardDeckCorners(y: -worldDepth);
+      return Path()
+        ..moveTo(c[3].dx, c[3].dy)
+        ..lineTo(c[2].dx, c[2].dy)
+        ..lineTo(b[2].dx, b[2].dy)
+        ..lineTo(b[3].dx, b[3].dy)
+        ..close();
+    }
     return Path()
       ..moveTo(c[3].dx, c[3].dy)
       ..lineTo(c[2].dx, c[2].dy)
@@ -397,6 +520,16 @@ class HexLayout {
     double marginY = 0.62,
   }) {
     final c = boardDeckCorners(marginX: marginX, marginY: marginY);
+    if (camera3D != null) {
+      final worldDepth = thickness / math.max(12.0, radius);
+      final b = boardDeckCorners(marginX: marginX, marginY: marginY, y: -worldDepth);
+      return Path()
+        ..moveTo(c[0].dx, c[0].dy)
+        ..lineTo(c[3].dx, c[3].dy)
+        ..lineTo(b[3].dx - bevelInset * 0.25, b[3].dy)
+        ..lineTo(b[0].dx - bevelInset * 0.25, b[0].dy)
+        ..close();
+    }
     return Path()
       ..moveTo(c[0].dx, c[0].dy)
       ..lineTo(c[3].dx, c[3].dy)
@@ -413,6 +546,16 @@ class HexLayout {
     double marginY = 0.62,
   }) {
     final c = boardDeckCorners(marginX: marginX, marginY: marginY);
+    if (camera3D != null) {
+      final worldDepth = thickness / math.max(12.0, radius);
+      final b = boardDeckCorners(marginX: marginX, marginY: marginY, y: -worldDepth);
+      return Path()
+        ..moveTo(c[1].dx, c[1].dy)
+        ..lineTo(c[2].dx, c[2].dy)
+        ..lineTo(b[2].dx + bevelInset * 0.25, b[2].dy)
+        ..lineTo(b[1].dx + bevelInset * 0.25, b[1].dy)
+        ..close();
+    }
     return Path()
       ..moveTo(c[1].dx, c[1].dy)
       ..lineTo(c[2].dx, c[2].dy)

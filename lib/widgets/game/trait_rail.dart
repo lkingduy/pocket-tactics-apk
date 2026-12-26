@@ -6,13 +6,14 @@ import '../../models/item.dart';
 import '../../models/player_state.dart';
 import '../../models/set_definition.dart';
 import '../pixel_widgets.dart';
+import 'augment_bar.dart';
 import 'item_shelf_drawer.dart';
 import 'trait_icon.dart';
 
 enum LeftRailTab { traits, items }
 
-/// Merged TFT Mobile left rail combining active Traits and the Item Shelf drawer
-/// under a compact 2-tab bar right below the top HUD.
+/// Merged TFT Mobile left rail combining active Traits, the dedicated Augment bar,
+/// and the Item Shelf drawer under a compact 2-tab bar right below the top HUD.
 class LeftTftRail extends StatefulWidget {
   final List<ActiveTrait> traits;
   final void Function(ActiveTrait activeTrait) onTraitTap;
@@ -21,6 +22,10 @@ class LeftTftRail extends StatefulWidget {
   final SetDefinition set;
   final PlayerState human;
   final PlayerState? viewedPlayer;
+  final PlayerState? opponentPlayer;
+  final bool isCombat;
+  final bool isScouting;
+  final Widget? charmOfferBanner;
   final String? selectedItemId;
   final bool gamepadItemsActive;
   final int itemCursor;
@@ -39,6 +44,10 @@ class LeftTftRail extends StatefulWidget {
     required this.set,
     required this.human,
     this.viewedPlayer,
+    this.opponentPlayer,
+    this.isCombat = false,
+    this.isScouting = false,
+    this.charmOfferBanner,
     required this.selectedItemId,
     required this.gamepadItemsActive,
     required this.itemCursor,
@@ -140,6 +149,23 @@ class _LeftTftRailState extends State<LeftTftRail> {
             ],
           ),
           const SizedBox(height: 3),
+          if (widget.set.features.hasAugments ||
+              (widget.viewedPlayer ?? widget.human).augmentIds.isNotEmpty) ...[
+            TftAugmentBar(
+              key: const Key('player_augment_bar'),
+              player: widget.viewedPlayer ?? widget.human,
+              opponent: widget.opponentPlayer,
+              isCombat: widget.isCombat,
+              showEmptySlots: widget.set.features.hasAugments,
+              embedded: true,
+              isScouting: widget.isScouting,
+            ),
+            const SizedBox(height: 3),
+          ],
+          if (widget.charmOfferBanner != null) ...[
+            widget.charmOfferBanner!,
+            const SizedBox(height: 3),
+          ],
           Expanded(
             child: isItems
                 ? Container(

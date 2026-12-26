@@ -15,6 +15,9 @@ class TftAugmentBar extends StatelessWidget {
   final bool showEmptySlots;
   final bool compact;
   final bool alignRight;
+  final bool embedded;
+  final bool miniHeader;
+  final bool isScouting;
 
   const TftAugmentBar({
     super.key,
@@ -24,6 +27,9 @@ class TftAugmentBar extends StatelessWidget {
     this.showEmptySlots = true,
     this.compact = false,
     this.alignRight = false,
+    this.embedded = false,
+    this.miniHeader = false,
+    this.isScouting = false,
   });
 
   static IconData iconForEffect(AugmentEffectType type) => switch (type) {
@@ -74,7 +80,105 @@ class TftAugmentBar extends StatelessWidget {
     }
 
     final slotCount = showEmptySlots ? 3 : chosen.length;
-    final hexSize = compact ? 24.0 : 28.0;
+    final hexSize = miniHeader ? 16.0 : (embedded ? 20.0 : (compact ? 24.0 : 28.0));
+
+    final borderCol = chosen.isNotEmpty
+        ? tierPrimaryColor(chosen.last.tier).withValues(alpha: 0.65)
+        : PixelTheme.tftGoldDeep.withValues(alpha: 0.55);
+
+    if (miniHeader) {
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showAugmentsInspectorDialog(
+          context,
+          player: opponent ?? player,
+          opponent: opponent != null ? player : null,
+          isCombat: isCombat,
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+          decoration: BoxDecoration(
+            color: const Color(0xEE1A0E14),
+            borderRadius: BorderRadius.circular(5),
+            border: Border.all(
+              color: chosen.isNotEmpty
+                  ? tierPrimaryColor(chosen.last.tier).withValues(alpha: 0.72)
+                  : const Color(0xFF7F1D1D),
+              width: 0.9,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'ĐỊCH ${chosen.length}',
+                style: const TextStyle(
+                  color: Color(0xFFFCA5A5),
+                  fontSize: 6.8,
+                  fontWeight: FontWeight.w900,
+                  height: 1.0,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (int i = 0; i < slotCount; i++) ...[
+                    _AugmentHexMedallion(augment: chosen[i], size: hexSize),
+                    if (i < slotCount - 1) const SizedBox(width: 2),
+                  ],
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (embedded) {
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => showAugmentsInspectorDialog(
+          context,
+          player: player,
+          opponent: opponent,
+          isCombat: isCombat,
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3.5),
+          decoration: BoxDecoration(
+            color: const Color(0xE00A0F1A),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: borderCol, width: 1.0),
+          ),
+          child: Row(
+            children: [
+              for (int i = 0; i < slotCount; i++) ...[
+                if (i < chosen.length)
+                  _AugmentHexMedallion(augment: chosen[i], size: hexSize)
+                else
+                  _EmptyAugmentHex(size: hexSize),
+                if (i < slotCount - 1) const SizedBox(width: 2.5),
+              ],
+              const Spacer(),
+              Text(
+                isScouting ? 'Soi ${chosen.length}' : '${chosen.length}/3',
+                style: TextStyle(
+                  color: isScouting
+                      ? PixelTheme.cyan
+                      : (chosen.isNotEmpty
+                          ? tierPrimaryColor(chosen.last.tier)
+                          : PixelTheme.textMuted),
+                  fontSize: 8.2,
+                  fontWeight: FontWeight.w900,
+                  height: 1.0,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -89,12 +193,7 @@ class TftAugmentBar extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xCC0A0F1A),
           borderRadius: BorderRadius.circular(9),
-          border: Border.all(
-            color: chosen.isNotEmpty
-                ? tierPrimaryColor(chosen.last.tier).withValues(alpha: 0.65)
-                : PixelTheme.tftGoldDeep.withValues(alpha: 0.55),
-            width: 1.0,
-          ),
+          border: Border.all(color: borderCol, width: 1.0),
           boxShadow: const [
             BoxShadow(
               color: Color(0x88000000),

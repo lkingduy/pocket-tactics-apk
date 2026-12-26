@@ -393,7 +393,11 @@ class CarouselPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.2
-          ..color = slot.itemId == 'spatula' || slot.itemId == 'tacticians_crown'
+          ..color = slot.itemId == 'spatula' ||
+                  slot.itemId == 'frying_pan' ||
+                  slot.itemId == 'tacticians_crown' ||
+                  slot.itemId == 'tacticians_cape' ||
+                  slot.itemId == 'tacticians_shield'
               ? const Color(0xFFFACC15)
               : const Color(0xFF94A3B8),
       );

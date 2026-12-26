@@ -205,7 +205,25 @@ class PixelAssetCache {
           if (img != null) _items[item.id] = img;
         }));
       }
-      for (final extra in const ['duplicator', 'remover', 'reforger', 'emblem_gold', 'spatula', 'tacticians_crown']) {
+      for (final extra in const [
+        'duplicator',
+        'remover',
+        'reforger',
+        'emblem_gold',
+        'spatula',
+        'frying_pan',
+        'tacticians_crown',
+        'tacticians_cape',
+        'tacticians_shield',
+        'emblem_pan_sword',
+        'emblem_pan_bow',
+        'emblem_pan_rod',
+        'emblem_pan_tear',
+        'emblem_pan_vest',
+        'emblem_pan_cloak',
+        'emblem_pan_belt',
+        'emblem_pan_glove',
+      ]) {
         futures.add(_decodePath('assets/items/$extra.png').then((img) {
           if (img != null) _items[extra] = img;
         }));

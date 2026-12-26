@@ -288,6 +288,22 @@ class AugmentsData {
       effectType: AugmentEffectType.combatStats,
       combatBonus: StatBonus(critChance: 0.35, lifesteal: 0.25, damageAmp: 0.24),
     ),
+    AugmentDefinition(
+      id: 'gold_frying_pan',
+      name: 'Chảo Vàng May Mắn',
+      description: 'Nhận ngay 1 Chảo Vàng & +6 Vàng.',
+      tier: AugmentTier.gold,
+      effectType: AugmentEffectType.bonusFryingPan,
+      value: 1,
+    ),
+    AugmentDefinition(
+      id: 'pris_pan_spatula_duo',
+      name: 'Song Kiếm Xẻng Chảo',
+      description: 'Nhận ngay 1 Chảo Vàng, 1 Xẻng Vàng & +1 Búa Rèn!',
+      tier: AugmentTier.prismatic,
+      effectType: AugmentEffectType.bonusFryingPan,
+      value: 2,
+    ),
   ];
 
   static final Map<String, AugmentDefinition> _byId = {

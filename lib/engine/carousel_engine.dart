@@ -46,6 +46,7 @@ class CarouselEngine {
       itemPool = [
         ...ItemsData.standardComponentIds,
         if (rng.nextDouble() < 0.45) 'spatula',
+        if (rng.nextDouble() < 0.45) 'frying_pan',
       ];
     } else if (stage == 3) {
       champPool = set.champions
@@ -54,6 +55,7 @@ class CarouselEngine {
       itemPool = [
         ...ItemsData.standardComponentIds,
         if (rng.nextDouble() < 0.55) 'spatula',
+        if (rng.nextDouble() < 0.55) 'frying_pan',
       ];
     } else {
       champPool = set.champions
@@ -62,7 +64,10 @@ class CarouselEngine {
       itemPool = [
         ...ItemsData.combinedItems.map((e) => e.id),
         'spatula',
+        'frying_pan',
         'tacticians_crown',
+        'tacticians_cape',
+        'tacticians_shield',
       ];
     }
     champPool.shuffle(rng);
@@ -273,9 +278,11 @@ class CarouselEngine {
       final (sx, sy) = s.positionAt(state.rotationAngle, radius: ringRadius);
       final dist = math.sqrt((sx - actor.x) * (sx - actor.x) + (sy - actor.y) * (sy - actor.y));
       final champCost = set.getChampion(s.championId)?.cost ?? 1;
-      final itemBonus = s.itemId == 'tacticians_crown'
+      final itemBonus = (s.itemId == 'tacticians_crown' ||
+              s.itemId == 'tacticians_cape' ||
+              s.itemId == 'tacticians_shield')
           ? 20.0
-          : s.itemId == 'spatula'
+          : (s.itemId == 'spatula' || s.itemId == 'frying_pan')
               ? 12.0
               : (ItemsData.byId(s.itemId)?.isComponent == false ? 10.0 : 0.0);
       final score = champCost * 2.5 + itemBonus - dist * 18.0;

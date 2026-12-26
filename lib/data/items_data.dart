@@ -17,6 +17,7 @@ class ItemsData {
   static const List<String> componentIds = [
     ...standardComponentIds,
     'spatula',
+    'frying_pan',
   ];
 
   static const List<String> consumableIds = [
@@ -119,12 +120,24 @@ class ItemsData {
       id: 'spatula',
       name: 'Xẻng Vàng',
       shortName: 'Xẻng',
-      description: 'Ghép với đồ cơ bản tạo Ấn Tộc/Hệ hoặc Vương Miện Chiến Thuật.',
+      description: 'Ghép với đồ cơ bản tạo Ấn Tộc/Hệ, Vương Miện (+Xẻng) hoặc Áo Choàng Chiến Thuật (+Chảo).',
       isComponent: true,
       colorHex: '#FACC15',
       accentHex: '#FEF08A',
       iconKey: 'spatula',
       stats: StatBonus(),
+    ),
+    ItemDefinition(
+      id: 'frying_pan',
+      name: 'Chảo Vàng',
+      shortName: 'Chảo',
+      description: 'Ghép với đồ cơ bản tạo Ấn Hệ, Áo Choàng Chiến Thuật (+Xẻng) hoặc Khiên Chiến Thuật (+Chảo).',
+      isComponent: true,
+      colorHex: '#F59E0B',
+      accentHex: '#FEF08A',
+      iconKey: 'frying_pan',
+      stats: StatBonus(),
+      explicitCategory: ItemCategory.component,
     ),
 
     // --- 36 Combined Combat Items (ALL with authentic TFT passiveKey!) ---
@@ -671,7 +684,7 @@ class ItemsData {
       emblemComponent: 'sword',
       colorHex: '#FACC15',
       accentHex: '#E5E7EB',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_sword',
       recipe: ['spatula', 'sword'],
       stats: StatBonus(ad: 10),
     ),
@@ -685,7 +698,7 @@ class ItemsData {
       emblemComponent: 'bow',
       colorHex: '#FACC15',
       accentHex: '#D97706',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_bow',
       recipe: ['spatula', 'bow'],
       stats: StatBonus(attackSpeed: 0.10),
     ),
@@ -699,7 +712,7 @@ class ItemsData {
       emblemComponent: 'rod',
       colorHex: '#FACC15',
       accentHex: '#8B5CF6',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_rod',
       recipe: ['spatula', 'rod'],
       stats: StatBonus(ap: 10),
     ),
@@ -713,7 +726,7 @@ class ItemsData {
       emblemComponent: 'tear',
       colorHex: '#FACC15',
       accentHex: '#38BDF8',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_tear',
       recipe: ['spatula', 'tear'],
       stats: StatBonus(startMana: 15, manaPerSec: 1),
     ),
@@ -727,7 +740,7 @@ class ItemsData {
       emblemComponent: 'vest',
       colorHex: '#FACC15',
       accentHex: '#94A3B8',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_vest',
       recipe: ['spatula', 'vest'],
       stats: StatBonus(armor: 20),
     ),
@@ -741,7 +754,7 @@ class ItemsData {
       emblemComponent: 'cloak',
       colorHex: '#FACC15',
       accentHex: '#2DD4BF',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_cloak',
       recipe: ['spatula', 'cloak'],
       stats: StatBonus(mr: 20),
     ),
@@ -755,7 +768,7 @@ class ItemsData {
       emblemComponent: 'belt',
       colorHex: '#FACC15',
       accentHex: '#EF4444',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_belt',
       recipe: ['spatula', 'belt'],
       stats: StatBonus(hp: 150),
     ),
@@ -769,8 +782,162 @@ class ItemsData {
       emblemComponent: 'glove',
       colorHex: '#FACC15',
       accentHex: '#10B981',
-      iconKey: 'emblem_gold',
+      iconKey: 'emblem_glove',
       recipe: ['spatula', 'glove'],
+      stats: StatBonus(critChance: 0.20),
+    ),
+
+    // --- Frying Pan Crowns + 8 Craftable Pan Emblems (Universal Core Items) ---
+    ItemDefinition(
+      id: 'tacticians_cape',
+      name: 'Áo Choàng Chiến Thuật',
+      shortName: 'AC CT',
+      description:
+          '+1 Giới hạn đội hình tối đa! +100 Máu, +10% Tốc đánh. Nội tại: Rơi +1 Vàng mỗi 10s giao tranh.',
+      isComponent: false,
+      isCrown: true,
+      colorHex: '#FACC15',
+      accentHex: '#38BDF8',
+      iconKey: 'tacticians_cape',
+      recipe: ['spatula', 'frying_pan'],
+      stats: StatBonus(hp: 100, attackSpeed: 0.10),
+      passiveKey: 'tacticians_cape',
+      explicitCategory: ItemCategory.crown,
+    ),
+    ItemDefinition(
+      id: 'tacticians_shield',
+      name: 'Khiên Chiến Thuật',
+      shortName: 'Khiên CT',
+      description:
+          '+1 Giới hạn đội hình tối đa! +180 Khiên, +15 Giáp & Kháng phép. Nội tại: Đầu trận cả đội nhận +100 Khiên; rơi +1 Vàng khi tướng cầm khiên bị hạ gục.',
+      isComponent: false,
+      isCrown: true,
+      colorHex: '#FACC15',
+      accentHex: '#22C55E',
+      iconKey: 'tacticians_shield',
+      recipe: ['frying_pan', 'frying_pan'],
+      stats: StatBonus(shield: 180, armor: 15, mr: 15),
+      passiveKey: 'tacticians_shield',
+      explicitCategory: ItemCategory.crown,
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_sword',
+      name: 'Ấn Hệ (Chảo + Kiếm)',
+      shortName: 'ẤnH Kiếm',
+      description: 'Cấp thêm +1 Hệ theo mùa & +15 SMCK.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'sword',
+      colorHex: '#F59E0B',
+      accentHex: '#E5E7EB',
+      iconKey: 'emblem_pan_sword',
+      recipe: ['frying_pan', 'sword'],
+      stats: StatBonus(ad: 15),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_bow',
+      name: 'Ấn Hệ (Chảo + Cung)',
+      shortName: 'ẤnH Cung',
+      description: 'Cấp thêm +1 Hệ theo mùa & +15% Tốc đánh.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'bow',
+      colorHex: '#F59E0B',
+      accentHex: '#D97706',
+      iconKey: 'emblem_pan_bow',
+      recipe: ['frying_pan', 'bow'],
+      stats: StatBonus(attackSpeed: 0.15),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_rod',
+      name: 'Ấn Hệ (Chảo + Gậy)',
+      shortName: 'ẤnH Gậy',
+      description: 'Cấp thêm +1 Hệ theo mùa & +18 SMPT.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'rod',
+      colorHex: '#F59E0B',
+      accentHex: '#8B5CF6',
+      iconKey: 'emblem_pan_rod',
+      recipe: ['frying_pan', 'rod'],
+      stats: StatBonus(ap: 18),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_tear',
+      name: 'Ấn Hệ (Chảo + Mắt)',
+      shortName: 'ẤnH Mắt',
+      description: 'Cấp thêm +1 Hệ theo mùa & +3 Mana/s.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'tear',
+      colorHex: '#F59E0B',
+      accentHex: '#38BDF8',
+      iconKey: 'emblem_pan_tear',
+      recipe: ['frying_pan', 'tear'],
+      stats: StatBonus(manaPerSec: 3),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_vest',
+      name: 'Ấn Hệ (Chảo + Giáp)',
+      shortName: 'ẤnH Giáp',
+      description: 'Cấp thêm +1 Hệ theo mùa & +26 Giáp.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'vest',
+      colorHex: '#F59E0B',
+      accentHex: '#94A3B8',
+      iconKey: 'emblem_pan_vest',
+      recipe: ['frying_pan', 'vest'],
+      stats: StatBonus(armor: 26),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_cloak',
+      name: 'Ấn Hệ (Chảo + Choàng)',
+      shortName: 'ẤnH Choàng',
+      description: 'Cấp thêm +1 Hệ theo mùa & +26 Kháng phép.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'cloak',
+      colorHex: '#F59E0B',
+      accentHex: '#2DD4BF',
+      iconKey: 'emblem_pan_cloak',
+      recipe: ['frying_pan', 'cloak'],
+      stats: StatBonus(mr: 26),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_belt',
+      name: 'Ấn Hệ (Chảo + Đai)',
+      shortName: 'ẤnH Đai',
+      description: 'Cấp thêm +1 Hệ theo mùa & +220 Máu.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'belt',
+      colorHex: '#F59E0B',
+      accentHex: '#EF4444',
+      iconKey: 'emblem_pan_belt',
+      recipe: ['frying_pan', 'belt'],
+      stats: StatBonus(hp: 220),
+    ),
+    ItemDefinition(
+      id: 'emblem_pan_glove',
+      name: 'Ấn Hệ (Chảo + Găng)',
+      shortName: 'ẤnH Găng',
+      description: 'Cấp thêm +1 Hệ theo mùa & +20% Chí mạng.',
+      isComponent: false,
+      isEmblem: true,
+      isFryingPanEmblem: true,
+      emblemComponent: 'glove',
+      colorHex: '#F59E0B',
+      accentHex: '#10B981',
+      iconKey: 'emblem_pan_glove',
+      recipe: ['frying_pan', 'glove'],
       stats: StatBonus(critChance: 0.20),
     ),
 
@@ -825,9 +992,6 @@ class ItemsData {
     for (final item in allItems)
       if (!item.isComponent && !item.isConsumable && item.recipe.length == 2)
         _pairKey(item.recipe[0], item.recipe[1]): item,
-    for (final item in SeasonalItemsData.fryingPanAndCrowns)
-      if (!item.isComponent && !item.isConsumable && item.recipe.length == 2)
-        _pairKey(item.recipe[0], item.recipe[1]): item,
   };
 
   static String _pairKey(String a, String b) =>
@@ -860,7 +1024,10 @@ class ItemsData {
       }
     }
     if (id == 'spatula') {
-      return 'Ghép với đồ cơ bản để tạo Ấn Tộc/Hệ mùa ${set.seasonNumber} hoặc Vương Miện.';
+      return 'Ghép với đồ cơ bản để tạo Ấn Tộc/Hệ mùa ${set.seasonNumber}, Vương Miện (+Xẻng) hoặc Áo Choàng Chiến Thuật (+Chảo).';
+    }
+    if (id == 'frying_pan') {
+      return 'Ghép với đồ cơ bản để tạo Ấn Hệ mùa ${set.seasonNumber}, Áo Choàng Chiến Thuật (+Xẻng) hoặc Khiên Chiến Thuật (+Chảo).';
     }
     return item.description;
   }
@@ -919,8 +1086,12 @@ class ItemsData {
   static List<ItemDefinition> get components =>
       allItems.where((i) => i.isComponent).toList();
 
-  static List<ItemDefinition> get standardComponents =>
-      allItems.where((i) => i.isComponent && i.id != 'spatula').toList();
+  static List<ItemDefinition> get standardComponents => allItems
+      .where((i) => i.isComponent && i.id != 'spatula' && i.id != 'frying_pan')
+      .toList();
+
+  static List<ItemDefinition> get crowns =>
+      allItems.where((i) => i.isCrown).toList();
 
   static List<ItemDefinition> get combinedItems => allItems
       .where((i) =>

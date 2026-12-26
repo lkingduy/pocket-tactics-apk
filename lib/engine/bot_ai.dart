@@ -1261,7 +1261,7 @@ class BotAI {
             final idxB = comps[b];
             final res = ItemsData.combineItems(bot.itemBag[idxA], bot.itemBag[idxB]);
             if (res == null) continue;
-            final (score, target) = _scoreCraftedItem(
+            var (score, target) = _scoreCraftedItem(
               res.id,
               mainCarryRole: mainCarryRole,
               mainCarryMaxMana: mainCarryMaxMana.toDouble(),
@@ -1272,6 +1272,32 @@ class BotAI {
               existingIds: existingIds,
               fallback: bot.boardUnits.first,
             );
+            if (res.isEmblem) {
+              final emTrait = set.emblemTraitFor(res.id);
+              final eligible = bot.boardUnits.where((u) {
+                if (u.itemIds.length >= 3) return false;
+                if (emTrait == null) return true;
+                return !SynergyCalculator.effectiveTraitsOf(u, set)
+                    .contains(emTrait.id);
+              }).toList()
+                ..sort((x, y) => _carryPriorityScore(y, set)
+                    .compareTo(_carryPriorityScore(x, set)));
+              if (eligible.isNotEmpty) {
+                final curCount = emTrait == null
+                    ? 0
+                    : bot.boardUnits
+                        .where((u) => SynergyCalculator.effectiveTraitsOf(u, set)
+                            .contains(emTrait.id))
+                        .length;
+                final hitsBp = emTrait != null &&
+                    emTrait.tiers.any((bp) => bp.count == curCount + 1);
+                final emblemScore = hitsBp ? 132.0 : (curCount >= 2 ? 78.0 : 48.0);
+                if (emblemScore > score) {
+                  score = emblemScore;
+                  target = eligible.first;
+                }
+              }
+            }
             if (score > bestScore && target != null && target.itemIds.length < 3) {
               bestScore = score;
               bestI = idxA;

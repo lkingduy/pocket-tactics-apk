@@ -516,11 +516,19 @@ class ShopManager {
     );
     final stdComps = ItemsData.standardComponentIds;
     final combined = ItemsData.combinedItems.map((i) => i.id).toList();
+    const crownPool = ['tacticians_crown', 'tacticians_cape', 'tacticians_shield'];
     for (final id in List<String>.from(target.itemIds)) {
       final def = ItemsData.byId(id);
-      if (def == null || def.isCrown) {
+      if (def == null) {
         player.itemBag.add(id);
-      } else if (def.isComponent && id != 'spatula') {
+      } else if (id == 'spatula') {
+        player.itemBag.add('frying_pan');
+      } else if (id == 'frying_pan') {
+        player.itemBag.add('spatula');
+      } else if (def.isCrown) {
+        final pool = crownPool.where((c) => c != id).toList();
+        player.itemBag.add(pool[rng.nextInt(pool.length)]);
+      } else if (def.isComponent) {
         final pool = stdComps.where((c) => c != id).toList();
         player.itemBag.add(pool[rng.nextInt(pool.length)]);
       } else if (def.isEmblem) {

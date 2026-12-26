@@ -500,11 +500,7 @@ class ComponentRecipesPanel extends StatelessWidget {
     if (comp == null || !comp.isComponent) return const SizedBox.shrink();
 
     final bag = human.itemBag;
-    final partnerPool = <ItemDefinition>[
-      ...ItemsData.components,
-      if (bag.contains('frying_pan') || componentId == 'frying_pan')
-        if (ItemsData.byId('frying_pan') != null) ItemsData.byId('frying_pan')!,
-    ];
+    final partnerPool = ItemsData.components;
 
     final entries = <({ItemDefinition partner, ItemDefinition result, int? partnerBagIdx})>[];
     final seenPartnerIds = <String>{};

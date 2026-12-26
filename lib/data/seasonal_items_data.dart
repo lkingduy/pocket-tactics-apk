@@ -1225,7 +1225,6 @@ class SeasonalItemsData {
   ];
 
   static const List<ItemDefinition> allExtended = [
-    ...fryingPanAndCrowns,
     ...radiantItems,
     ...shadowItems,
     ...artifactItems,

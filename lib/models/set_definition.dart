@@ -741,10 +741,37 @@ class SetDefinition {
       for (final t in classes) {
         if (t.emblemComponent == comp) return t;
       }
-      if (classes.isNotEmpty) {
-        final idx = comp.hashCode.abs() % classes.length;
-        return classes[idx];
+      final spatulaClaimedIds = <String>{};
+      const order = [
+        'sword',
+        'bow',
+        'rod',
+        'tear',
+        'vest',
+        'cloak',
+        'belt',
+        'glove',
+      ];
+      for (final c in order) {
+        for (final t in traits) {
+          if (t.emblemComponent == c) {
+            spatulaClaimedIds.add(t.id);
+            break;
+          }
+        }
       }
+      final candidates = <TraitDefinition>[
+        ...classes.where((t) => !spatulaClaimedIds.contains(t.id)),
+        ...classes.where((t) => spatulaClaimedIds.contains(t.id)),
+        ...traits.where((t) => t.isOrigin && !spatulaClaimedIds.contains(t.id)),
+        ...traits.where((t) => t.isOrigin && spatulaClaimedIds.contains(t.id)),
+      ];
+      if (candidates.isNotEmpty) {
+        final idx = order.indexOf(comp);
+        final safeIdx = idx >= 0 ? idx : 0;
+        return candidates[safeIdx % candidates.length];
+      }
+      return traits.isNotEmpty ? traits.first : null;
     }
     if (!itemId.startsWith('emblem_')) return null;
     final comp = itemId.substring('emblem_'.length);

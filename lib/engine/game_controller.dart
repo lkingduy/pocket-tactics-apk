@@ -1028,8 +1028,11 @@ class GameController extends ChangeNotifier {
         p.itemBag.add('frying_pan');
         if (aug.value >= 2) {
           p.itemBag.add('spatula');
+          if (aug.id == 'pris_pan_spatula_duo') {
+            p.itemBag.add('reforger');
+          }
         } else {
-          p.gold += 8;
+          p.gold += aug.id == 'gold_frying_pan' ? 6 : 8;
         }
       case AugmentEffectType.bonusDuplicator:
         for (int i = 0; i < aug.value.round(); i++) {
@@ -1660,9 +1663,12 @@ class GameController extends ChangeNotifier {
         case OrbTier.gold:
           gold = 6;
           if (_rng.nextDouble() < 0.55) {
-            final cid = _rng.nextDouble() < 0.25
+            final specialRoll = _rng.nextDouble();
+            final cid = specialRoll < 0.20
                 ? 'spatula'
-                : ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
+                : specialRoll < 0.40
+                    ? 'frying_pan'
+                    : ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
             items.add(cid);
             label = '+6g & ${ItemsData.byId(cid)?.shortName ?? ''}';
           } else {
@@ -1672,10 +1678,20 @@ class GameController extends ChangeNotifier {
           }
         case OrbTier.prismatic:
           gold = 8;
-          final c = ItemsData.combinedItems[_rng.nextInt(ItemsData.combinedItems.length)];
-          items.add(c.id);
-          dupes = 1;
-          label = '+8g, ${c.shortName} & Nhân Bản';
+          if (_rng.nextDouble() < 0.25) {
+            final specialPool = stage >= 5
+                ? const ['frying_pan', 'spatula', 'tacticians_cape', 'tacticians_shield']
+                : const ['frying_pan', 'spatula'];
+            final sid = specialPool[_rng.nextInt(specialPool.length)];
+            items.add(sid);
+            dupes = 1;
+            label = '+8g, ${ItemsData.byId(sid)?.shortName ?? sid} & Nhân Bản';
+          } else {
+            final c = ItemsData.combinedItems[_rng.nextInt(ItemsData.combinedItems.length)];
+            items.add(c.id);
+            dupes = 1;
+            label = '+8g, ${c.shortName} & Nhân Bản';
+          }
       }
 
       lootOrbs.add(LootOrb(

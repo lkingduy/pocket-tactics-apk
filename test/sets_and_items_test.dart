@@ -49,12 +49,15 @@ void main() {
   });
 
   group('Items & Augments', () {
-    test('has 9 base components (8 + Spatula), 36 combined items, Crown, and 8 Emblems', () {
+    test('has 10 base components (8 + Spatula + Frying Pan), 36 combined items, 3 Crowns, and 16 Emblems', () {
       expect(ItemsData.standardComponents.length, 8);
-      expect(ItemsData.components.length, 9);
+      expect(ItemsData.components.length, 10);
       expect(ItemsData.combinedItems.length, 36);
-      expect(ItemsData.emblems.length, 8);
+      expect(ItemsData.crowns.length, 3);
+      expect(ItemsData.emblems.length, 16);
       expect(ItemsData.combineItems('spatula', 'spatula')?.id, 'tacticians_crown');
+      expect(ItemsData.combineItems('spatula', 'frying_pan')?.id, 'tacticians_cape');
+      expect(ItemsData.combineItems('frying_pan', 'frying_pan')?.id, 'tacticians_shield');
 
       final passiveKeys = <String>{};
       for (final item in ItemsData.combinedItems) {
@@ -74,11 +77,11 @@ void main() {
       }
     });
 
-    test('has 24 augments across Silver, Gold, and Prismatic tiers + 4 portals', () {
-      expect(AugmentsData.allAugments.length, 24);
+    test('has 26 augments across Silver, Gold, and Prismatic tiers + 4 portals', () {
+      expect(AugmentsData.allAugments.length, 26);
       expect(AugmentsData.byTier(AugmentTier.silver).length, 8);
-      expect(AugmentsData.byTier(AugmentTier.gold).length, 8);
-      expect(AugmentsData.byTier(AugmentTier.prismatic).length, 8);
+      expect(AugmentsData.byTier(AugmentTier.gold).length, 9);
+      expect(AugmentsData.byTier(AugmentTier.prismatic).length, 9);
       expect(AugmentsData.hextechPortals.length, 4);
     });
 

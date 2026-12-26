@@ -204,6 +204,32 @@ class CombatEngine {
       _spawnPvEWave(pveStage ?? stage, pveRound ?? 2);
     }
     _applyCombatStartEffects();
+    _checkTacticiansTrifecta(player, team: 0);
+    if (enemyPlayer != null) {
+      _checkTacticiansTrifecta(enemyPlayer, team: 1);
+    }
+  }
+
+  void _checkTacticiansTrifecta(PlayerState p, {required int team}) {
+    final owned = <String>{
+      ...p.itemBag,
+      for (final u in p.units) ...u.itemIds,
+    };
+    if (owned.contains('tacticians_crown') &&
+        owned.contains('tacticians_cape') &&
+        owned.contains('tacticians_shield')) {
+      combatBonusGold[team] = (combatBonusGold[team] ?? 0) + 10;
+      final anchor = units.where((u) => u.alive && u.team == team).firstOrNull;
+      if (anchor != null) {
+        floatingTexts.add(FloatingText(
+          text: 'BỘ BA CHIẾN THUẬT! +10g',
+          row: anchor.visualRow - 0.35,
+          col: anchor.visualCol,
+          color: const Color(0xFFFACC15),
+          isBig: true,
+        ));
+      }
+    }
   }
 
   bool _isSpotlight(int row, int col) =>
@@ -4928,6 +4954,17 @@ class CombatEngine {
           range: max(1, target.range),
           color: const Color(0xFFEF4444),
         );
+      }
+
+      // Tactician's Shield: drop +1 bonus gold when holder dies!
+      if (target.hasTacticiansShield && !target.isSummon) {
+        combatBonusGold[target.team] = (combatBonusGold[target.team] ?? 0) + 1;
+        floatingTexts.add(FloatingText(
+          text: '+1g (Khiên)',
+          row: target.visualRow - 0.15,
+          col: target.visualCol,
+          color: const Color(0xFFFACC15),
+        ));
       }
 
       // Authentic Krug mechanic: surviving Krugs heal to full when another Krug dies!
