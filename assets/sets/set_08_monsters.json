@@ -408,7 +408,7 @@
     {
       "id": "hacker",
       "name": "Tin Tặc",
-      "description": "Tướng Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi 1 H4ckerr!m. Bất kỳ đơn vị nào được đặt vào ô kỵ sĩ sẽ được H4ckerr!m kéo ra tuyến sau đội hình địch và trở nên không thể bị chỉ định trong giây đầu tiên của giao tranh. +% Hút Máu Toàn Phần +% Hút Máu Toàn Phần cho các Tin Tặc, +% cho tướng được chọn +% Hút Máu...",
+      "description": "Tướng Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi H4ckerr!m đưa 1 đồng minh trên ô kỵ sĩ lao thẳng xuống hàng sau kẻ địch.",
       "color": "#C084FC",
       "isOrigin": false,
       "teamWide": false,
@@ -492,7 +492,7 @@
     {
       "id": "lasercorps",
       "name": "Quân Cảnh Laser",
-      "description": "Khi người điều khiển máy bay Quân Cảnh tấn công hoặc bị tấn công, máy bay không người lái của họ sẽ gây sát thương phép lên mục tiêu (0.4 giây hồi chiêu) Khi một đơn vị sở hữu máy bay hy sinh, máy bay được chỉ định cho một đơn vị sở hữu máy bay khác. Tia Laser của máy bay gây: 30 sát thương phép 30 sát thương phép....",
+      "description": "Khi tướng Quân Cảnh tấn công hoặc bị tấn công, máy bay không người lái của họ bắn laser gây sát thương phép lên mục tiêu.",
       "color": "#FBBF24",
       "isOrigin": true,
       "teamWide": false,
@@ -574,7 +574,7 @@
     {
       "id": "mecha_prime",
       "name": "Thần Giáp",
-      "description": "Sử dụng bộ chọn Thần Giáp để chọn ra một Chiến Thần Cơ Giáp. Khởi đầu giao tranh: Chiến Thần Cơ Giáp sẽ kết hợp với 2 bộ Thần Giáp gần nhất, hấp thụ 90% Máu cơ bản của chúng. Chiến Thần nhận Sức Mạnh Phép Thuật và % Sức Mạnh Công Kích Tất cả Thần Giáp nhận Sức Mạnh Phép Thuật và % Sức Mạnh Công Kích; Chiến Thần...",
+      "description": "Chọn 1 Chiến Thần Cơ Giáp. Đầu giao tranh, Chiến Thần Cơ Giáp hợp thể với 2 đồng minh gần nhất, hấp thụ Máu và SMCK của họ.",
       "color": "#94A3B8",
       "isOrigin": true,
       "teamWide": false,
@@ -603,7 +603,7 @@
     {
       "id": "ox_force",
       "name": "Ngưu Binh",
-      "description": "Tướng Ngưu Binh nhận thêm khả năng chống chịu. Một lần mỗi giao tranh, khi nhận phải sát thương đoạt mạng, họ sẽ giữ lại 1 máu và trở nên miễn nhiễm sát thương trong giây. Giáp và Kháng Phép",
+      "description": "Tướng Ngưu Binh nhận thêm khả năng chống chịu. Một lần mỗi giao tranh, khi chịu sát thương chí mạng, họ trở nên bất tử trong 1 giây.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": true,
@@ -1015,7 +1015,7 @@
       "ability": {
         "name": "Xích Bùng Nổ",
         "type": "spinWhirlwind",
-        "description": "Sylas xoay xích quanh mình, gây (12/15% Máu tối đa Máu) sát thương phép lên kẻ địch xung quanh và hồi lại Máu cho bản thân.",
+        "description": "Sylas xoay xích quanh mình, gây (12/15% Máu tối đa Máu) sát thương phép lên kẻ địch xung quanh và hồi lại 170/255/382.5 Máu cho bản thân.",
         "power": 170,
         "isMagic": true,
         "radius": 2,
@@ -1053,8 +1053,8 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Gõ Bonk Bonk!",
-        "type": "shieldBuff",
-        "description": "Nasus lấy gậy gõ đầu kẻ địch, gây sát thương vật lý (200% Sức Mạnh Công Kích SMCK + ) và khiến chúng Tê Buốt 40% trong 3 giây. Tê Buốt: giảm Tốc Độ Đánh",
+        "type": "aoeBlast",
+        "description": "Nasus lấy gậy gõ đầu kẻ địch, gây 127/190.5/285.8 sát thương vật lý (225% Sức Mạnh Công Kích + 60/90/135) và khiến chúng Tê Buốt 40% trong 3 giây. Tê Buốt: giảm Tốc Độ Đánh.",
         "power": 127,
         "isMagic": false,
         "radius": 1,
@@ -1093,7 +1093,7 @@
       "ability": {
         "name": "Hỏa Tiễn Xương Cá",
         "type": "spinWhirlwind",
-        "description": "Jinx bắn ra một quả tên lửa về phía mục tiêu, thứ sẽ phát nổ khi va chạm, gây sát thương phép lên tất cả kẻ địch xung quanh và Làm Choáng chúng trong 1.5 giây. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng",
+        "description": "Jinx bắn ra một quả tên lửa về phía mục tiêu, thứ sẽ phát nổ khi va chạm, gây 225/335/525 sát thương phép lên tất cả kẻ địch xung quanh và Làm Choáng chúng trong 1.5 giây. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng.",
         "power": 335,
         "isMagic": true,
         "radius": 2,
@@ -1132,7 +1132,7 @@
       "ability": {
         "name": "Tên Bạc",
         "type": "multiShot",
-        "description": "Vayne dùng tên bạc để tấn công mục tiêu, gây sát thương chuẩn (150/160% Sức Mạnh Công Kích SMCK + ).",
+        "description": "Vayne dùng tên bạc để tấn công mục tiêu, gây 345/517.5/776.2 sát thương chuẩn (150/160% Sức Mạnh Công Kích + 18/25/45).",
         "power": 345,
         "isMagic": false,
         "radius": 1,
@@ -1172,7 +1172,7 @@
       "ability": {
         "name": "Lưỡi Kiếm Chiến Binh Thỏ",
         "type": "shieldBuff",
-        "description": "Riven nhận Lá Chắn trong 4 giây và 3 đòn đánh tiếp theo gây thêm sát thương phép. Nếu Riven có nhiều Máu hơn mục tiêu, cô gây thêm 100% sát thương phép cộng thêm.",
+        "description": "Riven nhận 400/600/900 Lá Chắn trong 4 giây và 3 đòn đánh tiếp theo gây thêm 100/150/250 sát thương phép. Nếu Riven có nhiều Máu hơn mục tiêu, cô gây thêm 100% sát thương phép cộng thêm.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -1251,7 +1251,7 @@
       "ability": {
         "name": "Tránh Đường!",
         "type": "shieldBuff",
-        "description": "Gàlio húc về phía mục tiêu gần nhất, gây sát thương phép. Nó sau đó cho bản thân và đồng minh gần nhất lá chắn trong 4 giây.",
+        "description": "Gàlio húc về phía mục tiêu gần nhất, gây 225/337.5/506.2 sát thương phép. Nó sau đó cho bản thân và đồng minh gần nhất lá chắn trong 4 giây.",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -1290,7 +1290,7 @@
       "ability": {
         "name": "Pizza Đến Đây!",
         "type": "multiShot",
-        "description": "Sivir ném pizza vào mục tiêu, gây sát thương vật lý (400/410% Sức Mạnh Công Kích SMCK). Nó sau đó sẽ tách ra thành từng miếng nhỏ và văng trở về 3 đồng minh gần đó nhất, hồi cho họ Máu.",
+        "description": "Sivir ném pizza vào mục tiêu, gây 172/258/387 sát thương vật lý (400/410% Sức Mạnh Công Kích ). Nó sau đó sẽ tách ra thành từng miếng nhỏ và văng trở về 3 đồng minh gần đó nhất, hồi cho họ 80/100/125 Máu.",
         "power": 172,
         "isMagic": false,
         "radius": 1,
@@ -1329,7 +1329,7 @@
       "ability": {
         "name": "Dự Báo: Lốc Xoáy",
         "type": "spinWhirlwind",
-        "description": "Janna thả một lốc xoáy vào khu vực tập trung nhiều kẻ địch nhất. Cơn lốc sẽ mở rộng sau khi tới đích, hất tung tất cả kẻ địch gần bên, Làm Choáng chúng trong 1.5/8 giây, và gây sát thương phép trong vòng 3 giây....",
+        "description": "Janna thả một lốc xoáy vào khu vực tập trung nhiều kẻ địch nhất. Cơn lốc sẽ mở rộng sau khi tới đích, hất tung tất cả kẻ địch gần bên, Làm Choáng chúng trong 1.2/1.5/8 giây, và gây 675/1012.5/1518.8 sát thương phép trong vòng 3 giây. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng.",
         "power": 675,
         "isMagic": true,
         "radius": 2,
@@ -1368,7 +1368,7 @@
       "ability": {
         "name": "Mặt Đất Dậy Sóng",
         "type": "spinWhirlwind",
-        "description": "Taliyah hiệu triệu bức tường đá cắt dọc đội hình địch, gây sát thương phép lên tất cả kẻ địch trúng chiêu. Sau một khoảng trễ ngắn, bức tường sẽ phát nổ, gây sát thương thêm lên kẻ địch xung quanh nó.",
+        "description": "Taliyah hiệu triệu bức tường đá cắt dọc đội hình địch, gây 75/115/275 sát thương phép lên tất cả kẻ địch trúng chiêu. Sau một khoảng trễ ngắn, bức tường sẽ phát nổ, gây 225/335/999 sát thương thêm lên kẻ địch xung quanh nó.",
         "power": 296,
         "isMagic": true,
         "radius": 2,
@@ -1407,7 +1407,7 @@
       "ability": {
         "name": "Quả Cầu Ánh Sáng",
         "type": "spinWhirlwind",
-        "description": "Lux bắn ra một quả cầu ánh sáng về phía mục tiêu hiện tại. Khi kích nổ, nó sẽ giảm Sức Mạnh Công Kích của mục tiêu đi 40% trong 4 giây, và gây sát thương lên kẻ địch xung quanh.",
+        "description": "Lux bắn ra một quả cầu ánh sáng về phía mục tiêu hiện tại. Khi kích nổ, nó sẽ giảm Sức Mạnh Công Kích của mục tiêu đi 40% trong 4 giây, và gây 240/360/600 sát thương lên kẻ địch xung quanh.",
         "power": 283,
         "isMagic": true,
         "radius": 2,
@@ -1446,7 +1446,7 @@
       "ability": {
         "name": "Vũ Điệu Hân Hoan",
         "type": "spinWhirlwind",
-        "description": "Nilah xoáy lưỡi roi của mình, gây sát thương phép lên kẻ địch xung quanh đồng thời hồi Máu cho bản thân và đồng minh trong 1 giây. Cô sẽ kết thúc kỹ năng với một cú quất roi gây sát thương phép.",
+        "description": "Nilah xoáy lưỡi roi của mình, gây 224/336/504 sát thương phép lên kẻ địch xung quanh đồng thời hồi 235/270/330 Máu cho bản thân và đồng minh trong 1 giây. Cô sẽ kết thúc kỹ năng với một cú quất roi gây 224/336/504 sát thương phép.",
         "power": 224,
         "isMagic": true,
         "radius": 2,
@@ -1485,7 +1485,7 @@
       "ability": {
         "name": "Tinh Tú Tích Tụ",
         "type": "multiShot",
-        "description": "Nội Tại: Đòn đánh của Kai'Sa áp dụng Điện Dịch. Đòn đánh tiếp theo lên kẻ địch có 2 cộng dồn Điện Dịch gây sát thương phép và xóa bỏ Điện Dịch. Kích Hoạt: Kai'Sa nhận 75% Tốc Độ Đánh trong 10 giây. Hiệu ứng này có...",
+        "description": "NỘI TẠI: Đòn đánh của Kai'Sa áp dụng Điện Dịch. Đòn đánh tiếp theo lên kẻ địch có 2 cộng dồn Điện Dịch gây 125/185/310 sát thương phép và xóa bỏ Điện Dịch. KÍCH HOẠT: Kai'Sa nhận 60% Tốc Độ Đánh trong 10 giây. Hiệu ứng này có thể cộng dồn!",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -1524,7 +1524,7 @@
       "ability": {
         "name": "Liên Kết Từ Trường",
         "type": "shieldBuff",
-        "description": "Rell tạo một lá chắn giữa bản thân và đồng minh thấp máu nhất, gây sát thương phép lên tất cả kẻ địch giữa bản thân và đồng minh được kết nối. Cô cũng cho bản thân và đồng minh thêm 60/70% lượng Giáp và Kháng Phép...",
+        "description": "Rell tạo một lá chắn giữa bản thân và đồng minh thấp máu nhất, gây 140/210/325 sát thương phép lên tất cả kẻ địch giữa bản thân và đồng minh được kết nối. Cô cũng cho bản thân và đồng minh thêm 50/60/70% lượng Giáp và Kháng Phép của mình trong 4 giây.",
         "power": 210,
         "isMagic": true,
         "radius": 1,
@@ -1564,7 +1564,7 @@
       "ability": {
         "name": "Tinh Tú Đột Phá",
         "type": "shieldBuff",
-        "description": "Ekko lao vào đội hình địch, cho bản thân lá chắn trong 5 giây và khiêu khích kẻ địch xung quanh. Khi lá chắn bị phá vỡ, cậu sẽ tạo một vùng thời không, gây sát thương lên kẻ địch xung quanh và làm chậm tốc độ đánh...",
+        "description": "Ekko lao vào đội hình địch, cho bản thân 550/700/3000 lá chắn trong 5 giây và khiêu khích kẻ địch xung quanh. Khi lá chắn bị phá vỡ, cậu sẽ tạo một vùng thời không, gây 100/150/1500 sát thương lên kẻ địch xung quanh và làm chậm tốc độ đánh của chúng đi 50% trong 2 giây.",
         "power": 296,
         "isMagic": false,
         "radius": 1,
@@ -1603,7 +1603,7 @@
       "ability": {
         "name": "Ý Lực Hiệu Triệu",
         "type": "aoeBlast",
-        "description": "Syndra tạo Lá Chắn cho một đồng minh ngẫu nhiên trên hàng chờ, sau đó ném họ vào trận chiến tại vị trí kẻ địch gần cô nhất. Cú ném gây sát thương phép lên kẻ địch trúng chiêu. Tộc/Hệ của tướng được ném vào sân đấu sẽ...",
+        "description": "Syndra tạo 200/600/4000 Lá Chắn cho một đồng minh ngẫu nhiên trên hàng chờ, sau đó ném họ vào trận chiến tại vị trí kẻ địch gần cô nhất. Cú ném gây 250/375/2500 sát thương phép lên kẻ địch trúng chiêu. Tộc/Hệ của tướng được ném vào sân đấu sẽ không kích hoạt, ngoại trừ Hắc Hóa.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -1642,7 +1642,7 @@
       "ability": {
         "name": "Hủy Diệt Chiến Trường",
         "type": "shieldBuff",
-        "description": "Sett nhận Lá Chắn và trở nên miễn nhiễm hiệu ứng khống chế trong 2 giây. Gã bắt đầu tích tụ sức mạnh khi lá chắn được kích hoạt; khi lá chắn bị phá vỡ hoặc hết thời gian, gã tung cú đấm cực mạnh gây sát thương vật lý...",
+        "description": "Sett nhận 325/425/1500 Lá Chắn và trở nên miễn nhiễm hiệu ứng khống chế trong 2 giây. Gã bắt đầu tích tụ sức mạnh khi lá chắn được kích hoạt; khi lá chắn bị phá vỡ hoặc hết thời gian, gã tung cú đấm cực mạnh gây 455/682.5/1023.8 sát thương vật lý theo hình nón lên tất cả kẻ địch trong tầm tác dụng. Cú đấm gây thêm sát thương đến tối đa 455/682.5/1023.8, phụ thuộc vào thời gian Sett tích tụ sức mạnh.",
         "power": 455,
         "isMagic": false,
         "radius": 1,
@@ -1721,7 +1721,7 @@
       "ability": {
         "name": "Khải Huyền Máy Móc",
         "type": "spinWhirlwind",
-        "description": "Leona khóa mục tiêu của mình và hiệu triệu một loạt tia laze từ vệ tinh giáng xuống. Loạt tia laze gây sát thương chuẩn mỗi giây lên mục tiêu cho đến khi mục tiêu bị hạ, và sát thương phép lên các kẻ địch xung quanh.",
+        "description": "Leona khóa mục tiêu của mình và hiệu triệu một loạt tia laze từ vệ tinh giáng xuống. Loạt tia laze gây 350/525/5000 sát thương chuẩn mỗi giây lên mục tiêu cho đến khi mục tiêu bị hạ, và 320/480/2000 sát thương phép lên các kẻ địch xung quanh.",
         "power": 525,
         "isMagic": false,
         "radius": 2,
@@ -1760,7 +1760,7 @@
       "ability": {
         "name": "Tấn Công Thích Nghi",
         "type": "dashStrike",
-        "description": "Nội Tại: Jax nhảy vào mục tiêu và gây sát thương phép cộng thêm với mỗi 3 đòn đánh. Lượng sát thương cộng thêm sẽ tăng với mỗi 3 đòn đánh, và cộng dồn tối đa 7 lần. Sát Thương trên đòn đánh hiện tại",
+        "description": "NỘI TẠI: Jax nhảy vào mục tiêu và gây 90/135/220 sát thương phép cộng thêm với mỗi 3 đòn đánh. Lượng sát thương cộng thêm sẽ tăng 20/30/50 với mỗi 3 đòn đánh, và cộng dồn tối đa 7 lần. Sát Thương trên đòn đánh hiện tại:.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -1798,8 +1798,8 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lựu Đạn Hàn Băng",
-        "type": "knockupSlam",
-        "description": "Sejuani ném một quả lựu đạn băng vào kẻ địch gần nhất, thứ sẽ phát nổ sau 2 giây. Kẻ địch trong vòng 3 ô sẽ bị Choáng trong 2.5/8 giây, và nhận sát thương phép. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng",
+        "type": "singleNuke",
+        "description": "Sejuani ném một quả lựu đạn băng vào kẻ địch gần nhất, thứ sẽ phát nổ sau 2 giây. Kẻ địch trong vòng 3 ô sẽ bị Choáng trong 2.5/8 giây, và nhận sát thương phép. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -1877,7 +1877,7 @@
       "ability": {
         "name": "Bóng Tối Xuyên Thấu",
         "type": "laserBeam",
-        "description": "Senna bắn một tia laze theo hướng kẻ địch gần nhất, gây sát thương vật lý (180/190% Sức Mạnh Công Kích SMCK + ) lên tất cả kẻ địch trên đường thẳng.",
+        "description": "Senna bắn một tia laze theo hướng kẻ địch gần nhất, gây 345/517.5/776.2 sát thương vật lý (170/180/190% Sức Mạnh Công Kích + 45/65/125) lên tất cả kẻ địch trên đường thẳng.",
         "power": 345,
         "isMagic": false,
         "radius": 2,
@@ -1917,7 +1917,7 @@
       "ability": {
         "name": "Chế Độ: Đồ Sát",
         "type": "spinWhirlwind",
-        "description": "Twisted Fate rút lá bài và bắt đầu rút thêm một lá sau mỗi đòn tấn công cơ bản. Sau 7 giây, Twisted Fate ném ra tất cả số bài đã rút, mỗi lá gây sát thương phép. Lá bài cuối cùng được ném ra là bài đỏ, gây sát thương...",
+        "description": "Twisted Fate rút lá bài và bắt đầu rút thêm một lá sau mỗi đòn tấn công cơ bản. Sau 7 giây, Twisted Fate ném ra tất cả số bài đã rút, mỗi lá gây 455/682.5/1023.8 sát thương phép. Lá bài cuối cùng được ném ra là bài đỏ, gây 455/682.5/1023.8 sát thương phép lên những kẻ địch gần đó.",
         "power": 455,
         "isMagic": true,
         "radius": 2,
@@ -1955,8 +1955,8 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Chân Trời Hắc Ám",
-        "type": "shieldBuff",
-        "description": "Mordekaiser chuyển cả sân đấu vào chiều không gian của hắn trong 4/6 giây. Hắn sau đó Miễn Kháng 50/70% TOÀN BỘ kẻ địch, và hiệu triệu một tòa nhà đổ sập xuống sân đấu gây sát thương phép lên tất cả kẻ địch trúng...",
+        "type": "aoeBlast",
+        "description": "Mordekaiser chuyển cả sân đấu vào chiều không gian của hắn trong 4/6 giây. Hắn sau đó Miễn Kháng 50/70% TOÀN BỘ kẻ địch, và hiệu triệu một tòa nhà đổ sập xuống sân đấu gây 420/630/5555 sát thương phép lên tất cả kẻ địch trúng chiêu. Miễn Kháng: giảm Kháng Phép.",
         "power": 630,
         "isMagic": true,
         "radius": 1,
@@ -1996,7 +1996,7 @@
       "ability": {
         "name": "Lá Chắn Công Nghệ",
         "type": "shieldBuff",
-        "description": "Annie phóng thích một luồng lửa gây sát thương phép lên kẻ địch trước mặt, sau đó tạo cho bản thân Lá Chắn trong 4 giây.",
+        "description": "Annie phóng thích một luồng lửa gây 140/210/325 sát thương phép lên kẻ địch trước mặt, sau đó tạo cho bản thân 350/525/787.5 Lá Chắn trong 4 giây.",
         "power": 210,
         "isMagic": true,
         "radius": 1,
@@ -2035,7 +2035,7 @@
       "ability": {
         "name": "Nhập Trận",
         "type": "dashStrike",
-        "description": "Fiora lao tới kẻ địch của cô, gây sát thương vật lý (250/260% Sức Mạnh Công Kích SMCK) lên tất cả kẻ địch trúng chiêu. Trong 8 giây tiếp theo, cô được giảm 20% sát thương nhận vào và đòn đánh sẽ hồi Máu.",
+        "description": "Fiora lao tới kẻ địch của cô, gây 265/397.5/596.2 sát thương vật lý (250/260% Sức Mạnh Công Kích ) lên tất cả kẻ địch trúng chiêu. Trong 8 giây tiếp theo, cô được giảm 25% sát thương nhận vào và đòn đánh sẽ hồi 30/40/55 Máu.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2075,7 +2075,7 @@
       "ability": {
         "name": "Nghiền Nát",
         "type": "knockupSlam",
-        "description": "Alistar giậm mạnh xuống mặt đất xung quanh mục tiêu, gây sát thương phép và hất tung chúng trong 1.5 giây. Sau đó gã gầm lên, hồi (20% Máu tối đa Máu) Máu cho bản thân và đồng minh thấp máu nhất",
+        "description": "Alistar giậm mạnh xuống mặt đất xung quanh mục tiêu, gây 140/210/350 sát thương phép và hất tung chúng trong 1.5 giây. Sau đó gã gầm lên, hồi 224/336/504 (20% Máu tối đa ) Máu cho bản thân và đồng minh thấp máu nhất.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -2155,7 +2155,7 @@
       "ability": {
         "name": "Tuyệt Mệnh",
         "type": "spinWhirlwind",
-        "description": "Viego trở nên không thể chỉ định, nhảy vào giữa đám kẻ địch đang chụm lại đông nhất và đâm kiếm xuống kẻ địch thấp máu nhất, gây sát thương phép lên mục tiêu chính và sát thương phép lên mục tiêu xung quanh. Nếu...",
+        "description": "Viego trở nên không thể chỉ định, nhảy vào giữa đám kẻ địch đang chụm lại đông nhất và đâm kiếm xuống kẻ địch thấp máu nhất, gây 260/390/900 sát thương phép lên mục tiêu chính và 120/180/400 sát thương phép lên mục tiêu xung quanh. Nếu Viego hạ được một kẻ địch, hắn có thể tung kỹ năng tiếp nhưng bị giảm 18/1% sát thương.",
         "power": 360,
         "isMagic": true,
         "radius": 2,
@@ -2194,7 +2194,7 @@
       "ability": {
         "name": "Kiếm Tinh Hỏa",
         "type": "dashStrike",
-        "description": "3 đòn đánh tiếp theo của Kayle gây sát thương vật lý (155% Sức Mạnh Công Kích SMCK) lên mục tiêu chính, và sát thương phép lên kẻ địch trong vòng một ô với mục tiêu chính.",
+        "description": "3 đòn đánh tiếp theo của Kayle gây 195/292.5/438.8 sát thương vật lý (175% Sức Mạnh Công Kích ) lên mục tiêu chính, và 195/292.5/438.8 sát thương phép lên kẻ địch trong vòng một ô với mục tiêu chính.",
         "power": 195,
         "isMagic": true,
         "radius": 1,
@@ -2234,7 +2234,7 @@
       "ability": {
         "name": "Khiên Chống Thuốc Nổ",
         "type": "shieldBuff",
-        "description": "Vi nhận một lớp khiên tương đương Máu trong 4 giây. Sau đó cô gây sát thương vật lý lên kẻ địch gần bên (250% Sức Mạnh Công Kích SMCK) và 50% Phân Tách chúng trong 4 giây. Phân Tách: giảm Giáp",
+        "description": "Vi nhận một lớp khiên tương đương 270/330/400 Máu trong 4 giây. Sau đó cô gây 265/397.5/596.2 sát thương vật lý lên kẻ địch gần bên (250% Sức Mạnh Công Kích ) và 50% Phân Tách chúng trong 4 giây. Phân Tách: giảm Giáp.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2274,7 +2274,7 @@
       "ability": {
         "name": "Ứng Biến",
         "type": "spinWhirlwind",
-        "description": "Samira liên tục nã đạn vào kẻ địch, gây tổng cộng sát thương vật lý (460/1200% Sức Mạnh Công Kích SMCK + ). Những viên đạn này sẽ nảy bật sang các kẻ địch xung quanh, gây sát thương ít hơn 20%.",
+        "description": "Samira liên tục nã đạn vào kẻ địch, gây tổng cộng 296/444/666 sát thương vật lý (460/1200% Sức Mạnh Công Kích + 296/444/666). Những viên đạn này sẽ nảy bật sang các kẻ địch xung quanh, gây sát thương ít hơn 20%.",
         "power": 296,
         "isMagic": false,
         "radius": 2,
@@ -2314,7 +2314,7 @@
       "ability": {
         "name": "Điệp Khúc Cao Trào",
         "type": "healTeam",
-        "description": "Sona bắn ra 2 tia năng lượng theo chu kỳ 3 pha: 1: Gây sát thương phép lên kẻ địch gần nhất 2: Hồi Máu cho đồng minh thấp máu nhất 3: Gây sát thương phép lên kẻ địch gần nhất và Làm Choáng chúng trong 1.5 giây....",
+        "description": "Sona bắn ra 2 tia năng lượng theo chu kỳ 3 pha: 1: Gây 190/285/470 sát thương phép lên kẻ địch gần nhất 2: Hồi 285/427.5/641.2 Máu cho đồng minh thấp máu nhất 3: Gây 120/180/300 sát thương phép lên kẻ địch gần nhất và Làm Choáng chúng trong 1.5 giây. Choáng: không thể di chuyển, tấn công, hoặc dùng Kỹ Năng.",
         "power": 285,
         "isMagic": true,
         "radius": 2,
@@ -2353,7 +2353,7 @@
       "ability": {
         "name": "Ngọn Thương Ánh Sáng",
         "type": "aoeBlast",
-        "description": "Lulu bắn ra một tia ma thuật về phía mục tiêu, gây sát thương phép lên kẻ địch đầu tiên trúng chiêu và sát thương lên các mục tiêu phía sau.",
+        "description": "Lulu bắn ra một tia ma thuật về phía mục tiêu, gây 270/405/605 sát thương phép lên kẻ địch đầu tiên trúng chiêu và 135/205/305 sát thương lên các mục tiêu phía sau.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -2393,7 +2393,7 @@
       "ability": {
         "name": "Virus Rắc Rối",
         "type": "aoeBlast",
-        "description": "Zoe phóng ra một bong bóng vào kẻ địch chưa bị lây nhiễm gần nhất, khiến họ bị nhiễm một loại virus gây sát thương phép trong 10 giây. Kẻ địch bị lây nhiễm phải nhận thêm 10/20% sát thương.",
+        "description": "Zoe phóng ra một bong bóng vào kẻ địch chưa bị lây nhiễm gần nhất, khiến họ bị nhiễm một loại virus gây 390/585/975 sát thương phép trong 10 giây. Kẻ địch bị lây nhiễm phải nhận thêm 10/20% sát thương.",
         "power": 500,
         "isMagic": true,
         "radius": 1,
@@ -2432,7 +2432,7 @@
       "ability": {
         "name": "Lăn, Lăn Nữa, Lăn Mãi",
         "type": "assassinStrike",
-        "description": "Nội Tại: Nunu và Willump lăn một quả cầu quanh sân đấu, hướng về phía kẻ địch xa nhất. Quả cầu gây sát thương phép lên tất cả kẻ địch nó lăn trúng. Khi chạm đến mục tiêu, bọn họ sẽ tìm một bến đỗ mới. Nunu và Willump...",
+        "description": "Nội Tại: Nunu và Willump lăn một quả cầu quanh sân đấu, hướng về phía kẻ địch xa nhất. Quả cầu gây 390/585/877.5 sát thương phép lên tất cả kẻ địch nó lăn trúng. Khi chạm đến mục tiêu, bọn họ sẽ tìm một bến đỗ mới. Nunu và Willump.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -2470,7 +2470,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lá Chắn Điện Từ",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Blitzcrank tạo một điện từ trường bao bọc quanh bản thân mình, giảm tất cả sát thương nhận vào đi trong 4 giây.",
         "power": 195,
         "isMagic": false,
@@ -2509,8 +2509,8 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đá Quét Chiến Thuật",
-        "type": "assassinStrike",
-        "description": "Camille đá quét, gây sát thương vật lý (210% Sức Mạnh Công Kích SMCK + ) và Giải Giới kẻ địch trúng chiêu trong 1.6/1.8 giây. Giải Giới: mục tiêu không thể di chuyển hoặc tấn công",
+        "type": "aoeBlast",
+        "description": "Camille đá quét, gây 265/397.5/596.2 sát thương vật lý (240% Sức Mạnh Công Kích + 60/75) và Giải Giới kẻ địch trúng chiêu trong 1.8/2 giây. Giải Giới: mục tiêu không thể di chuyển hoặc tấn công.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2549,7 +2549,7 @@
       "ability": {
         "name": "Thử Lửa",
         "type": "dashStrike",
-        "description": "Gangplank xóa bỏ mọi hiệu ứng khống chế, sau đó bắn một phát đạn lửa về phía mục tiêu. Viên đạn gây sát thương phép và 33% hiệu ứng Vết Thương Sâu lên kẻ địch trong 8 giây. Vết Thương Sâu: giảm hồi máu nhận được",
+        "description": "Gangplank bắn một phát đạn lửa về phía mục tiêu. Viên đạn gây 240/360/540 sát thương phép và 33% hiệu ứng Vết Thương Sâu lên kẻ địch trong 8 giây. Vết Thương Sâu: giảm hồi máu nhận được.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -2589,7 +2589,7 @@
       "ability": {
         "name": "Hộ Thể",
         "type": "shieldBuff",
-        "description": "Lee Sin lướt về phía một đồng minh gần đó, tạo lá chắn cho bản thân và dồng minh đó trong 4 giây. Gã sau đó lướt về vị trí cũ và gây sát thương vật lý (275/280% Sức Mạnh Công Kích SMCK) lên mục tiêu của mình. Nếu...",
+        "description": "Lee Sin lướt về phía một đồng minh gần đó, tạo 180/220/270 lá chắn cho bản thân và dồng minh đó trong 4 giây. Gã sau đó lướt về vị trí cũ và gây 265/397.5/596.2 sát thương vật lý (275/280% Sức Mạnh Công Kích ) lên mục tiêu của mình. Nếu không có đồng minh nào ở xung quanh, gã sẽ tự tạo cho bản thân 220/330/495 lá chắn.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2628,7 +2628,7 @@
       "ability": {
         "name": "Dậm Đất",
         "type": "spinWhirlwind",
-        "description": "Malphite dậm đất, gây sát thương phép lên kẻ địch xung quanh và cho bản thân 125/150 Giáp trong 4 giây.",
+        "description": "Malphite dậm đất, gây 150/225/350 sát thương phép lên kẻ địch xung quanh và cho bản thân 100/125/150 Giáp trong 4 giây.",
         "power": 225,
         "isMagic": true,
         "radius": 2,
@@ -2666,7 +2666,7 @@
       "ability": {
         "name": "Hầm Mộ Hàn Băng",
         "type": "executeStrike",
-        "description": "Vel'koz Làm Choáng kẻ địch gây nhiều sát thương nhất trong vòng đấu này trong 2.2.5 giây và gây sát thương phép lên chúng. Kẻ địch không thể bị làm choáng lần nữa trong vòng 4 giây sau khi bị làm choáng. Làm Choáng:...",
+        "description": "Vel'koz Làm Choáng kẻ địch gây nhiều sát thương nhất trong vòng đấu này trong 2.2.5 giây và gây 275/415/680 sát thương phép lên chúng. Kẻ địch không thể bị làm choáng lần nữa trong vòng 4 giây sau khi bị làm choáng. Làm Choáng: không thể di chuyển, tấn công hay sử dụng kỹ năng.",
         "power": 415,
         "isMagic": true,
         "radius": 1,
@@ -2704,7 +2704,7 @@
       "ability": {
         "name": "Tiếng Gầm Vũ Trụ",
         "type": "laserBeam",
-        "description": "Nội Tại: +100/150 Kháng Phép Kích Hoạt: Cho'gath khạc một đợt sóng vũ trụ theo một vòng cung về phía trước, gây sát thương phép (190/240% Kháng Phép KP + ) và Phá Năng Lượng 35/50% của mục tiêu. Phá Năng Lượng: tăng...",
+        "description": "Nội Tại: +75/100/150 Kháng Phép Kích Hoạt: Cho'gath khạc một đợt sóng vũ trụ theo một vòng cung về phía trước, gây 224/336/504 sát thương phép (150/190/240% Kháng Phép + 70/105/165) và Phá Năng Lượng 35/50% của mục tiêu. Phá Năng Lượng: tăng năng lượng tối đa của mục tiêu thêm % cho đến lần tung chiêu tiếp theo.",
         "power": 224,
         "isMagic": true,
         "radius": 2,
@@ -2741,11 +2741,11 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Mưa Thiên Thạch",
-        "type": "summonUnit",
-        "description": "Aurelion Sol triệu hồi 4/6 Thiên Thạch rơi xuống các kẻ địch ngẫu nhiên. Thiên Thạch gây sát thương phép, sau đó Thiêu Đốt 10% Máu và gây 33% Vết Thương Sâu lên kẻ địch trong 10 giây. Thiêu Đốt: gây sát thương chuẩn...",
+        "type": "meteorStrike",
+        "description": "Aurelion Sol triệu hồi 4/6 Thiên Thạch rơi xuống các kẻ địch ngẫu nhiên. Thiên Thạch gây 155/230/450 sát thương phép, sau đó Thiêu Đốt 10% Máu và gây 33% Vết Thương Sâu lên kẻ địch trong 10 giây. Thiêu Đốt: gây 296/444/666 sát thương chuẩn theo Máu tối đa của mục tiêu Vết Thương Sâu: giảm hồi phục của mục tiêu.",
         "power": 296,
         "isMagic": false,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -2780,7 +2780,7 @@
       "ability": {
         "name": "Sa Mạc Rung Chuyển",
         "type": "spinWhirlwind",
-        "description": "Nội Tại: +90/150 Giáp Kích Hoạt: Rammus tích tụ sức mạnh và nhảy vào đám kẻ địch đông nhất, gây sát thương phép (175/205% Giáp Giáp + ), hất tung chúng trong 1.2 giây, và giảm Sức Mạnh Công Kích SMCK của chúng đi 40%...",
+        "description": "NỘI TẠI: +61/91/151 Giáp KÍCH HOẠT: Rammus tích tụ sức mạnh và nhảy vào đám kẻ địch đông nhất, gây 345/517.5/776.2 sát thương phép (150/175/205% Giáp + 30/50/80), hất tung chúng trong 1.5 giây, và giảm Sức Mạnh Công Kích của chúng đi 40% trong 4 giây.",
         "power": 345,
         "isMagic": true,
         "radius": 2,
@@ -2818,7 +2818,7 @@
       "ability": {
         "name": "Chân Diện Hư Vô",
         "type": "dashStrike",
-        "description": "Bel'Veth lướt quanh mục tiêu của ả và tung một loạt đòn đánh (250% Đòn Đánh của ả mỗi giây), mỗi đòn đánh gây sát thương vật lý (75/200% Sức Mạnh Công Kích SMCK + ). Mỗi khi tung chiêu, Bel'Veth được tăng 25% Tốc Độ...",
+        "description": "Bel'Veth lướt quanh mục tiêu của ả và tung một loạt 3 đòn đánh (250% Đòn Đánh của ả mỗi giây), mỗi đòn đánh gây 455/682.5/1023.8 sát thương vật lý (75/200% Sức Mạnh Công Kích + 20/30/150). Mỗi khi tung chiêu, Bel'Veth được tăng 35% Tốc Độ Đánh trong phần còn lại của giao tranh.",
         "power": 455,
         "isMagic": false,
         "radius": 1,
@@ -2856,7 +2856,7 @@
       "ability": {
         "name": "Thủy Triều Cuộn Trào",
         "type": "lineShot",
-        "description": "Nội tại: Chân càng của Urgot sẽ bắn 5/20 đòn đánh mỗi giây, mỗi đòn đánh gây sát thương vật lý. Kích hoạt: Urgot hiệu triệu một đợt sóng thần từ phía sau đội hình đối thủ gây sát thương phép tương đương 8/75% Máu tối...",
+        "description": "NỘI TẠI: Chân càng của Urgot sẽ bắn 5/20 đòn đánh mỗi giây, mỗi đòn đánh gây 600/900/1350 sát thương vật lý. KÍCH HOẠT: Urgot hiệu triệu một đợt sóng thần từ phía sau đội hình đối thủ gây 600/900/1350 sát thương phép tương đương 5/8/75% Máu tối đa. Đợt sóng sẽ đẩy kẻ địch về phía trước 1 ô, Làm Choáng chúng trong 1.5 giây, và có 0.2/1 tỉ lệ khiến một kho báu dạt vào bờ (chứa vàng hoặc báu vật). Choáng: không thể di chuyển, tấn công, hay dùng Kỹ Năng.",
         "power": 600,
         "isMagic": true,
         "radius": 1,
@@ -2895,7 +2895,7 @@
       "ability": {
         "name": "Bão Hắc Ám",
         "type": "spinWhirlwind",
-        "description": "Fiddlesticks dịch chuyển đến đám đông kẻ địch nhất và khiến chúng hoảng sợ trong 1/5 giây. Trong 5/30 giây tiếp theo, Fiddlesticks sẽ hút sinh lực từ kẻ địch xung quanh, gây sát thương phép mỗi giây và hồi máu cho...",
+        "description": "Fiddlesticks dịch chuyển đến đám đông kẻ địch nhất và khiến chúng hoảng sợ trong 1/5 giây. Trong 5/30 giây tiếp theo, Fiddlesticks sẽ hút sinh lực từ kẻ địch xung quanh, gây 100/150/800 sát thương phép mỗi giây và hồi máu cho bản thân một lượng tương đương với 20% sát thương gây ra.",
         "power": 390,
         "isMagic": true,
         "radius": 2,
@@ -2935,7 +2935,7 @@
       "ability": {
         "name": "Thả Tim Thơ Thẩn",
         "type": "assassinStrike",
-        "description": "Yuumi bắn một mũi tên theo vòng cung, nhắm vào kẻ địch xa nhất trong tầm đánh, gây sát thương phép lên kẻ địch đầu tiên trúng chiêu.",
+        "description": "Yuumi bắn một mũi tên theo vòng cung, nhắm vào kẻ địch xa nhất trong tầm đánh, gây 230/345/535 sát thương phép lên kẻ địch đầu tiên trúng chiêu.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -2974,7 +2974,7 @@
       "ability": {
         "name": "Bão Kiếm",
         "type": "spinWhirlwind",
-        "description": "Yasuo chém ra một cơn lốc về phía mục tiêu của mình, gây sát thương phép và hất tung mục tiêu trúng chiêu trong 1.5 giây. Nếu vị trí hiện tại không lý tưởng, Yasuo sẽ lướt trong vòng 1 ô để tìm kiếm vị trí có thể hất...",
+        "description": "Yasuo chém ra một cơn lốc về phía mục tiêu của mình, gây 210/315/485 sát thương phép và hất tung mục tiêu trúng chiêu trong 1.5 giây. Nếu vị trí hiện tại không lý tưởng, Yasuo sẽ lướt trong vòng 1 ô để tìm kiếm vị trí có thể hất nhiều mục tiêu hơn theo đường thẳng.",
         "power": 315,
         "isMagic": true,
         "radius": 2,
@@ -3013,7 +3013,7 @@
       "ability": {
         "name": "Ném Khiên",
         "type": "shieldBuff",
-        "description": "Poppy ném khiên vào kẻ địch ở xa nhất, gây sát thương phép tương đương 240/320% Giáp của cô. (tổng: 195 / 302.2 / 468). Tấm khiên sau đó sẽ văng ngược lại Poppy, cho cô lá chắn chặn sát thương.",
+        "description": "Poppy ném khiên vào kẻ địch ở xa nhất, gây 195/292.5/438.8 sát thương phép tương đương 160/240/320% Giáp của cô. (tổng: 195/292.5/438.8). Tấm khiên sau đó sẽ văng ngược lại Poppy, cho cô lá chắn chặn 350/525/787.5 sát thương.",
         "power": 195,
         "isMagic": true,
         "radius": 1,
@@ -3052,7 +3052,7 @@
       "ability": {
         "name": "Ngoại Giao Kiểu Sửu Nhi",
         "type": "assassinStrike",
-        "description": "Talon nhảy về phía kẻ địch xa nhất tính từ tâm sân đấu và lấy dao đâm chúng, gây sát thương phép. Nếu hạ gục mục tiêu, Talon được hồi 200/250 Máu.",
+        "description": "Talon nhảy về phía kẻ địch xa nhất tính từ tâm sân đấu và lấy dao đâm chúng, gây 170/250/370 sát thương phép. Nếu hạ gục mục tiêu, Talon được hồi 150/200/250 Máu.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -3090,7 +3090,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thần Cá Sấu Máy",
-        "type": "knockupSlam",
+        "type": "empowerBuff",
         "description": "Renekton cường hóa bản thân trong 8 giây, nhận Máu tối đa, và khiến đòn đánh gây thêm (6% Máu tối đa Máu) sát thương phép.",
         "power": 250,
         "isMagic": true,
@@ -3130,7 +3130,7 @@
       "ability": {
         "name": "Mình Đồng Da Sắt",
         "type": "spinWhirlwind",
-        "description": "Ngộ Không xoay thiết bảng xung quanh mình, gây sát thương phép lên kẻ địch xung quanh. Sau đó hắn nhận 70/80 Giáp và Kháng Phép với mỗi kẻ địch trúng chiêu trong 3 giây.",
+        "description": "Ngộ Không xoay thiết bảng xung quanh mình, gây 210/315/472.5 sát thương phép lên kẻ địch xung quanh. Sau đó hắn nhận 70/80 Giáp và Kháng Phép với mỗi kẻ địch trúng chiêu trong 3 giây.",
         "power": 210,
         "isMagic": true,
         "radius": 2,
@@ -3170,7 +3170,7 @@
       "ability": {
         "name": "Bom Phá Kích",
         "type": "spinWhirlwind",
-        "description": "Ezreal bắn một quả pháo phá kích vào mục tiêu, làm chúng Tê Buốt 40/50% trong 4 giây. Sau đó cậu bắn thêm một phát nữa, gây sát thương phép lên mục tiêu và kẻ địch xung quanh. Tê Buốt: Giảm Tốc Độ Đánh",
+        "description": "Ezreal bắn một quả pháo phá kích vào mục tiêu, làm chúng Tê Buốt 30/40/50% trong 4 giây. Sau đó cậu bắn thêm một phát nữa, gây 300/450/675 sát thương phép lên mục tiêu và kẻ địch xung quanh. Tê Buốt: Giảm Tốc Độ Đánh.",
         "power": 300,
         "isMagic": true,
         "radius": 2,
@@ -3208,8 +3208,8 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Vẫn Tinh",
-        "type": "healTeam",
-        "description": "Soraka ném một ngôi sao vào mục tiêu của mình, gây sát thương phép và hồi cho Soraka 8% lượng Máu tối đa của bản thân. Mỗi 3 lần tung chiêu, cô sẽ ném 3/5 ngôi sao vào mỗi kẻ địch gần bên.",
+        "type": "multiShot",
+        "description": "Soraka ném một ngôi sao vào mục tiêu của mình, gây 235/350/750 sát thương phép và hồi cho Soraka 8% lượng Máu tối đa của bản thân. Mỗi 3 lần tung chiêu, cô sẽ ném 3/5 ngôi sao vào mỗi kẻ địch gần bên.",
         "power": 350,
         "isMagic": true,
         "radius": 1,
@@ -3249,7 +3249,7 @@
       "ability": {
         "name": "Ấn Ác Ý",
         "type": "dashStrike",
-        "description": "Leblanc ném 6/8 ấn chú ma thuật vào mục tiêu của ả, mỗi ấn chú gây sát thương phép. Nếu mục tiêu bị hạ, ả sẽ ném số ấn còn lại vào mục tiêu gần nhất, ngoài ra còn ném thêm 1 ấn nữa.",
+        "description": "Leblanc ném 6/8 ấn chú ma thuật vào mục tiêu của ả, mỗi ấn chú gây 75/110/135 sát thương phép. Nếu mục tiêu bị hạ, ả sẽ ném số ấn còn lại vào mục tiêu gần nhất, ngoài ra còn ném thêm 1 ấn nữa.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -3287,11 +3287,11 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cung Ánh Sáng Thời Không",
-        "type": "lineLaser",
+        "type": "laserBeam",
         "description": "Triệu hồi các bản sao thời không bắn tia năng lượng xuyên toàn đội hình địch.",
         "power": 420,
         "isMagic": false,
-        "radius": 3,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,

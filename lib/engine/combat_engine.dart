@@ -3769,6 +3769,67 @@ class CombatEngine {
         }
         return true;
 
+      case SignatureSkill.dianaOrbs:
+        final shieldVal = (caster.ability.shieldPower > 0
+                ? caster.ability.shieldPower
+                : power * 1.15) *
+            starScale;
+        caster.shield += shieldVal;
+        effects.add(VisualEffect(
+          type: VfxType.hexShield,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 1.05,
+          color: const Color(0xFFE0F2FE),
+          secondaryColor: elem.primary,
+          duration: 0.72,
+        ));
+        effects.add(VisualEffect(
+          type: VfxType.runeCircle,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: 1.25,
+          color: const Color(0xFFBAE6FD),
+          secondaryColor: const Color(0xFFFFFFFF),
+          duration: 0.68,
+        ));
+        floatingTexts.add(FloatingText(
+          text: '+${shieldVal.round()} K',
+          row: caster.visualRow,
+          col: caster.visualCol,
+          color: const Color(0xFF7DD3FC),
+        ));
+        _spawnBurstParticles(
+          caster.visualRow,
+          caster.visualCol,
+          count: 8,
+          color: const Color(0xFFBAE6FD),
+          coreColor: const Color(0xFFFFFFFF),
+          shape: ParticleShape.spark,
+          speed: 2.2,
+          size: 5.5,
+        );
+        final orbRadius = max(1, caster.ability.radius);
+        final nearby = units
+            .where((e) =>
+                e.alive &&
+                e.team != caster.team &&
+                HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <= orbRadius)
+            .toList();
+        if (nearby.isNotEmpty) {
+          for (final e in nearby) {
+            _applyDamage(caster, e, power * 0.85,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            applyAbDebuffs(e);
+            _spawnElementalHitSpark(e, VfxElement.light, radius: 0.45);
+          }
+        } else if (primaryTarget.alive) {
+          _applyDamage(caster, primaryTarget, power * 0.65,
+              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          applyAbDebuffs(primaryTarget);
+        }
+        return true;
+
       case SignatureSkill.none:
         return false;
     }
@@ -3887,9 +3948,30 @@ class CombatEngine {
           col: caster.visualCol,
           color: const Color(0xFF7DD3FC),
         ));
-        _applyDamage(caster, primaryTarget, power * 0.45,
-            isMagic: isMagic, canCrit: false);
-        applyAbDebuffs(primaryTarget);
+        final shRadius = caster.ability.radius;
+        if (shRadius >= 1) {
+          final nearbyEnemies = units
+              .where((e) =>
+                  e.alive &&
+                  e.team != caster.team &&
+                  HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <= shRadius)
+              .toList();
+          if (nearbyEnemies.isNotEmpty) {
+            for (final e in nearbyEnemies) {
+              _applyDamage(caster, e, power * 0.72,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
+          } else {
+            _applyDamage(caster, primaryTarget, power * 0.45,
+                isMagic: isMagic, canCrit: false);
+            applyAbDebuffs(primaryTarget);
+          }
+        } else {
+          _applyDamage(caster, primaryTarget, power * 0.45,
+              isMagic: isMagic, canCrit: false);
+          applyAbDebuffs(primaryTarget);
+        }
 
       case AbilityType.healTeam:
         final allies = units.where((a) => a.alive && a.team == caster.team && !a.isSummon).toList()
@@ -4147,21 +4229,23 @@ class CombatEngine {
         }
 
       case AbilityType.summonUnit:
-        final sumKey = caster.ability.summonId ?? 'sand_soldier';
+        final sumKey = caster.ability.summonId ?? 'ghoul';
+        final sumName = switch (sumKey) {
+          'sand_soldier' => 'Lính Cát',
+          'ghoul' => 'Bóng Ma',
+          'turret' => 'Ụ Súng',
+          'mech_bear' => 'Gấu Tibbers',
+          'jade_statue' => 'Sinh Vật Triệu Hồi',
+          _ => 'Đơn Vị Triệu Hồi',
+        };
         _spawnSummonNear(
           team: caster.team,
-          name: sumKey == 'sand_soldier'
-              ? 'Lính Cát'
-              : sumKey == 'ghoul'
-                  ? 'Ma Sương'
-                  : sumKey == 'turret'
-                      ? 'Ụ Súng'
-                      : 'Triệu Hồi',
+          name: sumName,
           spriteKey: sumKey,
           row: primaryTarget.row,
           col: primaryTarget.col,
-          hp: 340.0 * starScale,
-          ad: 40.0 * starScale,
+          hp: (sumKey == 'mech_bear' ? 520.0 : 340.0) * starScale,
+          ad: (sumKey == 'mech_bear' ? 54.0 : 40.0) * starScale,
           range: sumKey == 'turret' ? 3 : 1,
           color: elem.primary,
         );

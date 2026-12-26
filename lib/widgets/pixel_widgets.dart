@@ -213,7 +213,7 @@ class Bevel25DSurface extends StatelessWidget {
   }
 }
 
-/// Commercial 16-bit Pixel Portrait Widget (sharp nearest-neighbor rendering).
+/// Smooth 192px HD Champion Portrait Widget.
 class PixelUnitIcon extends StatelessWidget {
   final ChampionDefinition champion;
   final double size;
@@ -237,7 +237,7 @@ class PixelUnitIcon extends StatelessWidget {
       width: size,
       height: size,
       fit: BoxFit.cover,
-      filterQuality: FilterQuality.none,
+      filterQuality: FilterQuality.medium,
       errorBuilder: (_, _, _) => Container(
         width: size,
         height: size,

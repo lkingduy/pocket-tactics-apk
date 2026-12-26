@@ -1735,5 +1735,167 @@
     "dd_key": "Zyra",
     "tft_icon_version": null,
     "tft_icon_path": null
+  },
+  "brambleback": {
+    "display": "Brambleback",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_red",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "brock": {
+    "display": "Brock",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "tft16_brock",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "cinderling": {
+    "display": "Cinderling",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_redmini",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "elderdragon": {
+    "display": "Elder Dragon",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_dragon_elder",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "gromp": {
+    "display": "Gromp",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_gromp",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "krug": {
+    "display": "Krug",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_krug",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "locke": {
+    "display": "Locke",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "locke",
+    "dd_key": "Locke",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "mamabeak": {
+    "display": "Mama Beak",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_razorbeak",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "murkwolf": {
+    "display": "Murkwolf",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_murkwolf",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "pebbles": {
+    "display": "Pebbles",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_krugmini",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "riftherald": {
+    "display": "Rift Herald",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_riftherald",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "scuttlecrab": {
+    "display": "Scuttle Crab",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_crab",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "sentinel": {
+    "display": "Sentinel",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "sru_blue",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "thex": {
+    "display": "T-Hex",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "tft16_thex",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "tibbers": {
+    "display": "Tibbers",
+    "source": "cdragon",
+    "cd_version": "latest",
+    "cd_char": "annietibbers",
+    "dd_key": null,
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "tryndamere": {
+    "display": "Tryndamere",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "tryndamere",
+    "dd_key": "Tryndamere",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "yunara": {
+    "display": "Yunara",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "yunara",
+    "dd_key": "Yunara",
+    "tft_icon_version": null,
+    "tft_icon_path": null
+  },
+  "zaahen": {
+    "display": "Zaahen",
+    "source": "lol",
+    "cd_version": "latest",
+    "cd_char": "zaahen",
+    "dd_key": "Zaahen",
+    "tft_icon_version": null,
+    "tft_icon_path": null
   }
 }

@@ -332,12 +332,24 @@ class CarouselPainter extends CustomPainter {
         Paint()..color = const Color(0x38000000),
       );
 
-      final chibi = PixelAssetCache.instance.getChibi(slot.championId);
+      final sheet = PixelAssetCache.instance.getSpriteSheet(slot.championId);
+      final chibi = sheet ?? PixelAssetCache.instance.getChibi(slot.championId);
       if (chibi != null) {
-        final bob = math.sin(animTime * 4 + slot.index) * 2.2;
-        final srcRect = Rect.fromLTWH(0, 0, chibi.width.toDouble(), chibi.height.toDouble());
+        final bob = math.sin(animTime * 4 + slot.index) * 2.0;
+        final Rect srcRect;
+        if (sheet != null) {
+          final entry = PixelAssetCache.instance.getArtEntry(slot.championId);
+          final cols = entry?.sheetCols ?? 4;
+          final rows = entry?.sheetRows ?? 4;
+          final col = ((animTime * 3.0 + slot.index * 1.1) % cols).floor().clamp(0, cols - 1);
+          final fw = sheet.width / cols;
+          final fh = sheet.height / rows;
+          srcRect = Rect.fromLTWH(col * fw, 0, fw, fh);
+        } else {
+          srcRect = Rect.fromLTWH(0, 0, chibi.width.toDouble(), chibi.height.toDouble());
+        }
         final dst = Rect.fromCenter(center: pos + Offset(0, bob), width: unitSz, height: unitSz);
-        // Projected ground silhouette cast shadow
+        // Projected ground silhouette cast shadow (synced with idle frame!)
         canvas.save();
         canvas.translate(pedCenter.dx, pedCenter.dy);
         canvas.transform(Matrix4.skewX(0.46).storage);
@@ -347,20 +359,11 @@ class CarouselPainter extends CustomPainter {
           srcRect,
           Rect.fromCenter(center: Offset(0, -unitSz * 0.44), width: unitSz, height: unitSz),
           Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = const ColorFilter.mode(Color(0x66000000), BlendMode.srcIn),
+            ..filterQuality = FilterQuality.medium
+            ..colorFilter = const ColorFilter.mode(Color(0x55000000), BlendMode.srcIn),
         );
         canvas.restore();
-        // 2.5D depth backing silhouette
-        canvas.drawImageRect(
-          chibi,
-          srcRect,
-          dst.shift(const Offset(1.6, 1.5)),
-          Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = const ColorFilter.mode(Color(0x9904070D), BlendMode.srcIn),
-        );
-        canvas.drawImageRect(chibi, srcRect, dst, Paint()..filterQuality = FilterQuality.none);
+        canvas.drawImageRect(chibi, srcRect, dst, Paint()..filterQuality = FilterQuality.medium);
       }
 
       // 3D beveled held item plaque floating cleanly above champion!

@@ -129,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Image.asset(
             'assets/ui/home_banner.png',
             fit: BoxFit.cover,
-            filterQuality: FilterQuality.none,
+            filterQuality: FilterQuality.medium,
             errorBuilder: (_, _, _) => Container(color: PixelTheme.bg),
           ),
           // 2.5D atmospheric gradient overlay for razor-sharp UI readability

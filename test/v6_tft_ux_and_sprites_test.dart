@@ -24,10 +24,30 @@ SetDefinition _loadSet(String fileName) {
   return SetDefinition.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 }
 
-(int, int) _readPngDimensions(File file) {
-  final bytes = file.readAsBytesSync();
-  final data = ByteData.sublistView(bytes);
-  return (data.getUint32(16, Endian.big), data.getUint32(20, Endian.big));
+(int, int) _readImageDimensions(File file) {
+  final b = file.readAsBytesSync();
+  if (b.length >= 24 && b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47) {
+    final data = ByteData.sublistView(b);
+    return (data.getUint32(16, Endian.big), data.getUint32(20, Endian.big));
+  }
+  if (b.length >= 30 &&
+      b[0] == 0x52 && b[1] == 0x49 && b[2] == 0x46 && b[3] == 0x46 &&
+      b[8] == 0x57 && b[9] == 0x45 && b[10] == 0x42 && b[11] == 0x50) {
+    final chunk = String.fromCharCodes(b.sublist(12, 16));
+    if (chunk == 'VP8X') {
+      final w = 1 + (b[24] | (b[25] << 8) | (b[26] << 16));
+      final h = 1 + (b[27] | (b[28] << 8) | (b[29] << 16));
+      return (w, h);
+    }
+    if (chunk == 'VP8L') {
+      final bits = b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24);
+      return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1);
+    }
+    if (chunk == 'VP8 ') {
+      return ((b[26] | (b[27] << 8)) & 0x3FFF, (b[28] | (b[29] << 8)) & 0x3FFF);
+    }
+  }
+  throw FormatException('Unsupported image format: ${file.path}');
 }
 
 void main() {
@@ -191,7 +211,7 @@ void main() {
       }
     });
 
-    test('all champions in art_manifest point to existing v4.1.1 3D-pixel sprite PNGs', () {
+    test('all champions in art_manifest point to existing 192x192 HD 3D sprites', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
       expect(manifest.length, greaterThanOrEqualTo(190));
@@ -199,12 +219,12 @@ void main() {
         final m = entry.value as Map<String, dynamic>;
         final chibi = m['chibi'] as String;
         expect(chibi, startsWith('assets/sprites/'), reason: entry.key);
-        expect(chibi, isNot(contains('tft_')), reason: 'Should keep v4.1.1 3D-pixel sprites, not old medallions');
+        expect(chibi, isNot(contains('tft_')), reason: 'Should keep 3D sprites, not old medallions');
         final f = File(chibi);
         expect(f.existsSync(), isTrue, reason: 'Missing $chibi');
-        final (w, h) = _readPngDimensions(f);
-        expect(w, greaterThan(0), reason: 'Invalid width for $chibi');
-        expect(h, greaterThan(0), reason: 'Invalid height for $chibi');
+        final (w, h) = _readImageDimensions(f);
+        expect(w, 192, reason: 'Expected 192px width for $chibi');
+        expect(h, 192, reason: 'Expected 192px height for $chibi');
       }
     });
   });

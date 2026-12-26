@@ -181,5 +181,10 @@
     "island_filter": {
       "drop_abs_x": 85.0
     }
+  },
+  "aatrox": {
+    "extra_hide": [
+      "Sword"
+    ]
   }
 }

@@ -1486,10 +1486,22 @@ class BoardPainter extends CustomPainter {
 
       // Render 4 fading dash/blink afterimages behind moving unit
       if (u.afterimageTimer > 0.04) {
+        final sheet = u.pveSpriteKey == null
+            ? PixelAssetCache.instance.getSpriteSheet(u.championId)
+            : null;
         final sprite = u.pveSpriteKey != null
             ? PixelAssetCache.instance.getPve(u.pveSpriteKey!)
-            : PixelAssetCache.instance.getChibi(u.championId);
+            : (sheet ?? PixelAssetCache.instance.getChibi(u.championId));
         if (sprite != null) {
+          final srcRect = sheet != null
+              ? _sheetFrameRect(
+                  sheet,
+                  PixelAssetCache.instance.getArtEntry(u.championId),
+                  row: u.castAnim > 0.04 ? 3 : (u.attackAnim > 0.04 ? 2 : 1),
+                  col: (u.walkPhase * 1.8).floor() %
+                      (PixelAssetCache.instance.getArtEntry(u.championId)?.sheetCols ?? 4),
+                )
+              : Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
           final ghostCol = u.combatProfile.element.primary;
           final starScale = (u.cost >= 8 || (u.spriteArchetype == 'dragon' && !u.isPvE))
               ? 1.56
@@ -1516,10 +1528,10 @@ class BoardPainter extends CustomPainter {
             }
             canvas.drawImageRect(
               sprite,
-              Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble()),
+              srcRect,
               dst,
               Paint()
-                ..filterQuality = FilterQuality.none
+                ..filterQuality = FilterQuality.medium
                 ..blendMode = BlendMode.plus
                 ..colorFilter = ColorFilter.mode(
                   ghostCol.withValues(alpha: gAlpha),
@@ -1730,6 +1742,21 @@ class BoardPainter extends CustomPainter {
     }
   }
 
+  static Rect _sheetFrameRect(
+    ui.Image sheet,
+    ArtEntry? entry, {
+    required int row,
+    required int col,
+  }) {
+    final cols = entry?.sheetCols ?? 4;
+    final rows = entry?.sheetRows ?? 4;
+    final fw = sheet.width / cols;
+    final fh = sheet.height / rows;
+    final r = row.clamp(0, rows - 1);
+    final c = col.clamp(0, cols - 1);
+    return Rect.fromLTWH(c * fw, r * fh, fw, fh);
+  }
+
   void _drawUnitToken(
     Canvas canvas, {
     required Offset center,
@@ -1925,17 +1952,50 @@ class BoardPainter extends CustomPainter {
       );
     }
 
+    final sheet = pveSpriteKey == null
+        ? PixelAssetCache.instance.getSpriteSheet(championId)
+        : null;
     final ui.Image? sprite = pveSpriteKey != null
         ? PixelAssetCache.instance.getPve(pveSpriteKey)
-        : PixelAssetCache.instance.getChibi(championId);
+        : (sheet ?? PixelAssetCache.instance.getChibi(championId));
 
-    // Real skewed sprite silhouette ground cast shadow (matches actual champion/monster shape!)
+    final Rect srcRect;
+    if (sheet != null && sprite == sheet) {
+      final entry = PixelAssetCache.instance.getArtEntry(championId);
+      final cols = entry?.sheetCols ?? 4;
+      final rows = entry?.sheetRows ?? 4;
+      final int animRow;
+      final int animCol;
+      if (castAnim > 0.04 || (liveUnit != null && liveUnit.spinTimer > 0.02)) {
+        animRow = 3;
+        animCol = castAnim > 0.04
+            ? ((1.0 - castAnim.clamp(0.0, 1.0)) * cols).floor().clamp(0, cols - 1)
+            : ((animTime * 8.0) % cols).floor().clamp(0, cols - 1);
+      } else if (attackAnim > 0.04) {
+        animRow = 2;
+        animCol = ((1.0 - attackAnim.clamp(0.0, 1.0)) * cols).floor().clamp(0, cols - 1);
+      } else if (animState == UnitAnimState.walk) {
+        animRow = 1;
+        final wp = liveUnit?.walkPhase ?? (animTime * 4.5);
+        animCol = (wp * 1.8).floor().abs() % cols;
+      } else {
+        animRow = 0;
+        final phaseOff = (championId.hashCode.abs() % 13) * 0.43;
+        animCol = ((animTime * 3.0 + phaseOff) % cols).floor().clamp(0, cols - 1);
+      }
+      srcRect = _sheetFrameRect(sheet, entry, row: animRow.clamp(0, rows - 1), col: animCol);
+    } else if (sprite != null) {
+      srcRect = Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
+    } else {
+      srcRect = Rect.zero;
+    }
+
+    // Real skewed sprite silhouette ground cast shadow (articulates limbs in sync!)
     if (!isDead && sprite != null) {
       final sc = shadowCenter ?? center;
       final shadowAlpha = (1.0 - jumpHeight * 0.018).clamp(0.28, 1.0);
       final shadowScale = (1.0 - jumpHeight * 0.012).clamp(0.55, 1.0);
       final groundPivot = Offset(sc.dx, sc.dy + radius * 0.44);
-      final srcRect = Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
       canvas.save();
       canvas.translate(groundPivot.dx, groundPivot.dy);
       canvas.transform(Matrix4.skewX(0.46).storage);
@@ -1949,9 +2009,9 @@ class BoardPainter extends CustomPainter {
           height: drawSize * 1.18,
         ),
         Paint()
-          ..filterQuality = FilterQuality.none
+          ..filterQuality = FilterQuality.medium
           ..colorFilter = ColorFilter.mode(
-            const Color(0x5A000000).withValues(alpha: 0.44 * shadowAlpha),
+            const Color(0x52000000).withValues(alpha: 0.40 * shadowAlpha),
             BlendMode.srcIn,
           ),
       );
@@ -1973,24 +2033,12 @@ class BoardPainter extends CustomPainter {
     canvas.translate(-pivot.dx, -pivot.dy);
 
     if (sprite != null) {
-      final srcRect = Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
       final dst = Rect.fromCenter(
         center: Offset(center.dx, center.dy + radius * 0.02),
-        width: drawSize * 1.18,
-        height: drawSize * 1.18,
+        width: drawSize * 1.22,
+        height: drawSize * 1.22,
       );
-      if (!isDead && !isStealthed) {
-        // Subtle 2.5D extruded dark backing silhouette for figurine thickness
-        canvas.drawImageRect(
-          sprite,
-          srcRect,
-          dst.shift(const Offset(1.8, 1.6)),
-          Paint()
-            ..filterQuality = FilterQuality.none
-            ..colorFilter = const ColorFilter.mode(Color(0x9905080F), BlendMode.srcIn),
-        );
-      }
-      final paint = Paint()..filterQuality = FilterQuality.none;
+      final paint = Paint()..filterQuality = FilterQuality.medium;
       if (isDead) {
         paint.color = Color.fromRGBO(255, 255, 255, alpha * 0.85);
       } else if (isStealthed) {
@@ -2008,24 +2056,20 @@ class BoardPainter extends CustomPainter {
         );
       }
       canvas.drawImageRect(sprite, srcRect, dst, paint);
-      if (!isDead && !isStealthed && hitFlash <= 0.14) {
-        // Subtle top-left directional rim sheen matching arena key light
-        final rimColor = pveSpriteKey != null
-            ? const Color(0xFFFB923C)
-            : starLevel >= 4
-                ? const Color(0xFF38BDF8)
-                : starLevel >= 3
-                    ? const Color(0xFFFDE047)
-                    : const Color(0xFFE2E8F0);
+      if (!isDead && !isStealthed && hitFlash <= 0.14 && starLevel >= 3) {
+        // Gentle top-left star prestige rim sheen for 3★/4★ HD 3D models
+        final rimColor = starLevel >= 4
+            ? const Color(0xFF38BDF8)
+            : const Color(0xFFFDE047);
         canvas.drawImageRect(
           sprite,
           srcRect,
-          dst.shift(const Offset(-1.0, -1.0)),
+          dst.shift(const Offset(-0.8, -0.8)),
           Paint()
-            ..filterQuality = FilterQuality.none
+            ..filterQuality = FilterQuality.medium
             ..blendMode = BlendMode.plus
             ..colorFilter = ColorFilter.mode(
-              rimColor.withValues(alpha: 0.15),
+              rimColor.withValues(alpha: starLevel >= 4 ? 0.18 : 0.12),
               BlendMode.srcIn,
             ),
         );

@@ -9,7 +9,19 @@ import '../models/set_definition.dart';
 class ArtEntry {
   final String portraitPath;
   final String? chibiPath;
-  const ArtEntry({required this.portraitPath, this.chibiPath});
+  final String? sheetPath;
+  final int sheetCols;
+  final int sheetRows;
+  final int frameSize;
+
+  const ArtEntry({
+    required this.portraitPath,
+    this.chibiPath,
+    this.sheetPath,
+    this.sheetCols = 4,
+    this.sheetRows = 4,
+    this.frameSize = 192,
+  });
 }
 
 /// Path-deduplicated dart:ui image cache for zero-jank 60fps CustomPainter rendering.
@@ -33,10 +45,12 @@ class PixelAssetCache {
   ];
 
   bool _manifestLoaded = false;
+  String? _loadedSheetSetId;
   final Map<String, ArtEntry> _manifest = {};
   final Map<String, ui.Image> _byPath = {};
   final Map<String, ui.Image> _portraits = {};
   final Map<String, ui.Image> _sprites = {};
+  final Map<String, ui.Image> _sheets = {};
   final Map<String, ui.Image> _items = {};
   final Map<String, ui.Image> _arenas = {};
   final Map<String, ui.Image> _tacticians = {};
@@ -53,6 +67,10 @@ class PixelAssetCache {
         _manifest[cid] = ArtEntry(
           portraitPath: m['portrait'] as String,
           chibiPath: m['chibi'] as String?,
+          sheetPath: m['sheet'] as String?,
+          sheetCols: (m['sheetCols'] as int?) ?? 4,
+          sheetRows: (m['sheetRows'] as int?) ?? 4,
+          frameSize: (m['frameSize'] as int?) ?? 192,
         );
       });
     } catch (_) {
@@ -60,6 +78,8 @@ class PixelAssetCache {
     }
     _manifestLoaded = true;
   }
+
+  ArtEntry? getArtEntry(String championId) => _manifest[championId];
 
   String portraitPathFor(String championId, {String? fallbackArchetype}) {
     final entry = _manifest[championId];
@@ -80,6 +100,7 @@ class PixelAssetCache {
   }
 
   String? chibiPathFor(String championId) => _manifest[championId]?.chibiPath;
+  String? sheetPathFor(String championId) => _manifest[championId]?.sheetPath;
 
   Future<ui.Image?> _decodePath(String path) async {
     if (_byPath.containsKey(path)) return _byPath[path];
@@ -94,9 +115,30 @@ class PixelAssetCache {
     }
   }
 
-  /// Loads arena, carousel arena, portraits, chibis, tacticians, PvE, orbs & item icons.
+  void _evictSheets() {
+    final uniquePaths = <String>{};
+    for (final cid in _sheets.keys) {
+      final p = _manifest[cid]?.sheetPath;
+      if (p != null) uniquePaths.add(p);
+    }
+    _sheets.clear();
+    final disposed = <ui.Image>{};
+    for (final p in uniquePaths) {
+      final img = _byPath.remove(p);
+      if (img != null && disposed.add(img)) {
+        img.dispose();
+      }
+    }
+  }
+
+  /// Loads arena, carousel arena, portraits, chibis, 4x4 animated sheets, tacticians, PvE, orbs & item icons.
   Future<void> preloadForSet(SetDefinition set) async {
     await ensureManifest();
+
+    if (_loadedSheetSetId != null && _loadedSheetSetId != set.id) {
+      _evictSheets();
+    }
+    _loadedSheetSetId = set.id;
 
     final futures = <Future<void>>[];
 
@@ -122,6 +164,12 @@ class PixelAssetCache {
       if (cPath != null && !_sprites.containsKey(c.id)) {
         futures.add(_decodePath(cPath).then((img) {
           if (img != null) _sprites[c.id] = img;
+        }));
+      }
+      final sPath = sheetPathFor(c.id);
+      if (sPath != null && !_sheets.containsKey(c.id)) {
+        futures.add(_decodePath(sPath).then((img) {
+          if (img != null) _sheets[c.id] = img;
         }));
       }
     }
@@ -169,6 +217,7 @@ class PixelAssetCache {
 
   ui.Image? getPortrait(String championId) => _portraits[championId];
   ui.Image? getChibi(String championId) => _sprites[championId];
+  ui.Image? getSpriteSheet(String championId) => _sheets[championId];
   ui.Image? getItem(String itemId) {
     final direct = _items[itemId];
     if (direct != null) return direct;

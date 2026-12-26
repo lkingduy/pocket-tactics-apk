@@ -94,7 +94,7 @@
     {
       "id": "warlord",
       "name": "Chiến Tướng",
-      "description": "Chiến Tướng nhận thêm Máu Máu và SMPT Sức Mạnh Phép Thuật. Mỗi lần thắng giao tranh người chơi sẽ cường hóa chỉ số này thêm 10%, cộng dồn tối đa 5 lần. 300 Máu và 30% SMPT 300 Máu và 30% SMPT Bắt Đầu Giao Tranh: Đội quân của Chiến Tướng tham gia chiến đấu.",
+      "description": "Chiến Tướng nhận thêm Máu và SMPT. Mỗi lần thắng giao tranh người chơi, hiệu ứng này tăng thêm 10% (cộng dồn tối đa 5 lần).",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
@@ -133,7 +133,7 @@
     {
       "id": "spirit",
       "name": "Linh Hồn",
-      "description": "Lần đầu tiên mỗi tướng Linh Hồn tung chiêu, tất cả đồng minh nhận thêm Tốc đánh Tốc Độ Đánh. 15% Tốc đánh",
+      "description": "Lần đầu tiên mỗi tướng Linh Hồn tung chiêu, tất cả đồng minh nhận thêm Tốc đánh. 15% Tốc đánh",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": true,
@@ -399,7 +399,7 @@
     {
       "id": "boss",
       "name": "Đại Ca",
-      "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn sẽ rời khỏi giao tranh để gập bụng. Mỗi cú gập bụng sẽ hồi lại 15% Máu tối đa và cho hắn thêm 40% Tốc Độ Đánh và Tốc Độ Di Chuyển. Nếu hồi được đầy Máu, trở lại trận chiến ở trạng thái Máu Chiến: toàn bộ sát thương từ đòn đánh và kỹ năng sẽ là sát thương chuẩn. Nếu tất cả...",
+      "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn rời giao tranh để gập bụng, mỗi lần hồi 15% Máu tối đa và nhận 40% Tốc đánh/tốc chạy. Khi hồi đầy Máu, Sett trở lại với đòn đánh gây sát thương chuẩn.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -454,7 +454,7 @@
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Phù Thủy sẽ tung Kỹ Năng hai lần, với tổng SMPT Sức Mạnh Phép Thuật được thay đổi. 80% SMPT 80% SMPT, các Phù Thủy sẽ tung chiêu thường xuyên hơn RẤT NHIỀU",
+      "description": "Phù Thủy sẽ tung Kỹ Năng hai lần, với tổng SMPT được thay đổi. 80% SMPT 80% SMPT, các Phù Thủy sẽ tung chiêu thường xuyên hơn RẤT NHIỀU",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
@@ -654,7 +654,7 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Đấu Sĩ nhận thêm Máu Máu và SMCK Sức Mạnh Công Kích. 400 Máu và 10% SMCK",
+      "description": "Đấu Sĩ nhận thêm Máu tối đa theo mốc kích hoạt.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -835,8 +835,8 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Thác Bạc",
-        "type": "summonUnit",
-        "description": "Nhận 200 / 310 / 480 Lá Chắn trong vòng 4/4 giây và triệu hồi 4/5/7 quả cầu xoay tròn xung quanh. Những quả cầu sẽ phát nổ gây 127 / 196.8 / 304.8 sát thương phép khi trúng một kẻ địch, tái tạo Lá Chắn khi quả cầu cuối cùng phát nổ.",
+        "type": "shieldBuff",
+        "description": "Nhận 200 / 310 / 480 Lá Chắn trong vòng 4 giây và triệu hồi 4/5/7 quả cầu xoay tròn xung quanh. Những quả cầu sẽ phát nổ gây 127 / 196.8 / 304.8 sát thương phép khi trúng một kẻ địch, tái tạo Lá Chắn khi quả cầu cuối cùng phát nổ.",
         "power": 127,
         "isMagic": true,
         "radius": 1,
@@ -848,7 +848,7 @@
         "isTrueDamage": false,
         "shieldPower": 200.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "light"
       }
     },
     {
@@ -875,7 +875,7 @@
       "ability": {
         "name": "Nhện Chúa",
         "type": "shieldBuff",
-        "description": "Hóa thành nhện, nhận thêm 283 / 438.7 / 679.2 Máu tối đa. Đòn đánh ở Dạng Nhện giúp hồi lại 283 / 438.7 / 679.2 Máu và khiến mục tiêu chịu 35/50% Tăng Năng Lượng. Tăng Năng Lượng: tăng Năng Lượng tối đa cho tới lần tung chiêu tiếp theo",
+        "description": "Hóa thành nhện, nhận thêm 283 / 438.7 / 679.2 Máu tối đa. Đòn đánh ở Dạng Nhện giúp hồi lại 283 / 438.7 / 679.2 Máu và khiến mục tiêu chịu 35/50% Tăng Năng Lượng. Tăng Năng Lượng: tăng Năng Lượng tối đa cho tới lần tung chiêu tiếp theo.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -914,7 +914,7 @@
       "ability": {
         "name": "Phản Đòn",
         "type": "knockupSlam",
-        "description": "Tiến vào thế thủ trong 1.5/1.5 giây, trở nên miễn nhiễm với sát thương và hiệu ứng kĩ năng của đối thủ. Sau đó, gây 250 / 387.5 / 600 sát thương phép lên một kẻ địch ở gần và Làm Choáng chúng trong 2.5/4 giây.",
+        "description": "Tiến vào thế thủ trong 1.5 giây, trở nên miễn nhiễm với sát thương và hiệu ứng kĩ năng của đối thủ. Sau đó, gây 250 / 387.5 / 600 sát thương phép lên một kẻ địch ở gần và Làm Choáng chúng trong 2.5/4 giây.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -953,7 +953,7 @@
       "ability": {
         "name": "Phán Quyết",
         "type": "spinWhirlwind",
-        "description": "Xoay kiếm trong 4/4 giây, gây 200 / 310 / 480 sát thương phép lên kẻ địch xung quanh và giảm sát thương phép gánh chịu đi 80/80 % trong thời gian hiệu lực.",
+        "description": "Xoay kiếm trong 4 giây, gây 200 / 310 / 480 sát thương phép lên kẻ địch xung quanh và giảm sát thương phép gánh chịu đi 80 % trong thời gian hiệu lực.",
         "power": 200,
         "isMagic": true,
         "radius": 2,
@@ -992,7 +992,7 @@
       "ability": {
         "name": "Vạn Băng",
         "type": "aoeBlast",
-        "description": "Phi mảnh băng về phía kẻ địch có Sức Mạnh Công Kích cao nhất, gây lên mục tiêu đầu tiên trúng phải. Sau khi trúng mục tiêu đầu tiên hoặc khi bay hết tầm, mảnh băng sẽ phát nổ, gây sát thương phép lên những mục tiêu ở...",
+        "description": "Phi mảnh băng về phía kẻ địch có Sức Mạnh Công Kích cao nhất, gây 350/450/550 lên mục tiêu đầu tiên trúng phải. Sau khi trúng mục tiêu đầu tiên hoặc khi bay hết tầm, mảnh băng sẽ phát nổ, gây 175/225/275 sát thương phép lên những mục tiêu ở gần.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -1031,7 +1031,7 @@
       "ability": {
         "name": "Bụi Cây Công Kích",
         "type": "aoeBlast",
-        "description": "Nện xuống mặt đất, tạo ra một đợt sóng về phía mục tiêu hiện tại gây 225 / 348.8 / 540 sát thương phép lên kẻ địch trúng chiêu và khiến chúng chịu Tê Tái trong 3/3 giây. Tê Tái: Giảm Tốc Độ Đánh đi 50%",
+        "description": "Nện xuống mặt đất, tạo ra một đợt sóng về phía mục tiêu hiện tại gây 225 / 348.8 / 540 sát thương phép lên kẻ địch trúng chiêu và khiến chúng chịu Tê Tái trong 3 giây. Tê Tái: Giảm Tốc Độ Đánh đi 50%.",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -1109,7 +1109,7 @@
       "ability": {
         "name": "Phóng Lao",
         "type": "assassinStrike",
-        "description": "Ném lao vào kẻ địch ở xa nhất, gây 127 / 196.8 / 304.8 sát thương phép, cộng thêm 80/80% với mỗi ô nó bay được.",
+        "description": "Ném lao vào kẻ địch ở xa nhất, gây 127 / 196.8 / 304.8 sát thương phép, cộng thêm 80% với mỗi ô nó bay được.",
         "power": 127,
         "isMagic": true,
         "radius": 1,
@@ -1147,7 +1147,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Da Dày",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Giảm 283 / 438.7 / 679.2 sát thương nhận vào từ mọi nguồn.",
         "power": 283,
         "isMagic": true,
@@ -1343,7 +1343,7 @@
       "ability": {
         "name": "Khiên Lửa",
         "type": "shieldBuff",
-        "description": "Chưởng lửa theo hình nón, gây 250 / 387.5 / 600 sát thương phép lên kẻ địch ở trước mặt, sau đó nhận 500 / 775 / 1200 Lá Chắn trong 8/8 giây.",
+        "description": "Chưởng lửa theo hình nón, gây 250 / 387.5 / 600 sát thương phép lên kẻ địch ở trước mặt, sau đó nhận 500 / 775 / 1200 Lá Chắn trong 8 giây.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -1382,7 +1382,7 @@
       "ability": {
         "name": "Tháp Canh",
         "type": "summonUnit",
-        "description": "Triệu hồi một ụ súng trong giây. Ụ súng sẽ gây sát thương tương đương với Aphelios, áp dụng hiệu ứng đòn đánh, và sụp đổ khi Aphelios bị hạ gục.",
+        "description": "Triệu hồi một ụ súng trong 7/8/9 giây. Ụ súng sẽ gây sát thương tương đương với Aphelios, áp dụng hiệu ứng đòn đánh, và sụp đổ khi Aphelios bị hạ gục.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -1394,7 +1394,8 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "summonId": "turret"
       }
     },
     {
@@ -1421,7 +1422,7 @@
       "ability": {
         "name": "Nhiếp Hồn Trận",
         "type": "aoeBlast",
-        "description": "Tạo ra một hào quang xung quanh trong 3/3 giây. Kẻ địch bên trong chịu và giúp hồi máu trong thời gian tác dụng.",
+        "description": "Tạo ra một hào quang xung quanh trong 3 giây. Kẻ địch bên trong chịu và giúp hồi máu trong thời gian tác dụng.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -1459,8 +1460,8 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Mắt Bão",
-        "type": "healTeam",
-        "description": "2/3/4 đồng minh thấp máu nhất nhận được 250 / 387.5 / 600 Lá Chắn trong 4/4 giây. Đồng minh nhận lá chắn cũng được tăng 20/30/60% Sức Mạnh Công Kích SMCK trong thời gian hiệu lực.",
+        "type": "aoeBlast",
+        "description": "2/3/4 đồng minh thấp máu nhất nhận được 250 / 387.5 / 600 Lá Chắn trong 4 giây. Đồng minh nhận lá chắn cũng được tăng 20/30/60% Sức Mạnh Công Kích SMCK trong thời gian hiệu lực.",
         "power": 200,
         "isMagic": true,
         "radius": 1,
@@ -1499,7 +1500,7 @@
       "ability": {
         "name": "Giáng Long Kích",
         "type": "assassinStrike",
-        "description": "Ném hoàng kỳ xuống gần kẻ địch ở xa nhất và lao tới đó bằng cây thương của mình, gây 175 / 271.2 / 420 sát thương phép lên kẻ địch lướt qua, Làm Choáng chúng trong 1/1 giây.",
+        "description": "Ném hoàng kỳ xuống gần kẻ địch ở xa nhất và lao tới đó bằng cây thương của mình, gây 175 / 271.2 / 420 sát thương phép lên kẻ địch lướt qua, Làm Choáng chúng trong 1 giây.",
         "power": 175,
         "isMagic": true,
         "radius": 1,
@@ -1538,7 +1539,7 @@
       "ability": {
         "name": "Phản Đòn",
         "type": "spinWhirlwind",
-        "description": "Né mọi đòn đánh trong 2/2 giây, rồi phản công tất cả kẻ địch gần đó, gây 172 / 266.6 / 412.8 sát thương phép và Làm Choáng chúng trong 1.5/1.5 giây.",
+        "description": "Né mọi đòn đánh trong 2 giây, rồi phản công tất cả kẻ địch gần đó, gây 172 / 266.6 / 412.8 sát thương phép và Làm Choáng chúng trong 1.5 giây.",
         "power": 172,
         "isMagic": true,
         "radius": 2,
@@ -1577,7 +1578,7 @@
       "ability": {
         "name": "Khổng Lồ Hóa",
         "type": "spinWhirlwind",
-        "description": "Biến một đồng minh thấp Máu thành khổng lồ, Làm Choáng những kẻ địch ở gần trong 1/1 giây. Những đồng minh khổng lồ được tăng 384 / 595.2 / 921.6 Máu cộng thêm cho đến hết giao tranh.",
+        "description": "Biến một đồng minh thấp Máu thành khổng lồ, Làm Choáng những kẻ địch ở gần trong 1 giây. Những đồng minh khổng lồ được tăng 384 / 595.2 / 921.6 Máu cộng thêm cho đến hết giao tranh.",
         "power": 384,
         "isMagic": true,
         "radius": 2,
@@ -1616,7 +1617,7 @@
       "ability": {
         "name": "Dòng Nước Ma Quái",
         "type": "assassinStrike",
-        "description": "Để lại một bóng ma ở vị trí hiện tại, sau đó lướt ra sau kẻ địch ở xa nhất. Sau 1/1 giây, bóng ma được thu về, gây 172 / 266.6 / 412.8 sát thương phép và Làm Choáng tất cả kẻ địch nó xuyên qua trong 2.5/4 giây.",
+        "description": "Để lại một bóng ma ở vị trí hiện tại, sau đó lướt ra sau kẻ địch ở xa nhất. Sau 1 giây, bóng ma được thu về, gây 172 / 266.6 / 412.8 sát thương phép và Làm Choáng tất cả kẻ địch nó xuyên qua trong 2.5/4 giây.",
         "power": 172,
         "isMagic": true,
         "radius": 1,
@@ -1655,7 +1656,7 @@
       "ability": {
         "name": "Quật Xích",
         "type": "aoeBlast",
-        "description": "Quật xích trước mặt với phạm vi 3/3 ô, gây sát thương phép lên kẻ địch trúng chiêu và tăng năng lượng tiêu hao của kỹ năng tiếp theo của chúng thêm 33%.",
+        "description": "Quật xích trước mặt với phạm vi 3 ô, gây 250/375/562.5 sát thương phép lên kẻ địch trúng chiêu và tăng năng lượng tiêu hao của kỹ năng tiếp theo của chúng thêm 33%.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -1694,7 +1695,7 @@
       "ability": {
         "name": "Phi Tiêu Mây Mù",
         "type": "spinWhirlwind",
-        "description": "Bắn ra phi tiêu phát nổ thành một đám mây, khiến kẻ địch trong phạm vi 1 ô xung quanh bị nhiễm độc. Kẻ địch bị nhiễm độc nhận 250 / 387.5 / 600 sát thương trong vòng 2 / 3 / 4 giây và bị Làm Mù trong 2 / 3 / 4 giây. Mù: Đòn...",
+        "description": "Bắn ra phi tiêu phát nổ thành một đám mây, khiến kẻ địch trong phạm vi 1 ô xung quanh bị nhiễm độc. Kẻ địch bị nhiễm độc nhận 250/375/562.5 sát thương trong vòng 4/5/6 giây và bị Làm Mù trong 1 giây. Mù: Đòn đánh có thể bị trượt.",
         "power": 250,
         "isMagic": true,
         "radius": 2,
@@ -1733,7 +1734,7 @@
       "ability": {
         "name": "Lồng Đèn Ma Quái",
         "type": "shieldBuff",
-        "description": "Ném lồng đèn vào đồng minh thấp máu nhất, tạo lá chắn chặn sát thương cho mục tiêu và các đồng minh xung quanh trong 4/4 giây.",
+        "description": "Ném lồng đèn vào đồng minh thấp máu nhất, tạo lá chắn chặn sát thương cho mục tiêu và các đồng minh xung quanh trong 4 giây.",
         "power": 265,
         "isMagic": true,
         "radius": 1,
@@ -1771,11 +1772,11 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Cú Đấm Xuyên Thấu",
-        "type": "knockupSlam",
-        "description": "Gây 250 / 387.5 / 600 sát thương phép lên tất cả kẻ địch trong phạm vi hình nón về phía mục tiêu hiện tại và Phân Tách chúng 20/30/50% trong 8/8 giây. Phân Tách: Giảm Giáp",
+        "type": "lineShot",
+        "description": "Gây 250 / 387.5 / 600 sát thương phép lên tất cả kẻ địch trong phạm vi hình nón về phía mục tiêu hiện tại và Phân Tách chúng 20/30/50% trong 8 giây. Phân Tách: Giảm Giáp.",
         "power": 250,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": true,
@@ -1929,7 +1930,7 @@
       "ability": {
         "name": "Thánh Kiếm Vũ",
         "type": "lineShot",
-        "description": "Phóng ra một cơn bão kiếm theo đường thẳng vào mục tiêu hiện tại, gây 224 / 347.2 / 537.6 sát thương phép và Tước Vũ Khí kẻ địch trong 2 / 3 / 5 giây. Tước Vũ Khí: Mục tiêu không thể tung đòn đánh",
+        "description": "Phóng ra một cơn bão kiếm theo đường thẳng vào mục tiêu hiện tại, gây 224 / 347.2 / 537.6 sát thương phép và Tước Vũ Khí kẻ địch trong 2 / 3 / 5 giây. Tước Vũ Khí: Mục tiêu không thể tung đòn đánh.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -1968,7 +1969,7 @@
       "ability": {
         "name": "Pháo Xương Cá",
         "type": "spinWhirlwind",
-        "description": "Bắn một quả tên lửa vào mục tiêu và sẽ phát nổ khi va chạm, gây sát thương tất cả kẻ địch ở gần và Làm Choáng chúng trong 1.5/2.5 giây.",
+        "description": "Bắn một quả tên lửa vào mục tiêu và sẽ phát nổ khi va chạm, gây 224/336/504 sát thương tất cả kẻ địch ở gần và Làm Choáng chúng trong 1.5/2.5 giây.",
         "power": 224,
         "isMagic": true,
         "radius": 2,
@@ -2007,7 +2008,7 @@
       "ability": {
         "name": "Giày Vò",
         "type": "executeStrike",
-        "description": "Nội Tại: Mũi giáo sẽ găm lại trên mục tiêu, mỗi mũi gây sát thương bằng 345 / 534.8 / 828 Máu tối đa của mục tiêu khi được rút ra. Mũi giáo sẽ được rút ra khi lượng sát thương của nó đủ để tiêu diệt mục tiêu.",
+        "description": "Nội Tại: Mũi giáo sẽ găm lại trên mục tiêu, mỗi mũi gây sát thương bằng 345/517.5/776.2 Máu tối đa của mục tiêu khi được rút ra. Mũi giáo sẽ được rút ra khi lượng sát thương của nó đủ để tiêu diệt mục tiêu.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -2047,7 +2048,7 @@
       "ability": {
         "name": "Bông Sen Tử Thần",
         "type": "spinWhirlwind",
-        "description": "Vận chiêu trong 2.5/2.5 giây, ném dao vào 4/5/6 kẻ địch trong bán kính 2 ô, gây 500 / 775 / 1200 sát thương phép trong thời gian tác dụng và hiệu ứng Vết Thương Sâu trong 5/5 giây. Vết Thương Sâu: Giảm hồi máu nhận được đi 50%",
+        "description": "Vận chiêu trong 2.5 giây, ném dao vào 4/5/6 kẻ địch trong bán kính 2 ô, gây 500 / 775 / 1200 sát thương phép trong thời gian tác dụng và hiệu ứng Vết Thương Sâu trong 5 giây. Vết Thương Sâu: Giảm hồi máu nhận được đi 50%.",
         "power": 500,
         "isMagic": true,
         "radius": 2,
@@ -2086,7 +2087,7 @@
       "ability": {
         "name": "Bão Sấm Sét",
         "type": "chainLightning",
-        "description": "Gọi ra một cơn bão trong 3/3 giây, giật sét xuống tất cả kẻ địch sau mỗi 0.5/0.5 giây và gây 350 / 542.5 / 840 sát thương phép trong thời gian đó. Kẻ địch trúng 3 tia sét bị Làm Choáng trong 1.5/1.5 giây.",
+        "description": "Gọi ra một cơn bão trong 3 giây, giật sét xuống tất cả kẻ địch sau mỗi 0.5 giây và gây 350 / 542.5 / 840 sát thương phép trong thời gian đó. Kẻ địch trúng 3 tia sét bị Làm Choáng trong 1.5 giây.",
         "power": 350,
         "isMagic": true,
         "radius": 2,
@@ -2125,7 +2126,7 @@
       "ability": {
         "name": "Sợ Hãi Dâng Trào",
         "type": "dashStrike",
-        "description": "Gây 450 / 697.5 / 1080 sát thương phép và hiệu ứng Vết Thương Sâu trong 5/5 giây, đồng thời nhảy đi. Vết Thương Sâu: Giảm hồi máu nhận được đi 50%",
+        "description": "Gây 450 / 697.5 / 1080 sát thương phép và hiệu ứng Vết Thương Sâu trong 5 giây, đồng thời nhảy đi. Vết Thương Sâu: Giảm hồi máu nhận được đi 50%.",
         "power": 450,
         "isMagic": true,
         "radius": 1,
@@ -2203,7 +2204,7 @@
       "ability": {
         "name": "Nuốt Chửng",
         "type": "executeStrike",
-        "description": "Cắn lấy mục tiêu, gây 450 / 675 / 1012.5 sát thương phép. Nếu mục tiêu còn ít Máu, gây thêm 50/50% và chuyển nó thành sát thương chuẩn.",
+        "description": "Cắn lấy mục tiêu, gây 450 / 675 / 1012.5 sát thương phép. Nếu mục tiêu còn ít Máu, gây thêm 50% và chuyển nó thành sát thương chuẩn.",
         "power": 450,
         "isMagic": false,
         "radius": 1,
@@ -2281,7 +2282,7 @@
       "ability": {
         "name": "Bán Nguyệt Thủ Thương",
         "type": "spinWhirlwind",
-        "description": "Quét thương ra xung quanh, gây sát thương tương đương Sức Mạnh Công Kích (tổng: 224 / 336 / 504) lên kẻ địch ở gần và nhận thêm 50/60/75 Giáp và Kháng Phép cho đến hết giao tranh.",
+        "description": "Quét thương ra xung quanh, gây sát thương tương đương 150/225/500 Sức Mạnh Công Kích (tổng: 224/336/504) lên kẻ địch ở gần và nhận thêm 50/60/75 Giáp và Kháng Phép cho đến hết giao tranh.",
         "power": 224,
         "isMagic": false,
         "radius": 2,
@@ -2319,8 +2320,8 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Tăng Động",
-        "type": "assassinStrike",
-        "description": "Lướt tới đồng minh thấp Máu nhất, hồi lại 345 / 534.8 / 828 Máu đã mất và ban 345 / 534.8 / 828 Tốc Độ Đánh trong 5/5 giây. Lặp lại hiệu ứng này trên đồng minh ở xa nhất.",
+        "type": "healTeam",
+        "description": "Lướt tới đồng minh thấp Máu nhất, hồi lại 345 / 534.8 / 828 Máu đã mất và ban 345 / 534.8 / 828 Tốc Độ Đánh trong 5 giây. Lặp lại hiệu ứng này trên đồng minh ở xa nhất.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -2398,7 +2399,7 @@
       "ability": {
         "name": "Tinh Linh Cầu",
         "type": "aoeBlast",
-        "description": "Tích tụ năng lượng vào quả cầu ma thuật trong 1.5/1.5 giây, sau đó ném nó về phía một kẻ địch ngẫu nhiên, gây 500 / 775 / 1200 lên tất cả kẻ địch trong một khu vực lớn. Nếu bị gián đoạn, tung quả cầu ra sớm hơn và giảm bớt...",
+        "description": "Tích tụ năng lượng vào quả cầu ma thuật trong 1.5 giây, sau đó ném nó về phía một kẻ địch ngẫu nhiên, gây 500/700/3000 lên tất cả kẻ địch trong một khu vực lớn. Nếu bị gián đoạn, tung quả cầu ra sớm hơn và giảm bớt phạm vi ảnh hưởng.",
         "power": 500,
         "isMagic": true,
         "radius": 1,
@@ -2437,7 +2438,7 @@
       "ability": {
         "name": "Chú Tâm Tiễn",
         "type": "multiShot",
-        "description": "Nhận Tốc Độ Đánh trong 5/5 giây và các đòn đánh bắn ra một loạt mũi tên gây.",
+        "description": "Nhận 40% Tốc đánh trong 5 giây và các đòn đánh bắn ra một loạt mũi tên gây.",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -2476,7 +2477,7 @@
       "ability": {
         "name": "Cái Nhìn Hóa Đá",
         "type": "knockupSlam",
-        "description": "Cassiopeia giải phóng một luồng ma thuật vào kẻ địch, gây sát thương phép lên tất cả kẻ địch trúng chiêu, làm choáng chúng trong 2 / 3 / 5 giây, và khiến chúng chịu thêm sát thương trong khi bị choáng.",
+        "description": "Cassiopeia giải phóng một luồng ma thuật vào kẻ địch, gây 275/400/2000 sát thương phép lên tất cả kẻ địch trúng chiêu, làm choáng chúng trong 2.5/3/5 giây, và khiến chúng chịu thêm 0.2 sát thương trong khi bị choáng.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2515,7 +2516,7 @@
       "ability": {
         "name": "Lời Thì Thầm",
         "type": "multiShot",
-        "description": "Nội Tại: Tốc độ đánh cố định ở 0.9/1.2 lần mỗi giây. Chuyển mỗi 1% Tốc Độ Đánh cộng thêm thành 0.8/0.8 Sức Mạnh Công Kích. Nội Tại: Mỗi phát bắn thứ tư gây Sức Mạnh Công Kích.",
+        "description": "Nội Tại: Tốc độ đánh cố định ở 0.9/1.2 lần mỗi giây. Chuyển mỗi 1% Tốc Độ Đánh cộng thêm thành 0.8 Sức Mạnh Công Kích. Nội Tại: Mỗi phát bắn thứ tư gây Sức Mạnh Công Kích.",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -2554,7 +2555,7 @@
       "ability": {
         "name": "Vùng Đất Chết",
         "type": "meteorStrike",
-        "description": "Làm ô uế mặt đất bên dưới một mục tiêu ngẫu nhiên, gây lên kẻ địch trong vùng trong 5/5 giây. Hồi máu bằng 20/25/30 % sát thương gây ra.",
+        "description": "Làm ô uế mặt đất bên dưới một mục tiêu ngẫu nhiên, gây lên kẻ địch trong vùng trong 5 giây. Hồi máu bằng 20/25/30 % sát thương gây ra.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2593,7 +2594,7 @@
       "ability": {
         "name": "Sát thương Quét",
         "type": "shieldBuff",
-        "description": "Lướt tới và nhận Lá Chắn, sau đó chém về phía trước gây lên kẻ địch ở gần. Cứ mỗi 3 lần thi triển, nhảy lên và phóng ra sóng năng lượng gây.",
+        "description": "Lướt tới và nhận 175/250/750 Lá Chắn, sau đó chém về phía trước gây 175/250/750 lên kẻ địch ở gần. Cứ mỗi 3 lần thi triển, nhảy lên và phóng ra sóng năng lượng gây 300/450/1350.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2632,7 +2633,7 @@
       "ability": {
         "name": "Pháo Hoa Băng Giá",
         "type": "knockupSlam",
-        "description": "Ném một dây pháo khổng lồ vào kẻ địch gần nhất, pháo sẽ phát nổ trong một phạm vi rộng lớn sau 2/2 giây. Kẻ địch bên trong vụ nổ sẽ nhận 296 / 458.8 / 710.4 sát thương phép và bị Làm Choáng trong 2.5/8 giây.",
+        "description": "Ném một dây pháo khổng lồ vào kẻ địch gần nhất, pháo sẽ phát nổ trong một phạm vi rộng lớn sau 2 giây. Kẻ địch bên trong vụ nổ sẽ nhận 296 / 458.8 / 710.4 sát thương phép và bị Làm Choáng trong 2.5/8 giây.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2751,7 +2752,7 @@
       "ability": {
         "name": "Cơn Đói Vĩnh Cửu",
         "type": "empowerBuff",
-        "description": "Nhận Tốc Độ Đánh, 40/200 % Hút Máu và tăng tốc độ di chuyển cho đến hết giao tranh. Khi ở trong trạng thái này, hắn hú lên ghi tham gia hạ gục, ban cho tất cả đồng minh có chung Tộc/Hệ thêm 60/75/200 % Tốc Độ Đánh...",
+        "description": "Nhận 40% Tốc đánh, 40/200% Hút Máu và tăng tốc độ di chuyển cho đến hết giao tranh. Khi ở trong trạng thái này, hắn hú lên ghi tham gia hạ gục, ban cho tất cả đồng minh có chung Tộc/Hệ thêm 60/75/200% Tốc Độ Đánh trong 3 giây.",
         "power": 455,
         "isMagic": false,
         "radius": 1,
@@ -2790,8 +2791,8 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phân Chia Thiên Hạ",
-        "type": "lineShot",
-        "description": "Gọi ra một bức tường lính xuyên qua mục tiêu hiện tại, gây 390 / 604.5 / 936 sát thương phép và làm chậm tất cả kẻ địch trúng chiêu trong 3/3 giây. Kẻ địch ở gần bị đẩy lùi, trong khi những kẻ địch ở xa hơn bị Làm Choáng trong...",
+        "type": "summonUnit",
+        "description": "Gọi ra một bức tường lính xuyên qua mục tiêu hiện tại, gây 390/585/877.5 sát thương phép và làm chậm tất cả kẻ địch trúng chiêu trong 3 giây. Kẻ địch ở gần bị đẩy lùi, trong khi những kẻ địch ở xa hơn bị Làm Choáng trong 1.5 giây.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -2803,7 +2804,8 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "summonId": "sand_soldier"
       }
     },
     {
@@ -2830,7 +2832,7 @@
       "ability": {
         "name": "Cung Ánh Sáng",
         "type": "healTeam",
-        "description": "Bắn một vòng cung về phía kẻ địch có Tốc độ Đánh cao nhất, hồi Máu cho đồng minh nó đi qua, tăng 50% Tốc độ Đánh cho họ, đồng thời gây lên những kẻ địch nó đi qua, làm chậm Tốc Độ Đánh của chúng đi 50% trong 5/5 giây.",
+        "description": "Bắn một vòng cung về phía kẻ địch có Tốc độ Đánh cao nhất, hồi 390/585/877.5 Máu cho đồng minh nó đi qua, tăng 50% Tốc độ Đánh cho họ, đồng thời gây lên những kẻ địch nó đi qua, làm chậm Tốc Độ Đánh của chúng đi 50% trong 5 giây.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -2869,7 +2871,7 @@
       "ability": {
         "name": "Trảm",
         "type": "dashStrike",
-        "description": "Lướt tới mục tiêu và xoay đao vào tất cả kẻ địch liền kề, gây và tăng tiêu hao năng lượng của chúng ở lần tung chiêu kế tiếp thêm 33%. Nếu cú xoáy chỉ trúng duy nhất một mục tiêu, lập tức thi triển lần nữa. Dạng...",
+        "description": "Lướt tới mục tiêu và xoay đao vào tất cả kẻ địch liền kề, gây 375/575/6666 và tăng tiêu hao năng lượng của chúng ở lần tung chiêu kế tiếp thêm 33%. Nếu cú xoáy chỉ trúng duy nhất một mục tiêu, lập tức thi triển lần nữa. Dạng Rhaast: Trảm giúp hồi máu bằng 50% lượng sát thương gây ra. Dạng Sát Thủ Bóng Tối: Trảm gây thêm 50% sát thương trong 10 giây đầu giao tranh.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -2908,7 +2910,7 @@
       "ability": {
         "name": "Tuyệt Thần Quyền",
         "type": "dashStrike",
-        "description": "Đấm vào mục tiêu, gây 390 / 604.5 / 936 sát thương phép, đẩy lùi chúng tới rìa chiến trường và Làm Choáng chúng trong 2/3/10 giây. Kẻ địch va vào mục tiêu sẽ chịu một nửa sát thương và đồng thời bị Làm Choáng trong 1/10 giây....",
+        "description": "Đấm vào mục tiêu, gây 200/375/1000 sát thương phép, đẩy lùi chúng tới rìa chiến trường và Làm Choáng chúng trong 2/3/10 giây. Kẻ địch va vào mục tiêu sẽ chịu một nửa sát thương và đồng thời bị Làm Choáng trong 1/10 giây. Nếu mục tiêu không thể bị đẩy lùi thêm nữa, sút văng chúng khỏi bàn đấu. Nếu mục tiêu còn sống sót, lướt tới chúng.",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -2947,7 +2949,7 @@
       "ability": {
         "name": "Khúc Ru Rừng Thẳm",
         "type": "aoeBlast",
-        "description": "Cất điệu ru ma thuật, khiến 2/3/10 kẻ địch đang thức với Máu hiện tại cao nhất chìm vào giấc ngủ trong 3/4/8 giây. Kẻ địch sẽ thức giấc nếu chúng nhận phải 500/500 sát thương trong khi ngủ và khi tỉnh giấc sẽ nhận...",
+        "description": "Cất điệu ru ma thuật, khiến 2/3/10 kẻ địch đang thức với Máu hiện tại cao nhất chìm vào giấc ngủ trong 3/4/8 giây. Kẻ địch sẽ thức giấc nếu chúng nhận phải 500 sát thương trong khi ngủ và khi tỉnh giấc sẽ nhận thêm 500/750/5000 sát thương.",
         "power": 500,
         "isMagic": true,
         "radius": 1,
@@ -3025,7 +3027,7 @@
       "ability": {
         "name": "Đoạt Mệnh",
         "type": "dashStrike",
-        "description": "Xiên theo đường thẳng về phía mục tiêu hiện tại, gây 870 / 1348.5 / 2088 sát thương chia đều lên những kẻ địch trúng chiêu. Những kẻ địch trúng chiêu sẽ bị đánh dấu án tử và bị Phân Tách, Cào Xé 40/50 % trong 8/8 giây. Kỹ năng...",
+        "description": "Xiên theo đường thẳng về phía mục tiêu hiện tại, gây 725/1050/15000 sát thương chia đều lên những kẻ địch trúng chiêu. Những kẻ địch trúng chiêu sẽ bị đánh dấu án tử và bị Phân Tách, Cào Xé 40/50% trong 8 giây. Kỹ năng này trở thành \"Tử Trảm\" cho đến khi không còn kẻ địch nào bị đánh dấu án tử. Tử Trảm (10 năng lượng): Lướt đến kẻ địch mang án tử thấp Máu nhất, gây 275/600/9999 sát thương phép, tăng theo lượng máu đã mất của chúng. Phân Tách: Giảm Giáp Cào Xé: Giảm Kháng Phép.",
         "power": 870,
         "isMagic": true,
         "radius": 1,
@@ -3064,7 +3066,7 @@
       "ability": {
         "name": "Đảo Ngược Số Phận",
         "type": "empowerBuff",
-        "description": "Đặt Cổ Ngữ Thời Gian lên 2/3/10 đồng minh thấp Máu nhất (trừ chính bản thân). Nếu bị hạ gục, họ sẽ hồi sinh sau 3/2/0.5 giây với 390 / 604.5 / 936 Máu và loại bỏ tất cả hiệu ứng bất lợi. Sau khi hồi sinh, họ nhận thêm 390 / 604.5 / 936...",
+        "description": "Đặt Cổ Ngữ Thời Gian lên 2/3/10 đồng minh thấp Máu nhất (trừ chính bản thân). Nếu bị hạ gục, họ sẽ hồi sinh sau 3/2/0.5 giây với 390/585/877.5 Máu và loại bỏ tất cả hiệu ứng bất lợi. Sau khi hồi sinh, họ nhận thêm Tốc Độ Đánh cho đến hết giao tranh.",
         "power": 390,
         "isMagic": true,
         "radius": 1,

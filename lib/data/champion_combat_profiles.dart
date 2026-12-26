@@ -128,6 +128,7 @@ enum SignatureSkill {
   karthusRequiem,
   veigarDarkStar,
   dragonSweep,
+  dianaOrbs,
 }
 
 class ChampionCombatProfile {
@@ -345,6 +346,7 @@ class ChampionCombatProfile {
       'daeja' => SignatureSkill.dragonSweep,
       'shyvana' when abType == AbilityType.meteorStrike || abType == AbilityType.laserBeam =>
         SignatureSkill.dragonSweep,
+      'diana' when abType == AbilityType.shieldBuff => SignatureSkill.dianaOrbs,
       _ => SignatureSkill.none,
     };
   }
@@ -373,6 +375,7 @@ class ChampionCombatProfile {
       SignatureSkill.karthusRequiem => CastMotion.channelSky,
       SignatureSkill.veigarDarkStar => CastMotion.channelSky,
       SignatureSkill.dragonSweep => CastMotion.channelBeam,
+      SignatureSkill.dianaOrbs => CastMotion.fortifyRoar,
       SignatureSkill.none => _castMotionForAbility(abType, fallbackAttack: attackStyle),
     };
   }

@@ -1,11 +1,28 @@
-# Pocket Tactics v5.5.0 (Hiển Thị Đủ Hiệu Ứng Trang Bị, Cân Bằng 19 Mùa Chuẩn TFT Mobile, Bot AI 3★ & Máu Linh Thú Chuẩn)
+# Pocket Tactics v6.0.0 (Đồ Hoạ HD/3D 192px Mượt & Cử Động Khớp Xương 3D, Rà Soát Chuẩn 100% Kỹ Năng & Tộc/Hệ 19 Mùa)
 
-Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
+Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **HD/3D 192px mượt có cử động khớp xương 3D**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.5.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.5.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.5.0.apk) (phiên bản `v5.5.0`, `62.3 MiB` / `65.3 MB`).
+## Tải file APK mới nhất (v6.0.0)
+Tải trực tiếp file [`releases/pocket-tactics-v6.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v6.0.0.apk) (phiên bản `v6.0.0`, `78.9 MiB` / `82.7 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v6.0.0 (Đồ Hoạ HD/3D 192px Mượt & Cử Động Khớp Xương 3D, Rà Soát Chuẩn 100% Kỹ Năng & Tộc/Hệ 19 Mùa)
+- **Nâng cấp toàn bộ hình ảnh tướng trên Card & Sàn đấu sang HD/3D mượt `192px`**:
+  - Tạo mới **211/211 ảnh chân dung HD `192×192` WebP** (`assets/portraits/hd_*.webp`, `2.8 MB`) và **211/211 sprite HD/3D `192×192` WebP** (`assets/sprites/m3d_*.webp`, `2.1 MB`) phủ đầy đủ toàn bộ **1.209 tướng trên cả 19 mùa** (`assets/art_manifest.json`), bao gồm cả 18 đơn vị bổ sung (`brock`, `thex`, `elderdragon`, `brambleback`, `sentinel`, `krug`, `gromp`, `murkwolf`, `mamabeak`, `cinderling`, `pebbles`, `riftherald`, `scuttlecrab`, `tibbers`, `locke`, `tryndamere`, `yunara`, `zaahen`).
+  - Loại bỏ hoàn toàn bước giảm màu pixel / viền đen thô và chuyển sang render mượt `FilterQuality.medium` trên [`PixelUnitIcon`](lib/widgets/pixel_widgets.dart), [`BoardPainter`](lib/rendering/board_painter.dart), [`CarouselPainter`](lib/rendering/carousel_painter.dart) và [`HomeScreen`](lib/screens/home_screen.dart). Dọn sạch 491 PNG portrait & 344 PNG sprite cũ (giữ lại 10 portrait dự phòng) giúp tổng APK chỉ `78.9 MiB` (`82.7 MB`).
+- **Hệ thống cử động khớp xương 3D (`768×768` = `4×4` sprite sheet `192px`/frame)**:
+  - Pipeline [`tools/render_3d_hd_animated.py`](tools/render_3d_hd_animated.py) tự tái tạo cây khung xương từ đồ thị trọng số `.skn` (Maximum Spanning Tree), gắn cứng các mảnh rời (`nearest_tree`), và chạy **WebGL2 Linear Blend Skinning** cho **211/211 tướng** (`assets/sheets/m3d_*.webp`, `21 MB`).
+  - Mỗi tướng có **16 tư thế cử động khớp thực** chia 4 hàng: **`Idle`** (thở/nhún/đung đưa vũ khí-cánh-đuôi), **`Walk`** (bước chân đánh tay đối xứng), **`Attack`** (tách riêng cận chiến / đánh xa), **`Cast`** (tụ lực → tung chiêu tối thượng).
+  - [`BoardPainter`](lib/rendering/board_painter.dart) và [`CarouselPainter`](lib/rendering/carousel_painter.dart) phát frame khớp xương trực tiếp theo trạng thái chiến đấu & đồng bộ luôn **bóng đổ mặt đất**. [`PixelAssetCache`](lib/services/pixel_asset_cache.dart) tự giải phóng sheet của mùa cũ khi đổi mùa để giữ RAM/GPU nhẹ mượt.
+- **Rà soát & sửa triệt để toàn bộ 1.209 tướng và 569 tộc/hệ cả 19 mùa theo chuẩn TFT Mobile**:
+  - Chạy bộ công cụ [`tools/audit_and_fix_all_19_sets_v6.py`](tools/audit_and_fix_all_19_sets_v6.py) đối chiếu 9 bản chụp chính thức CommunityDragon `vi_vn.json` (`12.22` → `latest`).
+  - **Sửa dứt điểm lỗi Diana Mùa 4/7/17 triệu hồi Lính Cát**: chuyển toàn bộ `s4_diana`, `s7_diana`, `s17_diana` về `AbilityType.shieldBuff` (`summonId: null`), bổ sung kỹ năng đặc trưng [`SignatureSkill.dianaOrbs`](lib/data/champion_combat_profiles.dart) và xử lý trong [`CombatEngine`](lib/engine/combat_engine.dart) (tạo Lá Chắn + sát thương cầu ánh trăng diện rộng + VFX, **0** triệu hồi Lính Cát).
+  - **Nâng cấp `shieldBuff` & `summonUnit`**: `shieldBuff` có `radius >= 1` gây sát thương diện rộng đúng bán kính; `summonUnit` không còn mặc định nhầm sang `'sand_soldier'` / `'Lính Cát'`.
+  - **Sửa `152` kỹ năng sai phân loại `AbilityType`**: giữ đúng **36 tướng triệu hồi thật** (đều có `summonId` rõ ràng: `sand_soldier`, `turret`, `mech_bear`, `ghoul`, `jade_statue`); sửa `s8_ultimate_ezreal` (`lineLaser` → `laserBeam`), `s1_leona`, `s2_ivern` (*Hạt Hư Hỏng*), `s3_gangplank`/`s3_fizz`/`s3_xerath`/`s3_janna`, `s4_yuumi` (`healTeam`), `s6_tahm_kench`, `s11_bard`/`s12_bard`/`s14_yuumi`/`s15_yuumi`/`s16_ryze`/`s17_sona`/`s18_soraka` (gây sát thương thay vì hồi máu)...
+  - **Làm sạch 100% văn bản 19 mùa**: dịch đủ **73 tướng bị sót tiếng Anh** (20 Mùa 1 + 53 Mùa 2), khôi phục **486 mô tả đầy đủ từ CDragon**, sửa **319 mô tả cắt cụt `...` / mất số**, gộp **196 cặp số lặp `X/X`**, dọn sạch **24 token `{{...}}`** & **5 ngoặc rỗng `(Tổng cộng: )`**.
+  - **Chuẩn hoá tộc/hệ**: sửa **56 mô tả tộc/hệ** bị cắt cụt/lặp chữ, chuẩn tên Việt (`set_03_galaxies/sniper` → *Bắn Tỉa*, `set_10_remix/rapidfire` → *Liên Xạ*, `set_10_remix/edgelord` → *Thánh Ra Dẻ*) và sửa tộc/hệ tướng Mùa 18 (`s18_ivern` → `['greenfather']`, `s18_kennen` → `['inferno', 'executioner']`).
+- **Kiểm thử tự động**: bổ sung [`test/v15_hd_3d_joints_and_19_sets_accuracy_test.dart`](test/v15_hd_3d_joints_and_19_sets_accuracy_test.dart), cập nhật `test/v6_tft_ux_and_sprites_test.dart` hỗ trợ đọc kích thước WebP (`VP8`/`VP8L`/`VP8X`); vượt qua **`117/117` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.5.0 (Hiển Thị Đủ Hiệu Ứng Trang Bị, Cân Bằng 19 Mùa Chuẩn TFT Mobile, Bot AI 3★ & Máu Linh Thú Chuẩn)
 - **Hiển thị đầy đủ 100% hiệu ứng trang bị hoàn chỉnh trên mọi giao diện**:
