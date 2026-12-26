@@ -1041,6 +1041,218 @@ class CombatEngine {
     }
   }
 
+  /// Applies updated items from [sourceUnit] immediately to its living team-0
+  /// combat counterpart (used when equipping/combining items mid-combat).
+  bool syncUnitItemsMidCombat(UnitInstance sourceUnit) {
+    final live = units
+        .where((u) => u.alive && u.team == 0 && u.uid == '0_${sourceUnit.id}')
+        .firstOrNull;
+    if (live == null) return false;
+
+    var oldBonus = const StatBonus();
+    for (final iid in live.itemIds) {
+      final def = ItemsData.byId(iid);
+      if (def != null) oldBonus = oldBonus + def.stats;
+    }
+    var newBonus = const StatBonus();
+    for (final iid in sourceUnit.itemIds) {
+      final def = ItemsData.byId(iid);
+      if (def != null) newBonus = newBonus + def.stats;
+    }
+
+    final hpDelta = newBonus.hp - oldBonus.hp;
+    final adDelta = newBonus.ad - oldBonus.ad;
+    final apDelta = newBonus.ap - oldBonus.ap;
+    final asDelta = newBonus.attackSpeed - oldBonus.attackSpeed;
+    final armorDelta = newBonus.armor - oldBonus.armor;
+    final mrDelta = newBonus.mr - oldBonus.mr;
+    final critDelta = newBonus.critChance - oldBonus.critChance;
+    final lsDelta = newBonus.lifesteal - oldBonus.lifesteal;
+    final mpsDelta = newBonus.manaPerSec - oldBonus.manaPerSec;
+    final ampDelta = newBonus.damageAmp - oldBonus.damageAmp;
+    final drDelta = newBonus.damageReduction - oldBonus.damageReduction;
+    final shieldDelta = newBonus.shield - oldBonus.shield;
+    final startManaDelta = newBonus.startMana - oldBonus.startMana;
+
+    live.maxHp = max(1.0, live.maxHp + hpDelta);
+    if (hpDelta > 0) {
+      live.hp = min(live.maxHp, live.hp + hpDelta);
+      live.displayHp = max(live.displayHp, live.hp);
+    } else if (live.hp > live.maxHp) {
+      live.hp = live.maxHp;
+    }
+    live.ad = max(1.0, live.ad + adDelta);
+    live.baseAd = max(1.0, live.baseAd + adDelta);
+    live.ap = max(0.0, live.ap + apDelta);
+    live.baseAttackSpeed = (live.baseAttackSpeed + asDelta).clamp(0.25, 5.0);
+    live.attackSpeed = live.baseAttackSpeed;
+    live.armor = max(0.0, live.armor + armorDelta);
+    live.mr = max(0.0, live.mr + mrDelta);
+    live.critChance = (live.critChance + critDelta).clamp(0.0, 1.0);
+    live.lifesteal = (live.lifesteal + lsDelta).clamp(0.0, 0.65);
+    live.manaPerSec = max(0.0, live.manaPerSec + mpsDelta);
+    live.damageAmp = max(0.0, live.damageAmp + ampDelta);
+    live.damageReduction = (live.damageReduction + drDelta).clamp(0.0, 0.75);
+    if (shieldDelta > 0) live.shield += shieldDelta;
+    if (startManaDelta > 0) {
+      live.mana = (live.mana + startManaDelta).clamp(0.0, live.maxMana);
+    }
+
+    live.itemIds = List<String>.from(sourceUnit.itemIds);
+
+    // Refresh passive flags from the new itemIds + thiefTempItems
+    final allItems = [...live.itemIds, ...live.thiefTempItems];
+    live.hasBurn = false;
+    live.hasGiantSlayer = false;
+    live.hasSpellCrit = false;
+    live.hasGuinsoo = false;
+    live.hasTitans = false;
+    live.hasArchangels = false;
+    live.hasShojin = false;
+    live.hasBlueBuff = false;
+    live.hasNashors = false;
+    live.hasStatikk = false;
+    live.hasRunaans = false;
+    live.hasLastWhisper = false;
+    live.hasGunblade = false;
+    live.hasBloodthirster = false;
+    live.hasSteraks = false;
+    live.hasEdgeOfNight = false;
+    live.hasProtectorsVow = false;
+    live.hasCrownguard = false;
+    live.hasSunfire = false;
+    live.hasIonicSpark = false;
+    live.hasEvenshroud = false;
+    live.hasBramble = false;
+    live.hasDragonsClaw = false;
+    live.hasGargoyle = false;
+    live.hasRedemption = false;
+    live.hasQuicksilver = false;
+    live.hasSteadfast = false;
+    live.hasGuardbreaker = false;
+    live.hasWarmogs = false;
+    live.hasRadiantWarmogs = false;
+    live.hasShadowSelfBurn = false;
+    live.hasTacticiansCape = false;
+    live.hasTacticiansShield = false;
+    live.hasZhonyas = false;
+    live.hasAscension = false;
+    live.hasTrickstersClone = false;
+    live.hasGoldCollector = false;
+    live.hasSnipersFocus = false;
+    live.hasLudens = false;
+    live.hasMogulsMail = false;
+    live.hasSilvermere = false;
+
+    for (final iid in allItems) {
+      final item = ItemsData.byId(iid);
+      if (item == null) continue;
+      switch (item.passiveKey) {
+        case 'red_buff':
+        case 'morello':
+        case 'burn':
+          live.hasBurn = true;
+        case 'giantslayer':
+        case 'giantSlayer':
+          live.hasGiantSlayer = true;
+        case 'ie':
+        case 'jg':
+        case 'spellCrit':
+          live.hasSpellCrit = true;
+        case 'edge_of_night':
+        case 'revive':
+          live.hasEdgeOfNight = true;
+        case 'guinsoo':
+          live.hasGuinsoo = true;
+        case 'titans':
+          live.hasTitans = true;
+        case 'archangels':
+          live.hasArchangels = true;
+        case 'shojin':
+          live.hasShojin = true;
+        case 'blue_buff':
+          live.hasBlueBuff = true;
+        case 'nashors':
+          live.hasNashors = true;
+        case 'statikk':
+          live.hasStatikk = true;
+        case 'runaans':
+          live.hasRunaans = true;
+        case 'last_whisper':
+          live.hasLastWhisper = true;
+        case 'gunblade':
+          live.hasGunblade = true;
+        case 'bloodthirster':
+          live.hasBloodthirster = true;
+        case 'steraks':
+          live.hasSteraks = true;
+        case 'protectors_vow':
+          live.hasProtectorsVow = true;
+        case 'crownguard':
+          live.hasCrownguard = true;
+        case 'sunfire':
+          live.hasSunfire = true;
+          live.hasBurn = true;
+        case 'ionic_spark':
+          live.hasIonicSpark = true;
+        case 'evenshroud':
+          live.hasEvenshroud = true;
+        case 'bramble':
+          live.hasBramble = true;
+        case 'dclaw':
+          live.hasDragonsClaw = true;
+        case 'gargoyle':
+          live.hasGargoyle = true;
+        case 'redemption':
+          live.hasRedemption = true;
+        case 'qss':
+          live.hasQuicksilver = true;
+        case 'steadfast':
+          live.hasSteadfast = true;
+        case 'guardbreaker':
+          live.hasGuardbreaker = true;
+        case 'warmogs':
+          live.hasWarmogs = true;
+        case 'rad_warmogs':
+          live.hasRadiantWarmogs = true;
+        case 'shadow_burn_self':
+          live.hasShadowSelfBurn = true;
+        case 'tacticians_cape':
+          live.hasTacticiansCape = true;
+        case 'tacticians_shield':
+          live.hasTacticiansShield = true;
+        case 'artifact_zhonyas':
+          live.hasZhonyas = true;
+        case 'artifact_ascension':
+          live.hasAscension = true;
+        case 'artifact_clone':
+          live.hasTrickstersClone = true;
+        case 'artifact_gold_collector':
+          live.hasGoldCollector = true;
+        case 'artifact_snipers':
+          live.hasSnipersFocus = true;
+        case 'artifact_ludens':
+          live.hasLudens = true;
+        case 'artifact_moguls':
+          live.hasMogulsMail = true;
+        case 'artifact_silvermere':
+          live.hasSilvermere = true;
+        case 'support_shroud':
+          live.hasEvenshroud = true;
+      }
+    }
+
+    effects.add(VisualEffect(
+      type: VfxType.orbPop,
+      row: live.visualRow,
+      col: live.visualCol,
+      radiusHex: 1.05,
+      color: const Color(0xFFFACC15),
+      duration: 0.55,
+    ));
+    return true;
+  }
+
   void _applyCombatStartEffects() {
     // 1. Assassin / Infiltrator / Shade / Hacker & Murk Wolf jumps
     for (final u in units) {

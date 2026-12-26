@@ -22,7 +22,7 @@ class CombatUnit {
   final Color accentColor;
   final AbilityDefinition ability;
   final ChampionCombatProfile combatProfile;
-  final List<String> itemIds;
+  List<String> itemIds;
   final List<String> thiefTempItems;
 
   // Grid & smooth visual position
@@ -168,7 +168,7 @@ class CombatUnit {
   double divineTimer;
   int divineAttackCount;
   double rangerAsBonus;
-  final double baseAd;
+  double baseAd;
   bool shapeshifterTransformed;
   bool nobleBuffed;
   bool imperialEmpowered;
@@ -278,7 +278,7 @@ class CombatUnit {
     required this.accentColor,
     required this.ability,
     ChampionCombatProfile? combatProfile,
-    required this.itemIds,
+    required List<String> itemIds,
     List<String>? thiefTempItems,
     required this.row,
     required this.col,
@@ -489,6 +489,7 @@ class CombatUnit {
     this.alive = true,
     this.targetId,
   })  : traits = traits ?? const [],
+        itemIds = List<String>.from(itemIds),
         thiefTempItems = thiefTempItems ?? [],
         combatProfile = combatProfile ??
             ChampionCombatProfile.resolve(

@@ -149,6 +149,7 @@ void showChampionDetailDialog({
   VoidCallback? onReforgeItems,
   void Function(int itemIndex)? onUnequipItem,
   VoidCallback? onUnequipAllItems,
+  bool Function(String itemId, int bagIndex)? onEquipBagItem,
   VoidCallback? onSell,
   void Function(TraitDefinition trait)? onTraitTap,
 }) {
@@ -801,6 +802,133 @@ void showChampionDetailDialog({
                                 );
                               }),
                         ],
+                      ),
+                    ],
+                    if (!readOnly &&
+                        onEquipBagItem != null &&
+                        unit != null &&
+                        bagItemIds.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        key: const Key('quick_equip_bar'),
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0D1726),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: PixelTheme.cyan.withValues(alpha: 0.45),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Trang bị / Ghép nhanh từ Kệ Đồ',
+                              style: TextStyle(
+                                color: PixelTheme.cyan,
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 5,
+                              children: [
+                                for (int idx = 0; idx < bagItemIds.length; idx++)
+                                  if (ItemsData.byId(bagItemIds[idx]) != null)
+                                    Builder(builder: (_) {
+                                      final iid = bagItemIds[idx];
+                                      final itemDef = ItemsData.byId(iid)!;
+                                      final (previewRes, canEq) =
+                                          ShopManager.previewEquipResult(
+                                              unit, iid);
+                                      final isCombine = !itemDef.isConsumable &&
+                                          itemDef.isComponent &&
+                                          previewRes != null &&
+                                          !previewRes.isComponent;
+                                      return InkWell(
+                                        key: Key('quick_equip_item_$idx'),
+                                        onTap: canEq
+                                            ? () {
+                                                final ok =
+                                                    onEquipBagItem(iid, idx);
+                                                if (ok) {
+                                                  setModalState(() {});
+                                                }
+                                              }
+                                            : null,
+                                        borderRadius: BorderRadius.circular(6),
+                                        child: Opacity(
+                                          opacity: canEq ? 1.0 : 0.42,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 5, vertical: 4),
+                                            decoration: BoxDecoration(
+                                              color: isCombine
+                                                  ? const Color(0xFF2B220B)
+                                                  : const Color(0xFF152034),
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                              border: Border.all(
+                                                color: isCombine
+                                                    ? PixelTheme.gold
+                                                    : (itemDef.isConsumable
+                                                        ? itemDef.color
+                                                        : PixelTheme.border),
+                                                width: isCombine ? 1.5 : 1.0,
+                                              ),
+                                            ),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                PixelItemIcon(
+                                                    item: itemDef, size: 22),
+                                                if (isCombine) ...[
+                                                  const SizedBox(width: 3),
+                                                  Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      const Text(
+                                                        'GHÉP',
+                                                        style: TextStyle(
+                                                          color:
+                                                              PixelTheme.gold,
+                                                          fontSize: 7.4,
+                                                          fontWeight:
+                                                              FontWeight.w900,
+                                                          height: 1.0,
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        previewRes.shortName,
+                                                        style: const TextStyle(
+                                                          color: PixelTheme
+                                                              .textPrimary,
+                                                          fontSize: 8.2,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          height: 1.05,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ],

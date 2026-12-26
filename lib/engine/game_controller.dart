@@ -57,6 +57,7 @@ class GameController extends ChangeNotifier {
   bool _postCombatDelay = false;
   bool _roundResolved = false;
   double _postCombatTimer = 0;
+  double _combatUiSyncAccum = 0;
   int _boltSerial = 1;
   int _orbSerial = 1;
 
@@ -500,6 +501,11 @@ class GameController extends ChangeNotifier {
       bagIndex: bagIndex,
     );
     if (ok && preview != null) {
+      if (match.phase == MatchPhase.combat &&
+          activeCombat != null &&
+          unit.isOnBoard) {
+        activeCombat!.syncUnitItemsMidCombat(unit);
+      }
       showToast('Đã trang bị ${ItemsData.displayNameFor(preview.id, set)}!');
     } else if (!canEquip) {
       showToast('Tướng đã đầy 3 trang bị!');
@@ -520,7 +526,8 @@ class GameController extends ChangeNotifier {
   }
 
   bool unequipItemFromUnit(UnitInstance unit, int itemIndex) {
-    if (match.phase == MatchPhase.combat || isScouting) return false;
+    if (isScouting) return false;
+    if (match.phase == MatchPhase.combat && unit.isOnBoard) return false;
     if (itemIndex < 0 || itemIndex >= unit.itemIds.length) return false;
     final itemId = unit.itemIds[itemIndex];
     final ok = ShopManager.unequipItemFromUnit(human, unit, itemIndex);
@@ -532,7 +539,8 @@ class GameController extends ChangeNotifier {
   }
 
   bool unequipAllItemsFromUnit(UnitInstance unit) {
-    if (match.phase == MatchPhase.combat || isScouting) return false;
+    if (isScouting) return false;
+    if (match.phase == MatchPhase.combat && unit.isOnBoard) return false;
     final ok = ShopManager.unequipAllItemsFromUnit(human, unit);
     if (ok) {
       showToast('Đã tháo toàn bộ trang bị về Kệ Đồ!');
@@ -647,10 +655,14 @@ class GameController extends ChangeNotifier {
   }
 
   bool moveUnitToBench(UnitInstance unit, int index) {
-    if (match.phase == MatchPhase.combat || isScouting) return false;
+    if (isScouting) return false;
     if (index < 0 || index >= PlayerState.maxBenchSize) return false;
 
     final occupant = human.unitAtBench(index);
+    if (match.phase == MatchPhase.combat &&
+        (unit.isOnBoard || (occupant != null && occupant.isOnBoard))) {
+      return false;
+    }
     if (occupant == unit) {
       selectedUnitId = null;
       notifyListeners();
@@ -686,7 +698,11 @@ class GameController extends ChangeNotifier {
   }
 
   void sellUnit(UnitInstance unit) {
-    if (match.phase == MatchPhase.combat || isScouting) return;
+    if (isScouting) return;
+    if (match.phase == MatchPhase.combat && unit.isOnBoard) {
+      showToast('Không thể bán tướng đang giao tranh trên bàn cờ!');
+      return;
+    }
     final refund = ShopManager.sellValue(unit, set);
     final name = set.getChampion(unit.championId)?.name ?? 'Tướng';
     ShopManager.sellUnit(match, human, set, unit);
@@ -1937,10 +1953,12 @@ class GameController extends ChangeNotifier {
 
     if (match.phase == MatchPhase.combat && activeCombat != null) {
       // Animate flying Tactician damage bolts!
+      bool boltImpacted = false;
       for (final bolt in damageBolts) {
         bolt.progress += dt * 1.15;
         if (bolt.progress >= 1.0 && !bolt.impacted) {
           bolt.impacted = true;
+          boltImpacted = true;
           final tgt = (bolt.targetPlayerId == human.id)
               ? humanTactician
               : enemyTactician;
@@ -1983,9 +2001,15 @@ class GameController extends ChangeNotifier {
       if (_postCombatDelay) {
         _postCombatTimer -= dt;
         if (_postCombatTimer <= 0 && damageBolts.isEmpty) {
+          _combatUiSyncAccum = 0;
           _advanceToNextPlanningRound();
+          return;
         }
-        notifyListeners();
+        _combatUiSyncAccum += dt;
+        if (boltImpacted || _combatUiSyncAccum >= 0.18) {
+          _combatUiSyncAccum = 0;
+          notifyListeners();
+        }
         return;
       }
 
@@ -1997,8 +2021,14 @@ class GameController extends ChangeNotifier {
         _postCombatTimer = damageBolts.isNotEmpty
             ? max(1.9, damageBolts.length * 0.12 + 1.15)
             : 1.15;
+        _combatUiSyncAccum = 0;
+        return;
       }
-      notifyListeners();
+      _combatUiSyncAccum += dt;
+      if (boltImpacted || _combatUiSyncAccum >= 0.18) {
+        _combatUiSyncAccum = 0;
+        notifyListeners();
+      }
     }
   }
 

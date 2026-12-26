@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/augments_data.dart';
@@ -80,6 +81,7 @@ class _GameScreenState extends State<GameScreen>
   int? _hoverBenchIndex;
   bool _hoverSellZone = false;
   HexCoord? _hoverHex;
+  String? _hoverItemUnitId;
   Offset? _dragPointer; // in board space
   Size _boardSize = Size.zero;
   LeftRailTab _leftTab = LeftRailTab.traits;
@@ -296,6 +298,7 @@ class _GameScreenState extends State<GameScreen>
             _cursorCol = _benchCursor.clamp(0, HexGrid.cols - 1);
           } else if (dy > 0) {
             _focusZone = FocusZone.shop;
+            _shopExpanded = true;
             _shopCursor = (_benchCursor ~/ 2).clamp(0, 4);
           } else {
             _benchCursor =
@@ -384,6 +387,15 @@ class _GameScreenState extends State<GameScreen>
     bool fromGamepad = false,
   }) {
     if (gc.match.phase == MatchPhase.combat && gc.activeCombat != null) {
+      if (gc.selectedItemId != null && !gc.isScouting && boardPos != null && _boardSize.width > 0) {
+        final layout = _boardLayout(_boardSize);
+        final ownedTarget = _findPlayerUnitAtBoardPos(boardPos, layout);
+        if (ownedTarget != null) {
+          gc.applyBagItemOnUnit(ownedTarget, gc.selectedItemId!);
+        }
+        gc.selectItem(null);
+        return;
+      }
       if (boardPos != null && _boardSize.width > 0) {
         final layout = _boardLayout(_boardSize);
         final hitUnit = _findCombatUnitAt(boardPos, layout);
@@ -460,6 +472,59 @@ class _GameScreenState extends State<GameScreen>
     }
   }
 
+  /// Resolves a board-space pointer position to an owned player unit during
+  /// BOTH planning and combat, checking both hex center and raised sprite torso.
+  UnitInstance? _findPlayerUnitAtBoardPos(Offset boardPos, HexLayout layout) {
+    if (gc.match.phase == MatchPhase.combat && gc.activeCombat != null) {
+      CombatUnit? bestLive;
+      double bestDist = double.infinity;
+      for (final u in gc.activeCombat!.units) {
+        if (!u.alive || u.team != 0 || !u.uid.startsWith('0_')) continue;
+        final sc = layout.perspectiveScaleAt(u.visualRow);
+        final c = layout.centerOfFloat(u.visualRow, u.visualCol);
+        final spriteC = c + Offset(0, -layout.radius * sc * 0.36);
+        final d = math.min((boardPos - c).distance, (boardPos - spriteC).distance);
+        final threshold = layout.radius * sc * 1.35;
+        if (d <= threshold && d < bestDist) {
+          bestDist = d;
+          bestLive = u;
+        }
+      }
+      if (bestLive != null) {
+        return gc.human.findUnitById(bestLive.uid.substring(2));
+      }
+      return null;
+    }
+
+    // Planning: check exact hex first
+    final hitHex = layout.hitTest(boardPos);
+    if (hitHex != null && HexGrid.isPlayerSide(hitHex.row)) {
+      final onHex = gc.human.unitAtBoard(hitHex.row, hitHex.col);
+      if (onHex != null) return onHex;
+    }
+
+    // Fallback: check raised sprite torso/head/HP bar area across all player board units
+    UnitInstance? bestUnit;
+    double bestDist = double.infinity;
+    for (final u in gc.human.boardUnits) {
+      final rowD = u.boardRow!.toDouble();
+      final colD = u.boardCol!.toDouble();
+      final sc = layout.perspectiveScaleAt(rowD);
+      final hexCenter = layout.centerOf(rowD, colD);
+      final spriteCenter = hexCenter + Offset(0, -layout.radius * sc * 0.42);
+      final d = math.min(
+        (boardPos - hexCenter).distance,
+        (boardPos - spriteCenter).distance,
+      );
+      final threshold = layout.radius * sc * 1.35;
+      if (d <= threshold && d < bestDist) {
+        bestDist = d;
+        bestUnit = u;
+      }
+    }
+    return bestUnit;
+  }
+
   CombatUnit? _findCombatUnitAt(Offset boardPos, HexLayout layout) {
     final eng = gc.activeCombat;
     if (eng == null) return null;
@@ -478,6 +543,11 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _showCombatUnitInspector(CombatUnit liveUnit) {
+    final ownedUnit = (!gc.isScouting &&
+            liveUnit.team == 0 &&
+            liveUnit.uid.startsWith('0_'))
+        ? gc.human.findUnitById(liveUnit.uid.substring(2))
+        : null;
     final champ = gc.set.getChampion(liveUnit.championId) ??
         ChampionDefinition(
           id: liveUnit.championId,
@@ -502,10 +572,16 @@ class _GameScreenState extends State<GameScreen>
       context: context,
       set: gc.set,
       champion: champ,
+      unit: ownedUnit,
       liveUnit: liveUnit,
       liveListenable: gc,
       bagItemIds: gc.human.itemBag,
-      readOnly: true,
+      readOnly: ownedUnit == null,
+      canSell: false,
+      canModifyItems: false,
+      onEquipBagItem: ownedUnit != null
+          ? (iid, idx) => gc.applyBagItemOnUnit(ownedUnit, iid, bagIndex: idx)
+          : null,
       onTraitTap: (t) => _openTraitDetail(t),
     );
   }
@@ -540,12 +616,9 @@ class _GameScreenState extends State<GameScreen>
       if (targetUnit != null) gc.selectUnit(targetUnit.id);
       return;
     }
-    // Touch / Mouse: tap bench unit opens inspector directly.
+    // Touch / Mouse: tap bench unit opens inspector (editable/sellable even during combat!).
     if (targetUnit != null) {
-      _showUnitInspector(
-        targetUnit,
-        readOnly: gc.match.phase == MatchPhase.combat,
-      );
+      _showUnitInspector(targetUnit, readOnly: false);
     }
   }
 
@@ -567,8 +640,9 @@ class _GameScreenState extends State<GameScreen>
   void _showUnitInspector(UnitInstance unit, {bool readOnly = false}) {
     final champ = gc.set.getChampion(unit.championId);
     if (champ == null) return;
-    final canEdit =
-        !readOnly && gc.match.phase != MatchPhase.combat && !gc.isScouting;
+    final lockedInCombat =
+        gc.match.phase == MatchPhase.combat && unit.isOnBoard;
+    final canEdit = !readOnly && !gc.isScouting && !lockedInCombat;
     showChampionDetailDialog(
       context: context,
       set: gc.set,
@@ -587,6 +661,9 @@ class _GameScreenState extends State<GameScreen>
       onReforgeItems: () => gc.useReforgerOn(unit),
       onUnequipItem: (idx) => gc.unequipItemFromUnit(unit, idx),
       onUnequipAllItems: () => gc.unequipAllItemsFromUnit(unit),
+      onEquipBagItem: (!readOnly && !gc.isScouting)
+          ? (iid, idx) => gc.applyBagItemOnUnit(unit, iid, bagIndex: idx)
+          : null,
       onSell: () => gc.sellUnit(unit),
       onTraitTap: (t) => _openTraitDetail(t),
     );
@@ -749,6 +826,7 @@ class _GameScreenState extends State<GameScreen>
       _hoverBenchIndex = null;
       _hoverSellZone = false;
       _hoverHex = null;
+      _hoverItemUnitId = null;
       _dragPointer = null;
     });
   }
@@ -875,7 +953,7 @@ class _GameScreenState extends State<GameScreen>
                                   hudTrackerTrait!.trait,
                                   activeTrait: hudTrackerTrait,
                                 ),
-                        isCameraZoomed: _camera.isZoomed,
+                        isCameraZoomed: !_camera.isDefault,
                         onExitScout: () => gc.setScout(null),
                         onToggleSpeed: gc.toggleSpeed,
                         onToggleShop: () =>
@@ -952,8 +1030,11 @@ class _GameScreenState extends State<GameScreen>
                           onSelectItem: (iid) => gc.selectItem(iid),
                           onItemDragStart: (data) =>
                               setState(() => gc.selectedItemId = data.itemId),
-                          onItemDragEnd: () =>
-                              setState(() => _hoverHex = null),
+                          onItemDragEnd: () => setState(() {
+                            _hoverHex = null;
+                            _hoverItemUnitId = null;
+                            gc.selectedItemId = null;
+                          }),
                           onCombineBagItems: (fromIdx, toIdx) =>
                               gc.combineBagItems(fromIdx, toIdx),
                           onOpenRecipes: () => showItemRecipesDialog(
@@ -1369,7 +1450,8 @@ class _GameScreenState extends State<GameScreen>
 
   Offset _dragCenterOffsetFor(Object data) {
     if (data is UnitInstance) return const Offset(24, 24);
-    if (data is BagItemDragData || data is String) return const Offset(21, 21);
+    if (data is BagItemDragData) return Offset.zero;
+    if (data is String) return const Offset(21, 21);
     return Offset.zero;
   }
 
@@ -1461,15 +1543,31 @@ class _GameScreenState extends State<GameScreen>
             final screenLocal = box.globalToLocal(centeredGlobal);
             final boardLocal = _camera.screenToBoard(screenLocal);
             final hex = layout.hitTest(boardLocal);
-            if (hex != _hoverHex || boardLocal != _dragPointer) {
+            if (details.data is BagItemDragData || details.data is String) {
+              final target = _findPlayerUnitAtBoardPos(boardLocal, layout);
+              final targetHex = (target != null && target.isOnBoard)
+                  ? HexCoord(target.boardRow!, target.boardCol!)
+                  : hex;
+              if (targetHex != _hoverHex ||
+                  target?.id != _hoverItemUnitId ||
+                  boardLocal != _dragPointer) {
+                setState(() {
+                  _hoverHex = targetHex;
+                  _hoverItemUnitId = target?.id;
+                  _dragPointer = boardLocal;
+                });
+              }
+            } else if (hex != _hoverHex || boardLocal != _dragPointer) {
               setState(() {
                 _hoverHex = hex;
+                _hoverItemUnitId = null;
                 _dragPointer = boardLocal;
               });
             }
           },
           onLeave: (_) => setState(() {
             _hoverHex = null;
+            _hoverItemUnitId = null;
             _dragPointer = null;
           }),
           onAcceptWithDetails: (details) {
@@ -1481,26 +1579,26 @@ class _GameScreenState extends State<GameScreen>
             final boardLocal = _camera.screenToBoard(screenLocal);
             final hex = layout.hitTest(boardLocal);
             final data = details.data;
-            if (hex != null && HexGrid.isPlayerSide(hex.row)) {
-              if (data is UnitInstance) {
+            if (data is UnitInstance) {
+              if (hex != null && HexGrid.isPlayerSide(hex.row)) {
                 gc.moveUnitToBoard(data, hex.row, hex.col);
-              } else if (data is BagItemDragData) {
-                final target = gc.human.unitAtBoard(hex.row, hex.col);
-                if (target != null) {
-                  gc.applyBagItemOnUnit(
-                    target,
-                    data.itemId,
-                    bagIndex: data.bagIndex,
-                  );
-                }
-                gc.selectedItemId = null;
-              } else if (data is String) {
-                final target = gc.human.unitAtBoard(hex.row, hex.col);
-                if (target != null) {
-                  gc.applyBagItemOnUnit(target, data);
-                }
-                gc.selectedItemId = null;
               }
+            } else if (data is BagItemDragData) {
+              final target = _findPlayerUnitAtBoardPos(boardLocal, layout);
+              if (target != null) {
+                gc.applyBagItemOnUnit(
+                  target,
+                  data.itemId,
+                  bagIndex: data.bagIndex,
+                );
+              }
+              gc.selectedItemId = null;
+            } else if (data is String) {
+              final target = _findPlayerUnitAtBoardPos(boardLocal, layout);
+              if (target != null) {
+                gc.applyBagItemOnUnit(target, data);
+              }
+              gc.selectedItemId = null;
             }
             setState(() {
               _draggingUnit = null;
@@ -1509,6 +1607,7 @@ class _GameScreenState extends State<GameScreen>
               _hoverBenchIndex = null;
               _hoverSellZone = false;
               _hoverHex = null;
+              _hoverItemUnitId = null;
               _dragPointer = null;
             });
           },
@@ -1523,6 +1622,15 @@ class _GameScreenState extends State<GameScreen>
               onTapUp: (details) {
                 setState(() => _gamepadActive = false);
                 final boardPos = _camera.screenToBoard(details.localPosition);
+                // Priority 0: if an item is selected, apply directly to owned unit body (planning OR combat!)
+                if (gc.selectedItemId != null && !gc.isScouting) {
+                  final target = _findPlayerUnitAtBoardPos(boardPos, layout);
+                  if (target != null) {
+                    gc.applyBagItemOnUnit(target, gc.selectedItemId!);
+                  }
+                  gc.selectItem(null);
+                  return;
+                }
                 // Priority 1: uncollected Loot Orb tap anywhere on board!
                 if (!gc.isScouting && _boardSize.width > 0 && _boardSize.height > 0) {
                   final nx = (boardPos.dx / _boardSize.width).clamp(0.0, 1.0);
@@ -1670,6 +1778,7 @@ class _GameScreenState extends State<GameScreen>
                     ? HexCoord(_cursorRow, _cursorCol)
                     : null,
                 hoverHex: _hoverHex,
+                hoverItemUnitId: _hoverItemUnitId,
                 dragPointer: _draggingFromBoard ? null : _dragPointer,
                 draggingUnit: _draggingUnit,
                 spotlightHexes: gc.match.spotlightHexes,
@@ -1769,14 +1878,24 @@ class _GameScreenState extends State<GameScreen>
     return Container(
       key: const Key('raised_bench_row'),
       height: height,
-      padding: EdgeInsets.fromLTRB(cornerPad + 4, 3, cornerPad + 4, 3),
       color: Colors.transparent,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (int i = 0; i < PlayerState.maxBenchSize; i++)
-            Expanded(child: _buildBenchSlot(i, bench.unitAtBench(i), height)),
-        ],
+      child: CustomPaint(
+        painter: _BenchTray3DPainter(
+          primaryColor: gc.set.primaryColor,
+          goldTrim: PixelTheme.tftGold,
+        ),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(cornerPad + 4, 3, cornerPad + 4, 3),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (int i = 0; i < PlayerState.maxBenchSize; i++)
+                Expanded(
+                  child: _buildBenchSlot(i, bench.unitAtBench(i), height),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -2442,4 +2561,142 @@ class _ModalBackdrop extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Sculpted 3D TFT stone bench tray & 9 beveled obsidian pedestals drawn in
+/// fixed screen space directly inside [raised_bench_row] so zooming or panning
+/// the 3D arena never shifts or misaligns bench champions.
+class _BenchTray3DPainter extends CustomPainter {
+  final Color primaryColor;
+  final Color goldTrim;
+
+  const _BenchTray3DPainter({
+    required this.primaryColor,
+    required this.goldTrim,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width < 90 || size.height < 20) return;
+    final accentTone = Color.lerp(primaryColor, const Color(0xFF60A5FA), 0.30)!;
+    final cliffMid = Color.lerp(primaryColor, const Color(0xFF1E293B), 0.72)!;
+    final cliffDark = const Color(0xFF090D18);
+
+    final apronRect = RRect.fromRectAndRadius(
+      Rect.fromLTRB(-4, -3, size.width + 4, size.height + 3),
+      const Radius.circular(10),
+    );
+
+    // Soft grounded drop shadow separating raised bench from bottom edge
+    canvas.drawRRect(
+      apronRect.shift(const Offset(0, 6)),
+      Paint()
+        ..color = const Color(0xAA02040A)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+
+    // Extruded 3D stone front thickness lip
+    final lipRect = RRect.fromRectAndRadius(
+      Rect.fromLTRB(-3, 2, size.width + 3, size.height + 8),
+      const Radius.circular(10),
+    );
+    canvas.drawRRect(
+      lipRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [cliffMid, const Color(0xFF050811)],
+        ).createShader(lipRect.outerRect),
+    );
+
+    // Main sculpted dark obsidian stone tray
+    canvas.drawRRect(
+      apronRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(cliffMid, const Color(0xFF334155), 0.35)!,
+            Color.lerp(cliffDark, const Color(0xFF0F172A), 0.65)!,
+          ],
+        ).createShader(apronRect.outerRect),
+    );
+    canvas.drawRRect(
+      apronRect,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..color = goldTrim.withValues(alpha: 0.70),
+    );
+
+    // Subtle top molding glow line linking visually to the 3D arena above
+    canvas.drawLine(
+      const Offset(10, -2.5),
+      Offset(size.width - 10, -2.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1
+        ..color = Color.lerp(goldTrim, accentTone, 0.30)!.withValues(alpha: 0.55),
+    );
+
+    // 9 beveled obsidian pedestals aligned pixel-for-pixel with _buildBenchSlot
+    const padX = 4.0;
+    const padY = 3.0;
+    const slotMarginX = 2.0;
+    final innerW = size.width - padX * 2;
+    final slotW = innerW / PlayerState.maxBenchSize;
+    final sh = size.height - padY * 2;
+
+    for (int i = 0; i < PlayerState.maxBenchSize; i++) {
+      final t = (i - 4.0) / 4.0; // -1 (left) .. 0 (center) .. +1 (right)
+      final sx = padX + i * slotW + slotMarginX;
+      final sw = slotW - slotMarginX * 2;
+      const sy = padY;
+      final skewTop = -t * 1.8;
+
+      final pedestal = Path()
+        ..moveTo(sx + skewTop + 1.2, sy)
+        ..lineTo(sx + sw + skewTop - 1.2, sy)
+        ..lineTo(sx + sw, sy + sh)
+        ..lineTo(sx, sy + sh)
+        ..close();
+
+      canvas.drawPath(
+        pedestal,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xCC1E293B),
+              Color(0xDD0F172A),
+              Color(0xEE090E1A),
+            ],
+          ).createShader(Rect.fromLTWH(sx, sy, sw, sh)),
+      );
+      canvas.drawPath(
+        pedestal,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.9
+          ..color = goldTrim.withValues(alpha: 0.36),
+      );
+
+      // Subtle inner floor oval shadow where the bench champion stands
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(sx + sw * 0.5, sy + sh * 0.72),
+          width: math.max(12.0, sw * 0.68),
+          height: math.max(6.0, sh * 0.24),
+        ),
+        Paint()..color = const Color(0x55000000),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BenchTray3DPainter old) =>
+      old.primaryColor != primaryColor || old.goldTrim != goldTrim;
 }

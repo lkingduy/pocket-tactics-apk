@@ -51,6 +51,7 @@ class BoardPainter extends CustomPainter {
   final double benchCornerPad;
   final List<String> viewedAugmentIds;
   final List<String> enemyAugmentIds;
+  final String? hoverItemUnitId;
 
   double get animTime => animNotifier?.value ?? _animTime;
 
@@ -88,6 +89,7 @@ class BoardPainter extends CustomPainter {
     this.benchCornerPad = 98.0,
     this.viewedAugmentIds = const [],
     this.enemyAugmentIds = const [],
+    this.hoverItemUnitId,
   }) : super(repaint: animNotifier);
 
   bool _isSpotlight(int r, int c) =>
@@ -109,41 +111,7 @@ class BoardPainter extends CustomPainter {
       canvas.translate(sx, sy);
     }
 
-    // 1. Full-Bleed 2.5D Seasonal Architectural Hall Backdrop (edge-to-edge TFT Mobile feel)
-    final skyTop = Color.lerp(set.primaryColor, const Color(0xFF1A1038), 0.58)!;
-    final skyMid = Color.lerp(set.tileAColor, set.tileBColor, 0.45)!;
-    final horizonGlow = Color.lerp(set.primaryColor, set.borderColor, 0.35)!;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            skyTop,
-            Color.lerp(skyMid, const Color(0xFF141830), 0.52)!,
-            Color.lerp(set.tileBColor, const Color(0xFF0A0D1C), 0.65)!,
-            const Color(0xFF060914),
-          ],
-          stops: const [0.0, 0.28, 0.68, 1.0],
-        ).createShader(rect),
-    );
-    // Distant soft atmospheric horizon mist band behind the 3D arena
-    final mistRect = Rect.fromLTWH(0, size.height * 0.02, size.width, size.height * 0.40);
-    canvas.drawRect(
-      mistRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            horizonGlow.withValues(alpha: 0.0),
-            horizonGlow.withValues(alpha: 0.18),
-            horizonGlow.withValues(alpha: 0.0),
-          ],
-        ).createShader(mistRect),
-    );
-
+    final arenaImg = PixelAssetCache.instance.getArena(set.id);
     final layout = HexGrid.computeLayout(
       size,
       leftSafe: leftSafe,
@@ -152,42 +120,91 @@ class BoardPainter extends CustomPainter {
       bottomSafe: bottomSafe,
     );
 
-    // Subtle warm/seasonal floor reflection beneath floating 2.5D arena dais
-    final glowCenter = Offset(layout.boardCenterX, size.height * 0.50);
-    final glowRect = Rect.fromCenter(
-      center: glowCenter,
-      width: math.max(220.0, size.width * 0.92),
-      height: size.height * 0.78,
-    );
-    canvas.drawOval(
-      glowRect,
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..shader = RadialGradient(
-          colors: [
-            set.primaryColor.withValues(alpha: 0.16),
-            const Color(0x00000000),
-          ],
-        ).createShader(glowRect),
-    );
+    if (arenaImg != null) {
+      // 1. Official Riot 3D TFT Arena artwork aligned precisely to the 7x8 hex grid
+      _paintOfficial3DArena(canvas, arenaImg, layout, size);
+      // 2. Subtle far-layer ambient particles
+      _paintAmbientParticlesLayer(canvas, size, isNear: false);
+    } else {
+      // Graceful fallback (e.g. headless tests before images decode)
+      final skyTop = Color.lerp(set.primaryColor, const Color(0xFF1A1038), 0.58)!;
+      final skyMid = Color.lerp(set.tileAColor, set.tileBColor, 0.45)!;
+      final horizonGlow = Color.lerp(set.primaryColor, set.borderColor, 0.35)!;
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              skyTop,
+              Color.lerp(skyMid, const Color(0xFF141830), 0.52)!,
+              Color.lerp(set.tileBColor, const Color(0xFF0A0D1C), 0.65)!,
+              const Color(0xFF060914),
+            ],
+            stops: const [0.0, 0.28, 0.68, 1.0],
+          ).createShader(rect),
+      );
+      final mistRect = Rect.fromLTWH(0, size.height * 0.02, size.width, size.height * 0.40);
+      canvas.drawRect(
+        mistRect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              horizonGlow.withValues(alpha: 0.0),
+              horizonGlow.withValues(alpha: 0.18),
+              horizonGlow.withValues(alpha: 0.0),
+            ],
+          ).createShader(mistRect),
+      );
 
-    // Diagonal volumetric god-rays from top-left key light
-    _paintGodRays(canvas, size);
+      final glowCenter = Offset(layout.boardCenterX, size.height * 0.50);
+      final glowRect = Rect.fromCenter(
+        center: glowCenter,
+        width: math.max(220.0, size.width * 0.92),
+        height: size.height * 0.78,
+      );
+      canvas.drawOval(
+        glowRect,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = RadialGradient(
+            colors: [
+              set.primaryColor.withValues(alpha: 0.16),
+              const Color(0x00000000),
+            ],
+          ).createShader(glowRect),
+      );
 
-    // 2. Far-layer ambient particles (behind arena deck)
-    _paintAmbientParticlesLayer(canvas, size, isNear: false);
+      _paintGodRays(canvas, size);
+      _paintAmbientParticlesLayer(canvas, size, isNear: false);
+      _paintArenaIsland3D(canvas, layout, size);
+    }
 
     final highlightPlayerSide = !isCombat &&
         !isScouting &&
         (selectedUnitId != null || hoverHex != null || draggingUnit != null);
 
-    // 3. Clean Sculpted True-3D TFT Floating Arena Island & Integrated 3D Bench Apron
-    _paintArenaIsland3D(canvas, layout, size);
-
-    // 3b. Perspective-angled Interest Orb ledges + 3D floating golden coins along outer deck flanks
-    _paintInterestOrbs(canvas, size, layout, viewedPlayer, isLeft: true);
+    // 3b. Perspective-angled Interest Orb coins along outer deck flanks
+    _paintInterestOrbs(
+      canvas,
+      size,
+      layout,
+      viewedPlayer,
+      isLeft: true,
+      hasArenaImage: arenaImg != null,
+    );
     if (enemyPlayer != null) {
-      _paintInterestOrbs(canvas, size, layout, enemyPlayer!, isLeft: false);
+      _paintInterestOrbs(
+        canvas,
+        size,
+        layout,
+        enemyPlayer!,
+        isLeft: false,
+        hasArenaImage: arenaImg != null,
+      );
     }
 
     // Compute attack range preview hexes if a player unit is selected during planning
@@ -202,6 +219,7 @@ class BoardPainter extends CustomPainter {
     }
 
     // 4. True-3D Perspective Inlaid Hex Grid (drawn back-to-front row 0 -> 7, seamless shared edges)
+    final hasArt = arenaImg != null;
     for (int r = 0; r < HexGrid.rows; r++) {
       final sc = layout.perspectiveScaleAt(r.toDouble());
       final isPlayer = HexGrid.isPlayerSide(r);
@@ -210,7 +228,7 @@ class BoardPainter extends CustomPainter {
                 set.features.hasElementalHexes ||
                 set.features.hasGodsRealm) &&
             _isSpotlight(r, c);
-        final isHover = hoverHex?.row == r && hoverHex?.col == c && isPlayer;
+        final isHover = hoverHex?.row == r && hoverHex?.col == c && (isPlayer || selectedItemId != null);
         final isCursor = cursorHex?.row == r && cursorHex?.col == c;
         final inRange = rangeOrigin != null &&
             HexGrid.hexDistance(rangeOrigin.row, rangeOrigin.col, r, c) <= rangeRadius &&
@@ -226,15 +244,21 @@ class BoardPainter extends CustomPainter {
           elevationY: elevY,
         );
 
-        // Soft recessed tile fill: subtle translucent stone that vanishes smoothly in combat like real TFT
+        // Clean translucent hex fill so the official 3D TFT arena floor shines through
         final Color baseTint = isPlayer
             ? Color.lerp(set.tileAColor, const Color(0xFF94A3B8), 0.18)!
             : Color.lerp(set.tileBColor, const Color(0xFF0F172A), 0.42)!;
-        final double fillAlpha = isCombat
-            ? ((r + c).isEven ? 0.05 : 0.03)
-            : (isPlayer
-                ? ((r + c).isEven ? 0.22 : 0.15)
-                : ((r + c).isEven ? 0.10 : 0.06));
+        final double fillAlpha = hasArt
+            ? (isCombat
+                ? 0.02
+                : (isPlayer
+                    ? ((r + c).isEven ? 0.11 : 0.07)
+                    : ((r + c).isEven ? 0.06 : 0.04)))
+            : (isCombat
+                ? ((r + c).isEven ? 0.05 : 0.03)
+                : (isPlayer
+                    ? ((r + c).isEven ? 0.22 : 0.15)
+                    : ((r + c).isEven ? 0.10 : 0.06)));
         Color tileFill = baseTint.withValues(alpha: fillAlpha);
 
         if (inRange) {
@@ -243,10 +267,12 @@ class BoardPainter extends CustomPainter {
         }
         if (highlightPlayerSide && isPlayer) {
           tileFill = Color.lerp(tileFill, const Color(0xFFC8AA6E), 0.24)!
-              .withValues(alpha: 0.32);
+              .withValues(alpha: hasArt ? 0.22 : 0.32);
         }
         if (isHover) {
-          tileFill = const Color(0x66FACC15);
+          tileFill = selectedItemId != null
+              ? const Color(0x5534D399)
+              : const Color(0x66FACC15);
         }
         if (isSpot) {
           final pulse = 0.5 + 0.5 * math.sin(animTime * 3.8 + c);
@@ -286,15 +312,21 @@ class BoardPainter extends CustomPainter {
             ? Color.lerp(const Color(0xFFE879F9), const Color(0xFF22D3EE),
                 0.5 + 0.5 * math.sin(animTime * 4))!
             : isHover
-                ? const Color(0xFFFDE047)
+                ? (selectedItemId != null
+                    ? const Color(0xFF34D399)
+                    : const Color(0xFFFDE047))
                 : isCombat
-                    ? const Color(0xFFC8AA6E).withValues(alpha: 0.08)
+                    ? const Color(0xFFC8AA6E).withValues(alpha: hasArt ? 0.06 : 0.08)
                     : (highlightPlayerSide && isPlayer)
                         ? const Color(0xFFE5C98B).withValues(alpha: 0.68)
                         : (isPlayer
-                            ? Color.lerp(const Color(0xFFC8AA6E), set.primaryColor, 0.22)!
-                                .withValues(alpha: 0.36)
-                            : const Color(0xFF94A3B8).withValues(alpha: 0.14));
+                            ? (hasArt
+                                ? const Color(0xFFE5C98B).withValues(alpha: 0.42)
+                                : Color.lerp(const Color(0xFFC8AA6E), set.primaryColor, 0.22)!
+                                    .withValues(alpha: 0.36))
+                            : (hasArt
+                                ? const Color(0xFFE2E8F0).withValues(alpha: 0.18)
+                                : const Color(0xFF94A3B8).withValues(alpha: 0.14)));
 
         canvas.drawPath(
           path,
@@ -306,7 +338,9 @@ class BoardPainter extends CustomPainter {
 
         // Soft volumetric upward light halo only on hovered or special spotlight hexes
         if (isSpot || isHover) {
-          final beamColor = isHover ? const Color(0xFFFACC15) : stroke;
+          final beamColor = isHover
+              ? (selectedItemId != null ? const Color(0xFF34D399) : const Color(0xFFFACC15))
+              : stroke;
           final beamW = layout.radius * 1.32 * sc;
           final beamH = layout.radius * 1.25 * sc;
           canvas.drawRect(
@@ -376,7 +410,7 @@ class BoardPainter extends CustomPainter {
     _paintDamageBolts(canvas, size);
     _paintTacticianPopups(canvas, size);
 
-    // 10. Dragged Unit Ghost & Live Item Craft Preview Tooltip
+    // 10. Dragged Unit Ghost & Live Item Craft Preview Tooltip (planning AND combat!)
     if (draggingUnit != null && dragPointer != null) {
       final champ = set.getChampion(draggingUnit!.championId);
       if (champ != null) {
@@ -411,10 +445,42 @@ class BoardPainter extends CustomPainter {
       }
     }
 
-    if (selectedItemId != null && hoverHex != null && !isCombat && !isScouting) {
-      final target = viewedPlayer.unitAtBoard(hoverHex!.row, hoverHex!.col);
-      if (target != null) {
-        _paintCraftPreview(canvas, layout, target, selectedItemId!);
+    if (selectedItemId != null && !isScouting) {
+      UnitInstance? target;
+      if (hoverItemUnitId != null) {
+        target = viewedPlayer.findUnitById(hoverItemUnitId!);
+      } else if (hoverHex != null && !isCombat) {
+        target = viewedPlayer.unitAtBoard(hoverHex!.row, hoverHex!.col);
+      }
+      if (target != null && target.isOnBoard) {
+        Offset? anchor;
+        if (isCombat && combat != null) {
+          final live = combat!.units
+              .where((u) => u.alive && u.team == 0 && u.uid == '0_${target!.id}')
+              .firstOrNull;
+          if (live != null) {
+            anchor = layout.centerOfFloat(live.visualRow, live.visualCol);
+            final sc = layout.perspectiveScaleAt(live.visualRow);
+            canvas.drawOval(
+              Rect.fromCenter(
+                center: anchor + Offset(0, layout.radius * sc * 0.34),
+                width: layout.radius * sc * 1.45,
+                height: layout.radius * sc * 1.45 * layout.tiltY,
+              ),
+              Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 2.6 * sc
+                ..color = const Color(0xFF34D399),
+            );
+          }
+        }
+        _paintCraftPreview(
+          canvas,
+          layout,
+          target,
+          selectedItemId!,
+          anchorOverride: anchor,
+        );
       }
     }
 
@@ -446,6 +512,7 @@ class BoardPainter extends CustomPainter {
     HexLayout layout,
     PlayerState p, {
     required bool isLeft,
+    bool hasArenaImage = false,
   }) {
     final cap = p.interestCap.clamp(5, 7);
     final lit = p.currentInterest;
@@ -471,57 +538,74 @@ class BoardPainter extends CustomPainter {
       final r = 7.4 * sBase * sc;
       final tilt = layout.tiltY;
 
-      // 1. Carved perspective octagonal recessed stone socket
-      final socketOuter = Path();
-      final socketInner = Path();
-      for (int k = 0; k < 6; k++) {
-        final a = (60 * k) * math.pi / 180.0;
-        final ox = pos.dx + math.cos(a) * r * 1.48;
-        final oy = pos.dy + math.sin(a) * r * 1.48 * tilt;
-        final ix = pos.dx + math.cos(a) * r * 1.05;
-        final iy = pos.dy + math.sin(a) * r * 1.05 * tilt + 1.2 * sc;
-        if (k == 0) {
-          socketOuter.moveTo(ox, oy);
-          socketInner.moveTo(ix, iy);
-        } else {
-          socketOuter.lineTo(ox, oy);
-          socketInner.lineTo(ix, iy);
+      if (!hasArenaImage) {
+        // 1. Carved perspective octagonal recessed stone socket (fallback arena only)
+        final socketOuter = Path();
+        final socketInner = Path();
+        for (int k = 0; k < 6; k++) {
+          final a = (60 * k) * math.pi / 180.0;
+          final ox = pos.dx + math.cos(a) * r * 1.48;
+          final oy = pos.dy + math.sin(a) * r * 1.48 * tilt;
+          final ix = pos.dx + math.cos(a) * r * 1.05;
+          final iy = pos.dy + math.sin(a) * r * 1.05 * tilt + 1.2 * sc;
+          if (k == 0) {
+            socketOuter.moveTo(ox, oy);
+            socketInner.moveTo(ix, iy);
+          } else {
+            socketOuter.lineTo(ox, oy);
+            socketInner.lineTo(ix, iy);
+          }
         }
+        socketOuter.close();
+        socketInner.close();
+
+        // Extruded socket rim drop shadow
+        canvas.save();
+        canvas.translate(0, 3.0 * sc);
+        canvas.drawPath(socketOuter, Paint()..color = const Color(0x88000000));
+        canvas.restore();
+
+        canvas.drawPath(
+          socketOuter,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.lerp(set.tileAColor, const Color(0xFF94A3B8), 0.35)!,
+                Color.lerp(set.tileBColor, const Color(0xFF1E293B), 0.65)!,
+              ],
+            ).createShader(socketOuter.getBounds()),
+        );
+        canvas.drawPath(
+          socketInner,
+          Paint()..color = isLit ? const Color(0xFF3A2606) : const Color(0xFF0A0F1A),
+        );
+        canvas.drawPath(
+          socketOuter,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.9 * sc
+            ..color = isLit
+                ? const Color(0xFFFDE047).withValues(alpha: 0.72)
+                : set.primaryColor.withValues(alpha: 0.34),
+        );
+      } else {
+        // Subtle translucent ring indicator over official 3D arena flanks
+        canvas.drawOval(
+          Rect.fromCenter(center: pos, width: r * 2.1, height: r * 1.45 * tilt),
+          Paint()..color = isLit ? const Color(0x663A2606) : const Color(0x440A0F1A),
+        );
+        canvas.drawOval(
+          Rect.fromCenter(center: pos, width: r * 2.1, height: r * 1.45 * tilt),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.85 * sc
+            ..color = isLit
+                ? const Color(0xBBFDE047)
+                : const Color(0x55CBD5E1),
+        );
       }
-      socketOuter.close();
-      socketInner.close();
-
-      // Extruded socket rim drop shadow
-      canvas.save();
-      canvas.translate(0, 3.0 * sc);
-      canvas.drawPath(socketOuter, Paint()..color = const Color(0x88000000));
-      canvas.restore();
-
-      canvas.drawPath(
-        socketOuter,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color.lerp(set.tileAColor, const Color(0xFF94A3B8), 0.35)!,
-              Color.lerp(set.tileBColor, const Color(0xFF1E293B), 0.65)!,
-            ],
-          ).createShader(socketOuter.getBounds()),
-      );
-      canvas.drawPath(
-        socketInner,
-        Paint()..color = isLit ? const Color(0xFF3A2606) : const Color(0xFF0A0F1A),
-      );
-      canvas.drawPath(
-        socketOuter,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.9 * sc
-          ..color = isLit
-              ? const Color(0xFFFDE047).withValues(alpha: 0.72)
-              : set.primaryColor.withValues(alpha: 0.34),
-      );
 
       // 2. When lit: floating 3D tilted golden interest coin with bobbing animation & glow
       if (isLit) {
@@ -1013,10 +1097,98 @@ class BoardPainter extends CustomPainter {
     }
   }
 
-  void _paintCraftPreview(Canvas canvas, HexLayout layout, UnitInstance target, String itemId) {
+  void _paintOfficial3DArena(
+    Canvas canvas,
+    ui.Image arenaImg,
+    HexLayout layout,
+    Size size,
+  ) {
+    final srcRect = Rect.fromLTWH(
+      0,
+      0,
+      arenaImg.width.toDouble(),
+      arenaImg.height.toDouble(),
+    );
+
+    // 1. Expanded full-bleed cover pass so zooming out to 0.85x never exposes dark edges
+    final coverW = size.width * 1.28;
+    final coverH = size.height * 1.28;
+    final imgAspect = arenaImg.width / math.max(1.0, arenaImg.height.toDouble());
+    final viewAspect = coverW / math.max(1.0, coverH);
+    final double bgW, bgH;
+    if (imgAspect > viewAspect) {
+      bgH = coverH;
+      bgW = bgH * imgAspect;
+    } else {
+      bgW = coverW;
+      bgH = bgW / imgAspect;
+    }
+    final bgRect = Rect.fromCenter(
+      center: Offset(size.width * 0.5, size.height * 0.5),
+      width: bgW,
+      height: bgH,
+    );
+    canvas.drawImageRect(
+      arenaImg,
+      srcRect,
+      bgRect,
+      Paint()
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = const ColorFilter.mode(
+          Color(0x55060914),
+          BlendMode.darken,
+        ),
+    );
+
+    // 2. Align the official 3D arena's playable floor quad directly to the 7x8 hex grid
+    const double uLeft = 0.238;
+    const double uSpan = 0.524; // 0.762 - 0.238
+    const double vTop = 0.278;
+    const double vSpan = 0.486; // 0.764 - 0.278
+    final bounds = layout.boardHexBounds();
+    final dstW = bounds.width / uSpan;
+    final dstH = bounds.height / vSpan;
+    final dstLeft = bounds.left - uLeft * dstW;
+    final dstTop = bounds.top - vTop * dstH;
+    final dstRect = Rect.fromLTWH(dstLeft, dstTop, dstW, dstH);
+
+    canvas.drawImageRect(
+      arenaImg,
+      srcRect,
+      dstRect,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+
+    // 3. Subtle top & bottom HUD-edge vignette for crisp UI text readability
+    final fullRect = Rect.fromLTRB(-size.width * 0.25, -size.height * 0.25, size.width * 1.25, size.height * 1.25);
+    canvas.drawRect(
+      fullRect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0x70050812),
+            Color(0x00000000),
+            Color(0x00000000),
+            Color(0x99050812),
+          ],
+          stops: [0.0, 0.20, 0.78, 1.0],
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)),
+    );
+  }
+
+  void _paintCraftPreview(
+    Canvas canvas,
+    HexLayout layout,
+    UnitInstance target,
+    String itemId, {
+    Offset? anchorOverride,
+  }) {
     final (result, canEquip) = ShopManager.previewEquipResult(target, itemId);
     if (!canEquip || result == null) return;
-    final center = layout.centerOf(target.boardRow!.toDouble(), target.boardCol!.toDouble());
+    final center = anchorOverride ??
+        layout.centerOf(target.boardRow!.toDouble(), target.boardCol!.toDouble());
     final champName = set.getChampion(target.championId)?.name ?? '';
     final String label;
     final Color borderColor;
@@ -1431,136 +1603,6 @@ class BoardPainter extends CustomPainter {
         ..color = goldTrim.withValues(alpha: 0.52),
     );
 
-    // 6. Integrated Sculpted 3D Bench Pedestal Apron (aligned pixel-for-pixel with Flutter bench overlay)
-    _paintBenchApron3D(canvas, layout, size, goldTrim: goldTrim, accentTone: accentTone, cliffMid: cliffMid, cliffDark: cliffDark, s: s);
-  }
-
-  /// Paints the raised 3D stone bench tray & 9 individual beveled obsidian pedestals
-  /// seamlessly aligned underneath [GameScreen._buildBenchRow].
-  void _paintBenchApron3D(
-    Canvas canvas,
-    HexLayout layout,
-    Size size, {
-    required Color goldTrim,
-    required Color accentTone,
-    required Color cliffMid,
-    required Color cliffDark,
-    required double s,
-  }) {
-    final benchLeft = benchCornerPad;
-    final benchRight = size.width - benchCornerPad;
-    if (benchRight <= benchLeft + 90) return;
-
-    final benchTop = size.height - benchBottomMargin - benchHeight;
-    final benchBottom = size.height - benchBottomMargin;
-    final apronRect = RRect.fromRectAndRadius(
-      Rect.fromLTRB(benchLeft - 6, benchTop - 4, benchRight + 6, benchBottom + 4),
-      const Radius.circular(10),
-    );
-
-    // Soft grounded drop shadow separating the raised bench cleanly from the bottom edge
-    canvas.drawRRect(
-      apronRect.shift(const Offset(0, 7)),
-      Paint()
-        ..color = const Color(0xAA02040A)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
-    );
-
-    // Extruded 3D stone front thickness lip below the bench tray
-    final lipRect = RRect.fromRectAndRadius(
-      Rect.fromLTRB(benchLeft - 5, benchTop + 2, benchRight + 5, benchBottom + 9),
-      const Radius.circular(10),
-    );
-    canvas.drawRRect(
-      lipRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [cliffMid, const Color(0xFF060912)],
-        ).createShader(lipRect.outerRect),
-    );
-
-    // Main sculpted dark stone tray surface
-    canvas.drawRRect(
-      apronRect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color.lerp(cliffMid, const Color(0xFF334155), 0.35)!,
-            Color.lerp(cliffDark, const Color(0xFF0F172A), 0.65)!,
-          ],
-        ).createShader(apronRect.outerRect),
-    );
-    canvas.drawRRect(
-      apronRect,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4
-        ..color = goldTrim.withValues(alpha: 0.68),
-    );
-
-    // Subtle top molding glow line linking visually to the 3D island above
-    canvas.drawLine(
-      Offset(benchLeft + 10, benchTop - 3.5),
-      Offset(benchRight - 10, benchTop - 3.5),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.1
-        ..color = Color.lerp(goldTrim, accentTone, 0.30)!.withValues(alpha: 0.50),
-    );
-
-    // 9 individual perspective-beveled 3D obsidian slot pedestals matching _buildBenchSlot
-    final innerW = benchRight - benchLeft - 8;
-    final slotW = innerW / 9.0;
-    for (int i = 0; i < 9; i++) {
-      final t = (i - 4.0) / 4.0; // -1 (left) .. 0 (center) .. +1 (right)
-      final sx = benchLeft + 4 + i * slotW + 2.0;
-      final sw = slotW - 4.0;
-      final sy = benchTop + 3.0;
-      final sh = benchHeight - 6.0;
-      final skewTop = -t * 2.6;
-
-      final pedestalTop = Path()
-        ..moveTo(sx + skewTop + 1.5, sy)
-        ..lineTo(sx + sw + skewTop - 1.5, sy)
-        ..lineTo(sx + sw, sy + sh)
-        ..lineTo(sx, sy + sh)
-        ..close();
-
-      canvas.drawPath(
-        pedestalTop,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: const [
-              Color(0xCC1E293B),
-              Color(0xDD0F172A),
-              Color(0xEE090E1A),
-            ],
-          ).createShader(Rect.fromLTWH(sx, sy, sw, sh)),
-      );
-      canvas.drawPath(
-        pedestalTop,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.9
-          ..color = goldTrim.withValues(alpha: 0.34),
-      );
-
-      // Subtle inner floor oval pad where the bench champion stands
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(sx + sw * 0.5, sy + sh * 0.72),
-          width: math.max(12.0, sw * 0.68),
-          height: math.max(6.0, sh * 0.24),
-        ),
-        Paint()..color = const Color(0x55000000),
-      );
-    }
   }
 
   void _paintAmbientParticlesLayer(Canvas canvas, Size size, {required bool isNear}) {

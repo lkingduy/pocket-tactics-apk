@@ -212,9 +212,6 @@ class _ItemsDrawerState extends State<ItemsDrawer> {
                       isHover,
                     );
                     final dragPayload = BagItemDragData(idx, iid);
-                    final itemName = ItemsData.displayNameFor(iid, widget.set);
-                    final itemDesc =
-                        ItemsData.displayDescriptionFor(iid, widget.set);
 
                     final tile = Container(
                       margin: const EdgeInsets.only(bottom: 2.0),
@@ -265,17 +262,23 @@ class _ItemsDrawerState extends State<ItemsDrawer> {
                       },
                       builder: (_, _, _) => Draggable<BagItemDragData>(
                         data: dragPayload,
-                        feedback: Material(
-                          color: Colors.transparent,
-                          child: Container(
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: PixelTheme.panel,
-                              borderRadius: BorderRadius.circular(7),
-                              border:
-                                  Border.all(color: PixelTheme.gold, width: 2),
+                        dragAnchorStrategy: pointerDragAnchorStrategy,
+                        feedback: IgnorePointer(
+                          child: FractionalTranslation(
+                            translation: const Offset(-0.5, -0.5),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: Container(
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  color: PixelTheme.panel,
+                                  borderRadius: BorderRadius.circular(7),
+                                  border: Border.all(
+                                      color: PixelTheme.gold, width: 2),
+                                ),
+                                child: PixelItemIcon(item: item, size: 32),
+                              ),
                             ),
-                            child: PixelItemIcon(item: item, size: 32),
                           ),
                         ),
                         onDragStarted: () {
@@ -289,16 +292,13 @@ class _ItemsDrawerState extends State<ItemsDrawer> {
                           });
                           widget.onItemDragEnd();
                         },
-                        child: Tooltip(
-                          message: '$itemName\n$itemDesc',
-                          child: InkWell(
-                            key: Key('bag_item_$idx'),
-                            onTap: () => widget.onSelectItem(iid),
-                            onLongPress: item.isComponent
-                                ? () => widget.onOpenComponentRecipes(iid, idx)
-                                : null,
-                            child: tile,
-                          ),
+                        child: InkWell(
+                          key: Key('bag_item_$idx'),
+                          onTap: () => widget.onSelectItem(iid),
+                          onLongPress: item.isComponent
+                              ? () => widget.onOpenComponentRecipes(iid, idx)
+                              : null,
+                          child: tile,
                         ),
                       ),
                     );
