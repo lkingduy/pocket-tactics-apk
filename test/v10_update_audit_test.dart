@@ -43,15 +43,15 @@ void main() {
       final eNm = nm.units.firstWhere((u) => u.team == 1);
       final eLeg = leg.units.firstWhere((u) => u.team == 1);
 
-      expect(eNm.maxHp / eEasy.maxHp, closeTo(1.07, 0.005));
-      expect(eNm.ad / eEasy.ad, closeTo(1.07, 0.005));
-      expect(eNm.ap - eEasy.ap, closeTo(7.0, 0.05));
-      expect(eNm.armor - eEasy.armor, closeTo(4.2, 0.05));
+      expect(eNm.maxHp / eEasy.maxHp, closeTo(1.063, 0.005));
+      expect(eNm.ad / eEasy.ad, closeTo(1.063, 0.005));
+      expect(eNm.ap - eEasy.ap, closeTo(6.3, 0.05));
+      expect(eNm.armor - eEasy.armor, closeTo(3.78, 0.05));
 
-      expect(eLeg.maxHp / eEasy.maxHp, closeTo(1.14, 0.005));
-      expect(eLeg.ad / eEasy.ad, closeTo(1.126, 0.005));
-      expect(eLeg.ap - eEasy.ap, closeTo(12.6, 0.05));
-      expect(eLeg.armor - eEasy.armor, closeTo(8.4, 0.05));
+      expect(eLeg.maxHp / eEasy.maxHp, closeTo(1.126, 0.005));
+      expect(eLeg.ad / eEasy.ad, closeTo(1.1134, 0.005));
+      expect(eLeg.ap - eEasy.ap, closeTo(11.34, 0.05));
+      expect(eLeg.armor - eEasy.armor, closeTo(7.56, 0.05));
 
       final pveEasy = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
       final pveNm = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.nightmare, seed: 1);
@@ -61,8 +61,8 @@ void main() {
       final peNm = pveNm.units.firstWhere((u) => u.isPvE);
       final peLeg = pveLeg.units.firstWhere((u) => u.isPvE);
 
-      expect(peNm.maxHp / peEasy.maxHp, closeTo(1.105, 0.005));
-      expect(peLeg.maxHp / peEasy.maxHp, closeTo(1.21, 0.005));
+      expect(peNm.maxHp / peEasy.maxHp, closeTo(1.0945, 0.005));
+      expect(peLeg.maxHp / peEasy.maxHp, closeTo(1.189, 0.005));
     });
   });
 

@@ -26,13 +26,13 @@ void main() {
 
   test('Tactician damage formula matches exact TFT stage + unit values', () {
     expect(CombatEngine.calculateTacticianDamage(1, 3, isPvE: true), 6);
-    expect(CombatEngine.calculateTacticianDamage(1, 1), 2);
-    expect(CombatEngine.calculateTacticianDamage(2, 1), 4);
-    expect(CombatEngine.calculateTacticianDamage(2, 5), 12);
-    expect(CombatEngine.calculateTacticianDamage(3, 4), 13);
-    expect(CombatEngine.calculateTacticianDamage(4, 6), 18);
-    expect(CombatEngine.calculateTacticianDamage(5, 8), 22);
-    expect(CombatEngine.calculateTacticianDamage(7, 3), 19);
+    expect(CombatEngine.calculateTacticianDamage(1, 1), 1);
+    expect(CombatEngine.calculateTacticianDamage(2, 1), 3);
+    expect(CombatEngine.calculateTacticianDamage(2, 5), 7);
+    expect(CombatEngine.calculateTacticianDamage(3, 4), 10);
+    expect(CombatEngine.calculateTacticianDamage(4, 6), 13);
+    expect(CombatEngine.calculateTacticianDamage(5, 8), 18);
+    expect(CombatEngine.calculateTacticianDamage(7, 3), 20);
   });
 
   test('All 6 Tacticians and 12 PvE/Summon assets exist on disk', () {

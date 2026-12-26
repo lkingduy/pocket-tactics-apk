@@ -295,7 +295,8 @@ class ChampionCombatProfile {
       'blitzcrank' => SignatureSkill.hookPull,
       'thresh' when abType == AbilityType.knockupSlam => SignatureSkill.hookPull,
       'leesin' => SignatureSkill.leeSinKick,
-      'yasuo' => SignatureSkill.yasuoTornado,
+      'yasuo' when abType == AbilityType.lineShot || abType == AbilityType.knockupSlam =>
+        SignatureSkill.yasuoTornado,
       'yone' when abType == AbilityType.knockupSlam || abType == AbilityType.lineShot =>
         SignatureSkill.yasuoTornado,
       'darius' => SignatureSkill.dariusDunk,

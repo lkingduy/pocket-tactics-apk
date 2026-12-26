@@ -163,6 +163,12 @@ class CombatUnit {
   int wildStacks;
   bool wildUndodgeable;
   int duelistStacks;
+  double duelistAsPerStack;
+  double manaLockTimer;
+  double divineTimer;
+  int divineAttackCount;
+  double rangerAsBonus;
+  final double baseAd;
   bool shapeshifterTransformed;
   bool nobleBuffed;
   bool imperialEmpowered;
@@ -396,6 +402,12 @@ class CombatUnit {
     this.wildStacks = 0,
     this.wildUndodgeable = false,
     this.duelistStacks = 0,
+    this.duelistAsPerStack = 0.12,
+    this.manaLockTimer = 0,
+    this.divineTimer = 0,
+    this.divineAttackCount = 0,
+    this.rangerAsBonus = 0.65,
+    double? baseAd,
     this.shapeshifterTransformed = false,
     this.nobleBuffed = false,
     this.imperialEmpowered = false,
@@ -486,6 +498,7 @@ class CombatUnit {
               ability: ability,
               pveSpriteKey: pveSpriteKey,
             ),
+        baseAd = baseAd ?? ad,
         baseAttackSpeed = attackSpeed,
         hp = maxHp,
         displayHp = maxHp,
@@ -502,13 +515,16 @@ class CombatUnit {
   bool get isUntargetable => untargetableTimer > 0;
   double get totalDamageDealt => physDamageDealt + magicDamageDealt + trueDamageDealt;
   double get effectiveAttackSpeed {
-    double asMult = 1.0 + guinsooStacks * 0.05 + wildStacks * 0.10 + duelistStacks * 0.12;
+    double asMult = 1.0 +
+        guinsooStacks * 0.05 +
+        wildStacks * 0.10 +
+        duelistStacks * duelistAsPerStack;
     if (nashorTimer > 0) asMult += 0.40;
     if (asBuffTimer > 0) asMult += asBuffAmount;
     if (kdaDecayAsTimer > 0) asMult += kdaDecayAsAmount * (kdaDecayAsTimer / 8.0).clamp(0.0, 1.0);
     if (challengerBuffTimer > 0) asMult += 0.55;
-    if (rangerSurgeActive) asMult += 0.65;
-    if (chillTimer > 0) asMult *= 0.70;
+    if (rangerSurgeActive) asMult += rangerAsBonus;
+    if (chillTimer > 0) asMult *= 0.50;
     return (baseAttackSpeed * asMult).clamp(0.35, 5.0);
   }
 }

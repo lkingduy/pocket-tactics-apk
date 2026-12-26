@@ -424,6 +424,237 @@ class _PixelButtonState extends State<PixelButton> {
   }
 }
 
+/// Displays a complete, untruncated 2.5D detail dialog for any item (component,
+/// completed, emblem, crown, radiant, shadow, artifact, support, or seasonal).
+void showItemDetailDialog(
+  BuildContext context,
+  ItemDefinition item, {
+  SetDefinition? set,
+  String? liveStackLabel,
+}) {
+  final name = set != null ? ItemsData.displayNameFor(item.id, set) : item.name;
+  final desc = ItemsData.fullEffectSummaryFor(item.id, set);
+  final statPills = ItemsData.statPillsFor(item.id);
+  final emblemTrait =
+      item.isEmblem && set != null ? set.emblemTraitFor(item.id) : null;
+  final accent = emblemTrait?.color ?? item.category.color;
+  final r = item.recipe;
+
+  showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 420,
+          maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+        ),
+        child: Container(
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.panel,
+            borderColor: accent,
+            borderWidth: 1.8,
+            radius: 11,
+            depth: 5,
+            glowColor: item.isSpecialTier ? accent : null,
+          ),
+          padding: const EdgeInsets.all(13),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: PixelTheme.raised25D(
+                        base: const Color(0xFF131D30),
+                        borderColor: accent,
+                        radius: 8,
+                        borderWidth: 1.4,
+                        depth: 2.2,
+                      ),
+                      child: PixelItemIcon(item: item, size: 32),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 3,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 5, vertical: 1),
+                                decoration: BoxDecoration(
+                                  color: accent.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(
+                                      color: accent.withValues(alpha: 0.6)),
+                                ),
+                                child: Text(
+                                  item.category.badge,
+                                  style: TextStyle(
+                                    color: accent,
+                                    fontSize: 8.5,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                              if (liveStackLabel != null)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 5, vertical: 1),
+                                  decoration: BoxDecoration(
+                                    color: PixelTheme.gold
+                                        .withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(color: PixelTheme.gold),
+                                  ),
+                                  child: Text(
+                                    'Stack: $liveStackLabel',
+                                    style: const TextStyle(
+                                      color: PixelTheme.gold,
+                                      fontSize: 8.5,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                              if (emblemTrait != null)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    TraitIcon(trait: emblemTrait, size: 14),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      emblemTrait.name,
+                                      style: TextStyle(
+                                        color: emblemTrait.color,
+                                        fontSize: 9.5,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close,
+                          color: Colors.white70, size: 18),
+                    ),
+                  ],
+                ),
+                if (r.length == 2 &&
+                    ItemsData.byId(r[0]) != null &&
+                    ItemsData.byId(r[1]) != null) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: PixelTheme.recessed25D(radius: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Công thức: ',
+                          style: TextStyle(
+                            color: PixelTheme.textMuted,
+                            fontSize: 9.8,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        PixelItemIcon(item: ItemsData.byId(r[0])!, size: 16),
+                        const SizedBox(width: 3),
+                        Text(
+                          ItemsData.byId(r[0])!.shortName,
+                          style: const TextStyle(
+                              color: PixelTheme.textPrimary, fontSize: 9.8),
+                        ),
+                        const Text(' + ',
+                            style:
+                                TextStyle(color: Colors.white54, fontSize: 10)),
+                        PixelItemIcon(item: ItemsData.byId(r[1])!, size: 16),
+                        const SizedBox(width: 3),
+                        Text(
+                          ItemsData.byId(r[1])!.shortName,
+                          style: const TextStyle(
+                              color: PixelTheme.textPrimary, fontSize: 9.8),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (statPills.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 5,
+                    runSpacing: 4,
+                    children: [
+                      for (final pill in statPills)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF1A2538),
+                            borderRadius: BorderRadius.circular(5),
+                            border: Border.all(
+                              color: accent.withValues(alpha: 0.45),
+                            ),
+                          ),
+                          child: Text(
+                            pill,
+                            style: const TextStyle(
+                              color: PixelTheme.textPrimary,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 9),
+                Container(
+                  padding: const EdgeInsets.all(9),
+                  decoration: PixelTheme.recessed25D(radius: 7),
+                  child: Text(
+                    desc,
+                    softWrap: true,
+                    style: const TextStyle(
+                      color: PixelTheme.textPrimary,
+                      fontSize: 11.2,
+                      height: 1.38,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 /// Interactive 9x9 Item Recipe Reference Modal with exact per-season Spatula emblems.
 void showItemRecipesDialog(
   BuildContext context, {
@@ -440,6 +671,7 @@ void showItemRecipesDialog(
       String selectedId = comps.first.id;
       SetDefinition? activeSet =
           set ?? (sets != null && sets.isNotEmpty ? sets.first : null);
+      final screenH = MediaQuery.sizeOf(ctx).height;
       return StatefulBuilder(
         builder: (ctx, setState) {
           final sel = ItemsData.byId(selectedId)!;
@@ -447,7 +679,10 @@ void showItemRecipesDialog(
             backgroundColor: Colors.transparent,
             elevation: 0,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 700, maxHeight: 400),
+              constraints: BoxConstraints(
+                maxWidth: 740,
+                maxHeight: screenH * 0.88 < 500 ? screenH * 0.88 : 500,
+              ),
               child: Container(
                 decoration: PixelTheme.raised25D(
                   base: PixelTheme.panel,
@@ -576,15 +811,9 @@ void showItemRecipesDialog(
                     ),
                     const SizedBox(height: 8),
                     Expanded(
-                      child: GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisExtent: 50,
-                          crossAxisSpacing: 8,
-                          mainAxisSpacing: 6,
-                        ),
+                      child: ListView.separated(
                         itemCount: comps.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 6),
                         itemBuilder: (_, idx) {
                           final other = comps[idx];
                           final result =
@@ -602,71 +831,89 @@ void showItemRecipesDialog(
                                   result.id, activeSet!)
                               : result.description;
 
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 2.5),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 4),
-                            decoration: PixelTheme.raised25D(
-                              base: PixelTheme.panelLight,
-                              borderColor: emblemTrait != null
-                                  ? emblemTrait.color.withValues(alpha: 0.78)
-                                  : PixelTheme.border,
-                              radius: 6,
-                              borderWidth: 1.1,
-                              depth: 2.2,
+                          return InkWell(
+                            onTap: () => showItemDetailDialog(
+                              ctx,
+                              result,
+                              set: activeSet,
                             ),
-                            child: Row(
-                              children: [
-                                PixelItemIcon(item: sel, size: 18),
-                                const Text('+',
-                                    style: TextStyle(
-                                        color: Colors.white54, fontSize: 11)),
-                                PixelItemIcon(item: other, size: 18),
-                                const Text(' → ',
-                                    style: TextStyle(
-                                        color: PixelTheme.gold, fontSize: 11)),
-                                PixelItemIcon(item: result, size: 22),
-                                if (emblemTrait != null) ...[
-                                  const SizedBox(width: 3),
-                                  TraitIcon(
-                                    trait: emblemTrait,
-                                    size: 16,
-                                    showHexFrame: true,
-                                    frameFill: const Color(0xCC0A0E17),
-                                    frameColor: emblemTrait.color,
+                            borderRadius: BorderRadius.circular(7),
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 1.5),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 9, vertical: 7),
+                              decoration: PixelTheme.raised25D(
+                                base: PixelTheme.panelLight,
+                                borderColor: emblemTrait != null
+                                    ? emblemTrait.color.withValues(alpha: 0.78)
+                                    : PixelTheme.border,
+                                radius: 7,
+                                borderWidth: 1.1,
+                                depth: 2.2,
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 2),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        PixelItemIcon(item: sel, size: 18),
+                                        const Text('+',
+                                            style: TextStyle(
+                                                color: Colors.white54,
+                                                fontSize: 11)),
+                                        PixelItemIcon(item: other, size: 18),
+                                        const Text(' → ',
+                                            style: TextStyle(
+                                                color: PixelTheme.gold,
+                                                fontSize: 11)),
+                                        PixelItemIcon(item: result, size: 22),
+                                        if (emblemTrait != null) ...[
+                                          const SizedBox(width: 3),
+                                          TraitIcon(
+                                            trait: emblemTrait,
+                                            size: 16,
+                                            showHexFrame: true,
+                                            frameFill: const Color(0xCC0A0E17),
+                                            frameColor: emblemTrait.color,
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          resultName,
+                                          softWrap: true,
+                                          style: TextStyle(
+                                            color: emblemTrait?.color ??
+                                                PixelTheme.gold,
+                                            fontSize: 11.4,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          resultDesc,
+                                          softWrap: true,
+                                          style: const TextStyle(
+                                            color: PixelTheme.textPrimary,
+                                            fontSize: 10.0,
+                                            height: 1.3,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        resultName,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: emblemTrait?.color ??
-                                              PixelTheme.textPrimary,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Text(
-                                        resultDesc,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: PixelTheme.textMuted,
-                                          fontSize: 9.2,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           );
                         },

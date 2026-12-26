@@ -197,8 +197,8 @@
           "label": "Tinh Linh tràn ngập sức mạnh, +100% SMCK/SMPT",
           "tier": "prismatic",
           "bonus": {
-            "hp": 1100,
-            "ad": 100,
+            "hp": 1092.5,
+            "ad": 97.75,
             "ap": 100
           }
         }
@@ -587,7 +587,6 @@
           "label": "45% SMCK",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.6,
             "ad": 24
           }
         },
@@ -596,7 +595,6 @@
           "label": "60% SMCK",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.8,
             "ad": 32
           }
         }
@@ -832,7 +830,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "",
+          "label": "+85 Máu, +6% Khuếch đại ST",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -841,7 +839,7 @@
         },
         {
           "count": 4,
-          "label": "",
+          "label": "+170 Máu, +12% Khuếch đại ST",
           "tier": "gold",
           "bonus": {
             "hp": 170,
@@ -853,46 +851,34 @@
     {
       "id": "rapidfire",
       "name": "Liên Kích",
-      "description": "Đội của bạn nhận thêm 1.1 Tốc Độ Đánh. Tướng Liên Kích nhận thêm trên mỗi đòn đánh, tối đa 10 cộng dồn.",
+      "description": "Liên Xạ cộng dồn Tốc đánh theo mỗi đòn đánh (tối đa 8 tầng).",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+1 Tốc đánh mỗi Đòn Đánh",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.2,
-            "ad": 8
-          }
+          "bonus": {},
+          "label": "+12% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 3,
-          "label": "+1.1 Tốc đánh mỗi Đòn Đánh",
           "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.4,
-            "ad": 16
-          }
+          "bonus": {},
+          "label": "+20% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 4,
-          "label": "+1.1 Tốc đánh mỗi Đòn Đánh",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.6,
-            "ad": 24
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "+35% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 5,
-          "label": "+1.1 Tốc đánh mỗi Đòn Đánh",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.8,
-            "ad": 32
-          }
+          "tier": "prismatic",
+          "bonus": {},
+          "label": "+60% Tốc đánh/đòn (tối đa 8 tầng)"
         }
       ],
       "mechanicKey": "duelist",
@@ -929,7 +915,7 @@
           "label": "40% Sát Thương Cộng Thêm",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.36,
+            "lifesteal": 0.28,
             "damageAmp": 0.24
           }
         }
@@ -1565,7 +1551,7 @@
       "armor": 30,
       "mr": 30,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "archer",
       "primaryColor": "#22C55E",
       "secondaryColor": "#1E293B",
@@ -1872,7 +1858,7 @@
         "vanguard"
       ],
       "hp": 900,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.65,
       "range": 1,
       "armor": 45,
@@ -2049,7 +2035,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "chill",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2166,7 +2152,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "chill",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2186,7 +2172,7 @@
         "rapidfire"
       ],
       "hp": 550,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.75,
       "range": 4,
       "armor": 30,
@@ -2661,7 +2647,7 @@
       "armor": 55,
       "mr": 55,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "knight",
       "primaryColor": "#22C55E",
       "secondaryColor": "#1E293B",

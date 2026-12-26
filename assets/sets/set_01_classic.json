@@ -15,26 +15,22 @@
     {
       "id": "noble",
       "name": "Quý Tộc",
-      "description": "Mốc 3: buff 1 đồng minh ngẫu nhiên. Mốc 6: buff cả đội (+50/+60 Giáp/KP & hồi 30/35 Máu mỗi đòn đánh).",
+      "description": "Buff ngẫu nhiên 1 đồng minh (3) hoặc cả đội (6): cộng Giáp, Kháng phép và hồi Máu mỗi đòn đánh.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "1 đồng minh +50 Giáp/KP, hồi 30 HP/đòn",
-          "tier": "bronze",
-          "bonus": {
-            "mr": 50
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "1 đồng minh ngẫu nhiên: +50 Giáp/KP & hồi 30 Máu/đòn"
         },
         {
           "count": 6,
-          "label": "Cả đội +60 Giáp/KP, hồi 35 HP/đòn",
           "tier": "gold",
-          "bonus": {
-            "mr": 50
-          }
+          "bonus": {},
+          "label": "Toàn đội: +60 Giáp/KP & hồi 35 Máu/đòn"
         }
       ],
       "mechanicKey": "s1_noble"
@@ -42,26 +38,22 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Hư Không gây 25%/45% sát thương chuẩn xuyên mọi Giáp và Kháng phép.",
+      "description": "Tướng Hư Không gây một phần sát thương chuẩn xuyên Giáp/Kháng phép.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25% ST chuẩn +18% ST (Hư Không)",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.18
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "25% sát thương Hư Không thành sát thương chuẩn"
         },
         {
           "count": 4,
-          "label": "45% ST chuẩn +35% ST (Hư Không)",
           "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.35
-          }
+          "bonus": {},
+          "label": "45% sát thương Hư Không thành sát thương chuẩn"
         }
       ],
       "mechanicKey": "void_truedmg"
@@ -172,26 +164,22 @@
     {
       "id": "wild",
       "name": "Hoang Dã",
-      "description": "Mỗi đòn đánh cộng dồn +10% Tốc đánh (tối đa 5 tầng). Mốc 4: cả đội hưởng + đòn đánh không thể bị né.",
+      "description": "Đòn đánh tăng cộng dồn Tốc đánh (+10%/tầng, tối đa 5 tầng). Ở mốc 4, toàn đội được cộng dồn và không thể bị né.",
       "color": "#84CC16",
       "isOrigin": true,
-      "teamWide": true,
+      "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Hoang Dã +10% TĐ mỗi đòn (tối đa 5)",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.6
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "Hoang Dã cộng dồn +10% Tốc đánh/đòn (tối đa 5)"
         },
         {
           "count": 4,
-          "label": "Cả đội +12% TĐ/đòn, không thể bị né",
           "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.3
-          }
+          "bonus": {},
+          "label": "Toàn đội cộng dồn +10% Tốc đánh & không thể bị né"
         }
       ],
       "mechanicKey": "wild_fury"
@@ -267,26 +255,22 @@
     {
       "id": "hextech",
       "name": "Công Nghệ",
-      "description": "Đầu trận tạo khiên toàn đội và phóng xung EMP làm giảm TĐ kẻ địch gần nhất.",
+      "description": "Đầu giao tranh phóng sóng EMP làm chậm Tốc đánh kẻ địch.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "+150 Khiên toàn đội",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.35
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "EMP làm chậm Tốc đánh 1 kẻ địch trong 3s"
         },
         {
           "count": 4,
-          "label": "+340 Khiên toàn đội",
           "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.35
-          }
+          "bonus": {},
+          "label": "EMP làm chậm Tốc đánh diện rộng trong 3s"
         }
       ],
       "mechanicKey": "s1_hextech"
@@ -294,18 +278,16 @@
     {
       "id": "dragon",
       "name": "Rồng",
-      "description": "Rồng miễn nhiễm phần lớn phép thuật: giảm 75% sát thương phép nhận vào.",
+      "description": "Tướng Rồng giảm 75% sát thương phép nhận vào.",
       "color": "#FB923C",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Giảm 75% sát thương phép nhận vào",
           "tier": "gold",
-          "bonus": {
-            "mr": 80
-          }
+          "bonus": {},
+          "label": "Giảm 75% sát thương phép nhận vào"
         }
       ],
       "mechanicKey": "s1_dragon"
@@ -313,28 +295,28 @@
     {
       "id": "ninja",
       "name": "Nhẫn Giả",
-      "description": "Chỉ kích hoạt khi có ĐÚNG 1 hoặc 4 Nhẫn Giả trên bàn: tăng mạnh SMCK & SMPT.",
+      "description": "Chỉ kích hoạt khi có ĐÚNG 1 hoặc 4 Nhẫn Giả trên sân. Cộng SMCK & SMPT.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+50 SMCK & SMPT (đúng 1 Nhẫn Giả)",
           "tier": "silver",
           "bonus": {
-            "ad": 50,
-            "ap": 50
-          }
+            "ad": 45,
+            "ap": 45
+          },
+          "label": "+45 SMCK & +45 SMPT (duy nhất 1 Nhẫn Giả)"
         },
         {
           "count": 4,
-          "label": "+120 SMCK & SMPT (đủ 4 Nhẫn Giả)",
           "tier": "gold",
           "bonus": {
-            "ad": 120,
-            "ap": 120
-          }
+            "ad": 100,
+            "ap": 100
+          },
+          "label": "+100 SMCK & +100 SMPT (đủ 4 Nhẫn Giả)"
         }
       ],
       "mechanicKey": "ninja"
@@ -342,18 +324,16 @@
     {
       "id": "robot",
       "name": "Người Máy",
-      "description": "Bắt đầu trận đấu với 100% Mana (tung chiêu ngay lập tức!).",
+      "description": "Người Máy bắt đầu giao tranh với đầy thanh Mana.",
       "color": "#0EA5E9",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Đầy Mana mở màn",
-          "tier": "bronze",
-          "bonus": {
-            "manaPerSec": 5
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "Khởi đầu giao tranh đầy 100% Mana"
         }
       ],
       "mechanicKey": "robot_fullmana"
@@ -361,16 +341,16 @@
     {
       "id": "exile",
       "name": "Lưu Đày",
-      "description": "Nếu đầu trận đứng một mình (không cạnh đồng minh), nhận lá chắn 450 HP.",
+      "description": "Nếu đầu trận không đứng cạnh đồng minh nào, nhận Khiên bằng 100% Máu tối đa.",
       "color": "#E2E8F0",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+450 Khiên khi đứng một mình",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {},
+          "label": "Đứng tách biệt: Khiên bằng 100% Máu tối đa"
         }
       ],
       "mechanicKey": "exile_lone"
@@ -378,34 +358,28 @@
     {
       "id": "knight",
       "name": "Hiệp Sĩ",
-      "description": "Cả đội chặn trực tiếp 15/35/60 sát thương nhận vào từ mọi đòn đánh và kỹ năng.",
+      "description": "Toàn đội chặn sát thương phẳng từ mọi đòn đánh và kỹ năng.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "Chặn 15 ST mỗi đòn (toàn đội)",
           "tier": "bronze",
-          "bonus": {
-            "armor": 15
-          }
+          "bonus": {},
+          "label": "Toàn đội chặn 15 sát thương mỗi đòn"
         },
         {
           "count": 4,
-          "label": "Chặn 35 ST mỗi đòn (toàn đội)",
-          "tier": "gold",
-          "bonus": {
-            "armor": 25
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "Toàn đội chặn 35 sát thương mỗi đòn"
         },
         {
           "count": 6,
-          "label": "Chặn 60 ST mỗi đòn (toàn đội)",
-          "tier": "prismatic",
-          "bonus": {
-            "armor": 40
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "Toàn đội chặn 60 sát thương mỗi đòn"
         }
       ],
       "mechanicKey": "knight",
@@ -414,37 +388,37 @@
     {
       "id": "sorcerer",
       "name": "Phù Thủy",
-      "description": "Tăng mạnh SMPT cho cả đội và hồi Mana nhanh hơn.",
+      "description": "Toàn đội tăng SMPT và hồi thêm Mana mỗi giây.",
       "color": "#818CF8",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 3,
-          "label": "+35 SMPT toàn đội",
           "tier": "bronze",
           "bonus": {
             "ap": 35,
-            "manaPerSec": 2
-          }
+            "manaPerSec": 1
+          },
+          "label": "+35 SMPT, +1 Mana/s toàn đội"
         },
         {
           "count": 6,
-          "label": "+90 SMPT toàn đội",
           "tier": "gold",
           "bonus": {
-            "ap": 90,
-            "manaPerSec": 4
-          }
+            "ap": 85,
+            "manaPerSec": 2
+          },
+          "label": "+85 SMPT, +2 Mana/s toàn đội"
         },
         {
           "count": 9,
-          "label": "+160 SMPT toàn đội",
           "tier": "prismatic",
           "bonus": {
-            "ap": 160,
-            "manaPerSec": 7
-          }
+            "ap": 150,
+            "manaPerSec": 4
+          },
+          "label": "+150 SMPT, +4 Mana/s toàn đội"
         }
       ],
       "mechanicKey": "arcanist",
@@ -490,34 +464,28 @@
     {
       "id": "ranger",
       "name": "Cung Thủ",
-      "description": "Mỗi 3 giây bùng nổ +65% Tốc đánh trong 2 giây.",
+      "description": "Mỗi 4s, Cung Thủ có cơ hội tăng vọt Tốc đánh trong 3s.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25% tăng gấp đôi TĐ",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 1.0
-          }
+          "bonus": {},
+          "label": "Mỗi 4s: +65% Tốc đánh trong 3s"
         },
         {
           "count": 4,
-          "label": "65% tăng gấp đôi TĐ",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.45
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "Mỗi 4s: +120% Tốc đánh trong 3s"
         },
         {
           "count": 6,
-          "label": "100% tăng gấp đôi TĐ",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.75
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "Mỗi 4s: +180% Tốc đánh trong 3s"
         }
       ],
       "mechanicKey": "ranger"
@@ -560,37 +528,34 @@
     {
       "id": "blademaster",
       "name": "Kiếm Khách",
-      "description": "Đòn đánh có tỷ lệ chém bồi thêm 1–2 nhát liên tiếp.",
+      "description": "Đòn đánh của Kiếm Khách có tỉ lệ tung thêm đòn đánh phụ.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "+35% TĐ, +15 SMCK",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.35,
-            "ad": 15
-          }
+            "ad": 10
+          },
+          "label": "+10 SMCK, 30% đánh thêm đòn phụ"
         },
         {
           "count": 6,
-          "label": "+75% TĐ, +35 SMCK",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.75,
-            "ad": 35
-          }
+            "ad": 25
+          },
+          "label": "+25 SMCK, 45% đánh thêm đòn phụ"
         },
         {
           "count": 9,
-          "label": "+120% TĐ, +60 SMCK",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 1.2,
-            "ad": 60
-          }
+            "ad": 45
+          },
+          "label": "+45 SMCK, 65% đánh thêm đòn phụ"
         }
       ],
       "mechanicKey": "blademaster_extra",
@@ -639,37 +604,37 @@
     {
       "id": "gunslinger",
       "name": "Xạ Thủ",
-      "description": "Đòn đánh bắn thêm tia đạn vào nhiều kẻ địch xung quanh.",
+      "description": "Xạ Thủ nhận thêm SMCK và Tốc đánh.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+25% TĐ, +12 SMCK",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.25,
-            "ad": 12
-          }
+            "ad": 12,
+            "attackSpeed": 0.15
+          },
+          "label": "+12 SMCK, +15% Tốc đánh"
         },
         {
           "count": 4,
-          "label": "+55% TĐ, +28 SMCK",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.55,
-            "ad": 28
-          }
+            "ad": 26,
+            "attackSpeed": 0.3
+          },
+          "label": "+26 SMCK, +30% Tốc đánh"
         },
         {
           "count": 6,
-          "label": "+90% TĐ, +50 SMCK",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.9,
-            "ad": 50
-          }
+            "ad": 45,
+            "attackSpeed": 0.5
+          },
+          "label": "+45 SMCK, +50% Tốc đánh"
         }
       ],
       "mechanicKey": "gunslinger"
@@ -1237,7 +1202,7 @@
         "type": "lineShot",
         "description": "Ahri ném ra một quả cầu, gây sát thương phép lên tất cả kẻ địch nó đi qua. Sau đó nó quay lại chỗ cô ta, gây sát thương chuẩn lên tất cả kẻ địch nó đi qua.",
         "power": 172,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1279,7 +1244,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1352,12 +1317,12 @@
       "ability": {
         "name": "Pháo Thủy Ngân",
         "type": "knockupSlam",
-        "description": "Jayce hất văng một kẻ địch xung quanh, gây sát thương phép và làm choáng chúng trong 2.5/4.2/6 giây. Sau đó anh chuyển thành dạng pháo và tăng tối đa tốc độ đánh trong 3/5/7 đòn đánh tiếp theo. Khi ở dạng pháo, Jayce...",
+        "description": "Jayce hất văng một kẻ địch xung quanh, gây sát thương phép và làm choáng chúng trong 2 / 4 / 6 giây. Sau đó anh chuyển thành dạng pháo và tăng tối đa tốc độ đánh trong 3/5/7 đòn đánh tiếp theo. Khi ở dạng pháo, Jayce...",
         "power": 200,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2368,7 +2333,7 @@
       "ability": {
         "name": "Rạn Nứt",
         "type": "aoeBlast",
-        "description": "Cho'Gath ruptures a large area, dealing ST phép và knocking up all kẻ địch within trong 1.5/1.8/2 giây.",
+        "description": "Cho'Gath ruptures a large area, dealing ST phép và knocking up all kẻ địch within trong 2 / 2 / 2 giây.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2669,7 +2634,7 @@
       ],
       "hp": 700,
       "ad": 55,
-      "attackSpeed": 1.25,
+      "attackSpeed": 1.05,
       "range": 2,
       "armor": 20,
       "mr": 20,
@@ -2909,7 +2874,7 @@
       "armor": 35,
       "mr": 20,
       "startMana": 0,
-      "maxMana": 25,
+      "maxMana": 35,
       "spriteArchetype": "warrior",
       "primaryColor": "#38BDF8",
       "secondaryColor": "#1E293B",
@@ -2917,12 +2882,12 @@
       "ability": {
         "name": "Bão Kiếm",
         "type": "lineShot",
-        "description": "Yasuo stabs his sword into the two spaces in front him, dealing ST phép và applying on-hit effects lên kẻ địch within. Every third cast, Yasuo instead throws a tornado in a line that travels 6/6 hexes và...",
-        "power": 390,
+        "description": "Đâm kiếm 2 ô phía trước gây 350 / 543 / 840 sát thương phép; mỗi lần tung chiêu thứ 3 phóng lốc xoáy hất tung 1.25s theo đường thẳng.",
+        "power": 350,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "knockup",
+        "ccDuration": 1.25,
         "sunder": false,
         "shred": false,
         "wound": false,

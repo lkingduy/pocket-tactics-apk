@@ -128,18 +128,16 @@
     {
       "id": "mountain",
       "name": "Đất",
-      "description": "Bắt đầu giao tranh, 1 đồng minh ngẫu nhiên nhận lá chắn đá 1500 Máu.",
+      "description": "Đầu giao tranh, ban Khiên Đá 1500 Máu cho 1 đồng minh ngẫu nhiên.",
       "color": "#D97706",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "1 đồng minh +1500 Khiên đá",
           "tier": "gold",
-          "bonus": {
-            "shield": 1500
-          }
+          "bonus": {},
+          "label": "1 đồng minh ngẫu nhiên nhận Khiên Đá +1500"
         }
       ],
       "mechanicKey": "mountain"
@@ -147,34 +145,34 @@
     {
       "id": "glacial",
       "name": "Băng Quốc",
-      "description": "Đòn đánh của Băng Quốc có tỷ lệ làm Choáng 1.5s và gây thêm ST phép.",
+      "description": "Đòn đánh của Băng Quốc có tỉ lệ làm choáng đóng băng mục tiêu trong 1.4s.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25% đóng băng, +75 ST phép",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 0.75
-          }
+            "hp": 100
+          },
+          "label": "+100 Máu, 27% đóng băng"
         },
         {
           "count": 4,
-          "label": "35% đóng băng, +175 ST phép",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
-            "hp": 180
-          }
+            "hp": 220
+          },
+          "label": "+220 Máu, 39% đóng băng"
         },
         {
           "count": 6,
-          "label": "50% đóng băng, +350 ST phép",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "hp": 320
-          }
+            "hp": 380
+          },
+          "label": "+380 Máu, 51% đóng băng"
         }
       ],
       "mechanicKey": "glacial",
@@ -486,34 +484,28 @@
     {
       "id": "ranger",
       "name": "Cung Thủ",
-      "description": "Mỗi 3 giây có tỷ lệ tăng vọt Tốc đánh trong 3 giây.",
+      "description": "Mỗi 4s, Cung Thủ tăng mạnh Tốc đánh trong 3s.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "35% tăng gấp đôi TĐ",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.2
-          }
+          "bonus": {},
+          "label": "Mỗi 4s: +65% Tốc đánh trong 3s"
         },
         {
           "count": 4,
-          "label": "80% tăng gấp đôi TĐ",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.4
-          }
+          "tier": "silver",
+          "bonus": {},
+          "label": "Mỗi 4s: +120% Tốc đánh trong 3s"
         },
         {
           "count": 6,
-          "label": "100% tăng ×2.5 TĐ",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.65
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "Mỗi 4s: +180% Tốc đánh trong 3s"
         }
       ],
       "mechanicKey": "ranger",
@@ -672,34 +664,34 @@
     {
       "id": "blademaster",
       "name": "Kiếm Khách",
-      "description": "Đòn đánh có tỷ lệ kích hoạt thêm 1–3 đòn chém liên tiếp.",
+      "description": "Đòn đánh của Kiếm Khách có tỉ lệ tung thêm đòn đánh phụ.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "40% chém bồi 1 đòn",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.25
-          }
+            "attackSpeed": 0.12
+          },
+          "label": "+12% Tốc đánh, 30% đánh thêm"
         },
         {
           "count": 4,
-          "label": "40% chém bồi 2 đòn",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.5
-          }
+            "attackSpeed": 0.25
+          },
+          "label": "+25% Tốc đánh, 45% đánh thêm"
         },
         {
           "count": 6,
-          "label": "40% chém bồi 3 đòn",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.85
-          }
+            "attackSpeed": 0.4
+          },
+          "label": "+40% Tốc đánh, 65% đánh thêm"
         }
       ],
       "mechanicKey": "blademaster_extra",
@@ -1944,7 +1936,7 @@
       "ability": {
         "name": "Phát Bắn Thần Bí",
         "type": "multiShot",
-        "description": "Ezreal fires a shard ice at the lowest-Máu kẻ địch, dealing ST phép và applying on-hit effects.",
+        "description": "Ezreal fires a shard ice at the lowest-Máu kẻ địch, gây 225 / 348.8 / 540 ST phép và kích hoạt hiệu ứng đòn đánh.",
         "power": 225,
         "isMagic": true,
         "radius": 2,
@@ -2140,7 +2132,7 @@
       "ability": {
         "name": "Lưỡi Kiếm Nguyên Tố",
         "type": "assassinStrike",
-        "description": "Qiyana blasts a short line in front her, stunning kẻ địch trong 2.5/3.5/4.5 giây và dealing ST phép.",
+        "description": "Qiyana blasts a short line in front her, stunning kẻ địch trong 2 / 4 / 4 giây và dealing ST phép.",
         "power": 300,
         "isMagic": true,
         "radius": 1,
@@ -2530,7 +2522,7 @@
       "ability": {
         "name": "Thanh Trừng",
         "type": "dashStrike",
-        "description": "Lucian fires 12/12 shots in a direction over 4/4 giây, each hitting trong 50/50% his AD, applying on-hits, và dealing ST phép. Lucian fires extra shots based on his Tốc đánh. (Bonus Shots: ) Lucian will dash...",
+        "description": "Lucian fires 12/12 shots in a direction over 4/4 giây, each hitting trong 50/50% his AD, applying on-hits, và dealing ST phép. Lucian fires extra shots based on his Tốc đánh. (Bonus Shots: 455 / 705.2 / 1092) Lucian will dash...",
         "power": 455,
         "isMagic": true,
         "radius": 1,
@@ -2725,7 +2717,7 @@
       "ability": {
         "name": "Nước Mắt Thảo Mộc",
         "type": "shieldBuff",
-        "description": "Amumu explodes in an infernal tantrum, dealing ST phép lên all kẻ địch within 3/3 Hexes và stunning them trong 1.5/2/5 giây.",
+        "description": "Amumu explodes in an infernal tantrum, dealing ST phép lên all kẻ địch within 3/3 Hexes và stunning them trong 2 / 2 / 5 giây.",
         "power": 390,
         "isMagic": true,
         "radius": 1,

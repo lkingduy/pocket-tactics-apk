@@ -159,7 +159,8 @@ class CombatEngine {
     );
   }
 
-  /// Exact authentic TFT / TFT Mobile Tactician damage formula.
+  /// Exact authentic TFT / TFT Mobile Tactician damage formula (Patch 16.1–19.2b):
+  /// Total = Stage Base Damage + 1 per surviving enemy champion.
   static int calculateTacticianDamage(
     int stage,
     int survivors, {
@@ -170,23 +171,14 @@ class CombatEngine {
     final stageDmg = switch (stage) {
       <= 1 => 0,
       2 => 2,
-      3 => 5,
-      4 => 7,
-      5 => 9,
-      6 => 11,
-      _ => 13,
-    };
-    final unitDmg = switch (survivors) {
-      1 => 2,
-      2 => 4,
       3 => 6,
-      4 => 8,
+      4 => 7,
       5 => 10,
-      6 => 11,
-      7 => 12,
-      _ => 13,
+      6 => 12,
+      7 => 17,
+      _ => 22,
     };
-    return stageDmg + unitDmg;
+    return stageDmg + survivors;
   }
 
   CombatEngine({
@@ -535,9 +527,15 @@ class CombatEngine {
       }
 
       final starMult = switch (u.starLevel) {
-        2 => 1.75,
-        3 => 3.00,
-        4 => 5.20,
+        2 => 1.80,
+        3 => 3.24,
+        4 => 5.40,
+        _ => 1.0,
+      };
+      final starAdMult = switch (u.starLevel) {
+        2 => 1.50,
+        3 => 2.25,
+        4 => 3.40,
         _ => 1.0,
       };
 
@@ -621,31 +619,32 @@ class CombatEngine {
       // Apply ONLY team-wide + this unit's own trait bonuses + unit enhancements!
       final synBonus = syn.bonusForUnit(effectiveTraits);
       final totalBonus = synBonus + augBonus + itemBonus + hexBonus;
+      // -10% reduction on Nightmare/Legendary bot combat buffs (v5.5.0)
       final bool applyDiffBoost = team == 1 && _boostEnemyBot;
       final double diffHpMult = applyDiffBoost
           ? (difficulty == BotDifficulty.legendary
-              ? 1.14
-              : (difficulty == BotDifficulty.nightmare ? 1.07 : 1.0))
+              ? 1.126
+              : (difficulty == BotDifficulty.nightmare ? 1.063 : 1.0))
           : 1.0;
       final double diffAdMult = applyDiffBoost
           ? (difficulty == BotDifficulty.legendary
-              ? 1.126
-              : (difficulty == BotDifficulty.nightmare ? 1.07 : 1.0))
+              ? 1.1134
+              : (difficulty == BotDifficulty.nightmare ? 1.063 : 1.0))
           : 1.0;
       final double diffApFlat = applyDiffBoost
           ? (difficulty == BotDifficulty.legendary
-              ? 12.6
-              : (difficulty == BotDifficulty.nightmare ? 7.0 : 0.0))
+              ? 11.34
+              : (difficulty == BotDifficulty.nightmare ? 6.3 : 0.0))
           : 0.0;
       final double diffAsFlat = applyDiffBoost
           ? (difficulty == BotDifficulty.legendary
-              ? 0.084
-              : (difficulty == BotDifficulty.nightmare ? 0.056 : 0.0))
+              ? 0.0756
+              : (difficulty == BotDifficulty.nightmare ? 0.0504 : 0.0))
           : 0.0;
       final double diffResFlat = applyDiffBoost
           ? (difficulty == BotDifficulty.legendary
-              ? 8.4
-              : (difficulty == BotDifficulty.nightmare ? 4.2 : 0.0))
+              ? 7.56
+              : (difficulty == BotDifficulty.nightmare ? 3.78 : 0.0))
           : 0.0;
 
       var maxHp = max(
@@ -656,7 +655,8 @@ class CombatEngine {
       if (hasRadiantWarmogs) maxHp *= 1.18;
       if (hasBramble) maxHp *= 1.07;
       if (hasDragonsClaw) maxHp *= 1.09;
-      final ad = ((champ.ad * starMult) + totalBonus.ad + bonusAd) * diffAdMult;
+      final baseUnitAd = champ.ad * starAdMult;
+      final ad = (baseUnitAd + totalBonus.ad + bonusAd) * diffAdMult;
       final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp + diffApFlat;
       final aspd = (champ.attackSpeed * (1.0 + totalBonus.attackSpeed + bonusAspd + diffAsFlat))
           .clamp(0.4, 3.8);
@@ -713,6 +713,7 @@ class CombatEngine {
         col: coord.col,
         maxHp: maxHp,
         ad: ad,
+        baseAd: baseUnitAd,
         ap: ap,
         attackSpeed: aspd,
         range: champ.range + (hasSnipersFocus ? 1 : 0),
@@ -721,7 +722,7 @@ class CombatEngine {
         mana: (champ.startMana + totalBonus.startMana).clamp(0.0, maxMana),
         maxMana: maxMana,
         shield: startShield,
-        lifesteal: (totalBonus.lifesteal + hojBonusLs).clamp(0.0, 0.80),
+        lifesteal: (totalBonus.lifesteal + hojBonusLs).clamp(0.0, 0.65),
         critChance: rawCrit.clamp(0.0, 1.0),
         critDamage: critDmg,
         manaPerSec: totalBonus.manaPerSec + bonusManaPerSec + adaptiveMps,
@@ -953,13 +954,14 @@ class CombatEngine {
       ]);
     }
 
+    // -10% reduction on Nightmare/Legendary PvE wave buffs (v5.5.0)
     final pveHpMult = difficulty == BotDifficulty.legendary
-        ? 1.21
-        : (difficulty == BotDifficulty.nightmare ? 1.105 : 1.0);
+        ? 1.189
+        : (difficulty == BotDifficulty.nightmare ? 1.0945 : 1.0);
     final pveAdMult = difficulty == BotDifficulty.legendary
-        ? 1.196
-        : (difficulty == BotDifficulty.nightmare ? 1.105 : 1.0);
-    final pveResFlat = difficulty == BotDifficulty.legendary ? 5.6 : 0.0;
+        ? 1.1764
+        : (difficulty == BotDifficulty.nightmare ? 1.0945 : 1.0);
+    final pveResFlat = difficulty == BotDifficulty.legendary ? 5.04 : 0.0;
 
     int idx = 0;
     for (final (name, key, r, c, hp, ad, aspd, rng, isWolfJump) in configs) {
@@ -1043,6 +1045,7 @@ class CombatEngine {
       units: units,
       teamMechanics: _teamMechanics,
       stage: stage,
+      seasonNumber: set.seasonNumber,
       rng: _rng,
       spawnSummon: _spawnSummonNear,
       applyCc: _applyCc,
@@ -1445,6 +1448,14 @@ class CombatEngine {
       if (u.kdaDecayAsTimer > 0) u.kdaDecayAsTimer = max(0.0, u.kdaDecayAsTimer - dt);
       if (u.dazzledTimer > 0) u.dazzledTimer = max(0.0, u.dazzledTimer - dt);
       if (u.poisonTimer > 0) u.poisonTimer = max(0.0, u.poisonTimer - dt);
+      if (u.manaLockTimer > 0) u.manaLockTimer = max(0.0, u.manaLockTimer - dt);
+      if (u.divineTimer > 0) {
+        u.divineTimer = max(0.0, u.divineTimer - dt);
+        if (u.divineTimer == 0) {
+          u.damageReduction = max(0.0, u.damageReduction - 0.25);
+          u.trueDamageRatio = max(0.0, u.trueDamageRatio - 0.25);
+        }
+      }
       if (!u.alive) {
         u.animState = UnitAnimState.death;
         u.deathProgress = min(1.0, u.deathProgress + dt * 1.65);
@@ -1897,16 +1908,16 @@ class CombatEngine {
         }
       }
 
-      // Ranger surge timer
+      // Ranger surge timer (every 4s, gain AS bonus for 3s)
       if (u.rangerSurgeActive) {
         u.rangerSurgeTimer -= dt;
         if (u.rangerSurgeTimer <= 0) u.rangerSurgeActive = false;
       } else if (u.rangerTimer < 500) {
         u.rangerTimer -= dt;
         if (u.rangerTimer <= 0) {
-          u.rangerTimer = 3.0;
+          u.rangerTimer = 4.0;
           u.rangerSurgeActive = true;
-          u.rangerSurgeTimer = 2.0;
+          u.rangerSurgeTimer = 3.0;
         }
       }
 
@@ -1934,7 +1945,7 @@ class CombatEngine {
         }
       }
 
-      if (u.manaPerSec > 0 && !u.isStunned) {
+      if (u.manaPerSec > 0 && !u.isStunned && u.manaLockTimer <= 0) {
         u.mana = min(u.maxMana, u.mana + u.manaPerSec * dt * speedMult);
       }
 
@@ -1950,6 +1961,7 @@ class CombatEngine {
 
       if (u.mana >= u.maxMana && dist <= max(u.range + 1, 2)) {
         u.mana = 0;
+        u.manaLockTimer = 0.85;
         _castAbility(u, target);
         if (u.hasBlueBuff) u.mana = min(u.maxMana, u.mana + 10);
         if (u.hasNashors) u.nashorTimer = 5.0;
@@ -2013,14 +2025,20 @@ class CombatEngine {
         final hp1 = units.where((u) => u.alive && u.team == 1).fold(0.0, (s, u) => s + u.hp);
         winner = hp0 >= hp1 ? 0 : 1;
       }
-      final survivors = winner == 0 ? t0Alive : t1Alive;
+      // Authentic TFT: only non-summon champions add to player damage (min 1 if only summons remain).
+      final champSurvivors = units
+          .where((u) => u.alive && u.team == winner && !u.isSummon && u.pveSpriteKey != 'jade_statue')
+          .length;
+      final damageSurvivors = champSurvivors > 0
+          ? champSurvivors
+          : (winner == 0 ? (t0Alive > 0 ? 1 : 0) : (t1Alive > 0 ? 1 : 0));
       result = CombatResult(
         winnerTeam: winner,
         team0Survivors: t0Alive,
         team1Survivors: t1Alive,
         damageToLoser: winner == -1
             ? 0
-            : calculateTacticianDamage(stage, survivors, isPvE: isPvECombat),
+            : calculateTacticianDamage(stage, damageSurvivors, isPvE: isPvECombat),
         isOvertime: isOvertime,
         duration: elapsed,
         starcallerHealTeam0: starcallerHealTeam0,
@@ -2214,8 +2232,18 @@ class CombatEngine {
     }
     if ((_teamMechanics[attacker.team]?['duelist'] ?? 0) > 0 &&
         TraitMechanics.unitHasMechanic(attacker, 'duelist', _mechTraitIds) &&
-        attacker.duelistStacks < 10) {
+        attacker.duelistStacks < 8) {
       attacker.duelistStacks++;
+    }
+    // Divine (S4): ascend on 6th attack for 3 / 6 / 9 / 15s
+    final divTierAtk = _teamMechanics[attacker.team]?['divine'] ?? 0;
+    if (divTierAtk > 0 &&
+        !attacker.divineAscended &&
+        attacker.traits.contains('divine')) {
+      attacker.divineAttackCount++;
+      if (attacker.divineAttackCount >= 6) {
+        _triggerDivineAscension(attacker, divTierAtk);
+      }
     }
     if (attacker.nobleBuffed && attacker.alive) {
       final nobleTier = _teamMechanics[attacker.team]?['s1_noble'] ?? 1;
@@ -2369,22 +2397,27 @@ class CombatEngine {
       _applyAttackOnHit(attacker, target, spawnImpactVfx: true, isExtraStrike: true);
     }
 
-    // Sharpshooter / Twinshot / Trickshot / Gunslinger / Blaster bonus bounce shot
-    final isSharp = (_teamMechanics[attacker.team]?['sharpshooter'] ?? 0) > 0 &&
+    // Sharpshooter / Twinshot / Trickshot / Gunslinger bonus bounce shot
+    final sharpTier = _teamMechanics[attacker.team]?['sharpshooter'] ?? 0;
+    final isSharp = sharpTier > 0 &&
         TraitMechanics.unitHasMechanic(attacker, 'sharpshooter', _mechTraitIds);
     final isGun = (_teamMechanics[attacker.team]?['gunslinger'] ?? 0) > 0 &&
         TraitMechanics.unitHasMechanic(attacker, 'gunslinger', _mechTraitIds);
     if (!isExtraStrike && (isSharp || isGun)) {
       final alt = units
           .where((e) => e.alive && e.team != attacker.team && e.uid != target.uid)
-          .toList();
-      if (alt.isNotEmpty) {
-        final pick = alt[_rng.nextInt(alt.length)];
+          .toList()
+        ..shuffle(_rng);
+      final bounces = isSharp ? sharpTier.clamp(1, 3) : 1;
+      final bounceMult = isSharp
+          ? (sharpTier >= 3 ? 0.65 : (sharpTier == 2 ? 0.50 : 0.35))
+          : 0.45;
+      for (final pick in alt.take(bounces)) {
         projectiles.add(Projectile(
           id: 'p_${_projSerial++}',
           team: attacker.team,
-          fromRow: attacker.visualRow,
-          fromCol: attacker.visualCol,
+          fromRow: target.visualRow,
+          fromCol: target.visualCol,
           toRow: pick.visualRow,
           toCol: pick.visualCol,
           color: attacker.combatProfile.element.primary,
@@ -2394,7 +2427,7 @@ class CombatEngine {
           speed: 7.8,
           onImpact: () {
             if (pick.alive) {
-              _applyDamage(attacker, pick, attacker.ad * 0.45,
+              _applyDamage(attacker, pick, attacker.ad * bounceMult,
                   isMagic: false, canCrit: false);
             }
           },
@@ -2403,12 +2436,36 @@ class CombatEngine {
     }
   }
 
+  void _triggerDivineAscension(CombatUnit unit, int tier) {
+    unit.divineAscended = true;
+    unit.stunTimer = 0;
+    unit.freezeTimer = 0;
+    unit.knockupTimer = 0;
+    unit.divineTimer = switch (tier) {
+      1 => 3.0,
+      2 => 6.0,
+      3 => 9.0,
+      _ => 15.0,
+    };
+    unit.damageReduction = (unit.damageReduction + 0.25).clamp(0.0, 0.72);
+    unit.trueDamageRatio = (unit.trueDamageRatio + 0.25).clamp(0.0, 0.75);
+    floatingTexts.add(FloatingText(
+      text: 'THĂNG HOA!',
+      row: unit.visualRow - 0.1,
+      col: unit.visualCol,
+      color: const Color(0xFFFDE047),
+      isBig: true,
+    ));
+  }
+
   void _performAttack(CombatUnit attacker, CombatUnit target) {
     attacker.attackCount++;
     attacker.attackSide = -attacker.attackSide;
     attacker.attackTargetRow = target.visualRow;
     attacker.attackTargetCol = target.visualCol;
-    attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
+    if (attacker.manaLockTimer <= 0) {
+      attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
+    }
     attacker.attackAnim = 1.0;
     attacker.animState = UnitAnimState.attack;
 
@@ -2799,15 +2856,22 @@ class CombatEngine {
       ));
     }
 
-    final starScale = switch (caster.starLevel) {
-      2 => 1.55,
-      3 => 2.40,
-      4 => 4.20,
-      _ => 1.0,
-    };
-    final power = caster.ability.power * starScale * (caster.ap / 100.0) * powerScale;
     final isMagic = caster.ability.isMagic;
     final isTrue = caster.ability.isTrueDamage;
+    final starScale = switch (caster.starLevel) {
+      2 => isMagic ? 1.55 : 1.50,
+      3 => isMagic ? 2.40 : 2.25,
+      4 => isMagic ? 4.20 : 3.40,
+      _ => 1.0,
+    };
+    final double power;
+    if (isMagic) {
+      power = caster.ability.power * starScale * (caster.ap / 100.0) * powerScale;
+    } else {
+      final adRatio = (caster.ad / max(30.0, caster.baseAd)).clamp(0.5, 4.0);
+      final apBonus = 1.0 + max(0.0, caster.ap - 100.0) * 0.002;
+      power = caster.ability.power * starScale * adRatio * apBonus * powerScale;
+    }
 
     void applyAbDebuffs(CombatUnit t) {
       if (caster.ability.ccType != CcType.none) {
@@ -3095,7 +3159,10 @@ class CombatEngine {
           if (_distPointToSegment(e.visualRow, e.visualCol, oldR, oldC, endR, endC) <= 1.05) {
             _applyDamage(caster, e, power,
                 isMagic: isMagic, canCrit: true, isTrue: isTrue);
-            _applyCc(e, CcType.knockup, max(1.3, caster.ability.ccDuration));
+            if (caster.ability.ccType != CcType.none &&
+                caster.ability.ccDuration > 0) {
+              _applyCc(e, CcType.knockup, caster.ability.ccDuration);
+            }
             applyAbDebuffs(e);
           }
         }
@@ -4357,6 +4424,7 @@ class CombatEngine {
       }
     }
 
+    final actualHpDamage = min(dmg, max(0.0, target.hp));
     target.hp -= dmg;
     target.hitFlash = isDot ? 0.25 : 1.0;
     target.hitTintColor = isCrit
@@ -4419,7 +4487,9 @@ class CombatEngine {
         }
       }
     }
-    target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
+    if (target.manaLockTimer <= 0) {
+      target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
+    }
 
     // Predator (S2): execute enemies below 20% HP!
     if (!isDot &&
@@ -4492,18 +4562,7 @@ class CombatEngine {
         ));
       } else if ((tMechs['divine'] ?? 0) > 0 && target.traits.contains('divine') && !target.divineAscended) {
         target.thresholdTriggered = true;
-        target.divineAscended = true;
-        target.stunTimer = 0;
-        target.freezeTimer = 0;
-        target.damageReduction = (target.damageReduction + 0.25).clamp(0.0, 0.72);
-        target.trueDamageRatio = max(target.trueDamageRatio, 0.25);
-        floatingTexts.add(FloatingText(
-          text: 'THẦN THÁNH!',
-          row: target.visualRow - 0.1,
-          col: target.visualCol,
-          color: const Color(0xFFFDE047),
-          isBig: true,
-        ));
+        _triggerDivineAscension(target, tMechs['divine'] ?? 1);
       }
     }
     if (target.alive && hpPct <= 0.60 && !target.sterakTriggered && target.hasSteraks) {
@@ -4569,13 +4628,17 @@ class CombatEngine {
       target.hp = 0;
     }
 
-    // Lifesteal & Hextech Gunblade ally heal
-    if (attacker != null && dmg > 0) {
-      if (attacker.lifesteal > 0) _healUnit(attacker, attacker, dmg * attacker.lifesteal);
+    // Lifesteal & Hextech Gunblade ally heal (strictly on actual HP damage dealt, no overkill!)
+    if (attacker != null && actualHpDamage > 0) {
+      if (attacker.lifesteal > 0) {
+        _healUnit(attacker, attacker, actualHpDamage * attacker.lifesteal);
+      }
       if (attacker.hasGunblade) {
         final lowAlly = units.where((a) => a.alive && a.team == attacker.team && a.uid != attacker.uid).toList()
           ..sort((a, b) => (a.hp / a.maxHp).compareTo(b.hp / b.maxHp));
-        if (lowAlly.isNotEmpty) _healUnit(attacker, lowAlly.first, dmg * 0.20);
+        if (lowAlly.isNotEmpty) {
+          _healUnit(attacker, lowAlly.first, actualHpDamage * 0.20);
+        }
       }
     }
 

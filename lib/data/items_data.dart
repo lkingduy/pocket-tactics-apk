@@ -133,7 +133,7 @@ class ItemsData {
       id: 'deathblade',
       name: 'Kiếm Tử Thần',
       shortName: 'KTT',
-      description: '+55 SMCK, +10% Khuếch đại ST',
+      description: '+55 SMCK, +10% Khuếch đại sát thương.',
       isComponent: false,
       colorHex: '#DC2626',
       accentHex: '#FCD34D',
@@ -146,7 +146,8 @@ class ItemsData {
       id: 'giantslayer',
       name: 'Diệt Khổng Lồ',
       shortName: 'DKL',
-      description: '+28 SMCK, +20% TĐ, +25% ST mục tiêu ≥1600 Máu',
+      description:
+          '+28 SMCK, +15 SMPT, +20% Tốc đánh. Nội tại: Gây thêm +25% sát thương lên mục tiêu có ≥1600 Máu tối đa.',
       isComponent: false,
       colorHex: '#F59E0B',
       accentHex: '#FEF08A',
@@ -159,7 +160,8 @@ class ItemsData {
       id: 'hextech_gunblade',
       name: 'Kiếm Súng Hextech',
       shortName: 'KS',
-      description: '+20 SMCK, +30 SMPT, +22% HM & hồi đồng minh thấp máu',
+      description:
+          '+20 SMCK, +30 SMPT, +22% Hút máu toàn phần. Nội tại: Hồi máu cho đồng minh thấp máu nhất bằng 20% sát thương gây ra.',
       isComponent: false,
       colorHex: '#3B82F6',
       accentHex: '#FDE047',
@@ -172,7 +174,8 @@ class ItemsData {
       id: 'spear_shojin',
       name: 'Ngọn Giáo Shojin',
       shortName: 'Shojin',
-      description: '+20 SMCK, +20 SMPT, +15 Mana đầu trận & +5 Mana/đòn đánh',
+      description:
+          '+20 SMCK, +20 SMPT, +15 Mana khởi đầu, +2 Mana/s. Nội tại: Mỗi đòn đánh hồi thêm +5 Mana.',
       isComponent: false,
       colorHex: '#0EA5E9',
       accentHex: '#FDE68A',
@@ -185,7 +188,8 @@ class ItemsData {
       id: 'edge_of_night',
       name: 'Áo Choàng Bóng Tối',
       shortName: 'ACBT',
-      description: '+18 SMCK, +25 Giáp. Dưới 60% HP tàng hình, giải CC & +15% TĐ',
+      description:
+          '+18 SMCK, +25 Giáp. Nội tại (1 lần): Dưới 60% Máu trở nên không thể chọn làm mục tiêu trong 1.5s, giải khống chế/thiêu đốt và nhận +15% Tốc đánh trong 5s.',
       isComponent: false,
       colorHex: '#6366F1',
       accentHex: '#C7D2FE',
@@ -198,7 +202,8 @@ class ItemsData {
       id: 'bloodthirster',
       name: 'Huyết Kiếm',
       shortName: 'HK',
-      description: '+25 SMCK, +25 KP, +25% HM. Dưới 40% HP tạo khiên 25% Máu tối đa',
+      description:
+          '+25 SMCK, +25 Kháng phép, +25% Hút máu toàn phần. Nội tại (1 lần): Dưới 40% Máu nhận Khiên bằng 25% Máu tối đa.',
       isComponent: false,
       colorHex: '#B91C1C',
       accentHex: '#FCA5A5',
@@ -211,7 +216,8 @@ class ItemsData {
       id: 'steraks_gage',
       name: 'Móng Vuốt Sterak',
       shortName: 'Sterak',
-      description: '+25 SMCK, +280 Máu. Dưới 60% HP +25% Máu tối đa & +35% SMCK',
+      description:
+          '+25 SMCK, +280 Máu. Nội tại (1 lần): Dưới 60% Máu tăng +25% Máu tối đa, +35% SMCK và phóng to đến hết giao tranh.',
       isComponent: false,
       colorHex: '#D97706',
       accentHex: '#FCA5A5',
@@ -224,7 +230,8 @@ class ItemsData {
       id: 'infinity_edge',
       name: 'Vô Cực Kiếm',
       shortName: 'VCK',
-      description: '+35 SMCK, +35% CM. Kỹ năng có thể chí mạng (+ST CM dư)',
+      description:
+          '+35 SMCK, +35% Chí mạng. Nội tại: Kỹ năng có thể chí mạng; tỉ lệ chí mạng dư trên 100% chuyển thành sát thương chí mạng.',
       isComponent: false,
       colorHex: '#FBBF24',
       accentHex: '#FEF9C3',
@@ -239,7 +246,8 @@ class ItemsData {
       id: 'red_buff',
       name: 'Bùa Đỏ',
       shortName: 'Bùa Đỏ',
-      description: '+40% TĐ, +8% ST. Đòn đánh Thiêu đốt & Vết thương sâu (4s)',
+      description:
+          '+40% Tốc đánh, +8% Khuếch đại sát thương. Nội tại: Đòn đánh và kỹ năng gây Thiêu đốt và Vết thương sâu (-33% hồi máu) trong 4s.',
       isComponent: false,
       colorHex: '#EF4444',
       accentHex: '#FDE047',
@@ -252,7 +260,8 @@ class ItemsData {
       id: 'guinsoo',
       name: 'Cuồng Đao Guinsoo',
       shortName: 'Guinsoo',
-      description: '+20% TĐ, +15 SMPT. Mỗi đòn đánh cộng dồn +5% TĐ vô hạn!',
+      description:
+          '+20% Tốc đánh, +15 SMPT. Nội tại: Mỗi đòn đánh cộng dồn +5% Tốc đánh vô hạn đến hết giao tranh.',
       isComponent: false,
       colorHex: '#F97316',
       accentHex: '#C4B5FD',
@@ -265,7 +274,8 @@ class ItemsData {
       id: 'statikk_shiv',
       name: 'Dao Điện Statikk',
       shortName: 'Statikk',
-      description: '+22% TĐ, +20 SMPT, +15 Mana đầu trận. Mỗi 3 đòn giật sét 4 mục tiêu & giảm 30% KP',
+      description:
+          '+22% Tốc đánh, +20 SMPT, +15 Mana khởi đầu, +1 Mana/s. Nội tại: Mỗi 3 đòn đánh giật sét tối đa 4 mục tiêu và giảm 30% Kháng phép.',
       isComponent: false,
       colorHex: '#38BDF8',
       accentHex: '#FEF08A',
@@ -278,7 +288,8 @@ class ItemsData {
       id: 'titans_resolve',
       name: 'Quyền Năng Khổng Lồ',
       shortName: 'QNKL',
-      description: '+15% TĐ, +20 Giáp. Đánh/bị đánh cộng dồn 25 lần (+SMCK/SMPT, hóa to)',
+      description:
+          '+15% Tốc đánh, +20 Giáp. Nội tại: Khi đánh hoặc nhận sát thương, cộng dồn +2 SMCK & +2 SMPT (tối đa 25 tầng). Khi đủ 25 tầng nhận thêm +25 Giáp, +25 Kháng phép và phóng to.',
       isComponent: false,
       colorHex: '#D97706',
       accentHex: '#CBD5E1',
@@ -291,7 +302,8 @@ class ItemsData {
       id: 'runaans',
       name: 'Cuồng Cung Runaan',
       shortName: 'Runaan',
-      description: '+22% TĐ, +22 SMCK, +22 KP. Bắn thêm tia 55% SMCK vào địch gần',
+      description:
+          '+22% Tốc đánh, +22 SMCK, +22 Kháng phép. Nội tại: Đòn đánh bắn thêm 1 tia phụ gây 55% SMCK vào kẻ địch lân cận.',
       isComponent: false,
       colorHex: '#14B8A6',
       accentHex: '#FDE68A',
@@ -304,7 +316,8 @@ class ItemsData {
       id: 'nashors',
       name: 'Nanh Nashor',
       shortName: 'Nashor',
-      description: '+20% TĐ, +30 SMPT, +200 Máu. Tung chiêu +40% TĐ trong 5s',
+      description:
+          '+20% Tốc đánh, +30 SMPT, +200 Máu. Nội tại: Sau khi tung chiêu nhận +40% Tốc đánh trong 5s.',
       isComponent: false,
       colorHex: '#A855F7',
       accentHex: '#FDE047',
@@ -317,7 +330,8 @@ class ItemsData {
       id: 'last_whisper',
       name: 'Cung Xanh',
       shortName: 'CX',
-      description: '+25% TĐ, +22% CM, +15 SMCK. ST vật lý giảm 30% Giáp (3s)',
+      description:
+          '+25% Tốc đánh, +22% Chí mạng, +15 SMCK. Nội tại: Đòn đánh gây Phá Giáp (-30% Giáp mục tiêu) trong 3s.',
       isComponent: false,
       colorHex: '#22D3EE',
       accentHex: '#FDE68A',
@@ -332,7 +346,7 @@ class ItemsData {
       id: 'rabadons',
       name: 'Mũ Phù Thủy Rabadon',
       shortName: 'Mũ PT',
-      description: '+65 SMPT, +18% Khuếch đại ST',
+      description: '+65 SMPT, +18% Khuếch đại sát thương.',
       isComponent: false,
       colorHex: '#9333EA',
       accentHex: '#FDE047',
@@ -345,7 +359,8 @@ class ItemsData {
       id: 'archangels',
       name: 'Quyền Trượng Thiên Thần',
       shortName: 'QTTT',
-      description: '+30 SMPT, +15 Mana đầu trận. Mỗi 5s tăng +30 SMPT vô hạn',
+      description:
+          '+30 SMPT, +15 Mana khởi đầu, +1 Mana/s. Nội tại: Mỗi 5s tăng +30 SMPT vô hạn đến hết giao tranh.',
       isComponent: false,
       colorHex: '#38BDF8',
       accentHex: '#FDE047',
@@ -358,7 +373,8 @@ class ItemsData {
       id: 'crownguard',
       name: 'Vương Miện Hoàng Gia',
       shortName: 'VMHG',
-      description: '+25 SMPT, +25 Giáp. Khiên 30% HP đầu trận; sau 8s +35 SMPT',
+      description:
+          '+25 SMPT, +25 Giáp. Nội tại: Đầu giao tranh nhận Khiên bằng 30% Máu tối đa; sau 8 giây nhận thêm +35 SMPT.',
       isComponent: false,
       colorHex: '#F59E0B',
       accentHex: '#C084FC',
@@ -371,7 +387,8 @@ class ItemsData {
       id: 'ionic_spark',
       name: 'Nỏ Sét',
       shortName: 'Nỏ Sét',
-      description: '+20 SMPT, +30 KP, +200 Máu. Giảm 30% KP quanh 2 ô & giật sét khi địch dùng chiêu',
+      description:
+          '+20 SMPT, +30 Kháng phép, +200 Máu. Nội tại: Giảm 30% Kháng phép kẻ địch trong 2 ô và giật sét gây 140% Mana tối đa thành sát thương phép khi chúng tung chiêu.',
       isComponent: false,
       colorHex: '#06B6D4',
       accentHex: '#DDD6FE',
@@ -384,7 +401,8 @@ class ItemsData {
       id: 'morellonomicon',
       name: 'Quỷ Thư Morello',
       shortName: 'Quỷ Thư',
-      description: '+30 SMPT, +200 Máu, +15% TĐ. Kỹ năng Thiêu đốt & Vết thương sâu',
+      description:
+          '+30 SMPT, +200 Máu, +15% Tốc đánh. Nội tại: Đòn đánh và kỹ năng gây Thiêu đốt và Vết thương sâu (-33% hồi máu) trong 4s.',
       isComponent: false,
       colorHex: '#10B981',
       accentHex: '#FCA5A5',
@@ -397,7 +415,8 @@ class ItemsData {
       id: 'jeweled_gauntlet',
       name: 'Găng Bảo Thạch',
       shortName: 'GBT',
-      description: '+40 SMPT, +35% CM. Kỹ năng có thể chí mạng (+ST CM dư)',
+      description:
+          '+40 SMPT, +35% Chí mạng. Nội tại: Kỹ năng có thể chí mạng; tỉ lệ chí mạng dư trên 100% chuyển thành sát thương chí mạng.',
       isComponent: false,
       colorHex: '#C084FC',
       accentHex: '#6EE7B7',
@@ -412,7 +431,8 @@ class ItemsData {
       id: 'blue_buff',
       name: 'Bùa Xanh',
       shortName: 'Bùa Xanh',
-      description: '+20 Mana đầu, -10 Mana tối đa, hồi 10 Mana sau khi tung chiêu, +8% ST khi hạ gục',
+      description:
+          '+18 SMCK, +22 SMPT, +20 Mana khởi đầu. Nội tại: Giảm 10 Mana tối đa, hồi 10 Mana sau khi tung chiêu, và tăng +8% sát thương trong 8s khi tham gia hạ gục.',
       isComponent: false,
       colorHex: '#2563EB',
       accentHex: '#93C5FD',
@@ -425,7 +445,8 @@ class ItemsData {
       id: 'protectors_vow',
       name: 'Lời Thề Hộ Vệ',
       shortName: 'LTHV',
-      description: '+25 Giáp, +20 KP, +15 Mana đầu. Dưới 40% HP tạo khiên 25% HP & +20 Giáp/KP',
+      description:
+          '+25 Giáp, +20 Kháng phép, +15 Mana khởi đầu, +1 Mana/s. Nội tại (1 lần): Dưới 40% Máu nhận Khiên bằng 25% Máu tối đa, +20 Giáp & +20 Kháng phép.',
       isComponent: false,
       colorHex: '#60A5FA',
       accentHex: '#E2E8F0',
@@ -438,7 +459,8 @@ class ItemsData {
       id: 'adaptive_helm',
       name: 'Mũ Thích Nghi',
       shortName: 'MTN',
-      description: '+15 Mana đầu. Hàng trước: +40 Giáp/KP. Hàng sau: +20 SMPT & +5 Mana/s',
+      description:
+          '+25 Kháng phép, +15 SMPT, +15 Mana khởi đầu, +1 Mana/s. Nội tại: Đặt 2 hàng trước nhận +40 Giáp & +40 Kháng phép; đặt 2 hàng sau nhận +20 SMPT & +5 Mana/s.',
       isComponent: false,
       colorHex: '#0EA5E9',
       accentHex: '#5EEAD4',
@@ -451,7 +473,8 @@ class ItemsData {
       id: 'redemption',
       name: 'Dây Chuyền Chuộc Tội',
       shortName: 'Chuộc Tội',
-      description: '+280 Máu, +15 Mana đầu. Mỗi 5s hồi 15% máu đã mất trong 1 ô & giảm 10% ST',
+      description:
+          '+280 Máu, +15 Mana khởi đầu, +1 Mana/s, +10% Giảm sát thương. Nội tại: Mỗi 5s hồi 15% Máu đã mất cho đồng minh trong 1 ô.',
       isComponent: false,
       colorHex: '#22C55E',
       accentHex: '#FEF08A',
@@ -464,7 +487,8 @@ class ItemsData {
       id: 'hand_of_justice',
       name: 'Bàn Tay Công Lý',
       shortName: 'BTCL',
-      description: '+18 SMCK, +20 SMPT, +15 Mana đầu, +15% HM, +20% CM (đầu trận tăng mạnh 1 nhánh)',
+      description:
+          '+18 SMCK, +20 SMPT, +15 Mana khởi đầu, +15% Hút máu toàn phần, +20% Chí mạng. Nội tại: Đầu giao tranh tăng ngẫu nhiên +18% Khuếch đại sát thương HOẶC +18% Hút máu toàn phần.',
       isComponent: false,
       colorHex: '#FACC15',
       accentHex: '#E0F2FE',
@@ -479,7 +503,8 @@ class ItemsData {
       id: 'bramble_vest',
       name: 'Áo Choàng Gai',
       shortName: 'Giáp Gai',
-      description: '+65 Giáp, +7% Máu tối đa. Chặn 50% ST chí mạng & phản 100 phép AoE/2s',
+      description:
+          '+65 Giáp, +150 Máu. Nội tại: +7% Máu tối đa, giảm 50% sát thương chí mạng nhận vào, và mỗi 2s khi bị đánh sẽ phản 100 sát thương phép lên kẻ địch lân cận.',
       isComponent: false,
       colorHex: '#64748B',
       accentHex: '#F87171',
@@ -492,7 +517,8 @@ class ItemsData {
       id: 'gargoyle',
       name: 'Thú Tượng Thạch Giáp',
       shortName: 'Thú Tượng',
-      description: '+32 Giáp, +32 KP. +10 Giáp/KP cho mỗi kẻ địch đang nhắm đánh mình',
+      description:
+          '+32 Giáp, +32 Kháng phép, +160 Máu. Nội tại: Nhận thêm +10 Giáp & +10 Kháng phép cho mỗi kẻ địch đang nhắm đánh bản thân.',
       isComponent: false,
       colorHex: '#78716C',
       accentHex: '#94A3B8',
@@ -505,7 +531,8 @@ class ItemsData {
       id: 'sunfire',
       name: 'Áo Choàng Lửa',
       shortName: 'ACL',
-      description: '+30 Giáp, +280 Máu. Mỗi 2s Thiêu đốt & Vết thương sâu 1 địch gần',
+      description:
+          '+30 Giáp, +280 Máu. Nội tại: Mỗi 2s gây Thiêu đốt và Vết thương sâu (-33% hồi máu) lên 1 kẻ địch gần nhất.',
       isComponent: false,
       colorHex: '#F97316',
       accentHex: '#FEF08A',
@@ -518,7 +545,8 @@ class ItemsData {
       id: 'steadfast_heart',
       name: 'Trái Tim Kiên Định',
       shortName: 'TTKD',
-      description: '+25 Giáp, +260 Máu, +18% CM. Giảm 15% ST khi trên 50% HP',
+      description:
+          '+25 Giáp, +260 Máu, +18% Chí mạng. Nội tại: Giảm 15% sát thương nhận vào khi còn trên 50% Máu (giảm 8% khi thấp hơn).',
       isComponent: false,
       colorHex: '#475569',
       accentHex: '#6EE7B7',
@@ -533,7 +561,8 @@ class ItemsData {
       id: 'dragons_claw',
       name: 'Vuốt Rồng',
       shortName: 'Vuốt Rồng',
-      description: '+75 KP, +9% Máu tối đa. Hồi 5% Máu tối đa mỗi 2 giây',
+      description:
+          '+75 Kháng phép, +150 Máu. Nội tại: +9% Máu tối đa và hồi 5% Máu tối đa mỗi 2 giây.',
       isComponent: false,
       colorHex: '#0D9488',
       accentHex: '#99F6E4',
@@ -546,7 +575,8 @@ class ItemsData {
       id: 'evenshroud',
       name: 'Giáp Vai Nguyệt Thần',
       shortName: 'GVNT',
-      description: '+30 KP, +25 Giáp, +280 Máu. Giảm 30% Giáp kẻ địch trong 2 ô',
+      description:
+          '+30 Kháng phép, +25 Giáp, +280 Máu. Nội tại: Giảm 30% Giáp kẻ địch trong 2 ô và nhận thêm +25 Giáp/Kháng phép trong 10s đầu.',
       isComponent: false,
       colorHex: '#4338CA',
       accentHex: '#A5F3FC',
@@ -559,7 +589,8 @@ class ItemsData {
       id: 'quicksilver',
       name: 'Áo Choàng Thủy Ngân',
       shortName: 'ACTN',
-      description: '+28 KP, +28% TĐ, +20% CM. Miễn CC 14s đầu & +4% TĐ mỗi 2s',
+      description:
+          '+28 Kháng phép, +28% Tốc đánh, +20% Chí mạng. Nội tại: Miễn khống chế trong 14s đầu giao tranh và nhận +4% Tốc đánh mỗi 2s.',
       isComponent: false,
       colorHex: '#34D399',
       accentHex: '#FDE68A',
@@ -574,7 +605,8 @@ class ItemsData {
       id: 'warmogs',
       name: 'Giáp Máu Warmog',
       shortName: 'Warmog',
-      description: '+600 Máu, +12% Máu tối đa, +10% Giảm ST',
+      description:
+          '+600 Máu, +10% Giảm sát thương. Nội tại: Tăng thêm +12% Máu tối đa.',
       isComponent: false,
       colorHex: '#16A34A',
       accentHex: '#FCA5A5',
@@ -587,7 +619,8 @@ class ItemsData {
       id: 'guardbreaker',
       name: 'Chùy Đoản Côn',
       shortName: 'Chùy',
-      description: '+250 Máu, +20% TĐ, +20% CM. Đánh trúng Khiên: +25% ST trong 3s',
+      description:
+          '+250 Máu, +20% Tốc đánh, +20% Chí mạng. Nội tại: Đánh trúng kẻ địch có Khiên sẽ tăng +25% Khuếch đại sát thương trong 3s.',
       isComponent: false,
       colorHex: '#EC4899',
       accentHex: '#FDE047',
@@ -602,7 +635,8 @@ class ItemsData {
       id: 'thiefs_gloves',
       name: 'Găng Đạo Tặc',
       shortName: 'Găng ĐT',
-      description: 'Đầu mỗi vòng tự động trang bị 2 món đồ lớn ngẫu nhiên!',
+      description:
+          '+20% Chí mạng, +150 Máu. Nội tại: Đầu mỗi giao tranh tự động trang bị 2 món đồ hoàn chỉnh ngẫu nhiên (chiếm trọn 3 ô đồ).',
       isComponent: false,
       colorHex: '#10B981',
       accentHex: '#FBBF24',
@@ -617,7 +651,7 @@ class ItemsData {
       id: 'tacticians_crown',
       name: 'Vương Miện Chiến Thuật',
       shortName: 'Vương Miện',
-      description: '+1 Giới hạn đội hình tối đa!',
+      description: '+1 Giới hạn đội hình tối đa khi giữ trên bàn hoặc trang bị!',
       isComponent: false,
       isCrown: true,
       colorHex: '#FACC15',
@@ -829,6 +863,48 @@ class ItemsData {
       return 'Ghép với đồ cơ bản để tạo Ấn Tộc/Hệ mùa ${set.seasonNumber} hoặc Vương Miện.';
     }
     return item.description;
+  }
+
+  /// Concise non-zero stat pills generated directly from [ItemDefinition.stats]
+  /// so UI dialogs never miss any numerical stat granted by the item.
+  static List<String> statPillsFor(String id) {
+    final item = byId(id);
+    if (item == null) return const [];
+    final s = item.stats;
+    final pills = <String>[];
+    if (s.hp != 0) pills.add('+${s.hp.round()} Máu');
+    if (s.ad != 0) pills.add('+${s.ad.round()} SMCK');
+    if (s.ap != 0) pills.add('+${s.ap.round()} SMPT');
+    if (s.attackSpeed != 0) {
+      pills.add('+${(s.attackSpeed * 100).round()}% Tốc đánh');
+    }
+    if (s.armor != 0) pills.add('+${s.armor.round()} Giáp');
+    if (s.mr != 0) pills.add('+${s.mr.round()} Kháng phép');
+    if (s.critChance != 0) {
+      pills.add('+${(s.critChance * 100).round()}% Chí mạng');
+    }
+    if (s.lifesteal != 0) {
+      pills.add('+${(s.lifesteal * 100).round()}% Hút máu TP');
+    }
+    if (s.startMana != 0) pills.add('+${s.startMana.round()} Mana đầu');
+    if (s.manaPerSec != 0) pills.add('+${s.manaPerSec.round()} Mana/s');
+    if (s.damageAmp != 0) {
+      pills.add('+${(s.damageAmp * 100).round()}% Khuếch đại ST');
+    }
+    if (s.damageReduction != 0) {
+      pills.add('+${(s.damageReduction * 100).round()}% Giảm ST');
+    }
+    if (s.shield != 0) pills.add('+${s.shield.round()} Khiên');
+    if (item.isCrown) pills.add('+1 ô đội hình');
+    return pills;
+  }
+
+  /// Returns the complete, untruncated item effect summary with dynamic
+  /// emblem resolution when [set] is provided.
+  static String fullEffectSummaryFor(String id, SetDefinition? set) {
+    final item = byId(id);
+    if (item == null) return '';
+    return set != null ? displayDescriptionFor(id, set) : item.description;
   }
 
   static ItemDefinition? combineItems(String a, String b) {

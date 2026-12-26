@@ -623,6 +623,7 @@ void showChampionDetailDialog({
                                 for (final bid in bisIds)
                                   if (ItemsData.byId(bid) != null)
                                     _bisChip(
+                                      ctx,
                                       ItemsData.byId(bid)!,
                                       set: set,
                                       bagItemIds: bagItemIds,
@@ -639,7 +640,7 @@ void showChampionDetailDialog({
                         const Padding(
                           padding: EdgeInsets.only(bottom: 4),
                           child: Text(
-                            'Chạm vào trang bị để tháo miễn phí',
+                            'Chạm trang bị để xem đầy đủ • Bấm × để tháo miễn phí',
                             style: TextStyle(
                               color: PixelTheme.gold,
                               fontSize: 10.2,
@@ -647,9 +648,8 @@ void showChampionDetailDialog({
                             ),
                           ),
                         ),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           for (int i = 0; i < itemIds.length; i++)
                             if (ItemsData.byId(itemIds[i]) != null)
@@ -659,70 +659,146 @@ void showChampionDetailDialog({
                                 final stackStr = liveUnit != null
                                     ? _liveItemStackLabel(liveUnit, iid)
                                     : null;
-                                final labelText = stackStr != null
-                                    ? '${ItemsData.displayNameFor(iid, set)} [$stackStr]'
-                                    : ItemsData.displayNameFor(iid, set);
-                                return (!readOnly &&
-                                        canModifyItems &&
-                                        onUnequipItem != null)
-                                    ? InputChip(
-                                        backgroundColor: PixelTheme.panelLight,
-                                        side: const BorderSide(
-                                          color: PixelTheme.gold,
-                                          width: 1.0,
-                                        ),
-                                        avatar: PixelItemIcon(
-                                          item: itemDef,
-                                          size: 20,
-                                        ),
-                                        label: Text(
-                                          labelText,
-                                          style: const TextStyle(
-                                            fontSize: 10.5,
-                                            color: PixelTheme.textPrimary,
+                                final displayName =
+                                    ItemsData.displayNameFor(iid, set);
+                                final fullDesc =
+                                    ItemsData.displayDescriptionFor(iid, set);
+                                final canRemove = !readOnly &&
+                                    canModifyItems &&
+                                    onUnequipItem != null;
+                                return Container(
+                                  margin: const EdgeInsets.only(bottom: 5),
+                                  decoration: PixelTheme.raised25D(
+                                    base: PixelTheme.panelLight,
+                                    borderColor: stackStr != null
+                                        ? PixelTheme.gold
+                                        : itemDef.category.color
+                                            .withValues(alpha: 0.55),
+                                    radius: 7,
+                                    borderWidth: 1.1,
+                                    depth: 1.6,
+                                  ),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(7),
+                                    onTap: () => showItemDetailDialog(
+                                      ctx,
+                                      itemDef,
+                                      set: set,
+                                      liveStackLabel: stackStr,
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 7, vertical: 5),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding:
+                                                const EdgeInsets.only(top: 1),
+                                            child: PixelItemIcon(
+                                              item: itemDef,
+                                              size: 22,
+                                            ),
                                           ),
-                                        ),
-                                        deleteIcon: const Icon(
-                                          Icons.close,
-                                          size: 14,
-                                          color: PixelTheme.gold,
-                                        ),
-                                        onPressed: () {
-                                          onUnequipItem(i);
-                                          setModalState(() {});
-                                        },
-                                        onDeleted: () {
-                                          onUnequipItem(i);
-                                          setModalState(() {});
-                                        },
-                                        visualDensity: VisualDensity.compact,
-                                      )
-                                    : Chip(
-                                        backgroundColor: PixelTheme.panelLight,
-                                        side: BorderSide(
-                                          color: stackStr != null
-                                              ? PixelTheme.gold
-                                              : PixelTheme.border,
-                                          width: 1.0,
-                                        ),
-                                        avatar: PixelItemIcon(
-                                          item: itemDef,
-                                          size: 20,
-                                        ),
-                                        label: Text(
-                                          labelText,
-                                          style: TextStyle(
-                                            fontSize: 10.5,
-                                            color: stackStr != null
-                                                ? PixelTheme.gold
-                                                : PixelTheme.textPrimary,
-                                            fontWeight: stackStr != null
-                                                ? FontWeight.w800
-                                                : FontWeight.normal,
+                                          const SizedBox(width: 7),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Wrap(
+                                                  spacing: 5,
+                                                  runSpacing: 2,
+                                                  crossAxisAlignment:
+                                                      WrapCrossAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      displayName,
+                                                      style: TextStyle(
+                                                        color: stackStr != null
+                                                            ? PixelTheme.gold
+                                                            : PixelTheme
+                                                                .textPrimary,
+                                                        fontSize: 10.6,
+                                                        fontWeight:
+                                                            FontWeight.w900,
+                                                      ),
+                                                    ),
+                                                    if (stackStr != null)
+                                                      Container(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                          horizontal: 4,
+                                                          vertical: 0.5,
+                                                        ),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: PixelTheme.gold
+                                                              .withValues(
+                                                                  alpha: 0.2),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(3),
+                                                          border: Border.all(
+                                                            color:
+                                                                PixelTheme.gold,
+                                                            width: 0.8,
+                                                          ),
+                                                        ),
+                                                        child: Text(
+                                                          stackStr,
+                                                          style:
+                                                              const TextStyle(
+                                                            color:
+                                                                PixelTheme.gold,
+                                                            fontSize: 8.6,
+                                                            fontWeight:
+                                                                FontWeight.w900,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 1.5),
+                                                Text(
+                                                  fullDesc,
+                                                  softWrap: true,
+                                                  style: const TextStyle(
+                                                    color:
+                                                        PixelTheme.textMuted,
+                                                    fontSize: 9.4,
+                                                    height: 1.26,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        visualDensity: VisualDensity.compact,
-                                      );
+                                          if (canRemove) ...[
+                                            const SizedBox(width: 4),
+                                            InkWell(
+                                              onTap: () {
+                                                onUnequipItem(i);
+                                                setModalState(() {});
+                                              },
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              child: const Padding(
+                                                padding: EdgeInsets.all(4),
+                                                child: Icon(
+                                                  Icons.close,
+                                                  size: 16,
+                                                  color: PixelTheme.gold,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
                               }),
                         ],
                       ),
@@ -973,6 +1049,7 @@ Widget _starScalingRow({
 }
 
 Widget _bisChip(
+  BuildContext context,
   ItemDefinition item, {
   required SetDefinition set,
   required List<String> bagItemIds,
@@ -988,62 +1065,71 @@ Widget _bisChip(
     }
   }
   final canCraft = r.length == 2 && ownedParts >= 2;
+  final fullDesc = ItemsData.displayDescriptionFor(item.id, set);
 
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-    decoration: BoxDecoration(
-      color: canCraft ? const Color(0xFF26210E) : PixelTheme.panelLight,
+  return Tooltip(
+    message: '${ItemsData.displayNameFor(item.id, set)}\n$fullDesc',
+    child: InkWell(
+      onTap: () => showItemDetailDialog(context, item, set: set),
       borderRadius: BorderRadius.circular(6),
-      border: Border.all(
-        color: canCraft
-            ? PixelTheme.gold
-            : ownedParts == 1
-                ? PixelTheme.cyan.withValues(alpha: 0.7)
-                : PixelTheme.border,
-        width: canCraft ? 1.6 : 1.0,
-      ),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        PixelItemIcon(item: item, size: 22),
-        const SizedBox(width: 5),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: canCraft ? const Color(0xFF26210E) : PixelTheme.panelLight,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(
+            color: canCraft
+                ? PixelTheme.gold
+                : ownedParts == 1
+                    ? PixelTheme.cyan.withValues(alpha: 0.7)
+                    : PixelTheme.border,
+            width: canCraft ? 1.6 : 1.0,
+          ),
+        ),
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              ItemsData.displayNameFor(item.id, set),
-              style: TextStyle(
-                color: canCraft ? PixelTheme.gold : PixelTheme.textPrimary,
-                fontSize: 9.6,
-                fontWeight: FontWeight.w900,
-              ),
+            PixelItemIcon(item: item, size: 22),
+            const SizedBox(width: 5),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  ItemsData.displayNameFor(item.id, set),
+                  style: TextStyle(
+                    color: canCraft ? PixelTheme.gold : PixelTheme.textPrimary,
+                    fontSize: 9.6,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                if (r.length == 2 &&
+                    ItemsData.byId(r[0]) != null &&
+                    ItemsData.byId(r[1]) != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      PixelItemIcon(item: ItemsData.byId(r[0])!, size: 12),
+                      const Text('+',
+                          style:
+                              TextStyle(color: Colors.white54, fontSize: 8.5)),
+                      PixelItemIcon(item: ItemsData.byId(r[1])!, size: 12),
+                      if (canCraft)
+                        const Text(
+                          ' ✓',
+                          style: TextStyle(
+                            color: PixelTheme.gold,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
             ),
-            if (r.length == 2 &&
-                ItemsData.byId(r[0]) != null &&
-                ItemsData.byId(r[1]) != null)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  PixelItemIcon(item: ItemsData.byId(r[0])!, size: 12),
-                  const Text('+',
-                      style: TextStyle(color: Colors.white54, fontSize: 8.5)),
-                  PixelItemIcon(item: ItemsData.byId(r[1])!, size: 12),
-                  if (canCraft)
-                    const Text(
-                      ' ✓',
-                      style: TextStyle(
-                        color: PixelTheme.gold,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                ],
-              ),
           ],
         ),
-      ],
+      ),
     ),
   );
 }

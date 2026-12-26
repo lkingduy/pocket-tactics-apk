@@ -316,46 +316,42 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Nội Tại: Tăng tốc độ di chuyển. Đòn đánh của tướng Song Đấu nhận thêm Tốc Độ Đánh, tối đa 12 cộng dồn. +% Tốc Độ Đánh mỗi cộng dồn +% Tốc Độ Đánh mỗi cộng dồn, tướng Song Đấu nhận % giảm sát thương +% Tốc Độ Đánh mỗi cộng dồn; tướng Song Đấu nhận % giảm sát thương",
+      "description": "Song Đấu mỗi đòn đánh tăng cộng dồn Tốc đánh (tối đa 8 tầng).",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.2,
-            "ad": 8
-          }
+            "ad": 6
+          },
+          "label": "+6 SMCK, +12% Tốc đánh/đòn (tối đa 8)"
         },
         {
           "count": 4,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.4,
-            "ad": 16
-          }
+            "ad": 12
+          },
+          "label": "+12 SMCK, +20% Tốc đánh/đòn (tối đa 8)"
         },
         {
           "count": 6,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn, tướng Song Đấu nhận % giảm sát thương",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.6,
-            "ad": 24
-          }
+            "ad": 20
+          },
+          "label": "+20 SMCK, +35% Tốc đánh/đòn (tối đa 8)"
         },
         {
           "count": 8,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn; tướng Song Đấu nhận % giảm sát thương",
           "tier": "prismatic",
           "bonus": {
-            "attackSpeed": 0.8,
-            "ad": 32
-          }
+            "ad": 30
+          },
+          "label": "+30 SMCK, +60% Tốc đánh/đòn (tối đa 8)"
         }
       ],
       "mechanicKey": "duelist",
@@ -440,7 +436,7 @@
           "label": "+% Hút Máu Toàn Phần cho các Tin Tặc, +% cho tướng được chọn",
           "tier": "gold",
           "bonus": {
-            "lifesteal": 0.36,
+            "lifesteal": 0.28,
             "damageAmp": 0.24
           }
         },
@@ -449,7 +445,7 @@
           "label": "+% Hút Máu Toàn Phần cho các Tin Tắc, +% cho tướng được chọn",
           "tier": "prismatic",
           "bonus": {
-            "lifesteal": 0.48,
+            "lifesteal": 0.28,
             "damageAmp": 0.32
           }
         }
@@ -692,7 +688,7 @@
           "label": "Hồi Máu sẽ được tăng đến 250 Máu và thời gian làm choáng sẽ thành 2 giây.",
           "tier": "prismatic",
           "bonus": {
-            "lifesteal": 0.36,
+            "lifesteal": 0.28,
             "damageAmp": 0.24
           }
         }
@@ -809,7 +805,7 @@
           "label": "+120 Sức Mạnh Phép Thuật, và cầu ma thuật gây 100% Sức Mạnh Phép Thuật",
           "tier": "prismatic",
           "bonus": {
-            "ap": 120
+            "ap": 115.0
           }
         }
       ],
@@ -1063,7 +1059,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "chill",
-        "ccDuration": 3.0,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1808,7 +1804,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3017,7 +3013,7 @@
       "ability": {
         "name": "Ném Khiên",
         "type": "shieldBuff",
-        "description": "Poppy ném khiên vào kẻ địch ở xa nhất, gây sát thương phép tương đương 240/320% Giáp của cô. (tổng: ). Tấm khiên sau đó sẽ văng ngược lại Poppy, cho cô lá chắn chặn sát thương.",
+        "description": "Poppy ném khiên vào kẻ địch ở xa nhất, gây sát thương phép tương đương 240/320% Giáp của cô. (tổng: 195 / 302.2 / 468). Tấm khiên sau đó sẽ văng ngược lại Poppy, cho cô lá chắn chặn sát thương.",
         "power": 195,
         "isMagic": true,
         "radius": 1,
@@ -3179,7 +3175,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "chill",
-        "ccDuration": 4.0,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,

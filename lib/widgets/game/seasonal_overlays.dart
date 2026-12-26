@@ -144,7 +144,7 @@ class SeasonalOverlays {
                     onTap: () => gc.pickArmoryItem(id),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
-                      width: 148,
+                      width: 184,
                       padding: const EdgeInsets.all(9),
                       decoration: PixelTheme.raised25D(
                         base: PixelTheme.bg,
@@ -157,6 +157,8 @@ class SeasonalOverlays {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          PixelItemIcon(item: it, size: 32),
+                          const SizedBox(height: 4),
                           Text(
                             it.category.badge,
                             style: TextStyle(
@@ -165,10 +167,11 @@ class SeasonalOverlays {
                               fontWeight: FontWeight.w900,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 3),
                           Text(
-                            it.name,
+                            ItemsData.displayNameFor(it.id, gc.set),
                             textAlign: TextAlign.center,
+                            softWrap: true,
                             style: const TextStyle(
                               color: PixelTheme.textPrimary,
                               fontSize: 11,
@@ -176,10 +179,20 @@ class SeasonalOverlays {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            it.description,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: PixelTheme.textMuted, fontSize: 9.2),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 110),
+                            child: SingleChildScrollView(
+                              child: Text(
+                                ItemsData.displayDescriptionFor(it.id, gc.set),
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: const TextStyle(
+                                  color: PixelTheme.textMuted,
+                                  fontSize: 9.2,
+                                  height: 1.28,
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),

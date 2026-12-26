@@ -419,9 +419,16 @@ void main() {
       await tester.tap(find.text('Xẻng'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ấn Yordle'), findsOneWidget);
-      expect(find.text('Ấn Hiệp Sĩ'), findsOneWidget);
+      final listScroll = find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      );
+      await tester.scrollUntilVisible(find.text('Ấn Sát Thủ'), 120, scrollable: listScroll);
       expect(find.text('Ấn Sát Thủ'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Ấn Hiệp Sĩ'), 120, scrollable: listScroll);
+      expect(find.text('Ấn Hiệp Sĩ'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Ấn Yordle'), 120, scrollable: listScroll);
+      expect(find.text('Ấn Yordle'), findsOneWidget);
     });
   });
 }

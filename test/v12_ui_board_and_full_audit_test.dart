@@ -295,8 +295,8 @@ void main() {
       ]);
       final engEx = CombatEngine(set: s4, player: exAlone, enemyPlayer: enemy4, seed: 1);
       final y1 = engEx.units.firstWhere((u) => u.championId == 's4_yasuo');
-      expect(y1.shield, greaterThanOrEqualTo(450));
-      expect(y1.lifesteal, closeTo(0.60, 0.001));
+      expect(y1.shield, closeTo(275.0, 1.0));
+      expect(y1.lifesteal, closeTo(0.50, 0.001));
 
       final exGrouped = _player('p0', [
         UnitInstance(id: 'y1', championId: 's4_yasuo', boardRow: 6, boardCol: 1),

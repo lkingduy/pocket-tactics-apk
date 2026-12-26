@@ -141,6 +141,29 @@ class TraitMechanics {
       u.hasSpellCrit = true;
     }
 
+    // Duelist / Quickstriker / Rapidfire / Swiftstriker dynamic AS per stack (max 8 stacks)
+    final duelTier = mech('duelist');
+    if (duelTier > 0 && hasMech('duelist')) {
+      u.duelistAsPerStack = switch (duelTier) {
+        1 => 0.12,
+        2 => 0.20,
+        3 => 0.35,
+        _ => 0.60,
+      };
+    } else {
+      u.duelistAsPerStack = 0.0;
+    }
+
+    // Ranger / Hunter periodic AS surge bonus
+    final rngTier = mech('ranger');
+    if (rngTier > 0) {
+      u.rangerAsBonus = switch (rngTier) {
+        1 => 0.65,
+        2 => 1.20,
+        _ => 1.80,
+      };
+    }
+
     // Astro / Family: reduced maxMana (scaled by Family tier 3/4/5!)
     if (mech('astro') > 0 && has('astro')) {
       u.maxMana = max(20.0, u.maxMana - 25.0);
@@ -149,12 +172,6 @@ class TraitMechanics {
     if (famTier > 0 && has('family')) {
       final mult = famTier >= 3 ? 0.60 : (famTier == 2 ? 0.70 : 0.75);
       u.maxMana = max(20.0, u.maxMana * mult);
-    }
-
-    // Enlightened (S4): bonus mana regen
-    final enlTier = mech('enlightened');
-    if (enlTier > 0 && has('enlightened')) {
-      u.manaPerSec += 2.5 * enlTier;
     }
 
     // Targon (S9/S16): boost team healing & shields
@@ -308,278 +325,24 @@ class TraitMechanics {
       }
     }
 
-    // --- Full 19-set authentic trait mechanicKey coverage (0 unhandled keys!) ---
-    // Team + holder scaling archetypes
-    final arcTier = mech('arcanist');
-    if (arcTier > 0 && hasMech('arcanist')) {
-      u.ap += 15.0 * arcTier;
-    }
-    final brwTier = mech('brawler');
-    if (brwTier > 0 && hasMech('brawler')) {
-      u.maxHp += 150.0 * brwTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-    }
-    final bruTier = mech('bruiser');
-    if (bruTier > 0 && hasMech('bruiser')) {
-      final mult = 1.0 + (0.08 * bruTier);
-      u.maxHp *= mult;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-    }
-    final defTier = mech('defender');
-    if (defTier > 0 && hasMech('defender')) {
-      u.armor += 18.0 * defTier;
-      u.mr += 8.0 * defTier;
-    }
-    final mysTier = mech('mystic');
-    if (mysTier > 0) {
-      u.mr += hasMech('mystic') ? 22.0 * mysTier : 12.0 * mysTier;
-    }
+    // --- Dynamic/special trait properties (static flat stats live ONLY in JSON tiers[].bonus!) ---
     final enchTier = mech('enchanter');
     if (enchTier > 0) {
       u.healingShieldMult = max(u.healingShieldMult, 1.15 + 0.10 * enchTier);
-      u.mr += 10.0 * enchTier;
-    }
-    final duskTier = mech('dusk');
-    if (duskTier > 0) {
-      u.ap += hasMech('dusk') ? 22.0 * duskTier : 12.0 * duskTier;
     }
 
-    // S2 Alchemist / S7 Bard / S6 Colossus / S6 Cuddly / S6 Glutton / S6 Sister
+    // S2 Alchemist / S6 Colossus / S6 Cuddly (non-stat mechanics only)
     if (mech('alchemist') > 0 && hasMech('alchemist')) {
       u.ccImmuneTimer = max(u.ccImmuneTimer, 6.0);
       u.hasBurn = true;
     }
-    if (mech('bard') > 0) {
-      u.manaPerSec += 1.5;
-    }
     final colTier = mech('colossus');
     if (colTier > 0 && hasMech('colossus')) {
       u.ccImmuneTimer = max(u.ccImmuneTimer, 99.0);
-      u.damageReduction = (u.damageReduction + (colTier >= 2 ? 0.25 : 0.12)).clamp(0.0, 0.70);
       u.modelScale = max(u.modelScale, 1.24);
     }
     if (mech('cuddly') > 0 && hasMech('cuddly')) {
       u.healingShieldMult = max(u.healingShieldMult, 1.20);
-    }
-    if (mech('glutton') > 0 && hasMech('glutton')) {
-      u.maxHp += 260.0;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ap += 20.0;
-    }
-    if (mech('sister') > 0 && hasMech('sister')) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * 1.18);
-      u.damageAmp += 0.10;
-    }
-
-    // S4 Tormented & Emperor / S7 Spellthief, Dragon, Legend, Guild, Dragonmancer, Mirage
-    if (mech('tormented') > 0 && hasMech('tormented')) {
-      u.damageAmp += 0.16;
-      u.lifesteal = (u.lifesteal + 0.12).clamp(0.0, 0.80);
-    }
-    if (mech('emperor') > 0 && hasMech('emperor')) {
-      u.ap += 20.0;
-    }
-    if (mech('spellthief') > 0 && hasMech('spellthief')) {
-      u.ap += 28.0;
-      u.manaPerSec += 2.5;
-    }
-    if (mech('s7_dragon') > 0 && hasMech('s7_dragon')) {
-      u.maxHp += 400.0;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.armor += 20.0;
-      u.mr += 20.0;
-    }
-    if (mech('legend') > 0 && hasMech('legend')) {
-      u.ap += 18.0;
-    }
-    final guildTier = mech('guild');
-    if (guildTier > 0) {
-      final mult = hasMech('guild') ? 1.6 : 1.0;
-      u.maxHp += 65.0 * guildTier * mult;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ad += 5.0 * guildTier * mult;
-      u.ap += 6.0 * guildTier * mult;
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.04 * guildTier * mult));
-    }
-    final dmTier = mech('dragonmancer');
-    if (dmTier > 0 && hasMech('dragonmancer')) {
-      u.maxHp += 120.0 * dmTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ap += 12.0 * dmTier;
-    }
-    final mirTier = mech('mirage');
-    if (mirTier > 0 && hasMech('mirage')) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.12 * mirTier));
-      u.ap += 10.0 * mirTier;
-    }
-
-    // S6 Clockwork, Mutant, Socialite, Syndicate
-    final cwTier = mech('clockwork');
-    if (cwTier > 0) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.10 * cwTier));
-    }
-    final mutTier = mech('mutant');
-    if (mutTier > 0 && hasMech('mutant')) {
-      u.ad += 14.0 * mutTier;
-      u.ap += 14.0 * mutTier;
-      u.lifesteal = (u.lifesteal + 0.08 * mutTier).clamp(0.0, 0.80);
-    }
-    final socTier = mech('socialite');
-    if (socTier > 0 && hasMech('socialite')) {
-      u.damageAmp += 0.10 * socTier;
-      u.manaPerSec += 1.5 * socTier;
-    }
-    final synTier = mech('syndicate');
-    if (synTier > 0 && hasMech('syndicate')) {
-      u.armor += 22.0 * synTier;
-      u.mr += 22.0 * synTier;
-      u.lifesteal = (u.lifesteal + 0.10 * synTier).clamp(0.0, 0.80);
-    }
-
-    // S8 A.D.M.I.N., Gadgeteen
-    final admTier = mech('admin');
-    if (admTier > 0 && hasMech('admin')) {
-      u.maxHp += 110.0 * admTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ap += 12.0 * admTier;
-      u.manaPerSec += 1.2 * admTier;
-    }
-    final gadTier = mech('gadgeteen');
-    if (gadTier > 0 && hasMech('gadgeteen')) {
-      u.damageAmp += 0.09 * gadTier;
-      u.damageReduction = (u.damageReduction + 0.07 * gadTier).clamp(0.0, 0.65);
-    }
-
-    // S9/S16 Regions: Demacia, Ionia, Noxus, Shadow Isles, Zaun
-    final demTier = mech('demacia');
-    if (demTier > 0 && hasMech('demacia')) {
-      u.armor += 16.0 * demTier;
-      u.mr += 16.0 * demTier;
-    }
-    final ionTier = mech('ionia');
-    if (ionTier > 0 && hasMech('ionia')) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.10 * ionTier));
-      u.manaPerSec += 1.2 * ionTier;
-    }
-    final noxTier = mech('noxus');
-    if (noxTier > 0 && hasMech('noxus')) {
-      u.maxHp += 130.0 * noxTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ad += 12.0 * noxTier;
-      u.ap += 12.0 * noxTier;
-    }
-    final siTier = mech('shadow_isles');
-    if (siTier > 0 && hasMech('shadow_isles')) {
-      u.shield += 160.0 * siTier * u.healingShieldMult;
-      u.manaPerSec += 1.5 * siTier;
-    }
-    final zaunTier = mech('zaun');
-    if (zaunTier > 0 && hasMech('zaun')) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.12 * zaunTier));
-      u.lifesteal = (u.lifesteal + 0.08 * zaunTier).clamp(0.0, 0.80);
-    }
-
-    // S10/S19 Music & Performance traits
-    final cdTier = mech('crowd_diver');
-    if (cdTier > 0 && hasMech('crowd_diver')) {
-      u.damageAmp += 0.12 * cdTier;
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.10 * cdTier));
-    }
-    final edmTier = mech('edm');
-    if (edmTier > 0 && hasMech('edm')) {
-      u.manaPerSec += 2.0 * edmTier;
-      u.ap += 12.0 * edmTier;
-    }
-    final hpTier = mech('hyperpop');
-    if (hpTier > 0) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.08 * hpTier));
-      u.manaPerSec += 1.5 * hpTier;
-    }
-    final moshTier = mech('mosher');
-    if (moshTier > 0 && hasMech('mosher')) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.12 * moshTier));
-      u.lifesteal = (u.lifesteal + 0.08 * moshTier).clamp(0.0, 0.80);
-    }
-    final sfTier = mech('superfan');
-    if (sfTier > 0 && hasMech('superfan')) {
-      u.maxHp += 120.0 * sfTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.lifesteal = (u.lifesteal + 0.08 * sfTier).clamp(0.0, 0.80);
-    }
-
-    // S15 Mentor, S17 Stargazer, S18 Summoner & Faerie
-    final mentTier = mech('mentor');
-    if (mentTier > 0) {
-      if (mentTier >= 2 || hasMech('mentor')) {
-        u.maxHp += 150.0 * mentTier;
-        u.hp = u.maxHp;
-        u.displayHp = u.maxHp;
-        u.ad += 12.0 * mentTier;
-        u.ap += 12.0 * mentTier;
-        u.manaPerSec += 1.0 * mentTier;
-      }
-    }
-    final sgTier = mech('stargazer');
-    if (sgTier > 0 && hasMech('stargazer')) {
-      u.ap += 14.0 * sgTier;
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.08 * sgTier));
-      u.manaPerSec += 1.0 * sgTier;
-    }
-    final sumTier = mech('summoner');
-    if (sumTier > 0 && hasMech('summoner')) {
-      u.ap += 15.0 * sumTier;
-      u.maxHp += 90.0 * sumTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-    }
-    final faeTier = mech('faerie');
-    if (faeTier > 0 && hasMech('faerie')) {
-      u.maxHp += 120.0 * faeTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.damageAmp += 0.08 * faeTier;
-      u.healingShieldMult = max(u.healingShieldMult, 1.10 + 0.06 * faeTier);
-    }
-
-    // S19 Prismatic Tour unique class/origin mechanics
-    final chorTier = mech('choreographer');
-    if (chorTier > 0) {
-      u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * (1.0 + 0.08 * chorTier));
-      u.damageAmp += 0.06 * chorTier;
-    }
-    if (mech('encore') > 0 && hasMech('encore')) {
-      u.manaPerSec += 3.0;
-      u.damageAmp += 0.14;
-    }
-    if (mech('frontman') > 0 && hasMech('frontman')) {
-      u.ad += 24.0;
-      u.ap += 24.0;
-      u.damageAmp += 0.12;
-    }
-    final hmTier = mech('hitmaker');
-    if (hmTier > 0 && hasMech('hitmaker')) {
-      u.critChance = (u.critChance + 0.15 * hmTier).clamp(0.0, 1.0);
-      u.damageAmp += 0.08 * hmTier;
-    }
-    if (mech('manager') > 0) {
-      u.maxHp += 100.0;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.armor += 10.0;
-      u.mr += 10.0;
-    }
-    final renTier = mech('renegade');
-    if (renTier > 0 && hasMech('renegade')) {
-      u.damageAmp += 0.15 * renTier;
     }
   }
 
@@ -588,6 +351,7 @@ class TraitMechanics {
     required List<CombatUnit> units,
     required Map<int, Map<String, int>> teamMechanics,
     required int stage,
+    int seasonNumber = 4,
     required Random rng,
     required void Function({
       required int team,
@@ -611,15 +375,18 @@ class TraitMechanics {
       if (allies.isEmpty) continue;
 
       // 1. Exile (S1/S4): shield ONLY when starting combat with NO adjacent allies!
+      // Authentic TFT: S1 (5-cost Yasuo) = 100% maxHp shield; S4 = 50% maxHp shield (+50% lifesteal at Exile 2).
       if ((mechs['exile_lone'] ?? 0) > 0) {
+        final shieldPct = seasonNumber == 1 ? 1.00 : 0.50;
         for (final u in allies.where((x) => x.traits.contains('exile'))) {
           final hasAdjacentAlly = allies.any(
             (a) => a.uid != u.uid && HexGrid.hexDistance(u.row, u.col, a.row, a.col) == 1,
           );
           if (!hasAdjacentAlly) {
-            u.shield += 450.0;
+            final sh = u.maxHp * shieldPct * u.healingShieldMult;
+            u.shield += sh;
             if ((mechs['exile_lone'] ?? 0) >= 2) {
-              u.lifesteal = (u.lifesteal + 0.60).clamp(0.0, 0.80);
+              u.lifesteal = (u.lifesteal + 0.50).clamp(0.0, 0.65);
             }
             effects.add(VisualEffect(
               type: VfxType.hexShield,
@@ -630,12 +397,21 @@ class TraitMechanics {
               duration: 0.55,
             ));
             floatingTexts.add(FloatingText(
-              text: 'ĐỘC HÀNH +450',
+              text: 'ĐỘC HÀNH +${sh.round()}',
               row: u.visualRow,
               col: u.visualCol,
               color: const Color(0xFFFDE047),
             ));
           }
+        }
+      }
+
+      // 1b. Adept (S4): slow all enemy attack speeds by 50% at combat start (2 / 3.5 / 6s)
+      final adeptTier = mechs['adept'] ?? 0;
+      if (adeptTier > 0 && enemies.isNotEmpty) {
+        final dur = adeptTier >= 3 ? 6.0 : (adeptTier == 2 ? 3.5 : 2.0);
+        for (final e in enemies) {
+          applyCc(e, CcType.chill, dur);
         }
       }
 

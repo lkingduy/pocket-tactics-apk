@@ -301,7 +301,7 @@
           "label": "30 hoặc 100; 220 Máu",
           "tier": "prismatic",
           "bonus": {
-            "hp": 1100
+            "hp": 1092.5
           }
         }
       ],
@@ -392,28 +392,28 @@
     {
       "id": "emissary",
       "name": "Sứ Giả",
-      "description": "Tộc hệ này chỉ kích hoạt khi bạn có chính xác 1 hoặc 4 Sứ Giả khác nhau. Nhận hiệu ứng thưởng của Sứ Giả đó. Nhận tất cả hiệu ứng thưởng. Các tướng Sứ Giả nhận 200 Máu và 20% Khuếch đại ST Ambessa: Đồng minh nhận thêm 2 Giáp và Kháng Phép với mỗi kẻ địch bị tiêu diệt. (/7) Garen: Khi bắt đầu giao tranh, Garen và...",
+      "description": "Chỉ kích hoạt khi có ĐÚNG 1 hoặc 4 Sứ Giả. Cường hóa đội hình.",
       "color": "#F97316",
       "isOrigin": true,
-      "teamWide": false,
+      "teamWide": true,
       "tiers": [
         {
           "count": 1,
-          "label": "Nhận hiệu ứng thưởng của Sứ Giả đó.",
-          "tier": "bronze",
+          "tier": "silver",
           "bonus": {
-            "hp": 200,
-            "damageAmp": 0.2
-          }
+            "hp": 140,
+            "damageAmp": 0.1
+          },
+          "label": "+140 Máu, +10% ST (1 Sứ Giả)"
         },
         {
           "count": 4,
-          "label": "Nhận tất cả hiệu ứng thưởng. Các tướng Sứ Giả nhận 250 Máu và 20% Khuếch đại ST",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "hp": 200,
-            "damageAmp": 0.2
-          }
+            "hp": 320,
+            "damageAmp": 0.24
+          },
+          "label": "+320 Máu, +24% ST (4 Sứ Giả)"
         }
       ],
       "mechanicKey": "emissary"
@@ -478,71 +478,71 @@
     {
       "id": "experiment",
       "name": "Thí Nghiệm",
-      "description": "Nhận các ô phòng lab trên bàn đấu của bạn. Bắt đầu giao tranh: Các tướng Thí Nghiệm đứng trên ô phòng lab sẽ nhận được Thưởng Thí Nghiệm của tất cả các tướng Thí Nghiệm trên các ô phòng lab, cộng thêm Máu tối đa. 2 ô phòng lab, 100 Máu thưởng Thí Nghiệm được gia tăng thêm %!",
+      "description": "Thí Nghiệm nhận thêm Máu tối đa và hiệu ứng cường hóa ô phòng thí nghiệm.",
       "color": "#22D3EE",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "2 ô phòng lab, 100 Máu",
           "tier": "bronze",
           "bonus": {
-            "hp": 100
-          }
+            "hp": 140
+          },
+          "label": "+140 Máu"
         },
         {
           "count": 5,
-          "label": "3 ô phòng lab, 300 Máu",
-          "tier": "prismatic",
+          "tier": "silver",
           "bonus": {
-            "hp": 450
-          }
+            "hp": 320
+          },
+          "label": "+320 Máu"
         },
         {
           "count": 7,
-          "label": "thưởng Thí Nghiệm được gia tăng thêm 100%!",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "hp": 450
-          }
+            "hp": 560
+          },
+          "label": "+560 Máu"
         }
       ]
     },
     {
       "id": "family",
       "name": "Gia Đình",
-      "description": "Các thành viên Gia Đình hỗ trợ lẫn nhau, giúp giảm Năng Lượng tối đa và cho thêm hiệu ứng thưởng. Giảm 25%, tăng 20% Chống chịu Giảm 25%, tăng 20% Tốc đánh Giảm 25%, cướp bóc ở khu trên! Sau mỗi giao tranh, tăng tiến trình cướp bóc, tăng nhiều hơn với mỗi thành viên Gia Đình sống sót!",
+      "description": "Gia Đình giảm Mana tối đa, tăng Tốc đánh và giảm sát thương nhận vào.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Giảm 25% năng lượng, tăng 20% Chống chịu",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.2,
-            "damageReduction": 0.2
-          }
+            "attackSpeed": 0.15,
+            "damageReduction": 0.12
+          },
+          "label": "-25% Mana, +15% TĐ, +12% Giảm ST"
         },
         {
           "count": 4,
-          "label": "Giảm 30% năng lượng, tăng 20% Tốc đánh",
-          "tier": "gold",
+          "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.2,
-            "damageReduction": 0.2
-          }
+            "attackSpeed": 0.25,
+            "damageReduction": 0.18
+          },
+          "label": "-30% Mana, +25% TĐ, +18% Giảm ST"
         },
         {
           "count": 5,
-          "label": "Giảm 40% năng lượng, cướp bóc ở khu trên & +35% TĐ",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.2,
-            "damageReduction": 0.2
-          }
+            "attackSpeed": 0.38,
+            "damageReduction": 0.24
+          },
+          "label": "-40% Mana, +38% TĐ, +24% Giảm ST"
         }
       ],
       "mechanicKey": "family"
@@ -654,77 +654,76 @@
     {
       "id": "pit_fighter",
       "name": "Võ Sĩ Lồng Sắt",
-      "description": "Tướng Võ Sĩ Lồng Sắt nhận 15% Hút Máu Toàn Phần và gây thêm sát thương chuẩn. Một lần mỗi giao tranh khi còn 50% Máu, họ hồi lại một phần Máu tối đa của mình trong 2 giây. 6% sát thương chuẩn, 10% Máu",
+      "description": "Võ Sĩ Lồng Sắt nhận Hút máu toàn phần và gây thêm sát thương.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "6% sát thương chuẩn, 10% Máu",
           "tier": "bronze",
           "bonus": {
-            "lifesteal": 0.15
-          }
+            "lifesteal": 0.1,
+            "damageAmp": 0.06
+          },
+          "label": "+10% Hút máu, +6% ST"
         },
         {
           "count": 4,
-          "label": "12% sát thương chuẩn, 25% Máu",
           "tier": "silver",
           "bonus": {
-            "lifesteal": 0.15
-          }
+            "lifesteal": 0.16,
+            "damageAmp": 0.12
+          },
+          "label": "+16% Hút máu, +12% ST"
         },
         {
           "count": 6,
-          "label": "20% sát thương chuẩn, 40% Máu",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "lifesteal": 0.15
-          }
+            "lifesteal": 0.22,
+            "damageAmp": 0.2
+          },
+          "label": "+22% Hút máu, +20% ST"
         },
         {
           "count": 8,
-          "label": "40% sát thương chuẩn, 80% Máu",
           "tier": "prismatic",
           "bonus": {
-            "lifesteal": 0.15
-          }
+            "lifesteal": 0.3,
+            "damageAmp": 0.3
+          },
+          "label": "+30% Hút máu, +30% ST"
         }
       ]
     },
     {
       "id": "quickstriker",
       "name": "Cực Tốc",
-      "description": "Các tướng Cực Tốc di chuyển nhanh hơn và nhận thêm Tốc Độ Đánh dựa trên Máu đã mất của mục tiêu mà họ tấn công. 20 - 60% Tốc đánh 20-60% Tốc đánh. Khi mục tiêu tử trận, tướng Cực Tốc sẽ lướt tới một mục tiêu mới và nhận lá chắn trong giây.",
+      "description": "Cực Tốc cộng dồn Tốc đánh theo mỗi đòn đánh (tối đa 8 tầng).",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "20 - 60% Tốc đánh",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.6
-          }
+          "bonus": {},
+          "label": "+12% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 3,
-          "label": "30 - 80% Tốc đánh",
           "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.8
-          }
+          "bonus": {},
+          "label": "+20% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 4,
-          "label": "40-100% Tốc đánh. Khi mục tiêu tử trận, tướng Cực Tốc sẽ lướt tới một mục tiêu mới và nhận 200 lá chắn trong 3 giây.",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "attackSpeed": 1.0,
-            "shield": 200
-          }
+            "shield": 180
+          },
+          "label": "+35% Tốc đánh/đòn & +180 Khiên"
         }
       ],
       "mechanicKey": "duelist"
@@ -732,42 +731,42 @@
     {
       "id": "rebel",
       "name": "Nổi Loạn",
-      "description": "Tướng Nổi Loạn nhận 12% Máu tối đa. Sau khi đội của bạn mất đi 25% Máu tối đa của họ, tín hiệu khói sẽ xuất hiện, cho các tướng Nổi Loạn 60% Tốc Độ Đánh trong 5 giây và tăng sức mạnh đến hết giao tranh. 20% SMCK/SMPT 20% SMCK/SMPT, % Máu 20% SMCK/SMPT, % Máu, đồng thời Làm Choáng tất cả kẻ địch trong None giây Tín...",
+      "description": "Nổi Loạn nhận Máu và thêm Khiên/ST cho mỗi đồng minh đứng cạnh.",
       "color": "#F59E0B",
       "isOrigin": true,
-      "teamWide": true,
+      "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "20% SMCK/SMPT",
           "tier": "bronze",
           "bonus": {
-            "hp": 113
-          }
+            "hp": 120
+          },
+          "label": "+120 Máu & Khiên cạnh nhau"
         },
         {
           "count": 5,
-          "label": "40% SMCK/SMPT, 12% Máu",
           "tier": "silver",
           "bonus": {
-            "hp": 113
-          }
+            "hp": 240
+          },
+          "label": "+240 Máu & Khiên cạnh nhau"
         },
         {
           "count": 7,
-          "label": "45% SMCK/SMPT, 15% Máu, đồng thời Làm Choáng tất cả kẻ địch trong 2 giây",
-          "tier": "prismatic",
+          "tier": "gold",
           "bonus": {
-            "hp": 113
-          }
+            "hp": 380
+          },
+          "label": "+380 Máu & Khiên cạnh nhau"
         },
         {
           "count": 10,
-          "label": "Tín hiệu khói kích hoạt khi Bắt Đầu Giao Tranh và sau mỗi 12 giây.",
           "tier": "prismatic",
           "bonus": {
-            "hp": 113
-          }
+            "hp": 600
+          },
+          "label": "+600 Máu & Khiên tối thượng"
         }
       ],
       "mechanicKey": "rebel",
@@ -978,7 +977,7 @@
           "label": "100% Mana, các Kỹ Năng sẽ hồi máu cho một đồng minh bằng 20% sát thương đã gây ra",
           "tier": "prismatic",
           "bonus": {
-            "manaPerSec": 1.0
+            "manaPerSec": 6
           }
         }
       ]
@@ -1102,7 +1101,7 @@
       "ability": {
         "name": "Đột Biến Nguy Hiểm",
         "type": "shieldBuff",
-        "description": "Nhận (SMPT) Chống Chịu và ban cho đồng minh đã gây nhiều sát thương nhất trong vòng này 120/160% Tốc Độ Đánh, giảm dần trong 4 giây.",
+        "description": "Nhận 210 / 315 / 472.5 Chống Chịu và ban cho đồng minh đã gây nhiều sát thương nhất trong vòng này 120/160% Tốc Độ Đánh, giảm dần trong 4 giây.",
         "power": 210,
         "isMagic": false,
         "radius": 1,
@@ -1141,7 +1140,7 @@
       "ability": {
         "name": "Hỏa Lực Yểm Trợ",
         "type": "lineShot",
-        "description": "Bắn ra một cặp tên lửa vào mục tiêu. Đồng minh chạm vào tên lửa nhận được (SMPT) Lá Chắn trong 3 giây. Khi va chạm, tên lửa sẽ gây (SMPT) sát thương phép lên mục tiêu và (SMPT) sát thương phép lên những kẻ địch liền kề.",
+        "description": "Bắn ra một cặp tên lửa vào mục tiêu. Đồng minh chạm vào tên lửa nhận được 120 / 186 / 288 Lá Chắn trong 3 giây. Khi va chạm, tên lửa sẽ gây 384 / 595.2 / 921.6 sát thương phép lên mục tiêu và 384 / 595.2 / 921.6 sát thương phép lên những kẻ địch liền kề.",
         "power": 384,
         "isMagic": true,
         "radius": 1,
@@ -1180,7 +1179,7 @@
       "ability": {
         "name": "Quái Vật Đóng Hộp",
         "type": "dashStrike",
-        "description": "Ném một hộp đạn vào mục tiêu, gây (SMPT) sát thương phép lên chúng và giải phóng 4/8 quái vật. Quái vật tấn công 5 lần và gây (SMPT) sát thương phép mỗi đòn đánh.",
+        "description": "Ném một hộp đạn vào mục tiêu, gây 296 / 458.8 / 710.4 sát thương phép lên chúng và giải phóng 4/8 quái vật. Quái vật tấn công 5 lần và gây 296 / 458.8 / 710.4 sát thương phép mỗi đòn đánh.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -1219,7 +1218,7 @@
       "ability": {
         "name": "Đòn Thích Ứng",
         "type": "assassinStrike",
-        "description": "Sút vào mục tiêu, gây (SMCK/SMPT) Sát Thương Thích Ứng. Hồi máu bằng 33% sát thương đã gây ra. Sát Thương Thích Ứng: Gây loại sát thương mà mục tiêu ít có sức chống chịu hơn",
+        "description": "Sút vào mục tiêu, gây 265 / 397.5 / 596.2 Sát Thương Thích Ứng. Hồi máu bằng 33% sát thương đã gây ra. Sát Thương Thích Ứng: Gây loại sát thương mà mục tiêu ít có sức chống chịu hơn",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -1258,7 +1257,7 @@
       "ability": {
         "name": "Trường Điện Từ",
         "type": "shieldBuff",
-        "description": "Nội Tại: Nếu sống sót sau khi chịu sát thương, gây 3% sát thương hấp thụ dưới dạng sát thương phép lên mục tiêu. Kích Hoạt: Nhận (SMPT) Lá Chắn trong 4 giây. Sốc điện 3 kẻ địch gần nhất và gây (SMPT) sát thương phép,...",
+        "description": "Nội Tại: Nếu sống sót sau khi chịu sát thương, gây 3% sát thương hấp thụ dưới dạng sát thương phép lên mục tiêu. Kích Hoạt: Nhận 500 / 775 / 1200 Lá Chắn trong 4 giây. Sốc điện 3 kẻ địch gần nhất và gây 345 / 534.8 / 828 sát thương phép,...",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -1297,12 +1296,12 @@
       "ability": {
         "name": "Đội Đập Phá",
         "type": "shieldBuff",
-        "description": "Nhận (SMPT) Lá Chắn trong 3 giây, sau đó Làm Choáng mục tiêu trong 1.5 giây. Quật chúng xuống đất, gây (SMCK) sát thương vật lý lên chúng và tạo ra một đợt sóng năng lượng trên hàng của chúng. Kẻ địch trúng đòn sẽ...",
+        "description": "Nhận 325 / 503.8 / 780 Lá Chắn trong 3 giây, sau đó Làm Choáng mục tiêu trong 1.5 giây. Quật chúng xuống đất, gây 455 / 682.5 / 1023.8 sát thương vật lý lên chúng và tạo ra một đợt sóng năng lượng trên hàng của chúng. Kẻ địch trúng đòn sẽ...",
         "power": 455,
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 3.0,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1336,7 +1335,7 @@
       "ability": {
         "name": "Không Kích",
         "type": "multiShot",
-        "description": "Chuyển sang tư thế bắn tỉa và gọi một chiếc tàu bay lượn quanh chiến trường trong 5 giây, thả xuống 4/20 quả bom vào các khu vực đông kẻ địch ngẫu nhiên trong thời gian này. Các quả bom gây (SMCK/SMPT) sát thương vật...",
+        "description": "Chuyển sang tư thế bắn tỉa và gọi một chiếc tàu bay lượn quanh chiến trường trong 5 giây, thả xuống 4/20 quả bom vào các khu vực đông kẻ địch ngẫu nhiên trong thời gian này. Các quả bom gây 600 / 900 / 1350 sát thương vật...",
         "power": 600,
         "isMagic": false,
         "radius": 1,
@@ -1376,7 +1375,7 @@
       "ability": {
         "name": "Chia Cắt Thời Gian",
         "type": "summonUnit",
-        "description": "Triệu hồi hàng loạt dư ảnh để tấn công, gây (SMPT) sát thương phép lên mục tiêu và (SMPT) sát thương phép lên 2/4 kẻ địch khác ở gần. Dư ảnh sẽ làm giảm Kháng Phép của mục tiêu đi 5 cho đến hết giao tranh.",
+        "description": "Triệu hồi hàng loạt dư ảnh để tấn công, gây 435 / 674.2 / 1044 sát thương phép lên mục tiêu và 435 / 674.2 / 1044 sát thương phép lên 2/4 kẻ địch khác ở gần. Dư ảnh sẽ làm giảm Kháng Phép của mục tiêu đi 5 cho đến hết giao tranh.",
         "power": 435,
         "isMagic": true,
         "radius": 1,
@@ -1415,7 +1414,7 @@
       "ability": {
         "name": "Công Nghệ Lỗi Thời",
         "type": "shieldBuff",
-        "description": "Nội Tại: Giảm 15/25 tất cả sát thương nhận vào. Mỗi giây, phóng ra tia điện gây (SMPT) sát thương phép lên các kẻ địch liền kề.",
+        "description": "Nội Tại: Giảm 15/25 tất cả sát thương nhận vào. Mỗi giây, phóng ra tia điện gây 195 / 302.2 / 468 sát thương phép lên các kẻ địch liền kề.",
         "power": 195,
         "isMagic": true,
         "radius": 1,
@@ -1454,7 +1453,7 @@
       "ability": {
         "name": "Tiếng Gọi Máy Móc",
         "type": "summonUnit",
-        "description": "Triệu hồi một cánh cổng dài 5 ô xuyên qua mục tiêu. Kẻ địch trúng chiêu nhận (SMPT) sát thương phép và bị Cào Xé 20% trong 4 giây. Malzahar lây lan 5 cộng dồn truyền nhiễm giữa những kẻ địch trúng chiêu. Truyền nhiễm...",
+        "description": "Triệu hồi một cánh cổng dài 5 ô xuyên qua mục tiêu. Kẻ địch trúng chiêu nhận 390 / 604.5 / 936 sát thương phép và bị Cào Xé 20% trong 4 giây. Malzahar lây lan 5 cộng dồn truyền nhiễm giữa những kẻ địch trúng chiêu. Truyền nhiễm...",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -1493,7 +1492,7 @@
       "ability": {
         "name": "Suýt Quá Liều",
         "type": "knockupSlam",
-        "description": "Trở nên kích động và hồi lại (MáuSMPT) trong vòng 2 giây. Khi đang kích động, gây (SMPT) sát thương phép mỗi giây lên những kẻ địch gần bên. Sau đó, gây (Máu) sát thương phép lên tất cả kẻ địch trong phạm vi 2 ô....",
+        "description": "Trở nên kích động và hồi lại (MáuSMPT) trong vòng 2 giây. Khi đang kích động, gây 660 / 1023 / 1584 sát thương phép mỗi giây lên những kẻ địch gần bên. Sau đó, gây (Máu) sát thương phép lên tất cả kẻ địch trong phạm vi 2 ô....",
         "power": 660,
         "isMagic": true,
         "radius": 1,
@@ -1532,7 +1531,7 @@
       "ability": {
         "name": "Nhắm Mắt Bắn Bừa",
         "type": "multiShot",
-        "description": "Trong 8 đòn đánh tiếp theo, nhận 85% Tốc Độ Đánh, tầm đánh vô hạn và thay thế đòn đánh bằng tia xuyên phá nhắm tới những kẻ địch ngẫu nhiên. Tia xuyên phá gây (SMCK) sát thương vật lý, giảm đi 40/20% với mỗi kẻ địch...",
+        "description": "Trong 8 đòn đánh tiếp theo, nhận 85% Tốc Độ Đánh, tầm đánh vô hạn và thay thế đòn đánh bằng tia xuyên phá nhắm tới những kẻ địch ngẫu nhiên. Tia xuyên phá gây 455 / 682.5 / 1023.8 sát thương vật lý, giảm đi 40/20% với mỗi kẻ địch...",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -1571,7 +1570,7 @@
       "ability": {
         "name": "Phóng Phi Tiêu",
         "type": "dashStrike",
-        "description": "Phóng ra 1 phi tiêu vào mục tiêu, gây (SMPT) sát thương phép và đánh dấu chúng để chúng nhận thêm 15% sát thương trong 4 giây. Sau đó lướt khỏi mục tiêu. Sau một thoáng trễ, lướt về phía chúng và gây (SMPT) sát...",
+        "description": "Phóng ra 1 phi tiêu vào mục tiêu, gây 172 / 266.6 / 412.8 sát thương phép và đánh dấu chúng để chúng nhận thêm 15% sát thương trong 4 giây. Sau đó lướt khỏi mục tiêu. Sau một thoáng trễ, lướt về phía chúng và gây 172 / 266.6 / 412.8 sát...",
         "power": 172,
         "isMagic": true,
         "radius": 1,
@@ -1610,7 +1609,7 @@
       "ability": {
         "name": "Song Thú Chưởng",
         "type": "knockupSlam",
-        "description": "Túm lấy kẻ địch từ hai phía và đập mạnh chúng vào nhau, gây (SMPT) sát thương và Làm Choáng chúng trong 1.5/2 giây. Nếu chỉ có 1 kẻ địch bị kéo, sát thương và thời gian Làm Choáng được tăng thêm 50%.",
+        "description": "Túm lấy kẻ địch từ hai phía và đập mạnh chúng vào nhau, gây 270 / 418.5 / 648 sát thương và Làm Choáng chúng trong 1.5/2 giây. Nếu chỉ có 1 kẻ địch bị kéo, sát thương và thời gian Làm Choáng được tăng thêm 50%.",
         "power": 270,
         "isMagic": true,
         "radius": 1,
@@ -1650,7 +1649,7 @@
       "ability": {
         "name": "Tinh Hoa Tuôn Chảy",
         "type": "multiShot",
-        "description": "Bắn một luồng năng lượng vào mục tiêu hiện tại, gây (SMCK) sát thương vật lý lên tất cả kẻ địch trong phạm vi 1 ô. Sau đó gây (SMCK) sát thương vật lý lên kẻ địch ở trung tâm của vụ nổ.",
+        "description": "Bắn một luồng năng lượng vào mục tiêu hiện tại, gây 345 / 517.5 / 776.2 sát thương vật lý lên tất cả kẻ địch trong phạm vi 1 ô. Sau đó gây 345 / 517.5 / 776.2 sát thương vật lý lên kẻ địch ở trung tâm của vụ nổ.",
         "power": 345,
         "isMagic": false,
         "radius": 1,
@@ -1689,7 +1688,7 @@
       "ability": {
         "name": "Thử Thách Linh Hồn",
         "type": "knockupSlam",
-        "description": "Nhận 50/90% Chống Chịu trong 3 giây. Trong thời gian này, hút (SMPT) Máu từ 4/10 kẻ địch gần nhất. Sau đó dậm xuống mặt đất, gây (Giáp/KP) sát thương phép lên tất kẻ địch trong phạm vi 2 ô.",
+        "description": "Nhận 50/90% Chống Chịu trong 3 giây. Trong thời gian này, hút 455 / 705.2 / 1092 Máu từ 4/10 kẻ địch gần nhất. Sau đó dậm xuống mặt đất, gây (Giáp/KP) sát thương phép lên tất kẻ địch trong phạm vi 2 ô.",
         "power": 455,
         "isMagic": true,
         "radius": 1,
@@ -1728,7 +1727,7 @@
       "ability": {
         "name": "Rìu Xoay",
         "type": "spinWhirlwind",
-        "description": "Nội Tại: Nếu Draven đang có một rìu xoay cường hóa trên tay, đòn đánh kế tiếp sẽ ném chiếc rìu này, gây tổng cộng (SMCK) sát thương vật lý. Rìu xoay cường hóa sẽ bật trở lại Draven sau khi đánh trúng một kẻ địch....",
+        "description": "Nội Tại: Nếu Draven đang có một rìu xoay cường hóa trên tay, đòn đánh kế tiếp sẽ ném chiếc rìu này, gây tổng cộng 195 / 292.5 / 438.8 sát thương vật lý. Rìu xoay cường hóa sẽ bật trở lại Draven sau khi đánh trúng một kẻ địch....",
         "power": 195,
         "isMagic": false,
         "radius": 2,
@@ -1768,7 +1767,7 @@
       "ability": {
         "name": "Xuyên Tâm Kích",
         "type": "shieldBuff",
-        "description": "Nhận (SMPT) Lá Chắn trong 4 giây. Xiên kẻ địch trên một đường thẳng, gây (SMPT) sát thương phép, đồng thời đánh cắp 12/15 Giáp và Kháng Phép của những kẻ địch trúng chiêu.",
+        "description": "Nhận 350 / 542.5 / 840 Lá Chắn trong 4 giây. Xiên kẻ địch trên một đường thẳng, gây 180 / 279 / 432 sát thương phép, đồng thời đánh cắp 12/15 Giáp và Kháng Phép của những kẻ địch trúng chiêu.",
         "power": 180,
         "isMagic": true,
         "radius": 1,
@@ -1807,7 +1806,7 @@
       "ability": {
         "name": "Gai Chướng Khí",
         "type": "aoeBlast",
-        "description": "Tấn công mục tiêu gây (SMPT) sát thương phép. Mỗi lần tung chiêu thứ ba sẽ phun khí độc vào 2 kẻ địch trong phạm vi 3 ô, gây (SMPT) sát thương phép lên mỗi mục tiêu.",
+        "description": "Tấn công mục tiêu gây 345 / 534.8 / 828 sát thương phép. Mỗi lần tung chiêu thứ ba sẽ phun khí độc vào 2 kẻ địch trong phạm vi 3 ô, gây 345 / 534.8 / 828 sát thương phép lên mỗi mục tiêu.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -1847,7 +1846,7 @@
       "ability": {
         "name": "Truyền Máu",
         "type": "dashStrike",
-        "description": "Hồi (SMPT) Máu và gây (SMPT) sát thương phép lên mục tiêu.",
+        "description": "Hồi 210 / 325.5 / 504 Máu và gây 210 / 325.5 / 504 sát thương phép lên mục tiêu.",
         "power": 210,
         "isMagic": true,
         "radius": 1,
@@ -1879,7 +1878,7 @@
       "armor": 59,
       "mr": 55,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 80,
       "spriteArchetype": "tank",
       "primaryColor": "#84CC16",
       "secondaryColor": "#1E293B",
@@ -1887,12 +1886,12 @@
       "ability": {
         "name": "Kén Nhện",
         "type": "dashStrike",
-        "description": "Nhảy tới một ô cạnh bên và bọc kén tất cả kẻ địch trong phạm vi 2 ô, Làm Choáng chúng trong 2/8 giây và gây (SMPT) sát thương phép. Hồi (SMPT) Máu.",
+        "description": "Nhảy tới một ô cạnh bên và bọc kén tất cả kẻ địch trong phạm vi 2 ô, Làm Choáng chúng trong 2/8 giây và gây 296 / 458.8 / 710.4 sát thương phép. Hồi 296 / 458.8 / 710.4 Máu.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1926,9 +1925,9 @@
       "ability": {
         "name": "Dây Xích Vận Mệnh",
         "type": "chainLightning",
-        "description": "Xích 4/20 kẻ địch gần nhất lại với nhau trong 5 giây, gây (SMPT) sát thương phép chia đều lên chúng. Khi một kẻ địch nhận sát thương, 25/100% lượng sát thương đó sẽ được chia đều lên những kẻ địch khác dưới dạng sát...",
+        "description": "Xích 4/20 kẻ địch gần nhất lại với nhau trong 5 giây, gây 870 / 1305 / 1957.5 sát thương phép chia đều lên chúng. Khi một kẻ địch nhận sát thương, 25/100% lượng sát thương đó sẽ được chia đều lên những kẻ địch khác dưới dạng sát...",
         "power": 870,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1965,7 +1964,7 @@
       "ability": {
         "name": "TIẾN BỘ!",
         "type": "multiShot",
-        "description": "Bắn ra 5/7 tên lửa vào những kẻ địch ngẫu nhiên, gây (SMPT) sát thương phép. Mỗi lần thi triển bắn ra thêm 1 tên lửa so với lần trước.",
+        "description": "Bắn ra 5/7 tên lửa vào những kẻ địch ngẫu nhiên, gây 455 / 705.2 / 1092 sát thương phép. Mỗi lần thi triển bắn ra thêm 1 tên lửa so với lần trước.",
         "power": 455,
         "isMagic": true,
         "radius": 2,
@@ -1996,7 +1995,7 @@
       "armor": 65,
       "mr": 60,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "mecha",
       "primaryColor": "#84CC16",
       "secondaryColor": "#1E293B",
@@ -2004,7 +2003,7 @@
       "ability": {
         "name": "Rải Bom",
         "type": "summonUnit",
-        "description": "Nội Tại: Triệu hồi một Lò Rèn Hextech có thể di chuyển được. Khi tung chiêu, 3 đồng minh gần nó nhất nhận được (SMPT) Lá Chắn trong 4 giây. Nếu nó đã bị tiêu diệt, hồi sinh nó với 100% Máu. Kích Hoạt: Triệu hồi 2...",
+        "description": "Nội Tại: Triệu hồi một Lò Rèn Hextech có thể di chuyển được. Khi tung chiêu, 3 đồng minh gần nó nhất nhận được 275 / 426.2 / 660 Lá Chắn trong 4 giây. Nếu nó đã bị tiêu diệt, hồi sinh nó với 100% Máu. Kích Hoạt: Triệu hồi 2...",
         "power": 390,
         "isMagic": false,
         "radius": 1,
@@ -2043,7 +2042,7 @@
       "ability": {
         "name": "Cú Cắn Tuyệt Vọng",
         "type": "knockupSlam",
-        "description": "Hồi (SMPT) Máu và cắn vào mục tiêu gây (SMCK) sát thương vật lý. Cả hai hiệu ứng có thể tăng tối đa 75% dựa trên Máu đã mất của Trundle.",
+        "description": "Hồi 220 / 330 / 495 Máu và cắn vào mục tiêu gây 220 / 330 / 495 sát thương vật lý. Cả hai hiệu ứng có thể tăng tối đa 75% dựa trên Máu đã mất của Trundle.",
         "power": 220,
         "isMagic": false,
         "radius": 1,
@@ -2082,7 +2081,7 @@
       "ability": {
         "name": "Bom Chồng Bom",
         "type": "laserBeam",
-        "description": "Ném một quả bom vào mục tiêu, gây (SMPT) sát thương phép. 3 quả bom nhỏ sẽ văng ra, gây (SMPT) sát thương phép lên những kẻ địch ngẫu nhiên.",
+        "description": "Ném một quả bom vào mục tiêu, gây 270 / 418.5 / 648 sát thương phép. 3 quả bom nhỏ sẽ văng ra, gây 270 / 418.5 / 648 sát thương phép lên những kẻ địch ngẫu nhiên.",
         "power": 270,
         "isMagic": true,
         "radius": 1,
@@ -2122,7 +2121,7 @@
       "ability": {
         "name": "Mưa Tên Lửa",
         "type": "meteorStrike",
-        "description": "Gọi xuống một hàng 5 tên lửa tại vị trí mục tiêu, gây (SMPT) sát thương phép, Vết Thương Sâu và 1% Thiêu Đốt lên các tướng trúng đòn trong 5 giây. Với mỗi tên lửa không đánh trúng mục tiêu, hồi lại 20 Năng Lượng. Nếu...",
+        "description": "Gọi xuống một hàng 5 tên lửa tại vị trí mục tiêu, gây 750 / 1125 / 1687.5 sát thương phép, Vết Thương Sâu và 1% Thiêu Đốt lên các tướng trúng đòn trong 5 giây. Với mỗi tên lửa không đánh trúng mục tiêu, hồi lại 20 Năng Lượng. Nếu...",
         "power": 750,
         "isMagic": false,
         "radius": 2,
@@ -2161,7 +2160,7 @@
       "ability": {
         "name": "Truy Sát Phế Phẩm",
         "type": "dashStrike",
-        "description": "Nhảy về phía kẻ địch có ít trang bị nhất trong phạm vi 4 ô. Chém 3 lần, gây tổng cộng (SMCK) sát thương vật lý. Nếu chúng bị tiêu diệt, nhảy đi lần nữa, gây ít hơn 30% sát thương.",
+        "description": "Nhảy về phía kẻ địch có ít trang bị nhất trong phạm vi 4 ô. Chém 3 lần, gây tổng cộng 224 / 336 / 504 sát thương vật lý. Nếu chúng bị tiêu diệt, nhảy đi lần nữa, gây ít hơn 30% sát thương.",
         "power": 224,
         "isMagic": false,
         "radius": 1,
@@ -2240,7 +2239,7 @@
       "ability": {
         "name": "Cặn Thải Công Kích",
         "type": "knockupSlam",
-        "description": "Hồi lại (MáuSMPT) trong vòng 1.5 giây. Trong thời gian tác dụng, nâng mục tiêu lên không trung, Làm Choáng chúng và gây (SMCK) sát thương vật lý. Sau đó, quật chúng xuống đất, gây (SMCK) sát thương vật lý lên tất cả...",
+        "description": "Hồi lại (MáuSMPT) trong vòng 1.5 giây. Trong thời gian tác dụng, nâng mục tiêu lên không trung, Làm Choáng chúng và gây 325 / 487.5 / 731.2 sát thương vật lý. Sau đó, quật chúng xuống đất, gây 325 / 487.5 / 731.2 sát thương vật lý lên tất cả...",
         "power": 325,
         "isMagic": false,
         "radius": 1,
@@ -2279,7 +2278,7 @@
       "ability": {
         "name": "Pháo Đài Piltover",
         "type": "shieldBuff",
-        "description": "Nhận (SMPT) Lá Chắn trong 4 giây. Lá Chắn này chuyển hướng 50% sát thương đồng minh liền kề gánh chịu. Khi lá chắn hết hiệu lực, gây (SMPT) sát thương phép theo phạm vi hình nón.",
+        "description": "Nhận 600 / 930 / 1440 Lá Chắn trong 4 giây. Lá Chắn này chuyển hướng 50% sát thương đồng minh liền kề gánh chịu. Khi lá chắn hết hiệu lực, gây 225 / 348.8 / 540 sát thương phép theo phạm vi hình nón.",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -2318,7 +2317,7 @@
       "ability": {
         "name": "Cấp Thuốc Chiến Trường",
         "type": "healTeam",
-        "description": "Nội Tại: Khi hồi máu, đồng thời hồi máu cho 2 đồng minh gần nhất bằng 25% giá trị gốc. Kích Hoạt: Hồi (SMPT) Máu và tấn công mục tiêu gây (SMPT) sát thương phép.",
+        "description": "Nội Tại: Khi hồi máu, đồng thời hồi máu cho 2 đồng minh gần nhất bằng 25% giá trị gốc. Kích Hoạt: Hồi 283 / 424.5 / 636.8 Máu và tấn công mục tiêu gây 283 / 424.5 / 636.8 sát thương phép.",
         "power": 283,
         "isMagic": false,
         "radius": 2,
@@ -2357,7 +2356,7 @@
       "ability": {
         "name": "Xả Đạn Hàng Loạt",
         "type": "assassinStrike",
-        "description": "Bắn 6 phát đạn về phía kẻ địch ở xa nhất gây (SMCK) sát thương vật lý lên kẻ địch đầu tiên trúng chiêu.",
+        "description": "Bắn 6 phát đạn về phía kẻ địch ở xa nhất gây 195 / 292.5 / 438.8 sát thương vật lý lên kẻ địch đầu tiên trúng chiêu.",
         "power": 195,
         "isMagic": false,
         "radius": 1,
@@ -2397,7 +2396,7 @@
       "ability": {
         "name": "Món Đồ Chơi Lập Dị",
         "type": "aoeBlast",
-        "description": "Thả một chú khỉ lao về phía khu vực đông kẻ địch nhất, phát nổ trong bán kính 2 ô khi va chạm. Kẻ địch trúng chiêu sẽ nhận (SMPT) sát thương phép, giảm đi 30/25% với mỗi ô khoảng cách tính từ tâm vụ nổ. Gây Vết...",
+        "description": "Thả một chú khỉ lao về phía khu vực đông kẻ địch nhất, phát nổ trong bán kính 2 ô khi va chạm. Kẻ địch trúng chiêu sẽ nhận 283 / 424.5 / 636.8 sát thương phép, giảm đi 30/25% với mỗi ô khoảng cách tính từ tâm vụ nổ. Gây Vết...",
         "power": 283,
         "isMagic": false,
         "radius": 1,
@@ -2436,7 +2435,7 @@
       "ability": {
         "name": "Chó Săn của Thành Phố Ngầm",
         "type": "knockupSlam",
-        "description": "Dừng tấn công và tiến vào thế thủ trong 2.5 giây, nhận thêm (SMPT) Giáp và Kháng Phép. Đòn đánh kế tiếp của Vander được thay thế bằng một cú đánh gây (SMCK) sát thương vật lý, tăng thêm (SMCK) sát thương vật lý với...",
+        "description": "Dừng tấn công và tiến vào thế thủ trong 2.5 giây, nhận thêm 265 / 397.5 / 596.2 Giáp và Kháng Phép. Đòn đánh kế tiếp của Vander được thay thế bằng một cú đánh gây 265 / 397.5 / 596.2 sát thương vật lý, tăng thêm 265 / 397.5 / 596.2 sát thương vật lý với...",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2475,7 +2474,7 @@
       "ability": {
         "name": "Bất Ngờ Từ Hầm Thải",
         "type": "knockupSlam",
-        "description": "Quăng bom vào 3 kẻ địch gần nhất, Làm Choáng chúng trong 1.5/1.8 giây và gây (SMPT) sát thương phép lên mỗi mục tiêu. Hồi (SMPT) Máu.",
+        "description": "Quăng bom vào 3 kẻ địch gần nhất, Làm Choáng chúng trong 1.5/1.8 giây và gây 240 / 372 / 576 sát thương phép lên mỗi mục tiêu. Hồi 240 / 372 / 576 Máu.",
         "power": 240,
         "isMagic": true,
         "radius": 1,
@@ -2515,7 +2514,7 @@
       "ability": {
         "name": "SỨC MẠNH THÂY MA!!",
         "type": "aoeBlast",
-        "description": "Trong 3 giây, nhận (SMPT) Chống Chịu và tạo ra một đám mây độc rộng 2 ô, gây (SMPT) sát thương phép lên những kẻ địch bên trong. Sau đó, phát nổ đám mây và gây (SMPT) sát thương phép lên tất cả kẻ địch bên trong....",
+        "description": "Trong 3 giây, nhận 225 / 348.8 / 540 Chống Chịu và tạo ra một đám mây độc rộng 2 ô, gây 225 / 348.8 / 540 sát thương phép lên những kẻ địch bên trong. Sau đó, phát nổ đám mây và gây 225 / 348.8 / 540 sát thương phép lên tất cả kẻ địch bên trong....",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -2554,7 +2553,7 @@
       "ability": {
         "name": "Hủy Hoại Mọi Thứ",
         "type": "lineShot",
-        "description": "Jinx hoán chuyển giữa Giật Bắn, Lựu Đạn Ma Hỏa và Tên Lửa Tận Diệt khi thi triển kỹ năng. Giật Bắn: Gây (SMCK) sát thương vật lý lên kẻ địch trên một đường thẳng và Làm Choáng chúng trong 1.5/10 giây. Lựu Đạn Ma Hỏa:...",
+        "description": "Jinx hoán chuyển giữa Giật Bắn, Lựu Đạn Ma Hỏa và Tên Lửa Tận Diệt khi thi triển kỹ năng. Giật Bắn: Gây 600 / 900 / 1350 sát thương vật lý lên kẻ địch trên một đường thẳng và Làm Choáng chúng trong 1.5/10 giây. Lựu Đạn Ma Hỏa:...",
         "power": 600,
         "isMagic": false,
         "radius": 1,
@@ -2585,7 +2584,7 @@
       "armor": 20,
       "mr": 20,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "archer",
       "primaryColor": "#84CC16",
       "secondaryColor": "#1E293B",
@@ -2593,7 +2592,7 @@
       "ability": {
         "name": "Nguồn Điện Di Động",
         "type": "spinWhirlwind",
-        "description": "Nội Tại: Mỗi đòn đánh thứ 3 sẽ được thay thế bằng một tia điện gây (SMCK) sát thương vật lý lên mục tiêu và (SMCK) sát thương vật lý lên 2 kẻ địch ở gần.",
+        "description": "Nội Tại: Mỗi đòn đánh thứ 3 sẽ được thay thế bằng một tia điện gây 265 / 397.5 / 596.2 sát thương vật lý lên mục tiêu và 265 / 397.5 / 596.2 sát thương vật lý lên 2 kẻ địch ở gần.",
         "power": 265,
         "isMagic": false,
         "radius": 2,
@@ -2632,7 +2631,7 @@
       "ability": {
         "name": "Combo 1-2-3",
         "type": "knockupSlam",
-        "description": "Đấm nhanh mục tiêu 2 lần, gây (SMCK) sát thương vật lý mỗi cú đấm. Sau đó đấm móc chúng, gây (SMCK/SMPT) sát thương vật lý và hất tung chúng trong thoáng chốc.",
+        "description": "Đấm nhanh mục tiêu 2 lần, gây 195 / 292.5 / 438.8 sát thương vật lý mỗi cú đấm. Sau đó đấm móc chúng, gây 195 / 292.5 / 438.8 sát thương vật lý và hất tung chúng trong thoáng chốc.",
         "power": 195,
         "isMagic": false,
         "radius": 1,
@@ -2671,7 +2670,7 @@
       "ability": {
         "name": "Thủy Triều Đại Dương",
         "type": "lineShot",
-        "description": "Phóng ra một con sóng nước nảy 3 lần lên những kẻ địch trong phạm vi 3 ô và gây (SMPT) sát thương phép.",
+        "description": "Phóng ra một con sóng nước nảy 3 lần lên những kẻ địch trong phạm vi 3 ô và gây 224 / 347.2 / 537.6 sát thương phép.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -2710,7 +2709,7 @@
       "ability": {
         "name": "Oanh Tạc Tứ Phía",
         "type": "multiShot",
-        "description": "Khóa mục tiêu hiện tại và thả bom bay đến một vị trí gần bên, bắn ra 21/35 tiên lửa chia đều lên mục tiêu và tất cả kẻ địch trong phạm vi 2 ô. Mỗi tên lửa gây (SMCK) sát thương vật lý và giảm Giáp đi 1. Mỗi tên lửa...",
+        "description": "Khóa mục tiêu hiện tại và thả bom bay đến một vị trí gần bên, bắn ra 21/35 tiên lửa chia đều lên mục tiêu và tất cả kẻ địch trong phạm vi 2 ô. Mỗi tên lửa gây 455 / 682.5 / 1023.8 sát thương vật lý và giảm Giáp đi 1. Mỗi tên lửa...",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -2749,7 +2748,7 @@
       "ability": {
         "name": "Công Lý Demacia",
         "type": "shieldBuff",
-        "description": "Nội Tại: Sau khi gây sát thương, hồi lại (Máu) Máu. Kích Hoạt: Nhận (MáuSMPT) Lá Chắn trong 4 giây. Giáng xuống một thanh kiếm khổng lồ, gây (SMCK) sát thương vật lý lên mục tiêu và (SMCK) sát thương vật lý lên kẻ...",
+        "description": "Nội Tại: Sau khi gây sát thương, hồi lại (Máu) Máu. Kích Hoạt: Nhận (MáuSMPT) Lá Chắn trong 4 giây. Giáng xuống một thanh kiếm khổng lồ, gây 455 / 682.5 / 1023.8 sát thương vật lý lên mục tiêu và 455 / 682.5 / 1023.8 sát thương vật lý lên kẻ...",
         "power": 455,
         "isMagic": false,
         "radius": 1,
@@ -2788,7 +2787,7 @@
       "ability": {
         "name": "Nỗi Buồn Lan Tỏa",
         "type": "aoeBlast",
-        "description": "Gây (SMPT) sát thương phép lên mục tiêu và tạo một vùng bóng tối bán kính 1 ô xung quanh chúng. Sau thoáng chốc, gây (SMPT) sát thương phép lên những kẻ địch vẫn còn đứng trong vùng đó.",
+        "description": "Gây 283 / 438.7 / 679.2 sát thương phép lên mục tiêu và tạo một vùng bóng tối bán kính 1 ô xung quanh chúng. Sau thoáng chốc, gây 283 / 438.7 / 679.2 sát thương phép lên những kẻ địch vẫn còn đứng trong vùng đó.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -2827,7 +2826,7 @@
       "ability": {
         "name": "Lưỡi Kiếm Quá Tải",
         "type": "assassinStrike",
-        "description": "Trong 6 giây, đòn đánh khiến những kẻ địch liền kề bị chảy máu, gây (SMCK) sát thương vật lý trong vòng 1 giây.",
+        "description": "Trong 6 giây, đòn đánh khiến những kẻ địch liền kề bị chảy máu, gây 265 / 397.5 / 596.2 sát thương vật lý trong vòng 1 giây.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -2866,7 +2865,7 @@
       "ability": {
         "name": "Tàn Sát",
         "type": "spinWhirlwind",
-        "description": "Xoay rìu, gây (SMCK) sát thương vật lý lên những kẻ địch liền kề và hồi (SMPT) Máu. Đặt một hiệu ứng chảy máu lên mục tiêu, gây (SMCK) sát thương vật lý trong vòng 4 giây.",
+        "description": "Xoay rìu, gây 175 / 262.5 / 393.8 sát thương vật lý lên những kẻ địch liền kề và hồi 175 / 262.5 / 393.8 Máu. Đặt một hiệu ứng chảy máu lên mục tiêu, gây 175 / 262.5 / 393.8 sát thương vật lý trong vòng 4 giây.",
         "power": 175,
         "isMagic": false,
         "radius": 2,
@@ -2905,7 +2904,7 @@
       "ability": {
         "name": "Vũ Điệu Thách Thức",
         "type": "shieldBuff",
-        "description": "Chuyển sang thế thủ và nhận (SMPT) Lá Chắn giảm dần trong vòng 3 giây. Khi lá chắn biến mất, gây (SMPT) sát thương phép + 30% lượng sát thương đã hấp thụ lên các kẻ địch xung quanh và phía trước Irelia.",
+        "description": "Chuyển sang thế thủ và nhận 475 / 736.2 / 1140 Lá Chắn giảm dần trong vòng 3 giây. Khi lá chắn biến mất, gây 283 / 438.7 / 679.2 sát thương phép + 30% lượng sát thương đã hấp thụ lên các kẻ địch xung quanh và phía trước Irelia.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -2945,7 +2944,7 @@
       "ability": {
         "name": "Thợ Săn Vô Song",
         "type": "dashStrike",
-        "description": "Ambessa chuyển giữa hai lối đánh khi thi triển: Xích: Nhận +1 Tầm Đánh. Đòn đánh thường gây (SMCK) sát thương vật lý. Khi tung chiêu, lướt về phía mục tiêu và quật xích theo hình bán nguyệt, gây (SMCK) sát thương vật...",
+        "description": "Ambessa chuyển giữa hai lối đánh khi thi triển: Xích: Nhận +1 Tầm Đánh. Đòn đánh thường gây 455 / 682.5 / 1023.8 sát thương vật lý. Khi tung chiêu, lướt về phía mục tiêu và quật xích theo hình bán nguyệt, gây 455 / 682.5 / 1023.8 sát thương vật...",
         "power": 455,
         "isMagic": false,
         "radius": 1,
@@ -2984,9 +2983,9 @@
       "ability": {
         "name": "Rễ Cây Trói Buộc",
         "type": "aoeBlast",
-        "description": "Phóng dây leo về phía mục tiêu hiện tại, Làm Choáng chúng trong 1 giây và gây (SMPT) sát thương phép. Sau đó những dây leo nhỏ hơn sẽ lan sang 2 kẻ địch gần nhất và gây (SMPT) sát thương phép lên chúng. Thưởng Thí...",
+        "description": "Phóng dây leo về phía mục tiêu hiện tại, Làm Choáng chúng trong 1 giây và gây 283 / 424.5 / 636.8 sát thương phép. Sau đó những dây leo nhỏ hơn sẽ lan sang 2 kẻ địch gần nhất và gây 283 / 424.5 / 636.8 sát thương phép lên chúng. Thưởng Thí...",
         "power": 283,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "stun",
         "ccDuration": 1.0,
@@ -3016,7 +3015,7 @@
       "armor": 53,
       "mr": 50,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "knight",
       "primaryColor": "#84CC16",
       "secondaryColor": "#1E293B",
@@ -3024,7 +3023,7 @@
       "ability": {
         "name": "Thu Hoạch Lửa Thiêu",
         "type": "lineShot",
-        "description": "Hồi lại (SMPT) Máu. Sau đó chém kiếm, gây (SMCK) sát thương vật lý lên những kẻ địch trên một đường thẳng. Nếu chỉ có 1 kẻ địch trúng chiêu, sát thương được tăng gấp đôi.",
+        "description": "Hồi lại 224 / 336 / 504 Máu. Sau đó chém kiếm, gây 224 / 336 / 504 sát thương vật lý lên những kẻ địch trên một đường thẳng. Nếu chỉ có 1 kẻ địch trúng chiêu, sát thương được tăng gấp đôi.",
         "power": 224,
         "isMagic": false,
         "radius": 1,
@@ -3063,7 +3062,7 @@
       "ability": {
         "name": "Nhật Thực",
         "type": "shieldBuff",
-        "description": "Vào thế thủ trong 3 giây, nhận (SMPT) Chống Chịu. Sau đó gây (SMPT) sát thương phép lên những kẻ địch liền kề.",
+        "description": "Vào thế thủ trong 3 giây, nhận 175 / 271.2 / 420 Chống Chịu. Sau đó gây 175 / 271.2 / 420 sát thương phép lên những kẻ địch liền kề.",
         "power": 175,
         "isMagic": true,
         "radius": 1,
@@ -3088,7 +3087,7 @@
         "sniper"
       ],
       "hp": 650,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.7,
       "range": 4,
       "armor": 25,
@@ -3102,7 +3101,7 @@
       "ability": {
         "name": "Nâng Cấp Môđun Cao Xạ",
         "type": "executeStrike",
-        "description": "Nội Tại: Đòn đánh gây thêm (SMPT) sát thương phép. Kích Hoạt: Nhận 25% Tốc Độ Đánh cộng dồn cho đến khi kết thúc giao tranh. Sau mỗi 3 lần thi triển, nhận +1 Tầm Đánh.",
+        "description": "Nội Tại: Đòn đánh gây thêm 345 / 517.5 / 776.2 sát thương phép. Kích Hoạt: Nhận 25% Tốc Độ Đánh cộng dồn cho đến khi kết thúc giao tranh. Sau mỗi 3 lần thi triển, nhận +1 Tầm Đánh.",
         "power": 345,
         "isMagic": false,
         "radius": 1,
@@ -3141,7 +3140,7 @@
       "ability": {
         "name": "Phi Bài",
         "type": "healTeam",
-        "description": "Ném ra 3 lá bài vào những mục tiêu khác nhau. Bài Xanh: Hồi (SMPT) Máu cho đồng minh thấp Máu nhất. Bài Đỏ: Gây (SMPT) sát thương phép lên khu vực có đông kẻ địch nhất. Bài Vàng: Gây (SMPT) sát thương phép lên mục...",
+        "description": "Ném ra 3 lá bài vào những mục tiêu khác nhau. Bài Xanh: Hồi 224 / 347.2 / 537.6 Máu cho đồng minh thấp Máu nhất. Bài Đỏ: Gây 224 / 347.2 / 537.6 sát thương phép lên khu vực có đông kẻ địch nhất. Bài Vàng: Gây 224 / 347.2 / 537.6 sát thương phép lên mục...",
         "power": 224,
         "isMagic": true,
         "radius": 2,
@@ -3180,7 +3179,7 @@
       "ability": {
         "name": "Lăng Kính Phòng Hộ",
         "type": "aoeBlast",
-        "description": "Trao (SMPT) Lá Chắn cho đồng minh có Máu hiện tại thấp nhất. Đòn đánh kế tiếp của Lux sẽ gây thêm (SMPT) sát thương phép.",
+        "description": "Trao 180 / 279 / 432 Lá Chắn cho đồng minh có Máu hiện tại thấp nhất. Đòn đánh kế tiếp của Lux sẽ gây thêm 283 / 438.7 / 679.2 sát thương phép.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -3219,7 +3218,7 @@
       "ability": {
         "name": "Móng Vuốt Thiết Giáp",
         "type": "summonUnit",
-        "description": "Nhận 40% Chống Chịu trong thoáng chốc và triệu hồi một móng vuốt khổng lồ, gây (SMPT) sát thương phép lên đường thẳng có nhiều kẻ địch nhất. 4 Kẻ địch gần nhất nhận thêm 25% sát thương và bị kéo về phía Mordekaiser....",
+        "description": "Nhận 40% Chống Chịu trong thoáng chốc và triệu hồi một móng vuốt khổng lồ, gây 390 / 604.5 / 936 sát thương phép lên đường thẳng có nhiều kẻ địch nhất. 4 Kẻ địch gần nhất nhận thêm 25% sát thương và bị kéo về phía Mordekaiser....",
         "power": 390,
         "isMagic": true,
         "radius": 1,
@@ -3258,7 +3257,7 @@
       "ability": {
         "name": "Linh Hồn Đọa Đày",
         "type": "dashStrike",
-        "description": "Nguyền rủa kẻ địch gần nhất chưa bị dính lời nguyền, gây (SMPT) sát thương phép trong vòng 10 giây và giảm hiệu lực của lá chắn chúng nhận được đi 50%.",
+        "description": "Nguyền rủa kẻ địch gần nhất chưa bị dính lời nguyền, gây 283 / 438.7 / 679.2 sát thương phép trong vòng 10 giây và giảm hiệu lực của lá chắn chúng nhận được đi 50%.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -3297,7 +3296,7 @@
       "ability": {
         "name": "Ngắm Bắn",
         "type": "multiShot",
-        "description": "Bắn 1 viên đạn pháo vào mục tiêu, gây (SMCK) sát thương vật lý. Nếu hạ gục mục tiêu, viên đạn pháo sẽ nảy vào kẻ địch gần nhất, gây ra sát thương vượt trội. Khi điều này xảy ra, nhận vĩnh viễn % Sức Mạnh Công Kích....",
+        "description": "Bắn 1 viên đạn pháo vào mục tiêu, gây 265 / 397.5 / 596.2 sát thương vật lý. Nếu hạ gục mục tiêu, viên đạn pháo sẽ nảy vào kẻ địch gần nhất, gây ra sát thương vượt trội. Khi điều này xảy ra, nhận vĩnh viễn % Sức Mạnh Công Kích....",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -3329,7 +3328,7 @@
       "armor": 53,
       "mr": 50,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "tank",
       "primaryColor": "#84CC16",
       "secondaryColor": "#1E293B",
@@ -3337,7 +3336,7 @@
       "ability": {
         "name": "Hóa Quỷ",
         "type": "shieldBuff",
-        "description": "Hồi lại (SMPT) Máu và hóa thăng hoa trong 6 giây. Khi đang thăng hoa, hồi (SMPT) Máu và gây (SMPT) sát thương phép lên những kẻ địch liền kề mỗi giây. Khi tham gia hạ gục, thời gian thăng hoa được kéo dài thêm 2 giây.",
+        "description": "Hồi lại 300 / 465 / 720 Máu và hóa thăng hoa trong 6 giây. Khi đang thăng hoa, hồi 300 / 465 / 720 Máu và gây 300 / 465 / 720 sát thương phép lên những kẻ địch liền kề mỗi giây. Khi tham gia hạ gục, thời gian thăng hoa được kéo dài thêm 2 giây.",
         "power": 300,
         "isMagic": true,
         "radius": 1,
@@ -3377,7 +3376,7 @@
       "ability": {
         "name": "Lựu Đạn Ăn Mòn",
         "type": "shieldBuff",
-        "description": "Bắn ra một bọc thuốc nổ, gây (SMCK) sát thương vật lý lên mục tiêu và (SMCK) sát thương vật lý lên những kẻ địch liền kề. Gây 20% Phân Ly lên tất cả kẻ địch trong 6 giây. Phân Ly: Giảm Giáp Hiệu ứng bổ sung thử...",
+        "description": "Bắn ra một bọc thuốc nổ, gây 265 / 397.5 / 596.2 sát thương vật lý lên mục tiêu và 265 / 397.5 / 596.2 sát thương vật lý lên những kẻ địch liền kề. Gây 20% Phân Ly lên tất cả kẻ địch trong 6 giây. Phân Ly: Giảm Giáp Hiệu ứng bổ sung thử...",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -3416,7 +3415,7 @@
       "ability": {
         "name": "Nghịch Sao!",
         "type": "assassinStrike",
-        "description": "Phóng một ngôi sao vào mục tiêu gây (SMPT) sát thương phép. Nó sẽ nảy đến kẻ địch ở xa nhất trong phạm vi 4 ô, và rồi nảy lại về mục tiêu. Hiệu ứng này lặp lại 2/4 lần, tấn công mục tiêu khác nhau mỗi lần.",
+        "description": "Phóng một ngôi sao vào mục tiêu gây 296 / 458.8 / 710.4 sát thương phép. Nó sẽ nảy đến kẻ địch ở xa nhất trong phạm vi 4 ô, và rồi nảy lại về mục tiêu. Hiệu ứng này lặp lại 2/4 lần, tấn công mục tiêu khác nhau mỗi lần.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -3454,7 +3453,7 @@
       "ability": {
         "name": "Truyền Dẫn Ma Thuật",
         "type": "dashStrike",
-        "description": "Lướt đến một ô ở gần, sau đó nhận 300/600/10000 Lá Chắn và trao Lá Chắn tương tự cho 2/2 đồng minh ở gần. 50/50% sát thương bị chặn bới Lá Chắn sẽ được tích trữ dưới dạng năng lượng bất ổn. Sau khi lướt, gây (SMPT)...",
+        "description": "Lướt đến một ô ở gần, sau đó nhận 300/600/10000 Lá Chắn và trao Lá Chắn tương tự cho 2/2 đồng minh ở gần. 50/50% sát thương bị chặn bới Lá Chắn sẽ được tích trữ dưới dạng năng lượng bất ổn. Sau khi lướt, gây 468 / 725.4 / 1123.2...",
         "power": 468,
         "isMagic": true,
         "radius": 1,
@@ -3492,7 +3491,7 @@
       "ability": {
         "name": "Bão Điện Từ",
         "type": "summonUnit",
-        "description": "Nội Tại: Đòn đánh thường được thay thế bằng Tia Chết Chóc, gây (SMPT) sát thương phép và 25/90/1000 sát thương chuẩn theo đường thẳng dài 2/2 ô. Kích Hoạt: Triệu hồi một cơn bão điện từ bao trùm cả chiến trường, hất...",
+        "description": "Nội Tại: Đòn đánh thường được thay thế bằng Tia Chết Chóc, gây 468 / 702 / 1053 sát thương phép và 25/90/1000 sát thương chuẩn theo đường thẳng dài 2/2 ô. Kích Hoạt: Triệu hồi một cơn bão điện từ bao trùm cả chiến trường, hất...",
         "power": 468,
         "isMagic": false,
         "radius": 1,
@@ -3531,12 +3530,12 @@
       "ability": {
         "name": "Mùi Máu",
         "type": "knockupSlam",
-        "description": "Nội Tại: Khi trong trạng thái Cuồng Huyết, di chuyển nhanh hơn, nhận % (SMPT) Hút Máu Toàn Phần, 40/40% Tốc Độ Đánh và gây (SMCKTốc đánh) sát thương vật lý mỗi giây lên mục tiêu. Sau khi hạ gục 5/5 kẻ địch, trở nên...",
+        "description": "Nội Tại: Khi trong trạng thái Cuồng Huyết, di chuyển nhanh hơn, nhận Hút Máu Toàn Phần, 40/40% Tốc Độ Đánh và gây 468 / 702 / 1053 sát thương vật lý mỗi giây lên mục tiêu. Sau khi hạ gục 5/5 kẻ địch, trở nên...",
         "power": 468,
         "isMagic": false,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 4.0,
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,

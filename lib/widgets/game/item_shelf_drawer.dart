@@ -151,14 +151,19 @@ class _ItemsDrawerState extends State<ItemsDrawer> {
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  ItemsData.displayDescriptionFor(previewResult.id, widget.set),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: PixelTheme.textMuted,
-                    fontSize: 8.2,
-                    height: 1.15,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 84),
+                  child: SingleChildScrollView(
+                    child: Text(
+                      ItemsData.displayDescriptionFor(
+                          previewResult.id, widget.set),
+                      softWrap: true,
+                      style: const TextStyle(
+                        color: PixelTheme.textPrimary,
+                        fontSize: 8.2,
+                        height: 1.22,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -359,24 +364,42 @@ class _ItemsDrawerState extends State<ItemsDrawer> {
                   children: [
                     Text(
                       selName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: const TextStyle(
                         color: PixelTheme.green,
                         fontSize: 9.2,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
-                    Text(
-                      selDesc,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: PixelTheme.textMuted,
-                        fontSize: 7.5,
+                    const SizedBox(height: 1.5),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 92),
+                      child: SingleChildScrollView(
+                        child: Text(
+                          selDesc,
+                          softWrap: true,
+                          style: const TextStyle(
+                            color: PixelTheme.textPrimary,
+                            fontSize: 7.8,
+                            height: 1.24,
+                          ),
+                        ),
                       ),
                     ),
                   ],
+                ),
+              ),
+              InkWell(
+                onTap: () => showItemDetailDialog(
+                  context,
+                  selItem,
+                  set: widget.set,
+                ),
+                borderRadius: BorderRadius.circular(4),
+                child: const Padding(
+                  padding: EdgeInsets.all(2),
+                  child: Icon(Icons.info_outline,
+                      color: PixelTheme.cyan, size: 13),
                 ),
               ),
               InkWell(
@@ -646,13 +669,14 @@ class ComponentRecipesPanel extends StatelessWidget {
                                 ],
                               ],
                             ),
+                            const SizedBox(height: 1),
                             Text(
                               desc,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
                               style: const TextStyle(
-                                color: PixelTheme.textMuted,
-                                fontSize: 7.1,
+                                color: PixelTheme.textPrimary,
+                                fontSize: 7.4,
+                                height: 1.24,
                               ),
                             ),
                           ],

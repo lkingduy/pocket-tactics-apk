@@ -1,11 +1,27 @@
-# Pocket Tactics v5.4.0 (Hoàn Thiện UX Chuẩn TFT Mobile & Sân Đấu Mới)
+# Pocket Tactics v5.5.0 (Hiển Thị Đủ Hiệu Ứng Trang Bị, Cân Bằng 19 Mùa Chuẩn TFT Mobile, Bot AI 3★ & Máu Linh Thú Chuẩn)
 
 Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **2.5D Pixel Art**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v5.4.0)
-Tải trực tiếp file [`releases/pocket-tactics-v5.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.4.0.apk) (phiên bản `v5.4.0`, `62.5 MiB` / `65.5 MB`).
+## Tải file APK mới nhất (v5.5.0)
+Tải trực tiếp file [`releases/pocket-tactics-v5.5.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v5.5.0.apk) (phiên bản `v5.5.0`, `62.3 MiB` / `65.3 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v5.5.0 (Hiển Thị Đủ Hiệu Ứng Trang Bị, Cân Bằng 19 Mùa Chuẩn TFT Mobile, Bot AI 3★ & Máu Linh Thú Chuẩn)
+- **Hiển thị đầy đủ 100% hiệu ứng trang bị hoàn chỉnh trên mọi giao diện**:
+  - Mở rộng mô tả đầy đủ chỉ số & nội tại cho toàn bộ **36 trang bị hoàn chỉnh**, **Vương Miện Chiến Thuật** và **85 trang bị mở rộng** ([`ItemsData`](lib/data/items_data.dart), [`seasonal_items_data.dart`](lib/data/seasonal_items_data.dart)), thay toàn bộ từ viết tắt (`TĐ`, `HM`, `CM`, `KP`, `ST`) bằng tiếng Việt rõ ràng; bổ sung `statPillsFor` và `fullEffectSummaryFor` (gồm cả pill `+1 ô đội hình` cho Vương Miện).
+  - Bổ sung hộp thoại chi tiết [`showItemDetailDialog`](lib/widgets/pixel_widgets.dart), chuyển bảng công thức [`showItemRecipesDialog`](lib/widgets/pixel_widgets.dart) sang thẻ nhiều dòng không cắt chữ, gỡ giới hạn `maxLines: 1` trong ngăn kéo Kệ Đồ / [`ComponentRecipesPanel`](lib/widgets/game/item_shelf_drawer.dart), thẻ đồ đang mặc & gợi ý BIS trong [`champion_card.dart`](lib/widgets/game/champion_card.dart), và thêm icon + vùng cuộn mô tả đầy đủ trong [`seasonal_overlays.dart`](lib/widgets/game/seasonal_overlays.dart).
+- **Quét & cân bằng lại cả 19 mùa (`569` tộc/hệ, `1.209` tướng) theo chuẩn TFT Mobile**:
+  - Đối chiếu dữ liệu chính thức CommunityDragon `vi_vn` qua [`tools/sync_balance_tft_mobile.py`](tools/sync_balance_tft_mobile.py): sửa dứt điểm **Yasuo 1★ Song Đấu / Độc Hành Mùa 4** (loại bỏ cộng dồn tốc đánh tĩnh kép ở JSON, khiên Độc Hành chuẩn `50%` máu = `275`, không còn hất tung AoE từ `dashStrike`), chuẩn hóa Song Đấu/Độc Hành/Thiện Xạ/Thánh Thần/Đại Sư/Bí Ẩn/Khai Sáng/Nhẫn Giả và giới hạn các chỉ số lệch biên (tốc đánh, mana/CC, sát thương).
+  - Loại bỏ khối cộng dồn chỉ số phẳng trùng lặp trong [`TraitMechanics`](lib/engine/trait_mechanics.dart) để JSON là nguồn sự thật duy nhất; khôi phục **`269` nhãn mốc `label`** bị lệch key, sửa `3` mốc rỗng, dọn `2` mô tả dư ngoặc (`set_11_inkborn/dryad`, `set_15_coliseum/rogue_captain`) và sửa `5` tướng phép bị gắn nhầm `isMagic: false` (`s1_ahri`, `s3_ahri`, `s12_ahri`, `s13_leblanc`, `s13_zyra`).
+  - Chuẩn hóa combat engine ([`combat_engine.dart`](lib/engine/combat_engine.dart), [`combat_state.dart`](lib/models/combat_state.dart)): hệ số sao chuẩn TFT (Máu `1.0/1.80/3.24/5.40`, SMCK `1.0/1.50/2.25/3.40`), tách scale kỹ năng vật lý vs phép thuật, khóa mana `0.85s` sau tung chiêu, giới hạn hút máu `65%` & bỏ hồi máu từ sát thương thừa (overkill), Song Đấu tối đa 8 cộng dồn, Xạ Thủ theo chu kỳ `4s/3s`, Thánh Thần kích hoạt sau 6 đòn, Đại Sư làm chậm `50%` tốc đánh đầu trận.
+- **Điều chỉnh sát thương Linh Thú chuẩn TFT Mobile**:
+  - Cập nhật [`CombatEngine.calculateTacticianDamage`](lib/engine/combat_engine.dart#L164) theo công thức hiện đại: sát thương nền theo Stage (`0/2/6/7/10/12/17/22`) + `1` mỗi **tướng thật** còn sống (không cộng dồn vật triệu hồi / tượng Ngọc; tối thiểu `1` nếu chỉ còn vật triệu hồi). PvE giữ nguyên `survivors × 2`.
+- **Nâng cấp Bot AI lên 3★, phối đồ/đội hình & giảm 10% buff độ khó cao**:
+  - Giữ nguyên **tỉ lệ roll chuẩn TFT** công bằng cho người chơi; tăng tỉ lệ rơi **Máy Nhân Bản** công bằng cho cả người chơi lẫn bot ở Đền Rồng Kho Báu & quái PvE Stage 3/4/5+.
+  - Nâng cấp [`BotAI`](lib/engine/bot_ai.dart): săn mục tiêu 3★ (bảo vệ khỏi bán nhầm, slow-roll giữ 50g / all-in từ 6 bản, dùng Máy Nhân Bản hoàn thiện 3★), phân loại **4 vai trò phối đồ** (AD tay dài / Đấu sĩ cận chiến / Pháp sư / Chống chịu, ưu tiên `Bùa Xanh` vs `Shojin` theo mana), gắn **Ấn không trùng hệ**, và tối ưu xếp bài **2-swap**.
+  - **Giảm đúng `10%` buff chỉ số & tài nguyên Bot AI / PvE** ở độ khó **Ác Mộng** (`+6.3%` PvP, `+9.45%` PvE) và **Huyền Thoại** (`+12.6%` máu / `+11.34%` công PvP, `+18.9%` máu PvE).
+- **Kiểm thử tự động**: thêm [`test/v14_items_balance_ai_tft_parity_test.dart`](test/v14_items_balance_ai_tft_parity_test.dart), cập nhật các test liên quan (`v3`, `v6`, `v7`, `v10`, `v12`); vượt qua **`113/113` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v5.4.0 (Hoàn Thiện UX Chuẩn TFT Mobile & Sân Đấu Mới)
 - **Nút `CHIẾN!` bo tròn, đổi chỗ với `Đổi lại` & tăng kích thước cả 3 nút góc dưới**:

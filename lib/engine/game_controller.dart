@@ -83,7 +83,7 @@ class GameController extends ChangeNotifier {
     ('HuyReroll', '#F59E0B', BotStyle.reroll),
     ('AnFlex', '#10B981', BotStyle.flex),
     ('KhoaDrag', '#A855F7', BotStyle.econ),
-    ('NamNinja', '#F43F5E', BotStyle.aggro),
+    ('NamNinja', '#F43F5E', BotStyle.reroll),
     ('VyPopstar', '#EC4899', BotStyle.flex),
   ];
 
@@ -1525,7 +1525,7 @@ class GameController extends ChangeNotifier {
     final c1 = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
     final c2 = ItemsData.standardComponentIds[_rng.nextInt(ItemsData.standardComponentIds.length)];
     final goldAmt = match.stage >= 4 ? 14 : 9;
-    final isDupe = _rng.nextBool();
+    final isDupe = _rng.nextDouble() < 0.65;
     match.treasureOffers = [
       {'type': 'item', 'id': completed.first.id, 'value': 1, 'label': completed.first.name},
       {'type': 'item', 'id': c1, 'value': 1, 'label': ItemsData.byId(c1)?.name ?? c1},
@@ -1565,11 +1565,14 @@ class GameController extends ChangeNotifier {
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       final isHigh = match.difficulty == BotDifficulty.nightmare ||
           match.difficulty == BotDifficulty.legendary;
-      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 3 : 0);
+      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 2 : 0);
       b.itemBag.add(ItemsData.standardComponentIds[
           _rng.nextInt(ItemsData.standardComponentIds.length)]);
+      if (_rng.nextDouble() < 0.35) {
+        b.itemBag.add('duplicator');
+      }
       if (isHigh) {
-        if (_rng.nextDouble() < 0.70) {
+        if (_rng.nextDouble() < 0.63) {
           b.itemBag.add(ItemsData.combinedItems[
               _rng.nextInt(ItemsData.combinedItems.length)].id);
         } else {
@@ -2194,9 +2197,12 @@ class GameController extends ChangeNotifier {
         if (match.stage >= 4 && isHigh) {
           b.itemBag.add(ItemsData.combinedItems[
               _rng.nextInt(ItemsData.combinedItems.length)].id);
-          if (_rng.nextDouble() < (match.difficulty == BotDifficulty.legendary ? 0.315 : 0.175)) {
-            b.itemBag.add('duplicator');
-          }
+        }
+        final botDupeChance = match.stage >= 5
+            ? 0.40
+            : (match.stage == 4 ? 0.32 : (match.stage == 3 ? 0.22 : 0.0));
+        if (botDupeChance > 0 && _rng.nextDouble() < botDupeChance) {
+          b.itemBag.add('duplicator');
         }
         if (simRes.winnerTeam == 1) {
           _damagePlayer(b, simRes.damageToLoser);

@@ -676,7 +676,7 @@
           "label": "350 Máu, 33% Tốc đánh, 3x Phấn Khích",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.8,
+            "attackSpeed": 0.6,
             "ad": 32
           }
         }
@@ -1330,46 +1330,34 @@
     {
       "id": "swiftstriker",
       "name": "Tốc Kích",
-      "description": "Đội của bạn nhận thêm 10% Tốc Độ Đánh. Tướng Tốc Kích nhận nhiều hơn sau mỗi 2 giây, tối đa 5 lần.",
+      "description": "Liên Kích cộng dồn Tốc đánh theo mỗi đòn đánh (tối đa 8 tầng).",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "5% Tốc đánh mỗi cộng dồn",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.2,
-            "ad": 8
-          }
+          "bonus": {},
+          "label": "+12% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 3,
-          "label": "8% Tốc đánh mỗi cộng dồn",
           "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.4,
-            "ad": 16
-          }
+          "bonus": {},
+          "label": "+20% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 4,
-          "label": "8% Tốc đánh mỗi cộng dồn",
-          "tier": "silver",
-          "bonus": {
-            "attackSpeed": 0.6,
-            "ad": 24
-          }
+          "tier": "gold",
+          "bonus": {},
+          "label": "+35% Tốc đánh/đòn (tối đa 8 tầng)"
         },
         {
           "count": 5,
-          "label": "22% Tốc đánh mỗi cộng dồn",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.8,
-            "ad": 32
-          }
+          "tier": "prismatic",
+          "bonus": {},
+          "label": "+60% Tốc đánh/đòn (tối đa 8 tầng)"
         }
       ],
       "mechanicKey": "duelist",
@@ -2433,7 +2421,7 @@
       "armor": 25,
       "mr": 25,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "dragon",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -2480,7 +2468,7 @@
       "ability": {
         "name": "Hội Hâm Mộ Đi Quẩy",
         "type": "knockupSlam",
-        "description": "Trở nên phấn khích trong giây, hồi máu mỗi giây và gây thêm sát thương phép trên đòn đánh. Với mỗi đồng minh K/DA 3 sao, tăng cả hai hiệu ứng thêm. (Tổng Tăng: )",
+        "description": "Trở nên phấn khích trong giây, hồi máu mỗi giây và gây thêm sát thương phép trên đòn đánh. Với mỗi đồng minh K/DA 3 sao, tăng cả hai hiệu ứng thêm. (Tổng Tăng: 265 / 410.8 / 636)",
         "power": 265,
         "isMagic": true,
         "radius": 1,
@@ -2544,7 +2532,7 @@
         "melodic_heart"
       ],
       "hp": 1200,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.8,
       "range": 2,
       "armor": 60,
@@ -2671,7 +2659,7 @@
         "swiftstriker"
       ],
       "hp": 750,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.75,
       "range": 1,
       "armor": 50,
@@ -2716,7 +2704,7 @@
       "armor": 44,
       "mr": 44,
       "startMana": 4,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "archer",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -2909,7 +2897,7 @@
         "swiftstriker"
       ],
       "hp": 850,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.8,
       "range": 4,
       "armor": 40,
@@ -3044,7 +3032,7 @@
       "ability": {
         "name": "Khuấy Động Nào!",
         "type": "executeStrike",
-        "description": "Nội Tại: Kobuko mạnh nhất của bạn nhận Máu cộng thêm bằng lượng Phấn Khích Hyperpop của bạn. ( Máu Hiện Tại: ) Kích Hoạt: Tăng Cường Sức Mạnh trong giây, hồi máu mỗi giây.",
+        "description": "Nội Tại: Kobuko mạnh nhất của bạn nhận Máu cộng thêm bằng lượng Phấn Khích Hyperpop của bạn. ( Máu Hiện Tại: 195 / 292.5 / 438.8) Kích Hoạt: Tăng Cường Sức Mạnh trong giây, hồi máu mỗi giây.",
         "power": 195,
         "isMagic": false,
         "radius": 1,
@@ -3233,7 +3221,7 @@
         "swiftstriker"
       ],
       "hp": 1040,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.85,
       "range": 1,
       "armor": 65,
@@ -3279,7 +3267,7 @@
       "armor": 30,
       "mr": 30,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "archer",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -3486,7 +3474,7 @@
       "ability": {
         "name": "Phù Thủy Bi Lăn",
         "type": "multiShot",
-        "description": "Bắn 1 viên bi lăn về phía mục tiêu, gây sát thương vật lý. Sau khi trúng 1 kẻ địch, nó tiếp tục nảy cho đến khi gây sát thương lên kẻ địch lần, mỗi lần trúng giảm sát thương. (Sát thương tối thiểu: )",
+        "description": "Bắn 1 viên bi lăn về phía mục tiêu, gây sát thương vật lý. Sau khi trúng 1 kẻ địch, nó tiếp tục nảy cho đến khi gây sát thương lên kẻ địch lần, mỗi lần trúng giảm sát thương. (Sát thương tối thiểu: 600 / 900 / 1350)",
         "power": 600,
         "isMagic": false,
         "radius": 1,
@@ -3671,7 +3659,7 @@
         "frontman"
       ],
       "hp": 1200,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.5,
       "range": 1,
       "armor": 60,
@@ -4042,7 +4030,7 @@
       "armor": 35,
       "mr": 35,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "archer",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -4201,7 +4189,7 @@
       "armor": 65,
       "mr": 65,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "monster",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -4668,7 +4656,7 @@
         "isMagic": false,
         "radius": 2,
         "ccType": "chill",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -4785,7 +4773,7 @@
       "ability": {
         "name": "Tách Biệt",
         "type": "summonUnit",
-        "description": "Triệu hồi thanh kiếm xung quanh mục tiêu. Sau một khoảng trễ ngắn, các thanh kiếm đâm xuyên mục tiêu, mỗi thanh gây sát thương vật lý. Mỗi lần tham gia hạ gục, nhận 1 thanh kiếm vĩnh viễn. (Tham Gia Hạ Gục Hiện Tại: )",
+        "description": "Triệu hồi thanh kiếm xung quanh mục tiêu. Sau một khoảng trễ ngắn, các thanh kiếm đâm xuyên mục tiêu, mỗi thanh gây sát thương vật lý. Mỗi lần tham gia hạ gục, nhận 1 thanh kiếm vĩnh viễn. (Tham Gia Hạ Gục Hiện Tại: 345 / 517.5 / 776.2)",
         "power": 345,
         "isMagic": false,
         "radius": 1,
@@ -5035,7 +5023,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "chill",
-        "ccDuration": 2.5,
+        "ccDuration": 2.25,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -5100,7 +5088,7 @@
       "armor": 40,
       "mr": 40,
       "startMana": 0,
-      "maxMana": 20,
+      "maxMana": 30,
       "spriteArchetype": "idol",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -5216,7 +5204,7 @@
         "swiftstriker"
       ],
       "hp": 500,
-      "ad": 20,
+      "ad": 30,
       "attackSpeed": 0.7,
       "range": 4,
       "armor": 25,

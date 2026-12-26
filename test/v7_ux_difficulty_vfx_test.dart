@@ -150,17 +150,17 @@ void main() {
       final legPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.legendary, seed: 1);
       final easyEnemy = easyPvP.units.firstWhere((u) => u.team == 1);
       final legEnemy = legPvP.units.firstWhere((u) => u.team == 1);
-      expect(legEnemy.maxHp, greaterThan(easyEnemy.maxHp * 1.12));
-      expect(legEnemy.maxHp, lessThan(easyEnemy.maxHp * 1.16));
-      expect(legEnemy.ad, greaterThan(easyEnemy.ad * 1.11));
-      expect(legEnemy.ad, lessThan(easyEnemy.ad * 1.14));
+      expect(legEnemy.maxHp, greaterThan(easyEnemy.maxHp * 1.11));
+      expect(legEnemy.maxHp, lessThan(easyEnemy.maxHp * 1.14));
+      expect(legEnemy.ad, greaterThan(easyEnemy.ad * 1.10));
+      expect(legEnemy.ad, lessThan(easyEnemy.ad * 1.13));
 
       final easyPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
       final legPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.legendary, seed: 1);
       final easyPveHp = easyPvE.units.firstWhere((u) => u.isPvE).maxHp;
       final legPveHp = legPvE.units.firstWhere((u) => u.isPvE).maxHp;
-      expect(legPveHp, greaterThan(easyPveHp * 1.19));
-      expect(legPveHp, lessThan(easyPveHp * 1.24));
+      expect(legPveHp, greaterThan(easyPveHp * 1.17));
+      expect(legPveHp, lessThan(easyPveHp * 1.21));
     });
 
     test('CombatEngine emits physics particles, screen shake, parabolic arcs, respects particle cap, and finishes cleanly', () {
