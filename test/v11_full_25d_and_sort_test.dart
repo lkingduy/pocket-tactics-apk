@@ -43,7 +43,7 @@ void main() {
         Size(1280, 720),
       ]) {
         final layout = HexGrid.computeLayout(size);
-        expect(layout.tiltY, closeTo(0.68, 0.001));
+        expect(layout.tiltY, closeTo(0.64, 0.001));
         expect(layout.farScale, lessThan(layout.nearScale));
         expect(layout.perspectiveScaleAt(7), greaterThan(layout.perspectiveScaleAt(0)));
         expect(layout.centerOf(7, 3).dy, greaterThan(layout.centerOf(0, 3).dy));

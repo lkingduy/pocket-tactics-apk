@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../data/items_data.dart';
 import '../../engine/synergy_calculator.dart';
+import '../../engine/trait_mechanics.dart';
 import '../../models/item.dart';
 import '../../models/player_state.dart';
 import '../../models/set_definition.dart';
@@ -19,6 +20,7 @@ class LeftTftRail extends StatefulWidget {
   final void Function(LeftRailTab tab) onSelectTab;
   final SetDefinition set;
   final PlayerState human;
+  final PlayerState? viewedPlayer;
   final String? selectedItemId;
   final bool gamepadItemsActive;
   final int itemCursor;
@@ -36,6 +38,7 @@ class LeftTftRail extends StatefulWidget {
     required this.onSelectTab,
     required this.set,
     required this.human,
+    this.viewedPlayer,
     required this.selectedItemId,
     required this.gamepadItemsActive,
     required this.itemCursor,
@@ -198,6 +201,8 @@ class _LeftTftRailState extends State<LeftTftRail> {
                 : TraitRail(
                     traits: widget.traits,
                     onTraitTap: widget.onTraitTap,
+                    player: widget.viewedPlayer ?? widget.human,
+                    set: widget.set,
                   ),
           ),
         ],
@@ -336,11 +341,15 @@ class _LeftTftRailState extends State<LeftTftRail> {
 class TraitRail extends StatelessWidget {
   final List<ActiveTrait> traits;
   final void Function(ActiveTrait activeTrait) onTraitTap;
+  final PlayerState? player;
+  final SetDefinition? set;
 
   const TraitRail({
     super.key,
     required this.traits,
     required this.onTraitTap,
+    this.player,
+    this.set,
   });
 
   static Color tierColor(String? tier) => switch (tier) {
@@ -376,6 +385,16 @@ class TraitRail extends StatelessWidget {
           final active = at.isActive;
           final tc = tierColor(at.activeTier?.tier);
           final fillCol = tierBadgeFill(at.activeTier?.tier);
+          final tracker = (player != null && set != null)
+              ? TraitMechanics.getTraitTrackerInfo(
+                  player!,
+                  set!,
+                  at.trait,
+                  activeTrait: at,
+                )
+              : null;
+          final showTracker =
+              tracker != null && (active || tracker.currentValue > 0);
 
           final nextTierCount = at.trait.tiers
               .where((t) => t.count > at.count)
@@ -387,7 +406,9 @@ class TraitRail extends StatelessWidget {
           final targetCount = nextTierCount ?? maxTierCount;
 
           return Tooltip(
-            message: at.trait.name,
+            message: showTracker
+                ? '${at.trait.name} • ${tracker.badgeText}'
+                : at.trait.name,
             child: InkWell(
               onTap: () => onTraitTap(at),
               borderRadius: BorderRadius.circular(5),
@@ -403,7 +424,7 @@ class TraitRail extends StatelessWidget {
                       top: 1.5,
                       bottom: 1.5,
                       child: Container(
-                        padding: const EdgeInsets.fromLTRB(14, 1, 5, 1),
+                        padding: const EdgeInsets.fromLTRB(14, 1, 4, 1),
                         decoration: BoxDecoration(
                           color: active
                               ? const Color(0xDD11151E)
@@ -413,10 +434,12 @@ class TraitRail extends StatelessWidget {
                             bottomRight: Radius.circular(5),
                           ),
                           border: Border.all(
-                            color: active
-                                ? tc.withValues(alpha: 0.72)
-                                : const Color(0xFF333B48),
-                            width: active ? 1.0 : 0.8,
+                            color: showTracker
+                                ? tracker.accentColor.withValues(alpha: 0.85)
+                                : (active
+                                    ? tc.withValues(alpha: 0.72)
+                                    : const Color(0xFF333B48)),
+                            width: active || showTracker ? 1.0 : 0.8,
                           ),
                           boxShadow: active
                               ? const [
@@ -440,7 +463,7 @@ class TraitRail extends StatelessWidget {
                                 color: active
                                     ? PixelTheme.tftGoldBright
                                     : const Color(0xFF94A3B8),
-                                fontSize: 8.8,
+                                fontSize: 8.6,
                                 fontWeight: FontWeight.w800,
                                 height: 1.05,
                               ),
@@ -453,12 +476,47 @@ class TraitRail extends StatelessWidget {
                                     color: active
                                         ? tc
                                         : const Color(0xFFCBD5E1),
-                                    fontSize: 8.2,
+                                    fontSize: 8.0,
                                     fontWeight: FontWeight.w900,
                                     height: 1.05,
                                   ),
                                 ),
-                                if (at.trait.tiers.length > 1) ...[
+                                if (showTracker) ...[
+                                  const SizedBox(width: 3),
+                                  Expanded(
+                                    child: Align(
+                                      alignment: Alignment.centerRight,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 3,
+                                          vertical: 0.5,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: tracker.accentColor
+                                              .withValues(alpha: 0.22),
+                                          borderRadius:
+                                              BorderRadius.circular(3.5),
+                                          border: Border.all(
+                                            color: tracker.accentColor
+                                                .withValues(alpha: 0.8),
+                                            width: 0.65,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          tracker.badgeText,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: tracker.accentColor,
+                                            fontSize: 6.4,
+                                            fontWeight: FontWeight.w900,
+                                            height: 1.0,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ] else if (at.trait.tiers.length > 1) ...[
                                   const SizedBox(width: 4),
                                   Expanded(
                                     child: Text(

@@ -500,7 +500,8 @@
           }
         }
       ],
-      "emblemComponent": "tear"
+      "emblemComponent": "tear",
+      "mechanicKey": "grant_exotech"
     },
     {
       "id": "god_of_the_net",
@@ -519,7 +520,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_god_net"
     },
     {
       "id": "golden_ox",
@@ -580,7 +582,8 @@
             "ad": 26
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_marksman"
     },
     {
       "id": "nitro",
@@ -730,7 +733,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_soul_killer"
     },
     {
       "id": "strategist",

@@ -784,6 +784,9 @@ class CombatEngine {
       if (hasSnipersFocus) {
         spawned.sniperBonusPerHex = max(spawned.sniperBonusPerHex, 0.09);
       }
+      final crewCount = syn.traits
+          .where((t) => t.trait.mechanicKey == 'stack_the_crew')
+          .fold<int>(0, (sum, t) => sum + t.count);
       TraitMechanics.applySpawnStats(
         spawned,
         syn.activeMechanics,
@@ -792,6 +795,12 @@ class CombatEngine {
         activeTraitCount: activeTraitCount,
         hasTeamDragon: hasTeamDragon,
         isSet19Kda: isSet19Kda,
+        traitStacks: p.traitStacks,
+        warlordWins: p.warlordWins,
+        playerHp: p.hp,
+        playerLevel: p.level,
+        totalGoldSpent: p.totalGoldSpent,
+        crewDeployedCount: crewCount,
       );
       units.add(spawned);
     }
@@ -2032,6 +2041,13 @@ class CombatEngine {
       final damageSurvivors = champSurvivors > 0
           ? champSurvivors
           : (winner == 0 ? (t0Alive > 0 ? 1 : 0) : (t1Alive > 0 ? 1 : 0));
+      final kills0 = units.where((u) => !u.alive && u.team == 1 && !u.isSummon).length;
+      final kills1 = units.where((u) => !u.alive && u.team == 0 && !u.isSummon).length;
+      final totalDeaths = units.where((u) => !u.alive && !u.isSummon).length;
+      final dmg0 = units.where((u) => u.team == 0).fold<double>(0.0, (s, u) => s + u.totalDamageDealt);
+      final dmg1 = units.where((u) => u.team == 1).fold<double>(0.0, (s, u) => s + u.totalDamageDealt);
+      final casts0 = units.where((u) => u.team == 0).fold<int>(0, (s, u) => s + u.castCount);
+      final casts1 = units.where((u) => u.team == 1).fold<int>(0, (s, u) => s + u.castCount);
       result = CombatResult(
         winnerTeam: winner,
         team0Survivors: t0Alive,
@@ -2043,6 +2059,13 @@ class CombatEngine {
         duration: elapsed,
         starcallerHealTeam0: starcallerHealTeam0,
         starcallerHealTeam1: starcallerHealTeam1,
+        killsTeam0: kills0,
+        killsTeam1: kills1,
+        totalDamageTeam0: dmg0,
+        totalDamageTeam1: dmg1,
+        totalCastsTeam0: casts0,
+        totalCastsTeam1: casts1,
+        totalDeaths: totalDeaths,
       );
       _captureDamageSnapshot();
     }
@@ -2678,6 +2701,24 @@ class CombatEngine {
     caster.attackTargetCol = primaryTarget.visualCol;
     caster.animState = UnitAnimState.cast;
     caster.castCount++;
+
+    // In-combat stacking traits triggered on ability cast
+    final castMechs = _teamMechanics[caster.team] ?? const {};
+    final heartTier = castMechs['stack_heart_ap'] ?? 0;
+    if (heartTier > 0 &&
+        TraitMechanics.unitHasMechanic(caster, 'stack_heart_ap', _mechTraitIds)) {
+      final apGain = 3.0 + heartTier * 2.0;
+      for (final ally in units) {
+        if (ally.alive && ally.team == caster.team) {
+          ally.ap += apGain;
+        }
+      }
+    }
+    final domTier = castMechs['stack_dominator'] ?? 0;
+    if (domTier > 0 &&
+        TraitMechanics.unitHasMechanic(caster, 'stack_dominator', _mechTraitIds)) {
+      caster.ap += caster.maxMana * (0.20 + domTier * 0.08);
+    }
 
     final elem = caster.combatProfile.element;
     final motion = caster.combatProfile.castMotion;

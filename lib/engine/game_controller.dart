@@ -917,6 +917,9 @@ class GameController extends ChangeNotifier {
           match.difficulty,
           _rng,
           seasonNumber: set.seasonNumber,
+          bot: bot,
+          set: set,
+          stage: match.stage,
         ),
       );
     }
@@ -1759,6 +1762,16 @@ class GameController extends ChangeNotifier {
     if (match.phase != MatchPhase.planning) return;
     _autoCollectAllOrbs();
     _autoDeployIfUnderCap();
+    TraitMechanics.grantThresholdItemsIfNeeded(
+      player: human,
+      set: set,
+      syn: SynergyCalculator.calculate(
+        human.boardUnits,
+        set,
+        collabChampionIds: match.collabChampionIds,
+      ),
+      onToast: showToast,
+    );
     scoutedPlayerId = null;
     selectedUnitId = null;
     selectedItemId = null;
@@ -2150,7 +2163,7 @@ class GameController extends ChangeNotifier {
         }
       }
 
-      // Apply all season-accurate PvP economy traits (Pirate, Space Pirate, Fortune, Yordle S6, Punk, etc.)
+      // Apply all season-accurate PvP economy & stacking traits with real combat telemetry
       TraitMechanics.applyPostPvPRoundEcon(
         player: human,
         syn: SynergyCalculator.calculate(
@@ -2162,6 +2175,11 @@ class GameController extends ChangeNotifier {
         stage: match.stage,
         rng: _rng,
         onToast: showToast,
+        kills: res.killsTeam0,
+        damageDealt: res.totalDamageTeam0,
+        casts: res.totalCastsTeam0,
+        totalDeaths: res.totalDeaths,
+        damageToOpponent: res.winnerTeam == 0 ? res.damageToLoser : 0,
       );
     }
 
@@ -2170,6 +2188,15 @@ class GameController extends ChangeNotifier {
       final isHigh = match.difficulty == BotDifficulty.nightmare ||
           match.difficulty == BotDifficulty.legendary;
       final isVeryHard = match.difficulty == BotDifficulty.veryHard;
+      final pveDiffGoldBonus = match.stage < 2
+          ? 0
+          : switch (match.difficulty) {
+              BotDifficulty.easy => 1,
+              BotDifficulty.hard => 1,
+              BotDifficulty.veryHard => 2,
+              BotDifficulty.nightmare => 2,
+              BotDifficulty.legendary => 3,
+            };
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         final sim = CombatEngine(
           set: set,
@@ -2187,7 +2214,7 @@ class GameController extends ChangeNotifier {
         final goldGain = match.stage == 1
             ? (match.round <= 2 ? 3 : 4)
             : (match.stage >= 4 ? 8 : 6);
-        b.gold += goldGain + (match.difficulty == BotDifficulty.legendary ? 1 : 0);
+        b.gold += goldGain + pveDiffGoldBonus;
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
         if (match.stage >= 2 && (isVeryHard || isHigh)) {
@@ -2230,7 +2257,8 @@ class GameController extends ChangeNotifier {
         );
         final simRes = sim.runToCompletion();
         final dmg = simRes.damageToLoser;
-        if (simRes.winnerTeam == 0) {
+        final aWon = simRes.winnerTeam == 0;
+        if (aWon) {
           a.winStreak++;
           a.lossStreak = 0;
           a.lastRoundResult = 'W';
@@ -2247,6 +2275,40 @@ class GameController extends ChangeNotifier {
           _damagePlayer(a, dmg);
           match.roundFeed.add('${b.name} thắng ${a.name} (-$dmg HP)');
         }
+        TraitMechanics.applyPostPvPRoundEcon(
+          player: a,
+          syn: SynergyCalculator.calculate(
+            a.boardUnits,
+            set,
+            collabChampionIds: match.collabChampionIds,
+          ),
+          wonRound: aWon,
+          stage: match.stage,
+          rng: _rng,
+          onToast: (_) {},
+          kills: simRes.killsTeam0,
+          damageDealt: simRes.totalDamageTeam0,
+          casts: simRes.totalCastsTeam0,
+          totalDeaths: simRes.totalDeaths,
+          damageToOpponent: aWon ? dmg : 0,
+        );
+        TraitMechanics.applyPostPvPRoundEcon(
+          player: b,
+          syn: SynergyCalculator.calculate(
+            b.boardUnits,
+            set,
+            collabChampionIds: match.collabChampionIds,
+          ),
+          wonRound: !aWon,
+          stage: match.stage,
+          rng: _rng,
+          onToast: (_) {},
+          kills: simRes.killsTeam1,
+          damageDealt: simRes.totalDamageTeam1,
+          casts: simRes.totalCastsTeam1,
+          totalDeaths: simRes.totalDeaths,
+          damageToOpponent: !aWon ? dmg : 0,
+        );
       }
 
       if (bots.length.isOdd) {

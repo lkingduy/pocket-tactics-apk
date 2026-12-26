@@ -158,22 +158,37 @@ class BotAI {
     if (!bot.alive) return;
     final diff = match.difficulty;
 
-    // 1. Escalating stage bonuses on VeryHard / Nightmare / Legendary (-10% debuff vs v5.4.0).
+    // 1. Gold stipends & escalating stage bonuses across ALL 5 difficulty modes (v6.1.0).
+    if (match.stage >= 2) {
+      bot.gold += switch (diff) {
+        BotDifficulty.easy => 1,
+        BotDifficulty.hard => 2,
+        BotDifficulty.veryHard => 3,
+        BotDifficulty.nightmare => 4,
+        BotDifficulty.legendary => 5,
+      };
+    }
+
     if (match.stage >= 2 && match.round == 1) {
       switch (diff) {
-        case BotDifficulty.veryHard:
+        case BotDifficulty.easy:
+          bot.gold += 2;
+        case BotDifficulty.hard:
           bot.gold += 3;
           ShopManager.addXp(bot, 2);
-        case BotDifficulty.nightmare:
-          bot.gold += 3;
+        case BotDifficulty.veryHard:
+          bot.gold += 5;
           ShopManager.addXp(bot, 3);
+        case BotDifficulty.nightmare:
+          bot.gold += 6;
+          ShopManager.addXp(bot, 4);
           if (match.stage == 2 || (match.stage == 4 && rng.nextDouble() < 0.36)) {
             bot.itemBag.add(ItemsData.standardComponentIds[
                 rng.nextInt(ItemsData.standardComponentIds.length)]);
           }
         case BotDifficulty.legendary:
-          bot.gold += 4;
-          ShopManager.addXp(bot, 4);
+          bot.gold += 8;
+          ShopManager.addXp(bot, 5);
           if (match.stage == 2 || match.stage == 4) {
             bot.itemBag.add(ItemsData.standardComponentIds[
                 rng.nextInt(ItemsData.standardComponentIds.length)]);
@@ -184,22 +199,24 @@ class BotAI {
               bot.itemBag.add(radiant[rng.nextInt(radiant.length)].id);
             }
           }
-        default:
-          break;
       }
     }
 
-    // Extra free rerolls (-10% chance reduction vs v5.4.0).
-    if (diff == BotDifficulty.nightmare && match.stage >= 3) {
+    // Extra free rerolls scaled smoothly across modes.
+    if (diff == BotDifficulty.hard && match.stage >= 4 && rng.nextDouble() < 0.30) {
+      bot.freeRerolls += 1;
+    } else if (diff == BotDifficulty.veryHard && match.stage >= 3 && rng.nextDouble() < 0.45) {
+      bot.freeRerolls += 1;
+    } else if (diff == BotDifficulty.nightmare && match.stage >= 3) {
       if (rng.nextDouble() < 0.63) bot.freeRerolls += 1;
     } else if (diff == BotDifficulty.legendary && match.stage >= 2) {
       bot.freeRerolls += (match.stage >= 4 && rng.nextDouble() < 0.63) ? 2 : 1;
     }
 
     // 2. Pick committed core traits & active 3★ chase targets FIRST so leveling/pruning respects them!
-    final coreTraits = _isSmartTier(diff) || diff == BotDifficulty.hard
-        ? _pickCoreTraits(bot, set)
-        : <String>{};
+    final coreTraits = diff == BotDifficulty.easy
+        ? _pickCoreTraits(bot, set).take(1).toSet()
+        : _pickCoreTraits(bot, set);
     final threeStarTargets = diff != BotDifficulty.easy
         ? _pickThreeStarTargets(bot, set, coreTraits, match.stage)
         : <String>{};
@@ -237,9 +254,9 @@ class BotAI {
     int maxRolls;
     switch (diff) {
       case BotDifficulty.easy:
-        targetLevel = (match.stage + 1).clamp(2, 7);
-        goldReserve = 0;
-        maxRolls = 1;
+        targetLevel = (match.stage + 2).clamp(3, 8);
+        goldReserve = (match.stage >= 3 && bot.hp > 35) ? 10 : 0;
+        maxRolls = bot.hp <= 35 ? 3 : 2;
       case BotDifficulty.hard:
         targetLevel = switch (bot.botStyle) {
           BotStyle.aggro => (match.stage + 3).clamp(3, 9),
@@ -247,8 +264,8 @@ class BotAI {
           BotStyle.reroll => (match.stage + 2).clamp(3, 8),
           BotStyle.flex => (match.stage + 2).clamp(3, 9),
         };
-        goldReserve = bot.hp <= 30 ? 0 : (bot.botStyle == BotStyle.econ || shouldSlowRoll ? 30 : 18);
-        maxRolls = bot.hp <= 30 ? 6 : (shouldSlowRoll ? 8 : (bot.botStyle == BotStyle.reroll ? 6 : 3));
+        goldReserve = bot.hp <= 32 ? 0 : (bot.botStyle == BotStyle.econ || shouldSlowRoll ? 30 : 20);
+        maxRolls = bot.hp <= 32 ? 7 : (shouldSlowRoll ? 9 : (bot.botStyle == BotStyle.reroll ? 6 : 4));
       case BotDifficulty.veryHard:
         targetLevel = _optimalTempoLevel(match.stage, match.round, bot.botStyle);
         goldReserve = (bot.hp <= panicHp || isRollDownRound)
@@ -344,8 +361,30 @@ class BotAI {
         currentStage: match.stage,
       );
       rollsLeft--;
-      if (diff != BotDifficulty.easy && bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
-        _pruneObsoleteUnits(match, bot, set, coreTraits, threeStarTargets, aggressive: true);
+      if (bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
+        _pruneObsoleteUnits(
+          match,
+          bot,
+          set,
+          coreTraits,
+          threeStarTargets,
+          aggressive: diff != BotDifficulty.easy,
+        );
+      }
+    }
+
+    // 4b. Smart post-roll XP purchase to hit level spikes when excess gold remains.
+    if (bot.level < PlayerState.maxLevel && bot.hp > 0) {
+      final xpToNext = ShopManager.xpNeededFor(bot.level) - bot.xp;
+      if (xpToNext > 0 && xpToNext <= 4 && bot.gold >= 4 && (diff != BotDifficulty.easy || bot.gold >= 14)) {
+        bot.gold -= 4;
+        ShopManager.addXp(bot, 4);
+      }
+      while (bot.level < targetLevel &&
+          bot.gold >= goldReserve + 4 &&
+          diff != BotDifficulty.easy) {
+        bot.gold -= 4;
+        ShopManager.addXp(bot, 4);
       }
     }
 
@@ -802,15 +841,19 @@ class BotAI {
       final ca = set.getChampion(a.championId);
       final cb = set.getChampion(b.championId);
       final mult = diff == BotDifficulty.legendary
-          ? 1.55
-          : (_isSmartTier(diff) ? 1.40 : 1.0);
+          ? 1.65
+          : (_isSmartTier(diff) ? 1.48 : (diff == BotDifficulty.hard ? 1.25 : 1.0));
+      final lateCarryA = (match.stage >= 4 && (ca?.cost ?? 1) >= 4 && a.starLevel >= 2) ? 28.0 : 0.0;
+      final lateCarryB = (match.stage >= 4 && (cb?.cost ?? 1) >= 4 && b.starLevel >= 2) ? 28.0 : 0.0;
       final sa = (ca?.cost ?? 1) * 13 * mult +
           a.starLevel * 26 +
+          lateCarryA +
           (a.isChosen ? 36 : 0) +
           ((ca?.isDragon ?? false) ? 38 : 0) +
           a.itemIds.length * 9;
       final sb = (cb?.cost ?? 1) * 13 * mult +
           b.starLevel * 26 +
+          lateCarryB +
           (b.isChosen ? 36 : 0) +
           ((cb?.isDragon ?? false) ? 38 : 0) +
           b.itemIds.length * 9;
@@ -831,10 +874,10 @@ class BotAI {
       }
     }
 
-    // Multi-pass 1-swap local search for VeryHard / Nightmare / Legendary!
-    if (_isSmartTier(diff) && chosenBoard.isNotEmpty && chosenBench.isNotEmpty) {
+    // Multi-pass 1-swap local search for Hard / VeryHard / Nightmare / Legendary!
+    if (diff != BotDifficulty.easy && chosenBoard.isNotEmpty && chosenBench.isNotEmpty) {
       double bestScore = _scoreBoard(chosenBoard, set);
-      final maxPasses = _isHighTier(diff) ? 3 : 2;
+      final maxPasses = _isHighTier(diff) ? 3 : (_isSmartTier(diff) ? 2 : 1);
       for (int pass = 0; pass < maxPasses; pass++) {
         bool improved = false;
         for (int bi = 0; bi < chosenBench.length; bi++) {
@@ -1384,28 +1427,71 @@ class BotAI {
     BotDifficulty diff,
     Random rng, {
     int seasonNumber = 6,
+    PlayerState? bot,
+    SetDefinition? set,
+    int stage = 2,
   }) {
     final pool = AugmentsData.forSeasonTier(seasonNumber, tier);
-    if (_isSmartTier(diff)) {
+    if (diff != BotDifficulty.easy && pool.isNotEmpty) {
+      final activeTraitIds = (bot != null && set != null)
+          ? SynergyCalculator.calculate(bot.boardUnits, set)
+              .traits
+              .where((t) => t.count > 0)
+              .map((t) => t.trait.id)
+              .toSet()
+          : <String>{};
+      final carry = (bot != null && set != null) ? _primaryCarry(bot, set) : null;
+      final carryIsAp = carry != null &&
+          set != null &&
+          (set.getChampion(carry.championId)?.ability.isMagic ?? false);
+
+      int scoreAug(AugmentDefinition x) {
+        int s = switch (x.effectType) {
+          AugmentEffectType.extraMaxUnits => 104,
+          AugmentEffectType.bonusRadiant => 96,
+          AugmentEffectType.prismaticQuest => 92,
+          AugmentEffectType.bonusArtifact => 86,
+          AugmentEffectType.bonusComponents => 80,
+          AugmentEffectType.bonusShadow => 82,
+          AugmentEffectType.bonusSupport => 78,
+          AugmentEffectType.bonusFryingPan => 84,
+          AugmentEffectType.bonusDuplicator => 82,
+          AugmentEffectType.bonusPowerSnax => 76,
+          AugmentEffectType.bonusSeasonalItem => 80,
+          AugmentEffectType.heroBuff => 84,
+          AugmentEffectType.hackedDual => 86,
+          AugmentEffectType.combatStats => stage >= 3 ? 88 : 74,
+          AugmentEffectType.bonusEmblem => 76,
+          AugmentEffectType.freeRerollsPerRound => stage <= 2 ? 86 : 64,
+          AugmentEffectType.bonusInterestCap => stage <= 2 ? 84 : 56,
+          AugmentEffectType.goldNow => stage <= 2 ? 78 : 54,
+          AugmentEffectType.xpNow => stage <= 3 ? 72 : 58,
+          AugmentEffectType.hpRegenPlayer => (bot != null && bot.hp <= 40) ? 82 : 42,
+        };
+        // Huge synergy bonus when augment directly boosts an active/played trait!
+        if (x.traitId != null && activeTraitIds.contains(x.traitId)) {
+          s += 34;
+        }
+        // Match AD/AP combat augments to primary carry damage profile
+        final desc = x.description.toLowerCase();
+        if (carry != null) {
+          if (carryIsAp && (desc.contains('smpt') || desc.contains('phép') || desc.contains('mana'))) {
+            s += 14;
+          } else if (!carryIsAp && (desc.contains('smck') || desc.contains('công kích') || desc.contains('tốc đánh'))) {
+            s += 14;
+          }
+        }
+        return s;
+      }
+
       final scored = List<AugmentDefinition>.from(pool)
-        ..sort((a, b) {
-          int rank(AugmentDefinition x) => switch (x.effectType) {
-                AugmentEffectType.extraMaxUnits => 100,
-                AugmentEffectType.bonusRadiant => 94,
-                AugmentEffectType.prismaticQuest => 90,
-                AugmentEffectType.bonusArtifact => 84,
-                AugmentEffectType.bonusComponents => 78,
-                AugmentEffectType.combatStats => 75,
-                AugmentEffectType.bonusEmblem => 72,
-                AugmentEffectType.freeRerollsPerRound => 66,
-                AugmentEffectType.bonusInterestCap => 62,
-                _ => 40,
-              };
-          return rank(b).compareTo(rank(a));
-        });
-      final topCount = diff == BotDifficulty.legendary
-          ? min(3, scored.length)
-          : (diff == BotDifficulty.nightmare ? min(4, scored.length) : min(6, scored.length));
+        ..sort((a, b) => scoreAug(b).compareTo(scoreAug(a)));
+      final topCount = switch (diff) {
+        BotDifficulty.legendary => min(2, scored.length),
+        BotDifficulty.nightmare => min(3, scored.length),
+        BotDifficulty.veryHard => min(4, scored.length),
+        _ => min(6, scored.length),
+      };
       return scored[rng.nextInt(topCount)];
     }
     return pool[rng.nextInt(pool.length)];

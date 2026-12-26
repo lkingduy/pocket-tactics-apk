@@ -7,7 +7,9 @@ import '../engine/game_controller.dart';
 import '../engine/hex_grid.dart';
 import '../engine/shop_manager.dart';
 import '../engine/synergy_calculator.dart';
+import '../engine/trait_mechanics.dart';
 import '../input/gamepad_handler.dart';
+import '../models/augment.dart';
 import '../models/combat_state.dart';
 import '../models/item.dart';
 import '../models/match_state.dart';
@@ -16,6 +18,7 @@ import '../models/set_definition.dart';
 import '../models/unit_instance.dart';
 import '../rendering/board_painter.dart';
 import '../rendering/carousel_painter.dart';
+import '../widgets/game/augment_bar.dart';
 import '../widgets/game/board_camera.dart';
 import '../widgets/game/champion_card.dart';
 import '../widgets/game/right_player_rail.dart';
@@ -346,14 +349,32 @@ class _GameScreenState extends State<GameScreen>
 
   (double, double) _boardInsets(Size size) {
     if (size.width <= 0) return (0.0, 0.0);
-    final safe =
-        size.width >= 600 ? 112.0 : (size.width * 0.16).clamp(0.0, 112.0);
-    return (safe, safe);
+    final leftSafe =
+        size.width >= 600 ? 78.0 : (size.width * 0.12).clamp(0.0, 78.0);
+    final rightSafe =
+        size.width >= 600 ? 64.0 : (size.width * 0.10).clamp(0.0, 64.0);
+    return (leftSafe, rightSafe);
+  }
+
+  (double topSafe, double bottomSafe, double benchH, double benchBottom)
+      _boardVerticalMetrics(Size size) {
+    final isCompact = size.height < 430;
+    final topHudH = isCompact ? 30.0 : 34.0;
+    final benchH = isCompact ? 42.0 : 48.0;
+    final benchBottom = isCompact ? 14.0 : 20.0;
+    return (topHudH, benchH + benchBottom, benchH, benchBottom);
   }
 
   HexLayout _boardLayout(Size size) {
     final (leftSafe, rightSafe) = _boardInsets(size);
-    return HexGrid.computeLayout(size, leftSafe: leftSafe, rightSafe: rightSafe);
+    final (topSafe, bottomSafe, _, _) = _boardVerticalMetrics(size);
+    return HexGrid.computeLayout(
+      size,
+      leftSafe: leftSafe,
+      rightSafe: rightSafe,
+      topSafe: topSafe,
+      bottomSafe: bottomSafe,
+    );
   }
 
   void _onBoardTap(
@@ -769,14 +790,35 @@ class _GameScreenState extends State<GameScreen>
               final isCompact = screenH < 430;
               final topHudH = isCompact ? 30.0 : 34.0;
               final benchH = isCompact ? 42.0 : 48.0;
+              final benchBottomOffset = isCompact ? 14.0 : 20.0;
               final medallionSize = isCompact ? 66.0 : 76.0;
               final sellZoneSize = isCompact ? 96.0 : 114.0;
               final cornerPad = medallionSize + 22.0;
 
+              final enemyPlayer = gc.match.isPvERound
+                  ? null
+                  : gc.match.findPlayer(gc.match.currentOpponentId ?? '');
+              ActiveTrait? hudTrackerTrait;
+              TraitTrackerInfo? hudTrackerInfo;
+              for (final at in gc.viewedSynergies.traits) {
+                if (!at.isActive) continue;
+                final info = TraitMechanics.getTraitTrackerInfo(
+                  gc.viewedPlayer,
+                  gc.set,
+                  at.trait,
+                  activeTrait: at,
+                );
+                if (info != null) {
+                  hudTrackerTrait = at;
+                  hudTrackerInfo = info;
+                  break;
+                }
+              }
+
               return Stack(
                 key: _stackKey,
                 children: [
-                  // 1. Base Full-Viewport Layer: Board + Bench (or Carousel)
+                  // 1. Base Full-Viewport Edge-to-Edge Layer: 2.5D Arena (or Carousel)
                   Positioned.fill(
                     child: isCarousel
                         ? Padding(
@@ -785,22 +827,25 @@ class _GameScreenState extends State<GameScreen>
                               child: _buildCarouselArena(),
                             ),
                           )
-                        : Column(
-                            children: [
-                              Expanded(
-                                child: RepaintBoundary(
-                                  child: _buildBoardArea(),
-                                ),
-                              ),
-                              RepaintBoundary(
-                                child: _buildBenchRow(
-                                  height: benchH,
-                                  cornerPad: cornerPad,
-                                ),
-                              ),
-                            ],
+                        : RepaintBoundary(
+                            child: _buildBoardArea(),
                           ),
                   ),
+
+                  // 1b. Raised Floating 9-Slot Bench (positioned cleanly above bottom edge to prevent accidental touches)
+                  if (!isCarousel)
+                    Positioned(
+                      left: cornerPad,
+                      right: cornerPad,
+                      bottom: benchBottomOffset,
+                      height: benchH,
+                      child: RepaintBoundary(
+                        child: _buildBenchRow(
+                          height: benchH,
+                          cornerPad: 0,
+                        ),
+                      ),
+                    ),
 
                   // 2. Ultra-Slim Floating TFT Mobile Top HUD
                   Positioned(
@@ -823,6 +868,13 @@ class _GameScreenState extends State<GameScreen>
                         viewedPlayerName: gc.viewedPlayer.name,
                         heartsteelHearts: gc.human.heartsteelHearts,
                         heartsteelRounds: gc.human.heartsteelRounds,
+                        activeTraitTracker: hudTrackerInfo,
+                        onTapTraitTracker: hudTrackerTrait == null
+                            ? null
+                            : () => _openTraitDetail(
+                                  hudTrackerTrait!.trait,
+                                  activeTrait: hudTrackerTrait,
+                                ),
                         isCameraZoomed: _camera.isZoomed,
                         onExitScout: () => gc.setScout(null),
                         onToggleSpeed: gc.toggleSpeed,
@@ -882,6 +934,7 @@ class _GameScreenState extends State<GameScreen>
                           onSelectTab: (tab) => setState(() => _leftTab = tab),
                           set: gc.set,
                           human: gc.human,
+                          viewedPlayer: gc.viewedPlayer,
                           selectedItemId: gc.selectedItemId,
                           gamepadItemsActive: _gamepadActive &&
                               _focusZone == FocusZone.items,
@@ -901,10 +954,48 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
 
+                    // 4b. TFT Mobile Augment Hex Bar for Viewed Player (always visible above bench, switches when scouting)
+                    if (gc.set.features.hasAugments ||
+                        gc.viewedPlayer.augmentIds.isNotEmpty)
+                      Positioned(
+                        left: 112,
+                        bottom: benchH + benchBottomOffset + 6,
+                        child: RepaintBoundary(
+                          child: TftAugmentBar(
+                            key: const Key('player_augment_bar'),
+                            player: gc.viewedPlayer,
+                            opponent: enemyPlayer,
+                            isCombat: gc.match.phase == MatchPhase.combat,
+                            showEmptySlots: gc.set.features.hasAugments,
+                            compact: isCompact,
+                          ),
+                        ),
+                      ),
+
+                    // 4c. Enemy Augment Hex Bar during Combat (top-right arena corner)
+                    if (gc.match.phase == MatchPhase.combat &&
+                        enemyPlayer != null &&
+                        enemyPlayer.augmentIds.isNotEmpty)
+                      Positioned(
+                        right: 72,
+                        top: topHudH + 6,
+                        child: RepaintBoundary(
+                          child: TftAugmentBar(
+                            key: const Key('enemy_augment_bar'),
+                            player: enemyPlayer,
+                            opponent: gc.viewedPlayer,
+                            isCombat: true,
+                            showEmptySlots: false,
+                            compact: true,
+                            alignRight: true,
+                          ),
+                        ),
+                      ),
+
                     // 5. Right Floating Player HP Strip (64dp) + Damage Meter Drawer
                     Positioned(
                       top: topHudH + 2,
-                      bottom: benchH + 2,
+                      bottom: benchH + benchBottomOffset + 2,
                       right: 0,
                       child: RepaintBoundary(
                         child: RightPlayerRail(
@@ -1076,8 +1167,11 @@ class _GameScreenState extends State<GameScreen>
                       gc.human.offeredShopCharmId != null &&
                       !gc.human.charmBoughtThisRound)
                     Positioned(
-                      left: 118,
-                      bottom: benchH + 8,
+                      left: (gc.viewedPlayer.augmentIds.isNotEmpty ||
+                              gc.set.features.hasAugments)
+                          ? 258
+                          : 118,
+                      bottom: benchH + benchBottomOffset + 8,
                       child: Builder(builder: (_) {
                         final charm =
                             CharmsWispsData.byId(gc.human.offeredShopCharmId);
@@ -1377,6 +1471,8 @@ class _GameScreenState extends State<GameScreen>
         _boardSize = constraints.biggest;
         _camera.clamp(_boardSize);
         final (leftSafe, rightSafe) = _boardInsets(_boardSize);
+        final (topSafe, bottomSafe, benchH, benchBottom) =
+            _boardVerticalMetrics(_boardSize);
         final layout = _boardLayout(_boardSize);
         final enemy = gc.match.isPvERound
             ? null
@@ -1615,6 +1711,14 @@ class _GameScreenState extends State<GameScreen>
                 camera: _camera,
                 leftSafe: leftSafe,
                 rightSafe: rightSafe,
+                topSafe: topSafe,
+                bottomSafe: bottomSafe,
+                benchHeight: benchH,
+                benchBottomMargin: benchBottom,
+                viewedAugmentIds: gc.viewedPlayer.augmentIds,
+                enemyAugmentIds: gc.match.phase == MatchPhase.combat
+                    ? (enemy?.augmentIds ?? const [])
+                    : const [],
               ),
             ),
           ),
@@ -1625,7 +1729,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   // ==========================================================
-  // Centered TFT Carved Timber/Bronze 9-Slot Bench
+  // Raised TFT Mobile 9-Slot Bench floating cleanly above bottom edge
   // ==========================================================
   Widget _buildBenchRow({
     required double height,
@@ -1633,31 +1737,37 @@ class _GameScreenState extends State<GameScreen>
   }) {
     final bench = gc.viewedPlayer;
     return Container(
+      key: const Key('raised_bench_row'),
       height: height,
-      color: const Color(0xFF04070E),
-      padding: EdgeInsets.fromLTRB(cornerPad, 2, cornerPad, 3),
+      padding: EdgeInsets.fromLTRB(cornerPad, 0, cornerPad, 0),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF4B3720),
-              Color(0xFF2B1E11),
-              Color(0xFF1A120A),
+              Color.lerp(gc.set.primaryColor, const Color(0xFF1E293B), 0.72)!
+                  .withValues(alpha: 0.72),
+              const Color(0xCC0F172A),
+              const Color(0xDD0A0E1B),
             ],
           ),
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(7),
           border: Border.all(
-            color: PixelTheme.tftGoldDeep,
-            width: 1.1,
+            color: Color.lerp(gc.set.primaryColor, PixelTheme.tftGold, 0.45)!
+                .withValues(alpha: 0.78),
+            width: 1.25,
           ),
-          boxShadow: const [
-            BoxShadow(
+          boxShadow: [
+            const BoxShadow(
               color: Color(0xAA000000),
-              offset: Offset(0, -2),
-              blurRadius: 6,
+              offset: Offset(0, 3),
+              blurRadius: 8,
+            ),
+            BoxShadow(
+              color: gc.set.primaryColor.withValues(alpha: 0.18),
+              blurRadius: 10,
             ),
           ],
         ),
@@ -1851,6 +1961,10 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _buildAugmentOverlay() {
     final ids = gc.match.offeredAugmentIds;
+    final picked = gc.human.augmentIds
+        .map(AugmentsData.byId)
+        .whereType<AugmentDefinition>()
+        .toList();
     return _ModalBackdrop(
       title: 'LÕI CÔNG NGHỆ • VÒNG ${gc.match.stageLabel}',
       subtitle: 'Chọn 1 Lõi nâng cấp cho toàn đội',
@@ -1864,24 +1978,79 @@ class _GameScreenState extends State<GameScreen>
             gc.match.augmentRerollUsed ? PixelTheme.textMuted : Colors.black,
         onPressed: gc.match.augmentRerollUsed ? null : gc.rerollAugments,
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (int i = 0; i < ids.length; i++)
-            if (AugmentsData.byId(ids[i]) != null) ...[
-              _buildChoiceCard(
-                badge: AugmentsData.byId(ids[i])!
-                    .tier
-                    .displayName
-                    .toUpperCase(),
-                title: AugmentsData.byId(ids[i])!.name,
-                desc: AugmentsData.byId(ids[i])!.description,
-                color: AugmentsData.byId(ids[i])!.tier.color,
-                focused: _gamepadActive && _shopCursor == i,
-                onTap: () => gc.pickAugment(ids[i]),
-              ),
-              if (i < ids.length - 1) const SizedBox(width: 10),
+          if (picked.isNotEmpty) ...[
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Text(
+                  'Lõi đã chọn:',
+                  style: TextStyle(
+                    color: PixelTheme.textMuted,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                for (final p in picked)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                    decoration: BoxDecoration(
+                      color: TftAugmentBar.tierFillColor(p.tier),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: TftAugmentBar.tierPrimaryColor(p.tier),
+                        width: 1.0,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          TftAugmentBar.iconForEffect(p.effectType),
+                          size: 11.5,
+                          color: TftAugmentBar.tierPrimaryColor(p.tier),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          p.name,
+                          style: TextStyle(
+                            color: TftAugmentBar.tierPrimaryColor(p.tier),
+                            fontSize: 9.8,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+          ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (int i = 0; i < ids.length; i++)
+                if (AugmentsData.byId(ids[i]) != null) ...[
+                  _buildChoiceCard(
+                    badge: AugmentsData.byId(ids[i])!
+                        .tier
+                        .displayName
+                        .toUpperCase(),
+                    title: AugmentsData.byId(ids[i])!.name,
+                    desc: AugmentsData.byId(ids[i])!.description,
+                    color: AugmentsData.byId(ids[i])!.tier.color,
+                    focused: _gamepadActive && _shopCursor == i,
+                    onTap: () => gc.pickAugment(ids[i]),
+                  ),
+                  if (i < ids.length - 1) const SizedBox(width: 10),
+                ],
             ],
+          ),
         ],
       ),
     );

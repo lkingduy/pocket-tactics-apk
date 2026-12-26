@@ -770,6 +770,13 @@ class CombatResult {
   final double duration;
   final int starcallerHealTeam0;
   final int starcallerHealTeam1;
+  final int killsTeam0;
+  final int killsTeam1;
+  final double totalDamageTeam0;
+  final double totalDamageTeam1;
+  final int totalCastsTeam0;
+  final int totalCastsTeam1;
+  final int totalDeaths;
 
   const CombatResult({
     required this.winnerTeam,
@@ -780,5 +787,12 @@ class CombatResult {
     required this.duration,
     this.starcallerHealTeam0 = 0,
     this.starcallerHealTeam1 = 0,
+    this.killsTeam0 = 0,
+    this.killsTeam1 = 0,
+    this.totalDamageTeam0 = 0,
+    this.totalDamageTeam1 = 0,
+    this.totalCastsTeam0 = 0,
+    this.totalCastsTeam1 = 0,
+    this.totalDeaths = 0,
   });
 }

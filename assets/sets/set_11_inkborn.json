@@ -278,7 +278,8 @@
             "ap": 55
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_dryad"
     },
     {
       "id": "duelist",
@@ -562,7 +563,8 @@
             "damageAmp": 0.18
           }
         }
-      ]
+      ],
+      "mechanicKey": "grant_inkshadow"
     },
     {
       "id": "invoker",

@@ -203,7 +203,8 @@
           }
         }
       ],
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicKey": "stack_blossom"
     },
     {
       "id": "bounty_seeker",
@@ -222,7 +223,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "quest_bounty_seeker"
     },
     {
       "id": "brawler",
@@ -818,7 +820,8 @@
             "hp": 220
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_old_growth"
     },
     {
       "id": "primal",

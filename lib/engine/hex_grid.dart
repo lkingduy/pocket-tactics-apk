@@ -132,17 +132,19 @@ class HexGrid {
   }
 
   /// Computes 2.5D perspective hex geometry fitted cleanly inside [size]
-  /// (and inside optional [leftSafe]/[rightSafe] margins so floating HUD rails
-  /// never obscure corner units).
+  /// (and inside optional [leftSafe]/[rightSafe]/[topSafe]/[bottomSafe] margins
+  /// so floating HUD rails and the raised bench never obscure corner units).
   static HexLayout computeLayout(
     Size size, {
     double leftSafe = 0.0,
     double rightSafe = 0.0,
+    double topSafe = 0.0,
+    double bottomSafe = 0.0,
   }) {
     const sqrt3 = 1.7320508075688772;
-    const double tiltY = 0.68;
-    const double farScale = 0.78;
-    const double nearScale = 1.08;
+    const double tiltY = 0.64;
+    const double farScale = 0.72;
+    const double nearScale = 1.14;
 
     double scaleAt(double row) =>
         farScale + (nearScale - farScale) * (row / (rows - 1)).clamp(0.0, 1.0);
@@ -154,13 +156,15 @@ class HexGrid {
     }
 
     // Reserve headroom for row-0 HP bars/crests and bottom room for row-7 full
-    // champion sprites, pedestals, item sockets, and the 3D deck front lip.
-    final topPad = math.max(36.0, size.height * 0.16);
-    final bottomPad = math.max(34.0, size.height * 0.145);
-    final usableW = math.max(120.0, size.width - leftSafe - rightSafe - 24.0);
+    // champion sprites, pedestals, item sockets, and the raised 3D bench trough.
+    final topPad = topSafe > 0.0 ? topSafe + 10.0 : math.max(36.0, size.height * 0.13);
+    final bottomPad = bottomSafe > 0.0
+        ? bottomSafe + 12.0
+        : math.max(58.0, size.height * 0.185);
+    final usableW = math.max(120.0, size.width - leftSafe - rightSafe - 16.0);
     final usableH = math.max(80.0, size.height - topPad - bottomPad);
 
-    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 1.55;
+    final horizFactor = (cols * sqrt3 + sqrt3 * 0.5) * nearScale + 1.45;
     final vertFactor = normYs[rows - 1] + (farScale * 0.6 + nearScale * 0.7) * tiltY;
     final maxRByW = usableW / horizFactor;
     final maxRByH = usableH / vertFactor;

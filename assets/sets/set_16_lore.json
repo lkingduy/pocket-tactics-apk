@@ -149,7 +149,8 @@
             "hp": 220
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_blacksmith"
     },
     {
       "id": "bruiser",
@@ -203,7 +204,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_caretaker"
     },
     {
       "id": "chainbreaker",
@@ -241,7 +243,8 @@
             "armor": 10
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_chronokeeper"
     },
     {
       "id": "dark_child",
@@ -525,7 +528,8 @@
             "manaPerSec": 1
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_glutton"
     },
     {
       "id": "gunslinger",
@@ -1155,7 +1159,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_star_forger"
     },
     {
       "id": "targon",

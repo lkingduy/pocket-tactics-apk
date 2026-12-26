@@ -254,7 +254,7 @@ class PixelUnitIcon extends StatelessWidget {
   }
 }
 
-/// Crisp 16x16 Pixel Item Icon Widget.
+/// Item Icon Widget rendering unique 64x64 artwork for every item (including all emblems & seasonal items).
 class PixelItemIcon extends StatelessWidget {
   final ItemDefinition item;
   final double size;
@@ -267,17 +267,27 @@ class PixelItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final assetName = item.isEmblem ? 'emblem_gold' : item.id;
     return Image.asset(
-      'assets/items/$assetName.png',
+      'assets/items/${item.id}.png',
       width: size,
       height: size,
       fit: BoxFit.contain,
-      filterQuality: FilterQuality.none,
-      errorBuilder: (_, _, _) => Container(
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) => Image.asset(
+        'assets/items/${item.iconKey}.png',
         width: size,
         height: size,
-        color: item.color,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        errorBuilder: (_, _, _) => Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: item.color,
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(color: item.accent, width: 0.8),
+          ),
+        ),
       ),
     );
   }

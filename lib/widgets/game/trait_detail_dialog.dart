@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../engine/synergy_calculator.dart';
+import '../../engine/trait_mechanics.dart';
 import '../../models/player_state.dart';
 import '../../models/set_definition.dart';
 import '../pixel_widgets.dart';
@@ -161,6 +162,109 @@ void showTraitDetailDialog({
                           height: 1.3,
                         ),
                       ),
+                      if (player != null)
+                        Builder(builder: (_) {
+                          final tracker = TraitMechanics.getTraitTrackerInfo(
+                            player,
+                            set,
+                            trait,
+                            activeTrait: activeTrait,
+                          );
+                          if (tracker == null) return const SizedBox.shrink();
+                          final ratio = (tracker.targetValue != null && tracker.targetValue! > 0)
+                              ? (tracker.currentValue / tracker.targetValue!).clamp(0.0, 1.0)
+                              : null;
+                          return Container(
+                            key: const Key('trait_tracker_panel'),
+                            margin: const EdgeInsets.only(top: 8),
+                            padding: const EdgeInsets.all(9),
+                            decoration: BoxDecoration(
+                              color: Color.lerp(tracker.accentColor, const Color(0xFF0A0F18), 0.84),
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(
+                                color: tracker.accentColor.withValues(alpha: 0.78),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(Icons.auto_graph_rounded, size: 14, color: tracker.accentColor),
+                                    const SizedBox(width: 5),
+                                    Expanded(
+                                      child: Text(
+                                        'CỘNG DỒN & PHẦN THƯỞNG ĐẶC BIỆT • ${tracker.title}',
+                                        style: TextStyle(
+                                          color: tracker.accentColor,
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: tracker.accentColor.withValues(alpha: 0.22),
+                                        borderRadius: BorderRadius.circular(5),
+                                        border: Border.all(color: tracker.accentColor, width: 0.9),
+                                      ),
+                                      child: Text(
+                                        tracker.badgeText,
+                                        style: TextStyle(
+                                          color: tracker.accentColor,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                if (ratio != null) ...[
+                                  const SizedBox(height: 6),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(4),
+                                    child: LinearProgressIndicator(
+                                      value: ratio,
+                                      minHeight: 7,
+                                      backgroundColor: const Color(0xFF0B1120),
+                                      valueColor: AlwaysStoppedAnimation<Color>(tracker.accentColor),
+                                    ),
+                                  ),
+                                ],
+                                const SizedBox(height: 5),
+                                Text(
+                                  tracker.statusDetail,
+                                  style: const TextStyle(
+                                    color: PixelTheme.textPrimary,
+                                    fontSize: 11,
+                                    height: 1.25,
+                                  ),
+                                ),
+                                if (tracker.lastReward != null && tracker.lastReward!.isNotEmpty) ...[
+                                  const SizedBox(height: 5),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xAA422006),
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(color: PixelTheme.tftGold.withValues(alpha: 0.7), width: 0.8),
+                                    ),
+                                    child: Text(
+                                      'Thưởng gần nhất: ${tracker.lastReward!}',
+                                      style: const TextStyle(
+                                        color: PixelTheme.tftGoldBright,
+                                        fontSize: 9.8,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          );
+                        }),
                       const SizedBox(height: 8),
                       // Tiers list
                       for (final tier in trait.tiers)

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import '../data/items_data.dart';
+import '../data/seasonal_items_data.dart';
 import '../data/tacticians_data.dart';
 import '../models/loot_orb.dart';
 import '../models/set_definition.dart';
@@ -199,9 +200,8 @@ class PixelAssetCache {
     }
 
     if (_items.isEmpty) {
-      for (final item in ItemsData.allItems) {
-        final assetName = item.isEmblem ? 'emblem_gold' : item.id;
-        futures.add(_decodePath('assets/items/$assetName.png').then((img) {
+      for (final item in [...ItemsData.allItems, ...SeasonalItemsData.allExtended]) {
+        futures.add(_decodePath('assets/items/${item.id}.png').then((img) {
           if (img != null) _items[item.id] = img;
         }));
       }

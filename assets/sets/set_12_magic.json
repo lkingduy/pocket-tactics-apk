@@ -142,7 +142,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_bat_queen"
     },
     {
       "id": "best_friends",
@@ -761,7 +762,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_ravenous"
     },
     {
       "id": "scholar",

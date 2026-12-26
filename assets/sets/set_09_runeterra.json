@@ -323,7 +323,8 @@
             "damageAmp": 0.24
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_gunner_ad"
     },
     {
       "id": "invoker",
@@ -575,7 +576,8 @@
             "attackSpeed": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_redeemer_as"
     },
     {
       "id": "rogue",

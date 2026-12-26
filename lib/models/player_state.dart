@@ -24,11 +24,11 @@ enum BotDifficulty {
       };
 
   String get description => switch (this) {
-        BotDifficulty.easy => 'Bot đánh thư giãn, ít xoay bài, phù hợp tập đội hình & lên 3★.',
-        BotDifficulty.hard => 'Bot giữ lợi tức chuẩn TFT, lên cấp đúng nhịp & ghép tộc/hệ tốt.',
-        BotDifficulty.veryHard => 'Bot meta Cao Thủ: khóa khung tộc/hệ, săn tướng 3★, chuyển đồ 4 vai trò & roll-down đúng mốc.',
-        BotDifficulty.nightmare => 'Bot Thách Đấu SIÊU GẮT: AI tối ưu BIS 4 vai trò + săn 3★ + khắc chế (+6.3% chỉ số bot, +9.45% quái PvE).',
-        BotDifficulty.legendary => 'Bot Chung Kết TG ÁC CHIẾN: AI cực gắt, full BIS + săn 3★ + counter vị trí (+12.6% máu / +11.3% công).',
+        BotDifficulty.easy => 'Bot đánh thông minh hơn (+vàng hỗ trợ), giữ lợi tức 10g & xếp bài hợp lý.',
+        BotDifficulty.hard => 'Bot chuẩn Bạch Kim (+vàng/vòng), khóa tộc/hệ, săn 3★ & ghép đồ 4 vai trò.',
+        BotDifficulty.veryHard => 'Bot Cao Thủ (+vàng/vòng): counter vị trí, tối ưu BIS, chọn lõi theo hệ & roll-down chuẩn.',
+        BotDifficulty.nightmare => 'Bot Thách Đấu (+vàng lớn): AI siêu gắt, full BIS + săn 3★ + counter (+6.3% chỉ số bot, +9.45% PvE).',
+        BotDifficulty.legendary => 'Bot CKTG ÁC CHIẾN (+vàng cực đại): AI tối đa, counter gắt + lõi chuẩn hệ (+12.6% máu / +11.3% công).',
       };
 
   static BotDifficulty fromString(String? value) => switch (value) {
@@ -152,6 +152,9 @@ class PlayerState {
   int totalCasts;
   int totalKills;
   int totalGoldSpent;
+  Map<String, int> traitStacks;
+  Map<String, String> traitLastReward;
+  Map<String, int> traitRoundCounters;
 
   final List<UnitInstance> units;
   final List<String> itemBag;
@@ -208,6 +211,9 @@ class PlayerState {
     this.totalCasts = 0,
     this.totalKills = 0,
     this.totalGoldSpent = 0,
+    Map<String, int>? traitStacks,
+    Map<String, String>? traitLastReward,
+    Map<String, int>? traitRoundCounters,
     List<UnitInstance>? units,
     List<String>? itemBag,
     List<String>? augmentIds,
@@ -217,6 +223,9 @@ class PlayerState {
         unlockedChampionIds = unlockedChampionIds ?? [],
         unlockProgress = unlockProgress ?? {},
         godVotes = godVotes ?? {},
+        traitStacks = traitStacks ?? {},
+        traitLastReward = traitLastReward ?? {},
+        traitRoundCounters = traitRoundCounters ?? {},
         units = units ?? [],
         itemBag = itemBag ?? [],
         augmentIds = augmentIds ?? [],
@@ -346,6 +355,10 @@ class PlayerState {
         if (totalCasts > 0) 'totalCasts': totalCasts,
         if (totalKills > 0) 'totalKills': totalKills,
         if (totalGoldSpent > 0) 'totalGoldSpent': totalGoldSpent,
+        if (traitStacks.isNotEmpty) 'traitStacks': traitStacks,
+        if (traitLastReward.isNotEmpty) 'traitLastReward': traitLastReward,
+        if (traitRoundCounters.isNotEmpty)
+          'traitRoundCounters': traitRoundCounters,
         'units': units.map((u) => u.toJson()).toList(),
         'itemBag': itemBag,
         'augmentIds': augmentIds,
@@ -428,6 +441,13 @@ class PlayerState {
         totalCasts: (json['totalCasts'] as num?)?.toInt() ?? 0,
         totalKills: (json['totalKills'] as num?)?.toInt() ?? 0,
         totalGoldSpent: (json['totalGoldSpent'] as num?)?.toInt() ?? 0,
+        traitStacks: (json['traitStacks'] as Map<String, dynamic>? ?? const {})
+            .map((k, v) => MapEntry(k, (v as num).toInt())),
+        traitLastReward: (json['traitLastReward'] as Map<String, dynamic>? ?? const {})
+            .map((k, v) => MapEntry(k, v.toString())),
+        traitRoundCounters:
+            (json['traitRoundCounters'] as Map<String, dynamic>? ?? const {})
+                .map((k, v) => MapEntry(k, (v as num).toInt())),
         units: (json['units'] as List<dynamic>? ?? const [])
             .map((e) => UnitInstance.fromJson(e as Map<String, dynamic>))
             .toList(),

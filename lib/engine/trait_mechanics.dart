@@ -7,6 +7,28 @@ import '../models/set_definition.dart';
 import 'hex_grid.dart';
 import 'synergy_calculator.dart';
 
+/// Live tracking snapshot displayed in TraitRail, TraitDetailDialog, and TopHud
+/// for any stacking, economy, cashout, or reward trait across all 19 sets.
+class TraitTrackerInfo {
+  final String badgeText;
+  final String title;
+  final int currentValue;
+  final int? targetValue;
+  final String statusDetail;
+  final String? lastReward;
+  final Color accentColor;
+
+  const TraitTrackerInfo({
+    required this.badgeText,
+    required this.title,
+    required this.currentValue,
+    this.targetValue,
+    required this.statusDetail,
+    this.lastReward,
+    required this.accentColor,
+  });
+}
+
 /// Centralized, season-aware handler for trait mechanics across all 19 TFT sets.
 /// Splits same-name traits across seasons (e.g. S1 Phantom vs S6 Enforcer,
 /// S1 Elementalist Golem vs S6 Innovator, S1 Yordle Dodge vs S6 Yordle Free Reroll
@@ -41,7 +63,7 @@ class TraitMechanics {
     return u.traits.contains(mechKey);
   }
 
-  /// Applies per-unit spawn stats driven by active team mechanics.
+  /// Applies per-unit spawn stats driven by active team mechanics and permanent trait stacks.
   static void applySpawnStats(
     CombatUnit u,
     Map<String, int> teamMechs, {
@@ -50,6 +72,12 @@ class TraitMechanics {
     int activeTraitCount = 0,
     bool hasTeamDragon = false,
     bool isSet19Kda = false,
+    Map<String, int> traitStacks = const {},
+    int warlordWins = 0,
+    int playerHp = 100,
+    int playerLevel = 1,
+    int totalGoldSpent = 0,
+    int crewDeployedCount = 0,
   }) {
     bool has(String tid) => u.traits.contains(tid);
     bool hasMech(String mk) => unitHasMechanic(u, mk, mechTraitIds);
@@ -343,6 +371,170 @@ class TraitMechanics {
     }
     if (mech('cuddly') > 0 && hasMech('cuddly')) {
       u.healingShieldMult = max(u.healingShieldMult, 1.20);
+    }
+
+    // --- Permanent accumulated stacking bonuses (driven by PlayerState.traitStacks & progress) ---
+    // S4 Warlord: +10% HP & AP per win (max 5 stacks)
+    if (mech('warlord') > 0 && has('warlord') && warlordWins > 0) {
+      final st = warlordWins.clamp(0, 5);
+      u.maxHp *= (1.0 + 0.10 * st);
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+      u.ap += 10.0 * st;
+    }
+
+    // S5 Forgotten: +10% AD & AP per win stack (max 5)
+    if (mech('stack_forgotten') > 0 && hasMech('stack_forgotten')) {
+      final st = (traitStacks['forgotten_wins'] ?? 0).clamp(0, 5);
+      if (st > 0) {
+        u.ad *= (1.0 + 0.10 * st);
+        u.ap += 10.0 * st;
+      }
+    }
+
+    // S8 Anima Squad: +6 permanent Max HP per Fame stack
+    if (mech('stack_anima_fame') > 0 && hasMech('stack_anima_fame')) {
+      final fame = traitStacks['anima_fame'] ?? 0;
+      if (fame > 0) {
+        u.maxHp += fame * 6.0;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+    }
+
+    // S10 / S19 8-Bit: +4% AD per High Score tier reached
+    if (mech('stack_8bit') > 0 && hasMech('stack_8bit')) {
+      final tierReached = traitStacks['8bit_tier'] ?? 0;
+      if (tierReached > 0) {
+        u.ad *= (1.0 + 0.04 * tierReached);
+      }
+    }
+
+    // S11 Dryad: permanent Max HP per enemy killed stack
+    final dryadTier = mech('stack_dryad');
+    if (dryadTier > 0 && hasMech('stack_dryad')) {
+      final souls = traitStacks['dryad_souls'] ?? 0;
+      final hpPerSoul = dryadTier >= 3 ? 14.0 : (dryadTier == 2 ? 9.0 : 6.0);
+      if (souls > 0) {
+        u.maxHp += souls * hpPerSoul;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+    }
+
+    // S12 Ravenous (Briar): +0.8% damageAmp per missing Tactician HP
+    if (mech('stack_ravenous') > 0 && hasMech('stack_ravenous')) {
+      final missingHp = (100 - playerHp).clamp(0, 99);
+      u.damageAmp += missingHp * 0.008;
+    }
+
+    // S14 Golden Ox: +3% damageAmp per gold-spend tier
+    if (mech('econ_golden_ox') > 0 && hasMech('econ_golden_ox')) {
+      final oxTier = traitStacks['golden_ox_tier'] ?? 0;
+      if (oxTier > 0) {
+        u.damageAmp += oxTier * 0.03;
+      }
+    }
+
+    // S15 The Crew: +10% Max HP & AS per deployed Crew unit
+    if (mech('stack_the_crew') > 0 && hasMech('stack_the_crew') && crewDeployedCount > 0) {
+      u.maxHp *= (1.0 + 0.10 * crewDeployedCount);
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+      u.attackSpeed = min(4.5, u.attackSpeed * (1.0 + 0.10 * crewDeployedCount));
+    }
+
+    // S6 / S16 Glutton (Tahm Kench): permanent HP & AP per stack fed
+    if (mech('stack_glutton') > 0 && hasMech('stack_glutton')) {
+      final st = traitStacks['glutton_stacks'] ?? 0;
+      if (st > 0) {
+        u.maxHp += st * 45.0;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+        u.ap += st * 4.0;
+      }
+    }
+
+    // S16 Shadow Isles: permanent AD/AP per collected Soul
+    if (mech('shadow_isles') > 0 && hasMech('shadow_isles')) {
+      final souls = traitStacks['shadow_souls'] ?? 0;
+      if (souls > 0) {
+        u.ad += souls * 0.8;
+        u.ap += souls * 0.8;
+      }
+    }
+
+    // S16 Star Forger (Aurelion Sol): permanent AP & dmgAmp per Stardust
+    if (mech('stack_star_forger') > 0 && hasMech('stack_star_forger')) {
+      final dust = traitStacks['stardust'] ?? 0;
+      if (dust > 0) {
+        u.ap += dust * 1.2;
+        u.damageAmp += (dust * 0.004).clamp(0.0, 0.80);
+      }
+    }
+
+    // S17 Factory New (Graves): permanent AD & AS upgrades
+    if (mech('stack_factory_new') > 0 && hasMech('stack_factory_new')) {
+      final up = traitStacks['factory_upgrades'] ?? 0;
+      if (up > 0) {
+        u.ad += up * 12.0;
+        u.attackSpeed = min(4.5, u.attackSpeed * (1.0 + up * 0.06));
+      }
+    }
+
+    // S18 Blossom: permanent AD & AP per round empowered
+    if (mech('stack_blossom') > 0 && hasMech('stack_blossom')) {
+      final st = traitStacks['blossom_stacks'] ?? 0;
+      if (st > 0) {
+        u.ad += st * 4.0;
+        u.ap += st * 4.0;
+      }
+    }
+
+    // S18 Old Growth: permanent +30 Max HP per stack
+    if (mech('stack_old_growth') > 0 && hasMech('stack_old_growth')) {
+      final st = traitStacks['old_growth_hp'] ?? 0;
+      if (st > 0) {
+        u.maxHp += st * 30.0;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+    }
+
+    // S18 Coven Essence milestones
+    if (mech('coven') > 0 && hasMech('coven')) {
+      final ess = traitStacks['coven_essence'] ?? 0;
+      if (ess > 0) {
+        u.ap += (ess / 10.0).clamp(0.0, 80.0);
+      }
+    }
+
+    // S19 Gu Feng: bonus HP/AD/AP scaling directly with player level
+    if (mech('stack_gu_feng') > 0 && hasMech('stack_gu_feng')) {
+      final lv = playerLevel.clamp(1, 10);
+      u.maxHp += lv * 45.0;
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+      u.ad += lv * 4.0;
+      u.ap += lv * 4.0;
+    }
+
+    // S12 Sugarcraft: permanent AD/AP per cake layer
+    if (mech('econ_sugarcraft') > 0 && hasMech('econ_sugarcraft')) {
+      final layers = traitStacks['sugar_layers'] ?? 0;
+      if (layers > 0) {
+        u.ad += layers * 6.0;
+        u.ap += layers * 6.0;
+      }
+    }
+
+    // S13 Conqueror: permanent AD/AP per War Chest opened
+    if (mech('econ_conqueror') > 0 && hasMech('econ_conqueror')) {
+      final chests = traitStacks['conqueror_chests'] ?? 0;
+      if (chests > 0) {
+        u.ad += chests * 5.0;
+        u.ap += chests * 5.0;
+      }
     }
   }
 
@@ -1013,7 +1205,60 @@ class TraitMechanics {
     ));
   }
 
-  /// Processes economic/reward traits after each PvP round for a player.
+  /// Grants unique seasonal items (Inkshadow Tattoos, Exotech gear, Shimmerscale gear,
+  /// Psionic items) cleanly once per activated tier threshold.
+  static void grantThresholdItemsIfNeeded({
+    required PlayerState player,
+    required SetDefinition set,
+    required SynergyResult syn,
+    required void Function(String msg) onToast,
+  }) {
+    final m = syn.activeMechanics;
+    const grants = <String, (String, List<String>, String)>{
+      'grant_inkshadow': (
+        'inkshadow',
+        ['ink_bombardment', 'ink_fury', 'ink_protection', 'ink_vitality', 'ink_toxin', 'ink_force'],
+        'HÌNH XĂM MỰC',
+      ),
+      'grant_exotech': (
+        'exotech',
+        ['exo_pulse_stabilizer', 'exo_cybercoil', 'exo_flux_capacitor', 'exo_holobow', 'exo_chassis', 'exo_hyper_fangs'],
+        'TRANG BỊ EXOTECH',
+      ),
+      'econ_shimmerscale': (
+        'shimmerscale',
+        ['shim_dravens_axe', 'shim_gamblers_blade', 'shim_needlessly_big_gem', 'shim_moguls_mail', 'shim_determined_investor', 'shim_crown_champions'],
+        'TRANG BỊ KIM LONG',
+      ),
+      'grant_psionic': (
+        'psionic',
+        ['art_ludens', 'art_manazane', 'art_zhonyas', 'art_horizon_focus'],
+        'TRANG BỊ SIÊU LINH',
+      ),
+    };
+
+    for (final entry in grants.entries) {
+      final mk = entry.key;
+      final tier = m[mk] ?? 0;
+      if (tier <= 0) continue;
+      final (traitId, pool, label) = entry.value;
+      final grantedKey = 'granted_${traitId}_tier';
+      final prev = player.traitStacks[grantedKey] ?? 0;
+      if (tier > prev && player.itemBag.length < PlayerState.maxItemBagSize + 4) {
+        final itemId = pool[(tier - 1).clamp(0, pool.length - 1)];
+        player.itemBag.add(itemId);
+        player.traitStacks[grantedKey] = tier;
+        final itemName = ItemsData.byId(itemId)?.shortName ?? itemId;
+        player.traitLastReward[traitId] = '+$itemName';
+        if (player.isHuman) {
+          onToast('$label! Nhận $itemName!');
+        }
+      }
+    }
+  }
+
+  /// Processes authentic economic, stacking, cashout, and periodic reward traits
+  /// after each PvP round for a player across ALL 19 TFT sets.
   static void applyPostPvPRoundEcon({
     required PlayerState player,
     required SynergyResult syn,
@@ -1021,77 +1266,1069 @@ class TraitMechanics {
     required int stage,
     required Random rng,
     required void Function(String msg) onToast,
+    int kills = 0,
+    double damageDealt = 0,
+    int casts = 0,
+    int totalDeaths = 0,
+    int damageToOpponent = 0,
   }) {
     final m = syn.activeMechanics;
+    final st = player.traitStacks;
+    final rc = player.traitRoundCounters;
+    final lr = player.traitLastReward;
 
-    // Pirate (S1): +1 to +4 bonus gold after every PvP round!
+    String pickComp() => ItemsData.standardComponentIds[
+        rng.nextInt(ItemsData.standardComponentIds.length)];
+
+    void toast(String msg) {
+      if (player.isHuman) onToast(msg);
+    }
+
+    // 1. Pirate (S1): +1 to +4 bonus gold chest after every PvP round
     if ((m['econ_pirate'] ?? 0) > 0) {
       final gold = 1 + rng.nextInt(4);
       player.gold += gold;
-      if (player.isHuman) {
-        onToast('HẢI TẶC! +${gold}g rương vàng!');
-      }
+      st['pirate_gold'] = (st['pirate_gold'] ?? 0) + gold;
+      lr['pirate'] = '+${gold}g';
+      toast('HẢI TẶC! +${gold}g rương vàng!');
     }
 
-    // Space Pirate (S3): gold + chance of component on win
+    // 2. Space Pirate (S3): gold + chance of component on win
     final spTier = m['econ_space_pirate'] ?? 0;
     if (spTier > 0) {
       final gold = (wonRound ? 2 : 1) + rng.nextInt(3);
       player.gold += gold;
+      st['space_pirate_gold'] = (st['space_pirate_gold'] ?? 0) + gold;
       if (wonRound && spTier >= 2 && rng.nextDouble() < 0.35) {
-        final cid = ItemsData.standardComponentIds[
-            rng.nextInt(ItemsData.standardComponentIds.length)];
+        final cid = pickComp();
         player.itemBag.add(cid);
-        if (player.isHuman) {
-          onToast('KHÔNG TẶC! +${gold}g & ${ItemsData.byId(cid)?.shortName ?? cid}!');
-        }
-      } else if (player.isHuman) {
-        onToast('KHÔNG TẶC! +${gold}g');
+        final name = ItemsData.byId(cid)?.shortName ?? cid;
+        lr['space_pirate'] = '+${gold}g & $name';
+        toast('KHÔNG TẶC! +${gold}g & $name!');
+      } else {
+        lr['space_pirate'] = '+${gold}g';
+        toast('KHÔNG TẶC! +${gold}g');
       }
     }
 
-    // Yordle (S6): +1 free shop reroll every round!
+    // 3. Yordle (S6/S16) & Punk (S10): free shop reroll every round
     if ((m['yordle_free_unit'] ?? 0) > 0) {
       player.freeRerolls += 1;
-      if (player.isHuman) {
-        onToast('YORDLE! +1 lượt Đổi Shop miễn phí!');
-      }
+      st['yordle_rerolls'] = (st['yordle_rerolls'] ?? 0) + 1;
+      lr['yordle'] = '+1 lượt đổi';
+      toast('YORDLE! +1 lượt Đổi Shop miễn phí!');
     }
-
-    // Punk (S10): +1 free reroll every round
     if ((m['punk'] ?? 0) > 0) {
       player.freeRerolls += 1;
+      st['punk_rerolls'] = (st['punk_rerolls'] ?? 0) + 1;
+      lr['punk'] = '+1 lượt đổi';
     }
 
-    // Cashout / economy traits (Fortune, Mercenary, Underground, Piltover, Chem-Baron, etc.)
-    for (final key in const [
-      'econ_fortune',
-      'econ_mercenary',
-      'econ_underground',
-      'econ_piltover',
-      'econ_chem_baron',
-      'econ_cypher',
-      'econ_crystal_gambit',
-      'econ_bilgewater',
-      'econ_sugarcraft',
-      'econ_shimmerscale',
-      'econ_conqueror',
-      'econ_golden_ox',
-      'econ_draconic',
-    ]) {
-      final tier = m[key] ?? 0;
-      if (tier <= 0) continue;
-      final reward = wonRound ? (2 + tier * 2) : (1 + tier);
-      player.gold += reward;
-      if (wonRound && stage >= 3 && rng.nextDouble() < 0.25 * tier) {
-        final cid = ItemsData.standardComponentIds[
-            rng.nextInt(ItemsData.standardComponentIds.length)];
+    // 4. Fortune (S4 / S11): loss streak bank -> BIG cashout on win!
+    final fTier = m['econ_fortune'] ?? 0;
+    if (fTier > 0) {
+      if (!wonRound) {
+        st['fortune_losses'] = (st['fortune_losses'] ?? 0) + 1;
+        final losses = st['fortune_losses']!;
+        toast('THẦN TÀI tích lũy chuỗi thua: $losses trận!');
+      } else {
+        final losses = st['fortune_losses'] ?? 0;
+        final cashGold = 2 + losses * (losses >= 5 ? 4 : 3) + (fTier - 1) * 3;
+        player.gold += cashGold;
+        final parts = <String>['+${cashGold}g'];
+        if (losses >= 3) {
+          final cid = pickComp();
+          player.itemBag.add(cid);
+          parts.add(ItemsData.byId(cid)?.shortName ?? cid);
+        }
+        if (losses >= 5) {
+          player.itemBag.add('duplicator');
+          parts.add('Máy Nhân Bản');
+        }
+        st['fortune_losses'] = 0;
+        lr['fortune'] = parts.join(' & ');
+        toast('NỔ HŨ THẦN TÀI! ${parts.join(' & ')}!');
+      }
+    }
+
+    // 5. Mercenary (S6): chest accumulates on loss, opens on win!
+    final mercTier = m['econ_mercenary'] ?? 0;
+    if (mercTier > 0) {
+      if (!wonRound) {
+        st['merc_losses'] = (st['merc_losses'] ?? 0) + 1;
+        toast('RƯƠNG NGOẠI BINH tích ${st['merc_losses']} trận thua!');
+      } else {
+        final l = st['merc_losses'] ?? 0;
+        final g = 3 + l * 3 + (mercTier - 1) * 2;
+        player.gold += g;
+        final parts = <String>['+${g}g'];
+        if (l >= 2) {
+          final cid = pickComp();
+          player.itemBag.add(cid);
+          parts.add(ItemsData.byId(cid)?.shortName ?? cid);
+        }
+        if (l >= 4 && ItemsData.artifactItems.isNotEmpty) {
+          final aid = ItemsData.artifactItems[rng.nextInt(ItemsData.artifactItems.length)].id;
+          player.itemBag.add(aid);
+          parts.add(ItemsData.byId(aid)?.shortName ?? aid);
+        }
+        st['merc_losses'] = 0;
+        lr['mercenary'] = parts.join(' & ');
+        toast('MỞ RƯƠNG NGOẠI BINH! ${parts.join(' & ')}!');
+      }
+    }
+
+    // 6. Underground (S8): accumulate Intel/Heist progress -> cashout every 10!
+    final ugTier = m['econ_underground'] ?? 0;
+    if (ugTier > 0) {
+      final gain = (wonRound ? 2 : 4) * ugTier;
+      final total = (st['underground_progress'] ?? 0) + gain;
+      if (total >= 10) {
+        st['underground_progress'] = total - 10;
+        st['underground_vault'] = (st['underground_vault'] ?? 0) + 1;
+        final vault = st['underground_vault']!;
+        final g = 5 + vault * 3;
+        player.gold += g;
+        final parts = <String>['+${g}g'];
+        if (vault >= 2) {
+          final cid = pickComp();
+          player.itemBag.add(cid);
+          parts.add(ItemsData.byId(cid)?.shortName ?? cid);
+        }
+        lr['underground'] = 'Kho $vault: ${parts.join(' & ')}';
+        toast('KHO ĐẠO CHÍCH #$vault! ${parts.join(' & ')}!');
+      } else {
+        st['underground_progress'] = total;
+        toast('ĐẠO CHÍCH +$gain tiến độ ($total/10)');
+      }
+    }
+
+    // 7. Chem-Baron (S13): Shimmer stacks (higher on loss streak) -> black market cashout at 100!
+    final cbTier = m['econ_chem_baron'] ?? 0;
+    if (cbTier > 0) {
+      final gain = wonRound ? (12 * cbTier) : ((25 + min(4, player.lossStreak) * 10) * cbTier);
+      final total = (st['chem_shimmer'] ?? 0) + gain;
+      if (total >= 100) {
+        st['chem_shimmer'] = total - 100;
+        final g = 6 + cbTier * 3;
+        player.gold += g;
+        final pool = const [
+          'chem_executioners_chainblade',
+          'chem_flesh_ripper',
+          'chem_shimmer_bloom',
+          'chem_pill_armor',
+          'chem_volatile_flask',
+          'chem_dimensional_heirloom',
+        ];
+        final chemItem = pool[rng.nextInt(pool.length)];
+        player.itemBag.add(chemItem);
+        final iname = ItemsData.byId(chemItem)?.shortName ?? chemItem;
+        lr['chem_baron'] = '+${g}g & $iname';
+        toast('CHỢ ĐEN HÓA CHỦ! +${g}g & $iname!');
+      } else {
+        st['chem_shimmer'] = total;
+        toast('HÓA CHỦ +$gain Shimmer ($total/100)');
+      }
+    }
+
+    // 8. Cypher (S14): Intel on loss/win -> cashout at 100
+    final cypTier = m['econ_cypher'] ?? 0;
+    if (cypTier > 0) {
+      final gain = wonRound ? (10 * cypTier) : (26 + min(4, player.lossStreak) * 8);
+      final total = (st['cypher_intel'] ?? 0) + gain;
+      if (total >= 100) {
+        st['cypher_intel'] = total - 100;
+        final g = 8 + cypTier * 3;
+        player.gold += g;
+        final cid = pickComp();
         player.itemBag.add(cid);
+        final cname = ItemsData.byId(cid)?.shortName ?? cid;
+        lr['cypher'] = '+${g}g & $cname';
+        toast('MÃ HÓA NỔ HŨ! +${g}g & $cname!');
+      } else {
+        st['cypher_intel'] = total;
       }
-      if (player.isHuman) {
-        onToast('KHO BÁU TỘC/HỆ! +${reward}g');
+    }
+
+    // 9. Piltover (S9/S16): charges power on loss, converts into gold/item on win
+    final piltTier = m['econ_piltover'] ?? 0;
+    if (piltTier > 0) {
+      if (!wonRound) {
+        st['piltover_power'] = (st['piltover_power'] ?? 0) + 12 * piltTier;
+      } else {
+        final pwr = st['piltover_power'] ?? 0;
+        final g = 2 + (pwr ~/ 12) * 2 + piltTier;
+        player.gold += g;
+        if (pwr >= 24) {
+          player.itemBag.add(pickComp());
+        }
+        lr['piltover'] = '+${g}g ($pwr năng lượng)';
+        st['piltover_power'] = (pwr * 0.25).round();
+        toast('PILTOVER XẢ NĂNG LƯỢNG! +${g}g!');
       }
-      break;
+    }
+
+    // 10. Crystal Gambit (S15): cashout every 3 PvP rounds
+    final cgTier = m['econ_crystal_gambit'] ?? 0;
+    if (cgTier > 0) {
+      st['crystal_power'] = (st['crystal_power'] ?? 0) + (wonRound ? 18 : 30) + kills * 4;
+      final r = (rc['crystal_gambit'] ?? 0) + 1;
+      if (r >= 3) {
+        rc['crystal_gambit'] = 0;
+        final pwr = st['crystal_power']!;
+        final g = 4 + (pwr ~/ 20) * 2 + cgTier;
+        player.gold += g;
+        if (pwr >= 60) player.itemBag.add(pickComp());
+        lr['crystal_gambit'] = '+${g}g';
+        st['crystal_power'] = 0;
+        toast('PHA LÊ THƯỞNG LỚN! +${g}g!');
+      } else {
+        rc['crystal_gambit'] = r;
+      }
+    }
+
+    // 11. Bilgewater (S16): Silver Serpents per round + kills
+    final bwTier = m['econ_bilgewater'] ?? 0;
+    if (bwTier > 0) {
+      final gain = 12 * bwTier + kills * 3;
+      final total = (st['bilge_serpents'] ?? 0) + gain;
+      if (total >= 60) {
+        st['bilge_serpents'] = total - 60;
+        final g = 6 + bwTier * 2;
+        player.gold += g;
+        lr['bilgewater'] = '+${g}g (Đổi 60 Ngân Xà)';
+        toast('BILGEWATER! Đổi Ngân Xà lấy +${g}g!');
+      } else {
+        st['bilge_serpents'] = total;
+      }
+    }
+
+    // 12. Sugarcraft (S12): Sugar Cake layers -> gold + permanent AD/AP!
+    final scTier = m['econ_sugarcraft'] ?? 0;
+    if (scTier > 0) {
+      final gain = 20 * scTier + kills * 3;
+      final sugar = (st['sugar_total'] ?? 0) + gain;
+      final newLayers = sugar ~/ 100;
+      final oldLayers = st['sugar_layers'] ?? 0;
+      st['sugar_total'] = sugar;
+      if (newLayers > oldLayers) {
+        st['sugar_layers'] = newLayers;
+        player.gold += 3;
+        lr['sugarcraft'] = 'Tầng $newLayers (+3g)';
+        toast('BÁNH NGỌT TẦNG $newLayers! +3g & AD/AP vĩnh viễn!');
+      }
+    }
+
+    // 13. Conqueror (S13): War Chest stacks from kills
+    final conqTier = m['econ_conqueror'] ?? 0;
+    if (conqTier > 0) {
+      final stacks = (st['conqueror_stacks'] ?? 0) + max(1, kills) * conqTier;
+      final chests = stacks ~/ 10;
+      final oldChests = st['conqueror_chests'] ?? 0;
+      st['conqueror_stacks'] = stacks;
+      if (chests > oldChests) {
+        st['conqueror_chests'] = chests;
+        final g = 4 + chests;
+        player.gold += g;
+        lr['conqueror'] = 'Rương #$chests (+${g}g)';
+        toast('RƯƠNG CHINH PHỤC #$chests! +${g}g!');
+      }
+    }
+
+    // 14. Golden Ox (S14): gold drop on kills + damageAmp tier from totalGoldSpent
+    final oxTier = m['econ_golden_ox'] ?? 0;
+    if (oxTier > 0) {
+      final drop = wonRound ? oxTier * 2 : max(0, kills ~/ 2);
+      if (drop > 0) {
+        player.gold += drop;
+        lr['golden_ox'] = '+${drop}g';
+      }
+      st['golden_ox_tier'] = (player.totalGoldSpent ~/ 25).clamp(0, 12);
+    }
+
+    // 15. Draconic (S5): dragon eggs hatch every 3 rounds
+    final drTier = m['econ_draconic'] ?? 0;
+    if (drTier > 0) {
+      final r = (rc['draconic'] ?? 0) + 1;
+      if (r >= 3) {
+        rc['draconic'] = 0;
+        final g = 4 + drTier * 2;
+        player.gold += g;
+        if (stage >= 3) player.itemBag.add(pickComp());
+        lr['draconic'] = 'Trứng nở +${g}g';
+        toast('TRỨNG LONG TỘC NỞ! +${g}g!');
+      } else {
+        rc['draconic'] = r;
+      }
+    }
+
+    // 16. Shimmerscale (S7): passive gold per round
+    final shTier = m['econ_shimmerscale'] ?? 0;
+    if (shTier > 0) {
+      final g = 1 + shTier;
+      player.gold += g;
+      lr['shimmerscale'] = '+${g}g Kim Long';
+    }
+
+    // 17. S17 Anima: loss streak gives weapon parts + gold
+    final a17Tier = m['econ_anima_s17'] ?? 0;
+    if (a17Tier > 0 && !wonRound) {
+      final pts = (st['anima_s17_parts'] ?? 0) + 1 + min<int>(3, player.lossStreak ~/ 2);
+      st['anima_s17_parts'] = pts;
+      final g = 2 + a17Tier;
+      player.gold += g;
+      lr['anima'] = '+$pts linh kiện & +${g}g';
+      toast('SIÊU THÚ (M17)! +${g}g & $pts linh kiện!');
+    }
+
+    // 18. Permanent stacking traits
+    if ((m['stack_forgotten'] ?? 0) > 0 && wonRound) {
+      st['forgotten_wins'] = ((st['forgotten_wins'] ?? 0) + 1).clamp(0, 5);
+      lr['forgotten'] = '${st['forgotten_wins']}/5 trận thắng';
+    }
+    if ((m['stack_anima_fame'] ?? 0) > 0 && kills > 0) {
+      st['anima_fame'] = (st['anima_fame'] ?? 0) + kills;
+      lr['anima_squad'] = '+${kills * 6} HP vĩnh viễn';
+    }
+    if ((m['stack_8bit'] ?? 0) > 0 && damageDealt > 0) {
+      final score = (st['8bit_score'] ?? 0) + damageDealt.round();
+      st['8bit_score'] = score;
+      final newTier = (score ~/ 4000).clamp(0, 10);
+      final oldTier = st['8bit_tier'] ?? 0;
+      if (newTier > oldTier) {
+        st['8bit_tier'] = newTier;
+        player.gold += 3;
+        lr['8bit'] = 'Kỷ lục #$newTier (+3g)';
+        lr['8_bit'] = 'Kỷ lục #$newTier (+3g)';
+        toast('PHÁ KỶ LỤC 8-BIT #$newTier! +3g & AD vĩnh viễn!');
+      }
+    }
+    if ((m['stack_dryad'] ?? 0) > 0 && kills > 0) {
+      st['dryad_souls'] = (st['dryad_souls'] ?? 0) + kills;
+      final per = (m['stack_dryad'] ?? 1) >= 3 ? 14 : ((m['stack_dryad'] ?? 1) == 2 ? 9 : 6);
+      lr['dryad'] = '+${st['dryad_souls']! * per} HP';
+      toast('THẦN RỪNG! +$kills linh hồn (+${kills * per} HP)');
+    }
+    if ((m['stack_old_growth'] ?? 0) > 0 && kills > 0) {
+      st['old_growth_hp'] = (st['old_growth_hp'] ?? 0) + kills;
+      lr['old_growth'] = '+${st['old_growth_hp']! * 30} HP';
+    }
+    if ((m['shadow_isles'] ?? 0) > 0 && totalDeaths > 0) {
+      st['shadow_souls'] = (st['shadow_souls'] ?? 0) + totalDeaths;
+      lr['shadow_isles'] = '${st['shadow_souls']} Linh Hồn';
+    }
+    if ((m['stack_star_forger'] ?? 0) > 0) {
+      final dust = (m['stack_star_forger'] ?? 1) * 4 + kills * 2;
+      st['stardust'] = (st['stardust'] ?? 0) + dust;
+      lr['star_forger'] = '${st['stardust']} Bụi Sao';
+    }
+    if ((m['stack_blossom'] ?? 0) > 0) {
+      st['blossom_stacks'] = (st['blossom_stacks'] ?? 0) + 1;
+      lr['blossom'] = 'Cộng dồn ${st['blossom_stacks']}';
+    }
+    if ((m['stack_glutton'] ?? 0) > 0) {
+      st['glutton_stacks'] = (st['glutton_stacks'] ?? 0) + 1;
+      lr['glutton'] = '+${st['glutton_stacks']! * 45} HP';
+    }
+    if ((m['stack_chronokeeper'] ?? 0) > 0 && casts > 0) {
+      final xpGain = (casts ~/ 2) * 2;
+      if (xpGain > 0) {
+        st['chrono_xp'] = (st['chrono_xp'] ?? 0) + xpGain;
+        player.xp += xpGain;
+        lr['chronokeeper'] = '+$xpGain XP';
+      }
+    }
+    if ((m['stack_factory_new'] ?? 0) > 0) {
+      st['factory_upgrades'] = (st['factory_upgrades'] ?? 0) + 1;
+      lr['factory_new'] = 'Nâng cấp #${st['factory_upgrades']}';
+    }
+    if ((m['coven'] ?? 0) > 0) {
+      final gain = kills * 4 + (wonRound ? 0 : 12);
+      if (gain > 0) {
+        final ess = (st['coven_essence'] ?? 0) + gain;
+        st['coven_essence'] = ess;
+        if (ess >= 40 && (st['coven_cashouts'] ?? 0) < ess ~/ 40) {
+          st['coven_cashouts'] = ess ~/ 40;
+          player.gold += 4;
+          lr['coven'] = '+4g ($ess Tinh Hoa)';
+          toast('TIÊN HẮC ÁM! Đạt $ess Tinh Hoa (+4g)!');
+        }
+      }
+    }
+    if ((m['hyperpop'] ?? 0) > 0) {
+      final hpTier = m['hyperpop'] ?? 1;
+      final gain = switch (hpTier) {
+        1 => 3,
+        2 => 6,
+        3 => 12,
+        _ => 40,
+      };
+      st['hyperpop_hype'] = (st['hyperpop_hype'] ?? 0) + gain;
+      player.freeRerolls += hpTier >= 2 ? 1 : 0;
+      lr['hyperpop'] = '+$gain Phấn Khí';
+    }
+    if ((m['true_damage'] ?? 0) > 0) {
+      final gain = wonRound ? 2 : 1;
+      st['true_damage_bling'] = (st['true_damage_bling'] ?? 0) + gain;
+      player.gold += gain;
+      lr['true_damage'] = '+${gain}g Hào Nhoáng';
+    }
+    if ((m['nitro'] ?? 0) > 0) {
+      final gain = 4 * (m['nitro'] ?? 1);
+      st['nitro_chrome'] = (st['nitro_chrome'] ?? 0) + gain;
+      lr['nitro'] = '${st['nitro_chrome']} Hợp Kim';
+    }
+
+    // 19. Periodic & round-based reward traits
+    if ((m['periodic_blacksmith'] ?? 0) > 0) {
+      final r = (rc['blacksmith'] ?? 0) + 1;
+      if (r >= 3 && ItemsData.artifactItems.isNotEmpty) {
+        rc['blacksmith'] = 0;
+        final aid = ItemsData.artifactItems[rng.nextInt(ItemsData.artifactItems.length)].id;
+        player.itemBag.add(aid);
+        final aname = ItemsData.byId(aid)?.shortName ?? aid;
+        lr['blacksmith'] = '+$aname';
+        toast('THẦN RÈN ORNN! Đúc xong $aname!');
+      } else {
+        rc['blacksmith'] = r;
+      }
+    }
+    if ((m['periodic_oracle'] ?? 0) > 0) {
+      final r = (rc['oracle'] ?? 0) + 1;
+      if (r >= 3) {
+        rc['oracle'] = 0;
+        player.gold += 5;
+        lr['oracle'] = '+5g';
+        toast('TIÊN TRI TAHM KENCH! Thưởng +5g!');
+      } else {
+        rc['oracle'] = r;
+      }
+    }
+    if ((m['periodic_junker_king'] ?? 0) > 0) {
+      final r = (rc['junker_king'] ?? 0) + 1;
+      if (r >= 3) {
+        rc['junker_king'] = 0;
+        player.gold += 4;
+        lr['junker_king'] = '+4g';
+        toast('VUA PHẾ LIỆU! +4g nâng cấp!');
+      } else {
+        rc['junker_king'] = r;
+      }
+    }
+    if ((m['periodic_god_net'] ?? 0) > 0) {
+      final r = (rc['god_of_the_net'] ?? 0) + 1;
+      if (r >= 2) {
+        rc['god_of_the_net'] = 0;
+        player.gold += 3;
+        lr['god_of_the_net'] = '+3g';
+      } else {
+        rc['god_of_the_net'] = r;
+      }
+    }
+    if ((m['periodic_commander'] ?? 0) > 0) {
+      final r = (rc['commander'] ?? 0) + 1;
+      if (r >= 2) {
+        rc['commander'] = 0;
+        player.freeRerolls += 1;
+        lr['commander'] = '+1 đổi shop';
+      } else {
+        rc['commander'] = r;
+      }
+    }
+    if ((m['periodic_record_mogul'] ?? 0) > 0) {
+      final r = (rc['record_mogul'] ?? 0) + 1;
+      if (r >= 4) {
+        rc['record_mogul'] = 0;
+        player.gold += 6;
+        lr['record_mogul'] = '+6g';
+        toast('HÃNG ĐĨA! Ký hợp đồng +6g!');
+      } else {
+        rc['record_mogul'] = r;
+      }
+    }
+    if ((m['reward_caretaker'] ?? 0) > 0) {
+      player.gold += wonRound ? 2 : 1;
+      lr['caretaker'] = wonRound ? '+2g (thắng)' : '+1g';
+    }
+    if ((m['reward_divine_duelist'] ?? 0) > 0 && wonRound && damageToOpponent > 0) {
+      final heal = max(1, (damageToOpponent * 0.15).round());
+      player.hp = min(100, player.hp + heal);
+      lr['divine_duelist'] = '+$heal HP Linh Thú';
+      toast('SONG ĐẤU (M17)! Hồi +$heal HP Linh Thú!');
+    }
+    if ((m['reward_the_champ'] ?? 0) > 0 && wonRound) {
+      st['champ_fans'] = (st['champ_fans'] ?? 0) + 2;
+      player.gold += 2;
+      lr['the_champ'] = '+2g & fan Poro';
+    }
+    if ((m['reward_freestyle'] ?? 0) > 0) {
+      player.gold += 2;
+      lr['freestyle'] = '+2g';
+    }
+    if ((m['reward_indie'] ?? 0) > 0) {
+      player.gold += 2;
+      st['indie_fans'] = (st['indie_fans'] ?? 0) + 1;
+      lr['indie'] = '+2g & +1 fan';
+    }
+    if ((m['reward_bat_queen'] ?? 0) > 0 && kills > 0) {
+      final g = min(3, kills);
+      player.gold += g;
+      lr['bat_queen'] = '+${g}g';
+    }
+    if ((m['reward_soul_killer'] ?? 0) > 0 && kills > 0) {
+      player.gold += 2;
+      lr['soul_killer'] = '+2g';
+    }
+    if ((m['quest_bounty_seeker'] ?? 0) > 0) {
+      final prog = (st['bounty_progress'] ?? 0) + kills;
+      if (prog >= 6) {
+        st['bounty_progress'] = prog - 6;
+        player.gold += 5;
+        lr['bounty_seeker'] = '+5g';
+        toast('SĂN THƯỞNG HOÀN TẤT! +5g!');
+      } else {
+        st['bounty_progress'] = prog;
+      }
+    }
+  }
+
+  /// Returns live stacking/reward tracking info for UI display in TraitRail,
+  /// TraitDetailDialog, and TopHud. Returns null for standard stat-only traits.
+  static TraitTrackerInfo? getTraitTrackerInfo(
+    PlayerState player,
+    SetDefinition set,
+    TraitDefinition trait, {
+    ActiveTrait? activeTrait,
+  }) {
+    final mk = trait.mechanicKey ?? '';
+    final st = player.traitStacks;
+    final rc = player.traitRoundCounters;
+    final last = player.traitLastReward[trait.id];
+    final isActive = activeTrait?.isActive ?? false;
+
+    switch (mk) {
+      case 'heartsteel':
+        if (!isActive && player.heartsteelHearts == 0) return null;
+        return TraitTrackerInfo(
+          badgeText: '♥${player.heartsteelHearts}',
+          title: 'Trái Tim Heartsteel',
+          currentValue: player.heartsteelRounds,
+          targetValue: 4,
+          statusDetail:
+              'Đang tích ${player.heartsteelHearts} Trái Tim (${player.heartsteelRounds}/4 vòng). Đủ 4 vòng sẽ nổ hũ hoặc Nâng Cược x2!',
+          lastReward: last,
+          accentColor: const Color(0xFFF472B6),
+        );
+      case 'warlord':
+        final w = player.warlordWins.clamp(0, 5);
+        return TraitTrackerInfo(
+          badgeText: '$w/5 thắng',
+          title: 'Chiến Tướng Cộng Dồn',
+          currentValue: w,
+          targetValue: 5,
+          statusDetail: 'Thắng $w/5 trận: +${w * 10}% Máu & SMPT vĩnh viễn cho tướng Chiến Tướng.',
+          lastReward: last,
+          accentColor: const Color(0xFFEF4444),
+        );
+      case 'astral':
+        final r = player.astralRolls % 5;
+        return TraitTrackerInfo(
+          badgeText: '$r/5 đổi',
+          title: 'Quả Cầu Thượng Long',
+          currentValue: r,
+          targetValue: 5,
+          statusDetail: 'Mỗi 5 lượt đổi cửa hàng nhận 1 phần thưởng Thượng Long.',
+          lastReward: last,
+          accentColor: const Color(0xFF60A5FA),
+        );
+      case 'econ_pirate':
+        return TraitTrackerInfo(
+          badgeText: '🪙${st['pirate_gold'] ?? 0}g',
+          title: 'Rương Vàng Hải Tặc',
+          currentValue: st['pirate_gold'] ?? 0,
+          statusDetail: 'Nhận +1 đến +4 vàng sau mỗi giao tranh PvP. Tổng đã thu: ${st['pirate_gold'] ?? 0}g.',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'econ_space_pirate':
+        return TraitTrackerInfo(
+          badgeText: '🪙${st['space_pirate_gold'] ?? 0}g',
+          title: 'Kho Báu Không Tặc',
+          currentValue: st['space_pirate_gold'] ?? 0,
+          statusDetail: 'Nhận vàng mỗi vòng PvP; mốc cao có 35% rơi Mảnh Trang Bị khi thắng.',
+          lastReward: last,
+          accentColor: const Color(0xFFF59E0B),
+        );
+      case 'econ_fortune':
+        final l = st['fortune_losses'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$l thua',
+          title: 'Chuỗi Thần Tài',
+          currentValue: l,
+          targetValue: 5,
+          statusDetail: 'Đang giữ $l trận thua. Thắng trận tiếp theo sẽ nổ hũ vàng (+Mảnh từ 3 thua, +Máy Nhân Bản từ 5 thua)!',
+          lastReward: last,
+          accentColor: const Color(0xFFEF4444),
+        );
+      case 'econ_mercenary':
+        final l = st['merc_losses'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: 'Rương $l',
+          title: 'Rương Ngoại Binh',
+          currentValue: l,
+          targetValue: 4,
+          statusDetail: 'Đang tích $l trận thua trong rương. Thắng để mở rương nhận vàng, Mảnh & Tạo Tác!',
+          lastReward: last,
+          accentColor: const Color(0xFFFB923C),
+        );
+      case 'econ_underground':
+        final p = st['underground_progress'] ?? 0;
+        final v = st['underground_vault'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$p/10',
+          title: 'Vụ Trộm Đạo Chích (Kho $v)',
+          currentValue: p,
+          targetValue: 10,
+          statusDetail: 'Tiến độ $p/10 (đã mở $v kho báu). Đủ 10 nhận vàng lớn & Mảnh Trang Bị!',
+          lastReward: last,
+          accentColor: const Color(0xFF38BDF8),
+        );
+      case 'econ_chem_baron':
+        final sh = st['chem_shimmer'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$sh/100',
+          title: 'Shimmer Hóa Chủ',
+          currentValue: sh,
+          targetValue: 100,
+          statusDetail: 'Đã tích $sh/100 Shimmer. Đủ 100 mở Chợ Đen nhận vàng + Trang Bị Hóa Chủ độc nhất!',
+          lastReward: last,
+          accentColor: const Color(0xFF84CC16),
+        );
+      case 'econ_cypher':
+        final intel = st['cypher_intel'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$intel/100',
+          title: 'Thông Tin Mã Hóa',
+          currentValue: intel,
+          targetValue: 100,
+          statusDetail: 'Đã tích $intel/100 Thông Tin (nhiều hơn khi chuỗi thua). Đủ 100 nhận vàng lớn & Mảnh!',
+          lastReward: last,
+          accentColor: const Color(0xFF06B6D4),
+        );
+      case 'econ_piltover':
+        final pwr = st['piltover_power'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '⚡$pwr',
+          title: 'Năng Lượng Piltover',
+          currentValue: pwr,
+          targetValue: 24,
+          statusDetail: 'Tích năng lượng khi thua ($pwr), xả năng lượng lấy vàng & Mảnh khi thắng!',
+          lastReward: last,
+          accentColor: const Color(0xFF38BDF8),
+        );
+      case 'econ_crystal_gambit':
+        final r = rc['crystal_gambit'] ?? 0;
+        final pwr = st['crystal_power'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/3v',
+          title: 'Pha Lê Đánh Cược ($pwr đ)',
+          currentValue: r,
+          targetValue: 3,
+          statusDetail: 'Cứ 3 giao tranh PvP nhận thưởng theo Sức Mạnh Pha Lê ($pwr điểm).',
+          lastReward: last,
+          accentColor: const Color(0xFFE879F9),
+        );
+      case 'econ_bilgewater':
+        final serp = st['bilge_serpents'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$serp/60',
+          title: 'Đồng Ngân Xà Bilgewater',
+          currentValue: serp,
+          targetValue: 60,
+          statusDetail: 'Đã tích $serp/60 Đồng Ngân Xà. Đủ 60 tự đổi thành vàng thưởng!',
+          lastReward: last,
+          accentColor: const Color(0xFF2DD4BF),
+        );
+      case 'econ_sugarcraft':
+        final layers = st['sugar_layers'] ?? 0;
+        final sugar = st['sugar_total'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: 'Tầng $layers',
+          title: 'Bánh Ngọt (${sugar % 100}/100)',
+          currentValue: sugar % 100,
+          targetValue: 100,
+          statusDetail: 'Đã đạt $layers tầng bánh (+${layers * 6} AD/AP vĩnh viễn & thưởng vàng mỗi tầng mới).',
+          lastReward: last,
+          accentColor: const Color(0xFFF472B6),
+        );
+      case 'econ_conqueror':
+        final stacks = st['conqueror_stacks'] ?? 0;
+        final chests = st['conqueror_chests'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '${stacks % 10}/10',
+          title: 'Chinh Phạt (Rương $chests)',
+          currentValue: stacks % 10,
+          targetValue: 10,
+          statusDetail: 'Đã mở $chests Rương (+${chests * 5} AD/AP vĩnh viễn). Tiến độ rương kế: ${stacks % 10}/10 hạ gục.',
+          lastReward: last,
+          accentColor: const Color(0xFFEF4444),
+        );
+      case 'econ_golden_ox':
+        final tier = st['golden_ox_tier'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '+${tier * 3}%ST',
+          title: 'Kim Ngưu Tích Vàng',
+          currentValue: player.totalGoldSpent % 25,
+          targetValue: 25,
+          statusDetail: 'Đã tiêu ${player.totalGoldSpent}g: +${tier * 3}% Khuếch Đại ST & rơi vàng khi hạ gục.',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'econ_draconic':
+        final r = rc['draconic'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '🥚$r/3v',
+          title: 'Trứng Long Tộc',
+          currentValue: r,
+          targetValue: 3,
+          statusDetail: 'Trứng nở sau $r/3 vòng PvP: nhận vàng lớn & Mảnh Trang Bị.',
+          lastReward: last,
+          accentColor: const Color(0xFF4ADE80),
+        );
+      case 'econ_shimmerscale':
+        return TraitTrackerInfo(
+          badgeText: 'Mốc ${st['granted_shimmerscale_tier'] ?? 0}',
+          title: 'Trang Bị Kim Long',
+          currentValue: st['granted_shimmerscale_tier'] ?? 0,
+          statusDetail: 'Nhận trang bị Kim Long độc nhất theo mốc & vàng mỗi vòng PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'grant_inkshadow':
+        return TraitTrackerInfo(
+          badgeText: 'Xăm ${st['granted_inkshadow_tier'] ?? 0}',
+          title: 'Hình Xăm Mặc Ảnh',
+          currentValue: st['granted_inkshadow_tier'] ?? 0,
+          statusDetail: 'Nhận Hình Xăm độc nhất tự động khi kích hoạt mốc mới!',
+          lastReward: last,
+          accentColor: const Color(0xFF10B981),
+        );
+      case 'grant_exotech':
+        return TraitTrackerInfo(
+          badgeText: 'Exo ${st['granted_exotech_tier'] ?? 0}',
+          title: 'Trang Bị Công Nghệ Cao',
+          currentValue: st['granted_exotech_tier'] ?? 0,
+          statusDetail: 'Nhận trang bị Exotech độc nhất tự động khi đạt mốc mới!',
+          lastReward: last,
+          accentColor: const Color(0xFF06B6D4),
+        );
+      case 'grant_psionic':
+        return TraitTrackerInfo(
+          badgeText: 'T.Bị ${st['granted_psionic_tier'] ?? 0}',
+          title: 'Trang Bị Siêu Linh',
+          currentValue: st['granted_psionic_tier'] ?? 0,
+          statusDetail: 'Nhận trang bị Siêu Linh cường hóa khi kích hoạt mốc mới.',
+          lastReward: last,
+          accentColor: const Color(0xFFC084FC),
+        );
+      case 'stack_forgotten':
+        final w = st['forgotten_wins'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$w/5 thắng',
+          title: 'Suy Vong Cộng Dồn',
+          currentValue: w,
+          targetValue: 5,
+          statusDetail: '+${w * 10}% SMCK & SMPT vĩnh viễn cho tướng Suy Vong (tối đa 5 trận thắng).',
+          lastReward: last,
+          accentColor: const Color(0xFF34D399),
+        );
+      case 'stack_anima_fame':
+        final fame = st['anima_fame'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '+${fame * 6}HP',
+          title: 'Danh Tiếng Siêu Thú',
+          currentValue: fame,
+          statusDetail: 'Đã tích $fame Danh Tiếng: +${fame * 6} Máu tối đa vĩnh viễn!',
+          lastReward: last,
+          accentColor: const Color(0xFFF472B6),
+        );
+      case 'stack_8bit':
+        final score = st['8bit_score'] ?? 0;
+        final t = st['8bit_tier'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: 'Lv$t',
+          title: 'Kỷ Lục 8-Bit ($score)',
+          currentValue: score % 4000,
+          targetValue: 4000,
+          statusDetail: 'Vượt $t kỷ lục (+${t * 4}% AD vĩnh viễn). Tiến độ kỷ lục kế: ${score % 4000}/4000 ST.',
+          lastReward: last,
+          accentColor: const Color(0xFF22D3EE),
+        );
+      case 'stack_dryad':
+        final souls = st['dryad_souls'] ?? 0;
+        final per = (activeTrait?.activeTier != null && activeTrait!.count >= 6)
+            ? 14
+            : ((activeTrait?.count ?? 0) >= 4 ? 9 : 6);
+        return TraitTrackerInfo(
+          badgeText: '+${souls * per}HP',
+          title: 'Linh Hồn Thần Rừng',
+          currentValue: souls,
+          statusDetail: 'Đã thu $souls linh hồn: +${souls * per} Máu tối đa vĩnh viễn cho Thần Rừng.',
+          lastReward: last,
+          accentColor: const Color(0xFF4ADE80),
+        );
+      case 'stack_old_growth':
+        final s = st['old_growth_hp'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '+${s * 30}HP',
+          title: 'Cổ Thụ Vĩnh Viễn',
+          currentValue: s,
+          statusDetail: '+${s * 30} Máu tối đa vĩnh viễn (+30 Máu mỗi mạng hạ gục).',
+          lastReward: last,
+          accentColor: const Color(0xFF22C55E),
+        );
+      case 'stack_ravenous':
+        final miss = (100 - player.hp).clamp(0, 99);
+        return TraitTrackerInfo(
+          badgeText: '+${(miss * 0.8).round()}%ST',
+          title: 'Phàm Ăn Briar',
+          currentValue: miss,
+          targetValue: 99,
+          statusDetail: 'Đã mất $miss HP Linh Thú → +${(miss * 0.8).toStringAsFixed(1)}% Khuếch Đại Sát Thương!',
+          lastReward: last,
+          accentColor: const Color(0xFFEF4444),
+        );
+      case 'shadow_isles':
+        final souls = st['shadow_souls'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$souls hồn',
+          title: 'Linh Hồn Đảo Bóng Đêm',
+          currentValue: souls,
+          statusDetail: 'Đã thu $souls Linh Hồn (+${(souls * 0.8).toStringAsFixed(1)} AD/AP vĩnh viễn).',
+          lastReward: last,
+          accentColor: const Color(0xFF2DD4BF),
+        );
+      case 'stack_star_forger':
+        final dust = st['stardust'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '✨$dust',
+          title: 'Bụi Sao Ác Long',
+          currentValue: dust,
+          statusDetail: 'Đã tích $dust Bụi Sao (+${(dust * 1.2).toStringAsFixed(1)} SMPT & Khuếch Đại ST).',
+          lastReward: last,
+          accentColor: const Color(0xFFA855F7),
+        );
+      case 'stack_glutton':
+        final g = st['glutton_stacks'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '+${g * 45}HP',
+          title: 'Phàm Ăn Tahm Kench',
+          currentValue: g,
+          statusDetail: 'Đã tích $g tầng: +${g * 45} HP & +${g * 4} SMPT vĩnh viễn.',
+          lastReward: last,
+          accentColor: const Color(0xFFFB923C),
+        );
+      case 'stack_blossom':
+        final b = st['blossom_stacks'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '+${b * 4}',
+          title: 'Hoa Linh Cường Hóa',
+          currentValue: b,
+          statusDetail: 'Đã cường hóa $b vòng: +${b * 4} AD/AP vĩnh viễn.',
+          lastReward: last,
+          accentColor: const Color(0xFFF9A8D4),
+        );
+      case 'stack_factory_new':
+        final u = st['factory_upgrades'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: 'Nâng $u',
+          title: 'Kho Vũ Khí Tối Tân',
+          currentValue: u,
+          statusDetail: 'Đã nâng cấp $u lần (+${u * 12} AD & +${u * 6}% Tốc đánh).',
+          lastReward: last,
+          accentColor: const Color(0xFFF59E0B),
+        );
+      case 'stack_gu_feng':
+        return TraitTrackerInfo(
+          badgeText: 'Lv${player.level}',
+          title: 'Cổ Phong Theo Cấp',
+          currentValue: player.level,
+          targetValue: 10,
+          statusDetail: 'Cấp ${player.level}: +${player.level * 45} HP, +${player.level * 4} AD/AP.',
+          lastReward: last,
+          accentColor: const Color(0xFF38BDF8),
+        );
+      case 'coven':
+        final ess = st['coven_essence'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$ess TH',
+          title: 'Tinh Hoa Tiên Hắc Ám',
+          currentValue: ess % 40,
+          targetValue: 40,
+          statusDetail: 'Tổng $ess Tinh Hoa. Cứ mỗi 40 Tinh Hoa nhận thưởng vàng!',
+          lastReward: last,
+          accentColor: const Color(0xFFC084FC),
+        );
+      case 'hyperpop':
+        return TraitTrackerInfo(
+          badgeText: '${st['hyperpop_hype'] ?? 0} PK',
+          title: 'Phấn Khí Hyperpop',
+          currentValue: st['hyperpop_hype'] ?? 0,
+          statusDetail: 'Tạo Phấn Khí & lượt đổi miễn phí sau giao tranh PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFFEC4899),
+        );
+      case 'true_damage':
+        return TraitTrackerInfo(
+          badgeText: '${st['true_damage_bling'] ?? 0} HN',
+          title: 'Hào Nhoáng True Damage',
+          currentValue: st['true_damage_bling'] ?? 0,
+          statusDetail: 'Tích Hào Nhoáng & vàng thưởng sau mỗi trận PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFFF472B6),
+        );
+      case 'nitro':
+        return TraitTrackerInfo(
+          badgeText: '${st['nitro_chrome'] ?? 0} HK',
+          title: 'Hợp Kim Chiến Đội',
+          currentValue: st['nitro_chrome'] ?? 0,
+          statusDetail: 'Tích Hợp Kim cường hóa Robot T-Hex sau mỗi vòng.',
+          lastReward: last,
+          accentColor: const Color(0xFF06B6D4),
+        );
+      case 'periodic_blacksmith':
+        final r = rc['blacksmith'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/3v',
+          title: 'Lò Rèn Ornn',
+          currentValue: r,
+          targetValue: 3,
+          statusDetail: 'Đúc 1 Tạo Tác Ornn miễn phí sau mỗi 3 vòng PvP ($r/3).',
+          lastReward: last,
+          accentColor: const Color(0xFFF97316),
+        );
+      case 'periodic_oracle':
+        final r = rc['oracle'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/3v',
+          title: 'Thưởng Tiên Tri',
+          currentValue: r,
+          targetValue: 3,
+          statusDetail: 'Tahm Kench trao +5g mỗi 3 vòng PvP ($r/3).',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'periodic_junker_king':
+        final r = rc['junker_king'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/3v',
+          title: 'Kho Vua Phế Liệu',
+          currentValue: r,
+          targetValue: 3,
+          statusDetail: 'Nhận +4g nâng cấp sau mỗi 3 vòng PvP ($r/3).',
+          lastReward: last,
+          accentColor: const Color(0xFFFB923C),
+        );
+      case 'periodic_god_net':
+        final r = rc['god_of_the_net'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/2v',
+          title: 'Mod Bá Chủ Mạng',
+          currentValue: r,
+          targetValue: 2,
+          statusDetail: 'Nhận thưởng mỗi 2 vòng PvP ($r/2).',
+          lastReward: last,
+          accentColor: const Color(0xFF38BDF8),
+        );
+      case 'periodic_commander':
+        final r = rc['commander'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/2v',
+          title: 'Lệnh Chỉ Huy',
+          currentValue: r,
+          targetValue: 2,
+          statusDetail: 'Nhận lượt đổi miễn phí mỗi 2 vòng PvP ($r/2).',
+          lastReward: last,
+          accentColor: const Color(0xFF60A5FA),
+        );
+      case 'periodic_record_mogul':
+        final r = rc['record_mogul'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$r/4v',
+          title: 'Hợp Đồng Hãng Đĩa',
+          currentValue: r,
+          targetValue: 4,
+          statusDetail: 'Nhận +6g mỗi 4 vòng PvP ($r/4).',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'econ_anima_s17':
+        return TraitTrackerInfo(
+          badgeText: '${st['anima_s17_parts'] ?? 0} LK',
+          title: 'Linh Kiện Siêu Thú (M17)',
+          currentValue: st['anima_s17_parts'] ?? 0,
+          statusDetail: 'Thua giao tranh PvP nhận vàng & Linh Kiện nâng cấp vũ khí.',
+          lastReward: last,
+          accentColor: const Color(0xFFF472B6),
+        );
+      case 'yordle_free_unit':
+        return TraitTrackerInfo(
+          badgeText: '+${st['yordle_rerolls'] ?? 0} đổi',
+          title: 'Lượt Đổi Yordle',
+          currentValue: st['yordle_rerolls'] ?? 0,
+          statusDetail: 'Nhận +1 lượt Đổi Shop miễn phí sau mỗi giao tranh PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFF4ADE80),
+        );
+      case 'punk':
+        return TraitTrackerInfo(
+          badgeText: '+${st['punk_rerolls'] ?? 0} đổi',
+          title: 'Punk Đổi Shop',
+          currentValue: st['punk_rerolls'] ?? 0,
+          statusDetail: 'Nhận +1 lượt Đổi Shop miễn phí sau mỗi vòng PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFFEC4899),
+        );
+      case 'quest_bounty_seeker':
+        final p = st['bounty_progress'] ?? 0;
+        return TraitTrackerInfo(
+          badgeText: '$p/6',
+          title: 'Nhiệm Vụ Săn Thưởng',
+          currentValue: p,
+          targetValue: 6,
+          statusDetail: 'Hạ gục 6 tướng địch nhận +5g thưởng nóng ($p/6).',
+          lastReward: last,
+          accentColor: const Color(0xFFF59E0B),
+        );
+      case 'stack_chronokeeper':
+        return TraitTrackerInfo(
+          badgeText: '+${st['chrono_xp'] ?? 0}XP',
+          title: 'XP Giám Hộ',
+          currentValue: st['chrono_xp'] ?? 0,
+          statusDetail: 'Tích lũy XP tự động theo số lần tung chiêu trong giao tranh.',
+          lastReward: last,
+          accentColor: const Color(0xFF38BDF8),
+        );
+      case 'reward_the_champ':
+        return TraitTrackerInfo(
+          badgeText: '${st['champ_fans'] ?? 0} fan',
+          title: 'Fan Poro Nhà Vô Địch',
+          currentValue: st['champ_fans'] ?? 0,
+          statusDetail: 'Thắng PvP nhận +2g và fan hâm mộ Poro.',
+          lastReward: last,
+          accentColor: const Color(0xFFFACC15),
+        );
+      case 'reward_indie':
+        return TraitTrackerInfo(
+          badgeText: '${st['indie_fans'] ?? 0} fan',
+          title: 'Người Theo Dõi Indie',
+          currentValue: st['indie_fans'] ?? 0,
+          statusDetail: 'Nhận +2g và người theo dõi mới sau mỗi trận PvP.',
+          lastReward: last,
+          accentColor: const Color(0xFFC084FC),
+        );
+      default:
+        return null;
     }
   }
 }

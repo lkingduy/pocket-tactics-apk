@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../engine/trait_mechanics.dart';
 import '../../models/match_state.dart';
 import '../../models/set_definition.dart';
 import '../pixel_widgets.dart';
@@ -21,6 +22,8 @@ class TopHud extends StatelessWidget {
   final String viewedPlayerName;
   final int heartsteelHearts;
   final int heartsteelRounds;
+  final TraitTrackerInfo? activeTraitTracker;
+  final VoidCallback? onTapTraitTracker;
   final bool isCameraZoomed;
   final VoidCallback onExitScout;
   final VoidCallback onToggleSpeed;
@@ -46,6 +49,8 @@ class TopHud extends StatelessWidget {
     required this.viewedPlayerName,
     required this.heartsteelHearts,
     required this.heartsteelRounds,
+    this.activeTraitTracker,
+    this.onTapTraitTracker,
     required this.isCameraZoomed,
     required this.onExitScout,
     required this.onToggleSpeed,
@@ -125,7 +130,22 @@ class TopHud extends StatelessWidget {
                   : const Color(0xFF31194A),
             ),
           ],
-          if (set.mechanic == SetMechanic.headliner &&
+          if (activeTraitTracker != null) ...[
+            const SizedBox(width: 4),
+            GestureDetector(
+              key: const Key('hud_trait_tracker_pill'),
+              onTap: onTapTraitTracker,
+              child: _microPill(
+                text: activeTraitTracker!.badgeText,
+                color: activeTraitTracker!.accentColor,
+                bg: Color.lerp(
+                  activeTraitTracker!.accentColor,
+                  const Color(0xFF0A0F18),
+                  0.78,
+                )!,
+              ),
+            ),
+          ] else if (set.mechanic == SetMechanic.headliner &&
               heartsteelHearts > 0) ...[
             const SizedBox(width: 4),
             _microPill(

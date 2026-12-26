@@ -157,7 +157,8 @@
             "manaPerSec": 3
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_anima_fame"
     },
     {
       "id": "arsenal",
@@ -487,7 +488,8 @@
             "manaPerSec": 3
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_heart_ap"
     },
     {
       "id": "lasercorps",

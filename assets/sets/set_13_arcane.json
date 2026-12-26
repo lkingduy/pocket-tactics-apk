@@ -387,7 +387,8 @@
             "shield": 700
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_dominator"
     },
     {
       "id": "emissary",
@@ -649,7 +650,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_junker_king"
     },
     {
       "id": "pit_fighter",

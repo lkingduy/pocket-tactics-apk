@@ -368,7 +368,8 @@
           }
         }
       ],
-      "emblemComponent": "rod"
+      "emblemComponent": "rod",
+      "mechanicKey": "stack_forgotten"
     },
     {
       "id": "god_king",

@@ -29,7 +29,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_8bit"
     },
     {
       "id": "arcanist",
@@ -444,7 +445,8 @@
             "manaPerSec": 1
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_freestyle"
     },
     {
       "id": "frontman",
@@ -538,7 +540,8 @@
             "damageAmp": 0.18
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_gu_feng"
     },
     {
       "id": "heartsteel",
@@ -738,7 +741,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_indie"
     },
     {
       "id": "ionic_spark",
@@ -1192,7 +1196,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_record_mogul"
     },
     {
       "id": "renegade",

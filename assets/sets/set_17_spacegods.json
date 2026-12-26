@@ -38,7 +38,8 @@
             "damageAmp": 0.12
           }
         }
-      ]
+      ],
+      "mechanicKey": "econ_anima_s17"
     },
     {
       "id": "arbiter",
@@ -239,7 +240,8 @@
             "attackSpeed": 0.15
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_commander"
     },
     {
       "id": "conduit",
@@ -361,7 +363,8 @@
             "lifesteal": 0.15
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_divine_duelist"
     },
     {
       "id": "doomer",
@@ -418,7 +421,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_factory_new"
     },
     {
       "id": "fateweaver",
@@ -644,7 +648,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "periodic_oracle"
     },
     {
       "id": "party_animal",
@@ -718,7 +723,8 @@
             "damageAmp": 0.12
           }
         }
-      ]
+      ],
+      "mechanicKey": "grant_psionic"
     },
     {
       "id": "redeemer",

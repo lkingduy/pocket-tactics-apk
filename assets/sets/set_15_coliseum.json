@@ -699,7 +699,8 @@
           }
         }
       ],
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicKey": "stack_soul_fighter"
     },
     {
       "id": "stance_master",
@@ -908,7 +909,8 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "reward_the_champ"
     },
     {
       "id": "the_crew",
@@ -927,7 +929,8 @@
             "ad": 8
           }
         }
-      ]
+      ],
+      "mechanicKey": "stack_the_crew"
     },
     {
       "id": "wraith",

@@ -1,11 +1,32 @@
-# Pocket Tactics v6.0.0 (Đồ Hoạ HD/3D 192px Mượt & Cử Động Khớp Xương 3D, Rà Soát Chuẩn 100% Kỹ Năng & Tộc/Hệ 19 Mùa)
+# Pocket Tactics v6.1.0 (Sân Đấu 2.5D Toàn Màn Hình Chuẩn TFT Mobile, Nâng Hàng Chờ, 142 Icon Trang Bị Riêng Biệt, Hiển Thị Cộng Dồn Tộc/Hệ 19 Mùa, Thanh Lõi Công Nghệ & AI Thông Minh Hơn)
 
-Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với đồ họa **HD/3D 192px mượt có cử động khớp xương 3D**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
+Game cờ nhân phẩm chuẩn **Đấu Trường Chân Lý (TFT / TFT Mobile)** với sân đấu **giả 3D (2.5D) toàn màn hình**, đồ họa **HD/3D 192px mượt có cử động khớp xương 3D**, chạy **100% offline**, tối ưu cho cả cảm ứng và tay cầm vật lý trên **Retroid Pocket 4 Pro**.
 
-## Tải file APK mới nhất (v6.0.0)
-Tải trực tiếp file [`releases/pocket-tactics-v6.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v6.0.0.apk) (phiên bản `v6.0.0`, `78.9 MiB` / `82.7 MB`).
+## Tải file APK mới nhất (v6.1.0)
+Tải trực tiếp file [`releases/pocket-tactics-v6.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v6.1.0.apk) (phiên bản `v6.1.0`, `79.9 MiB` / `83.8 MB`).
 
 > Repo đang để **Public**, mở trực tiếp link trên bằng trình duyệt của điện thoại / Retroid Pocket 4 Pro → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
+
+## Điểm mới ở bản v6.1.0 (Sân Đấu 2.5D Toàn Màn Hình Chuẩn TFT Mobile, Nâng Hàng Chờ, 142 Icon Trang Bị Riêng Biệt, Hiển Thị Cộng Dồn Tộc/Hệ 19 Mùa, Thanh Lõi Công Nghệ & AI Thông Minh Hơn)
+- **Thiết kế lại sân đấu giả 3D (2.5D) toàn màn hình chuẩn TFT Mobile & nâng cao hàng đựng tướng**:
+  - Loại bỏ khung bo tròn/viền hộp và dải đen xung quanh; chuyển [`BoardPainter`](lib/rendering/board_painter.dart) sang **đấu trường toàn màn hình tràn viền** với sảnh kiến trúc 2.5D phối cảnh (lối đi lát gạch tỏa phối cảnh, tường đá sườn nổi có gân cột và viền ánh sáng neon theo mùa), thảm kim cương & huy hiệu trung tâm nhiều lớp (**không** còn vạch kẻ ngang chia sân), **4 bệ trụ đá góc với ngọn đuốc pha lê phát sáng**, và **đồng xu vàng lợi tức 3D lơ lửng** trên các hốc đá khoét góc dọc hai mép sân.
+  - Tinh chỉnh phối cảnh [`HexGrid.computeLayout`](lib/engine/hex_grid.dart) (`tiltY: 0.64`, `farScale: 0.72`, `nearScale: 1.14`, hỗ trợ `topSafe`/`bottomSafe`) giúp toàn bộ 56 ô hex vừa vặn, chính xác khi kéo-thả & chạm.
+  - Đưa **hàng đựng tướng 9 ô (`raised_bench_row`)** nổi trên máng đá 3D và **nâng cao thêm `14–20dp` khỏi đáy màn hình** (trên nền `SafeArea`) giúp tránh bấm nhầm thanh điều hướng/đáy màn hình trên điện thoại Android.
+- **142/142 icon trang bị riêng biệt (0 trùng lặp) cho toàn bộ trang bị đặc biệt & Ấn**:
+  - Bổ sung pipeline [`tools/generate_special_item_icons.py`](tools/generate_special_item_icons.py): tải **66 icon gốc Riot Data Dragon 14.24.1 & CommunityDragon** và thiết kế khung riêng theo từng nhóm (**18 Ánh Sáng**, **10 Hắc Ám**, **14 Tạo Tác Ornn**, **8 Hỗ Trợ**, **6 Kim Long**, **6 Hình Xăm Mặc Ảnh**, **6 Hóa Chủ**, **6 Exotech**, **Chảo Vàng**, **Áo Choàng/Khiên Chiến Thuật**).
+  - Tự chế tạo **8 Ấn Xẻng Vàng** & **8 Ấn Chảo Vàng** khác nhau hoàn toàn (lồng đúng icon mảnh ghép + ngọc màu riêng).
+  - Cập nhật [`PixelItemIcon`](lib/widgets/pixel_widgets.dart) và [`PixelAssetCache`](lib/services/pixel_asset_cache.dart) nạp trực tiếp `assets/items/<id>.png` mượt mà cho toàn bộ **142 trang bị** (đã xác minh **142/142 hash duy nhất, 0 trùng lặp**).
+- **Rà soát toàn bộ tộc/hệ đặc biệt cộng dồn/thưởng trên 19 mùa & hiển thị trực tiếp trên UI**:
+  - Bổ sung `38` `mechanicKey` còn thiếu trên Sets 5–19 qua [`tools/audit_special_traits_v61.py`](tools/audit_special_traits_v61.py) (`Suy Vong`, `Siêu Thú`, `Tình Nhân`, `8-Bit`, `Thần Rừng`, `Mặc Ảnh`, `Phàm Ăn`, `Thống Trị`, `Vua Phế Liệu`, `Exotech`, `Bá Chủ Mạng`, `Chiến Hạm`, `Thần Rèn`, `Ông Bụt`, `Giám Hộ`, `Ác Long`, `Cổ Thụ`, `Hoa Linh`, `Săn Thưởng`, `Cổ Phong`, `Indie`, `Hãng Đĩa`...).
+  - Thêm lưu trữ bền vững `traitStacks`, `traitLastReward`, `traitRoundCounters` trong [`PlayerState`](lib/models/player_state.dart); mở rộng dữ liệu đo giao tranh trong [`CombatResult`](lib/models/combat_state.dart)/[`CombatEngine`](lib/engine/combat_engine.dart) (`kills`, `totalDamage`, `casts`, `totalDeaths`) và thực thi đúng cơ chế **cộng dồn vĩnh viễn / nổ hũ chuỗi thua / phát trang bị theo mốc / thưởng định kỳ** trong [`TraitMechanics`](lib/engine/trait_mechanics.dart) & [`GameController`](lib/engine/game_controller.dart).
+  - **Hiển thị trực quan trên 3 vị trí**: huy hiệu mini trực tiếp trên thanh [`TraitRail`](lib/widgets/game/trait_rail.dart) (vd: `4 thua`, `+30HP`, `Lv2`), thẻ **"CỘNG DỒN & PHẦN THƯỞNG ĐẶC BIỆT"** có thanh tiến trình & phần thưởng gần nhất trong [`TraitDetailDialog`](lib/widgets/game/trait_detail_dialog.dart), và pill theo dõi nhanh nhấn được trên [`TopHud`](lib/widgets/game/top_hud.dart).
+- **Thanh hiển thị Lõi Công Nghệ chuẩn TFT Mobile ([`TftAugmentBar`](lib/widgets/game/augment_bar.dart))**:
+  - Hiển thị 3 ô **huy hiệu lục giác** (Bạc / Vàng / Kim Cương) luôn dễ thấy ở góc trái phía trên hàng chờ (và **Lõi đối thủ** góc phải trên trong lúc giao tranh); đồng bộ màu ngọc trên bệ Hexcore 3D trong [`BoardPainter`](lib/rendering/board_painter.dart).
+  - Nhấn vào để mở hộp thoại **Xem chi tiết Lõi** (hiển thị đầy đủ tên, bậc & mô tả của mình và đối thủ); đồng thời thêm dòng **`Lõi đã chọn:`** ngay trong modal chọn Lõi ở 3-2 & 4-2.
+- **Tăng độ khó cho TẤT CẢ 5 chế độ (thưởng vàng + AI Bot thông minh hơn)**:
+  - Thêm **trợ cấp vàng mỗi vòng từ Stage 2+** (`Dễ +1g`, `Khó +2g`, `Rất Khó +3g`, `Ác Mộng +4g`, `Huyền Thoại +5g`), nâng thưởng vàng đầu Stage (`+2g` → `+8g`) & thưởng PvE (`+1g` → `+3g`) cho toàn bộ 5 chế độ trong [`BotAI`](lib/engine/bot_ai.dart) & [`GameController`](lib/engine/game_controller.dart) (giữ nguyên hệ số chỉ số ẩn `CombatEngine` cân bằng từ v5.5).
+  - Nâng cấp trí tuệ Bot AI: **chọn Lõi đồng bộ theo tộc/hệ đang chơi & chất tướng AD/AP** (`pickBotAugment`), **Dễ** giữ lợi tức 10g & lọc 1 tộc chủ lực, **Khó** bật tối ưu đội hình 1-swap & roll/XP thông minh, **Rất Khó** bật scout & counter vị trí như Ác Mộng/Huyền Thoại, ưu tiên chuyển sang carry 4-5 vàng 2★ cuối trận & mua XP chạm mốc cấp ngay sau khi roll.
+- **Kiểm thử tự động**: bổ sung [`test/v16_arena_items_traits_augments_ai_test.dart`](test/v16_arena_items_traits_augments_ai_test.dart); vượt qua **`127/127` unit/widget tests** và **`0` lỗi `flutter analyze`**.
 
 ## Điểm mới ở bản v6.0.0 (Đồ Hoạ HD/3D 192px Mượt & Cử Động Khớp Xương 3D, Rà Soát Chuẩn 100% Kỹ Năng & Tộc/Hệ 19 Mùa)
 - **Nâng cấp toàn bộ hình ảnh tướng trên Card & Sàn đấu sang HD/3D mượt `192px`**:

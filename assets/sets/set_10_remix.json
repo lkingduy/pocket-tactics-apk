@@ -45,7 +45,8 @@
           }
         }
       ],
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicKey": "stack_8bit"
     },
     {
       "id": "big_shot",

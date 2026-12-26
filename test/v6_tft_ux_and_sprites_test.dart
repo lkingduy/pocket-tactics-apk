@@ -399,10 +399,16 @@ void main() {
         (w) => w is CustomPaint && w.painter.runtimeType.toString() == 'BoardPainter',
       );
       final boardRect = tester.getRect(boardFinder);
-      final layout = HexGrid.computeLayout(boardRect.size);
+      final layout = HexGrid.computeLayout(
+        boardRect.size,
+        leftSafe: 78,
+        rightSafe: 64,
+        topSafe: 34,
+        bottomSafe: 68,
+      );
       final start = boardRect.topLeft + layout.centerOf(5, 3);
-      // Bench row sits directly beneath the board (height 44px)
-      final end = Offset(boardRect.left + boardRect.width * 0.25, boardRect.bottom + 22);
+      // Raised bench row now floats cleanly above the bottom edge of the full-screen arena
+      final end = tester.getCenter(find.byKey(const Key('raised_bench_row')));
 
       final gesture = await tester.startGesture(start);
       await tester.pump(const Duration(milliseconds: 40));
