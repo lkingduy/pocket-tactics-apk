@@ -186,12 +186,18 @@ class BotAI {
             bot.itemBag.add(ItemsData.standardComponentIds[
                 rng.nextInt(ItemsData.standardComponentIds.length)]);
           }
+          if (match.stage == 5 || (match.stage == 4 && rng.nextDouble() < 0.45)) {
+            bot.itemBag.add('duplicator');
+          }
         case BotDifficulty.legendary:
           bot.gold += 8;
           ShopManager.addXp(bot, 5);
           if (match.stage == 2 || match.stage == 4) {
             bot.itemBag.add(ItemsData.standardComponentIds[
                 rng.nextInt(ItemsData.standardComponentIds.length)]);
+          }
+          if (match.stage == 4 || match.stage == 5) {
+            bot.itemBag.add('duplicator');
           }
           if (match.stage == 4 && rng.nextDouble() < 0.63) {
             final radiant = ItemsData.radiantItems;
@@ -208,9 +214,17 @@ class BotAI {
     } else if (diff == BotDifficulty.veryHard && match.stage >= 3 && rng.nextDouble() < 0.45) {
       bot.freeRerolls += 1;
     } else if (diff == BotDifficulty.nightmare && match.stage >= 3) {
-      if (rng.nextDouble() < 0.63) bot.freeRerolls += 1;
+      if (match.stage >= 4) {
+        bot.freeRerolls += 1;
+      } else if (rng.nextDouble() < 0.63) {
+        bot.freeRerolls += 1;
+      }
     } else if (diff == BotDifficulty.legendary && match.stage >= 2) {
-      bot.freeRerolls += (match.stage >= 4 && rng.nextDouble() < 0.63) ? 2 : 1;
+      if (match.stage >= 4) {
+        bot.freeRerolls += 2;
+      } else {
+        bot.freeRerolls += 1;
+      }
     }
 
     // 2. Pick committed core traits & active 3★ chase targets FIRST so leveling/pruning respects them!
@@ -218,7 +232,12 @@ class BotAI {
         ? _pickCoreTraits(bot, set).take(1).toSet()
         : _pickCoreTraits(bot, set);
     final threeStarTargets = diff != BotDifficulty.easy
-        ? _pickThreeStarTargets(bot, set, coreTraits, match.stage)
+        ? _pickThreeStarTargets(match, bot, set, coreTraits, diff)
+        : <String>{};
+    final highCostTargets = _isHighTier(diff)
+        ? threeStarTargets
+            .where((id) => (set.getChampion(id)?.cost ?? 0) >= 3)
+            .toSet()
         : <String>{};
 
     // Determine primary chase cost for reroll slow-roll level pause.
@@ -232,10 +251,12 @@ class BotAI {
     final shouldSlowRoll = diff != BotDifficulty.easy &&
         threeStarTargets.isNotEmpty &&
         ((isRerollBot && match.stage <= 5 && primaryChaseCost <= 3) ||
-            (maxChaseCopies >= 5 && match.stage >= 3));
+            (maxChaseCopies >= 5 && match.stage >= 3) ||
+            (_isHighTier(diff) && highCostTargets.isNotEmpty && maxChaseCopies >= 4 && match.stage >= 3));
     final shouldAllInChase = diff != BotDifficulty.easy &&
-        maxChaseCopies >= 6 &&
-        match.stage >= 3;
+        match.stage >= 3 &&
+        (maxChaseCopies >= 6 ||
+            (_isHighTier(diff) && primaryChaseCost >= 3 && maxChaseCopies >= 5));
 
     // 3. Determine leveling curve, gold reserve & roll-down budgets.
     final isRollDownRound = _isSmartTier(diff) &&
@@ -279,7 +300,7 @@ class BotAI {
             : (isRollDownRound
                 ? 10
                 : (shouldSlowRoll ? 50 : (match.stage >= 5 ? 10 : (match.stage >= 3 ? 30 : 20))));
-        maxRolls = bot.hp <= panicHp ? 10 : (shouldSlowRoll ? 12 : (isRollDownRound ? 8 : 5));
+        maxRolls = bot.hp <= panicHp ? 12 : (shouldSlowRoll ? 14 : (isRollDownRound ? 8 : 6));
       case BotDifficulty.legendary:
         targetLevel = _optimalTempoLevel(match.stage, match.round, bot.botStyle);
         goldReserve = bot.hp <= panicHp
@@ -287,7 +308,7 @@ class BotAI {
             : (isRollDownRound
                 ? 0
                 : (shouldSlowRoll ? 50 : (match.stage >= 6 ? 0 : (match.stage >= 3 ? 30 : 20))));
-        maxRolls = bot.hp <= panicHp ? 12 : (shouldSlowRoll ? 14 : (isRollDownRound ? 10 : 6));
+        maxRolls = bot.hp <= panicHp ? 14 : (shouldSlowRoll ? 18 : (isRollDownRound ? 11 : 7));
     }
 
     // Pause leveling for reroll bots chasing 1-3 cost 3★ until hit or Stage 5!
@@ -295,9 +316,20 @@ class BotAI {
       final capLvl = primaryChaseCost == 1 ? 5 : (primaryChaseCost == 2 ? 6 : 7);
       targetLevel = min(targetLevel, capLvl);
     }
+    // Pause at optimal shop-odds level on Nightmare/Legendary when actively chasing a 3-cost+ 3★!
+    if (_isHighTier(diff) && highCostTargets.isNotEmpty && maxChaseCopies >= 4) {
+      final chaseCost = set.getChampion(highCostTargets.first)?.cost ?? 3;
+      if (chaseCost == 3 && match.stage <= 4) {
+        targetLevel = min(targetLevel, 7);
+      } else if (chaseCost == 4 && match.stage <= 5) {
+        targetLevel = min(targetLevel, max(8, min(9, bot.level)));
+      } else if (chaseCost >= 5 && match.stage >= 5) {
+        targetLevel = max(targetLevel, 9);
+      }
+    }
     if (shouldAllInChase) {
       goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : 10);
-      maxRolls = max(maxRolls, 12);
+      maxRolls = max(maxRolls, diff == BotDifficulty.legendary ? 18 : 14);
     }
 
     // Clean obsolete bench units before spending so bots don't bench-lock (NEVER prune 3★ targets!).
@@ -330,9 +362,16 @@ class BotAI {
       BotDifficulty.veryHard => 0.054,
       _ => 0.0,
     };
+    final focusedChaseChance = switch (diff) {
+      BotDifficulty.legendary =>
+        match.stage >= 5 ? 0.46 : (match.stage >= 3 ? 0.34 : 0.0),
+      BotDifficulty.nightmare =>
+        match.stage >= 5 ? 0.34 : (match.stage >= 3 ? 0.24 : 0.0),
+      _ => 0.0,
+    };
     int rollsLeft = maxRolls + (diff != BotDifficulty.easy && bot.hp <= panicHp ? 2 : 0);
     while (rollsLeft >= 0) {
-      _buyUsefulUnits(match, bot, set, diff, coreTraits, threeStarTargets, rng);
+      _buyUsefulUnits(match, bot, set, diff, coreTraits, threeStarTargets, highCostTargets, rng);
       if (rollsLeft == 0) break;
       final rollCost = bot.freeRerolls > 0 ? 0 : 2;
       if (diff != BotDifficulty.easy &&
@@ -351,6 +390,9 @@ class BotAI {
       final lucky = (match.activeHackIds.contains('hack_lucky_shop') &&
               rng.nextDouble() < 0.28) ||
           (luckyChance > 0 && rng.nextDouble() < luckyChance);
+      final activeChaseIds = highCostTargets
+          .where((id) => _totalRawCopies(bot, id) < 9)
+          .toSet();
       bot.shop = ShopManager.rollShop(
         bot,
         set,
@@ -359,6 +401,8 @@ class BotAI {
         hackTwoStarEnabled: hack2,
         hackLuckyShop: lucky,
         currentStage: match.stage,
+        focusedChaseIds: activeChaseIds,
+        focusedChaseChance: focusedChaseChance,
       );
       rollsLeft--;
       if (bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
@@ -517,36 +561,52 @@ class BotAI {
     return total;
   }
 
-  /// Picks up to 2 high-value 3★ chase targets based on raw copy count, style, and core traits.
+  /// Picks up to 2 high-value 3★ chase targets based on raw copy count, pool feasibility, style, cost, and core traits.
   static Set<String> _pickThreeStarTargets(
+    MatchState match,
     PlayerState bot,
     SetDefinition set,
     Set<String> coreTraits,
-    int stage,
+    BotDifficulty diff,
   ) {
     final counts = <String, int>{};
     for (final u in bot.units) {
       counts[u.championId] = _totalRawCopies(bot, u.championId);
     }
     final isReroll = bot.botStyle == BotStyle.reroll;
+    final isHigh = _isHighTier(diff);
+    final stage = match.stage;
     final candidates = <({String id, double score})>[];
     for (final entry in counts.entries) {
       final raw = entry.value;
       if (raw >= 9) continue; // Already 3★
       final champ = set.getChampion(entry.key);
       if (champ == null) continue;
+      if (isHigh) {
+        final possible = raw + (match.poolCounts[entry.key] ?? 0) + bot.duplicatorCount;
+        if (possible < 9) continue; // Don't chase contested/dead targets
+      }
       final onBoard = bot.boardUnits.any((u) => u.championId == entry.key);
       final inCore = champ.traits.any(coreTraits.contains);
       if (!onBoard && !inCore && raw < 3) continue;
-      final minRaw = isReroll
-          ? (champ.cost <= 3 ? 2 : 4)
-          : (stage >= 4 && champ.cost >= 3 ? 3 : 4);
+      final minRaw = isHigh
+          ? (champ.cost >= 4
+              ? (stage >= 4 ? 2 : 3)
+              : (champ.cost == 3 ? 2 : 4))
+          : (isReroll
+              ? (champ.cost <= 3 ? 2 : 4)
+              : (stage >= 4 && champ.cost >= 3 ? 3 : 4));
       if (raw < minRaw) continue;
       double score = raw * 16.0 + champ.cost * 8.0;
       if (onBoard) score += 20.0;
       if (inCore) score += 18.0;
       if (isReroll && champ.cost <= 3) score += 22.0;
       if (!isReroll && champ.cost >= 3) score += 16.0;
+      if (isHigh) {
+        if (champ.cost == 3) score += 48.0;
+        if (champ.cost == 4 && stage >= 4) score += 72.0;
+        if (champ.cost >= 5 && stage >= 5) score += 95.0;
+      }
       candidates.add((id: entry.key, score: score));
     }
     candidates.sort((a, b) => b.score.compareTo(a.score));
@@ -683,15 +743,52 @@ class BotAI {
     final board = List<UnitInstance>.from(bot.boardUnits);
     if (board.isEmpty) return;
     final dupes = bot.duplicatorCount;
+    final isHigh = _isHighTier(diff);
 
-    // Priority 1: Complete a 3★ immediately!
-    for (final u in board) {
+    // Priority 1: Complete a 3★ immediately! (On high tiers prefer cost >= 3)
+    final finishCandidates = board.where((u) {
       final raw = _totalRawCopies(bot, u.championId);
-      if (raw == 8 || (raw == 7 && dupes >= 2)) {
-        ShopManager.useDuplicator(match, bot, u);
+      return raw == 8 || (raw == 7 && dupes >= 2);
+    }).toList()
+      ..sort((a, b) => (set.getChampion(b.championId)?.cost ?? 1)
+          .compareTo(set.getChampion(a.championId)?.cost ?? 1));
+    if (finishCandidates.isNotEmpty) {
+      ShopManager.useDuplicator(match, bot, finishCandidates.first);
+      return;
+    }
+
+    // Priority 1b (Nightmare/Legendary): push high-cost 3★ chases instead of spending early on 2★!
+    if (isHigh) {
+      final pushCandidates = board.where((u) {
+        final cost = set.getChampion(u.championId)?.cost ?? 1;
+        final raw = _totalRawCopies(bot, u.championId);
+        return cost >= 3 &&
+            raw < 9 &&
+            (raw >= 7 ||
+                (raw >= 6 && dupes >= 2) ||
+                (match.stage >= 5 && raw >= 5));
+      }).toList()
+        ..sort((a, b) {
+          final rawA = _totalRawCopies(bot, a.championId);
+          final rawB = _totalRawCopies(bot, b.championId);
+          final ca = set.getChampion(a.championId)?.cost ?? 1;
+          final cb = set.getChampion(b.championId)?.cost ?? 1;
+          return (cb * 20 + rawB * 18).compareTo(ca * 20 + rawA * 18);
+        });
+      if (pushCandidates.isNotEmpty) {
+        ShopManager.useDuplicator(match, bot, pushCandidates.first);
         return;
       }
+      // Hold duplicator for 3★ push in Stages 1-5 unless Stage 6+ or already holding 2+ duplicators
+      if (match.stage < 6 && dupes < 2) {
+        final hasActiveHighChase = board.any((u) =>
+            (set.getChampion(u.championId)?.cost ?? 1) >= 3 &&
+            _totalRawCopies(bot, u.championId) >= 3 &&
+            _totalRawCopies(bot, u.championId) < 9);
+        if (hasActiveHighChase) return;
+      }
     }
+
     // Priority 2: Complete a 2★ 4/5-cost carry in Stage 4+ (or close 3★ in late game)
     board.sort((a, b) {
       final ca = set.getChampion(a.championId);
@@ -725,6 +822,7 @@ class BotAI {
     BotDifficulty diff,
     Set<String> coreTraits,
     Set<String> threeStarTargets,
+    Set<String> highCostTargets,
     Random rng,
   ) {
     final synResult = SynergyCalculator.calculate(bot.boardUnits, set);
@@ -733,6 +831,15 @@ class BotAI {
     for (final u in bot.units) {
       rawCounts[u.championId] = _totalRawCopies(bot, u.championId);
     }
+
+    final primaryHighRaw = highCostTargets.isEmpty
+        ? 0
+        : highCostTargets
+            .map((id) => rawCounts[id] ?? 0)
+            .fold<int>(0, (a, b) => max(a, b));
+    final focusHighChase = _isHighTier(diff) &&
+        highCostTargets.isNotEmpty &&
+        primaryHighRaw >= 4;
 
     for (int i = 0; i < bot.shop.length; i++) {
       final slot = bot.shop[i];
@@ -759,7 +866,20 @@ class BotAI {
       final isChosenUpgrade = slot.isChosen && (matchesCore || champ.cost >= match.stage.clamp(1, 4));
       final willMerge = ShopManager.predictedMergeStar(bot, slot) > 0;
       final isChaseTarget = threeStarTargets.contains(champ.id) && raw < 9;
+      final isHighChaseTarget = highCostTargets.contains(champ.id) && raw < 9;
       final chaseThreeStar = isChaseTarget || (raw >= 3 && raw < 9 && (matchesCore || matchesActive));
+
+      // While actively chasing a high-cost 3★ on Nightmare/Legendary, avoid filling bench with off-trait clutter
+      if (focusHighChase &&
+          !isHighChaseTarget &&
+          !willMerge &&
+          !needBody &&
+          !matchesCore &&
+          !isChosenUpgrade &&
+          raw == 0 &&
+          (bot.benchUnits.length >= 5 || !matchesActive)) {
+        continue;
+      }
 
       final shouldBuy = _isSmartTier(diff)
           ? (willMerge ||
@@ -769,7 +889,7 @@ class BotAI {
               (isUpgrade && (matchesCore || matchesActive || champ.cost >= 3 || match.stage <= 2)) ||
               (matchesCore && (champ.cost >= (match.stage - 1).clamp(1, 4) || bot.gold >= 24)) ||
               (matchesActive && champ.cost >= match.stage.clamp(1, 4) && bot.benchUnits.length < 7) ||
-              (isCarryTier && bot.benchUnits.length < 7))
+              (isCarryTier && !focusHighChase && bot.benchUnits.length < 7))
           : (willMerge || chaseThreeStar || needBody || isUpgrade || matchesActive || champ.cost >= 3 || slot.isChosen);
 
       if (shouldBuy) {

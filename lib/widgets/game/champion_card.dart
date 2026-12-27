@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../data/items_data.dart';
+import '../../engine/combat_engine.dart';
 import '../../engine/shop_manager.dart';
 import '../../engine/synergy_calculator.dart';
 import '../../models/combat_state.dart';
@@ -104,19 +105,39 @@ String _abilityTypeLabel(AbilityDefinition ab) {
   };
 }
 
-double _starStatMult(int star) => switch (star) {
-      2 => 1.75,
-      3 => 3.00,
-      4 => 5.20,
-      _ => 1.0,
+String? _threeStarUltimateDesc(ChampionDefinition champ) {
+  if (champ.cost < 4) return null;
+  final norm = champ.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+  if (champ.cost >= 5 && norm.contains('leesin')) {
+    return 'Đá văng ngay mục tiêu khỏi sàn đấu + sóng xung kích choáng 2 ô (kẻ địch ở rìa cũng bị đá văng)!';
+  }
+  if (champ.cost >= 5) {
+    return switch (champ.ability.type) {
+      AbilityType.healTeam =>
+        'Hồi máu toàn đội, +30% Tốc đánh & tỏa sóng ánh sáng diện rộng +8s miễn CC, 65% mana đầu!',
+      AbilityType.shieldBuff =>
+        'Khiên ×6, chia 50% khiên cho toàn đội, nổ rộng +2 ô & 8s miễn CC, 65% mana đầu!',
+      AbilityType.summonUnit =>
+        'Triệu hồi 3 đơn vị mạnh ×4.5 HP & gây sát thương rộng 2 ô! Miễn CC 8s, 65% mana đầu.',
+      AbilityType.executeStrike =>
+        'Kết liễu dưới 65% máu, chém lan 2 ô, hoàn 70% mana! Miễn CC 8s, 65% mana đầu.',
+      _ =>
+        'Kỹ năng tối thượng (+2 tầm/6 mục tiêu, ×2.6 CC, 8s miễn CC, 65% mana đầu, +35 Giáp/KP, +25% hút máu)!',
     };
-
-double _starSkillMult(int star) => switch (star) {
-      2 => 1.55,
-      3 => 2.40,
-      4 => 4.20,
-      _ => 1.0,
-    };
+  }
+  return switch (champ.ability.type) {
+    AbilityType.healTeam =>
+      'Hồi máu toàn đội, +30% Tốc đánh & tỏa sóng sát thương 2 ô (+3s miễn CC)!',
+    AbilityType.shieldBuff =>
+      'Khiên ×3.8, chia 50% khiên đồng minh 2 ô & gây sát thương rộng +1 ô (+3s miễn CC)!',
+    AbilityType.summonUnit =>
+      'Triệu hồi 2 đơn vị mạnh ×3.75 HP & nổ rộng 2 ô (+3s miễn CC)!',
+    AbilityType.executeStrike =>
+      'Kết liễu dưới 55% máu, chém lan 1 ô & hoàn 70% mana (+3s miễn CC)!',
+    _ =>
+      'Sát thương/tầm ảnh hưởng bùng nổ (+1 ô/3 mục tiêu, ×1.85 CC, +3s miễn CC, +18 Giáp/KP, +12% hút máu)!',
+  };
+}
 
 Color _starBadgeColor(int star) => switch (star) {
       4 => PixelTheme.cyan,
@@ -159,7 +180,8 @@ void showChampionDetailDialog({
       builder: (ctx, setModalState) {
         Widget buildContent() {
           final starLevel = liveUnit?.starLevel ?? unit?.starLevel ?? 1;
-          final starMult = _starStatMult(starLevel);
+          final starHp = CombatEngine.starHpMult(starLevel, champion.cost);
+          final starAd = CombatEngine.starAdMult(starLevel, champion.cost);
           final costColor = PixelTheme.costColor(champion.shopTier);
           final sellPrice =
               unit != null ? ShopManager.sellValue(unit, set) : champion.cost;
@@ -179,10 +201,10 @@ void showChampionDetailDialog({
 
           final displayHp = liveUnit != null
               ? liveUnit.maxHp.round()
-              : (champion.hp * starMult).round();
+              : (champion.hp * starHp).round();
           final displayAd = liveUnit != null
               ? liveUnit.ad.round()
-              : (champion.ad * starMult).round();
+              : (champion.ad * starAd).round();
           final displayAp = liveUnit != null ? liveUnit.ap.round() : 100;
           final displayArmor =
               liveUnit != null ? liveUnit.armor.round() : champion.armor.round();
@@ -564,7 +586,7 @@ void showChampionDetailDialog({
                                     ? PixelTheme.green
                                     : dmgTypeColor,
                                 valueForStar: (s) =>
-                                    '${(ab.power * _starSkillMult(s) * apRatio).round()}',
+                                    '${(ab.power * CombatEngine.starSkillMult(s, champion.cost, isMagic: ab.isMagic) * apRatio).round()}',
                               ),
                             if (ab.shieldPower > 0) ...[
                               const SizedBox(height: 3),
@@ -574,7 +596,7 @@ void showChampionDetailDialog({
                                 currentStar: starLevel,
                                 color: const Color(0xFFE2E8F0),
                                 valueForStar: (s) =>
-                                    '${(ab.shieldPower * _starSkillMult(s) * apRatio).round()}',
+                                    '${(ab.shieldPower * CombatEngine.starShieldMult(s, champion.cost) * apRatio).round()}',
                               ),
                             ],
                             if (ab.asBuff > 0) ...[
@@ -584,10 +606,55 @@ void showChampionDetailDialog({
                                 stars: starsToShow,
                                 currentStar: starLevel,
                                 color: PixelTheme.gold,
-                                valueForStar: (s) =>
-                                    '+${(ab.asBuff * (1 + (s - 1) * 0.25) * 100).round()}%',
+                                valueForStar: (s) {
+                                  final mult = s >= 3
+                                      ? (champion.cost >= 5
+                                          ? 2.4
+                                          : (champion.cost == 4 ? 1.85 : 1.45))
+                                      : (s == 2 ? 1.25 : 1.0);
+                                  return '+${(ab.asBuff * mult * 100).round()}%';
+                                },
                               ),
                             ],
+                          ],
+                          if (_threeStarUltimateDesc(champion) case final ultDesc?) ...[
+                            const SizedBox(height: 6),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF2B2108),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(
+                                  color: PixelTheme.gold.withValues(alpha: starLevel >= 3 ? 0.95 : 0.45),
+                                ),
+                              ),
+                              child: RichText(
+                                text: TextSpan(
+                                  style: const TextStyle(fontSize: 10, height: 1.28),
+                                  children: [
+                                    const TextSpan(
+                                      text: '★3 Tối Thượng: ',
+                                      style: TextStyle(
+                                        color: PixelTheme.gold,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: ultDesc,
+                                      style: TextStyle(
+                                        color: starLevel >= 3
+                                            ? const Color(0xFFFEF08A)
+                                            : PixelTheme.textPrimary,
+                                        fontWeight: starLevel >= 3
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                           ],
                         ],
                       ),

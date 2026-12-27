@@ -33,7 +33,7 @@ void main() {
   });
 
   group('v6.3.0 Official 3D TFT Arena assets', () {
-    test('All 19 set arenas exist, are valid 960x540 PNGs, and > 50 KB', () async {
+    test('All 19 set arenas exist, are valid 1920x1080 WebPs, and > 50 KB', () async {
       final setFiles = Directory('assets/sets')
           .listSync()
           .whereType<File>()
@@ -44,14 +44,14 @@ void main() {
 
       for (final f in setFiles) {
         final s = _loadSet(f.path);
-        final arenaFile = File('assets/arenas/${s.id}.png');
+        final arenaFile = File('assets/arenas/${s.id}.webp');
         expect(arenaFile.existsSync(), isTrue,
             reason: 'Missing arena asset for ${s.id}');
         expect(arenaFile.lengthSync(), greaterThan(50 * 1024),
             reason: 'Arena asset too small (placeholder?) for ${s.id}');
         final img = await _decodeImage(arenaFile.path);
-        expect(img.width, 960, reason: 'Bad width for ${s.id}');
-        expect(img.height, 540, reason: 'Bad height for ${s.id}');
+        expect(img.width, 1920, reason: 'Bad width for ${s.id}');
+        expect(img.height, 1080, reason: 'Bad height for ${s.id}');
         img.dispose();
       }
     });

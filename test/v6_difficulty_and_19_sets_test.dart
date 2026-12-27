@@ -39,7 +39,7 @@ void main() {
         expect(s.validate(), isEmpty, reason: 'Invalid $path');
         expect(seenSeasonNums.add(s.seasonNumber), isTrue,
             reason: 'Duplicate season number ${s.seasonNumber}');
-        expect(File('assets/arenas/${s.id}.png').existsSync(), isTrue,
+        expect(File('assets/arenas/${s.id}.webp').existsSync(), isTrue,
             reason: 'Missing arena for ${s.id}');
 
         for (final c in s.champions) {

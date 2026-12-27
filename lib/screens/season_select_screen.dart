@@ -368,11 +368,11 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(4),
                                     child: Image.asset(
-                                      'assets/arenas/${s.id}.png',
+                                      'assets/arenas/${s.id}.webp',
                                       width: 48,
                                       height: 32,
                                       fit: BoxFit.cover,
-                                      filterQuality: FilterQuality.none,
+                                      filterQuality: FilterQuality.high,
                                       errorBuilder: (_, _, _) => Container(
                                         width: 48,
                                         height: 32,
@@ -440,9 +440,9 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                 Opacity(
                                   opacity: 0.25,
                                   child: Image.asset(
-                                    'assets/arenas/${selected.id}.png',
+                                    'assets/arenas/${selected.id}.webp',
                                     fit: BoxFit.cover,
-                                    filterQuality: FilterQuality.none,
+                                    filterQuality: FilterQuality.high,
                                     errorBuilder: (_, _, _) => const SizedBox.shrink(),
                                   ),
                                 ),

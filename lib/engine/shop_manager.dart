@@ -123,6 +123,8 @@ class ShopManager {
     bool hackLuckyShop = false,
     int currentStage = 1,
     String? guaranteedUnlockChampId,
+    Set<String> focusedChaseIds = const {},
+    double focusedChaseChance = 0.0,
   }) {
     final eligible = set.champions
         .where((c) => isChampionUnlocked(player, c, set))
@@ -210,28 +212,45 @@ class ShopManager {
       int remainingOf(ChampionDefinition c) =>
           (pool[c.id] ?? 0) - (drawnInShop[c.id] ?? 0);
 
-      final tier = _rollTier(player.level, rng);
-      var candidates = (byTier[tier] ?? const [])
-          .where((c) => remainingOf(c) > 0)
-          .toList();
-      if (candidates.isEmpty) {
-        candidates = eligible.where((c) => remainingOf(c) > 0).toList();
-      }
-      if (candidates.isEmpty) {
-        slots.add(const ShopSlot());
-        continue;
+      final levelOdds = shopOddsByLevel[player.level.clamp(1, PlayerState.maxLevel)]!;
+      ChampionDefinition pick;
+      List<ChampionDefinition> focusedCandidates = const [];
+      if (focusedChaseIds.isNotEmpty &&
+          focusedChaseChance > 0 &&
+          rng.nextDouble() < focusedChaseChance) {
+        focusedCandidates = eligible
+            .where((c) =>
+                focusedChaseIds.contains(c.id) &&
+                remainingOf(c) > 0 &&
+                levelOdds[(c.shopTier - 1).clamp(0, 4)] > 0)
+            .toList();
       }
 
-      ChampionDefinition pick;
-      if (hackLuckyShop && activeTraits.isNotEmpty && rng.nextDouble() < 0.55) {
-        final traitMatch = candidates
-            .where((c) => c.traits.any(activeTraits.contains))
-            .toList();
-        pick = traitMatch.isNotEmpty
-            ? pickWeighted(traitMatch, drawnInShop)
-            : pickWeighted(candidates, drawnInShop);
+      if (focusedCandidates.isNotEmpty) {
+        pick = pickWeighted(focusedCandidates, drawnInShop);
       } else {
-        pick = pickWeighted(candidates, drawnInShop);
+        final tier = _rollTier(player.level, rng);
+        var candidates = (byTier[tier] ?? const [])
+            .where((c) => remainingOf(c) > 0)
+            .toList();
+        if (candidates.isEmpty) {
+          candidates = eligible.where((c) => remainingOf(c) > 0).toList();
+        }
+        if (candidates.isEmpty) {
+          slots.add(const ShopSlot());
+          continue;
+        }
+
+        if (hackLuckyShop && activeTraits.isNotEmpty && rng.nextDouble() < 0.55) {
+          final traitMatch = candidates
+              .where((c) => c.traits.any(activeTraits.contains))
+              .toList();
+          pick = traitMatch.isNotEmpty
+              ? pickWeighted(traitMatch, drawnInShop)
+              : pickWeighted(candidates, drawnInShop);
+        } else {
+          pick = pickWeighted(candidates, drawnInShop);
+        }
       }
 
       final remAfterCheck = remainingOf(pick);

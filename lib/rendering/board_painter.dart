@@ -105,9 +105,9 @@ class BoardPainter extends CustomPainter {
     canvas.save();
     camera?.applyToCanvas(canvas);
     if (isCombat && combat != null && combat!.shakeTrauma > 0.01) {
-      final mag = combat!.shakeTrauma * combat!.shakeTrauma * 9.5;
-      final sx = math.sin(animTime * 68.0) * mag;
-      final sy = math.cos(animTime * 54.0) * mag * 0.85;
+      final mag = combat!.shakeTrauma * combat!.shakeTrauma * 5.0;
+      final sx = math.sin(animTime * 38.0) * mag;
+      final sy = math.cos(animTime * 31.0) * mag * 0.8;
       canvas.translate(sx, sy);
     }
 
@@ -316,23 +316,33 @@ class BoardPainter extends CustomPainter {
                     ? const Color(0xFF34D399)
                     : const Color(0xFFFDE047))
                 : isCombat
-                    ? const Color(0xFFC8AA6E).withValues(alpha: hasArt ? 0.06 : 0.08)
+                    ? const Color(0xFFE5C98B).withValues(alpha: hasArt ? 0.14 : 0.12)
                     : (highlightPlayerSide && isPlayer)
-                        ? const Color(0xFFE5C98B).withValues(alpha: 0.68)
+                        ? const Color(0xFFF5D89B).withValues(alpha: 0.78)
                         : (isPlayer
                             ? (hasArt
-                                ? const Color(0xFFE5C98B).withValues(alpha: 0.42)
+                                ? const Color(0xFFEED39A).withValues(alpha: 0.56)
                                 : Color.lerp(const Color(0xFFC8AA6E), set.primaryColor, 0.22)!
-                                    .withValues(alpha: 0.36))
+                                    .withValues(alpha: 0.44))
                             : (hasArt
-                                ? const Color(0xFFE2E8F0).withValues(alpha: 0.18)
-                                : const Color(0xFF94A3B8).withValues(alpha: 0.14)));
+                                ? const Color(0xFFE2E8F0).withValues(alpha: 0.26)
+                                : const Color(0xFF94A3B8).withValues(alpha: 0.18)));
 
+        // Subtle recessed dark groove beneath each hex edge for crisp contrast
         canvas.drawPath(
           path,
           Paint()
+            ..isAntiAlias = true
             ..style = PaintingStyle.stroke
-            ..strokeWidth = (isSpot || isHover ? 1.9 : (isCombat ? 0.55 : 0.90)) * sc
+            ..strokeWidth = (isSpot || isHover ? 3.0 : (isCombat ? 1.55 : 2.1)) * sc
+            ..color = const Color(0xFF050812).withValues(alpha: isCombat ? 0.22 : 0.42),
+        );
+        canvas.drawPath(
+          path,
+          Paint()
+            ..isAntiAlias = true
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = (isSpot || isHover ? 1.95 : (isCombat ? 0.72 : 1.05)) * sc
             ..color = stroke,
         );
 
@@ -414,12 +424,7 @@ class BoardPainter extends CustomPainter {
     if (draggingUnit != null && dragPointer != null) {
       final champ = set.getChampion(draggingUnit!.championId);
       if (champ != null) {
-        final dragMult = switch (draggingUnit!.starLevel) {
-          2 => 1.8,
-          3 => 3.24,
-          4 => 5.20,
-          _ => 1.0,
-        };
+        final dragMult = CombatEngine.starHpMult(draggingUnit!.starLevel, champ.cost);
         final dragHp = champ.hp * dragMult;
         _drawUnitToken(
           canvas,
@@ -1133,9 +1138,10 @@ class BoardPainter extends CustomPainter {
       srcRect,
       bgRect,
       Paint()
-        ..filterQuality = FilterQuality.low
+        ..isAntiAlias = true
+        ..filterQuality = FilterQuality.high
         ..colorFilter = const ColorFilter.mode(
-          Color(0x55060914),
+          Color(0x66050812),
           BlendMode.darken,
         ),
     );
@@ -1156,8 +1162,38 @@ class BoardPainter extends CustomPainter {
       arenaImg,
       srcRect,
       dstRect,
-      Paint()..filterQuality = FilterQuality.medium,
+      Paint()
+        ..isAntiAlias = true
+        ..filterQuality = FilterQuality.high,
     );
+
+    // 2b. Crisp native-DPI 3D perspective architectural frame around playable 7x8 deck
+    final deck = layout.boardDeckCorners(marginX: 0.96, marginY: 0.62);
+    if (deck.length == 4) {
+      final framePath = Path()
+        ..moveTo(deck[0].dx, deck[0].dy)
+        ..lineTo(deck[1].dx, deck[1].dy)
+        ..lineTo(deck[2].dx, deck[2].dy)
+        ..lineTo(deck[3].dx, deck[3].dy)
+        ..close();
+      final sc = (layout.radius / 26.0).clamp(0.65, 1.35);
+      canvas.drawPath(
+        framePath,
+        Paint()
+          ..isAntiAlias = true
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.6 * sc
+          ..color = const Color(0x99050812),
+      );
+      canvas.drawPath(
+        framePath,
+        Paint()
+          ..isAntiAlias = true
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.15 * sc
+          ..color = const Color(0xFFC8AA6E).withValues(alpha: 0.58),
+      );
+    }
 
     // 3. Subtle top & bottom HUD-edge vignette for crisp UI text readability
     final fullRect = Rect.fromLTRB(-size.width * 0.25, -size.height * 0.25, size.width * 1.25, size.height * 1.25);
@@ -1680,12 +1716,7 @@ class BoardPainter extends CustomPainter {
       final bob = math.sin(phase) * 1.8 * depthScale;
       final breatheY = 1.0 + math.sin(phase) * 0.035;
       final breatheX = 1.0 - math.sin(phase) * 0.025;
-      final starMult = switch (u.starLevel) {
-        2 => 1.8,
-        3 => 3.24,
-        4 => 5.20,
-        _ => 1.0,
-      };
+      final starMult = CombatEngine.starHpMult(u.starLevel, champ.cost);
       final planHp = champ.hp * starMult;
       _drawUnitToken(
         canvas,
@@ -1808,7 +1839,7 @@ class BoardPainter extends CustomPainter {
               srcRect,
               dst,
               Paint()
-                ..filterQuality = FilterQuality.medium
+                ..filterQuality = FilterQuality.high
                 ..blendMode = BlendMode.plus
                 ..colorFilter = ColorFilter.mode(
                   ghostCol.withValues(alpha: gAlpha),
@@ -2286,7 +2317,7 @@ class BoardPainter extends CustomPainter {
           height: drawSize * 1.18,
         ),
         Paint()
-          ..filterQuality = FilterQuality.medium
+          ..filterQuality = FilterQuality.high
           ..colorFilter = ColorFilter.mode(
             const Color(0x52000000).withValues(alpha: 0.40 * shadowAlpha),
             BlendMode.srcIn,
@@ -2315,7 +2346,7 @@ class BoardPainter extends CustomPainter {
         width: drawSize * 1.22,
         height: drawSize * 1.22,
       );
-      final paint = Paint()..filterQuality = FilterQuality.medium;
+      final paint = Paint()..filterQuality = FilterQuality.high;
       if (isDead) {
         paint.color = Color.fromRGBO(255, 255, 255, alpha * 0.85);
       } else if (isStealthed) {
@@ -2343,7 +2374,7 @@ class BoardPainter extends CustomPainter {
           srcRect,
           dst.shift(const Offset(-0.8, -0.8)),
           Paint()
-            ..filterQuality = FilterQuality.medium
+            ..filterQuality = FilterQuality.high
             ..blendMode = BlendMode.plus
             ..colorFilter = ColorFilter.mode(
               rimColor.withValues(alpha: starLevel >= 4 ? 0.18 : 0.12),

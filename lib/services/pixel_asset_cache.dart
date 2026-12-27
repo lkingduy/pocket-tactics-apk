@@ -144,8 +144,9 @@ class PixelAssetCache {
     final futures = <Future<void>>[];
 
     if (!_arenas.containsKey(set.id)) {
-      futures.add(_decodePath('assets/arenas/${set.id}.png').then((img) {
-        if (img != null) _arenas[set.id] = img;
+      futures.add(_decodePath('assets/arenas/${set.id}.webp').then((img) async {
+        final resolved = img ?? await _decodePath('assets/arenas/${set.id}.png');
+        if (resolved != null) _arenas[set.id] = resolved;
       }));
     }
     if (!_arenas.containsKey('carousel')) {

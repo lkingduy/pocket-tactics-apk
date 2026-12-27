@@ -2271,9 +2271,15 @@ class GameController extends ChangeNotifier {
           b.itemBag.add(ItemsData.combinedItems[
               _rng.nextInt(ItemsData.combinedItems.length)].id);
         }
-        final botDupeChance = match.stage >= 5
+        final baseDupeChance = match.stage >= 5
             ? 0.40
             : (match.stage == 4 ? 0.32 : (match.stage == 3 ? 0.22 : 0.0));
+        final diffDupeBonus = match.stage >= 4
+            ? (match.difficulty == BotDifficulty.legendary
+                ? 0.25
+                : (match.difficulty == BotDifficulty.nightmare ? 0.15 : 0.0))
+            : 0.0;
+        final botDupeChance = (baseDupeChance + diffDupeBonus).clamp(0.0, 0.90);
         if (botDupeChance > 0 && _rng.nextDouble() < botDupeChance) {
           b.itemBag.add('duplicator');
         }
