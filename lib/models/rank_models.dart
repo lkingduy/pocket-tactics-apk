@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
 
-/// 8 TFT Ranked tiers per season (Bronze -> Master have divisions V..I,
-/// Grandmaster & Challenger use 0..1000 LP ladders).
+/// 8 TFT difficulty tiers (Bronze -> Master have divisions V..I,
+/// Grandmaster & Challenger are apex single tiers).
 enum RankTier {
   bronze,
   silver,
@@ -34,6 +34,17 @@ enum RankTier {
         RankTier.challenger => 'THÁCH ĐẤU',
       };
 
+  String get shortDescription => switch (this) {
+        RankTier.bronze => 'Bot cơ bản, ít xoay bài, dễ làm quen',
+        RankTier.silver => 'Bot biết xếp vị trí & tích 20 vàng',
+        RankTier.gold => 'Bot ghép đồ chuẩn & bắt đầu lên 3★',
+        RankTier.platinum => 'Bot xoay bài linh hoạt, tích 40 vàng',
+        RankTier.diamond => 'Bot soi bài, né sát thủ & săn 3★ giá cao',
+        RankTier.master => 'Bot giữ 50 vàng, roll sâu & tối ưu tộc/hệ',
+        RankTier.grandmaster => 'Bot chiến thuật cao, đội hình meta mạnh',
+        RankTier.challenger => 'Bot tối đa trí tuệ, xoay bài chuẩn Thách Đấu',
+      };
+
   Color get color => switch (this) {
         RankTier.bronze => const Color(0xFFB4693E),
         RankTier.silver => const Color(0xFFCBD5E1),
@@ -50,8 +61,6 @@ enum RankTier {
 
   bool get hasDivisions =>
       this != RankTier.grandmaster && this != RankTier.challenger;
-
-  int get maxLp => hasDivisions ? 100 : 1000;
 
   static String divisionRoman(int division) => switch (division) {
         5 => 'V',
@@ -80,231 +89,78 @@ enum RankTier {
       };
 }
 
-/// Persistent Ranked progression snapshot for one specific TFT season.
-class SeasonRankState {
-  final String setId;
+/// Selected bot difficulty from Đồng V (index 0) up to Thách Đấu (index 31).
+class DifficultyRank {
   final RankTier tier;
   final int division; // 5..1 for Bronze..Master, 0 for Grandmaster/Challenger
-  final int lp; // 0..99 (or 0..1000 for GM/Challenger)
-  final bool demotionShieldActive;
-  final RankTier peakTier;
-  final int peakDivision;
-  final int peakLp;
-  final int gamesPlayed;
-  final int top4Count;
-  final int winsCount;
 
-  const SeasonRankState({
-    required this.setId,
-    this.tier = RankTier.bronze,
+  const DifficultyRank({
+    required this.tier,
     this.division = 5,
-    this.lp = 0,
-    this.demotionShieldActive = false,
-    this.peakTier = RankTier.bronze,
-    this.peakDivision = 5,
-    this.peakLp = 0,
-    this.gamesPlayed = 0,
-    this.top4Count = 0,
-    this.winsCount = 0,
   });
 
-  factory SeasonRankState.initial(String setId) => SeasonRankState(setId: setId);
+  factory DifficultyRank.normalized(RankTier tier, [int division = 5]) =>
+      DifficultyRank(
+        tier: tier,
+        division: tier.hasDivisions ? division.clamp(1, 5) : 0,
+      );
 
-  String get shortLabel => tier.hasDivisions
+  static const DifficultyRank defaultLevel =
+      DifficultyRank(tier: RankTier.bronze, division: 5);
+
+  /// All 32 ascending difficulty levels: Đồng V..I .. Cao Thủ V..I, Đại Cao Thủ, Thách Đấu.
+  static final List<DifficultyRank> allLevels = List.unmodifiable([
+    for (final tier in RankTier.values)
+      if (tier.hasDivisions)
+        for (final div in const [5, 4, 3, 2, 1])
+          DifficultyRank(tier: tier, division: div)
+      else
+        DifficultyRank(tier: tier, division: 0),
+  ]);
+
+  String get displayLabel => tier.hasDivisions
       ? '${tier.displayName} ${RankTier.divisionRoman(division)}'
       : tier.displayName;
 
-  String get displayLabel => '$shortLabel · $lp LP';
-
-  double get progressRatio => (lp / tier.maxLp).clamp(0.0, 1.0);
-
-  double get top4Rate => gamesPlayed > 0 ? top4Count / gamesPlayed : 0.0;
-
-  /// Monotonic integer score for comparing peak ranks.
-  int get rankValue {
-    final divOffset = tier.hasDivisions ? (5 - division) * 100 : 0;
-    return tier.index * 1000 + divOffset + lp;
+  int get levelIndex {
+    final norm = DifficultyRank.normalized(tier, division);
+    final idx = allLevels.indexOf(norm);
+    return idx >= 0 ? idx : 0;
   }
 
   Map<String, dynamic> toJson() => {
-        'setId': setId,
         'tier': tier.name,
-        'division': division,
-        'lp': lp,
-        'demotionShieldActive': demotionShieldActive,
-        'peakTier': peakTier.name,
-        'peakDivision': peakDivision,
-        'peakLp': peakLp,
-        'gamesPlayed': gamesPlayed,
-        'top4Count': top4Count,
-        'winsCount': winsCount,
+        'division': tier.hasDivisions ? division.clamp(1, 5) : 0,
       };
 
-  factory SeasonRankState.fromJson(Map<String, dynamic> json) {
+  factory DifficultyRank.fromJson(Map<String, dynamic> json) {
     final tier = RankTier.fromString(json['tier'] as String?);
-    return SeasonRankState(
-      setId: (json['setId'] as String?) ?? 'set_01_classic',
-      tier: tier,
-      division: (json['division'] as num?)?.toInt() ?? (tier.hasDivisions ? 5 : 0),
-      lp: (json['lp'] as num?)?.toInt() ?? 0,
-      demotionShieldActive: (json['demotionShieldActive'] as bool?) ?? false,
-      peakTier: RankTier.fromString(json['peakTier'] as String?),
-      peakDivision: (json['peakDivision'] as num?)?.toInt() ?? 5,
-      peakLp: (json['peakLp'] as num?)?.toInt() ?? 0,
-      gamesPlayed: (json['gamesPlayed'] as num?)?.toInt() ?? 0,
-      top4Count: (json['top4Count'] as num?)?.toInt() ?? 0,
-      winsCount: (json['winsCount'] as num?)?.toInt() ?? 0,
-    );
-  }
-}
-
-/// Result returned when applying a match placement to a [SeasonRankState].
-class RankUpdateResult {
-  final SeasonRankState before;
-  final SeasonRankState after;
-  final int placement;
-  final int lpDelta;
-  final bool promotedTier;
-  final bool promotedDivision;
-  final bool demotedDivision;
-  final bool demotionShieldTriggered;
-  final String statusMessage;
-
-  const RankUpdateResult({
-    required this.before,
-    required this.after,
-    required this.placement,
-    required this.lpDelta,
-    required this.promotedTier,
-    required this.promotedDivision,
-    required this.demotedDivision,
-    required this.demotionShieldTriggered,
-    required this.statusMessage,
-  });
-}
-
-/// Official TFT-style LP calculation with major-tier floor protection.
-class RankCalculator {
-  static const List<int> standardLpDeltas = [45, 32, 20, 10, -10, -20, -32, -45];
-  static const List<int> apexLpDeltas = [40, 28, 18, 8, -12, -22, -35, -48];
-
-  static int lpDeltaForPlacement(RankTier tier, int placement) {
-    final idx = (placement - 1).clamp(0, 7);
-    return tier.hasDivisions ? standardLpDeltas[idx] : apexLpDeltas[idx];
+    final rawDiv = (json['division'] as num?)?.toInt() ?? 5;
+    return DifficultyRank.normalized(tier, rawDiv);
   }
 
-  static RankUpdateResult applyPlacement(SeasonRankState current, int placement) {
-    final safePlace = placement.clamp(1, 8);
-    final delta = lpDeltaForPlacement(current.tier, safePlace);
-
-    var tier = current.tier;
-    var division = current.tier.hasDivisions ? current.division.clamp(1, 5) : 0;
-    var lp = current.lp + delta;
-    var shieldActive = current.demotionShieldActive;
-    bool promotedTier = false;
-    bool promotedDivision = false;
-    bool demotedDivision = false;
-    bool shieldTriggered = false;
-    String status = delta >= 0 ? '+$delta LP' : '$delta LP';
-
-    if (delta >= 0) {
-      shieldActive = false;
-      while (tier.hasDivisions && lp >= 100) {
-        lp -= 100;
-        if (division > 1) {
-          division--;
-          promotedDivision = true;
-          status = 'THĂNG CẤP • ${tier.displayName} ${RankTier.divisionRoman(division)}';
-        } else {
-          final nextIdx = tier.index + 1;
-          tier = RankTier.values[nextIdx];
-          division = tier.hasDivisions ? 5 : 0;
-          promotedTier = true;
-          status = 'THĂNG BẬC • ${tier.displayName}!';
-        }
-      }
-      if (tier == RankTier.grandmaster && lp >= 1000) {
-        lp = (lp - 1000).clamp(0, 1000);
-        tier = RankTier.challenger;
-        division = 0;
-        promotedTier = true;
-        status = 'THĂNG BẬC • Thách Đấu!';
-      } else if (tier == RankTier.challenger && lp > 1000) {
-        lp = 1000;
-      }
-    } else if (lp < 0) {
-      final atMajorFloor = tier.hasDivisions ? division == 5 : true;
-      if (atMajorFloor) {
-        // Major tier floor protection: never drop below V 0 LP (or GM/Challenger 0 LP).
-        lp = 0;
-        shieldActive = true;
-        shieldTriggered = true;
-        status = 'Khiên Bảo Vệ Rớt Hạng';
-      } else if (current.lp > 0) {
-        // First drop stops at 0 LP inside current division with demotion shield.
-        lp = 0;
-        shieldActive = true;
-        shieldTriggered = true;
-        status = 'Bảo Vệ Rớt Hạng (0 LP)';
-      } else {
-        // Losing at 0 LP in division IV..I drops down one division at 75 LP.
-        division = (division + 1).clamp(1, 5);
-        lp = 75;
-        shieldActive = false;
-        demotedDivision = true;
-        status = 'Rớt xuống ${tier.displayName} ${RankTier.divisionRoman(division)} (75 LP)';
-      }
-    }
-
-    final candidate = SeasonRankState(
-      setId: current.setId,
-      tier: tier,
-      division: tier.hasDivisions ? division : 0,
-      lp: lp.clamp(0, tier.maxLp),
-      demotionShieldActive: shieldActive,
-      peakTier: current.peakTier,
-      peakDivision: current.peakDivision,
-      peakLp: current.peakLp,
-      gamesPlayed: current.gamesPlayed + 1,
-      top4Count: current.top4Count + (safePlace <= 4 ? 1 : 0),
-      winsCount: current.winsCount + (safePlace == 1 ? 1 : 0),
-    );
-
-    final isNewPeak = candidate.rankValue > current.rankValue;
-    final after = SeasonRankState(
-      setId: candidate.setId,
-      tier: candidate.tier,
-      division: candidate.division,
-      lp: candidate.lp,
-      demotionShieldActive: candidate.demotionShieldActive,
-      peakTier: isNewPeak ? candidate.tier : current.peakTier,
-      peakDivision: isNewPeak ? candidate.division : current.peakDivision,
-      peakLp: isNewPeak ? candidate.lp : current.peakLp,
-      gamesPlayed: candidate.gamesPlayed,
-      top4Count: candidate.top4Count,
-      winsCount: candidate.winsCount,
-    );
-
-    return RankUpdateResult(
-      before: current,
-      after: after,
-      placement: safePlace,
-      lpDelta: delta,
-      promotedTier: promotedTier,
-      promotedDivision: promotedDivision,
-      demotedDivision: demotedDivision,
-      demotionShieldTriggered: shieldTriggered,
-      statusMessage: status,
-    );
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is DifficultyRank &&
+        other.tier == tier &&
+        other.division == (tier.hasDivisions ? division.clamp(1, 5) : 0);
   }
+
+  @override
+  int get hashCode =>
+      Object.hash(tier, tier.hasDivisions ? division.clamp(1, 5) : 0);
+
+  @override
+  String toString() => 'DifficultyRank($displayLabel)';
 }
 
-/// Fair, balanced AI director profile for each of the 8 Ranked tiers.
-/// Never touches player shop odds, pool fairness, or applies player debuffs.
+/// Fair, balanced AI director profile for each difficulty level (Đồng V -> Thách Đấu).
+/// Never touches player shop odds, pool fairness, player stats, or PvE monster strength.
 class RankBotProfile {
   final RankTier tier;
   final double botStatBuffPct; // Applied ONLY to enemy bot HP/AD/AP (0% -> +12%)
-  final double pveStatBuffPct; // Gentle PvE scaling at Master+
+  final double pveStatBuffPct; // Always 0.0: PvE rounds are strictly difficulty-independent.
   final int goldStipendPerRound;
   final int stageBonusGold;
   final int stageBonusXp;
@@ -446,7 +302,7 @@ class RankBotProfile {
         RankTier.master => const RankBotProfile(
             tier: RankTier.master,
             botStatBuffPct: 0.08,
-            pveStatBuffPct: 0.03,
+            pveStatBuffPct: 0.00,
             goldStipendPerRound: 4,
             stageBonusGold: 6,
             stageBonusXp: 4,
@@ -466,7 +322,7 @@ class RankBotProfile {
         RankTier.grandmaster => const RankBotProfile(
             tier: RankTier.grandmaster,
             botStatBuffPct: 0.10,
-            pveStatBuffPct: 0.05,
+            pveStatBuffPct: 0.00,
             goldStipendPerRound: 4,
             stageBonusGold: 7,
             stageBonusXp: 4,
@@ -486,7 +342,7 @@ class RankBotProfile {
         RankTier.challenger => const RankBotProfile(
             tier: RankTier.challenger,
             botStatBuffPct: 0.12,
-            pveStatBuffPct: 0.06,
+            pveStatBuffPct: 0.00,
             goldStipendPerRound: 5,
             stageBonusGold: 8,
             stageBonusXp: 5,
@@ -504,4 +360,43 @@ class RankBotProfile {
             usesConsumablesSmartly: true,
           ),
       };
+
+  /// Smoothly interpolates numeric bot tuning across divisions V..I while keeping
+  /// major tier capability unlocks and guaranteeing zero PvE buff/debuff.
+  static RankBotProfile forRank(RankTier tier, [int division = 5]) {
+    if (!tier.hasDivisions) return forTier(tier);
+    final safeDiv = division.clamp(1, 5);
+    final frac = (5 - safeDiv) / 5.0;
+    if (frac == 0.0 || tier.index + 1 >= RankTier.values.length) {
+      return forTier(tier);
+    }
+    final base = forTier(tier);
+    final next = forTier(RankTier.values[tier.index + 1]);
+    double lerpD(double a, double b) => a + (b - a) * frac;
+    int lerpI(int a, int b) => (a + (b - a) * frac).round();
+
+    return RankBotProfile(
+      tier: tier,
+      botStatBuffPct: lerpD(base.botStatBuffPct, next.botStatBuffPct),
+      pveStatBuffPct: 0.00,
+      goldStipendPerRound:
+          lerpI(base.goldStipendPerRound, next.goldStipendPerRound),
+      stageBonusGold: lerpI(base.stageBonusGold, next.stageBonusGold),
+      stageBonusXp: lerpI(base.stageBonusXp, next.stageBonusXp),
+      interestTarget: lerpI(base.interestTarget, next.interestTarget),
+      maxRollsBase: lerpI(base.maxRollsBase, next.maxRollsBase),
+      panicHp: lerpI(base.panicHp, next.panicHp),
+      freeRerollChance: lerpD(base.freeRerollChance, next.freeRerollChance),
+      luckyChance: lerpD(base.luckyChance, next.luckyChance),
+      focusedChaseChance:
+          lerpD(base.focusedChaseChance, next.focusedChaseChance),
+      synergyScoreWeight:
+          lerpD(base.synergyScoreWeight, next.synergyScoreWeight),
+      optimizesBis: base.optimizesBis,
+      usesSmartPositioning: base.usesSmartPositioning,
+      chasesThreeStars: base.chasesThreeStars,
+      chasesHighCostThreeStars: base.chasesHighCostThreeStars,
+      usesConsumablesSmartly: base.usesConsumablesSmartly,
+    );
+  }
 }

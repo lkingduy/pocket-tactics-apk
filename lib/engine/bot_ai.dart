@@ -164,7 +164,7 @@ class BotAI {
   ) {
     if (!bot.alive) return;
     final rankTier = match.rankTier;
-    final profile = RankBotProfile.forTier(rankTier);
+    final profile = RankBotProfile.forRank(rankTier, match.rankDivision);
 
     // 1. Fair escalating economy & tempo across all 8 Ranked tiers (Bronze -> Challenger).
     if (match.stage >= 2) {

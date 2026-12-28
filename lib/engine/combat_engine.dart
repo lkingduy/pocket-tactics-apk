@@ -24,6 +24,7 @@ class CombatEngine {
   final SetDefinition set;
   final int stage;
   final RankTier rankTier;
+  final int rankDivision;
   final List<List<int>> spotlightHexes;
   final String? activeGalaxyId;
   final String? elementalHexType;
@@ -257,6 +258,7 @@ class CombatEngine {
     int? pveRound,
     this.stage = 1,
     this.rankTier = RankTier.bronze,
+    this.rankDivision = 5,
     this.spotlightHexes = const [],
     this.activeGalaxyId,
     this.elementalHexType,
@@ -608,8 +610,8 @@ class CombatEngine {
         }
       }
 
-      // Balanced Rank-tiered combat buff applied ONLY to enemy bots (0% -> +12%), NEVER debuffs player!
-      final profile = RankBotProfile.forTier(rankTier);
+      // Balanced difficulty-tiered combat buff applied ONLY to enemy bots (0% -> +12%), NEVER debuffs player or PvE!
+      final profile = RankBotProfile.forRank(rankTier, rankDivision);
       final bool applyDiffBoost = team == 1 && _boostEnemyBot;
       final double diffHpMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
       final double diffAdMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
@@ -934,74 +936,83 @@ class CombatEngine {
   }
 
   void _spawnPvEWave(int pveStage, int pveRound) {
-    final configs = <(String, String, int, int, int, int, double, int, bool)>[];
+    // (name, spriteKey, row, col, hp, ad, aspd, range, armorMr, maxMana, abilityPower)
+    final configs =
+        <(String, String, int, int, int, int, double, int, double, double, double)>[];
     if (pveStage == 1 && pveRound <= 2) {
       configs.addAll([
-        ('Lính Cận Chiến', 'minion_melee', 2, 2, 260, 22, 0.60, 1, false),
-        ('Lính Cận Chiến', 'minion_melee', 2, 4, 260, 22, 0.60, 1, false),
+        ('Lính Cận Chiến', 'minion_melee', 2, 2, 165, 15, 0.55, 1, 5, 0, 0),
+        ('Lính Cận Chiến', 'minion_melee', 2, 4, 165, 15, 0.55, 1, 5, 0, 0),
       ]);
     } else if (pveStage == 1 && pveRound == 3) {
       configs.addAll([
-        ('Lính Cận Chiến', 'minion_melee', 2, 2, 340, 28, 0.65, 1, false),
-        ('Lính Cận Chiến', 'minion_melee', 2, 4, 340, 28, 0.65, 1, false),
-        ('Lính Đánh Xa', 'minion_caster', 0, 3, 280, 30, 0.72, 3, false),
+        ('Lính Cận Chiến', 'minion_melee', 2, 2, 210, 19, 0.58, 1, 8, 0, 0),
+        ('Lính Cận Chiến', 'minion_melee', 2, 4, 210, 19, 0.58, 1, 8, 0, 0),
+        ('Lính Đánh Xa', 'minion_caster', 0, 3, 170, 21, 0.65, 3, 8, 0, 0),
       ]);
     } else if (pveStage == 1) {
       configs.addAll([
-        ('Lính Cận Chiến', 'minion_melee', 2, 1, 400, 34, 0.70, 1, false),
-        ('Lính Cận Chiến', 'minion_melee', 2, 3, 440, 36, 0.70, 1, false),
-        ('Lính Cận Chiến', 'minion_melee', 2, 5, 400, 34, 0.70, 1, false),
-        ('Lính Đánh Xa', 'minion_caster', 0, 3, 330, 38, 0.75, 4, false),
+        ('Lính Cận Chiến', 'minion_melee', 2, 1, 245, 22, 0.60, 1, 10, 0, 0),
+        ('Lính Cận Chiến', 'minion_melee', 2, 3, 270, 24, 0.60, 1, 10, 0, 0),
+        ('Lính Cận Chiến', 'minion_melee', 2, 5, 245, 22, 0.60, 1, 10, 0, 0),
+        ('Lính Đánh Xa', 'minion_caster', 0, 3, 200, 24, 0.68, 4, 10, 0, 0),
       ]);
     } else if (pveStage == 2) {
-      // Authentic Krugs (heal when an ally Krug dies!)
+      // Authentic asymmetric Krugs placement (2 left, 1 solo right; heal +30% when ally Krug dies).
       configs.addAll([
-        ('Người Đá Krug', 'krug', 2, 1, 1050, 58, 0.65, 1, false),
-        ('Người Đá Krug', 'krug', 2, 3, 1250, 64, 0.65, 1, false),
-        ('Người Đá Krug', 'krug', 2, 5, 1050, 58, 0.65, 1, false),
+        ('Người Đá Krug', 'krug', 2, 1, 620, 38, 0.55, 1, 15, 0, 0),
+        ('Người Đá Krug', 'krug', 2, 2, 720, 42, 0.55, 1, 15, 0, 0),
+        ('Người Đá Krug', 'krug', 2, 5, 620, 38, 0.55, 1, 15, 0, 0),
       ]);
     } else if (pveStage == 3) {
-      // Authentic Murk Wolves (jump behind backline!)
+      // Authentic Murk Wolves (jump behind backline at combat start via pveSpriteKey == 'wolf').
       configs.addAll([
-        ('Sói Bóng Tối', 'wolf', 1, 1, 880, 74, 0.85, 1, true),
-        ('Sói Bóng Tối', 'wolf', 1, 5, 880, 74, 0.85, 1, true),
-        ('Sói Thủ Lĩnh', 'wolf', 2, 3, 1750, 92, 0.88, 1, true),
-        ('Sói Độc', 'wolf', 2, 2, 920, 70, 0.82, 1, true),
-        ('Sói Độc', 'wolf', 2, 4, 920, 70, 0.82, 1, true),
+        ('Sói Bóng Tối', 'wolf', 1, 1, 540, 44, 0.70, 1, 20, 0, 0),
+        ('Sói Bóng Tối', 'wolf', 1, 5, 540, 44, 0.70, 1, 20, 0, 0),
+        ('Sói Thủ Lĩnh', 'wolf', 2, 3, 1050, 58, 0.72, 1, 20, 0, 0),
+        ('Sói Độc', 'wolf', 2, 2, 560, 44, 0.70, 1, 20, 0, 0),
+        ('Sói Độc', 'wolf', 2, 4, 560, 44, 0.70, 1, 20, 0, 0),
       ]);
     } else if (pveStage == 4) {
-      // Authentic Raptors
+      // Balanced Raptors wave.
       configs.addAll([
-        ('Chim Biến Dị', 'raptor', 1, 1, 1100, 86, 0.92, 2, false),
-        ('Chim Biến Dị', 'raptor', 1, 5, 1100, 86, 0.92, 2, false),
-        ('Chim Chúa', 'raptor', 2, 3, 2700, 112, 0.90, 2, false),
-        ('Chim Con', 'raptor', 2, 2, 1150, 78, 0.85, 1, false),
-        ('Chim Con', 'raptor', 2, 4, 1150, 78, 0.85, 1, false),
+        ('Chim Biến Dị', 'raptor', 1, 1, 720, 54, 0.78, 2, 22, 0, 0),
+        ('Chim Biến Dị', 'raptor', 1, 5, 720, 54, 0.78, 2, 22, 0, 0),
+        ('Chim Chúa', 'raptor', 2, 3, 1650, 74, 0.78, 2, 22, 0, 0),
+        ('Chim Con', 'raptor', 2, 2, 740, 52, 0.75, 1, 22, 0, 0),
+        ('Chim Con', 'raptor', 2, 4, 740, 52, 0.75, 1, 22, 0, 0),
       ]);
     } else {
-      // Authentic Elder Dragon
+      // Authentic solo Elder Dragon boss.
+      final extra = max(0, pveStage - 5);
       configs.addAll([
-        ('Rồng Ngàn Tuổi', 'elder_dragon', 2, 3, 5200 + pveStage * 700, 155, 0.95, 3, false),
-        ('Rồng Con', 'mech_dragon', 2, 1, 1500, 92, 0.85, 1, false),
-        ('Rồng Con', 'mech_dragon', 2, 5, 1500, 92, 0.85, 1, false),
+        (
+          'Rồng Ngàn Tuổi',
+          'elder_dragon',
+          2,
+          3,
+          4600 + extra * 650,
+          120 + extra * 15,
+          0.82,
+          3,
+          28,
+          140,
+          185.0 + extra * 25.0,
+        ),
       ]);
     }
 
-    // Gentle PvE scaling at Master+ per RankBotProfile (never punitive).
-    final pveBuff = RankBotProfile.forTier(rankTier).pveStatBuffPct;
-    final pveHpMult = 1.0 + pveBuff;
-    final pveAdMult = 1.0 + pveBuff;
-    final pveResFlat = pveBuff * 40.0;
-
+    // PvE rounds are strictly invariant across all bot difficulties (no buff or debuff).
     int idx = 0;
-    for (final (name, key, r, c, hp, ad, aspd, rng, isWolfJump) in configs) {
+    for (final (name, key, r, c, hp, ad, aspd, rng, res, maxMana, abPower)
+        in configs) {
       idx++;
       units.add(CombatUnit(
         uid: 'pve_$idx',
         championId: 'pve_$key',
         name: name,
         team: 1,
-        starLevel: pveStage >= 4 ? 2 : 1,
+        starLevel: 1,
         isChosen: false,
         isPvE: true,
         pveSpriteKey: key,
@@ -1014,23 +1025,25 @@ class CombatEngine {
         secondaryColor: const Color(0xFF1F2937),
         accentColor: const Color(0xFFFBBF24),
         ability: AbilityDefinition(
-          name: 'Cú Đánh Quái',
-          type: isWolfJump ? AbilityType.assassinStrike : AbilityType.singleNuke,
+          name: key == 'elder_dragon' ? 'Hơi Thở Rồng' : 'Cú Đánh Quái',
+          type: AbilityType.singleNuke,
           description: '',
-          power: (90.0 + pveStage * 45.0) * pveAdMult,
+          power: abPower,
         ),
         itemIds: const [],
         row: r,
         col: c,
-        maxHp: hp.toDouble() * pveHpMult,
-        ad: ad.toDouble() * pveAdMult,
+        maxHp: hp.toDouble(),
+        ad: ad.toDouble(),
         ap: 100,
         attackSpeed: aspd,
         range: rng,
-        armor: 18 + pveStage * 6.0 + pveResFlat,
-        mr: 18 + pveStage * 6.0 + pveResFlat,
+        armor: res,
+        mr: res,
+        critChance: 0.0,
+        critDamage: 1.0,
         mana: 0,
-        maxMana: 100,
+        maxMana: maxMana,
         facingRight: false,
       ));
     }
@@ -1259,7 +1272,7 @@ class CombatEngine {
           u.traits.contains('rogue') ||
           u.traits.contains('crowd_diver') ||
           u.traits.contains('ambusher');
-      final isAss = (u.isPvE && u.ability.type == AbilityType.assassinStrike) ||
+      final isAss = (u.isPvE && u.pveSpriteKey == 'wolf') ||
           (u.ability.type == AbilityType.assassinStrike && hasAssassinTrait) ||
           ((tm['assassin'] ?? 0) > 0 && hasAssassinTrait);
       if (isAss && !u.jumped && !u.isSummon) {
@@ -1609,7 +1622,7 @@ class CombatEngine {
           _oceanTimer[team] = 3.0;
           final manaGain = 10.0 + ocTier * 6.0;
           for (final a in units.where((x) => x.alive && x.team == team)) {
-            a.mana = min(a.maxMana, a.mana + manaGain);
+            if (a.maxMana > 0) a.mana = min(a.maxMana, a.mana + manaGain);
           }
         }
       }
@@ -1622,7 +1635,7 @@ class CombatEngine {
           _discoTimer[team] = 3.0;
           for (final a in units.where((x) => x.alive && x.team == team)) {
             if (a.hp >= a.maxHp * 0.99) {
-              a.mana = min(a.maxMana, a.mana + 8.0 * dpTier);
+              if (a.maxMana > 0) a.mana = min(a.maxMana, a.mana + 8.0 * dpTier);
             } else {
               _healUnit(null, a, a.maxHp * (0.04 + 0.02 * dpTier));
             }
@@ -2226,7 +2239,7 @@ class CombatEngine {
         }
       }
 
-      if (u.manaPerSec > 0 && !u.isStunned && u.manaLockTimer <= 0) {
+      if (u.maxMana > 0 && u.manaPerSec > 0 && !u.isStunned && u.manaLockTimer <= 0) {
         u.mana = min(u.maxMana, u.mana + u.manaPerSec * dt * speedMult);
       }
 
@@ -2245,7 +2258,9 @@ class CombatEngine {
           u.ability.targeting == AbilityTargeting.lowestHpAlly ||
           u.ability.type == AbilityType.healTeam ||
           u.ability.effects.any((e) => e.type == AbilityEffectType.pull);
-      if (u.mana >= u.maxMana && (globalCast || dist <= max(u.range + 1, 2))) {
+      if (u.maxMana > 0 &&
+          u.mana >= u.maxMana &&
+          (globalCast || dist <= max(u.range + 1, 2))) {
         u.mana = 0;
         u.manaLockTimer = 0.85;
         _castAbility(u, target);
@@ -2621,7 +2636,9 @@ class CombatEngine {
     // Demon mana burn
     if (attacker.demonManaBurnChance > 0 && _rng.nextInt(100) < attacker.demonManaBurnChance) {
       target.mana = max(0, target.mana - 18);
-      attacker.mana = min(attacker.maxMana, attacker.mana + 15);
+      if (attacker.maxMana > 0) {
+        attacker.mana = min(attacker.maxMana, attacker.mana + 15);
+      }
     }
 
     // v7.0 Data-driven on-attack trait hooks (Gunner, LaserCorps, Boombot, Bees, Ghostly, etc.)
@@ -2780,7 +2797,7 @@ class CombatEngine {
     attacker.attackSide = -attacker.attackSide;
     attacker.attackTargetRow = target.visualRow;
     attacker.attackTargetCol = target.visualCol;
-    if (attacker.manaLockTimer <= 0) {
+    if (attacker.maxMana > 0 && attacker.manaLockTimer <= 0) {
       attacker.mana = min(attacker.maxMana, attacker.mana + (attacker.hasShojin ? 15 : 10));
     }
     attacker.attackAnim = 1.0;
@@ -5587,7 +5604,7 @@ class CombatEngine {
         }
       }
     }
-    if (target.manaLockTimer <= 0) {
+    if (target.maxMana > 0 && target.manaLockTimer <= 0) {
       target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
     }
 
@@ -5949,13 +5966,13 @@ class CombatEngine {
         ));
       }
 
-      // Authentic Krug mechanic: surviving Krugs heal to full when another Krug dies!
+      // Balanced Krug mechanic: surviving Krugs heal 30% maxHp when another Krug dies.
       if (target.pveSpriteKey == 'krug') {
         for (final other in units.where((x) => x.alive && x.pveSpriteKey == 'krug')) {
-          other.hp = other.maxHp;
+          other.hp = min(other.maxHp, other.hp + other.maxHp * 0.30);
           other.krugEnraged = true;
           floatingTexts.add(FloatingText(
-            text: 'HỒI ĐẦY!',
+            text: 'HỒI +30%',
             row: other.visualRow,
             col: other.visualCol,
             color: const Color(0xFFFACC15),

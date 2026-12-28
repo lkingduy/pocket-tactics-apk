@@ -186,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   glowColor: PixelTheme.gold,
                                 ),
                                 child: const Text(
-                                  'V7.0 • FULL 2.5D PIXEL TFT',
+                                  'V7.1 • FULL 2.5D PIXEL TFT',
                                   style: TextStyle(
                                     color: PixelTheme.gold,
                                     fontSize: 10,
@@ -229,7 +229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '${_sets.length} Mùa TFT ($totalChamps tướng) • Linh Thú • Vòng Đi Chợ\nXếp Hạng Đồng → Thách Đấu • Lịch Sử Đấu 19 Mùa',
+                                '${_sets.length} Mùa TFT ($totalChamps tướng) • Linh Thú • Vòng Đi Chợ\nTự Do Chọn Độ Khó Đồng V → Thách Đấu • Lịch Sử Đấu 19 Mùa',
                                 style: const TextStyle(
                                   color: Color(0xFFDCE5F2),
                                   fontSize: 11.5,
@@ -275,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               _MenuCard(
                                 title: 'CHƠI MỚI • CHỌN MÙA',
                                 subtitle:
-                                    '${_sets.length} Mùa TFT • Leo Rank Đồng → Thách Đấu độc lập mỗi mùa',
+                                    '${_sets.length} Mùa TFT • Tự do chọn độ khó Đồng V → Thách Đấu',
                                 color: PixelTheme.gold,
                                 icon: Icons.grid_view_rounded,
                                 onTap: _openSeasonSelect,

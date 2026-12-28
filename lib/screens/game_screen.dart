@@ -2407,12 +2407,6 @@ class _GameScreenState extends State<GameScreen>
     final accent = rank == 1
         ? PixelTheme.gold
         : (isWin ? PixelTheme.green : PixelTheme.red);
-    final upd = gc.lastRankUpdate;
-    final afterRank = upd?.after;
-    final beforeRatio = upd?.before.progressRatio ?? (gc.match.rankLp / gc.match.rankTier.maxLp).clamp(0.0, 1.0);
-    final afterRatio = afterRank?.progressRatio ?? beforeRatio;
-    final lpDelta = upd?.lpDelta;
-    final lpColor = (lpDelta ?? 0) >= 0 ? const Color(0xFF34D399) : const Color(0xFFF87171);
 
     return Container(
       color: const Color(0xDD060912),
@@ -2445,107 +2439,72 @@ class _GameScreenState extends State<GameScreen>
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${gc.set.name} • ${afterRank?.displayLabel ?? gc.match.rankDisplayShort} • Vòng ${gc.match.stageLabel}',
+                  '${gc.set.name} • ${gc.match.rankDisplayShort} • Vòng ${gc.match.stageLabel}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: PixelTheme.textMuted, fontSize: 10.5),
                 ),
                 const SizedBox(height: 8),
-                // Animated Post-Match Rank & LP Bar
+                // Compact Difficulty & Match Summary Card
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                   decoration: BoxDecoration(
                     color: const Color(0xFF0C1424),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: (afterRank?.tier ?? gc.match.rankTier).borderColor.withValues(alpha: 0.75),
+                      color: gc.match.rankTier.borderColor.withValues(alpha: 0.75),
                       width: 1.2,
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
                     children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.military_tech_rounded,
-                            color: (afterRank?.tier ?? gc.match.rankTier).color,
-                            size: 16,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              afterRank?.displayLabel ?? gc.match.rankDisplayShort,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: (afterRank?.tier ?? gc.match.rankTier).color,
-                                fontSize: 11.2,
-                                fontWeight: FontWeight.w900,
-                                fontFeatures: const [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                          ),
-                          if (lpDelta != null)
-                            Text(
-                              lpDelta >= 0 ? '+$lpDelta LP' : '$lpDelta LP',
-                              style: TextStyle(
-                                color: lpColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w900,
-                                fontFeatures: const [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                        ],
+                      Icon(
+                        Icons.military_tech_rounded,
+                        color: gc.match.rankTier.color,
+                        size: 18,
                       ),
-                      const SizedBox(height: 4),
-                      TweenAnimationBuilder<double>(
-                        tween: Tween<double>(begin: beforeRatio, end: afterRatio),
-                        duration: const Duration(milliseconds: 700),
-                        curve: Curves.easeOutCubic,
-                        builder: (_, val, _) => ClipRRect(
-                          borderRadius: BorderRadius.circular(3.5),
-                          child: LinearProgressIndicator(
-                            value: val.clamp(0.0, 1.0),
-                            minHeight: 7,
-                            backgroundColor: const Color(0xFF1E293B),
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              (afterRank?.tier ?? gc.match.rankTier).color,
-                            ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          'Độ khó: ${gc.match.rankDisplayShort}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: gc.match.rankTier.color,
+                            fontSize: 11.4,
+                            fontWeight: FontWeight.w900,
                           ),
                         ),
                       ),
-                      if (upd != null &&
-                          (upd.promotedTier ||
-                              upd.promotedDivision ||
-                              upd.demotionShieldTriggered ||
-                              upd.demotedDivision)) ...[
-                        const SizedBox(height: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-                          decoration: BoxDecoration(
-                            color: upd.demotionShieldTriggered
-                                ? const Color(0x33FDE047)
-                                : upd.demotedDivision
-                                    ? const Color(0x33EF4444)
-                                    : const Color(0x3334D399),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            upd.statusMessage,
-                            style: TextStyle(
-                              color: upd.demotionShieldTriggered
-                                  ? const Color(0xFFFDE047)
-                                  : upd.demotedDivision
-                                      ? const Color(0xFFFCA5A5)
-                                      : const Color(0xFF34D399),
-                              fontSize: 9.2,
-                              fontWeight: FontWeight.w900,
-                            ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Vòng ${gc.match.stageLabel}',
+                        style: const TextStyle(
+                          color: PixelTheme.textPrimary,
+                          fontSize: 10.4,
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF17263C),
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: PixelTheme.cyan.withValues(alpha: 0.5), width: 0.8),
+                        ),
+                        child: Text(
+                          'Cấp ${gc.human.level}',
+                          style: const TextStyle(
+                            color: PixelTheme.cyan,
+                            fontSize: 9.8,
+                            fontWeight: FontWeight.w900,
+                            fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
-                      ],
+                      ),
                     ],
                   ),
                 ),
@@ -2617,12 +2576,10 @@ class _GameScreenState extends State<GameScreen>
                       fontSize: 10.5,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       onPressed: () {
-                        final nextRank = gc.lastRankUpdate?.after;
                         final next = GameController.newMatch(
                           gc.set,
-                          rankTier: nextRank?.tier ?? gc.match.rankTier,
-                          rankDivision: nextRank?.division ?? gc.match.rankDivision,
-                          rankLp: nextRank?.lp ?? gc.match.rankLp,
+                          rankTier: gc.match.rankTier,
+                          rankDivision: gc.match.rankDivision,
                           tacticianId: gc.human.tacticianId,
                         );
                         Navigator.of(context).pushReplacement(

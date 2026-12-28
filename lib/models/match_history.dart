@@ -129,12 +129,8 @@ class MatchHistoryEntry {
   final String setId;
   final int timestampMs;
   final int placement;
-  final int lpDelta;
-  final SeasonRankState rankBefore;
-  final SeasonRankState rankAfter;
-  final bool demotionShieldTriggered;
-  final bool promotedTier;
-  final bool promotedDivision;
+  final RankTier difficultyTier;
+  final int difficultyDivision;
   final String stageReached;
   final int durationSeconds;
   final int playerLevel;
@@ -148,12 +144,8 @@ class MatchHistoryEntry {
     required this.setId,
     required this.timestampMs,
     required this.placement,
-    required this.lpDelta,
-    required this.rankBefore,
-    required this.rankAfter,
-    this.demotionShieldTriggered = false,
-    this.promotedTier = false,
-    this.promotedDivision = false,
+    this.difficultyTier = RankTier.bronze,
+    this.difficultyDivision = 5,
     required this.stageReached,
     required this.durationSeconds,
     required this.playerLevel,
@@ -162,6 +154,11 @@ class MatchHistoryEntry {
     required this.augments,
     required this.lobbySummary,
   });
+
+  DifficultyRank get difficulty =>
+      DifficultyRank.normalized(difficultyTier, difficultyDivision);
+
+  String get difficultyLabel => difficulty.displayLabel;
 
   String get formattedDuration {
     final m = durationSeconds ~/ 60;
@@ -174,13 +171,9 @@ class MatchHistoryEntry {
         'setId': setId,
         'timestampMs': timestampMs,
         'placement': placement,
-        'lpDelta': lpDelta,
-        'rankBefore': rankBefore.toJson(),
-        'rankAfter': rankAfter.toJson(),
-        if (demotionShieldTriggered)
-          'demotionShieldTriggered': demotionShieldTriggered,
-        if (promotedTier) 'promotedTier': promotedTier,
-        if (promotedDivision) 'promotedDivision': promotedDivision,
+        'difficultyTier': difficultyTier.name,
+        'difficultyDivision':
+            difficultyTier.hasDivisions ? difficultyDivision.clamp(1, 5) : 0,
         'stageReached': stageReached,
         'durationSeconds': durationSeconds,
         'playerLevel': playerLevel,
@@ -190,36 +183,42 @@ class MatchHistoryEntry {
         'lobbySummary': lobbySummary.map((p) => p.toJson()).toList(),
       };
 
-  factory MatchHistoryEntry.fromJson(Map<String, dynamic> json) =>
-      MatchHistoryEntry(
-        matchId: (json['matchId'] as String?) ?? '',
-        setId: (json['setId'] as String?) ?? 'set_01_classic',
-        timestampMs: (json['timestampMs'] as num?)?.toInt() ?? 0,
-        placement: (json['placement'] as num?)?.toInt() ?? 8,
-        lpDelta: (json['lpDelta'] as num?)?.toInt() ?? 0,
-        rankBefore: SeasonRankState.fromJson(
-          (json['rankBefore'] as Map<String, dynamic>?) ?? const {},
-        ),
-        rankAfter: SeasonRankState.fromJson(
-          (json['rankAfter'] as Map<String, dynamic>?) ?? const {},
-        ),
-        demotionShieldTriggered:
-            (json['demotionShieldTriggered'] as bool?) ?? false,
-        promotedTier: (json['promotedTier'] as bool?) ?? false,
-        promotedDivision: (json['promotedDivision'] as bool?) ?? false,
-        stageReached: (json['stageReached'] as String?) ?? '1-1',
-        durationSeconds: (json['durationSeconds'] as num?)?.toInt() ?? 0,
-        playerLevel: (json['playerLevel'] as num?)?.toInt() ?? 1,
-        finalBoard: (json['finalBoard'] as List<dynamic>? ?? const [])
-            .map((e) => MatchUnitSnapshot.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        activeTraits: (json['activeTraits'] as List<dynamic>? ?? const [])
-            .map((e) => MatchTraitSnapshot.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        augments:
-            (json['augments'] as List<dynamic>? ?? const []).cast<String>(),
-        lobbySummary: (json['lobbySummary'] as List<dynamic>? ?? const [])
-            .map((e) => MatchPlayerSummary.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+  factory MatchHistoryEntry.fromJson(Map<String, dynamic> json) {
+    RankTier parsedTier;
+    int parsedDiv;
+    if (json.containsKey('difficultyTier')) {
+      parsedTier = RankTier.fromString(json['difficultyTier'] as String?);
+      parsedDiv = (json['difficultyDivision'] as num?)?.toInt() ?? 5;
+    } else {
+      // Backward compatibility with v7.0 ranked match history entries.
+      final legacyRank =
+          (json['rankAfter'] as Map<String, dynamic>?) ??
+              (json['rankBefore'] as Map<String, dynamic>?);
+      parsedTier = RankTier.fromString(legacyRank?['tier'] as String?);
+      parsedDiv = (legacyRank?['division'] as num?)?.toInt() ?? 5;
+    }
+    final normalized = DifficultyRank.normalized(parsedTier, parsedDiv);
+    return MatchHistoryEntry(
+      matchId: (json['matchId'] as String?) ?? '',
+      setId: (json['setId'] as String?) ?? 'set_01_classic',
+      timestampMs: (json['timestampMs'] as num?)?.toInt() ?? 0,
+      placement: (json['placement'] as num?)?.toInt() ?? 8,
+      difficultyTier: normalized.tier,
+      difficultyDivision: normalized.division,
+      stageReached: (json['stageReached'] as String?) ?? '1-1',
+      durationSeconds: (json['durationSeconds'] as num?)?.toInt() ?? 0,
+      playerLevel: (json['playerLevel'] as num?)?.toInt() ?? 1,
+      finalBoard: (json['finalBoard'] as List<dynamic>? ?? const [])
+          .map((e) => MatchUnitSnapshot.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      activeTraits: (json['activeTraits'] as List<dynamic>? ?? const [])
+          .map((e) => MatchTraitSnapshot.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      augments:
+          (json['augments'] as List<dynamic>? ?? const []).cast<String>(),
+      lobbySummary: (json['lobbySummary'] as List<dynamic>? ?? const [])
+          .map((e) => MatchPlayerSummary.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+  }
 }

@@ -130,7 +130,7 @@ void main() {
   });
 
   group('v4.3.0 Difficulty combat scaling & AAA VFX/particles', () {
-    test('Legendary boosts enemy bot & PvE stats significantly over Easy', () {
+    test('Challenger boosts enemy PvP bot stats over Bronze while PvE remains 100% invariant', () {
       final s1 = _loadSet1();
       final human = PlayerState(
         id: 'p_h',
@@ -161,9 +161,13 @@ void main() {
 
       final bronzePvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
       final chalPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.challenger, seed: 1);
-      final bronzePveHp = bronzePvE.units.firstWhere((u) => u.isPvE).maxHp;
-      final chalPveHp = chalPvE.units.firstWhere((u) => u.isPvE).maxHp;
-      expect(chalPveHp / bronzePveHp, closeTo(1.06, 0.005));
+      final bronzePveUnit = bronzePvE.units.firstWhere((u) => u.isPvE);
+      final chalPveUnit = chalPvE.units.firstWhere((u) => u.isPvE);
+      expect(chalPveUnit.maxHp, equals(bronzePveUnit.maxHp));
+      expect(chalPveUnit.ad, equals(bronzePveUnit.ad));
+      expect(chalPveUnit.armor, equals(bronzePveUnit.armor));
+      expect(chalPveUnit.mr, equals(bronzePveUnit.mr));
+      expect(chalPveUnit.ability.power, equals(bronzePveUnit.ability.power));
     });
 
     test('CombatEngine emits physics particles, screen shake, parabolic arcs, respects particle cap, and finishes cleanly', () {

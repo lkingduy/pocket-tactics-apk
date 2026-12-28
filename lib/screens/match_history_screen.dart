@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../data/augments_data.dart';
 import '../data/items_data.dart';
 import '../models/match_history.dart';
-import '../models/rank_models.dart';
 import '../models/set_definition.dart';
 import '../services/match_history_store.dart';
-import '../services/season_rank_store.dart';
 import '../widgets/game/trait_icon.dart';
 import '../widgets/pixel_widgets.dart';
 
-/// Offline TFT-style Match History & Per-Season Rank overview screen.
+/// Offline TFT-style Match History overview screen.
 /// Retains up to 20 most recent matches per season with expandable 8-player lobbies.
 class MatchHistoryScreen extends StatefulWidget {
   final List<SetDefinition> sets;
@@ -28,7 +26,6 @@ class MatchHistoryScreen extends StatefulWidget {
 
 class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
   late String _selectedSetId;
-  Map<String, SeasonRankState> _ranks = {};
   Map<String, int> _counts = {};
   List<MatchHistoryEntry> _entries = [];
   String? _expandedMatchId;
@@ -52,7 +49,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
   }
 
   Future<void> _loadAll() async {
-    final ranks = await SeasonRankStore.loadAll();
     final counts = <String, int>{};
     for (final s in widget.sets) {
       counts[s.id] = await MatchHistoryStore.countForSet(s.id);
@@ -60,7 +56,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     final entries = await MatchHistoryStore.loadForSet(_selectedSetId);
     if (!mounted) return;
     setState(() {
-      _ranks = ranks;
       _counts = counts;
       _entries = entries;
       _loading = false;
@@ -104,7 +99,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final setDef = _selectedSet;
-    final rankState = _ranks[_selectedSetId] ?? SeasonRankState.initial(_selectedSetId);
     final avgPlace = _entries.isEmpty
         ? 0.0
         : _entries.fold<int>(0, (s, e) => s + e.placement) / _entries.length;
@@ -133,7 +127,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                   const SizedBox(width: 10),
                   const Expanded(
                     child: Text(
-                      'LỊCH SỬ ĐẤU • XẾP HẠNG',
+                      'LỊCH SỬ ĐẤU',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -176,7 +170,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                     itemBuilder: (_, idx) {
                       final s = widget.sets[idx];
                       final isSel = s.id == _selectedSetId;
-                      final sr = _ranks[s.id] ?? SeasonRankState.initial(s.id);
                       final cnt = _counts[s.id] ?? 0;
                       return InkWell(
                         onTap: () => _selectSet(s.id),
@@ -185,8 +178,8 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: isSel
                               ? PixelTheme.raised25D(
-                                  base: Color.lerp(sr.tier.color, const Color(0xFF0A0E17), 0.72)!,
-                                  borderColor: sr.tier.borderColor,
+                                  base: Color.lerp(s.primaryColor, const Color(0xFF0A0E17), 0.72)!,
+                                  borderColor: s.primaryColor,
                                   borderWidth: 1.6,
                                   radius: 6,
                                   depth: 2.0,
@@ -199,7 +192,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                                 width: 6,
                                 height: 6,
                                 decoration: BoxDecoration(
-                                  color: sr.tier.color,
+                                  color: s.primaryColor,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -245,14 +238,14 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                 decoration: PixelTheme.raised25D(
                   base: PixelTheme.panel,
-                  borderColor: rankState.tier.borderColor.withValues(alpha: 0.7),
+                  borderColor: (setDef?.primaryColor ?? PixelTheme.gold).withValues(alpha: 0.7),
                   borderWidth: 1.4,
                   radius: 8,
                   depth: 2.2,
                 ),
                 child: Row(
                   children: [
-                    // Rank Badge + LP bar
+                    // Selected Season Badge & Mechanic
                     Expanded(
                       flex: 5,
                       child: Row(
@@ -260,39 +253,21 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: rankState.tier.color.withValues(alpha: 0.16),
+                              color: (setDef?.primaryColor ?? PixelTheme.gold)
+                                  .withValues(alpha: 0.16),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: rankState.tier.borderColor,
+                                color: setDef?.primaryColor ?? PixelTheme.gold,
                                 width: 1.3,
                               ),
                             ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.military_tech_rounded,
-                                  color: rankState.tier.color,
-                                  size: 16,
-                                ),
-                                const SizedBox(width: 3),
-                                Text(
-                                  rankState.shortLabel,
-                                  style: TextStyle(
-                                    color: rankState.tier.color,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                                if (rankState.demotionShieldActive) ...[
-                                  const SizedBox(width: 4),
-                                  const Icon(
-                                    Icons.shield_rounded,
-                                    color: Color(0xFFFDE047),
-                                    size: 12,
-                                  ),
-                                ],
-                              ],
+                            child: Text(
+                              setDef?.mechanic.shortBadge ?? 'TFT',
+                              style: TextStyle(
+                                color: setDef?.primaryColor ?? PixelTheme.gold,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -302,26 +277,23 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  '${setDef?.name ?? _selectedSetId} • ${rankState.lp}/${rankState.tier.maxLp} LP',
+                                  setDef?.name ?? _selectedSetId,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     color: PixelTheme.textPrimary,
-                                    fontSize: 9.8,
-                                    fontWeight: FontWeight.w800,
-                                    fontFeatures: [FontFeature.tabularFigures()],
+                                    fontSize: 10.6,
+                                    fontWeight: FontWeight.w900,
                                   ),
                                 ),
-                                const SizedBox(height: 3),
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(3),
-                                  child: LinearProgressIndicator(
-                                    value: rankState.progressRatio,
-                                    minHeight: 6,
-                                    backgroundColor: const Color(0xFF0A0E17),
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      rankState.tier.color,
-                                    ),
+                                Text(
+                                  '${setDef?.champions.length ?? 0} tướng • ${setDef?.traits.length ?? 0} tộc/hệ',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: PixelTheme.textMuted,
+                                    fontSize: 8.8,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ],
@@ -464,10 +436,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     bool expanded,
   ) {
     final accent = _placementColor(entry.placement);
-    final lpText = entry.lpDelta >= 0 ? '+${entry.lpDelta} LP' : '${entry.lpDelta} LP';
-    final lpColor = entry.lpDelta >= 0
-        ? const Color(0xFF34D399)
-        : const Color(0xFFF87171);
     final sortedTraits = List<MatchTraitSnapshot>.from(entry.activeTraits)
       ..sort((a, b) {
         final byTier = b.tierIndex.compareTo(a.tierIndex);
@@ -497,11 +465,11 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // 4px left rank accent bar
+                  // 4px left placement accent bar
                   Container(width: 4, color: accent),
                   // Left summary column
                   Container(
-                    width: 96,
+                    width: 102,
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
                     color: const Color(0xFF0E1524),
                     child: Column(
@@ -522,30 +490,41 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                             const SizedBox(width: 5),
                             Expanded(
                               child: Text(
-                                lpText,
+                                entry.placement <= 4 ? 'TOP 4' : 'HẠNG ${entry.placement}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  color: lpColor,
-                                  fontSize: 10.2,
+                                  color: accent,
+                                  fontSize: 9.0,
                                   fontWeight: FontWeight.w900,
-                                  fontFeatures: const [FontFeature.tabularFigures()],
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 1),
-                        Text(
-                          entry.rankAfter.displayLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: entry.rankAfter.tier.color,
-                            fontSize: 8.6,
-                            fontWeight: FontWeight.w800,
+                        const SizedBox(height: 2),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 4.5, vertical: 1),
+                          decoration: BoxDecoration(
+                            color: entry.difficultyTier.color.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(3.5),
+                            border: Border.all(
+                              color: entry.difficultyTier.borderColor.withValues(alpha: 0.72),
+                              width: 0.7,
+                            ),
+                          ),
+                          child: Text(
+                            entry.difficultyLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: entry.difficultyTier.color,
+                              fontSize: 8.2,
+                              fontWeight: FontWeight.w900,
+                            ),
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           '${entry.stageReached} • ${entry.formattedDuration}',
                           maxLines: 1,
@@ -556,32 +535,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                             fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
-                        if (entry.promotedTier ||
-                            entry.promotedDivision ||
-                            entry.demotionShieldTriggered) ...[
-                          const SizedBox(height: 2),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
-                            decoration: BoxDecoration(
-                              color: entry.demotionShieldTriggered
-                                  ? const Color(0x33FDE047)
-                                  : const Color(0x3334D399),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                            child: Text(
-                              entry.promotedTier
-                                  ? 'THĂNG BẬC'
-                                  : (entry.promotedDivision ? 'THĂNG CẤP' : 'KHIÊN'),
-                              style: TextStyle(
-                                color: entry.demotionShieldTriggered
-                                    ? const Color(0xFFFDE047)
-                                    : const Color(0xFF34D399),
-                                fontSize: 7.4,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ),
-                        ],
                       ],
                     ),
                   ),

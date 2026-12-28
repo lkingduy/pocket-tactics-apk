@@ -21,8 +21,8 @@ import 'package:pocket_tactics/screens/game_screen.dart';
 import 'package:pocket_tactics/screens/home_screen.dart';
 import 'package:pocket_tactics/screens/match_history_screen.dart';
 import 'package:pocket_tactics/screens/season_select_screen.dart';
+import 'package:pocket_tactics/services/difficulty_store.dart';
 import 'package:pocket_tactics/services/match_history_store.dart';
-import 'package:pocket_tactics/services/season_rank_store.dart';
 import 'package:pocket_tactics/services/set_repository.dart';
 import 'package:pocket_tactics/widgets/game/champion_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -48,30 +48,13 @@ PlayerState _makePlayer(
     );
 
 MatchHistoryEntry _fakeEntry(String setId, int idx, {int placement = 1}) {
-  final rankBefore = SeasonRankState(
-    setId: setId,
-    tier: RankTier.gold,
-    division: 3,
-    lp: 40,
-  );
-  final rankAfter = SeasonRankState(
-    setId: setId,
-    tier: RankTier.gold,
-    division: 3,
-    lp: 85,
-    gamesPlayed: idx + 1,
-    top4Count: idx + 1,
-    winsCount: placement == 1 ? 1 : 0,
-  );
   return MatchHistoryEntry(
     matchId: 'm_${setId}_$idx',
     setId: setId,
     timestampMs: 1700000000000 + idx * 1000,
     placement: placement,
-    lpDelta: placement <= 4 ? 45 : -20,
-    rankBefore: rankBefore,
-    rankAfter: rankAfter,
-    promotedDivision: idx == 0,
+    difficultyTier: RankTier.gold,
+    difficultyDivision: 3,
     stageReached: '5-3',
     durationSeconds: 840 + idx,
     playerLevel: 8,
@@ -479,91 +462,53 @@ void main() {
     });
   });
 
-  group('Pillar 4: Per-season Ranked mode replacing BotDifficulty', () {
-    test('RankCalculator deltas, promotions, floor/division shields, GM->Challenger, and legacy migration', () {
-      var st = SeasonRankState.initial('set_01_classic');
-      expect(st.displayLabel, 'Đồng V · 0 LP');
+  group('Pillar 4: Free 32-level DifficultyRank replacing ranked climbing and BotDifficulty', () {
+    test('DifficultyRank covers all 32 levels, DifficultyStore persists, and legacy JSON migrates cleanly', () async {
+      expect(DifficultyRank.allLevels.length, 32);
+      expect(DifficultyRank.allLevels.first.displayLabel, 'Đồng V');
+      expect(DifficultyRank.allLevels.last.displayLabel, 'Thách Đấu');
 
-      // Standard LP deltas
-      const expectedStd = [45, 32, 20, 10, -10, -20, -32, -45];
-      for (int p = 1; p <= 8; p++) {
-        expect(RankCalculator.lpDeltaForPlacement(RankTier.gold, p), expectedStd[p - 1]);
-      }
-      // Apex LP deltas
-      const expectedApex = [40, 28, 18, 8, -12, -22, -35, -48];
-      for (int p = 1; p <= 8; p++) {
-        expect(RankCalculator.lpDeltaForPlacement(RankTier.grandmaster, p), expectedApex[p - 1]);
-      }
+      // DifficultyStore round-trip
+      final chosen = const DifficultyRank(tier: RankTier.diamond, division: 2);
+      await DifficultyStore.save(chosen);
+      expect(await DifficultyStore.load(), equals(chosen));
 
-      // Major-tier floor protection at Bronze V 0 LP
-      final floorLoss = RankCalculator.applyPlacement(st, 8);
-      expect(floorLoss.after.tier, RankTier.bronze);
-      expect(floorLoss.after.division, 5);
-      expect(floorLoss.after.lp, 0);
-      expect(floorLoss.demotionShieldTriggered, isTrue);
-
-      // Division promotion with carryover (Silver I 80 LP + 45 -> Gold V 25 LP)
-      final s1 = const SeasonRankState(
-        setId: 'set_01_classic',
-        tier: RankTier.silver,
-        division: 1,
-        lp: 80,
-      );
-      final promo = RankCalculator.applyPlacement(s1, 1);
-      expect(promo.promotedTier, isTrue);
-      expect(promo.after.tier, RankTier.gold);
-      expect(promo.after.division, 5);
-      expect(promo.after.lp, 25);
-
-      // Division demotion shield then drop to V 75 LP
-      final g4 = const SeasonRankState(
-        setId: 'set_01_classic',
-        tier: RankTier.gold,
-        division: 4,
-        lp: 10,
-      );
-      final shieldRes = RankCalculator.applyPlacement(g4, 7);
-      expect(shieldRes.after.division, 4);
-      expect(shieldRes.after.lp, 0);
-      expect(shieldRes.demotionShieldTriggered, isTrue);
-
-      final demoteRes = RankCalculator.applyPlacement(shieldRes.after, 7);
-      expect(demoteRes.after.division, 5);
-      expect(demoteRes.after.lp, 75);
-      expect(demoteRes.demotedDivision, isTrue);
-
-      // GM 980 + 40 -> Challenger 20; Challenger 990 + 40 -> capped at 1000
-      final gm = const SeasonRankState(
-        setId: 'set_01_classic',
-        tier: RankTier.grandmaster,
-        division: 0,
-        lp: 980,
-      );
-      final chPromo = RankCalculator.applyPlacement(gm, 1);
-      expect(chPromo.promotedTier, isTrue);
-      expect(chPromo.after.tier, RankTier.challenger);
-      expect(chPromo.after.lp, 20);
-
-      final chCap = RankCalculator.applyPlacement(
-        const SeasonRankState(
-          setId: 'set_01_classic',
-          tier: RankTier.challenger,
-          division: 0,
-          lp: 990,
-        ),
-        1,
-      );
-      expect(chCap.after.tier, RankTier.challenger);
-      expect(chCap.after.lp, 1000);
-
-      // Legacy MatchState migration
-      final migrated = MatchState.fromJson({
+      // Legacy MatchState migration (both v6 difficulty string and v7 rankLp)
+      final migratedV6 = MatchState.fromJson({
         'setId': 'set_04_fates',
         'difficulty': 'legendary',
         'players': <dynamic>[],
         'poolCounts': <String, int>{},
       });
-      expect(migrated.rankTier, RankTier.challenger);
+      expect(migratedV6.rankTier, RankTier.challenger);
+      expect(migratedV6.rankDivision, 0);
+
+      final migratedV7 = MatchState.fromJson({
+        'setId': 'set_04_fates',
+        'rankTier': 'platinum',
+        'rankDivision': 3,
+        'rankLp': 72,
+        'players': <dynamic>[],
+        'poolCounts': <String, int>{},
+      });
+      expect(migratedV7.rankTier, RankTier.platinum);
+      expect(migratedV7.rankDivision, 3);
+
+      // Legacy v7.0 MatchHistoryEntry migration
+      final legacyHist = MatchHistoryEntry.fromJson({
+        'matchId': 'legacy_1',
+        'setId': 'set_01_classic',
+        'timestampMs': 1700000000000,
+        'placement': 2,
+        'lpDelta': 32,
+        'rankAfter': {'tier': 'diamond', 'division': 4, 'lp': 50},
+        'stageReached': '5-2',
+        'durationSeconds': 900,
+        'playerLevel': 8,
+      });
+      expect(legacyHist.difficultyTier, RankTier.diamond);
+      expect(legacyHist.difficultyDivision, 4);
+      expect(legacyHist.difficultyLabel, 'Kim Cương IV');
     });
 
     test('Fairness: human shop odds & human combat stats identical across all 8 RankTiers', () {
@@ -638,19 +583,20 @@ void main() {
       expect(s4Entries.length, 2);
     });
 
-    test('GameController finalizeMatchIfNeeded persists rank and 8-player history entry', () async {
+    test('GameController finalizeMatchIfNeeded persists chosen difficulty and 8-player history entry', () async {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
-      final gc = GameController.newMatch(s1, rankTier: RankTier.bronze);
+      final gc = GameController.newMatch(s1, rankTier: RankTier.diamond, rankDivision: 2);
       gc.match.phase = MatchPhase.gameOver;
-      final upd = await gc.finalizeMatchIfNeeded();
-      expect(upd, isNotNull);
-      expect(gc.lastRankUpdate, isNotNull);
+      final entry = await gc.finalizeMatchIfNeeded();
+      expect(entry, isNotNull);
+      expect(gc.lastHistoryEntry, isNotNull);
 
-      final savedRank = await SeasonRankStore.getForSet('set_01_classic');
-      expect(savedRank.gamesPlayed, 1);
       final hist = await MatchHistoryStore.loadForSet('set_01_classic');
       expect(hist.length, 1);
       expect(hist.first.lobbySummary.length, 8);
+      expect(hist.first.difficultyTier, RankTier.diamond);
+      expect(hist.first.difficultyDivision, 2);
+      expect(hist.first.difficultyLabel, 'Kim Cương II');
     });
 
     for (final size in const [Size(844, 390), Size(960, 540)]) {
@@ -664,21 +610,13 @@ void main() {
 
         final sets = _loadAllSets();
         final s1 = sets.first;
-        await SeasonRankStore.saveForSet(
-          const SeasonRankState(
-            setId: 'set_01_classic',
-            tier: RankTier.gold,
-            division: 3,
-            lp: 45,
-            gamesPlayed: 4,
-            top4Count: 3,
-            winsCount: 1,
-          ),
+        await DifficultyStore.save(
+          const DifficultyRank(tier: RankTier.gold, division: 3),
         );
         await MatchHistoryStore.recordMatch(_fakeEntry('set_01_classic', 1, placement: 1));
         await MatchHistoryStore.recordMatch(_fakeEntry('set_01_classic', 2, placement: 6));
 
-        // 1. HomeScreen (pump frames cleanly; real rootBundle loads asynchronously)
+        // 1. HomeScreen
         await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
         await tester.pump(const Duration(milliseconds: 100));
         expect(tester.takeException(), isNull);
@@ -695,7 +633,9 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 200));
         expect(find.byKey(const Key('season_history_btn')), findsOneWidget);
-        expect(find.textContaining('ĐỘ KHÓ BOT'), findsNothing);
+        expect(find.textContaining('ĐỘ KHÓ:'), findsOneWidget);
+        expect(find.textContaining('XẾP HẠNG'), findsNothing);
+        expect(find.textContaining('LP'), findsNothing);
         expect(tester.takeException(), isNull);
 
         // 3. MatchHistoryScreen (populated + expanded lobby)
@@ -709,6 +649,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 150));
         await tester.pump(const Duration(milliseconds: 150));
         expect(find.text('#1'), findsWidgets);
+        expect(find.textContaining('XẾP HẠNG'), findsNothing);
+        expect(find.textContaining('LP'), findsNothing);
         await tester.tap(find.text('#1').first);
         await tester.pump(const Duration(milliseconds: 150));
         expect(find.textContaining('CHI TIẾT SẢNH ĐẤU'), findsOneWidget);
@@ -728,13 +670,14 @@ void main() {
         expect(tester.takeException(), isNull);
 
         // 5. GameScreen Game Over overlay
-        final gc = GameController.newMatch(s1, rankTier: RankTier.gold, rankDivision: 3, rankLp: 40);
+        final gc = GameController.newMatch(s1, rankTier: RankTier.gold, rankDivision: 3);
         gc.match.phase = MatchPhase.gameOver;
         await gc.finalizeMatchIfNeeded();
         await tester.pumpWidget(MaterialApp(home: GameScreen(controller: gc)));
         await tester.pump(const Duration(milliseconds: 200));
         expect(find.text('Chơi lại'), findsOneWidget);
         expect(find.text('Lịch sử'), findsOneWidget);
+        expect(find.textContaining('LP'), findsNothing);
         expect(tester.takeException(), isNull);
       });
     }

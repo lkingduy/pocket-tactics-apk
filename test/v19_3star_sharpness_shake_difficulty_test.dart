@@ -12,6 +12,7 @@ import 'package:pocket_tactics/models/player_state.dart';
 import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 SetDefinition _loadSet(String path) {
   final raw = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -36,6 +37,9 @@ Future<ui.Image> _decodeImage(String path) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
   group('v6.4.0 Cost-aware 3★ scaling & Set 4 Lee Sin 3★ overhaul', () {
     test('Set 4 5-cost Lee Sin 3★ kicks target off the board and defeats a full 2★ squad', () {

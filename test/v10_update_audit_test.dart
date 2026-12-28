@@ -62,8 +62,14 @@ void main() {
       final peMaster = pveMaster.units.firstWhere((u) => u.isPvE);
       final peChal = pveChal.units.firstWhere((u) => u.isPvE);
 
-      expect(peMaster.maxHp / peBronze.maxHp, closeTo(1.03, 0.005));
-      expect(peChal.maxHp / peBronze.maxHp, closeTo(1.06, 0.005));
+      expect(peMaster.maxHp, equals(peBronze.maxHp));
+      expect(peMaster.ad, equals(peBronze.ad));
+      expect(peMaster.armor, equals(peBronze.armor));
+      expect(peMaster.mr, equals(peBronze.mr));
+      expect(peChal.maxHp, equals(peBronze.maxHp));
+      expect(peChal.ad, equals(peBronze.ad));
+      expect(peChal.armor, equals(peBronze.armor));
+      expect(peChal.mr, equals(peBronze.mr));
     });
   });
 

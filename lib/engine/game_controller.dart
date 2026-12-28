@@ -21,7 +21,6 @@ import '../models/tactician.dart';
 import '../models/unit_instance.dart';
 import '../services/match_history_store.dart';
 import '../services/pixel_asset_cache.dart';
-import '../services/season_rank_store.dart';
 import '../services/storage_service.dart';
 import 'bot_ai.dart';
 import 'carousel_engine.dart';
@@ -39,7 +38,6 @@ class GameController extends ChangeNotifier {
   CombatEngine? activeCombat;
   CarouselEngine? activeCarousel;
   List<DamageMeterEntry> lastDamageMeter = [];
-  RankUpdateResult? lastRankUpdate;
   MatchHistoryEntry? lastHistoryEntry;
   bool _matchFinalized = false;
   final Map<String, double> _humanUnitTotalDamage = {};
@@ -100,9 +98,9 @@ class GameController extends ChangeNotifier {
     SetDefinition set, {
     RankTier rankTier = RankTier.bronze,
     int rankDivision = 5,
-    int rankLp = 0,
     String tacticianId = TacticiansData.defaultTacticianId,
   }) {
+    final safeDiv = rankTier.hasDivisions ? rankDivision.clamp(1, 5) : 0;
     final rng = Random();
     final players = <PlayerState>[
       PlayerState(
@@ -178,8 +176,7 @@ class GameController extends ChangeNotifier {
     final match = MatchState(
       setId: set.id,
       rankTier: rankTier,
-      rankDivision: rankDivision,
-      rankLp: rankLp,
+      rankDivision: safeDiv,
       startedAtMs: DateTime.now().millisecondsSinceEpoch,
       stage: 1,
       round: 1,
@@ -1838,7 +1835,6 @@ class GameController extends ChangeNotifier {
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
-        rankTier: match.rankTier,
       );
     } else {
       final opponent = _getCurrentOpponent();
@@ -1852,6 +1848,7 @@ class GameController extends ChangeNotifier {
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
         rankTier: match.rankTier,
+        rankDivision: match.rankDivision,
       );
     }
     notifyListeners();
@@ -2283,11 +2280,10 @@ class GameController extends ChangeNotifier {
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
           collabChampionIds: match.collabChampionIds,
-          rankTier: match.rankTier,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
-        // Realistic PvE Loot Orb parity scaling with stage & rank tier!
+        // Realistic PvE Loot Orb parity scaling with stage & difficulty tier!
         final goldGain = match.stage == 1
             ? (match.round <= 2 ? 3 : 4)
             : (match.stage >= 4 ? 8 : 6);
@@ -2339,6 +2335,7 @@ class GameController extends ChangeNotifier {
           spotlightHexes: match.spotlightHexes,
           collabChampionIds: match.collabChampionIds,
           rankTier: match.rankTier,
+          rankDivision: match.rankDivision,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
@@ -2411,6 +2408,7 @@ class GameController extends ChangeNotifier {
             spotlightHexes: match.spotlightHexes,
             collabChampionIds: match.collabChampionIds,
             rankTier: match.rankTier,
+            rankDivision: match.rankDivision,
             seed: _rng.nextInt(1 << 20),
           );
           final simRes = sim.runToCompletion();
@@ -2717,16 +2715,15 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Idempotent post-match finalizer: updates per-season Rank progression and
-  /// appends a full TFT-style MatchHistoryEntry (FIFO 20 per season).
-  Future<RankUpdateResult?> finalizeMatchIfNeeded() async {
-    if (_matchFinalized) return lastRankUpdate;
+  /// Idempotent post-match finalizer: appends a full TFT-style MatchHistoryEntry
+  /// (FIFO 20 per season) recording the selected bot difficulty.
+  Future<MatchHistoryEntry?> finalizeMatchIfNeeded() async {
+    if (_matchFinalized) return lastHistoryEntry;
     _matchFinalized = true;
 
     final placement = match.rankOf(human.id);
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     final durationSeconds = max(1, ((nowMs - match.startedAtMs) / 1000).round());
-    final update = await SeasonRankStore.applyMatchResult(set.id, placement);
 
     final lobbySummary = match.rankedPlayers
         .map((p) => _buildPlayerSummary(p))
@@ -2739,12 +2736,8 @@ class GameController extends ChangeNotifier {
       setId: set.id,
       timestampMs: nowMs,
       placement: placement,
-      lpDelta: update.lpDelta,
-      rankBefore: update.before,
-      rankAfter: update.after,
-      demotionShieldTriggered: update.demotionShieldTriggered,
-      promotedTier: update.promotedTier,
-      promotedDivision: update.promotedDivision,
+      difficultyTier: match.rankTier,
+      difficultyDivision: match.rankDivision,
       stageReached: match.stageLabel,
       durationSeconds: durationSeconds,
       playerLevel: human.level,
@@ -2755,13 +2748,9 @@ class GameController extends ChangeNotifier {
     );
     await MatchHistoryStore.recordMatch(entry);
 
-    lastRankUpdate = update;
     lastHistoryEntry = entry;
-    match.rankTier = update.after.tier;
-    match.rankDivision = update.after.division;
-    match.rankLp = update.after.lp;
     notifyListeners();
-    return update;
+    return entry;
   }
 
   MatchPlayerSummary _buildPlayerSummary(PlayerState p) {

@@ -23,7 +23,6 @@ class MatchState {
   final String setId;
   RankTier rankTier;
   int rankDivision;
-  int rankLp;
   int startedAtMs;
   int stage;
   int round;
@@ -73,8 +72,7 @@ class MatchState {
   MatchState({
     required this.setId,
     this.rankTier = RankTier.bronze,
-    this.rankDivision = 5,
-    this.rankLp = 0,
+    int rankDivision = 5,
     int? startedAtMs,
     this.stage = 1,
     this.round = 1,
@@ -116,7 +114,8 @@ class MatchState {
     List<String>? recentOpponentIds,
     Map<String, String>? stageResults,
     this.roundCounter = 1,
-  })  : startedAtMs = startedAtMs ?? DateTime.now().millisecondsSinceEpoch,
+  })  : rankDivision = rankTier.hasDivisions ? rankDivision.clamp(1, 5) : 0,
+        startedAtMs = startedAtMs ?? DateTime.now().millisecondsSinceEpoch,
         offeredAugmentIds = offeredAugmentIds ?? [],
         offeredPortalIds = offeredPortalIds ?? [],
         offeredLegendIds = offeredLegendIds ?? [],
@@ -193,7 +192,6 @@ class MatchState {
         'setId': setId,
         'rankTier': rankTier.name,
         'rankDivision': rankDivision,
-        'rankLp': rankLp,
         'startedAtMs': startedAtMs,
         'stage': stage,
         'round': round,
@@ -257,7 +255,6 @@ class MatchState {
         rankTier: parsedTier,
         rankDivision: (json['rankDivision'] as num?)?.toInt() ??
             (parsedTier.hasDivisions ? 5 : 0),
-        rankLp: (json['rankLp'] as num?)?.toInt() ?? 0,
         startedAtMs: (json['startedAtMs'] as num?)?.toInt(),
         stage: (json['stage'] as num?)?.toInt() ?? 1,
         round: (json['round'] as num?)?.toInt() ?? 1,
