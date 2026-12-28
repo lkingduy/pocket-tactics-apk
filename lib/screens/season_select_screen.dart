@@ -2,15 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/tacticians_data.dart';
 import '../engine/game_controller.dart';
-import '../models/player_state.dart';
+import '../models/rank_models.dart';
 import '../models/set_definition.dart';
+import '../services/match_history_store.dart';
 import '../services/pixel_asset_cache.dart';
+import '../services/season_rank_store.dart';
 import '../services/set_repository.dart';
 import '../widgets/game/champion_card.dart';
 import '../widgets/game/trait_detail_dialog.dart';
 import '../widgets/game/trait_icon.dart';
 import '../widgets/pixel_widgets.dart';
 import 'game_screen.dart';
+import 'match_history_screen.dart';
 
 class SeasonSelectScreen extends StatefulWidget {
   final List<SetDefinition> initialSets;
@@ -41,11 +44,11 @@ class SeasonSelectScreen extends StatefulWidget {
 }
 
 class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
-  static const _diffKey = 'pocket_tactics_bot_difficulty_v2';
   static const _tactKey = 'pocket_tactics_tactician_v3';
   late List<SetDefinition> _sets;
   int _selectedIndex = 0;
-  BotDifficulty _difficulty = BotDifficulty.hard;
+  Map<String, SeasonRankState> _ranks = {};
+  Map<String, int> _historyCounts = {};
   String _tacticianId = TacticiansData.defaultTacticianId;
   bool _starting = false;
 
@@ -57,28 +60,32 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
   }
 
   Future<void> _loadPrefs() async {
-    final prefs = await SharedPreferences.getInstance();
-    final saved = prefs.getString(_diffKey);
-    final savedTact = prefs.getString(_tactKey);
+    String? savedTact;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      savedTact = prefs.getString(_tactKey);
+    } catch (_) {}
+    final ranks = await SeasonRankStore.loadAll();
+    final counts = <String, int>{};
+    for (final s in _sets) {
+      counts[s.id] = await MatchHistoryStore.countForSet(s.id);
+    }
     if (!mounted) return;
     setState(() {
-      _difficulty = BotDifficulty.fromString(saved);
+      _ranks = ranks;
+      _historyCounts = counts;
       if (savedTact != null && savedTact.isNotEmpty) {
         _tacticianId = savedTact;
       }
     });
   }
 
-  Future<void> _setDifficulty(BotDifficulty diff) async {
-    setState(() => _difficulty = diff);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_diffKey, diff.name);
-  }
-
   Future<void> _setTactician(String id) async {
     setState(() => _tacticianId = id);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tactKey, id);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_tactKey, id);
+    } catch (_) {}
   }
 
   Future<void> _reloadSets() async {
@@ -91,21 +98,37 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
         _selectedIndex = _sets.isEmpty ? 0 : _sets.length - 1;
       }
     });
+    await _loadPrefs();
+  }
+
+  Future<void> _openMatchHistory(String setId) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MatchHistoryScreen(sets: _sets, initialSetId: setId),
+      ),
+    );
+    await _loadPrefs();
   }
 
   Future<void> _startMatch(SetDefinition setDef) async {
     if (_starting) return;
     setState(() => _starting = true);
     await PixelAssetCache.instance.preloadForSet(setDef);
+    final rankState = await SeasonRankStore.getForSet(setDef.id);
     if (!mounted) return;
     final controller = GameController.newMatch(
       setDef,
-      difficulty: _difficulty,
+      rankTier: rankState.tier,
+      rankDivision: rankState.division,
+      rankLp: rankState.lp,
       tacticianId: _tacticianId,
     );
-    Navigator.of(context).pushReplacement(
+    await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => GameScreen(controller: controller)),
     );
+    if (!mounted) return;
+    setState(() => _starting = false);
+    await _loadPrefs();
   }
 
   Future<void> _showImportJsonDialog() async {
@@ -274,16 +297,20 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
-                    '19 MÙA TFT & ĐỘ KHÓ',
-                    style: TextStyle(
-                      color: PixelTheme.gold,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.0,
+                  const Flexible(
+                    child: Text(
+                      '19 MÙA TFT • XẾP HẠNG',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: PixelTheme.gold,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.7,
+                      ),
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 6),
                   for (final era in const [
                     ('all', 'Tất cả'),
                     ('1-5', 'S1–5'),
@@ -341,6 +368,7 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                         itemBuilder: (_, idx) {
                           final s = visible[idx];
                           final isSel = idx == safeIdx;
+                          final sRank = _ranks[s.id] ?? SeasonRankState.initial(s.id);
                           return InkWell(
                             onTap: () => setState(() => _selectedIndex = idx),
                             borderRadius: BorderRadius.circular(8),
@@ -396,13 +424,44 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                           ),
                                         ),
                                         const SizedBox(height: 2),
-                                        Text(
-                                          '${s.mechanic.shortBadge} • ${s.champions.length}T',
-                                          style: TextStyle(
-                                            color: s.primaryColor,
-                                            fontSize: 8.8,
-                                            fontWeight: FontWeight.w900,
-                                          ),
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                '${s.mechanic.shortBadge} • ${s.champions.length}T',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: s.primaryColor,
+                                                  fontSize: 8.6,
+                                                  fontWeight: FontWeight.w900,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 4,
+                                                vertical: 1,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: sRank.tier.color.withValues(alpha: 0.16),
+                                                borderRadius: BorderRadius.circular(3.5),
+                                                border: Border.all(
+                                                  color: sRank.tier.borderColor.withValues(alpha: 0.75),
+                                                  width: 0.7,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                sRank.shortLabel,
+                                                style: TextStyle(
+                                                  color: sRank.tier.color,
+                                                  fontSize: 7.4,
+                                                  fontWeight: FontWeight.w900,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -415,7 +474,7 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    // Right details card with arena banner & difficulty picker
+                    // Right details card with arena banner & season rank bar
                     if (selected != null)
                       Expanded(
                         child: Builder(builder: (_) {
@@ -665,60 +724,144 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                                         ],
                                       ),
                                       const SizedBox(height: 6),
-                                      // Difficulty Selector + Start Button Row
-                                      Row(
-                                        children: [
-                                          const Text(
-                                            'ĐỘ KHÓ BOT:',
-                                            style: TextStyle(
-                                              color: PixelTheme.textMuted,
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.w900,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Expanded(
-                                            child: SingleChildScrollView(
-                                              scrollDirection: Axis.horizontal,
-                                              child: Row(
-                                                children: [
-                                                  for (final d in BotDifficulty.values) ...[
-                                                    _DifficultyChip(
-                                                      difficulty: d,
-                                                      selected: _difficulty == d,
-                                                      onTap: () => _setDifficulty(d),
+                                      // Season Rank Progress Bar + Match History + Start Button Row
+                                      Builder(builder: (_) {
+                                        final selRank = _ranks[selected.id] ??
+                                            SeasonRankState.initial(selected.id);
+                                        final selHistCount =
+                                            _historyCounts[selected.id] ?? 0;
+                                        return Row(
+                                          children: [
+                                            Expanded(
+                                              child: Container(
+                                                padding: const EdgeInsets.symmetric(
+                                                  horizontal: 9,
+                                                  vertical: 6,
+                                                ),
+                                                decoration: PixelTheme.recessed25D(
+                                                  radius: 7,
+                                                  borderWidth: 1.0,
+                                                ),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  mainAxisSize: MainAxisSize.min,
+                                                  children: [
+                                                    Row(
+                                                      children: [
+                                                        Icon(
+                                                          Icons.military_tech_rounded,
+                                                          color: selRank.tier.color,
+                                                          size: 13,
+                                                        ),
+                                                        const SizedBox(width: 3),
+                                                        Flexible(
+                                                          child: Text(
+                                                            selRank.shortLabel,
+                                                            maxLines: 1,
+                                                            overflow: TextOverflow.ellipsis,
+                                                            style: TextStyle(
+                                                              color: selRank.tier.color,
+                                                              fontSize: 9.8,
+                                                              fontWeight: FontWeight.w900,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        const SizedBox(width: 5),
+                                                        Text(
+                                                          '${selRank.lp}/${selRank.tier.maxLp} LP',
+                                                          style: const TextStyle(
+                                                            color: PixelTheme.textPrimary,
+                                                            fontSize: 9.2,
+                                                            fontWeight: FontWeight.w800,
+                                                            fontFeatures: [
+                                                              FontFeature.tabularFigures(),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                        const SizedBox(width: 6),
+                                                        if (selRank.demotionShieldActive)
+                                                          const Padding(
+                                                            padding: EdgeInsets.only(right: 3),
+                                                            child: Icon(
+                                                              Icons.shield_rounded,
+                                                              color: Color(0xFFFDE047),
+                                                              size: 11,
+                                                            ),
+                                                          ),
+                                                        Text(
+                                                          'T4 ${(selRank.top4Rate * 100).round()}%',
+                                                          style: const TextStyle(
+                                                            color: PixelTheme.green,
+                                                            fontSize: 8.6,
+                                                            fontWeight: FontWeight.w800,
+                                                            fontFeatures: [
+                                                              FontFeature.tabularFigures(),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ],
                                                     ),
-                                                    const SizedBox(width: 4),
+                                                    const SizedBox(height: 3),
+                                                    ClipRRect(
+                                                      borderRadius: BorderRadius.circular(3),
+                                                      child: LinearProgressIndicator(
+                                                        value: selRank.progressRatio,
+                                                        minHeight: 5.5,
+                                                        backgroundColor:
+                                                            const Color(0xFF0A0E17),
+                                                        valueColor:
+                                                            AlwaysStoppedAnimation<Color>(
+                                                          selRank.tier.color,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 2.5),
+                                                    Text(
+                                                      '${selected.champions.length} tướng • ${selected.traits.length} tộc/hệ • ${selRank.gamesPlayed} trận ($selHistCount lịch sử)',
+                                                      maxLines: 1,
+                                                      overflow: TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                        color: PixelTheme.textMuted,
+                                                        fontSize: 8.6,
+                                                      ),
+                                                    ),
                                                   ],
-                                                ],
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                          const SizedBox(width: 6),
-                                          PixelButton(
-                                            label: _starting ? 'ĐANG NẠP...' : 'BẮT ĐẦU',
-                                            icon: Icons.play_arrow_rounded,
-                                            color: selected.primaryColor,
-                                            textColor: Colors.black,
-                                            fontSize: 13,
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 18,
-                                              vertical: 10,
+                                            const SizedBox(width: 6),
+                                            PixelButton(
+                                              key: const Key('season_history_btn'),
+                                              label: 'Lịch Sử',
+                                              icon: Icons.history_rounded,
+                                              color: const Color(0xFF17263C),
+                                              fontSize: 10.5,
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 10,
+                                                vertical: 10,
+                                              ),
+                                              onPressed: () =>
+                                                  _openMatchHistory(selected.id),
                                             ),
-                                            onPressed: _starting ? null : () => _startMatch(selected),
-                                          ),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        '${selected.champions.length} tướng • ${selected.traits.length} tộc/hệ • ${_difficulty.description}',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: PixelTheme.textMuted,
-                                          fontSize: 9.2,
-                                        ),
-                                      ),
+                                            const SizedBox(width: 6),
+                                            PixelButton(
+                                              label: _starting ? 'ĐANG NẠP...' : 'BẮT ĐẦU',
+                                              icon: Icons.play_arrow_rounded,
+                                              color: selected.primaryColor,
+                                              textColor: Colors.black,
+                                              fontSize: 12.5,
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 15,
+                                                vertical: 10,
+                                              ),
+                                              onPressed: _starting
+                                                  ? null
+                                                  : () => _startMatch(selected),
+                                            ),
+                                          ],
+                                        );
+                                      }),
                                     ],
                                   ),
                                 ),
@@ -731,59 +874,6 @@ class _SeasonSelectScreenState extends State<SeasonSelectScreen> {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DifficultyChip extends StatelessWidget {
-  final BotDifficulty difficulty;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _DifficultyChip({
-    required this.difficulty,
-    required this.selected,
-    required this.onTap,
-  });
-
-  Color get _color => switch (difficulty) {
-        BotDifficulty.easy => PixelTheme.green,
-        BotDifficulty.hard => PixelTheme.gold,
-        BotDifficulty.veryHard => PixelTheme.red,
-        BotDifficulty.nightmare => const Color(0xFFA855F7),
-        BotDifficulty.legendary => const Color(0xFF38BDF8),
-      };
-
-  @override
-  Widget build(BuildContext context) {
-    final borderCol = selected
-        ? (difficulty == BotDifficulty.legendary ? PixelTheme.gold : _color)
-        : PixelTheme.border;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(5),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: selected
-            ? PixelTheme.raised25D(
-                base: Color.lerp(_color, const Color(0xFF0A0E17), 0.68)!,
-                borderColor: borderCol,
-                radius: 5,
-                borderWidth: 2.0,
-                depth: 2.2,
-                glowColor: _color,
-              )
-            : PixelTheme.recessed25D(radius: 5, borderWidth: 0.9),
-        child: Text(
-          difficulty.displayName,
-          style: TextStyle(
-            color: selected ? _color : PixelTheme.textMuted,
-            fontSize: 10,
-            fontWeight: FontWeight.w900,
           ),
         ),
       ),

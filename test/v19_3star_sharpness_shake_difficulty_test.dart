@@ -9,6 +9,7 @@ import 'package:pocket_tactics/engine/combat_engine.dart';
 import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/engine/shop_manager.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 
@@ -245,14 +246,14 @@ void main() {
     });
   });
 
-  group('v6.4.0 Nightmare/Legendary 3-cost+ 3★ AI rate', () {
-    test('Nightmare & Legendary bots hit significantly more cost>=3 3★ units than Easy/Hard while conserving pool', () {
+  group('v7.0.0 High-rank 3-cost+ 3★ AI rate', () {
+    test('Grandmaster & Challenger bots hit significantly more cost>=3 3★ units than Bronze/Gold while conserving pool', () {
       final s4 = _loadSet('assets/sets/set_04_fates.json');
 
-      int simulateHighCostThreeStars(BotDifficulty diff) {
+      int simulateHighCostThreeStars(RankTier tier) {
         int count = 0;
         for (int seed = 0; seed < 3; seed++) {
-          final gc = GameController.newMatch(s4, difficulty: diff);
+          final gc = GameController.newMatch(s4, rankTier: tier);
           final match = gc.match;
           final bots = match.players.where((p) => !p.isHuman).toList();
           final rng = Random(700 + seed * 97);
@@ -262,7 +263,7 @@ void main() {
             match.round = 1 + (turn % 4);
             for (final bot in bots) {
               bot.gold += 11;
-              if (turn == 10 && diff != BotDifficulty.easy) {
+              if (turn == 10 && tier != RankTier.bronze) {
                 bot.duplicators += 1;
               }
               BotAI.runPlanningTurn(match, bot, s4, rng);
@@ -286,25 +287,25 @@ void main() {
         return count;
       }
 
-      final easyCount = simulateHighCostThreeStars(BotDifficulty.easy);
-      final hardCount = simulateHighCostThreeStars(BotDifficulty.hard);
-      final nightmareCount = simulateHighCostThreeStars(BotDifficulty.nightmare);
-      final legendaryCount = simulateHighCostThreeStars(BotDifficulty.legendary);
+      final bronzeCount = simulateHighCostThreeStars(RankTier.bronze);
+      final goldCount = simulateHighCostThreeStars(RankTier.gold);
+      final gmCount = simulateHighCostThreeStars(RankTier.grandmaster);
+      final chalCount = simulateHighCostThreeStars(RankTier.challenger);
 
-      expect(nightmareCount, greaterThan(easyCount),
-          reason: 'Nightmare ($nightmareCount) should beat Easy ($easyCount) on 3g+ 3★');
-      expect(legendaryCount, greaterThan(hardCount),
-          reason: 'Legendary ($legendaryCount) should beat Hard ($hardCount) on 3g+ 3★');
-      expect(nightmareCount + legendaryCount, greaterThanOrEqualTo(6),
-          reason: 'Expected substantial 3g+ 3★ rate on Nightmare ($nightmareCount) & Legendary ($legendaryCount)');
+      expect(gmCount, greaterThan(bronzeCount),
+          reason: 'Grandmaster ($gmCount) should beat Bronze ($bronzeCount) on 3g+ 3★');
+      expect(chalCount, greaterThan(goldCount),
+          reason: 'Challenger ($chalCount) should beat Gold ($goldCount) on 3g+ 3★');
+      expect(gmCount + chalCount, greaterThanOrEqualTo(6),
+          reason: 'Expected substantial 3g+ 3★ rate on Grandmaster ($gmCount) & Challenger ($chalCount)');
     });
 
-    test('Human ShopManager.rollShop stays identical with default parameters across difficulties', () {
+    test('Human ShopManager.rollShop stays identical with default parameters across all 8 RankTiers', () {
       final s4 = _loadSet('assets/sets/set_04_fates.json');
       final basePool = ShopManager.createInitialPool(s4);
       List<String>? first;
-      for (final diff in BotDifficulty.values) {
-        final gc = GameController.newMatch(s4, difficulty: diff);
+      for (final tier in RankTier.values) {
+        final gc = GameController.newMatch(s4, rankTier: tier);
         gc.human.level = 8;
         gc.human.shopsSinceSpecial = 0;
         final slots = ShopManager.rollShop(

@@ -48,7 +48,12 @@
           }
         }
       ],
-      "mechanicKey": "abomination"
+      "mechanicKey": "abomination",
+      "mechanicSpec": {
+        "atom": "summon_golem",
+        "scope": "team",
+        "trigger": "combatStart"
+      }
     },
     {
       "id": "assassin",
@@ -84,7 +89,10 @@
         }
       ],
       "mechanicKey": "assassin",
-      "emblemComponent": "glove"
+      "emblemComponent": "glove",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "brawler",
@@ -111,7 +119,10 @@
           }
         }
       ],
-      "mechanicKey": "brawler"
+      "mechanicKey": "brawler",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "caretaker",
@@ -130,7 +141,12 @@
           },
           "label": "+25% Tốc đánh, +25 SMPT"
         }
-      ]
+      ],
+      "mechanicKey": "caretaker",
+      "mechanicSpec": {
+        "atom": "econ_gold_round",
+        "trigger": "postRound"
+      }
     },
     {
       "id": "cavalier",
@@ -164,7 +180,10 @@
             "damageReduction": 0.3
           }
         }
-      ]
+      ],
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "coven",
@@ -183,7 +202,12 @@
           }
         }
       ],
-      "mechanicKey": "coven"
+      "mechanicKey": "coven",
+      "mechanicSpec": {
+        "atom": "on_cast_mana_share",
+        "scope": "strongest",
+        "trigger": "onCast"
+      }
     },
     {
       "id": "cruel",
@@ -202,7 +226,12 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicKey": "cruel",
+      "mechanicSpec": {
+        "atom": "econ_special_shop",
+        "trigger": "postRound"
+      }
     },
     {
       "id": "dawnbringer",
@@ -246,7 +275,11 @@
         }
       ],
       "mechanicKey": "dawnbringer",
-      "emblemComponent": "bow"
+      "emblemComponent": "bow",
+      "mechanicSpec": {
+        "atom": "low_hp_threshold_buff",
+        "trigger": "onLowHp"
+      }
     },
     {
       "id": "draconic",
@@ -274,7 +307,12 @@
           }
         }
       ],
-      "mechanicKey": "econ_draconic"
+      "mechanicKey": "econ_draconic",
+      "mechanicSpec": {
+        "atom": "econ_cashout",
+        "scope": "team",
+        "trigger": "postRound"
+      }
     },
     {
       "id": "dragonslayer",
@@ -311,7 +349,10 @@
           },
           "label": "+110 SMPT, +450 Máu"
         }
-      ]
+      ],
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "eternal",
@@ -330,7 +371,10 @@
             "damageAmp": 0.06
           }
         }
-      ]
+      ],
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "forgotten",
@@ -369,7 +413,10 @@
         }
       ],
       "emblemComponent": "rod",
-      "mechanicKey": "stack_forgotten"
+      "mechanicKey": "stack_forgotten",
+      "mechanicSpec": {
+        "atom": "stat_scaling_hp"
+      }
     },
     {
       "id": "god_king",
@@ -387,7 +434,10 @@
             "damageAmp": 0.2
           }
         }
-      ]
+      ],
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "hellion",
@@ -422,7 +472,11 @@
           "label": "+55% Tốc đánh & hồi sinh phân thân"
         }
       ],
-      "mechanicKey": "hellion"
+      "mechanicKey": "hellion",
+      "mechanicSpec": {
+        "atom": "on_death_spawn_copy",
+        "trigger": "onDeath"
+      }
     },
     {
       "id": "invoker",
@@ -451,7 +505,12 @@
           }
         }
       ],
-      "mechanicKey": "ocean"
+      "mechanicKey": "ocean",
+      "mechanicSpec": {
+        "atom": "periodic_mana_team",
+        "scope": "team",
+        "trigger": "periodic"
+      }
     },
     {
       "id": "ironclad",
@@ -486,7 +545,11 @@
           }
         }
       ],
-      "mechanicKey": "steel_invuln"
+      "mechanicKey": "steel_invuln",
+      "mechanicSpec": {
+        "atom": "low_hp_threshold_buff",
+        "trigger": "onLowHp"
+      }
     },
     {
       "id": "knight",
@@ -522,7 +585,11 @@
         }
       ],
       "mechanicKey": "knight",
-      "emblemComponent": "belt"
+      "emblemComponent": "belt",
+      "mechanicSpec": {
+        "atom": "stat_team",
+        "scope": "team"
+      }
     },
     {
       "id": "legionnaire",
@@ -569,7 +636,10 @@
           "label": "+65% Tốc đánh, +30% Hút máu"
         }
       ],
-      "emblemComponent": "vest"
+      "emblemComponent": "vest",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "mystic",
@@ -604,7 +674,11 @@
           }
         }
       ],
-      "mechanicKey": "mystic"
+      "mechanicKey": "mystic",
+      "mechanicSpec": {
+        "atom": "stat_team",
+        "scope": "team"
+      }
     },
     {
       "id": "nightbringer",
@@ -648,7 +722,11 @@
         }
       ],
       "mechanicKey": "nightbringer",
-      "emblemComponent": "sword"
+      "emblemComponent": "sword",
+      "mechanicSpec": {
+        "atom": "low_hp_threshold_buff",
+        "trigger": "onLowHp"
+      }
     },
     {
       "id": "ranger",
@@ -671,7 +749,11 @@
           "label": "Mỗi 4s: +140% Tốc đánh trong 3s"
         }
       ],
-      "mechanicKey": "ranger"
+      "mechanicKey": "ranger",
+      "mechanicSpec": {
+        "atom": "periodic_as_team",
+        "trigger": "periodic"
+      }
     },
     {
       "id": "redeemed",
@@ -709,7 +791,12 @@
           }
         }
       ],
-      "emblemComponent": "tear"
+      "emblemComponent": "tear",
+      "mechanicKey": "redeemed",
+      "mechanicSpec": {
+        "atom": "on_death_redeemed_transfer",
+        "trigger": "onDeath"
+      }
     },
     {
       "id": "renewer",
@@ -743,7 +830,10 @@
             "hp": 660
           }
         }
-      ]
+      ],
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "revenant",
@@ -778,7 +868,11 @@
           "label": "Hồi sinh 80% Máu, +28% ST"
         }
       ],
-      "mechanicKey": "revenant"
+      "mechanicKey": "revenant",
+      "mechanicSpec": {
+        "atom": "on_death_world_ender_revive",
+        "trigger": "onDeath"
+      }
     },
     {
       "id": "skirmisher",
@@ -814,7 +908,10 @@
         }
       ],
       "mechanicKey": "skirmisher",
-      "emblemComponent": "cloak"
+      "emblemComponent": "cloak",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "spellweaver",
@@ -849,7 +946,10 @@
           "label": "+85 SMPT"
         }
       ],
-      "mechanicKey": "arcanist"
+      "mechanicKey": "arcanist",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
     },
     {
       "id": "verdant",
@@ -878,7 +978,12 @@
           }
         }
       ],
-      "mechanicKey": "verdant"
+      "mechanicKey": "verdant",
+      "mechanicSpec": {
+        "atom": "start_shield_front_back",
+        "scope": "adjacent",
+        "trigger": "combatStart"
+      }
     }
   ],
   "champions": [
@@ -918,7 +1023,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          224.0,
+          347.2,
+          537.6
+        ]
       }
     },
     {
@@ -957,7 +1067,20 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          160.0,
+          240.0,
+          370.0
+        ],
+        "effects": [
+          {
+            "type": "manaGrant",
+            "value": 15,
+            "targetMode": "self",
+            "count": 1
+          }
+        ]
       }
     },
     {
@@ -996,7 +1119,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          375.0,
+          562.5
+        ]
       }
     },
     {
@@ -1035,7 +1163,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "farthest",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ]
       }
     },
     {
@@ -1074,7 +1208,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          200.0,
+          300.0,
+          450.0
+        ],
+        "customHandlerKey": "warwick_hunt"
       }
     },
     {
@@ -1113,7 +1253,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          283.0,
+          424.5,
+          636.8
+        ]
       }
     },
     {
@@ -1152,7 +1297,13 @@
         "isTrueDamage": false,
         "shieldPower": 320.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "self",
+        "starScaling": [
+          200.0,
+          310.0,
+          480.0
+        ]
       }
     },
     {
@@ -1230,7 +1381,12 @@
         "isTrueDamage": false,
         "shieldPower": 300.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          160.0,
+          248.0,
+          384.0
+        ]
       }
     },
     {
@@ -1269,7 +1425,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          384.0,
+          595.2,
+          921.6
+        ]
       }
     },
     {
@@ -1308,7 +1469,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "farthest",
+        "starScaling": [
+          224.0,
+          336.0,
+          504.0
+        ]
       }
     },
     {
@@ -1347,7 +1514,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          265.0,
+          397.5,
+          596.2
+        ]
       }
     },
     {
@@ -1386,7 +1558,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          660.0,
+          1023.0,
+          1584.0
+        ]
       }
     },
     {
@@ -1425,7 +1602,14 @@
         "isTrueDamage": false,
         "shieldPower": 569.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          450.0,
+          675.0,
+          1012.5
+        ],
+        "customHandlerKey": "mordekaiser_realm"
       }
     },
     {
@@ -1503,7 +1687,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ]
       }
     },
     {
@@ -1542,7 +1731,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          172.0,
+          266.6,
+          412.8
+        ]
       }
     },
     {
@@ -1581,7 +1775,18 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "void"
+        "vfxStyle": "void",
+        "starScaling": [
+          345.0,
+          517.5,
+          776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
+        ]
       }
     },
     {
@@ -1620,7 +1825,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ],
+        "customHandlerKey": "leesin_kick"
       }
     },
     {
@@ -1659,7 +1870,20 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          200.0,
+          310.0,
+          480.0
+        ],
+        "effects": [
+          {
+            "type": "pull",
+            "duration": 1.2,
+            "targetMode": "farthest"
+          }
+        ],
+        "customHandlerKey": "thresh_lantern_pull"
       }
     },
     {
@@ -1698,7 +1922,12 @@
         "isTrueDamage": false,
         "shieldPower": 150.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          300.0,
+          450.0,
+          675.0
+        ]
       }
     },
     {
@@ -1737,7 +1966,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ]
       }
     },
     {
@@ -1776,7 +2010,12 @@
         "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          127.0,
+          190.5,
+          285.8
+        ]
       }
     },
     {
@@ -1815,7 +2054,12 @@
         "isTrueDamage": true,
         "shieldPower": 431.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          450.0,
+          675.0,
+          1012.5
+        ]
       }
     },
     {
@@ -1855,7 +2099,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "light"
+        "vfxStyle": "light",
+        "starScaling": [
+          280.0,
+          420.0,
+          1600.0
+        ]
       }
     },
     {
@@ -1894,7 +2143,12 @@
         "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          224.0,
+          336.0,
+          504.0
+        ]
       }
     },
     {
@@ -1972,7 +2226,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ]
       }
     },
     {
@@ -2013,7 +2272,19 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "fire",
-        "summonId": "turret"
+        "summonId": "turret",
+        "starScaling": [
+          400.0,
+          600.0,
+          3333.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
+        ],
+        "customHandlerKey": "heimer_turret_upgrade"
       }
     },
     {
@@ -2052,7 +2323,19 @@
         "isTrueDamage": false,
         "shieldPower": 244.0,
         "asBuff": 0.35,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          195.0,
+          292.5,
+          438.8
+        ],
+        "effects": [
+          {
+            "type": "untargetable",
+            "duration": 0.9
+          }
+        ]
       }
     },
     {
@@ -2091,7 +2374,12 @@
         "isTrueDamage": false,
         "shieldPower": 120.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          400.0,
+          620.0,
+          960.0
+        ]
       }
     },
     {
@@ -2130,7 +2418,12 @@
         "isTrueDamage": false,
         "shieldPower": 244.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          195.0,
+          292.5,
+          438.8
+        ]
       }
     },
     {
@@ -2169,7 +2462,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "lowestHpAlly",
+        "starScaling": [
+          500.0,
+          750.0,
+          1125.0
+        ]
       }
     },
     {
@@ -2208,7 +2507,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          455.0,
+          682.5,
+          1023.8
+        ]
       }
     },
     {
@@ -2247,7 +2551,19 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          296.0,
+          444.0,
+          666.0
+        ],
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.5
+          }
+        ]
       }
     },
     {
@@ -2286,7 +2602,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "void"
+        "vfxStyle": "void",
+        "starScaling": [
+          296.0,
+          444.0,
+          666.0
+        ]
       }
     },
     {
@@ -2326,7 +2647,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          300.0,
+          450.0,
+          750.0
+        ]
       }
     },
     {
@@ -2366,7 +2692,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          296.0,
+          444.0,
+          666.0
+        ]
       }
     },
     {
@@ -2407,7 +2738,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "lightning",
-        "summonId": "mech_bear"
+        "summonId": "mech_bear",
+        "starScaling": [
+          100.0,
+          150.0,
+          300.0
+        ]
       }
     },
     {
@@ -2446,7 +2782,22 @@
         "isTrueDamage": false,
         "shieldPower": 431.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "self",
+        "starScaling": [
+          345.0,
+          517.5,
+          776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          },
+          {
+            "type": "burnWound"
+          }
+        ]
       }
     },
     {
@@ -2485,7 +2836,13 @@
         "isTrueDamage": false,
         "shieldPower": 750.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          390.0,
+          604.5,
+          936.0
+        ]
       }
     },
     {
@@ -2525,7 +2882,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.7,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          120.0,
+          160.0,
+          666.0
+        ]
       }
     },
     {
@@ -2605,7 +2967,13 @@
         "isTrueDamage": false,
         "shieldPower": 750.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          600.0,
+          900.0,
+          1350.0
+        ]
       }
     },
     {
@@ -2644,7 +3012,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          224.0,
+          347.2,
+          537.6
+        ]
       }
     },
     {
@@ -2683,7 +3056,13 @@
         "isTrueDamage": false,
         "shieldPower": 300.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          195.0,
+          292.5,
+          438.8
+        ]
       }
     },
     {
@@ -2723,7 +3102,12 @@
         "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          390.0,
+          585.0,
+          877.5
+        ]
       }
     },
     {
@@ -2763,7 +3147,18 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          150.0,
+          250.0,
+          1500.0
+        ],
+        "effects": [
+          {
+            "type": "revive"
+          }
+        ],
+        "customHandlerKey": "viego_possess"
       }
     },
     {
@@ -2802,7 +3197,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          455.0,
+          682.5,
+          1023.8
+        ]
       }
     },
     {
@@ -2841,7 +3241,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          200.0,
+          310.0,
+          480.0
+        ]
       }
     },
     {
@@ -2880,7 +3285,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          280.0,
+          420.0,
+          630.0
+        ]
       }
     },
     {
@@ -2919,7 +3329,14 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "targeting": "lowestHp",
+        "starScaling": [
+          224.0,
+          347.2,
+          537.6
+        ],
+        "customHandlerKey": "nidalee_cougar_form"
       }
     },
     {
@@ -2959,7 +3376,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          250.0,
+          375.0,
+          562.5
+        ]
       }
     },
     {
@@ -3039,7 +3461,13 @@
         "isTrueDamage": false,
         "shieldPower": 300.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "targeting": "self",
+        "starScaling": [
+          300.0,
+          465.0,
+          720.0
+        ]
       }
     },
     {
@@ -3078,7 +3506,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "ice"
+        "vfxStyle": "ice",
+        "starScaling": [
+          300.0,
+          465.0,
+          720.0
+        ]
       }
     },
     {
@@ -3117,7 +3550,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          387.5,
+          600.0
+        ]
       }
     },
     {
@@ -3156,7 +3594,13 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          265.0,
+          397.5,
+          596.2
+        ],
+        "customHandlerKey": "sett_showstopper"
       }
     }
   ]

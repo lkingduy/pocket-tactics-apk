@@ -14,6 +14,7 @@ import 'package:pocket_tactics/engine/shop_manager.dart';
 import 'package:pocket_tactics/engine/synergy_calculator.dart';
 import 'package:pocket_tactics/models/match_state.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/tactician.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
@@ -543,13 +544,13 @@ void main() {
     });
   });
 
-  group('v5.2.0 Zero human roll-odds debuff across all difficulties', () {
-    test('ShopManager.rollShop yields identical offers regardless of BotDifficulty', () {
+  group('v7.0.0 Zero human roll-odds debuff across all 8 RankTiers', () {
+    test('ShopManager.rollShop yields identical offers regardless of RankTier', () {
       final s1 = _loadSet('set_01_classic.json');
       final baselinePool = ShopManager.createInitialPool(s1);
       List<String>? firstIds;
-      for (final diff in BotDifficulty.values) {
-        final gc = GameController.newMatch(s1, difficulty: diff);
+      for (final tier in RankTier.values) {
+        final gc = GameController.newMatch(s1, rankTier: tier);
         gc.human.level = 7;
         final pool = Map<String, int>.from(baselinePool);
         final slots = ShopManager.rollShop(gc.human, s1, pool, Random(12345));
@@ -558,7 +559,7 @@ void main() {
           firstIds = ids;
         } else {
           expect(ids, equals(firstIds),
-              reason: 'Roll differed on difficulty $diff');
+              reason: 'Roll differed on rankTier $tier');
         }
       }
     });

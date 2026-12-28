@@ -117,19 +117,12 @@ class TopHud extends StatelessWidget {
               ),
             ),
           ),
-          if (match.difficulty.name == 'nightmare' ||
-              match.difficulty.name == 'legendary') ...[
-            const SizedBox(width: 4),
-            _microPill(
-              text: match.difficulty.shortLabel,
-              color: match.difficulty.name == 'legendary'
-                  ? const Color(0xFF7DD3FC)
-                  : const Color(0xFFD8B4FE),
-              bg: match.difficulty.name == 'legendary'
-                  ? const Color(0xFF0E344C)
-                  : const Color(0xFF31194A),
-            ),
-          ],
+          const SizedBox(width: 4),
+          _microPill(
+            text: match.rankDisplayShort,
+            color: match.rankTier.color,
+            bg: Color.lerp(match.rankTier.color, const Color(0xFF0A0F18), 0.78)!,
+          ),
           if (activeTraitTracker != null) ...[
             const SizedBox(width: 4),
             GestureDetector(

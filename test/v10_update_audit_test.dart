@@ -7,6 +7,7 @@ import 'package:pocket_tactics/engine/combat_engine.dart';
 import 'package:pocket_tactics/engine/hex_grid.dart';
 import 'package:pocket_tactics/engine/synergy_calculator.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/services/set_repository.dart';
@@ -25,8 +26,8 @@ PlayerState _player(String id, List<UnitInstance> units) => PlayerState(
     );
 
 void main() {
-  group('v5.0.0 Update Pillar 1: -30% Nightmare & Legendary difficulty buffs', () {
-    test('Nightmare and Legendary PvP/PvE buffs match exact -30% reduction', () {
+  group('v7.0.0 Fair RankTier AI buffs (0% -> +12%, zero player debuff)', () {
+    test('Master and Challenger PvP/PvE buffs match RankBotProfile', () {
       final s1 = _loadSet('set_01_classic.json');
       final human = _player('p0', [
         UnitInstance(id: 'h1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
@@ -35,34 +36,34 @@ void main() {
         UnitInstance(id: 'b1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
       ]);
 
-      final easy = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.easy, seed: 1);
-      final nm = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.nightmare, seed: 1);
-      final leg = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.legendary, seed: 1);
+      final bronze = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.bronze, seed: 1);
+      final master = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.master, seed: 1);
+      final chal = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.challenger, seed: 1);
 
-      final eEasy = easy.units.firstWhere((u) => u.team == 1);
-      final eNm = nm.units.firstWhere((u) => u.team == 1);
-      final eLeg = leg.units.firstWhere((u) => u.team == 1);
+      final eBronze = bronze.units.firstWhere((u) => u.team == 1);
+      final eMaster = master.units.firstWhere((u) => u.team == 1);
+      final eChal = chal.units.firstWhere((u) => u.team == 1);
 
-      expect(eNm.maxHp / eEasy.maxHp, closeTo(1.063, 0.005));
-      expect(eNm.ad / eEasy.ad, closeTo(1.063, 0.005));
-      expect(eNm.ap - eEasy.ap, closeTo(6.3, 0.05));
-      expect(eNm.armor - eEasy.armor, closeTo(3.78, 0.05));
+      expect(eMaster.maxHp / eBronze.maxHp, closeTo(1.08, 0.005));
+      expect(eMaster.ad / eBronze.ad, closeTo(1.08, 0.005));
+      expect(eMaster.ap - eBronze.ap, closeTo(8.0, 0.05));
+      expect(eMaster.armor - eBronze.armor, closeTo(0.0, 0.05));
 
-      expect(eLeg.maxHp / eEasy.maxHp, closeTo(1.126, 0.005));
-      expect(eLeg.ad / eEasy.ad, closeTo(1.1134, 0.005));
-      expect(eLeg.ap - eEasy.ap, closeTo(11.34, 0.05));
-      expect(eLeg.armor - eEasy.armor, closeTo(7.56, 0.05));
+      expect(eChal.maxHp / eBronze.maxHp, closeTo(1.12, 0.005));
+      expect(eChal.ad / eBronze.ad, closeTo(1.12, 0.005));
+      expect(eChal.ap - eBronze.ap, closeTo(12.0, 0.05));
+      expect(eChal.armor - eBronze.armor, closeTo(0.0, 0.05));
 
-      final pveEasy = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
-      final pveNm = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.nightmare, seed: 1);
-      final pveLeg = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.legendary, seed: 1);
+      final pveBronze = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
+      final pveMaster = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.master, seed: 1);
+      final pveChal = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.challenger, seed: 1);
 
-      final peEasy = pveEasy.units.firstWhere((u) => u.isPvE);
-      final peNm = pveNm.units.firstWhere((u) => u.isPvE);
-      final peLeg = pveLeg.units.firstWhere((u) => u.isPvE);
+      final peBronze = pveBronze.units.firstWhere((u) => u.isPvE);
+      final peMaster = pveMaster.units.firstWhere((u) => u.isPvE);
+      final peChal = pveChal.units.firstWhere((u) => u.isPvE);
 
-      expect(peNm.maxHp / peEasy.maxHp, closeTo(1.0945, 0.005));
-      expect(peLeg.maxHp / peEasy.maxHp, closeTo(1.189, 0.005));
+      expect(peMaster.maxHp / peBronze.maxHp, closeTo(1.03, 0.005));
+      expect(peChal.maxHp / peBronze.maxHp, closeTo(1.06, 0.005));
     });
   });
 

@@ -1,10 +1,13 @@
+import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import '../../data/items_data.dart';
 import '../../engine/combat_engine.dart';
 import '../../engine/shop_manager.dart';
 import '../../engine/synergy_calculator.dart';
+import '../../engine/unit_stat_calculator.dart';
 import '../../models/combat_state.dart';
 import '../../models/item.dart';
+import '../../models/player_state.dart';
 import '../../models/set_definition.dart';
 import '../../models/unit_instance.dart';
 import '../pixel_widgets.dart';
@@ -157,6 +160,10 @@ void showChampionDetailDialog({
   UnitInstance? unit,
   CombatUnit? liveUnit,
   Listenable? liveListenable,
+  PlayerState? player,
+  SynergyResult? synergies,
+  List<List<int>> spotlightHexes = const [],
+  String? elementalHexType,
   List<String> bagItemIds = const [],
   List<String> collabChampionIds = const [],
   bool readOnly = true,
@@ -180,8 +187,6 @@ void showChampionDetailDialog({
       builder: (ctx, setModalState) {
         Widget buildContent() {
           final starLevel = liveUnit?.starLevel ?? unit?.starLevel ?? 1;
-          final starHp = CombatEngine.starHpMult(starLevel, champion.cost);
-          final starAd = CombatEngine.starAdMult(starLevel, champion.cost);
           final costColor = PixelTheme.costColor(champion.shopTier);
           final sellPrice =
               unit != null ? ShopManager.sellValue(unit, set) : champion.cost;
@@ -199,24 +204,25 @@ void showChampionDetailDialog({
               : (unit?.itemIds ?? const <String>[]);
           final isChosen = liveUnit?.isChosen ?? unit?.isChosen ?? false;
 
-          final displayHp = liveUnit != null
-              ? liveUnit.maxHp.round()
-              : (champion.hp * starHp).round();
-          final displayAd = liveUnit != null
-              ? liveUnit.ad.round()
-              : (champion.ad * starAd).round();
-          final displayAp = liveUnit != null ? liveUnit.ap.round() : 100;
-          final displayArmor =
-              liveUnit != null ? liveUnit.armor.round() : champion.armor.round();
-          final displayMr =
-              liveUnit != null ? liveUnit.mr.round() : champion.mr.round();
-          final displayAs = liveUnit != null
-              ? liveUnit.effectiveAttackSpeed
-              : champion.attackSpeed;
+          final breakdown = liveUnit != null
+              ? UnitStatCalculator.fromLiveCombatUnit(liveUnit, champion, set)
+              : UnitStatCalculator.calculate(
+                  champion: champion,
+                  set: set,
+                  unit: unit,
+                  player: player,
+                  synergies: synergies,
+                  augmentBonus: UnitStatCalculator.augmentBonusFor(player),
+                  spotlightHexes: spotlightHexes,
+                  elementalHexType: elementalHexType,
+                  collabChampionIds: collabChampionIds,
+                );
+
           final displayMana = liveUnit != null
               ? '${liveUnit.mana.round()}/${liveUnit.maxMana.round()}'
-              : '${champion.startMana}/${champion.maxMana}';
-          final apRatio = displayAp / 100.0;
+              : '${breakdown.startMana.total.round()}/${breakdown.maxMana.total.round()}';
+          final apRatio = breakdown.ap.total / 100.0;
+          final adRatio = (breakdown.ad.total / max(30.0, breakdown.ad.base)).clamp(0.5, 4.0);
           final ab = champion.ability;
           final show4Star = starLevel >= 4;
           final starsToShow = show4Star ? const [1, 2, 3, 4] : const [1, 2, 3];
@@ -478,40 +484,123 @@ void showChampionDetailDialog({
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // Full stat pills
+                    // Full stat pills with tabular figures & (+Item) emerald breakdown
                     Wrap(
                       spacing: 5,
                       runSpacing: 5,
                       children: [
-                        _statPill('HP', '$displayHp', PixelTheme.green),
                         _statPill(
-                            'SMCK', '$displayAd', const Color(0xFFFB923C)),
-                        _statPill('SMPT', '$displayAp%', PixelTheme.purple),
+                          'HP',
+                          '${breakdown.maxHp.total.round()}',
+                          PixelTheme.green,
+                          bonusText: breakdown.maxHp.hasItemBonus
+                              ? '+${breakdown.maxHp.itemBonus.round()}'
+                              : null,
+                        ),
                         _statPill(
-                            'Giáp', '$displayArmor', const Color(0xFFCBD5E1)),
-                        _statPill('KP', '$displayMr', const Color(0xFF2DD4BF)),
+                          'SMCK',
+                          '${breakdown.ad.total.round()}',
+                          const Color(0xFFFB923C),
+                          bonusText: breakdown.ad.hasItemBonus
+                              ? '+${breakdown.ad.itemBonus.round()}'
+                              : null,
+                        ),
                         _statPill(
-                            'TĐ', displayAs.toStringAsFixed(2), PixelTheme.gold),
-                        _statPill('Tầm', '${champion.range}', PixelTheme.cyan),
+                          'SMPT',
+                          '${breakdown.ap.total.round()}%',
+                          PixelTheme.purple,
+                          bonusText: breakdown.ap.hasItemBonus
+                              ? '+${breakdown.ap.itemBonus.round()}%'
+                              : null,
+                        ),
+                        _statPill(
+                          'Giáp',
+                          '${breakdown.armor.total.round()}',
+                          const Color(0xFFCBD5E1),
+                          bonusText: breakdown.armor.hasItemBonus
+                              ? '+${breakdown.armor.itemBonus.round()}'
+                              : null,
+                        ),
+                        _statPill(
+                          'KP',
+                          '${breakdown.mr.total.round()}',
+                          const Color(0xFF2DD4BF),
+                          bonusText: breakdown.mr.hasItemBonus
+                              ? '+${breakdown.mr.itemBonus.round()}'
+                              : null,
+                        ),
+                        _statPill(
+                          'TĐ',
+                          breakdown.attackSpeed.total.toStringAsFixed(2),
+                          PixelTheme.gold,
+                          bonusText: breakdown.attackSpeed.hasItemBonus
+                              ? '+${breakdown.attackSpeed.itemBonus.toStringAsFixed(2)}'
+                              : null,
+                        ),
+                        _statPill(
+                          'Tầm',
+                          '${breakdown.range}',
+                          PixelTheme.cyan,
+                          bonusText: breakdown.range > champion.range
+                              ? '+${breakdown.range - champion.range}'
+                              : null,
+                        ),
                         if (liveUnit == null)
-                          _statPill('Mana', displayMana,
-                              const Color(0xFF60A5FA)),
-                        if (liveUnit != null) ...[
                           _statPill(
-                              'CM',
-                              '${(liveUnit.critChance * 100).round()}%',
-                              const Color(0xFFFBBF24)),
-                          if (liveUnit.lifesteal > 0)
-                            _statPill(
-                                'HM',
-                                '${(liveUnit.lifesteal * 100).round()}%',
-                                const Color(0xFFF87171)),
-                          if (liveUnit.damageAmp > 0)
-                            _statPill(
-                                'KĐST',
-                                '+${(liveUnit.damageAmp * 100).round()}%',
-                                const Color(0xFFF472B6)),
-                        ],
+                            'Mana',
+                            displayMana,
+                            const Color(0xFF60A5FA),
+                            bonusText: breakdown.startMana.hasItemBonus
+                                ? '+${breakdown.startMana.itemBonus.round()}'
+                                : (breakdown.maxMana.hasItemBonus
+                                    ? '${breakdown.maxMana.itemBonus.round()}'
+                                    : null),
+                          ),
+                        _statPill(
+                          'CM',
+                          '${(breakdown.critChance.total * 100).round()}%',
+                          const Color(0xFFFBBF24),
+                          bonusText: breakdown.critChance.hasItemBonus
+                              ? '+${(breakdown.critChance.itemBonus * 100).round()}%'
+                              : null,
+                        ),
+                        if (breakdown.critMultiplier.total > 1.405 ||
+                            breakdown.hasSpellCrit)
+                          _statPill(
+                            'STCM',
+                            '${(breakdown.critMultiplier.total * 100).round()}%',
+                            const Color(0xFFF59E0B),
+                            bonusText: breakdown.critMultiplier.hasItemBonus
+                                ? '+${(breakdown.critMultiplier.itemBonus * 100).round()}%'
+                                : null,
+                          ),
+                        if (breakdown.omnivamp.total > 0.005)
+                          _statPill(
+                            'HM',
+                            '${(breakdown.omnivamp.total * 100).round()}%',
+                            const Color(0xFFF87171),
+                            bonusText: breakdown.omnivamp.hasItemBonus
+                                ? '+${(breakdown.omnivamp.itemBonus * 100).round()}%'
+                                : null,
+                          ),
+                        if (breakdown.damageAmp.total > 0.005)
+                          _statPill(
+                            'KĐST',
+                            '+${(breakdown.damageAmp.total * 100).round()}%',
+                            const Color(0xFFF472B6),
+                            bonusText: breakdown.damageAmp.hasItemBonus
+                                ? '+${(breakdown.damageAmp.itemBonus * 100).round()}%'
+                                : null,
+                          ),
+                        if (breakdown.damageReduction.total > 0.005)
+                          _statPill(
+                            'Giảm ST',
+                            '${(breakdown.damageReduction.total * 100).round()}%',
+                            const Color(0xFF94A3B8),
+                            bonusText: breakdown.damageReduction.hasItemBonus
+                                ? '+${(breakdown.damageReduction.itemBonus * 100).round()}%'
+                                : null,
+                          ),
                         if (champion.isDragon)
                           _statPill('Ô', '2 ô', PixelTheme.purple),
                       ],
@@ -585,8 +674,24 @@ void showChampionDetailDialog({
                                 color: ab.type == AbilityType.healTeam
                                     ? PixelTheme.green
                                     : dmgTypeColor,
-                                valueForStar: (s) =>
-                                    '${(ab.power * CombatEngine.starSkillMult(s, champion.cost, isMagic: ab.isMagic) * apRatio).round()}',
+                                valueForStar: (s) {
+                                  final baseP = ab.effectivePowerForStar(
+                                    s,
+                                    CombatEngine.starSkillMult(
+                                      s,
+                                      champion.cost,
+                                      isMagic: ab.isMagic,
+                                    ),
+                                    cost: champion.cost,
+                                  );
+                                  final mult = ab.isMagic
+                                      ? apRatio
+                                      : adRatio *
+                                          (1.0 +
+                                              max(0.0, breakdown.ap.total - 100.0) *
+                                                  0.002);
+                                  return '${(baseP * mult).round()}';
+                                },
                               ),
                             if (ab.shieldPower > 0) ...[
                               const SizedBox(height: 3),
@@ -1329,13 +1434,22 @@ Widget _bisChip(
   );
 }
 
-Widget _statPill(String label, String value, Color color) {
+Widget _statPill(
+  String label,
+  String value,
+  Color color, {
+  String? bonusText,
+}) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 6.5, vertical: 2.5),
     decoration: BoxDecoration(
       color: color.withValues(alpha: 0.14),
       borderRadius: BorderRadius.circular(5),
-      border: Border.all(color: color.withValues(alpha: 0.45)),
+      border: Border.all(
+        color: bonusText != null
+            ? const Color(0xFF34D399).withValues(alpha: 0.6)
+            : color.withValues(alpha: 0.45),
+      ),
     ),
     child: RichText(
       text: TextSpan(
@@ -1354,8 +1468,19 @@ Widget _statPill(String label, String value, Color color) {
               color: color,
               fontSize: 10.5,
               fontWeight: FontWeight.w900,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
+          if (bonusText != null)
+            TextSpan(
+              text: ' ($bonusText)',
+              style: const TextStyle(
+                color: Color(0xFF34D399),
+                fontSize: 9.8,
+                fontWeight: FontWeight.w900,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
         ],
       ),
     ),

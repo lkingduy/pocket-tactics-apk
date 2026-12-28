@@ -1,16 +1,18 @@
-# Pocket Tactics v6.4.0
+# Pocket Tactics v7.0.0
 
 Game cờ nhân phẩm phong cách **Đấu Trường Chân Lý (TFT / TFT Mobile)** 19 mùa, chạy **100% offline**, hỗ trợ cảm ứng và tay cầm Android.
 
-## Tải file APK mới nhất (v6.4.0)
+## Tải file APK mới nhất (v7.0.0)
 
-Tải trực tiếp file [`releases/pocket-tactics-v6.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v6.4.0.apk) (phiên bản `v6.4.0`, `85.5 MiB` / `89.7 MB`).
+Tải trực tiếp file [`releases/pocket-tactics-v7.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v7.0.0.apk) (phiên bản `v7.0.0`, `86.3 MiB` / `90.4 MB`).
 
 > Mở link trên bằng trình duyệt điện thoại / máy chơi game Android → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
 
-## Thay đổi mới nhất (v6.4.0)
+## Thay đổi mới nhất (v7.0.0)
 
-- **Nâng cấp toàn diện sức mạnh & hiệu ứng tướng 3★ (nhất là tướng 4–5+ tiền)**: chuẩn hóa công thức nhân chỉ số máu/AD/kỹ năng/khiên/khống chế/tầm đánh/mục tiêu theo giá tiền (`CombatEngine.star*`). Sửa chuẩn **Lee Sin Mùa 4 (5 tiền) 3★** đá văng ngay mục tiêu khỏi sàn đấu + sóng xung kích choáng 2 ô (kẻ địch đứng ở rìa cũng bị đá văng). Sửa lỗi xoay chiêu `spinWhirlwind` không tăng theo cấp sao & lỗi nhân đôi khiên; bổ sung miễn khống chế & mana khởi đầu cho tướng 4–5 tiền 3★ (`4g`: miễn CC `3s`, `5g+`: miễn CC `8s`, khởi đầu `65%` mana) cùng nhãn **★3 Tối Thượng** trong bảng chi tiết tướng.
-- **Nâng cấp bàn cờ 3D sắc nét chuẩn Full HD (`1920×1080`) cho cả 19 mùa**: chuyển toàn bộ 19 sân đấu TFT chính thức sang ảnh WebP `1920×1080` siêu nét (loại bỏ làm mờ viền hai bên), nâng lọc hiển thị lên `FilterQuality.high`, bổ sung khung viền kiến trúc 3D và cạnh ô lục giác khắc nổi sắc nét theo độ phân giải gốc màn hình (đồng thời giảm dung lượng APK từ `95.0 MB` xuống `89.7 MB`).
-- **Giảm mạnh hiệu ứng rung màn hình khi giao tranh**: bỏ rung ở các đòn đánh thường (`heavySlam` / `brawlerPunch`), chí mạng thường và hạ gục tướng thường; giảm mạnh biên độ và tăng tốc độ tắt rung (`shakeTrauma` tối đa `0.50`, biên độ dịch chuyển giảm ~87%), chỉ giữ rung cực nhẹ khi tung chiêu cuối lớn.
-- **Tăng tỷ lệ lên 3★ cho các tướng 3 tiền trở lên ở độ khó Ác Mộng & Huyền Thoại**: AI ưu tiên chọn và gom bài 3–5 tiền 3★ khả thi theo bể tướng thật, tối ưu nhịp giữ cấp/roll tiền, giữ Máy Nhân Bản để hoàn tất tướng 3★ giá cao và tăng tỷ lệ rơi Máy Nhân Bản ở vòng PvE từ Stage 4+.
+- **Chuẩn hóa 100% 569 Tộc/Hệ xuyên suốt 19 mùa TFT**: cơ chế dữ liệu hóa `TraitMechanicSpec` & `TraitMechanics` (6 mốc kích hoạt trong/ngoài giao tranh), kiểm chứng tự động đạt 0 `mechanicKey` mồ côi và 0 atom chưa đăng ký.
+- **Nâng cấp trọn bộ 1.209 kỹ năng tướng 19 mùa**: hệ thống `AbilityEffectPipeline` đa hiệu ứng (chọn mục tiêu chuẩn xác, kéo/đẩy/ném, hút/cấp/hoàn năng lượng, hồi máu đồng đội, cộng dồn vĩnh viễn qua vòng, biến hình, phân thân, hồi sinh, 24 kỹ năng đặc trưng, giữ nguyên quyền năng 3★ tướng 4–5 tiền; sửa lỗi tướng đánh xa/kéo nhảy như Sát Thủ đầu trận, sửa lỗi 36 tướng `shieldBuff`/`healTeam` tự nhắm bản thân và phân loại chuẩn chỉ số cộng dồn vĩnh viễn).
+- **Đồng bộ chỉ số & hiển thị rõ chỉ số cộng từ trang bị**: thống nhất `UnitStatCalculator` giữa `CombatEngine` và bảng chi tiết tướng; hiển thị dạng `Tổng (+Trang bị)` màu xanh ngọc (`#34D399`) với chữ số đều nhau (`tabularFigures`), đầy đủ chỉ số mở rộng (CM, STCM, HM, KĐST, Giảm ST) và cập nhật tức thì khi ghép/tháo đồ.
+- **Chế độ Xếp Hạng riêng từng mùa (8 bậc Đồng → Thách Đấu) thay thế chọn Độ khó Bot**: 19 mùa xếp hạng độc lập khởi đầu **Đồng V · 0 LP** (6 bậc chia hạng V–I + bậc **Đại Cao Thủ** & **Thách Đấu**), công thức cộng/trừ LP & khiên chống rớt chuẩn TFT, AI leo trình công bằng (chỉ số tướng và tỷ lệ cửa hàng người chơi luôn 100% chuẩn TFT, không debuff người chơi) và tự động migrate bản lưu cũ.
+- **Lịch sử đấu chuẩn TFT (20 trận/mùa) & màn tổng kết hạng sau trận**: lưu ngoại tuyến theo từng mùa (`SharedPreferences`), thanh LP hoạt ảnh kèm huy hiệu thăng hạng/khiên bảo vệ khi kết thúc trận và màn `Lịch sử` xem chi tiết 8 người chơi, đội hình, tộc/hệ và bảng sát thương.
+

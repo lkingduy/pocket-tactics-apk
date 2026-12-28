@@ -1,45 +1,5 @@
 import 'unit_instance.dart';
 
-enum BotDifficulty {
-  easy,
-  hard,
-  veryHard,
-  nightmare,
-  legendary;
-
-  String get displayName => switch (this) {
-        BotDifficulty.easy => 'Dễ',
-        BotDifficulty.hard => 'Khó',
-        BotDifficulty.veryHard => 'Rất Khó',
-        BotDifficulty.nightmare => 'Ác Mộng',
-        BotDifficulty.legendary => 'Huyền Thoại',
-      };
-
-  String get shortLabel => switch (this) {
-        BotDifficulty.easy => 'DỄ',
-        BotDifficulty.hard => 'KHÓ',
-        BotDifficulty.veryHard => 'RẤT KHÓ',
-        BotDifficulty.nightmare => 'ÁC MỘNG',
-        BotDifficulty.legendary => 'HUYỀN THOẠI',
-      };
-
-  String get description => switch (this) {
-        BotDifficulty.easy => 'Bot đánh thông minh hơn (+vàng hỗ trợ), giữ lợi tức 10g & xếp bài hợp lý.',
-        BotDifficulty.hard => 'Bot chuẩn Bạch Kim (+vàng/vòng), khóa tộc/hệ, săn 3★ & ghép đồ 4 vai trò.',
-        BotDifficulty.veryHard => 'Bot Cao Thủ (+vàng/vòng): counter vị trí, tối ưu BIS, chọn lõi theo hệ & roll-down chuẩn.',
-        BotDifficulty.nightmare => 'Bot Thách Đấu (+vàng lớn): AI siêu gắt, full BIS + săn 3★ + counter (+6.3% chỉ số bot, +9.45% PvE).',
-        BotDifficulty.legendary => 'Bot CKTG ÁC CHIẾN (+vàng cực đại): AI tối đa, counter gắt + lõi chuẩn hệ (+12.6% máu / +11.3% công).',
-      };
-
-  static BotDifficulty fromString(String? value) => switch (value) {
-        'easy' => BotDifficulty.easy,
-        'veryHard' => BotDifficulty.veryHard,
-        'nightmare' => BotDifficulty.nightmare,
-        'legendary' => BotDifficulty.legendary,
-        _ => BotDifficulty.hard,
-      };
-}
-
 class ShopSlot {
   final String? championId;
   final bool isChosen;

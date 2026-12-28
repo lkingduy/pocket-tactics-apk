@@ -6,6 +6,7 @@ import '../services/set_repository.dart';
 import '../services/storage_service.dart';
 import '../widgets/pixel_widgets.dart';
 import 'game_screen.dart';
+import 'match_history_screen.dart';
 import 'season_select_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -71,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (saved != null) {
       final s = sets.where((e) => e.id == saved.setId).firstOrNull;
       summary =
-          '${s?.name ?? saved.setId} • ${saved.difficulty.displayName} • Vòng ${saved.stageLabel} • ${saved.human.hp} HP';
+          '${s?.name ?? saved.setId} • ${saved.rankDisplayShort} • Vòng ${saved.stageLabel} • ${saved.human.hp} HP';
     }
     if (!mounted) return;
     setState(() {
@@ -108,6 +109,15 @@ class _HomeScreenState extends State<HomeScreen> {
           initialSets: _sets,
           onSetsChanged: _loadData,
         ),
+      ),
+    );
+    await _loadData();
+  }
+
+  Future<void> _openMatchHistory() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => MatchHistoryScreen(sets: _sets),
       ),
     );
     await _loadData();
@@ -176,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   glowColor: PixelTheme.gold,
                                 ),
                                 child: const Text(
-                                  'V5.5 • FULL 2.5D PIXEL TFT',
+                                  'V7.0 • FULL 2.5D PIXEL TFT',
                                   style: TextStyle(
                                     color: PixelTheme.gold,
                                     fontSize: 10,
@@ -219,7 +229,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                '${_sets.length} Mùa TFT ($totalChamps tướng) • Linh Thú • Vòng Đi Chợ\nSân đấu, Tướng, Quái & UI 2.5D • Dễ → Huyền Thoại',
+                                '${_sets.length} Mùa TFT ($totalChamps tướng) • Linh Thú • Vòng Đi Chợ\nXếp Hạng Đồng → Thách Đấu • Lịch Sử Đấu 19 Mùa',
                                 style: const TextStyle(
                                   color: Color(0xFFDCE5F2),
                                   fontSize: 11.5,
@@ -265,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               _MenuCard(
                                 title: 'CHƠI MỚI • CHỌN MÙA',
                                 subtitle:
-                                    '${_sets.length} Mùa TFT • Dễ / Khó / Rất Khó / Ác Mộng / Huyền Thoại',
+                                    '${_sets.length} Mùa TFT • Leo Rank Đồng → Thách Đấu độc lập mỗi mùa',
                                 color: PixelTheme.gold,
                                 icon: Icons.grid_view_rounded,
                                 onTap: _openSeasonSelect,
@@ -275,25 +285,40 @@ class _HomeScreenState extends State<HomeScreen> {
                                 children: [
                                   Expanded(
                                     child: PixelButton(
-                                      label: 'Bảng ghép đồ',
+                                      key: const Key('home_match_history_btn'),
+                                      label: 'Lịch sử',
+                                      icon: Icons.history_rounded,
+                                      color: const Color(0xE6182338),
+                                      fontSize: 10.2,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 10),
+                                      onPressed: _openMatchHistory,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: PixelButton(
+                                      label: 'Ghép đồ',
                                       icon: Icons.auto_fix_high,
                                       color: const Color(0xE6182338),
+                                      fontSize: 10.2,
                                       padding: const EdgeInsets.symmetric(
-                                          vertical: 10),
+                                          horizontal: 6, vertical: 10),
                                       onPressed: () => showItemRecipesDialog(
                                         context,
                                         sets: _sets,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
+                                  const SizedBox(width: 6),
                                   Expanded(
                                     child: PixelButton(
                                       label: 'Điều khiển',
                                       icon: Icons.gamepad,
                                       color: const Color(0xE6182338),
+                                      fontSize: 10.2,
                                       padding: const EdgeInsets.symmetric(
-                                          vertical: 10),
+                                          horizontal: 6, vertical: 10),
                                       onPressed: () =>
                                           showControlsDialog(context),
                                     ),

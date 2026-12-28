@@ -12,12 +12,16 @@ import '../models/augment.dart';
 import '../models/carousel_state.dart';
 import '../models/combat_state.dart';
 import '../models/loot_orb.dart';
+import '../models/match_history.dart';
 import '../models/match_state.dart';
 import '../models/player_state.dart';
+import '../models/rank_models.dart';
 import '../models/set_definition.dart';
 import '../models/tactician.dart';
 import '../models/unit_instance.dart';
+import '../services/match_history_store.dart';
 import '../services/pixel_asset_cache.dart';
+import '../services/season_rank_store.dart';
 import '../services/storage_service.dart';
 import 'bot_ai.dart';
 import 'carousel_engine.dart';
@@ -35,6 +39,10 @@ class GameController extends ChangeNotifier {
   CombatEngine? activeCombat;
   CarouselEngine? activeCarousel;
   List<DamageMeterEntry> lastDamageMeter = [];
+  RankUpdateResult? lastRankUpdate;
+  MatchHistoryEntry? lastHistoryEntry;
+  bool _matchFinalized = false;
+  final Map<String, double> _humanUnitTotalDamage = {};
 
   // Tacticians, Loot Orbs, Damage Bolts & Planning VFX
   late TacticianEntity humanTactician;
@@ -90,7 +98,9 @@ class GameController extends ChangeNotifier {
 
   factory GameController.newMatch(
     SetDefinition set, {
-    BotDifficulty difficulty = BotDifficulty.hard,
+    RankTier rankTier = RankTier.bronze,
+    int rankDivision = 5,
+    int rankLp = 0,
     String tacticianId = TacticiansData.defaultTacticianId,
   }) {
     final rng = Random();
@@ -167,7 +177,10 @@ class GameController extends ChangeNotifier {
 
     final match = MatchState(
       setId: set.id,
-      difficulty: difficulty,
+      rankTier: rankTier,
+      rankDivision: rankDivision,
+      rankLp: rankLp,
+      startedAtMs: DateTime.now().millisecondsSinceEpoch,
       stage: 1,
       round: 1,
       phase: MatchPhase.planning,
@@ -930,7 +943,7 @@ class GameController extends ChangeNotifier {
         bot,
         BotAI.pickBotAugment(
           aug.tier,
-          match.difficulty,
+          match.rankTier,
           _rng,
           seasonNumber: set.seasonNumber,
           bot: bot,
@@ -1129,7 +1142,7 @@ class GameController extends ChangeNotifier {
     human.itemBag.add(itemId);
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       if (match.armoryItemOptions.isNotEmpty) {
-        final pick = match.difficulty == BotDifficulty.easy
+        final pick = match.rankTier == RankTier.bronze
             ? match.armoryItemOptions[_rng.nextInt(match.armoryItemOptions.length)]
             : BotAI.pickBestArmoryItem(b, set, match.armoryItemOptions, _rng);
         b.itemBag.add(pick);
@@ -1585,8 +1598,7 @@ class GameController extends ChangeNotifier {
       }
     }
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
-      final isHigh = match.difficulty == BotDifficulty.nightmare ||
-          match.difficulty == BotDifficulty.legendary;
+      final isHigh = match.rankTier.index >= RankTier.master.index;
       b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 2 : 0);
       b.itemBag.add(ItemsData.standardComponentIds[
           _rng.nextInt(ItemsData.standardComponentIds.length)]);
@@ -1601,7 +1613,7 @@ class GameController extends ChangeNotifier {
           b.itemBag.add(ItemsData.standardComponentIds[
               _rng.nextInt(ItemsData.standardComponentIds.length)]);
         }
-      } else if (match.difficulty == BotDifficulty.veryHard) {
+      } else if (match.rankTier.index >= RankTier.platinum.index) {
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
       }
@@ -1826,7 +1838,7 @@ class GameController extends ChangeNotifier {
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
-        difficulty: match.difficulty,
+        rankTier: match.rankTier,
       );
     } else {
       final opponent = _getCurrentOpponent();
@@ -1839,7 +1851,7 @@ class GameController extends ChangeNotifier {
         activeGalaxyId: match.activeGalaxyId,
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
-        difficulty: match.difficulty,
+        rankTier: match.rankTier,
       );
     }
     notifyListeners();
@@ -2078,11 +2090,30 @@ class GameController extends ChangeNotifier {
   }
 
   void _resolveRoundDamageImmediately() {
-    final res = activeCombat!.result!;
-    lastDamageMeter = activeCombat!.liveDamageMeter;
+    final combat = activeCombat!;
+    final res = combat.result!;
+    lastDamageMeter = combat.liveDamageMeter;
+
+    // Persist cross-round permanent stacks for human units
+    for (final entry in combat.permanentUnitStacks.entries) {
+      if (human.findUnitById(entry.key) != null) {
+        for (final stat in entry.value.entries) {
+          final k = 'unit_stack_${entry.key}_${stat.key}';
+          human.traitStacks[k] = (human.traitStacks[k] ?? 0) + stat.value;
+        }
+      }
+    }
+    // Track cumulative human champion damage for Match History breakdown
+    for (final u in combat.units) {
+      if (u.team == 0 && !u.isSummon && u.sourceUnitId != null && u.totalDamageDealt > 0) {
+        _humanUnitTotalDamage[u.sourceUnitId!] =
+            (_humanUnitTotalDamage[u.sourceUnitId!] ?? 0) + u.totalDamageDealt;
+      }
+    }
+
     final isPvE = match.isPvERound;
-    final bonusGold0 = activeCombat!.combatBonusGold[0] ?? 0;
-    final bonusGold1 = activeCombat!.combatBonusGold[1] ?? 0;
+    final bonusGold0 = combat.combatBonusGold[0] ?? 0;
+    final bonusGold1 = combat.combatBonusGold[1] ?? 0;
     if (bonusGold0 > 0) {
       human.gold += bonusGold0;
       showToast('Nhận +$bonusGold0 Vàng từ Trang Bị!');
@@ -2231,17 +2262,17 @@ class GameController extends ChangeNotifier {
 
     // Resolve ALL bots simultaneously (Ghost Board when odd!)
     if (isPvE) {
-      final isHigh = match.difficulty == BotDifficulty.nightmare ||
-          match.difficulty == BotDifficulty.legendary;
-      final isVeryHard = match.difficulty == BotDifficulty.veryHard;
+      final isHigh = match.rankTier.index >= RankTier.master.index;
+      final isMidPlus = match.rankTier.index >= RankTier.gold.index;
       final pveDiffGoldBonus = match.stage < 2
           ? 0
-          : switch (match.difficulty) {
-              BotDifficulty.easy => 1,
-              BotDifficulty.hard => 1,
-              BotDifficulty.veryHard => 2,
-              BotDifficulty.nightmare => 2,
-              BotDifficulty.legendary => 3,
+          : switch (match.rankTier) {
+              RankTier.bronze => 0,
+              RankTier.silver => 1,
+              RankTier.gold || RankTier.platinum => 1,
+              RankTier.diamond || RankTier.master => 2,
+              RankTier.grandmaster => 2,
+              RankTier.challenger => 3,
             };
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         final sim = CombatEngine(
@@ -2252,18 +2283,18 @@ class GameController extends ChangeNotifier {
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
           collabChampionIds: match.collabChampionIds,
-          difficulty: match.difficulty,
+          rankTier: match.rankTier,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
-        // Realistic PvE Loot Orb parity scaling with stage & difficulty!
+        // Realistic PvE Loot Orb parity scaling with stage & rank tier!
         final goldGain = match.stage == 1
             ? (match.round <= 2 ? 3 : 4)
             : (match.stage >= 4 ? 8 : 6);
         b.gold += goldGain + pveDiffGoldBonus;
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        if (match.stage >= 2 && (isVeryHard || isHigh)) {
+        if (match.stage >= 2 && (isMidPlus || isHigh)) {
           b.itemBag.add(ItemsData.standardComponentIds[
               _rng.nextInt(ItemsData.standardComponentIds.length)]);
         }
@@ -2274,12 +2305,15 @@ class GameController extends ChangeNotifier {
         final baseDupeChance = match.stage >= 5
             ? 0.40
             : (match.stage == 4 ? 0.32 : (match.stage == 3 ? 0.22 : 0.0));
-        final diffDupeBonus = match.stage >= 4
-            ? (match.difficulty == BotDifficulty.legendary
-                ? 0.25
-                : (match.difficulty == BotDifficulty.nightmare ? 0.15 : 0.0))
+        final rankDupeBonus = match.stage >= 4
+            ? switch (match.rankTier) {
+                RankTier.challenger => 0.30,
+                RankTier.grandmaster => 0.22,
+                RankTier.master => 0.15,
+                _ => 0.0,
+              }
             : 0.0;
-        final botDupeChance = (baseDupeChance + diffDupeBonus).clamp(0.0, 0.90);
+        final botDupeChance = (baseDupeChance + rankDupeBonus).clamp(0.0, 0.90);
         if (botDupeChance > 0 && _rng.nextDouble() < botDupeChance) {
           b.itemBag.add('duplicator');
         }
@@ -2304,7 +2338,7 @@ class GameController extends ChangeNotifier {
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
           collabChampionIds: match.collabChampionIds,
-          difficulty: match.difficulty,
+          rankTier: match.rankTier,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
@@ -2376,7 +2410,7 @@ class GameController extends ChangeNotifier {
             stage: match.stage,
             spotlightHexes: match.spotlightHexes,
             collabChampionIds: match.collabChampionIds,
-            difficulty: match.difficulty,
+            rankTier: match.rankTier,
             seed: _rng.nextInt(1 << 20),
           );
           final simRes = sim.runToCompletion();
@@ -2420,6 +2454,7 @@ class GameController extends ChangeNotifier {
     if (!human.alive || match.alivePlayers.length <= 1) {
       match.phase = MatchPhase.gameOver;
       unawaited(StorageService.clearSavedMatch());
+      unawaited(finalizeMatchIfNeeded());
       notifyListeners();
       return;
     }
@@ -2682,8 +2717,125 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Idempotent post-match finalizer: updates per-season Rank progression and
+  /// appends a full TFT-style MatchHistoryEntry (FIFO 20 per season).
+  Future<RankUpdateResult?> finalizeMatchIfNeeded() async {
+    if (_matchFinalized) return lastRankUpdate;
+    _matchFinalized = true;
+
+    final placement = match.rankOf(human.id);
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final durationSeconds = max(1, ((nowMs - match.startedAtMs) / 1000).round());
+    final update = await SeasonRankStore.applyMatchResult(set.id, placement);
+
+    final lobbySummary = match.rankedPlayers
+        .map((p) => _buildPlayerSummary(p))
+        .toList();
+    final humanSummary = lobbySummary.where((s) => s.isHuman).firstOrNull ??
+        _buildPlayerSummary(human);
+
+    final entry = MatchHistoryEntry(
+      matchId: '${set.id}_$nowMs',
+      setId: set.id,
+      timestampMs: nowMs,
+      placement: placement,
+      lpDelta: update.lpDelta,
+      rankBefore: update.before,
+      rankAfter: update.after,
+      demotionShieldTriggered: update.demotionShieldTriggered,
+      promotedTier: update.promotedTier,
+      promotedDivision: update.promotedDivision,
+      stageReached: match.stageLabel,
+      durationSeconds: durationSeconds,
+      playerLevel: human.level,
+      finalBoard: humanSummary.boardUnits,
+      activeTraits: humanSummary.activeTraits,
+      augments: humanSummary.augmentIds,
+      lobbySummary: lobbySummary,
+    );
+    await MatchHistoryStore.recordMatch(entry);
+
+    lastRankUpdate = update;
+    lastHistoryEntry = entry;
+    match.rankTier = update.after.tier;
+    match.rankDivision = update.after.division;
+    match.rankLp = update.after.lp;
+    notifyListeners();
+    return update;
+  }
+
+  MatchPlayerSummary _buildPlayerSummary(PlayerState p) {
+    final sortedBoard = List<UnitInstance>.from(p.boardUnits)
+      ..sort((a, b) {
+        final byStar = b.starLevel.compareTo(a.starLevel);
+        if (byStar != 0) return byStar;
+        final ca = set.getChampion(a.championId)?.cost ?? 1;
+        final cb = set.getChampion(b.championId)?.cost ?? 1;
+        final byCost = cb.compareTo(ca);
+        if (byCost != 0) return byCost;
+        return b.itemIds.length.compareTo(a.itemIds.length);
+      });
+    final boardSnapshots = sortedBoard
+        .map((u) => MatchUnitSnapshot(
+              championId: u.championId,
+              starLevel: u.starLevel,
+              itemIds: List<String>.from(u.itemIds),
+              isChosen: u.isChosen,
+              totalDamage: p.isHuman ? (_humanUnitTotalDamage[u.id] ?? 0) : 0,
+            ))
+        .toList();
+    final syn = SynergyCalculator.calculate(
+      p.boardUnits,
+      set,
+      collabChampionIds: match.collabChampionIds,
+    );
+    final activeTraits = syn.traits.where((t) => t.isActive).toList()
+      ..sort((a, b) {
+        final byTier = b.activeTierIndex.compareTo(a.activeTierIndex);
+        if (byTier != 0) return byTier;
+        return b.count.compareTo(a.count);
+      });
+    final traitSnapshots = activeTraits
+        .map((t) => MatchTraitSnapshot(
+              traitId: t.trait.id,
+              count: t.count,
+              tier: t.activeTier?.tier ?? 'bronze',
+              tierIndex: t.activeTierIndex,
+            ))
+        .toList();
+    return MatchPlayerSummary(
+      playerId: p.id,
+      name: p.name,
+      isHuman: p.isHuman,
+      tacticianId: p.tacticianId,
+      placement: match.rankOf(p.id),
+      level: p.level,
+      hpRemaining: p.hp,
+      boardUnits: boardSnapshots,
+      activeTraits: traitSnapshots,
+      augmentIds: List<String>.from(p.augmentIds),
+    );
+  }
+
   void _damagePlayer(PlayerState p, int dmg) {
     if (!p.alive) return;
+    if (p.hp - dmg <= 0) {
+      final hasMel = p.boardUnits.any(
+        (u) => set.getChampion(u.championId)?.traits.contains('banished_mage') == true,
+      );
+      if (hasMel && (p.traitStacks['mel_saved'] ?? 0) == 0) {
+        final oldHp = p.hp;
+        p.traitStacks['mel_saved'] = 1;
+        p.hp = 1;
+        p.lastHpDelta = -(oldHp - 1);
+        p.lastRoundResult = 'L';
+        if (p.isHuman) {
+          humanTactician.displayHp = 1;
+          showToast('✨ PHÁP SƯ TRỤC XUẤT (Mel): Cứu mạng Linh Thú còn 1 HP!');
+        }
+        return;
+      }
+    }
     p.hp = max(0, p.hp - dmg);
     p.lastHpDelta = -dmg;
     p.lastRoundResult = 'L';

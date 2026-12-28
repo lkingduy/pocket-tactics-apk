@@ -17,6 +17,7 @@ import 'package:pocket_tactics/engine/trait_mechanics.dart';
 import 'package:pocket_tactics/models/augment.dart';
 import 'package:pocket_tactics/models/match_state.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/rendering/board_painter.dart';
@@ -349,19 +350,22 @@ void main() {
     });
   });
 
-  group('v6.1.0 Upgraded Bot AI & gold bonuses across ALL 5 modes', () {
-    test('ALL 5 BotDifficulty modes receive gold bonuses on stage >= 2 round 1', () {
+  group('v7.0.0 Upgraded Bot AI & gold bonuses across ALL 8 RankTiers', () {
+    test('ALL 8 RankTier modes receive expected gold bonuses on stage >= 2 round 1', () {
       final s10 = _loadSet('assets/sets/set_10_remix.json');
-      final minGoldGain = <BotDifficulty, int>{
-        BotDifficulty.easy: 3, // +1 stipend +2 stage
-        BotDifficulty.hard: 5, // +2 stipend +3 stage
-        BotDifficulty.veryHard: 8, // +3 stipend +5 stage
-        BotDifficulty.nightmare: 10, // +4 stipend +6 stage
-        BotDifficulty.legendary: 13, // +5 stipend +8 stage
+      final minGoldGain = <RankTier, int>{
+        RankTier.bronze: 0,
+        RankTier.silver: 3, // +1 stipend +2 stage
+        RankTier.gold: 5, // +2 stipend +3 stage
+        RankTier.platinum: 6, // +2 stipend +4 stage
+        RankTier.diamond: 8, // +3 stipend +5 stage
+        RankTier.master: 10, // +4 stipend +6 stage
+        RankTier.grandmaster: 11, // +4 stipend +7 stage
+        RankTier.challenger: 13, // +5 stipend +8 stage
       };
 
-      for (final diff in BotDifficulty.values) {
-        final gc = GameController.newMatch(s10, difficulty: diff);
+      for (final tier in RankTier.values) {
+        final gc = GameController.newMatch(s10, rankTier: tier);
         gc.match.stage = 3;
         gc.match.round = 1;
         final bot = gc.match.players.firstWhere((p) => !p.isHuman);
@@ -377,15 +381,15 @@ void main() {
         final spentXpValue = (bot.level > 1 || bot.xp > 0) ? 4 : 0;
         expect(
           bot.gold + spentXpValue + bot.totalRerolls * 2,
-          greaterThanOrEqualTo(minGoldGain[diff]! - 4),
-          reason: '$diff did not receive expected gold/XP stipend',
+          greaterThanOrEqualTo((minGoldGain[tier]! - 4).clamp(0, 100)),
+          reason: '$tier did not receive expected gold/XP stipend',
         );
       }
     });
 
     test('pickBotAugment accepts bot/set/stage and returns valid augments across modes', () {
       final s10 = _loadSet('assets/sets/set_10_remix.json');
-      final gc = GameController.newMatch(s10, difficulty: BotDifficulty.legendary);
+      final gc = GameController.newMatch(s10, rankTier: RankTier.challenger);
       final bot = gc.match.players.firstWhere((p) => !p.isHuman);
       final kdaChamps = s10.champions.where((c) => c.traits.contains('kda')).take(3).toList();
       bot.units.clear();
@@ -394,7 +398,7 @@ void main() {
       }
       final picked = BotAI.pickBotAugment(
         AugmentTier.gold,
-        BotDifficulty.legendary,
+        RankTier.challenger,
         Random(1),
         seasonNumber: 10,
         bot: bot,

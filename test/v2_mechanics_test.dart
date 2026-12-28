@@ -5,6 +5,7 @@ import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/engine/shop_manager.dart';
 import 'package:pocket_tactics/models/match_state.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,7 +21,7 @@ void main() {
 
   test('8-player simulation deducts bot HP reliably and eliminates bots', () {
     final set1 = _load('assets/sets/set_01_classic.json');
-    final gc = GameController.newMatch(set1, difficulty: BotDifficulty.hard);
+    final gc = GameController.newMatch(set1, rankTier: RankTier.gold);
     // Pick Carousel opening card
     expect(gc.match.phase, MatchPhase.carousel);
     gc.pickCarouselOffer(0);
@@ -48,7 +49,7 @@ void main() {
 
   test('Set 6 opens Hextech Portal at 1-1 and supports 1x free Augment reroll', () {
     final set6 = _load('assets/sets/set_06_hextech.json');
-    final gc = GameController.newMatch(set6, difficulty: BotDifficulty.veryHard);
+    final gc = GameController.newMatch(set6, rankTier: RankTier.platinum);
     expect(gc.match.phase, MatchPhase.portalSelect);
     expect(gc.match.offeredPortalIds.length, 3);
     gc.pickPortal(gc.match.offeredPortalIds.first);
@@ -67,7 +68,7 @@ void main() {
 
   test('Set 10 initializes 3 Spotlight Hexes and Heartsteel cashout works', () {
     final set10 = _load('assets/sets/set_10_remix.json');
-    final gc = GameController.newMatch(set10, difficulty: BotDifficulty.easy);
+    final gc = GameController.newMatch(set10, rankTier: RankTier.bronze);
     expect(gc.match.spotlightHexes.length, 3);
 
     gc.human.heartsteelHearts = 60;

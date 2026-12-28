@@ -19,6 +19,7 @@ import '../models/set_definition.dart';
 import '../models/unit_instance.dart';
 import '../rendering/board_painter.dart';
 import '../rendering/carousel_painter.dart';
+import 'match_history_screen.dart';
 import '../widgets/game/augment_bar.dart';
 import '../widgets/game/board_camera.dart';
 import '../widgets/game/champion_card.dart';
@@ -575,7 +576,12 @@ class _GameScreenState extends State<GameScreen>
       unit: ownedUnit,
       liveUnit: liveUnit,
       liveListenable: gc,
+      player: liveUnit.team == 0 ? gc.human : null,
+      synergies: liveUnit.team == 0 ? gc.viewedSynergies : null,
+      spotlightHexes: gc.match.spotlightHexes,
+      elementalHexType: gc.match.elementalHexType,
       bagItemIds: gc.human.itemBag,
+      collabChampionIds: gc.match.collabChampionIds,
       readOnly: ownedUnit == null,
       canSell: false,
       canModifyItems: false,
@@ -648,6 +654,11 @@ class _GameScreenState extends State<GameScreen>
       set: gc.set,
       champion: champ,
       unit: unit,
+      liveListenable: gc,
+      player: gc.viewedPlayer,
+      synergies: gc.viewedSynergies,
+      spotlightHexes: gc.match.spotlightHexes,
+      elementalHexType: gc.match.elementalHexType,
       bagItemIds: gc.human.itemBag,
       collabChampionIds: gc.match.collabChampionIds,
       readOnly: readOnly,
@@ -2396,118 +2407,260 @@ class _GameScreenState extends State<GameScreen>
     final accent = rank == 1
         ? PixelTheme.gold
         : (isWin ? PixelTheme.green : PixelTheme.red);
+    final upd = gc.lastRankUpdate;
+    final afterRank = upd?.after;
+    final beforeRatio = upd?.before.progressRatio ?? (gc.match.rankLp / gc.match.rankTier.maxLp).clamp(0.0, 1.0);
+    final afterRatio = afterRank?.progressRatio ?? beforeRatio;
+    final lpDelta = upd?.lpDelta;
+    final lpColor = (lpDelta ?? 0) >= 0 ? const Color(0xFF34D399) : const Color(0xFFF87171);
+
     return Container(
       color: const Color(0xDD060912),
       alignment: Alignment.center,
-      child: Container(
-        width: 440,
-        padding: const EdgeInsets.all(16),
-        decoration: PixelTheme.raised25D(
-          base: PixelTheme.panel,
-          borderColor: accent,
-          borderWidth: 2.2,
-          radius: 12,
-          depth: 5.5,
-          glowColor: accent,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              rank == 1 ? 'QUÁN QUÂN • HẠNG 1!' : 'KẾT THÚC • HẠNG #$rank',
-              style: TextStyle(
-                color: accent,
-                fontSize: 21,
-                fontWeight: FontWeight.w900,
-                shadows: const [Shadow(color: Colors.black, offset: Offset(0, 2), blurRadius: 3)],
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${gc.set.name} • Độ khó: ${gc.match.difficulty.displayName} • Vòng ${gc.match.stageLabel}',
-              style: const TextStyle(color: PixelTheme.textMuted, fontSize: 11),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 132,
-              child: ListView(
-                children: [
-                  for (final p in gc.match.rankedPlayers)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 468, maxHeight: 365),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(15, 12, 15, 12),
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.panel,
+            borderColor: accent,
+            borderWidth: 2.2,
+            radius: 12,
+            depth: 5.5,
+            glowColor: accent,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  rank == 1 ? 'QUÁN QUÂN • HẠNG 1!' : 'KẾT THÚC • HẠNG #$rank',
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                    shadows: const [Shadow(color: Colors.black, offset: Offset(0, 2), blurRadius: 3)],
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  '${gc.set.name} • ${afterRank?.displayLabel ?? gc.match.rankDisplayShort} • Vòng ${gc.match.stageLabel}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: PixelTheme.textMuted, fontSize: 10.5),
+                ),
+                const SizedBox(height: 8),
+                // Animated Post-Match Rank & LP Bar
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0C1424),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: (afterRank?.tier ?? gc.match.rankTier).borderColor.withValues(alpha: 0.75),
+                      width: 1.2,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
-                          Text(
-                            '#${gc.match.rankOf(p.id)}',
-                            style: TextStyle(
-                              color: p.isHuman
-                                  ? PixelTheme.gold
-                                  : PixelTheme.textMuted,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 11.5,
-                            ),
+                          Icon(
+                            Icons.military_tech_rounded,
+                            color: (afterRank?.tier ?? gc.match.rankTier).color,
+                            size: 16,
                           ),
-                          const SizedBox(width: 6),
-                          PixelTacticianIcon(tacticianId: p.tacticianId, size: 18),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 4),
                           Expanded(
                             child: Text(
-                              p.name,
+                              afterRank?.displayLabel ?? gc.match.rankDisplayShort,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: p.isHuman
-                                    ? PixelTheme.gold
-                                    : PixelTheme.textPrimary,
-                                fontWeight: p.isHuman
-                                    ? FontWeight.w900
-                                    : FontWeight.normal,
-                                fontSize: 12,
+                                color: (afterRank?.tier ?? gc.match.rankTier).color,
+                                fontSize: 11.2,
+                                fontWeight: FontWeight.w900,
+                                fontFeatures: const [FontFeature.tabularFigures()],
                               ),
                             ),
                           ),
-                          Text(
-                            '${p.hp} HP',
-                            style: const TextStyle(
-                              color: PixelTheme.textMuted,
-                              fontSize: 11.5,
+                          if (lpDelta != null)
+                            Text(
+                              lpDelta >= 0 ? '+$lpDelta LP' : '$lpDelta LP',
+                              style: TextStyle(
+                                color: lpColor,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
                             ),
-                          ),
                         ],
                       ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                PixelButton(
-                  label: 'Chơi lại',
-                  color: PixelTheme.gold,
-                  textColor: Colors.black,
-                  icon: Icons.replay,
-                  onPressed: () {
-                    final next = GameController.newMatch(
-                      gc.set,
-                      difficulty: gc.match.difficulty,
-                      tacticianId: gc.human.tacticianId,
-                    );
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (_) => GameScreen(controller: next),
+                      const SizedBox(height: 4),
+                      TweenAnimationBuilder<double>(
+                        tween: Tween<double>(begin: beforeRatio, end: afterRatio),
+                        duration: const Duration(milliseconds: 700),
+                        curve: Curves.easeOutCubic,
+                        builder: (_, val, _) => ClipRRect(
+                          borderRadius: BorderRadius.circular(3.5),
+                          child: LinearProgressIndicator(
+                            value: val.clamp(0.0, 1.0),
+                            minHeight: 7,
+                            backgroundColor: const Color(0xFF1E293B),
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              (afterRank?.tier ?? gc.match.rankTier).color,
+                            ),
+                          ),
+                        ),
                       ),
-                    );
-                  },
+                      if (upd != null &&
+                          (upd.promotedTier ||
+                              upd.promotedDivision ||
+                              upd.demotionShieldTriggered ||
+                              upd.demotedDivision)) ...[
+                        const SizedBox(height: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                          decoration: BoxDecoration(
+                            color: upd.demotionShieldTriggered
+                                ? const Color(0x33FDE047)
+                                : upd.demotedDivision
+                                    ? const Color(0x33EF4444)
+                                    : const Color(0x3334D399),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            upd.statusMessage,
+                            style: TextStyle(
+                              color: upd.demotionShieldTriggered
+                                  ? const Color(0xFFFDE047)
+                                  : upd.demotedDivision
+                                      ? const Color(0xFFFCA5A5)
+                                      : const Color(0xFF34D399),
+                              fontSize: 9.2,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-                const SizedBox(width: 10),
-                PixelButton(
-                  label: 'Về màn hình chính',
-                  icon: Icons.home,
-                  onPressed: () => Navigator.of(context).pop(),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 112,
+                  child: ListView(
+                    children: [
+                      for (final p in gc.match.rankedPlayers)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 1.5),
+                          child: Row(
+                            children: [
+                              Text(
+                                '#${gc.match.rankOf(p.id)}',
+                                style: TextStyle(
+                                  color: p.isHuman
+                                      ? PixelTheme.gold
+                                      : PixelTheme.textMuted,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 11,
+                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              PixelTacticianIcon(tacticianId: p.tacticianId, size: 17),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  p.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: p.isHuman
+                                        ? PixelTheme.gold
+                                        : PixelTheme.textPrimary,
+                                    fontWeight: p.isHuman
+                                        ? FontWeight.w900
+                                        : FontWeight.normal,
+                                    fontSize: 11.2,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                '${p.hp} HP',
+                                style: const TextStyle(
+                                  color: PixelTheme.textMuted,
+                                  fontSize: 10.8,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    PixelButton(
+                      label: 'Chơi lại',
+                      color: PixelTheme.gold,
+                      textColor: Colors.black,
+                      icon: Icons.replay,
+                      fontSize: 10.5,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      onPressed: () {
+                        final nextRank = gc.lastRankUpdate?.after;
+                        final next = GameController.newMatch(
+                          gc.set,
+                          rankTier: nextRank?.tier ?? gc.match.rankTier,
+                          rankDivision: nextRank?.division ?? gc.match.rankDivision,
+                          rankLp: nextRank?.lp ?? gc.match.rankLp,
+                          tacticianId: gc.human.tacticianId,
+                        );
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (_) => GameScreen(controller: next),
+                          ),
+                        );
+                      },
+                    ),
+                    PixelButton(
+                      label: 'Lịch sử',
+                      icon: Icons.history_rounded,
+                      color: const Color(0xFF17263C),
+                      fontSize: 10.5,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => MatchHistoryScreen(
+                              sets: [gc.set],
+                              initialSetId: gc.set.id,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    PixelButton(
+                      label: 'Về màn hình chính',
+                      icon: Icons.home,
+                      fontSize: 10.5,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

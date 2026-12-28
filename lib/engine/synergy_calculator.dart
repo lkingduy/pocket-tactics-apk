@@ -19,6 +19,18 @@ class ActiveTrait {
   bool get isActive => activeTier != null;
 }
 
+class ActiveTraitMechanic {
+  final TraitDefinition trait;
+  final int tierIndex;
+  final TraitMechanicSpec spec;
+
+  const ActiveTraitMechanic({
+    required this.trait,
+    required this.tierIndex,
+    required this.spec,
+  });
+}
+
 class SynergyResult {
   final List<ActiveTrait> traits;
 
@@ -31,11 +43,15 @@ class SynergyResult {
   /// Active special trait mechanic tiers keyed by [TraitDefinition.mechanicKey].
   final Map<String, int> activeMechanics;
 
+  /// Data-driven active trait mechanic specifications for all 19 sets.
+  final List<ActiveTraitMechanic> activeMechanicSpecs;
+
   const SynergyResult({
     required this.traits,
     required this.teamBonus,
     this.traitBonuses = const {},
     this.activeMechanics = const {},
+    this.activeMechanicSpecs = const [],
   });
 
   /// Returns the combined synergy bonus applicable to a unit with [unitTraits].
@@ -143,6 +159,7 @@ class SynergyCalculator {
     var teamBonus = const StatBonus();
     final traitBonuses = <String, StatBonus>{};
     final activeMechanics = <String, int>{};
+    final activeMechanicSpecs = <ActiveTraitMechanic>[];
 
     for (final entry in counts.entries) {
       final trait = set.getTrait(entry.key);
@@ -160,20 +177,28 @@ class SynergyCalculator {
           next ??= t;
         }
       }
-      // Authentic TFT Ninja rule: activates ONLY at exact 1 or 4 Ninjas!
-      if (trait.id == 'ninja' && c != 1 && c != 4) {
-        active = null;
-        activeIdx = 0;
-      }
-      // Authentic TFT Set 13 Emissary rule: activates ONLY at exact 1 or 4 Emissaries!
-      if (trait.id == 'emissary' && c != 1 && c != 4) {
-        active = null;
-        activeIdx = 0;
-      }
-      // Authentic TFT Set 15 Mentor (Sensei) rule: activates ONLY at exact 1 or 4 Mentors!
-      if (trait.id == 'mentor' && c != 1 && c != 4) {
-        active = null;
-        activeIdx = 0;
+      // Honor explicit exactCounts from TraitMechanicSpec (e.g. ninja/ace/emissary/mentor/rival).
+      final exact = trait.mechanicSpec?.exactCounts;
+      if (exact != null && exact.isNotEmpty) {
+        if (!exact.contains(c)) {
+          active = null;
+          activeIdx = 0;
+        }
+      } else {
+        // Legacy fallback exact-count rules if spec absent.
+        if ((trait.id == 'ninja' ||
+                trait.id == 'emissary' ||
+                trait.id == 'mentor' ||
+                trait.id == 'ace') &&
+            c != 1 &&
+            c != 4) {
+          active = null;
+          activeIdx = 0;
+        }
+        if (trait.id == 'rival' && c != 1) {
+          active = null;
+          activeIdx = 0;
+        }
       }
 
       if (active != null) {
@@ -186,6 +211,13 @@ class SynergyCalculator {
         if (trait.mechanicKey != null) {
           final prev = activeMechanics[trait.mechanicKey!] ?? 0;
           if (activeIdx > prev) activeMechanics[trait.mechanicKey!] = activeIdx;
+        }
+        if (trait.mechanicSpec != null) {
+          activeMechanicSpecs.add(ActiveTraitMechanic(
+            trait: trait,
+            tierIndex: activeIdx,
+            spec: trait.mechanicSpec!,
+          ));
         }
       }
 
@@ -212,6 +244,7 @@ class SynergyCalculator {
       teamBonus: teamBonus,
       traitBonuses: traitBonuses,
       activeMechanics: activeMechanics,
+      activeMechanicSpecs: activeMechanicSpecs,
     );
   }
 

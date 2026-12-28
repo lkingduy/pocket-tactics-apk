@@ -4,16 +4,18 @@ import '../data/anomalies_powerups_data.dart';
 import '../data/augments_data.dart';
 import '../data/champion_combat_profiles.dart';
 import '../data/charms_wisps_data.dart';
-import '../data/encounters_data.dart';
 import '../data/items_data.dart';
 import '../models/augment.dart';
 import '../models/combat_state.dart';
 import '../models/player_state.dart';
+import '../models/rank_models.dart';
 import '../models/set_definition.dart';
 import '../models/unit_instance.dart';
+import 'ability_pipeline.dart';
 import 'hex_grid.dart';
 import 'synergy_calculator.dart';
 import 'trait_mechanics.dart';
+import 'unit_stat_calculator.dart';
 
 class CombatEngine {
   static const double overtimeThreshold = 30.0;
@@ -21,7 +23,7 @@ class CombatEngine {
 
   final SetDefinition set;
   final int stage;
-  final BotDifficulty difficulty;
+  final RankTier rankTier;
   final List<List<int>> spotlightHexes;
   final String? activeGalaxyId;
   final String? elementalHexType;
@@ -36,6 +38,8 @@ class CombatEngine {
   final List<FloatingText> floatingTexts = [];
   final List<ScheduledCombatAction> _scheduledActions = [];
   final List<DamageMeterEntry> lastDamageSnapshot = [];
+  /// Permanent stacks earned mid-combat (unitId -> statKey -> delta) for persistence.
+  final Map<String, Map<String, int>> permanentUnitStacks = {};
   final Random _rng;
 
   static const int maxParticles = 360;
@@ -252,7 +256,7 @@ class CombatEngine {
     int? pveStage,
     int? pveRound,
     this.stage = 1,
-    this.difficulty = BotDifficulty.hard,
+    this.rankTier = RankTier.bronze,
     this.spotlightHexes = const [],
     this.activeGalaxyId,
     this.elementalHexType,
@@ -439,7 +443,6 @@ class CombatEngine {
       }
 
       final allCombatItems = [...effectiveItemIds, ...thiefTemps];
-      var itemBonus = const StatBonus();
 
       bool hasBurn = false;
       bool hasGiantSlayer = false;
@@ -485,14 +488,10 @@ class CombatEngine {
       bool hasSilvermere = false;
       double hojBonusAmp = 0;
       double hojBonusLs = 0;
-      double adaptiveArMr = 0;
-      double adaptiveAp = 0;
-      double adaptiveMps = 0;
 
       for (final itemId in allCombatItems) {
         final item = ItemsData.byId(itemId);
         if (item == null) continue;
-        itemBonus = itemBonus + item.stats;
         switch (item.passiveKey) {
           case 'red_buff':
           case 'morello':
@@ -593,18 +592,11 @@ class CombatEngine {
             } else {
               hojBonusLs += 0.18;
             }
-          case 'adaptive_helm':
-            final isFrontRow = (u.boardRow ?? 4) <= 5;
-            if (isFrontRow) {
-              adaptiveArMr += 40;
-            } else {
-              adaptiveAp += 20;
-              adaptiveMps += 5;
-            }
         }
       }
 
       // Single-unit S8 Hero Augment bonuses apply ONLY to the designated hero unit!
+      var unitAugBonus = augBonus;
       for (final aid in heroAugmentIds) {
         final a = AugmentsData.byId(aid);
         if (a == null) continue;
@@ -612,171 +604,44 @@ class CombatEngine {
             ? u.id == tankHeroUnitId
             : u.id == carryHeroUnitId;
         if (isTarget) {
-          itemBonus = itemBonus + a.combatBonus;
+          unitAugBonus = unitAugBonus + a.combatBonus;
         }
       }
 
-      final starMult = starHpMult(u.starLevel, champ.cost);
-      final unitStarAdMult = starAdMult(u.starLevel, champ.cost);
-
-      // Set 4 Chosen & Set 10 Headliner bonuses
-      double bonusHp = 0;
-      double bonusAd = 0;
-      double bonusAp = 0;
-      double bonusAspd = 0;
-      double bonusCrit = 0;
-      double bonusManaPerSec = 0;
-      double manaMult = 1.0;
-
-      if (u.isChosen) {
-        bonusHp += 200;
-        if (set.mechanic == SetMechanic.chosen) {
-          switch (u.chosenStatType) {
-            case 'hp':
-              bonusHp += 400;
-            case 'ad':
-              bonusAd += 30;
-            case 'ap':
-              bonusAp += 35;
-            case 'mana':
-              manaMult = 0.75;
-            default:
-              bonusHp += 200;
-          }
-        } else if (set.mechanic == SetMechanic.headliner) {
-          if (champ.range <= 1 && champ.hp >= 760) {
-            bonusHp += 250;
-            bonusAspd += 0.20;
-          } else if (champ.ability.isMagic) {
-            bonusAp += 35;
-            bonusManaPerSec += 3;
-          } else {
-            bonusAd += 30;
-            bonusCrit += 0.20;
-          }
-        }
-      }
-
-      // Set 4 Warlord win scaling
-      if ((syn.activeMechanics['warlord'] ?? 0) > 0 &&
-          effectiveTraits.contains('warlord')) {
-        final wStacks = p.warlordWins.clamp(0, 5);
-        bonusHp += wStacks * 45;
-        bonusAp += wStacks * 5;
-      }
-
-      // Set 2 Elemental Hexes, Set 10 Spotlight Hexes & Set 17 God Hexes
-      var hexBonus = const StatBonus();
-      final isSpecialHex = _isSpotlight(u.boardRow!, u.boardCol!);
-      if (set.features.hasElementalHexes && isSpecialHex) {
-        final el = EncountersData.elementById(elementalHexType);
-        if (el != null) hexBonus = el.bonus;
-      }
-      if (set.features.hasGodsRealm && isSpecialHex) {
-        final mult = p.activeGodBoonId == 'god_yasuo' ? 1.5 : 1.0;
-        hexBonus = StatBonus(
-          hp: 200 * mult,
-          attackSpeed: 0.22 * mult,
-          damageAmp: 0.14 * mult,
-        );
-      }
-      // S13 Anomaly & S15 Power Up unit-specific permanent/transferable evolutions
-      final anom = AnomaliesPowerUpsData.anomalyById(u.anomalyId);
-      if (anom != null) hexBonus = hexBonus + anom.bonus;
-      final pu = AnomaliesPowerUpsData.powerUpById(u.powerUpId);
-      if (pu != null) hexBonus = hexBonus + pu.bonus;
-
-      final onSpotlight = set.mechanic == SetMechanic.headliner && isSpecialHex;
-      double spotlightAmp = 0;
-      double spotlightHpMult = 1.0;
-      if (onSpotlight) {
-        final isKda = effectiveTraits.contains('kda');
-        final mult = (isKda || u.isChosen) ? 2.0 : 1.0;
-        spotlightAmp = 0.18 * mult;
-        spotlightHpMult = 1.0 + 0.18 * mult;
-      }
-
-      // Apply ONLY team-wide + this unit's own trait bonuses + unit enhancements!
-      final synBonus = syn.bonusForUnit(effectiveTraits);
-      final totalBonus = synBonus + augBonus + itemBonus + hexBonus;
-      // -10% reduction on Nightmare/Legendary bot combat buffs (v5.5.0)
+      // Balanced Rank-tiered combat buff applied ONLY to enemy bots (0% -> +12%), NEVER debuffs player!
+      final profile = RankBotProfile.forTier(rankTier);
       final bool applyDiffBoost = team == 1 && _boostEnemyBot;
-      final double diffHpMult = applyDiffBoost
-          ? (difficulty == BotDifficulty.legendary
-              ? 1.126
-              : (difficulty == BotDifficulty.nightmare ? 1.063 : 1.0))
-          : 1.0;
-      final double diffAdMult = applyDiffBoost
-          ? (difficulty == BotDifficulty.legendary
-              ? 1.1134
-              : (difficulty == BotDifficulty.nightmare ? 1.063 : 1.0))
-          : 1.0;
-      final double diffApFlat = applyDiffBoost
-          ? (difficulty == BotDifficulty.legendary
-              ? 11.34
-              : (difficulty == BotDifficulty.nightmare ? 6.3 : 0.0))
-          : 0.0;
-      final double diffAsFlat = applyDiffBoost
-          ? (difficulty == BotDifficulty.legendary
-              ? 0.0756
-              : (difficulty == BotDifficulty.nightmare ? 0.0504 : 0.0))
-          : 0.0;
-      final double diffResFlat = applyDiffBoost
-          ? (difficulty == BotDifficulty.legendary
-              ? 7.56
-              : (difficulty == BotDifficulty.nightmare ? 3.78 : 0.0))
+      final double diffHpMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
+      final double diffAdMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
+      final double diffApFlat = applyDiffBoost ? (profile.botStatBuffPct * 100.0) : 0.0;
+      final double diffAsFlat = 0.0;
+      final double diffResFlat = 0.0;
+      final double star3CcImmune = u.starLevel >= 3
+          ? (champ.cost >= 5 ? 8.0 : (champ.cost == 4 ? 3.0 : 0.0))
           : 0.0;
 
-      // 3★/4★ prestige survivability & cast reliability bonuses for 3g/4g/5g+ champions
-      double star3Res = 0;
-      double star3As = 0;
-      double star3Ls = 0;
-      double star3Dr = 0;
-      double star3StartMana = 0;
-      double star3CcImmune = 0;
-      if (u.starLevel >= 3) {
-        if (champ.cost >= 5) {
-          star3Res = 35;
-          star3As = 0.25;
-          star3Ls = 0.25;
-          star3Dr = 0.20;
-          star3CcImmune = 8.0;
-        } else if (champ.cost == 4) {
-          star3Res = 18;
-          star3As = 0.14;
-          star3Ls = 0.12;
-          star3StartMana = 15;
-          star3CcImmune = 3.0;
-        } else if (champ.cost == 3) {
-          star3Res = 10;
-          star3As = 0.08;
-        }
-      }
-
-      var maxHp = max(
-        100.0,
-        ((champ.hp * starMult) + totalBonus.hp + bonusHp) * spotlightHpMult * diffHpMult,
+      final breakdown = UnitStatCalculator.calculate(
+        champion: champ,
+        set: set,
+        unit: u,
+        extraTempItems: thiefTemps,
+        player: p,
+        synergies: syn,
+        augmentBonus: unitAugBonus,
+        spotlightHexes: spotlightHexes,
+        elementalHexType: elementalHexType,
+        collabChampionIds: collabChampionIds,
+        extraHpMult: diffHpMult,
+        extraAdMult: diffAdMult,
+        extraApFlat: diffApFlat,
+        extraAsFlat: diffAsFlat,
+        extraResFlat: diffResFlat,
+        extraAmp: hojBonusAmp,
+        extraLs: hojBonusLs,
       );
-      if (hasWarmogs) maxHp *= 1.12;
-      if (hasRadiantWarmogs) maxHp *= 1.18;
-      if (hasBramble) maxHp *= 1.07;
-      if (hasDragonsClaw) maxHp *= 1.09;
-      final baseUnitAd = champ.ad * unitStarAdMult;
-      final ad = (baseUnitAd + totalBonus.ad + bonusAd) * diffAdMult;
-      final ap = 100.0 + totalBonus.ap + bonusAp + adaptiveAp + diffApFlat;
-      final aspd = (champ.attackSpeed *
-              (1.0 + totalBonus.attackSpeed + bonusAspd + star3As + diffAsFlat))
-          .clamp(0.4, 3.8);
 
-      final rawCrit = 0.25 + totalBonus.critChance + bonusCrit;
-      final excessCrit = max(0.0, rawCrit - 1.0);
-      final critDmg = 1.40 + (hasSpellCrit ? excessCrit * 0.5 : 0.0);
-
-      double maxMana = (champ.maxMana * manaMult).clamp(25, 220);
-      if (hasBlueBuff) maxMana = max(20, maxMana - 10);
-
-      double startShield = totalBonus.shield;
-      if (hasCrownguard) startShield += maxHp * 0.30;
+      final onSpotlight = set.mechanic == SetMechanic.headliner &&
+          _isSpotlight(u.boardRow!, u.boardCol!);
 
       // Active trait combat flags
       final isGlacial = effectiveTraits.contains('glacial') &&
@@ -799,13 +664,9 @@ class CombatEngine {
               ? (0.15 * (syn.activeMechanics['true_damage'] ?? 1)).clamp(0.15, 0.6)
               : 0.0;
 
-      final baseStartMana = champ.startMana + totalBonus.startMana + star3StartMana;
-      final effectiveStartMana = (u.starLevel >= 3 && champ.cost >= 5)
-          ? max(baseStartMana, maxMana * 0.65)
-          : baseStartMana;
-
       final spawned = CombatUnit(
         uid: '${team}_${u.id}',
+        sourceUnitId: u.id,
         championId: champ.id,
         name: champ.name,
         team: team,
@@ -823,23 +684,23 @@ class CombatEngine {
         thiefTempItems: thiefTemps,
         row: coord.row,
         col: coord.col,
-        maxHp: maxHp,
-        ad: ad,
-        baseAd: baseUnitAd,
-        ap: ap,
-        attackSpeed: aspd,
-        range: champ.range + (hasSnipersFocus ? 1 : 0),
-        armor: champ.armor + totalBonus.armor + adaptiveArMr + star3Res + diffResFlat,
-        mr: champ.mr + totalBonus.mr + adaptiveArMr + star3Res + diffResFlat,
-        mana: effectiveStartMana.clamp(0.0, maxMana),
-        maxMana: maxMana,
-        shield: startShield,
-        lifesteal: (totalBonus.lifesteal + hojBonusLs + star3Ls).clamp(0.0, 0.65),
-        critChance: rawCrit.clamp(0.0, 1.0),
-        critDamage: critDmg,
-        manaPerSec: totalBonus.manaPerSec + bonusManaPerSec + adaptiveMps,
-        damageAmp: totalBonus.damageAmp + spotlightAmp + hojBonusAmp,
-        damageReduction: (totalBonus.damageReduction + star3Dr).clamp(0.0, 0.65),
+        maxHp: breakdown.maxHp.total,
+        ad: breakdown.ad.total,
+        baseAd: breakdown.ad.base,
+        ap: breakdown.ap.total,
+        attackSpeed: breakdown.attackSpeed.total,
+        range: breakdown.range,
+        armor: breakdown.armor.total,
+        mr: breakdown.mr.total,
+        mana: breakdown.startMana.total,
+        maxMana: breakdown.maxMana.total,
+        shield: breakdown.startShield.total,
+        lifesteal: breakdown.omnivamp.total.clamp(0.0, 0.65),
+        critChance: breakdown.critChance.total.clamp(0.0, 1.0),
+        critDamage: breakdown.critMultiplier.total,
+        manaPerSec: breakdown.manaPerSec.total,
+        damageAmp: breakdown.damageAmp.total,
+        damageReduction: breakdown.damageReduction.total.clamp(0.0, 0.65),
         hasBurn: hasBurn,
         hasGiantSlayer: hasGiantSlayer,
         hasSpellCrit: hasSpellCrit || isAssassin,
@@ -1024,6 +885,54 @@ class CombatEngine {
     ));
   }
 
+  void _displaceUnit(
+    CombatUnit target,
+    int destRow,
+    int destCol, {
+    bool preferAway = false,
+    int fromRow = 0,
+    int fromCol = 0,
+  }) {
+    final safeR = destRow.clamp(0, HexGrid.rows - 1);
+    final safeC = destCol.clamp(0, HexGrid.cols - 1);
+    final spot = _findNearestEmptyAdjacent(
+      safeR,
+      safeC,
+      exclude: target,
+      preferAwayFromRow: preferAway ? fromRow : null,
+      preferAwayFromCol: preferAway ? fromCol : null,
+    );
+    if (spot == null) return;
+    target.dashFromRow = target.visualRow;
+    target.dashFromCol = target.visualCol;
+    target.afterimageTimer = 0.7;
+    target.row = spot.row;
+    target.col = spot.col;
+    target.visualRow = spot.row.toDouble();
+    target.visualCol = spot.col.toDouble();
+  }
+
+  void _spawnClone(CombatUnit source, {double hpRatio = 0.65, double adRatio = 0.65}) {
+    _spawnSummonNear(
+      team: source.team,
+      name: 'Phân Thân ${source.name}',
+      spriteKey: 'jade_statue',
+      row: source.row,
+      col: source.col,
+      hp: max(120.0, source.maxHp * hpRatio),
+      ad: max(15.0, source.ad * adRatio),
+      range: max(1, source.range),
+      color: source.accentColor,
+    );
+  }
+
+  void _recordPermanentStack(CombatUnit unit, String statKey, int amount) {
+    final uid = unit.sourceUnitId;
+    if (uid == null || unit.isSummon || amount == 0) return;
+    final map = permanentUnitStacks.putIfAbsent(uid, () => <String, int>{});
+    map[statKey] = (map[statKey] ?? 0) + amount;
+  }
+
   void _spawnPvEWave(int pveStage, int pveRound) {
     final configs = <(String, String, int, int, int, int, double, int, bool)>[];
     if (pveStage == 1 && pveRound <= 2) {
@@ -1078,14 +987,11 @@ class CombatEngine {
       ]);
     }
 
-    // -10% reduction on Nightmare/Legendary PvE wave buffs (v5.5.0)
-    final pveHpMult = difficulty == BotDifficulty.legendary
-        ? 1.189
-        : (difficulty == BotDifficulty.nightmare ? 1.0945 : 1.0);
-    final pveAdMult = difficulty == BotDifficulty.legendary
-        ? 1.1764
-        : (difficulty == BotDifficulty.nightmare ? 1.0945 : 1.0);
-    final pveResFlat = difficulty == BotDifficulty.legendary ? 5.04 : 0.0;
+    // Gentle PvE scaling at Master+ per RankBotProfile (never punitive).
+    final pveBuff = RankBotProfile.forTier(rankTier).pveStatBuffPct;
+    final pveHpMult = 1.0 + pveBuff;
+    final pveAdMult = 1.0 + pveBuff;
+    final pveResFlat = pveBuff * 40.0;
 
     int idx = 0;
     for (final (name, key, r, c, hp, ad, aspd, rng, isWolfJump) in configs) {
@@ -1346,13 +1252,16 @@ class CombatEngine {
     // 1. Assassin / Infiltrator / Shade / Hacker & Murk Wolf jumps
     for (final u in units) {
       final tm = _teamMechanics[u.team] ?? const {};
-      final isAss = u.ability.type == AbilityType.assassinStrike ||
-          ((tm['assassin'] ?? 0) > 0 &&
-              (u.traits.contains('assassin') ||
-                  u.traits.contains('infiltrator') ||
-                  u.traits.contains('shade') ||
-                  u.traits.contains('hacker') ||
-                  u.traits.contains('rogue')));
+      final hasAssassinTrait = u.traits.contains('assassin') ||
+          u.traits.contains('infiltrator') ||
+          u.traits.contains('shade') ||
+          u.traits.contains('hacker') ||
+          u.traits.contains('rogue') ||
+          u.traits.contains('crowd_diver') ||
+          u.traits.contains('ambusher');
+      final isAss = (u.isPvE && u.ability.type == AbilityType.assassinStrike) ||
+          (u.ability.type == AbilityType.assassinStrike && hasAssassinTrait) ||
+          ((tm['assassin'] ?? 0) > 0 && hasAssassinTrait);
       if (isAss && !u.jumped && !u.isSummon) {
         final targetRow = u.team == 0 ? 0 : HexGrid.rows - 1;
         final occ = _occupiedSet(exclude: u);
@@ -2008,6 +1917,21 @@ class CombatEngine {
 
     final speedMult = isOvertime ? 2.6 : 1.0;
 
+    // v7.0 Periodic trait mechanics (Dynamo, Ionia, Portal, Wraith, Solar, Marksman, Rebel, etc.)
+    TraitMechanics.applyPeriodicTick(
+      dt: dt * speedMult,
+      units: units,
+      teamMechanics: _teamMechanics,
+      mechTraitIds: _mechTraitIds,
+      applyDamage: (atk, tgt, dmg,
+              {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+          _applyDamage(atk, tgt, dmg,
+              isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+      healUnit: _healUnit,
+      effects: effects,
+      floatingTexts: floatingTexts,
+    );
+
     // Periodic unit ticks (snapshot list so summonUnit abilities can safely append to units)
     final unitSnapshot = List<CombatUnit>.from(units);
     for (final u in unitSnapshot) {
@@ -2316,7 +2240,12 @@ class CombatEngine {
 
       final dist = HexGrid.hexDistance(u.row, u.col, target.row, target.col);
 
-      if (u.mana >= u.maxMana && dist <= max(u.range + 1, 2)) {
+      final globalCast = u.combatProfile.signature == SignatureSkill.hookPull ||
+          u.ability.targeting == AbilityTargeting.farthest ||
+          u.ability.targeting == AbilityTargeting.lowestHpAlly ||
+          u.ability.type == AbilityType.healTeam ||
+          u.ability.effects.any((e) => e.type == AbilityEffectType.pull);
+      if (u.mana >= u.maxMana && (globalCast || dist <= max(u.range + 1, 2))) {
         u.mana = 0;
         u.manaLockTimer = 0.85;
         _castAbility(u, target);
@@ -2693,6 +2622,23 @@ class CombatEngine {
     if (attacker.demonManaBurnChance > 0 && _rng.nextInt(100) < attacker.demonManaBurnChance) {
       target.mana = max(0, target.mana - 18);
       attacker.mana = min(attacker.maxMana, attacker.mana + 15);
+    }
+
+    // v7.0 Data-driven on-attack trait hooks (Gunner, LaserCorps, Boombot, Bees, Ghostly, etc.)
+    if (!isExtraStrike && target.alive) {
+      TraitMechanics.applyOnAttack(
+        attacker: attacker,
+        target: target,
+        units: units,
+        teamMechs: _teamMechanics[attacker.team] ?? const {},
+        mechTraitIds: _mechTraitIds,
+        applyDamage: (atk, tgt, dmg,
+                {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+            _applyDamage(atk, tgt, dmg,
+                isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+        healUnit: _healUnit,
+        effects: effects,
+      );
     }
 
     // Statikk Shiv every 3rd attack -> chain lightning + MR Shred!
@@ -3243,17 +3189,31 @@ class CombatEngine {
       ));
     }
 
+    final rawResolvedTarget = AbilityEffectPipeline.resolvePrimaryTarget(
+      caster: caster,
+      fallback: primaryTarget,
+      units: units,
+      targeting: caster.ability.targeting,
+    );
+    final resolvedTarget =
+        rawResolvedTarget.team != caster.team ? rawResolvedTarget : primaryTarget;
+
     final isMagic = caster.ability.isMagic;
     final isTrue = caster.ability.isTrueDamage;
     final starScale = starSkillMult(caster.starLevel, caster.cost, isMagic: isMagic);
     final ccScale = starCcMult(caster.starLevel, caster.cost);
+    final baseScaledPower = caster.ability.effectivePowerForStar(
+      caster.starLevel,
+      starScale,
+      cost: caster.cost,
+    );
     final double power;
     if (isMagic) {
-      power = caster.ability.power * starScale * (caster.ap / 100.0) * powerScale;
+      power = baseScaledPower * (caster.ap / 100.0) * powerScale;
     } else {
       final adRatio = (caster.ad / max(30.0, caster.baseAd)).clamp(0.5, 4.0);
       final apBonus = 1.0 + max(0.0, caster.ap - 100.0) * 0.002;
-      power = caster.ability.power * starScale * adRatio * apBonus * powerScale;
+      power = baseScaledPower * adRatio * apBonus * powerScale;
     }
 
     void applyAbDebuffs(CombatUnit t) {
@@ -3296,25 +3256,88 @@ class CombatEngine {
       }
     }
 
-    final handledSignature = _castSignatureAbility(
-      caster,
-      primaryTarget,
-      power: power,
-      starScale: starScale,
-      isMagic: isMagic,
-      isTrue: isTrue,
-      applyAbDebuffs: applyAbDebuffs,
-    );
+    bool handledCustom = false;
+    if (caster.combatProfile.signature == SignatureSkill.none &&
+        caster.ability.customHandlerKey != null) {
+      handledCustom = AbilityEffectPipeline.executeCustomHandler(
+        caster: caster,
+        primaryTarget: resolvedTarget,
+        power: power,
+        isMagic: isMagic,
+        isTrue: isTrue,
+        units: units,
+        displaceUnit: _displaceUnit,
+        applyDamage: (atk, tgt, dmg,
+                {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+            _applyDamage(atk, tgt, dmg,
+                isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+        healUnit: _healUnit,
+        applyCc: _applyCc,
+        spawnClone: _spawnClone,
+        spawnSummon: _spawnSummonNear,
+        recordPermanentStack: _recordPermanentStack,
+        effects: effects,
+        floatingTexts: floatingTexts,
+        rng: _rng,
+      );
+    }
 
-    if (!handledSignature) {
-      _castFallbackAbility(
+    if (!handledCustom) {
+      final handledSignature = _castSignatureAbility(
         caster,
-        primaryTarget,
+        resolvedTarget,
         power: power,
         starScale: starScale,
         isMagic: isMagic,
         isTrue: isTrue,
         applyAbDebuffs: applyAbDebuffs,
+      );
+
+      if (!handledSignature) {
+        _castFallbackAbility(
+          caster,
+          resolvedTarget,
+          power: power,
+          starScale: starScale,
+          isMagic: isMagic,
+          isTrue: isTrue,
+          applyAbDebuffs: applyAbDebuffs,
+        );
+      }
+    }
+
+    // Execute composable secondary ability effects (pull, push, manaDrain/Grant, heal, stacks, clone, transform, etc.)
+    AbilityEffectPipeline.executeSecondaryEffects(
+      caster: caster,
+      primaryTarget: resolvedTarget,
+      power: power,
+      units: units,
+      displaceUnit: _displaceUnit,
+      applyDamage: (atk, tgt, dmg,
+              {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+          _applyDamage(atk, tgt, dmg,
+              isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+      healUnit: _healUnit,
+      applyCc: _applyCc,
+      spawnClone: _spawnClone,
+      spawnSummon: _spawnSummonNear,
+      recordPermanentStack: _recordPermanentStack,
+      effects: effects,
+    );
+
+    // v7.0 On-cast trait mechanics (Encore, Incantor, Porcelain, Visionary, High Roller, Altruist, etc.)
+    if (!caster.isMageDoubleCast) {
+      TraitMechanics.applyOnCast(
+        caster: caster,
+        primaryTarget: resolvedTarget,
+        units: units,
+        teamMechs: _teamMechanics[caster.team] ?? const {},
+        mechTraitIds: _mechTraitIds,
+        applyDamage: (atk, tgt, dmg,
+                {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+            _applyDamage(atk, tgt, dmg,
+                isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+        healUnit: _healUnit,
       );
     }
 
@@ -5568,14 +5591,21 @@ class CombatEngine {
       target.mana = min(target.maxMana, target.mana + (dmg * 0.04).clamp(1.0, 8.0));
     }
 
-    // Predator (S2): execute enemies below 20% HP!
+    // Predator (S2) & data-driven executeThreshold traits (Ace, Umbral, Pyro, Dark Star, Supreme Cells, Blood Hunter)
+    final execThresh = max(
+      (attacker != null &&
+              (_teamMechanics[attacker.team]?['predator'] ?? 0) > 0 &&
+              TraitMechanics.unitHasMechanic(attacker, 'predator', _mechTraitIds))
+          ? 0.20
+          : 0.0,
+      attacker?.executeThreshold ?? 0.0,
+    );
     if (!isDot &&
         attacker != null &&
         target.alive &&
         target.hp > 0 &&
-        target.hp <= target.maxHp * 0.20 &&
-        (_teamMechanics[attacker.team]?['predator'] ?? 0) > 0 &&
-        TraitMechanics.unitHasMechanic(attacker, 'predator', _mechTraitIds)) {
+        execThresh > 0 &&
+        target.hp <= target.maxHp * execThresh) {
       target.hp = 0;
       effects.add(VisualEffect(
         type: VfxType.executeMark,
@@ -5591,6 +5621,14 @@ class CombatEngine {
     // HP-threshold item & trait procs
     final hpPct = target.hp / max(1, target.maxHp);
     final tMechs = _teamMechanics[target.team] ?? const {};
+    if (target.alive) {
+      TraitMechanics.applyOnLowHp(
+        target: target,
+        teamMechs: tMechs,
+        mechTraitIds: _mechTraitIds,
+        healUnit: _healUnit,
+      );
+    }
     if (target.alive && hpPct <= 0.75 && !target.chemtechTriggered &&
         target.traits.contains('chemtech') && (tMechs['chemtech'] ?? 0) > 0) {
       target.chemtechTriggered = true;
@@ -5806,6 +5844,24 @@ class CombatEngine {
         return;
       }
 
+      // World Ender (S16 Aatrox): revive once at 55% HP when fatal damage hits
+      if (!target.worldEnderRevived &&
+          (tMechs['world_ender'] ?? 0) > 0 &&
+          TraitMechanics.unitHasMechanic(target, 'world_ender', _mechTraitIds)) {
+        target.worldEnderRevived = true;
+        target.hp = target.maxHp * 0.55;
+        target.invulnTimer = 1.0;
+        target.modelScale = max(target.modelScale, 1.24);
+        floatingTexts.add(FloatingText(
+          text: 'QUỶ KIẾM HỒI SINH!',
+          row: target.visualRow - 0.15,
+          col: target.visualCol,
+          color: const Color(0xFFEF4444),
+          isBig: true,
+        ));
+        return;
+      }
+
       target.hp = 0;
       target.alive = false;
       target.animState = UnitAnimState.death;
@@ -5951,7 +6007,33 @@ class CombatEngine {
                 TraitMechanics.unitHasMechanic(attacker, 'edgelord', _mechTraitIds))) {
           attacker.challengerBuffTimer = 2.5;
         }
+        // v7.0 On-kill trait reactions (Frost statue, Empress coral, Harvester mana, Immortal, Flora)
+        TraitMechanics.applyOnKill(
+          attacker: attacker,
+          victim: target,
+          units: units,
+          teamMechs: atkMechs,
+          mechTraitIds: _mechTraitIds,
+          applyDamage: (atk, tgt, dmg,
+                  {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+              _applyDamage(atk, tgt, dmg,
+                  isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+          healUnit: _healUnit,
+          effects: effects,
+        );
       }
+      // v7.0 On-death trait reactions (Redeemed transfer, Darkin possess, Crowd Diver jump, Emo mana, Bees)
+      TraitMechanics.applyOnDeath(
+        deadUnit: target,
+        units: units,
+        teamMechs: tMechs,
+        mechTraitIds: _mechTraitIds,
+        applyDamage: (atk, tgt, dmg,
+                {required bool isMagic, bool canCrit = false, bool isTrue = false}) =>
+            _applyDamage(atk, tgt, dmg,
+                isMagic: isMagic, canCrit: canCrit, isTrue: isTrue),
+        effects: effects,
+      );
     }
   }
 

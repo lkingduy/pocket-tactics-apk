@@ -217,6 +217,18 @@ class CombatUnit {
   bool starcallerSent;
   bool hellionRevived;
   double thornReflectRatio;
+  final Map<String, double> traitTimers;
+  final Map<String, int> traitCounters;
+  int permanentHpBonus;
+  int permanentAdBonus;
+  int permanentApBonus;
+  double executeThreshold;
+  bool darkinPossessed;
+  bool luchadorTriggered;
+  bool formTransformed;
+  bool worldEnderRevived;
+  int beeCount;
+  String? sourceUnitId;
 
   // Damage meter stats
   double physDamageDealt;
@@ -456,6 +468,18 @@ class CombatUnit {
     this.starcallerSent = false,
     this.hellionRevived = false,
     this.thornReflectRatio = 0.0,
+    Map<String, double>? traitTimers,
+    Map<String, int>? traitCounters,
+    this.permanentHpBonus = 0,
+    this.permanentAdBonus = 0,
+    this.permanentApBonus = 0,
+    this.executeThreshold = 0.0,
+    this.darkinPossessed = false,
+    this.luchadorTriggered = false,
+    this.formTransformed = false,
+    this.worldEnderRevived = false,
+    this.beeCount = 0,
+    this.sourceUnitId,
     this.physDamageDealt = 0,
     this.magicDamageDealt = 0,
     this.trueDamageDealt = 0,
@@ -489,6 +513,8 @@ class CombatUnit {
     this.alive = true,
     this.targetId,
   })  : traits = traits ?? const [],
+        traitTimers = traitTimers ?? <String, double>{},
+        traitCounters = traitCounters ?? <String, int>{},
         itemIds = List<String>.from(itemIds),
         thiefTempItems = thiefTempItems ?? [],
         combatProfile = combatProfile ??

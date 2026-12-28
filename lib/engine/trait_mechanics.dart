@@ -34,6 +34,173 @@ class TraitTrackerInfo {
 /// S1 Elementalist Golem vs S6 Innovator, S1 Yordle Dodge vs S6 Yordle Free Reroll
 /// vs S9 Yordle 4-Star, S1 Void True Damage vs S9/S16 Void Summon).
 class TraitMechanics {
+  /// Core TFT mechanic atoms executed across the 6 lifecycle phases.
+  static const Set<String> registeredAtoms = {
+    'stat_bonus',
+    'stat_team',
+    'stat_front_back',
+    'stat_spotlight',
+    'stat_scaling_hp',
+    'stat_scaling_gold',
+    'stat_scaling_level',
+    'stat_scaling_traits',
+    'stat_scaling_items',
+    'stat_resist_pair',
+    'stat_crit_spell',
+    'stat_dodge',
+    'stat_damage_cap',
+    'stat_mana_discount',
+    'stat_heal_shield_amp',
+    'stat_pair_bond',
+    'stat_solo_empowered',
+    'start_shield_team',
+    'start_shield_front_back',
+    'start_spotlight_buff',
+    'start_curse_enemy',
+    'start_emp_slow',
+    'start_detain_enemy',
+    'start_gadget_items',
+    'start_corrupt_channel',
+    'start_weather_aura',
+    'start_position_swap',
+    'summon_golem',
+    'summon_turret',
+    'summon_tibbers',
+    'summon_sand_soldiers',
+    'summon_mecha',
+    'summon_pet',
+    'summon_relic',
+    'summon_void',
+    'summon_clone',
+    'summon_dragon',
+    'periodic_mana_team',
+    'periodic_as_team',
+    'periodic_ionia_spirit',
+    'periodic_portal_summon',
+    'periodic_wraith_strike',
+    'periodic_edm_sample',
+    'periodic_riftscourge',
+    'periodic_solar_burn',
+    'periodic_stat_ramp',
+    'periodic_rebel_delay',
+    'periodic_space_groove',
+    'on_attack_stack_ad',
+    'on_attack_laser_drone',
+    'on_attack_orb_proc',
+    'on_attack_bees',
+    'on_attack_boombot',
+    'on_attack_ghostly',
+    'on_attack_primordian',
+    'on_attack_parallel',
+    'on_attack_faerie_pix',
+    'on_attack_extra_strike',
+    'on_attack_mana_burn',
+    'on_attack_freeze',
+    'on_cast_encore_bolt',
+    'on_cast_stack_ap',
+    'on_cast_as_dr',
+    'on_cast_weapon_roulette',
+    'on_cast_visionary_mana',
+    'on_cast_great_evolve',
+    'on_cast_dragonborn_form',
+    'on_cast_mariachi_form',
+    'on_cast_spellthief',
+    'on_cast_shield_as',
+    'on_cast_altruist_heal',
+    'on_cast_hype_shroom',
+    'on_cast_double_cast',
+    'on_cast_mana_share',
+    'low_hp_rogue_dash',
+    'low_hp_luchador_cleanse',
+    'low_hp_mosher_berserk',
+    'low_hp_rock_surge',
+    'low_hp_threshold_buff',
+    'execute_threshold',
+    'on_kill_frost_statue',
+    'on_kill_void_coral',
+    'on_kill_harvester_mana',
+    'on_kill_immortal_stack',
+    'on_kill_flora_harvest',
+    'on_death_redeemed_transfer',
+    'on_death_darkin_possess',
+    'on_death_crowd_diver_jump',
+    'on_death_world_ender_revive',
+    'on_death_emo_mana',
+    'on_death_bees_transfer',
+    'on_death_spawn_copy',
+    'on_death_team_buff',
+    'econ_cashout',
+    'econ_gold_round',
+    'econ_reroll_round',
+    'econ_periodic_reward',
+    'econ_item_grant',
+    'econ_quest_kill',
+    'econ_tactician_save',
+    'econ_special_shop',
+  };
+
+  /// All registered trait `mechanicKey` identifiers across the 19 TFT sets.
+  static const Set<String> registeredMechanicKeys = {
+    // All 232 existing keys
+    'abomination', 'academy', 'adept', 'admin', 'alchemist', 'arcanist',
+    'assassin', 'astral', 'astro', 'bard', 'bastion', 'beach_pop', 'black_rose',
+    'blademaster_extra', 'bodyguard', 'boss', 'boy_band', 'brawler', 'bruiser',
+    'cannoneer', 'cavalier', 'challenger', 'chemtech', 'choreographer', 'chrono',
+    'clockwork', 'cloud_dodge', 'collab', 'colossus', 'composer', 'country',
+    'coven', 'crowd_diver', 'crystal_cap', 'cuddly', 'cultist', 'cybernetic',
+    'dark_star', 'dawnbringer', 'dazzler', 'defender', 'demacia', 'demolitionist',
+    'demon', 'desert', 'disco', 'divine', 'dragonlord', 'dragonmancer', 'duelist',
+    'dusk', 'econ_anima_s17', 'econ_bilgewater', 'econ_chem_baron',
+    'econ_conqueror', 'econ_crystal_gambit', 'econ_cypher', 'econ_draconic',
+    'econ_fortune', 'econ_golden_ox', 'econ_mercenary', 'econ_piltover',
+    'econ_pirate', 'econ_shimmerscale', 'econ_space_pirate', 'econ_sugarcraft',
+    'econ_underground', 'edgelord', 'edm', 'elderwood', 'eldritch', 'electric',
+    'emissary', 'emo_s19', 'emperor', 'enchanter', 'encore', 'enforcer',
+    'enlightened', 'executioner', 'exile_lone', 'faerie', 'family', 'form_swapper',
+    'freljord', 'frontman', 'gadgeteen', 'glacial', 'glutton', 'grant_exotech',
+    'grant_inkshadow', 'grant_psionic', 'guardian_shield', 'guild', 'gunslinger',
+    'heartsteel', 'hellion', 'hitmaker', 'hyperpop', 'illbeats', 'inferno',
+    'innovator', 'ionia', 'ionic_spark', 'jade', 'jazz', 'juggernaut', 'kda',
+    'keeper', 'knight', 'legend', 'light', 'lunar', 'mage', 'manager', 'mascot',
+    'mecha_prime', 'mentor', 'mirage', 'moonlight', 'mosher', 'mountain', 'mutant',
+    'mystic', 'nightbringer', 'ninja', 'nitro', 'noxus', 'ocean',
+    'one_monster_band', 'ox_force', 'pentakill', 'periodic_blacksmith',
+    'periodic_commander', 'periodic_god_net', 'periodic_junker_king',
+    'periodic_oracle', 'periodic_record_mogul', 'poison', 'predator', 'preserver',
+    'protector', 'punk', 'quest_bounty_seeker', 'ranger', 'rebel', 'renegade',
+    'revenant', 'reward_bat_queen', 'reward_caretaker', 'reward_divine_duelist',
+    'reward_freestyle', 'reward_indie', 'reward_soul_killer', 'reward_the_champ',
+    'riftbeast', 'rnb', 'robot_fullmana', 's12_dragon', 's18_lunar', 's1_dragon',
+    's1_elementalist', 's1_guardian', 's1_hextech', 's1_imperial', 's1_noble',
+    's1_phantom', 's7_dragon', 'sage', 'scalescorn', 'scrap', 'shadow',
+    'shadow_isles', 'shapeshifter_transform', 'sharpshooter', 'shurima', 'sister',
+    'skirmisher', 'slayer', 'sniper', 'socialite', 'soulbound', 'spellthief',
+    'spirit', 'stack_8bit', 'stack_anima_fame', 'stack_blossom',
+    'stack_chronokeeper', 'stack_dominator', 'stack_dryad', 'stack_factory_new',
+    'stack_forgotten', 'stack_glutton', 'stack_gu_feng', 'stack_gunner_ad',
+    'stack_heart_ap', 'stack_marksman', 'stack_old_growth', 'stack_ravenous',
+    'stack_redeemer_as', 'stack_soul_fighter', 'stack_star_forger',
+    'stack_the_crew', 'star_guardian', 'starcaller', 'stargazer', 'steel_invuln',
+    'storyweaver', 'strategist', 'summoner', 'superfan', 'syndicate', 'targon',
+    'tempest', 'thorn_reflect', 'threat', 'tormented', 'trainer', 'true_damage',
+    'vanguard', 'verdant', 'void_summon', 'void_truedmg', 'warlord', 'warrior',
+    'whispers', 'wild_fury', 'woodland', 'yordle_4star', 'yordle_dodge',
+    'yordle_free_unit', 'zaun',
+    // Newly registered keys for the 71+ special traits previously without mechanicKey
+    'ace', 'altruist', 'apex_predator', 'artist', 'ascendant', 'banished_mage',
+    'best_friends', 'blood_hunter', 'boombot', 'bulwark', 'caretaker', 'classical',
+    'corrupted', 'cruel', 'dark_child', 'darkin', 'dragonborn', 'dynamo',
+    'emerald_aspect', 'emo', 'empress', 'flora_fatalis', 'forecaster', 'frost',
+    'galaxy_hunter', 'ghostly', 'great', 'harvester', 'heavenly', 'high_roller',
+    'honeymancy', 'hype_man', 'immortal', 'incantor', 'lasercorps', 'lovers',
+    'luchador', 'mariachi', 'meeple', 'mighty_mech', 'monster_trainer', 'parallel',
+    'porcelain', 'portal', 'primordian', 'prodigy', 'pyro', 'redeemed',
+    'riftscourge', 'rival', 'rock', 'rogue', 'shepherd', 'solar', 'space_groove',
+    'spellslinger', 'street_demon', 'supreme_cells', 'tango', 'technogenius',
+    'umbral', 'visionary', 'voyager', 'wanderer', 'wildcard', 'world_ender',
+    'wraith',
+  };
+
   /// Maps each [TraitDefinition.mechanicKey] in [set] to all trait IDs that use it.
   /// Prevents renamed traits across seasons (e.g. quickstriker/rapidfire/hunter/berserker/trickshot)
   /// from silently missing their engine mechanics.
@@ -535,6 +702,293 @@ class TraitMechanics {
         u.ad += chests * 5.0;
         u.ap += chests * 5.0;
       }
+    }
+
+    // --- v7.0 Complete static/scaling trait coverage across all 19 sets ---
+    void boostHp(double flat, [double pct = 0]) {
+      final add = flat + u.maxHp * pct;
+      if (add <= 0) return;
+      u.maxHp += add;
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+    }
+
+    final isFrontRow = u.team == 0 ? u.row <= 5 : u.row >= 2;
+    if (mech('arcanist') > 0) {
+      final t = mech('arcanist');
+      u.ap += hasMech('arcanist') ? 20.0 * t : 8.0 * t;
+      u.manaPerSec += 1.0 * t;
+    }
+    if (mech('brawler') > 0 && hasMech('brawler')) {
+      boostHp(180.0 * mech('brawler'), 0.08 * mech('brawler'));
+    }
+    if (mech('bruiser') > 0) {
+      final t = mech('bruiser');
+      boostHp(hasMech('bruiser') ? 0 : 80.0, hasMech('bruiser') ? 0.22 * t : 0.05 * t);
+    }
+    if (mech('clockwork') > 0) {
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.08 * mech('clockwork'))).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('defender') > 0) {
+      final t = mech('defender');
+      final ar = hasMech('defender') ? 35.0 * t : 15.0 * t;
+      u.armor += ar;
+    }
+    if (mech('dusk') > 0) {
+      final t = mech('dusk');
+      u.ap += hasMech('dusk') ? 25.0 * t : 12.0 * t;
+    }
+    if (mech('enlightened') > 0 && hasMech('enlightened')) {
+      u.manaPerSec += 2.5 * mech('enlightened');
+    }
+    if (mech('frontman') > 0) {
+      final t = mech('frontman');
+      boostHp(hasMech('frontman') ? 160.0 * t : 100.0);
+    }
+    if (mech('guild') > 0) {
+      final t = mech('guild');
+      final mult = hasMech('guild') ? 1.8 : 1.0;
+      boostHp(45.0 * t * mult);
+      u.ad += 4.0 * t * mult;
+      u.ap += 5.0 * t * mult;
+    }
+    if (mech('hitmaker') > 0 && hasMech('hitmaker')) {
+      final t = mech('hitmaker');
+      u.ad *= (1.0 + 0.12 * t + u.itemIds.length * 0.04);
+    }
+    if (mech('ionia') > 0 && hasMech('ionia')) {
+      final t = mech('ionia');
+      u.ad += 8.0 * t;
+      u.ap += 10.0 * t;
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.08 * t)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('manager') > 0 && u.onSpotlight) {
+      final t = mech('manager');
+      u.damageAmp += 0.10 * t;
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.12 * t)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('mirage') > 0 && hasMech('mirage')) {
+      final t = mech('mirage');
+      u.ap += 12.0 * t;
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('mosher') > 0 && hasMech('mosher')) {
+      final t = mech('mosher');
+      u.lifesteal = (u.lifesteal + 0.10 + 0.05 * t).clamp(0.0, 0.65);
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.14 * t)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('mutant') > 0 && hasMech('mutant')) {
+      final t = mech('mutant');
+      u.damageAmp += 0.10 * t;
+      u.lifesteal = (u.lifesteal + 0.08 * t).clamp(0.0, 0.65);
+      u.damageReduction = (u.damageReduction + 0.06 * t).clamp(0.0, 0.65);
+    }
+    if (mech('mystic') > 0) {
+      u.mr += 32.0 * mech('mystic');
+    }
+    if (mech('noxus') > 0 && hasMech('noxus')) {
+      final t = mech('noxus');
+      final stacks = (traitStacks['noxus_wins'] ?? 0).clamp(0, 7);
+      final mult = 1.0 + stacks * 0.10;
+      boostHp(120.0 * t * mult);
+      u.ad += 12.0 * t * mult;
+      u.ap += 14.0 * t * mult;
+    }
+    if (mech('renegade') > 0 && hasMech('renegade')) {
+      final t = mech('renegade');
+      u.critChance = (u.critChance + 0.15 * t).clamp(0.0, 1.0);
+      u.critDamage += 0.15 * t;
+    }
+    if (mech('s7_dragon') > 0 && hasMech('s7_dragon')) {
+      boostHp(260.0);
+      u.armor += 20.0;
+      u.mr += 20.0;
+    }
+    if (mech('sister') > 0 && hasMech('sister')) {
+      u.ad += 20.0;
+      u.baseAttackSpeed = (u.baseAttackSpeed * 1.15).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+      u.range = u.range >= 3 ? u.range + 1 : u.range;
+    }
+    if (mech('socialite') > 0 && u.onSpotlight) {
+      final t = mech('socialite');
+      u.damageAmp += 0.14 * t;
+      u.manaPerSec += 2.5 * t;
+      if (t >= 3) u.lifesteal = (u.lifesteal + 0.20).clamp(0.0, 0.65);
+    }
+    if (mech('syndicate') > 0 && hasMech('syndicate')) {
+      final t = mech('syndicate');
+      u.armor += 28.0 * t;
+      u.mr += 28.0 * t;
+      u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+    }
+    if (mech('tormented') > 0 && hasMech('tormented')) {
+      u.damageAmp += 0.16;
+      u.lifesteal = (u.lifesteal + 0.12).clamp(0.0, 0.65);
+    }
+    if (mech('zaun') > 0 && hasMech('zaun')) {
+      final t = mech('zaun');
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.12 * t)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+      u.damageAmp += 0.08 * t;
+    }
+    if (mech('admin') > 0 && hasMech('admin')) {
+      final t = mech('admin');
+      boostHp(80.0 * t);
+      u.ap += 15.0 * t;
+      u.manaPerSec += 1.5 * t;
+    }
+    if (mech('heavenly') > 0) {
+      final t = mech('heavenly');
+      final mult = hasMech('heavenly') ? 1.5 : 1.0;
+      boostHp(40.0 * t * mult);
+      u.ad += 4.0 * t * mult;
+      u.ap += 5.0 * t * mult;
+      u.armor += 6.0 * t * mult;
+      u.mr += 6.0 * t * mult;
+    }
+    if (mech('rival') > 0 && hasMech('rival')) {
+      boostHp(220.0);
+      u.ad += 24.0;
+      u.ap += 24.0;
+      u.damageAmp += 0.18;
+    }
+    if (mech('faerie') > 0 && hasMech('faerie')) {
+      final t = mech('faerie');
+      boostHp(120.0 * t);
+      u.damageAmp += 0.10 * t;
+    }
+    if (mech('rock') > 0 && hasMech('rock')) {
+      final t = mech('rock');
+      u.armor += 20.0 * t;
+      u.mr += 20.0 * t;
+      u.damageAmp += 0.10 * t;
+    }
+    if (mech('high_roller') > 0 && hasMech('high_roller')) {
+      u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.70);
+    }
+    if (mech('world_ender') > 0 && hasMech('world_ender')) {
+      u.ad += u.lifesteal * 200.0;
+    }
+    if (mech('apex_predator') > 0 && hasMech('apex_predator')) {
+      boostHp(300.0);
+      u.ad += 20.0;
+      u.damageAmp += 0.15;
+    }
+    if (mech('banished_mage') > 0 && hasMech('banished_mage')) {
+      u.ap += 25.0;
+      u.damageAmp += 0.12;
+    }
+    if (mech('blood_hunter') > 0 && hasMech('blood_hunter')) {
+      u.lifesteal = (u.lifesteal + 0.22).clamp(0.0, 0.65);
+      u.executeThreshold = max(u.executeThreshold, 0.15);
+    }
+    if (mech('ace') > 0 && hasMech('ace')) {
+      final t = mech('ace');
+      u.executeThreshold = max(u.executeThreshold, t >= 2 ? 0.30 : 0.15);
+    }
+    if (mech('umbral') > 0 && hasMech('umbral')) {
+      final t = mech('umbral');
+      u.executeThreshold = max(u.executeThreshold, 0.10 + 0.04 * t);
+    }
+    if (mech('pyro') > 0) {
+      final t = mech('pyro');
+      final asAdd = hasMech('pyro') ? 0.12 * t : 0.03 * t;
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asAdd)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+      if (hasMech('pyro')) {
+        u.executeThreshold = max(u.executeThreshold, 0.10 + 0.03 * t);
+      }
+    }
+    if (mech('dark_star') > 0 && hasMech('dark_star')) {
+      final t = mech('dark_star');
+      u.executeThreshold = max(u.executeThreshold, 0.08 + 0.03 * t);
+      u.ad *= (1.0 + 0.15 * t);
+    }
+    if (mech('supreme_cells') > 0 && hasMech('supreme_cells')) {
+      final t = mech('supreme_cells');
+      u.damageAmp += 0.10 * t;
+      u.executeThreshold = max(u.executeThreshold, 0.10);
+    }
+    if (mech('choreographer') > 0) {
+      final t = mech('choreographer');
+      if (isFrontRow) {
+        u.shield += 180.0 * t * u.healingShieldMult;
+      } else {
+        u.damageAmp += 0.10 * t;
+      }
+    }
+    if (mech('voyager') > 0) {
+      final t = mech('voyager');
+      if (isFrontRow) {
+        u.shield += 220.0 * t * u.healingShieldMult;
+      } else {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
+    }
+    if (mech('prodigy') > 0) {
+      final t = mech('prodigy');
+      u.manaPerSec += hasMech('prodigy') ? 3.0 * t : 1.0 * t;
+    }
+    if (mech('altruist') > 0) {
+      final t = mech('altruist');
+      u.armor += 12.0 * t;
+      u.mr += 12.0 * t;
+    }
+    if (mech('incantor') > 0) {
+      final t = mech('incantor');
+      u.ap += hasMech('incantor') ? 18.0 * t : 8.0 * t;
+    }
+    if (mech('cruel') > 0 && hasMech('cruel')) {
+      u.damageAmp += 0.25;
+      u.ap += 30.0;
+    }
+    if (mech('caretaker') > 0 && hasMech('caretaker')) {
+      u.baseAttackSpeed = (u.baseAttackSpeed * 1.18).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('redeemed') > 0 && hasMech('redeemed')) {
+      final t = mech('redeemed');
+      u.armor += 20.0 * t;
+      u.mr += 20.0 * t;
+      u.ap += 18.0 * t;
+    }
+    if (mech('street_demon') > 0 && u.onSpotlight) {
+      final t = mech('street_demon');
+      boostHp(0, 0.08 * t);
+      u.ad += 8.0 * t;
+      u.ap += 10.0 * t;
+    }
+    if (mech('tango') > 0 && hasMech('tango')) {
+      u.baseAttackSpeed = (u.baseAttackSpeed * 1.15).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('galaxy_hunter') > 0 && hasMech('galaxy_hunter')) {
+      u.ad *= 1.25;
+    }
+    if (mech('meeple') > 0 && hasMech('meeple')) {
+      final t = mech('meeple');
+      boostHp(100.0 * t);
+      u.ap += 18.0 * t;
+    }
+    if (mech('classical') > 0 && hasMech('classical')) {
+      u.damageAmp += 0.12 * mech('classical');
+    }
+    if (mech('portal') > 0 && hasMech('portal')) {
+      u.shield += 180.0 * mech('portal') * u.healingShieldMult;
+    }
+    if (mech('honeymancy') > 0 && hasMech('honeymancy')) {
+      u.beeCount = max(u.beeCount, 2 + mech('honeymancy'));
+    }
+    if (mech('forecaster') > 0) {
+      u.manaPerSec += 1.5;
+      u.shield += 120.0 * u.healingShieldMult;
     }
   }
 
@@ -1182,6 +1636,667 @@ class TraitMechanics {
           color: const Color(0xFF34D399),
         );
       }
+
+      // --- v7.0 Start-of-combat summons & special positioning/bond traits ---
+      if ((mechs['technogenius'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Ụ Súng Tối Tân',
+          spriteKey: 'turret',
+          row: team == 0 ? 6 : 1,
+          col: 2,
+          hp: 650.0 + stage * 140,
+          ad: 58.0 + stage * 12,
+          range: 4,
+          color: const Color(0xFFFACC15),
+        );
+      }
+      if ((mechs['dark_child'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Tibbers',
+          spriteKey: 'mech_bear',
+          row: team == 0 ? 4 : 3,
+          col: 3,
+          hp: 1050.0 + stage * 210,
+          ad: 70.0 + stage * 14,
+          range: 1,
+          color: const Color(0xFFEF4444),
+        );
+      }
+      if ((mechs['emperor'] ?? 0) > 0) {
+        for (int i = 0; i < 2; i++) {
+          spawnSummon(
+            team: team,
+            name: 'Lính Cát',
+            spriteKey: 'jade_statue',
+            row: team == 0 ? 4 : 3,
+            col: (2 + i * 2).clamp(0, HexGrid.cols - 1),
+            hp: 520.0 + stage * 110,
+            ad: 0,
+            range: 0,
+            color: const Color(0xFFF59E0B),
+          );
+        }
+      }
+      final mightyMechTier = mechs['mighty_mech'] ?? 0;
+      if (mightyMechTier > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Robot Đại Cơ Giáp',
+          spriteKey: mightyMechTier >= 2 ? 'mech_dragon' : 'mech_bear',
+          row: team == 0 ? 4 : 3,
+          col: 3,
+          hp: 850.0 * mightyMechTier + stage * 190,
+          ad: 62.0 * mightyMechTier + stage * 14,
+          range: 1,
+          color: const Color(0xFF38BDF8),
+        );
+      }
+      if ((mechs['monster_trainer'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Quái Vật Đồng Hành',
+          spriteKey: 'mech_bear',
+          row: team == 0 ? 4 : 3,
+          col: 4,
+          hp: 760.0 + stage * 150,
+          ad: 58.0 + stage * 11,
+          range: 2,
+          color: const Color(0xFF22C55E),
+        );
+      }
+      if ((mechs['best_friends'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: 'Yuumi',
+          spriteKey: 'jade_statue',
+          row: team == 0 ? 6 : 1,
+          col: 4,
+          hp: 450.0 + stage * 80,
+          ad: 34.0 + stage * 7,
+          range: 3,
+          color: const Color(0xFFF472B6),
+        );
+      }
+      if ((mechs['bulwark'] ?? 0) > 0 || (mechs['shepherd'] ?? 0) > 0) {
+        spawnSummon(
+          team: team,
+          name: (mechs['bulwark'] ?? 0) > 0 ? 'Di Vật Chiến Lũy' : 'Liên Kết Tinh Tú',
+          spriteKey: 'jade_statue',
+          row: team == 0 ? 4 : 3,
+          col: 2,
+          hp: 620.0 + stage * 120,
+          ad: 32.0 + stage * 5,
+          range: 2,
+          color: const Color(0xFF60A5FA),
+        );
+        for (final a in allies) {
+          a.shield += 160.0 * a.healingShieldMult;
+        }
+      }
+      if ((mechs['corrupted'] ?? 0) > 0) {
+        for (final a in allies.where((x) => x.traits.contains('corrupted'))) {
+          a.ap += 35.0;
+          a.shield += 180.0 * a.healingShieldMult;
+        }
+      }
+      if ((mechs['gadgeteen'] ?? 0) > 0) {
+        final gt = mechs['gadgeteen']!;
+        for (final a in allies.where((x) => x.traits.contains('gadgeteen'))) {
+          a.damageAmp += 0.08 * gt;
+          a.damageReduction = (a.damageReduction + 0.06 * gt).clamp(0.0, 0.65);
+        }
+      }
+      if ((mechs['emerald_aspect'] ?? 0) > 0 && allies.length >= 2) {
+        final sorted = List<CombatUnit>.from(allies)
+          ..sort((a, b) => b.maxHp.compareTo(a.maxHp));
+        sorted[0].armor += 35;
+        sorted[0].mr += 35;
+        sorted[1].shield += 260.0 * sorted[1].healingShieldMult;
+        sorted[1].lifesteal = (sorted[1].lifesteal + 0.15).clamp(0.0, 0.65);
+      }
+      if ((mechs['lovers'] ?? 0) > 0) {
+        for (final a in allies.where((x) => x.traits.contains('lovers'))) {
+          final isFront = team == 0 ? a.row <= 5 : a.row >= 2;
+          if (isFront) {
+            a.shield += 260.0 * a.healingShieldMult;
+          } else {
+            a.ap += 28.0;
+          }
+        }
+      }
+      if ((mechs['stargazer'] ?? 0) > 0) {
+        for (final a in allies) {
+          a.ap += 14.0;
+          a.baseAttackSpeed = (a.baseAttackSpeed * 1.10).clamp(0.4, 3.8);
+          a.attackSpeed = a.baseAttackSpeed;
+        }
+      }
+      if ((mechs['tango'] ?? 0) > 0 && allies.length >= 2) {
+        final sorted = List<CombatUnit>.from(allies)
+          ..sort((a, b) => b.ad.compareTo(a.ad));
+        sorted[0].asBuffAmount = max(sorted[0].asBuffAmount, 0.25);
+        sorted[0].asBuffTimer = max(sorted[0].asBuffTimer, 8.0);
+        sorted[1].asBuffAmount = max(sorted[1].asBuffAmount, 0.25);
+        sorted[1].asBuffTimer = max(sorted[1].asBuffTimer, 8.0);
+      }
+    }
+  }
+
+  /// Periodic trait tick executed during combat simulation (every frame for alive units).
+  static void applyPeriodicTick({
+    required double dt,
+    required List<CombatUnit> units,
+    required Map<int, Map<String, int>> teamMechanics,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit attacker, CombatUnit target, double dmg,
+            {required bool isMagic, bool canCrit, bool isTrue})
+        applyDamage,
+    required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+    required List<VisualEffect> effects,
+    required List<FloatingText> floatingTexts,
+  }) {
+    for (final u in units) {
+      if (!u.alive || u.isPvE) continue;
+      final tm = teamMechanics[u.team] ?? const {};
+      bool hasMech(String mk) => unitHasMechanic(u, mk, mechTraitIds);
+
+      // Dynamo (S14): team mana every 3s, Dynamo units get double
+      final dynTier = tm['dynamo'] ?? 0;
+      if (dynTier > 0) {
+        final rem = (u.traitTimers['dynamo'] ?? 3.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['dynamo'] = 3.0;
+          final gain = (4.0 * dynTier) * (hasMech('dynamo') ? 2.0 : 1.0);
+          u.mana = min(u.maxMana, u.mana + gain);
+        } else {
+          u.traitTimers['dynamo'] = rem;
+        }
+      }
+
+      // Ionia (S9/S16): spirit surge every 4s
+      final ioTier = tm['ionia'] ?? 0;
+      if (ioTier > 0 && hasMech('ionia')) {
+        final rem = (u.traitTimers['ionia'] ?? 4.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['ionia'] = 4.0;
+          u.mana = min(u.maxMana, u.mana + 12.0 * ioTier);
+          u.asBuffAmount = max(u.asBuffAmount, 0.20 * ioTier);
+          u.asBuffTimer = max(u.asBuffTimer, 2.5);
+        } else {
+          u.traitTimers['ionia'] = rem;
+        }
+      }
+
+      // Portal (S12): periodic dimensional bolt every 3.5s
+      final portTier = tm['portal'] ?? 0;
+      if (portTier > 0 && hasMech('portal')) {
+        final rem = (u.traitTimers['portal'] ?? 3.5) - dt;
+        if (rem <= 0) {
+          u.traitTimers['portal'] = 3.5;
+          final enemy = units.where((e) => e.alive && e.team != u.team).firstOrNull;
+          if (enemy != null) {
+            applyDamage(u, enemy, 85.0 * portTier, isMagic: true);
+            effects.add(VisualEffect(
+              type: VfxType.orbPop,
+              row: enemy.visualRow,
+              col: enemy.visualCol,
+              radiusHex: 0.75,
+              color: const Color(0xFF60A5FA),
+              duration: 0.30,
+            ));
+          }
+        } else {
+          u.traitTimers['portal'] = rem;
+        }
+      }
+
+      // Wraith (S15): every 4s strike 3 nearest enemies
+      final wrTier = tm['wraith'] ?? 0;
+      if (wrTier > 0 && hasMech('wraith')) {
+        final rem = (u.traitTimers['wraith'] ?? 4.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['wraith'] = 4.0;
+          final enemies = units.where((e) => e.alive && e.team != u.team).toList()
+            ..sort((a, b) => HexGrid.hexDistance(u.row, u.col, a.row, a.col)
+                .compareTo(HexGrid.hexDistance(u.row, u.col, b.row, b.col)));
+          for (final e in enemies.take(3)) {
+            applyDamage(u, e, 70.0 * wrTier, isMagic: true);
+          }
+        } else {
+          u.traitTimers['wraith'] = rem;
+        }
+      }
+
+      // Solar (S18): burn nearby enemies & regen every 2.5s
+      final solTier = tm['solar'] ?? 0;
+      if (solTier > 0 && hasMech('solar')) {
+        final rem = (u.traitTimers['solar'] ?? 2.5) - dt;
+        if (rem <= 0) {
+          u.traitTimers['solar'] = 2.5;
+          healUnit(u, u, u.maxHp * 0.04 * solTier);
+          for (final e in units.where((x) =>
+              x.alive &&
+              x.team != u.team &&
+              HexGrid.hexDistance(u.row, u.col, x.row, x.col) <= 2)) {
+            e.burnTimer = max(e.burnTimer, 3.0);
+            applyDamage(u, e, 45.0 * solTier, isMagic: true);
+          }
+        } else {
+          u.traitTimers['solar'] = rem;
+        }
+      }
+
+      // Marksman (S14): after 8s double bonus AD once
+      final mkTier = tm['stack_marksman'] ?? 0;
+      if (mkTier > 0 &&
+          hasMech('stack_marksman') &&
+          (u.traitCounters['marksman_8s'] ?? 0) == 0) {
+        final rem = (u.traitTimers['marksman_8s'] ?? 8.0) - dt;
+        if (rem <= 0) {
+          u.traitCounters['marksman_8s'] = 1;
+          u.ad *= (1.0 + 0.16 * mkTier);
+        } else {
+          u.traitTimers['marksman_8s'] = rem;
+        }
+      }
+
+      // Rebel (S3/S13): after 8s shield & damage amp burst
+      final rebTier = tm['rebel'] ?? 0;
+      if (rebTier > 0 &&
+          hasMech('rebel') &&
+          (u.traitCounters['rebel_8s'] ?? 0) == 0) {
+        final rem = (u.traitTimers['rebel_8s'] ?? 8.0) - dt;
+        if (rem <= 0) {
+          u.traitCounters['rebel_8s'] = 1;
+          u.shield += u.maxHp * 0.18 * rebTier * u.healingShieldMult;
+          u.damageAmp += 0.12 * rebTier;
+        } else {
+          u.traitTimers['rebel_8s'] = rem;
+        }
+      }
+
+      // Space Groove (S17): periodic heal & AS while dancing
+      final sgvTier = tm['space_groove'] ?? 0;
+      if (sgvTier > 0 && hasMech('space_groove')) {
+        final rem = (u.traitTimers['space_groove'] ?? 3.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['space_groove'] = 3.0;
+          healUnit(u, u, u.maxHp * 0.05 * sgvTier);
+          u.asBuffAmount = max(u.asBuffAmount, 0.15 * sgvTier);
+          u.asBuffTimer = max(u.asBuffTimer, 2.5);
+        } else {
+          u.traitTimers['space_groove'] = rem;
+        }
+      }
+
+      // Soul Fighter (S15): ramp AD/AP every 2s up to 8 stacks
+      final sfTier = tm['stack_soul_fighter'] ?? 0;
+      if (sfTier > 0 && hasMech('stack_soul_fighter')) {
+        final stks = u.traitCounters['sf_stacks'] ?? 0;
+        if (stks < 8) {
+          final rem = (u.traitTimers['sf'] ?? 2.0) - dt;
+          if (rem <= 0) {
+            u.traitTimers['sf'] = 2.0;
+            u.traitCounters['sf_stacks'] = stks + 1;
+            u.ad += 4.0 * sfTier;
+            u.ap += 5.0 * sfTier;
+          } else {
+            u.traitTimers['sf'] = rem;
+          }
+        }
+      }
+
+      // Classical (S19): +1% damage amp every 1.5s
+      if ((tm['classical'] ?? 0) > 0 && hasMech('classical')) {
+        final rem = (u.traitTimers['classical'] ?? 1.5) - dt;
+        if (rem <= 0) {
+          u.traitTimers['classical'] = 1.5;
+          u.damageAmp += 0.02;
+        } else {
+          u.traitTimers['classical'] = rem;
+        }
+      }
+
+      // Riftscourge (S16): Baron empowers after 8s
+      if ((tm['riftscourge'] ?? 0) > 0 &&
+          hasMech('riftscourge') &&
+          (u.traitCounters['rift_8s'] ?? 0) == 0) {
+        final rem = (u.traitTimers['rift_8s'] ?? 8.0) - dt;
+        if (rem <= 0) {
+          u.traitCounters['rift_8s'] = 1;
+          u.damageAmp += 0.30;
+          u.modelScale = max(u.modelScale, 1.25);
+          floatingTexts.add(FloatingText(
+            text: 'VÙNG HƯ KHÔNG!',
+            row: u.visualRow - 0.15,
+            col: u.visualCol,
+            color: const Color(0xFFC084FC),
+            isBig: true,
+          ));
+        } else {
+          u.traitTimers['rift_8s'] = rem;
+        }
+      }
+
+      // EDM (S10/S19): periodic mini-cast pulse every 4s
+      final edmTier = tm['edm'] ?? 0;
+      if (edmTier > 0 && hasMech('edm')) {
+        final rem = (u.traitTimers['edm'] ?? 4.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['edm'] = 4.0;
+          final enemy = units.where((e) => e.alive && e.team != u.team).firstOrNull;
+          if (enemy != null) {
+            applyDamage(u, enemy, 65.0 * edmTier, isMagic: true);
+          }
+        } else {
+          u.traitTimers['edm'] = rem;
+        }
+      }
+    }
+  }
+
+  /// On-attack trait effects (gunner AD stacks, lasercorps drones, boombot missiles, bees, ghostly).
+  static void applyOnAttack({
+    required CombatUnit attacker,
+    required CombatUnit target,
+    required List<CombatUnit> units,
+    required Map<String, int> teamMechs,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit attacker, CombatUnit target, double dmg,
+            {required bool isMagic, bool canCrit, bool isTrue})
+        applyDamage,
+    required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+    required List<VisualEffect> effects,
+  }) {
+    bool hasMech(String mk) => unitHasMechanic(attacker, mk, mechTraitIds);
+
+    final gunTier = teamMechs['stack_gunner_ad'] ?? 0;
+    if (gunTier > 0 && hasMech('stack_gunner_ad')) {
+      final stks = attacker.traitCounters['gun_ad'] ?? 0;
+      if (stks < 8) {
+        attacker.traitCounters['gun_ad'] = stks + 1;
+        attacker.ad += 5.0 * gunTier;
+      }
+    }
+    final lcTier = teamMechs['lasercorps'] ?? 0;
+    if (lcTier > 0 && hasMech('lasercorps') && target.alive) {
+      applyDamage(attacker, target, 32.0 * lcTier, isMagic: true);
+    }
+    final ssTier = teamMechs['spellslinger'] ?? 0;
+    if (ssTier > 0 && hasMech('spellslinger') && attacker.attackCount % 3 == 0 && target.alive) {
+      applyDamage(attacker, target, 70.0 * ssTier * (attacker.ap / 100.0), isMagic: true);
+    }
+    final honeyTier = teamMechs['honeymancy'] ?? 0;
+    if (honeyTier > 0 && hasMech('honeymancy') && target.alive) {
+      final bees = max(1, attacker.beeCount);
+      applyDamage(attacker, target, 14.0 * bees * honeyTier, isMagic: true);
+    }
+    final boomTier = teamMechs['boombot'] ?? 0;
+    if (boomTier > 0 && hasMech('boombot') && attacker.attackCount % 4 == 0 && target.alive) {
+      applyDamage(attacker, target, 110.0 * boomTier, isMagic: true);
+      effects.add(VisualEffect(
+        type: VfxType.burst,
+        row: target.visualRow,
+        col: target.visualCol,
+        radiusHex: 0.75,
+        color: const Color(0xFFF97316),
+        duration: 0.25,
+      ));
+    }
+    final ghTier = teamMechs['ghostly'] ?? 0;
+    if (ghTier > 0 && hasMech('ghostly')) {
+      final cnt = (attacker.traitCounters['ghostly_hits'] ?? 0) + 1;
+      if (cnt >= 5) {
+        attacker.traitCounters['ghostly_hits'] = 0;
+        healUnit(attacker, attacker, attacker.maxHp * 0.04);
+        if (target.alive) {
+          applyDamage(attacker, target, 55.0 * ghTier, isMagic: true);
+        }
+      } else {
+        attacker.traitCounters['ghostly_hits'] = cnt;
+      }
+    }
+    final primTier = teamMechs['primordian'] ?? 0;
+    if (primTier > 0 && hasMech('primordian') && attacker.attackCount % 4 == 0 && target.alive) {
+      applyDamage(attacker, target, 45.0 * primTier, isMagic: true);
+    }
+    if ((teamMechs['parallel'] ?? 0) > 0 && hasMech('parallel') && target.alive) {
+      applyDamage(attacker, target, attacker.ad * 0.22, isMagic: false);
+    }
+    final faeTier = teamMechs['faerie'] ?? 0;
+    if (faeTier > 0 && hasMech('faerie') && attacker.attackCount % 3 == 0 && target.alive) {
+      applyDamage(attacker, target, 36.0 * faeTier, isMagic: true);
+    }
+  }
+
+  /// On-cast trait effects (encore bonus bolt, incantor AP stack, porcelain AS/DR, visionary mana, etc.).
+  static void applyOnCast({
+    required CombatUnit caster,
+    required CombatUnit primaryTarget,
+    required List<CombatUnit> units,
+    required Map<String, int> teamMechs,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit attacker, CombatUnit target, double dmg,
+            {required bool isMagic, bool canCrit, bool isTrue})
+        applyDamage,
+    required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+  }) {
+    bool hasMech(String mk) => unitHasMechanic(caster, mk, mechTraitIds);
+
+    final incTier = teamMechs['incantor'] ?? 0;
+    if (incTier > 0 && hasMech('incantor')) {
+      caster.ap += 8.0 * incTier;
+    }
+    final porTier = teamMechs['porcelain'] ?? 0;
+    if (porTier > 0 && hasMech('porcelain')) {
+      caster.asBuffAmount = max(caster.asBuffAmount, 0.25 * porTier);
+      caster.asBuffTimer = max(caster.asBuffTimer, 4.0);
+      caster.damageReduction = (caster.damageReduction + 0.08).clamp(0.0, 0.65);
+    }
+    final visTier = teamMechs['visionary'] ?? 0;
+    if (visTier > 0 && hasMech('visionary')) {
+      caster.mana = min(caster.maxMana, caster.mana + 10.0 * visTier);
+      final ally = units
+          .where((a) => a.alive && a.team == caster.team)
+          .toList()
+        ..sort((a, b) => (a.hp / a.maxHp).compareTo(b.hp / b.maxHp));
+      if (ally.isNotEmpty) {
+        healUnit(caster, ally.first, 60.0 * visTier);
+      }
+    }
+    final encTier = teamMechs['encore'] ?? 0;
+    if (encTier > 0 && hasMech('encore') && primaryTarget.alive) {
+      applyDamage(caster, primaryTarget, caster.ability.power * (0.30 + 0.12 * encTier),
+          isMagic: caster.ability.isMagic);
+    }
+    if ((teamMechs['high_roller'] ?? 0) > 0 && hasMech('high_roller')) {
+      caster.damageReduction = (caster.damageReduction + 0.25).clamp(0.0, 0.72);
+      caster.shield += 140.0 * caster.healingShieldMult;
+    }
+    if ((teamMechs['great'] ?? 0) > 0 && hasMech('great') && caster.castCount % 3 == 0) {
+      caster.modelScale = max(caster.modelScale, 1.28);
+      caster.ad *= 1.15;
+    }
+    if ((teamMechs['dragonborn'] ?? 0) > 0 && hasMech('dragonborn') && !caster.formTransformed) {
+      caster.formTransformed = true;
+      caster.maxHp += 320.0;
+      caster.hp += 320.0;
+      caster.displayHp = caster.hp;
+      caster.modelScale = max(caster.modelScale, 1.26);
+    }
+    if ((teamMechs['mariachi'] ?? 0) > 0 && hasMech('mariachi') && caster.hp > caster.maxHp * 0.75) {
+      caster.damageAmp += 0.12;
+    }
+    if ((teamMechs['spellthief'] ?? 0) > 0 && hasMech('spellthief')) {
+      caster.ap += 15.0;
+    }
+    final altTier = teamMechs['altruist'] ?? 0;
+    if (altTier > 0 && hasMech('altruist')) {
+      final ally = units
+          .where((a) => a.alive && a.team == caster.team)
+          .toList()
+        ..sort((a, b) => (a.hp / a.maxHp).compareTo(b.hp / b.maxHp));
+      if (ally.isNotEmpty) {
+        healUnit(caster, ally.first, 85.0 * altTier);
+      }
+    }
+    if ((teamMechs['hype_man'] ?? 0) > 0 && hasMech('hype_man')) {
+      for (final a in units.where((x) =>
+          x.alive &&
+          x.team == caster.team &&
+          HexGrid.hexDistance(caster.row, caster.col, x.row, x.col) <= 2)) {
+        a.asBuffAmount = max(a.asBuffAmount, 0.22);
+        a.asBuffTimer = max(a.asBuffTimer, 3.0);
+      }
+    }
+    final redTier = teamMechs['stack_redeemer_as'] ?? 0;
+    if (redTier > 0) {
+      for (final a in units.where((x) => x.alive && x.team == caster.team && x.shield > 1)) {
+        a.asBuffAmount = max(a.asBuffAmount, 0.08 * redTier);
+        a.asBuffTimer = max(a.asBuffTimer, 5.0);
+      }
+    }
+  }
+
+  /// Low-HP trait reactions (Rogue dash, Luchador cleanse/heal, Mosher berserk, Rock surge).
+  static void applyOnLowHp({
+    required CombatUnit target,
+    required Map<String, int> teamMechs,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+  }) {
+    if (!target.alive) return;
+    final hpPct = target.hp / max(1.0, target.maxHp);
+    bool hasMech(String mk) => unitHasMechanic(target, mk, mechTraitIds);
+
+    if (hpPct <= 0.50 && !target.rogueDashed && (teamMechs['rogue'] ?? 0) > 0 && hasMech('rogue')) {
+      target.rogueDashed = true;
+      target.untargetableTimer = max(target.untargetableTimer, 1.2);
+    }
+    if (hpPct <= 0.50 && !target.luchadorTriggered && (teamMechs['luchador'] ?? 0) > 0 && hasMech('luchador')) {
+      target.luchadorTriggered = true;
+      target.stunTimer = 0;
+      target.freezeTimer = 0;
+      target.woundTimer = 0;
+      healUnit(target, target, target.maxHp * 0.28);
+      target.ad *= 1.15;
+    }
+    if (hpPct <= 0.50 && (teamMechs['mosher'] ?? 0) > 0 && hasMech('mosher')) {
+      target.asBuffAmount = max(target.asBuffAmount, 0.35);
+      target.asBuffTimer = max(target.asBuffTimer, 4.0);
+    }
+    if (hpPct <= 0.45 && (teamMechs['rock'] ?? 0) > 0 && hasMech('rock')) {
+      target.damageReduction = (target.damageReduction + 0.15).clamp(0.0, 0.70);
+    }
+  }
+
+  /// On-kill trait reactions (Frost statue, Empress coral, Harvester mana, Immortal stack, Flora harvest).
+  static void applyOnKill({
+    required CombatUnit attacker,
+    required CombatUnit victim,
+    required List<CombatUnit> units,
+    required Map<String, int> teamMechs,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit attacker, CombatUnit target, double dmg,
+            {required bool isMagic, bool canCrit, bool isTrue})
+        applyDamage,
+    required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+    required List<VisualEffect> effects,
+  }) {
+    bool hasMech(String mk) => unitHasMechanic(attacker, mk, mechTraitIds);
+
+    final frostTier = teamMechs['frost'] ?? 0;
+    if (frostTier > 0 && hasMech('frost')) {
+      effects.add(VisualEffect(
+        type: VfxType.iceNova,
+        row: victim.visualRow,
+        col: victim.visualCol,
+        radiusHex: 1.4,
+        color: const Color(0xFF38BDF8),
+        duration: 0.45,
+      ));
+      for (final e in units.where((x) =>
+          x.alive &&
+          x.team != attacker.team &&
+          HexGrid.hexDistance(victim.row, victim.col, x.row, x.col) <= 1)) {
+        applyDamage(attacker, e, 95.0 * frostTier, isMagic: true);
+      }
+    }
+    if ((teamMechs['empress'] ?? 0) > 0 && hasMech('empress')) {
+      attacker.maxHp += 120.0;
+      healUnit(attacker, attacker, attacker.maxHp * 0.18);
+    }
+    if ((teamMechs['harvester'] ?? 0) > 0 && hasMech('harvester')) {
+      attacker.mana = min(attacker.maxMana, attacker.mana + 18.0);
+    }
+    if ((teamMechs['immortal'] ?? 0) > 0 && hasMech('immortal')) {
+      attacker.ad += 8.0;
+      attacker.ap += 10.0;
+    }
+    if ((teamMechs['flora_fatalis'] ?? 0) > 0 && hasMech('flora_fatalis')) {
+      healUnit(attacker, attacker, attacker.maxHp * 0.12);
+      attacker.ap += 10.0;
+    }
+  }
+
+  /// On-death trait reactions (Redeemed transfer, Darkin possess, Crowd Diver jump, Emo mana, Bees transfer).
+  static void applyOnDeath({
+    required CombatUnit deadUnit,
+    required List<CombatUnit> units,
+    required Map<String, int> teamMechs,
+    required Map<String, Set<String>> mechTraitIds,
+    required void Function(CombatUnit attacker, CombatUnit target, double dmg,
+            {required bool isMagic, bool canCrit, bool isTrue})
+        applyDamage,
+    required List<VisualEffect> effects,
+  }) {
+    bool hasMech(String mk) => unitHasMechanic(deadUnit, mk, mechTraitIds);
+    final allies = units.where((x) => x.alive && x.team == deadUnit.team).toList();
+
+    if ((teamMechs['redeemed'] ?? 0) > 0 && hasMech('redeemed') && allies.isNotEmpty) {
+      final share = 1.0 / allies.length;
+      for (final a in allies) {
+        a.armor += 20.0 * share;
+        a.mr += 20.0 * share;
+        a.ap += 18.0 * share;
+      }
+    }
+    if ((teamMechs['darkin'] ?? 0) > 0 && hasMech('darkin') && allies.isNotEmpty) {
+      allies.sort((a, b) => HexGrid.hexDistance(deadUnit.row, deadUnit.col, a.row, a.col)
+          .compareTo(HexGrid.hexDistance(deadUnit.row, deadUnit.col, b.row, b.col)));
+      final host = allies.first;
+      host.darkinPossessed = true;
+      host.maxHp += 260.0;
+      host.hp = min(host.maxHp, host.hp + 260.0);
+      host.lifesteal = (host.lifesteal + 0.18).clamp(0.0, 0.65);
+    }
+    if ((teamMechs['crowd_diver'] ?? 0) > 0 && hasMech('crowd_diver')) {
+      final enemies = units.where((e) => e.alive && e.team != deadUnit.team).toList()
+        ..sort((a, b) => HexGrid.hexDistance(deadUnit.row, deadUnit.col, b.row, b.col)
+            .compareTo(HexGrid.hexDistance(deadUnit.row, deadUnit.col, a.row, a.col)));
+      if (enemies.isNotEmpty) {
+        applyDamage(deadUnit, enemies.first, 240.0, isMagic: true);
+        effects.add(VisualEffect(
+          type: VfxType.burst,
+          row: enemies.first.visualRow,
+          col: enemies.first.visualCol,
+          radiusHex: 1.2,
+          color: const Color(0xFFF43F5E),
+          duration: 0.35,
+        ));
+      }
+    }
+    if ((teamMechs['emo'] ?? 0) > 0 && allies.isNotEmpty) {
+      final eTier = teamMechs['emo']!;
+      for (final a in allies.where((x) => unitHasMechanic(x, 'emo', mechTraitIds))) {
+        a.mana = min(a.maxMana, a.mana + 12.0 * eTier);
+      }
+    }
+    if ((teamMechs['honeymancy'] ?? 0) > 0 && deadUnit.beeCount > 0 && allies.isNotEmpty) {
+      final target = allies.first;
+      target.beeCount += deadUnit.beeCount;
     }
   }
 
@@ -1788,6 +2903,42 @@ class TraitMechanics {
         toast('SĂN THƯỞNG HOÀN TẤT! +5g!');
       } else {
         st['bounty_progress'] = prog;
+      }
+    }
+    if ((m['bard'] ?? 0) > 0) {
+      st['bard_doot'] = (st['bard_doot'] ?? 0) + 1;
+      if (rng.nextDouble() < 0.45) {
+        player.gold += 1;
+        lr['bard'] = '+1g Nốt Nhạc';
+      }
+    }
+    if ((m['artist'] ?? 0) > 0) {
+      final prog = (rc['artist'] ?? 0) + 1;
+      if (prog >= 3) {
+        rc['artist'] = 0;
+        player.gold += 3;
+        lr['artist'] = '+3g tranh vẽ';
+      } else {
+        rc['artist'] = prog;
+      }
+    }
+    if ((m['ascendant'] ?? 0) > 0) {
+      player.freeRerolls += 1;
+      lr['ascendant'] = '+1 lượt đổi Bùa';
+    }
+    if ((m['wildcard'] ?? 0) > 0) {
+      player.gold += wonRound ? 2 : 1;
+      lr['wildcard'] = wonRound ? '+2g (Sát Thủ)' : '+1g (Rhaast)';
+    }
+    if ((m['noxus'] ?? 0) > 0 && wonRound) {
+      st['noxus_wins'] = min(7, (st['noxus_wins'] ?? 0) + 1);
+      lr['noxus'] = 'Chinh phạt ${st['noxus_wins']}/7';
+    }
+    if ((m['tormented'] ?? 0) > 0) {
+      rc['tormented'] = (rc['tormented'] ?? 0) + 1;
+      if (rc['tormented'] == 3) {
+        lr['tormented'] = 'Đã tiến hóa!';
+        toast('QUÁI NHÂN ĐÃ TIẾN HÓA!');
       }
     }
   }

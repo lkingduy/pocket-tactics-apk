@@ -296,6 +296,235 @@ enum AbilityType {
   }
 }
 
+/// Targeting strategy for the composable multi-effect ability pipeline.
+enum AbilityTargeting {
+  current,
+  nearest,
+  farthest,
+  lowestHp,
+  highestHp,
+  densestCluster,
+  lowestHpAlly,
+  self,
+  randomEnemies,
+  line;
+
+  static AbilityTargeting? fromString(String? value) {
+    if (value == null || value.isEmpty) return null;
+    return switch (value) {
+      'current' => AbilityTargeting.current,
+      'nearest' => AbilityTargeting.nearest,
+      'farthest' => AbilityTargeting.farthest,
+      'lowestHp' => AbilityTargeting.lowestHp,
+      'highestHp' => AbilityTargeting.highestHp,
+      'densestCluster' => AbilityTargeting.densestCluster,
+      'lowestHpAlly' => AbilityTargeting.lowestHpAlly,
+      'self' => AbilityTargeting.self,
+      'randomEnemies' => AbilityTargeting.randomEnemies,
+      'line' => AbilityTargeting.line,
+      _ => null,
+    };
+  }
+}
+
+/// Atomic effect types executed by [AbilityEffectPipeline].
+enum AbilityEffectType {
+  damage,
+  shield,
+  selfHeal,
+  allyHeal,
+  cc,
+  pull,
+  push,
+  throwUnit,
+  dashToTarget,
+  blinkBackline,
+  untargetable,
+  manaDrain,
+  manaGrant,
+  manaRefundOnKill,
+  execute,
+  permanentStack,
+  transform,
+  clone,
+  revive,
+  summon,
+  buffAs,
+  buffStats,
+  debuffResists,
+  burnWound;
+
+  static AbilityEffectType fromString(String value) {
+    return switch (value) {
+      'damage' => AbilityEffectType.damage,
+      'shield' => AbilityEffectType.shield,
+      'selfHeal' => AbilityEffectType.selfHeal,
+      'allyHeal' => AbilityEffectType.allyHeal,
+      'cc' => AbilityEffectType.cc,
+      'pull' => AbilityEffectType.pull,
+      'push' => AbilityEffectType.push,
+      'throwUnit' => AbilityEffectType.throwUnit,
+      'dashToTarget' => AbilityEffectType.dashToTarget,
+      'blinkBackline' => AbilityEffectType.blinkBackline,
+      'untargetable' => AbilityEffectType.untargetable,
+      'manaDrain' => AbilityEffectType.manaDrain,
+      'manaGrant' => AbilityEffectType.manaGrant,
+      'manaRefundOnKill' => AbilityEffectType.manaRefundOnKill,
+      'execute' => AbilityEffectType.execute,
+      'permanentStack' => AbilityEffectType.permanentStack,
+      'transform' => AbilityEffectType.transform,
+      'clone' => AbilityEffectType.clone,
+      'revive' => AbilityEffectType.revive,
+      'summon' => AbilityEffectType.summon,
+      'buffAs' => AbilityEffectType.buffAs,
+      'buffStats' => AbilityEffectType.buffStats,
+      'debuffResists' => AbilityEffectType.debuffResists,
+      'burnWound' => AbilityEffectType.burnWound,
+      _ => AbilityEffectType.damage,
+    };
+  }
+}
+
+/// Data-driven trait mechanic specification executed by [TraitMechanics].
+class TraitMechanicSpec {
+  final String atom;
+  final String scope; // trait | team | adjacent | frontline | backline | spotlight | strongest
+  final String trigger; // static | combatStart | periodic | onAttack | onCast | onKill | onLowHp | onDeath | postRound
+  final List<Map<String, double>> tierParams;
+  final String? summonKey;
+  final List<int> exactCounts;
+
+  const TraitMechanicSpec({
+    required this.atom,
+    this.scope = 'trait',
+    this.trigger = 'static',
+    this.tierParams = const [],
+    this.summonKey,
+    this.exactCounts = const [],
+  });
+
+  Map<String, double> paramsForTier(int activeTierIndex) {
+    if (tierParams.isEmpty) return const {};
+    final idx = (activeTierIndex - 1).clamp(0, tierParams.length - 1);
+    return tierParams[idx];
+  }
+
+  double param(int activeTierIndex, String key, [double fallback = 0.0]) {
+    final p = paramsForTier(activeTierIndex);
+    return p[key] ?? fallback;
+  }
+
+  factory TraitMechanicSpec.fromJson(Map<String, dynamic> json) {
+    final rawParams = (json['tierParams'] as List<dynamic>? ?? const []);
+    final parsedParams = <Map<String, double>>[];
+    for (final entry in rawParams) {
+      if (entry is Map) {
+        parsedParams.add(
+          entry.map((k, v) => MapEntry(k.toString(), (v as num).toDouble())),
+        );
+      }
+    }
+    return TraitMechanicSpec(
+      atom: (json['atom'] as String?) ?? 'stat_bonus',
+      scope: (json['scope'] as String?) ?? 'trait',
+      trigger: (json['trigger'] as String?) ?? 'static',
+      tierParams: parsedParams,
+      summonKey: json['summonKey'] as String?,
+      exactCounts: (json['exactCounts'] as List<dynamic>? ?? const [])
+          .map((e) => (e as num).toInt())
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'atom': atom,
+        if (scope != 'trait') 'scope': scope,
+        if (trigger != 'static') 'trigger': trigger,
+        if (tierParams.isNotEmpty) 'tierParams': tierParams,
+        if (summonKey != null) 'summonKey': summonKey,
+        if (exactCounts.isNotEmpty) 'exactCounts': exactCounts,
+      };
+}
+
+/// Composable ability effect executed alongside a champion's primary cast.
+class AbilityEffectSpec {
+  final AbilityEffectType type;
+  final double value;
+  final List<double>? starValues;
+  final double ratio;
+  final double duration;
+  final int radius;
+  final int count;
+  final String? statKey;
+  final String? summonKey;
+  final bool isMagic;
+  final bool isTrueDamage;
+  final CcType ccType;
+  final String? targetMode;
+
+  const AbilityEffectSpec({
+    required this.type,
+    this.value = 0,
+    this.starValues,
+    this.ratio = 0,
+    this.duration = 0,
+    this.radius = 1,
+    this.count = 1,
+    this.statKey,
+    this.summonKey,
+    this.isMagic = true,
+    this.isTrueDamage = false,
+    this.ccType = CcType.none,
+    this.targetMode,
+  });
+
+  double valueForStar(int starLevel, {double fallbackScale = 1.0}) {
+    final sv = starValues;
+    if (sv != null && sv.isNotEmpty) {
+      if (starLevel <= 1) return sv[0];
+      if (starLevel == 2) return sv.length >= 2 ? sv[1] : sv[0] * 1.5;
+      if (starLevel == 3) return sv.length >= 3 ? sv[2] : sv.last * 1.6;
+      return (sv.length >= 3 ? sv[2] : sv.last) * 1.65;
+    }
+    return value * fallbackScale;
+  }
+
+  factory AbilityEffectSpec.fromJson(Map<String, dynamic> json) {
+    final rawStar = json['starValues'] as List<dynamic>?;
+    return AbilityEffectSpec(
+      type: AbilityEffectType.fromString((json['type'] as String?) ?? 'damage'),
+      value: (json['value'] as num?)?.toDouble() ?? 0,
+      starValues: rawStar?.map((e) => (e as num).toDouble()).toList(),
+      ratio: (json['ratio'] as num?)?.toDouble() ?? 0,
+      duration: (json['duration'] as num?)?.toDouble() ?? 0,
+      radius: (json['radius'] as num?)?.toInt() ?? 1,
+      count: (json['count'] as num?)?.toInt() ?? 1,
+      statKey: json['statKey'] as String?,
+      summonKey: json['summonKey'] as String?,
+      isMagic: (json['isMagic'] as bool?) ?? true,
+      isTrueDamage: (json['isTrueDamage'] as bool?) ?? false,
+      ccType: CcType.fromString((json['ccType'] as String?) ?? 'none'),
+      targetMode: json['targetMode'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'type': type.name,
+        if (value != 0) 'value': value,
+        if (starValues != null) 'starValues': starValues,
+        if (ratio != 0) 'ratio': ratio,
+        if (duration != 0) 'duration': duration,
+        if (radius != 1) 'radius': radius,
+        if (count != 1) 'count': count,
+        if (statKey != null) 'statKey': statKey,
+        if (summonKey != null) 'summonKey': summonKey,
+        if (!isMagic) 'isMagic': isMagic,
+        if (isTrueDamage) 'isTrueDamage': isTrueDamage,
+        if (ccType != CcType.none) 'ccType': ccType.name,
+        if (targetMode != null) 'targetMode': targetMode,
+      };
+}
+
 Color parseHexColor(String hex, {Color fallback = const Color(0xFF8899AA)}) {
   final cleaned = hex.replaceAll('#', '').trim();
   if (cleaned.length == 6) {
@@ -432,6 +661,7 @@ class TraitDefinition {
   final bool teamWide;
   final String? mechanicKey;
   final String? emblemComponent;
+  final TraitMechanicSpec? mechanicSpec;
   final List<TraitTier> tiers;
 
   const TraitDefinition({
@@ -443,6 +673,7 @@ class TraitDefinition {
     this.teamWide = false,
     this.mechanicKey,
     this.emblemComponent,
+    this.mechanicSpec,
     required this.tiers,
   });
 
@@ -454,6 +685,7 @@ class TraitDefinition {
         .map((e) => TraitTier.fromJson(e as Map<String, dynamic>))
         .toList()
       ..sort((a, b) => a.count.compareTo(b.count));
+    final specRaw = json['mechanicSpec'] as Map<String, dynamic>?;
     return TraitDefinition(
       id: json['id'] as String,
       name: json['name'] as String,
@@ -463,6 +695,7 @@ class TraitDefinition {
       teamWide: (json['teamWide'] as bool?) ?? false,
       mechanicKey: json['mechanicKey'] as String?,
       emblemComponent: json['emblemComponent'] as String?,
+      mechanicSpec: specRaw != null ? TraitMechanicSpec.fromJson(specRaw) : null,
       tiers: tiers,
     );
   }
@@ -476,6 +709,7 @@ class TraitDefinition {
         if (teamWide) 'teamWide': teamWide,
         if (mechanicKey != null) 'mechanicKey': mechanicKey,
         if (emblemComponent != null) 'emblemComponent': emblemComponent,
+        if (mechanicSpec != null) 'mechanicSpec': mechanicSpec!.toJson(),
         'tiers': tiers.map((t) => t.toJson()).toList(),
       };
 }
@@ -497,6 +731,10 @@ class AbilityDefinition {
   final double asBuff;
   final String? summonId;
   final String vfxStyle;
+  final AbilityTargeting? targeting;
+  final List<double>? starScaling;
+  final List<AbilityEffectSpec> effects;
+  final String? customHandlerKey;
 
   const AbilityDefinition({
     required this.name,
@@ -515,9 +753,42 @@ class AbilityDefinition {
     this.asBuff = 0,
     this.summonId,
     this.vfxStyle = 'default',
+    this.targeting,
+    this.starScaling,
+    this.effects = const [],
+    this.customHandlerKey,
   });
 
+  /// Returns authentic `[1★, 2★, 3★]` scaled power when available, extrapolating
+  /// 4★ cleanly, or falling back to [fallbackScale] × [power].
+  /// For 4g+ champions at 3★/4★, preserves prestige floor against [fallbackScale].
+  double effectivePowerForStar(
+    int starLevel,
+    double fallbackScale, {
+    int cost = 1,
+  }) {
+    final fallbackVal = power * fallbackScale;
+    final s = starScaling;
+    if (s != null && s.isNotEmpty) {
+      if (starLevel <= 1) return s[0];
+      if (starLevel == 2) return s.length >= 2 ? s[1] : s[0] * 1.55;
+      final scaled3 = s.length >= 3 ? s[2] : s.last * 1.6;
+      if (starLevel == 3) {
+        return cost >= 4
+            ? (scaled3 > fallbackVal ? scaled3 : fallbackVal)
+            : scaled3;
+      }
+      final scaled4 = scaled3 * 1.65;
+      return cost >= 4
+          ? (scaled4 > fallbackVal ? scaled4 : fallbackVal)
+          : scaled4;
+    }
+    return fallbackVal;
+  }
+
   factory AbilityDefinition.fromJson(Map<String, dynamic> json) {
+    final rawScaling = json['starScaling'] as List<dynamic>?;
+    final rawEffects = json['effects'] as List<dynamic>?;
     return AbilityDefinition(
       name: json['name'] as String,
       type: AbilityType.fromString((json['type'] as String?) ?? 'singleNuke'),
@@ -535,6 +806,14 @@ class AbilityDefinition {
       asBuff: (json['asBuff'] as num?)?.toDouble() ?? 0,
       summonId: json['summonId'] as String?,
       vfxStyle: (json['vfxStyle'] as String?) ?? 'default',
+      targeting: AbilityTargeting.fromString(json['targeting'] as String?),
+      starScaling: rawScaling?.map((e) => (e as num).toDouble()).toList(),
+      effects: rawEffects == null
+          ? const []
+          : rawEffects
+              .map((e) => AbilityEffectSpec.fromJson(e as Map<String, dynamic>))
+              .toList(),
+      customHandlerKey: json['customHandlerKey'] as String?,
     );
   }
 
@@ -555,6 +834,11 @@ class AbilityDefinition {
         if (asBuff > 0) 'asBuff': asBuff,
         if (summonId != null) 'summonId': summonId,
         if (vfxStyle != 'default') 'vfxStyle': vfxStyle,
+        if (targeting != null) 'targeting': targeting!.name,
+        if (starScaling != null) 'starScaling': starScaling,
+        if (effects.isNotEmpty)
+          'effects': effects.map((e) => e.toJson()).toList(),
+        if (customHandlerKey != null) 'customHandlerKey': customHandlerKey,
       };
 }
 

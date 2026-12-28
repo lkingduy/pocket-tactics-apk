@@ -11,7 +11,7 @@ import 'package:pocket_tactics/engine/bot_ai.dart';
 import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/models/augment.dart';
 import 'package:pocket_tactics/models/match_state.dart';
-import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/services/set_repository.dart';
@@ -114,25 +114,25 @@ void main() {
     });
   });
 
-  group('Nightmare & Legendary Bot Difficulties (AI siêu gắt)', () {
-    test('serializes and parses nightmare and legendary cleanly', () {
-      expect(BotDifficulty.values.length, 5);
-      expect(BotDifficulty.fromString('nightmare'), BotDifficulty.nightmare);
-      expect(BotDifficulty.fromString('legendary'), BotDifficulty.legendary);
-      expect(BotDifficulty.nightmare.displayName, 'Ác Mộng');
-      expect(BotDifficulty.legendary.displayName, 'Huyền Thoại');
+  group('Master & Challenger Ranked AI (fair escalating tiers)', () {
+    test('serializes and migrates legacy difficulty strings to RankTier cleanly', () {
+      expect(RankTier.values.length, 8);
+      expect(RankTier.fromLegacyDifficulty('nightmare'), RankTier.master);
+      expect(RankTier.fromLegacyDifficulty('legendary'), RankTier.challenger);
+      expect(RankTier.master.displayName, 'Cao Thủ');
+      expect(RankTier.challenger.displayName, 'Thách Đấu');
     });
 
-    test('nightmare & legendary receive escalating stage bonuses on stage >= 2 round 1', () {
+    test('master & challenger receive escalating stage bonuses on stage >= 2 round 1', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
       final expectations = {
-        BotDifficulty.nightmare: (minBonusXp: 3, minFreeRolls: 1, minItems: 0),
-        BotDifficulty.legendary: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
+        RankTier.master: (minBonusXp: 3, minFreeRolls: 1, minItems: 0),
+        RankTier.challenger: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
       };
       for (final entry in expectations.entries) {
-        final diff = entry.key;
+        final tier = entry.key;
         final exp = entry.value;
-        final gc = GameController.newMatch(s1, difficulty: diff);
+        final gc = GameController.newMatch(s1, rankTier: tier);
         final bot = gc.match.players.firstWhere((p) => !p.isHuman);
         gc.match.stage = 4;
         gc.match.round = 1;
@@ -145,20 +145,20 @@ void main() {
         BotAI.runPlanningTurn(gc.match, bot, s1, Random(42));
         final gainedXp = bot.xp + (bot.level - 5) * 20;
         expect(bot.gold > 0 || bot.units.isNotEmpty || gainedXp > exp.minBonusXp, isTrue,
-            reason: '$diff should gain stage bonus gold (or spend it on units/XP)');
+            reason: '$tier should gain stage bonus gold (or spend it on units/XP)');
         expect(gainedXp, greaterThanOrEqualTo(exp.minBonusXp),
-            reason: '$diff should gain escalating bonus XP on stage 4-1');
+            reason: '$tier should gain escalating bonus XP on stage 4-1');
         final totalItems = bot.itemBag.length +
             bot.units.fold<int>(0, (s, u) => s + u.itemIds.length);
         expect(totalItems, greaterThanOrEqualTo(exp.minItems),
-            reason: '$diff should gain stage bonus item(s) on stage 4-1');
+            reason: '$tier should gain stage bonus item(s) on stage 4-1');
         expect(exp.minFreeRolls, greaterThanOrEqualTo(1));
       }
     });
 
-    test('legendary bot crafts BIS completed items from component pairs and transfers from low-cost holder', () {
+    test('challenger bot crafts BIS completed items from component pairs and transfers from low-cost holder', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
-      final gc = GameController.newMatch(s1, difficulty: BotDifficulty.legendary);
+      final gc = GameController.newMatch(s1, rankTier: RankTier.challenger);
       final bot = gc.match.players.firstWhere((p) => !p.isHuman);
       final carryDef = s1.champions.firstWhere((c) => c.range >= 3 && !c.ability.isMagic && c.cost >= 2);
       final holderDef = s1.champions.firstWhere((c) => c.cost == 1 && c.id != carryDef.id);
@@ -185,7 +185,7 @@ void main() {
       BotAI.runPlanningTurn(gc.match, bot, s1, Random(7));
       final carry = bot.units.firstWhere((u) => u.id == 'u_test_carry');
       expect(carry.itemIds.contains('infinity_edge'), isTrue,
-          reason: 'Expected Legendary bot to craft IE from holder sword + bag glove onto carry, got ${carry.itemIds}');
+          reason: 'Expected Challenger bot to craft IE from holder sword + bag glove onto carry, got ${carry.itemIds}');
     });
   });
 
@@ -193,7 +193,7 @@ void main() {
     test('every season starts cleanly with its authentic opening mechanic', () {
       for (final path in SetRepository.bundledSetAssets) {
         final s = _loadSet(path);
-        final gc = GameController.newMatch(s, difficulty: BotDifficulty.legendary);
+        final gc = GameController.newMatch(s, rankTier: RankTier.challenger);
         if (s.seasonNumber == 9) {
           expect(gc.match.phase, MatchPhase.legendSelect);
           gc.pickLegend('ornn');
@@ -225,7 +225,7 @@ void main() {
           jsonDecode(jsonEncode(gc.match.toJson())) as Map<String, dynamic>,
         );
         expect(roundTrip.setId, s.id);
-        expect(roundTrip.difficulty, BotDifficulty.legendary);
+        expect(roundTrip.rankTier, RankTier.challenger);
       }
     });
   });

@@ -6,6 +6,7 @@ import 'package:pocket_tactics/engine/combat_engine.dart';
 import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/models/combat_state.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/screens/game_screen.dart';
@@ -146,21 +147,23 @@ void main() {
         units: [UnitInstance(id: 'b1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3)],
       );
 
-      final easyPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.easy, seed: 1);
-      final legPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, difficulty: BotDifficulty.legendary, seed: 1);
-      final easyEnemy = easyPvP.units.firstWhere((u) => u.team == 1);
-      final legEnemy = legPvP.units.firstWhere((u) => u.team == 1);
-      expect(legEnemy.maxHp, greaterThan(easyEnemy.maxHp * 1.11));
-      expect(legEnemy.maxHp, lessThan(easyEnemy.maxHp * 1.14));
-      expect(legEnemy.ad, greaterThan(easyEnemy.ad * 1.10));
-      expect(legEnemy.ad, lessThan(easyEnemy.ad * 1.13));
+      final bronzePvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.bronze, seed: 1);
+      final chalPvP = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.challenger, seed: 1);
+      final bronzeHuman = bronzePvP.units.firstWhere((u) => u.team == 0);
+      final chalHuman = chalPvP.units.firstWhere((u) => u.team == 0);
+      expect(chalHuman.maxHp, equals(bronzeHuman.maxHp));
+      expect(chalHuman.ad, equals(bronzeHuman.ad));
 
-      final easyPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.easy, seed: 1);
-      final legPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, difficulty: BotDifficulty.legendary, seed: 1);
-      final easyPveHp = easyPvE.units.firstWhere((u) => u.isPvE).maxHp;
-      final legPveHp = legPvE.units.firstWhere((u) => u.isPvE).maxHp;
-      expect(legPveHp, greaterThan(easyPveHp * 1.17));
-      expect(legPveHp, lessThan(easyPveHp * 1.21));
+      final bronzeEnemy = bronzePvP.units.firstWhere((u) => u.team == 1);
+      final chalEnemy = chalPvP.units.firstWhere((u) => u.team == 1);
+      expect(chalEnemy.maxHp / bronzeEnemy.maxHp, closeTo(1.12, 0.005));
+      expect(chalEnemy.ad / bronzeEnemy.ad, closeTo(1.12, 0.005));
+
+      final bronzePvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
+      final chalPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.challenger, seed: 1);
+      final bronzePveHp = bronzePvE.units.firstWhere((u) => u.isPvE).maxHp;
+      final chalPveHp = chalPvE.units.firstWhere((u) => u.isPvE).maxHp;
+      expect(chalPveHp / bronzePveHp, closeTo(1.06, 0.005));
     });
 
     test('CombatEngine emits physics particles, screen shake, parabolic arcs, respects particle cap, and finishes cleanly', () {

@@ -10,6 +10,7 @@ import 'package:pocket_tactics/engine/combat_engine.dart';
 import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/engine/shop_manager.dart';
 import 'package:pocket_tactics/models/player_state.dart';
+import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
 import 'package:pocket_tactics/models/unit_instance.dart';
 import 'package:pocket_tactics/services/set_repository.dart';
@@ -345,8 +346,8 @@ void main() {
       final s4 = _loadSet('assets/sets/set_04_fates.json');
       bool formedThreeStar = false;
 
-      for (final diff in const [BotDifficulty.nightmare, BotDifficulty.legendary]) {
-        final gc = GameController.newMatch(s4, difficulty: diff);
+      for (final tier in const [RankTier.master, RankTier.challenger]) {
+        final gc = GameController.newMatch(s4, rankTier: tier);
         final match = gc.match;
         final bots = match.players.where((p) => !p.isHuman).toList();
 
@@ -369,10 +370,10 @@ void main() {
           }
         }
       }
-      expect(formedThreeStar, isTrue, reason: 'Expected at least one Nightmare/Legendary bot to reach 3★ within 16 planning turns');
+      expect(formedThreeStar, isTrue, reason: 'Expected at least one Master/Challenger bot to reach 3★ within 16 planning turns');
 
       // Direct verification: melee carry gets fighter item, not tank item; emblem never duplicates existing trait
-      final match = GameController.newMatch(s4, difficulty: BotDifficulty.nightmare).match;
+      final match = GameController.newMatch(s4, rankTier: RankTier.master).match;
       match.stage = 4;
       match.round = 2;
       final bot = match.players.firstWhere((p) => !p.isHuman);

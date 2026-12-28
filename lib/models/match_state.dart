@@ -1,4 +1,5 @@
 import 'player_state.dart';
+import 'rank_models.dart';
 
 enum MatchPhase {
   planning,
@@ -20,7 +21,10 @@ enum MatchPhase {
 
 class MatchState {
   final String setId;
-  BotDifficulty difficulty;
+  RankTier rankTier;
+  int rankDivision;
+  int rankLp;
+  int startedAtMs;
   int stage;
   int round;
   MatchPhase phase;
@@ -68,7 +72,10 @@ class MatchState {
 
   MatchState({
     required this.setId,
-    this.difficulty = BotDifficulty.hard,
+    this.rankTier = RankTier.bronze,
+    this.rankDivision = 5,
+    this.rankLp = 0,
+    int? startedAtMs,
     this.stage = 1,
     this.round = 1,
     this.phase = MatchPhase.planning,
@@ -109,7 +116,8 @@ class MatchState {
     List<String>? recentOpponentIds,
     Map<String, String>? stageResults,
     this.roundCounter = 1,
-  })  : offeredAugmentIds = offeredAugmentIds ?? [],
+  })  : startedAtMs = startedAtMs ?? DateTime.now().millisecondsSinceEpoch,
+        offeredAugmentIds = offeredAugmentIds ?? [],
         offeredPortalIds = offeredPortalIds ?? [],
         offeredLegendIds = offeredLegendIds ?? [],
         activeEncounterIds = activeEncounterIds ?? [],
@@ -127,6 +135,10 @@ class MatchState {
         roundFeed = roundFeed ?? [],
         recentOpponentIds = recentOpponentIds ?? [],
         stageResults = stageResults ?? {};
+
+  String get rankDisplayShort => rankTier.hasDivisions
+      ? '${rankTier.displayName} ${RankTier.divisionRoman(rankDivision)}'
+      : rankTier.displayName;
 
   /// Authentic TFT stage schedule: Stage 1 has 4 rounds (1-1 Carousel, 1-2..1-4 Minions).
   /// Stage 2+ has 7 rounds (X-1..3 PvP, X-4 Carousel, X-5..6 PvP, X-7 PvE).
@@ -179,7 +191,10 @@ class MatchState {
 
   Map<String, dynamic> toJson() => {
         'setId': setId,
-        'difficulty': difficulty.name,
+        'rankTier': rankTier.name,
+        'rankDivision': rankDivision,
+        'rankLp': rankLp,
+        'startedAtMs': startedAtMs,
         'stage': stage,
         'round': round,
         'phase': phase == MatchPhase.combat ? MatchPhase.planning.name : phase.name,
@@ -232,9 +247,18 @@ class MatchState {
         'roundCounter': roundCounter,
       };
 
-  factory MatchState.fromJson(Map<String, dynamic> json) => MatchState(
+  factory MatchState.fromJson(Map<String, dynamic> json) {
+    final hasRank = json.containsKey('rankTier');
+    final parsedTier = hasRank
+        ? RankTier.fromString(json['rankTier'] as String?)
+        : RankTier.fromLegacyDifficulty(json['difficulty'] as String?);
+    return MatchState(
         setId: json['setId'] as String,
-        difficulty: BotDifficulty.fromString(json['difficulty'] as String?),
+        rankTier: parsedTier,
+        rankDivision: (json['rankDivision'] as num?)?.toInt() ??
+            (parsedTier.hasDivisions ? 5 : 0),
+        rankLp: (json['rankLp'] as num?)?.toInt() ?? 0,
+        startedAtMs: (json['startedAtMs'] as num?)?.toInt(),
         stage: (json['stage'] as num?)?.toInt() ?? 1,
         round: (json['round'] as num?)?.toInt() ?? 1,
         phase: MatchPhase.values.firstWhere(
@@ -314,4 +338,5 @@ class MatchState {
             .map((k, v) => MapEntry(k, v.toString())),
         roundCounter: (json['roundCounter'] as num?)?.toInt() ?? 1,
       );
+  }
 }
