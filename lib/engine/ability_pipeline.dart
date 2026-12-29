@@ -114,6 +114,7 @@ class AbilityEffectPipeline {
     required void Function(CombatUnit caster, CombatUnit target, double dmg,
             {required bool isMagic, bool canCrit, bool isTrue})
         applyDamage,
+    void Function(CombatUnit target)? applyAbDebuffs,
     required void Function(CombatUnit caster, CombatUnit target, double amount)
         healUnit,
     required void Function(CombatUnit target, CcType cc, double dur) applyCc,
@@ -140,6 +141,9 @@ class AbilityEffectPipeline {
     if (key == null || key.isEmpty) return false;
     final star = caster.starLevel;
     final ccDur = max(1.0, caster.ability.ccDuration);
+    void debuff(CombatUnit t) {
+      if (applyAbDebuffs != null) applyAbDebuffs(t);
+    }
 
     switch (key) {
       case 'blitzcrank_hook':
@@ -165,6 +169,7 @@ class AbilityEffectPipeline {
         displaceUnit(target, caster.row, caster.col);
         applyDamage(caster, target, power, isMagic: true, canCrit: caster.hasSpellCrit);
         applyCc(target, CcType.stun, max(1.5, ccDur));
+        debuff(target);
         return true;
 
       case 'leesin_kick':
@@ -192,6 +197,7 @@ class AbilityEffectPipeline {
               preferAway: true, fromRow: caster.row, fromCol: caster.col);
           applyDamage(caster, primaryTarget, power, isMagic: isMagic, isTrue: isTrue);
           applyCc(primaryTarget, CcType.stun, max(1.5, ccDur));
+          debuff(primaryTarget);
         }
         return true;
 
@@ -202,6 +208,7 @@ class AbilityEffectPipeline {
         caster.hp = min(caster.maxHp, caster.hp + 120.0 * star);
         applyDamage(caster, primaryTarget, power, isMagic: true, canCrit: caster.hasSpellCrit);
         primaryTarget.shredTimer = max(primaryTarget.shredTimer, 4.0);
+        debuff(primaryTarget);
         return true;
 
       case 'azir_soldiers':
@@ -220,12 +227,14 @@ class AbilityEffectPipeline {
           );
         }
         applyDamage(caster, primaryTarget, power * 0.85, isMagic: true, canCrit: caster.hasSpellCrit);
+        debuff(primaryTarget);
         return true;
 
       case 'zed_clone':
         spawnClone(caster, hpRatio: star >= 3 ? 0.90 : 0.70, adRatio: star >= 3 ? 0.95 : 0.75);
         caster.untargetableTimer = max(caster.untargetableTimer, 0.8);
         applyDamage(caster, primaryTarget, power * 0.8, isMagic: false, canCrit: true);
+        debuff(primaryTarget);
         return true;
 
       case 'veigar_perm_ap':
@@ -237,6 +246,7 @@ class AbilityEffectPipeline {
         );
         final wasAlive = target.alive;
         applyDamage(caster, target, power, isMagic: true, canCrit: caster.hasSpellCrit);
+        debuff(target);
         if (wasAlive && !target.alive) {
           const apGain = 3;
           caster.ap += apGain;
@@ -248,6 +258,7 @@ class AbilityEffectPipeline {
       case 'chogath_feast_hp':
         final wasAlive = primaryTarget.alive;
         applyDamage(caster, primaryTarget, power, isMagic: true, isTrue: isTrue);
+        debuff(primaryTarget);
         if (wasAlive && !primaryTarget.alive) {
           const hpGain = 55;
           caster.maxHp += hpGain;
@@ -271,6 +282,7 @@ class AbilityEffectPipeline {
           color: const Color(0xFFFACC15),
         );
         applyDamage(caster, primaryTarget, power * 0.75, isMagic: true);
+        debuff(primaryTarget);
         return true;
 
       case 'sevika_roulette':
@@ -279,6 +291,7 @@ class AbilityEffectPipeline {
         if (roll == 0) {
           // Punch + knockback
           applyDamage(caster, primaryTarget, power * 1.25, isMagic: false, canCrit: true);
+          debuff(primaryTarget);
           displaceUnit(primaryTarget, primaryTarget.row + (caster.team == 0 ? -1 : 1),
               primaryTarget.col, preferAway: true, fromRow: caster.row, fromCol: caster.col);
         } else if (roll == 1) {
@@ -288,6 +301,7 @@ class AbilityEffectPipeline {
               x.team != caster.team &&
               HexGrid.hexDistance(primaryTarget.row, primaryTarget.col, x.row, x.col) <= 1)) {
             applyDamage(caster, e, power * 0.85, isMagic: false, canCrit: true);
+            debuff(e);
             e.burnTimer = max(e.burnTimer, 4.0);
           }
         } else {
@@ -303,12 +317,14 @@ class AbilityEffectPipeline {
         caster.asBuffTimer = max(caster.asBuffTimer, 4.0);
         applyDamage(caster, primaryTarget, power, isMagic: false, canCrit: true);
         applyCc(primaryTarget, CcType.stun, max(1.0, ccDur));
+        debuff(primaryTarget);
         healUnit(caster, caster, power * 0.30);
         return true;
 
       case 'tahm_kench_devour':
         applyDamage(caster, primaryTarget, power, isMagic: true);
         applyCc(primaryTarget, CcType.stun, max(1.8, ccDur));
+        debuff(primaryTarget);
         caster.shield += caster.maxHp * 0.22 * caster.healingShieldMult;
         return true;
 
@@ -317,6 +333,7 @@ class AbilityEffectPipeline {
         primaryTarget.mana = max(0.0, primaryTarget.mana - drain);
         caster.shield += (160.0 * star) * caster.healingShieldMult;
         applyDamage(caster, primaryTarget, power * 0.85, isMagic: true);
+        debuff(primaryTarget);
         return true;
 
       case 'reksai_burrow':
@@ -324,6 +341,7 @@ class AbilityEffectPipeline {
         healUnit(caster, caster, caster.maxHp * 0.22);
         applyDamage(caster, primaryTarget, power, isMagic: isMagic);
         applyCc(primaryTarget, CcType.knockup, max(1.2, ccDur));
+        debuff(primaryTarget);
         return true;
 
       case 'elise_spider_form':
@@ -369,11 +387,13 @@ class AbilityEffectPipeline {
             HexGrid.hexDistance(far.row, far.col, x.row, x.col) <= 1)) {
           applyDamage(caster, e, power * 0.80, isMagic: true);
           applyCc(e, CcType.stun, max(1.5, ccDur));
+          debuff(e);
         }
         return true;
 
       case 'urgot_grind':
         applyDamage(caster, primaryTarget, power * 1.15, isMagic: false, isTrue: isTrue);
+        debuff(primaryTarget);
         caster.shield += caster.maxHp * 0.16 * caster.healingShieldMult;
         return true;
 
@@ -390,6 +410,7 @@ class AbilityEffectPipeline {
             HexGrid.hexDistance(target.row, target.col, x.row, x.col) <= 2)) {
           final isMain = e.uid == target.uid;
           applyDamage(caster, e, isMain ? power : power * 0.55, isMagic: true);
+          debuff(e);
           if (isMain) applyCc(e, CcType.knockup, 1.5);
         }
         return true;
@@ -401,10 +422,12 @@ class AbilityEffectPipeline {
         displaceUnit(primaryTarget, destR, destC);
         applyDamage(caster, primaryTarget, power, isMagic: true);
         applyCc(primaryTarget, CcType.stun, max(1.2, ccDur));
+        debuff(primaryTarget);
         return true;
 
       case 'viego_possess':
         applyDamage(caster, primaryTarget, power, isMagic: true);
+        debuff(primaryTarget);
         healUnit(caster, caster, power * 0.28);
         return true;
 
@@ -418,6 +441,7 @@ class AbilityEffectPipeline {
         displaceUnit(caster, target.row, target.col);
         applyDamage(caster, target, power, isMagic: false, canCrit: true);
         applyCc(target, CcType.stun, max(1.0, ccDur));
+        debuff(target);
         healUnit(caster, caster, power * 0.35);
         return true;
 
@@ -425,6 +449,7 @@ class AbilityEffectPipeline {
         caster.shield += max(260.0, power * 0.7) * caster.healingShieldMult;
         for (final e in units.where((x) => x.alive && x.team != caster.team).take(3)) {
           applyDamage(caster, e, power * 0.75, isMagic: true);
+          debuff(e);
         }
         return true;
 

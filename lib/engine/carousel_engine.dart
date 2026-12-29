@@ -31,13 +31,19 @@ class CarouselEngine {
     required SetDefinition set,
     required List<PlayerState> players,
     required math.Random rng,
+    bool lilacNebula = false,
     void Function(CarouselActor actor, CarouselSlot slot)? onPick,
   }) {
     // 1. Build 9-slot authentic TFT Carousel pool
     final List<ChampionDefinition> champPool;
     final List<String> itemPool;
     if (stage == 1) {
-      champPool = set.champions.where((c) => c.shopTier == 1).toList();
+      champPool = lilacNebula
+          ? set.champions.where((c) => c.cost == 4 && !c.isUnlockable).toList()
+          : set.champions.where((c) => c.shopTier == 1).toList();
+      if (champPool.isEmpty) {
+        champPool.addAll(set.champions.where((c) => c.shopTier == 1));
+      }
       itemPool = List<String>.from(ItemsData.standardComponentIds);
     } else if (stage == 2) {
       champPool = set.champions

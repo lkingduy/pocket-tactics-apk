@@ -1404,6 +1404,12 @@
           325.0,
           487.5,
           731.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1487,7 +1493,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          283,
+          424,
+          637
+        ]
       }
     },
     {
@@ -1799,7 +1810,13 @@
           787.5,
           1181.2
         ],
-        "customHandlerKey": "ksante_knockout"
+        "customHandlerKey": "ksante_knockout",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2118,7 +2135,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "customHandlerKey": "leesin_kick"
+        "customHandlerKey": "leesin_kick",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -2201,7 +2223,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          270,
+          405,
+          608
+        ]
       }
     },
     {
@@ -2286,7 +2313,12 @@
         "shieldPower": 244.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "targeting": "self"
+        "targeting": "self",
+        "starScaling": [
+          195,
+          292,
+          439
+        ]
       }
     },
     {
@@ -2464,6 +2496,12 @@
           384.0,
           595.2,
           921.6
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2643,7 +2681,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "fire",
-        "targeting": "densestCluster"
+        "targeting": "densestCluster",
+        "starScaling": [
+          390,
+          585,
+          878
+        ]
       }
     },
     {
@@ -3016,6 +3059,12 @@
           172.0,
           258.0,
           387.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3193,6 +3242,12 @@
           280.0,
           434.0,
           672.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3955,6 +4010,12 @@
           350.0,
           542.5,
           840.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     }

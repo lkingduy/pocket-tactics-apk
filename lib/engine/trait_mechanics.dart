@@ -199,6 +199,9 @@ class TraitMechanics {
     'spellslinger', 'street_demon', 'supreme_cells', 'tango', 'technogenius',
     'umbral', 'visionary', 'voyager', 'wanderer', 'wildcard', 'world_ender',
     'wraith',
+    // v7.2.0 newly implemented keys
+    'dragonslayer', 'renewer', 'starship', 'prankster', 'sureshot',
+    'mixmaster', 'machine_herald', 'heroic', 's17_dark_star', 'synthwave',
   };
 
   /// Maps each [TraitDefinition.mechanicKey] in [set] to all trait IDs that use it.
@@ -245,6 +248,7 @@ class TraitMechanics {
     int playerLevel = 1,
     int totalGoldSpent = 0,
     int crewDeployedCount = 0,
+    String? activePortalId,
   }) {
     bool has(String tid) => u.traits.contains(tid);
     bool hasMech(String mk) => unitHasMechanic(u, mk, mechTraitIds);
@@ -989,6 +993,41 @@ class TraitMechanics {
     if (mech('forecaster') > 0) {
       u.manaPerSec += 1.5;
       u.shield += 120.0 * u.healingShieldMult;
+    }
+    // v7.2.0: Starship (S3) +40 mana/s & CC immune
+    if (mech('starship') > 0 && hasMech('starship')) {
+      u.manaPerSec += 40.0;
+      u.ccImmuneTimer = max(u.ccImmuneTimer, 99.0);
+    }
+    // v7.2.0: Wanderer (S9 Ryze) portal-infused AP & mana regen
+    if (mech('wanderer') > 0 && hasMech('wanderer')) {
+      u.ap += 15.0;
+      u.manaPerSec += 3.0;
+      if (activePortalId == 'reg_demacia' || activePortalId == 'reg_targon') {
+        u.shield += 220.0 * u.healingShieldMult;
+      } else if (activePortalId == 'reg_ionia' || activePortalId == 'reg_zaun') {
+        u.baseAttackSpeed = (u.baseAttackSpeed * 1.18).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      } else if (activePortalId == 'reg_noxus' || activePortalId == 'reg_void') {
+        u.damageAmp += 0.14;
+      }
+    }
+    // v7.2.0: S17 Dark Star execute + AD/AP scaling + giant empowerment at tier >= 3
+    final s17DsTier = mech('s17_dark_star');
+    if (s17DsTier > 0 && hasMech('s17_dark_star')) {
+      u.executeThreshold = max(u.executeThreshold, 0.08 + (s17DsTier - 1) * 0.04);
+      final statScale = switch (s17DsTier) {
+        1 => 0.20,
+        2 => 0.45,
+        3 => 0.75,
+        _ => 1.20,
+      };
+      u.ad *= (1.0 + statScale);
+      u.ap += statScale * 100.0;
+      if (s17DsTier >= 3) {
+        u.modelScale = max(u.modelScale, 1.25);
+        u.damageAmp += 0.20;
+      }
     }
   }
 
@@ -1994,6 +2033,45 @@ class TraitMechanics {
           u.traitTimers['edm'] = rem;
         }
       }
+
+      // v7.2.0: Renewer (S5) heal % maxHp every 1s (if full HP -> restore % maxMana!)
+      final renTier = tm['renewer'] ?? 0;
+      if (renTier > 0 && hasMech('renewer')) {
+        final rem = (u.traitTimers['renewer'] ?? 1.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['renewer'] = 1.0;
+          final pct = switch (renTier) {
+            1 => 0.03,
+            2 => 0.06,
+            _ => 0.10,
+          };
+          if (u.hp >= u.maxHp - 1.0 && u.maxMana > 0) {
+            u.mana = min(u.maxMana, u.mana + u.maxMana * pct);
+          } else {
+            healUnit(u, u, u.maxHp * pct);
+          }
+        } else {
+          u.traitTimers['renewer'] = rem;
+        }
+      }
+
+      // v7.2.0: Sureshot (S8) gain stacking % base AD every 1s
+      final sureTier = tm['sureshot'] ?? 0;
+      if (sureTier > 0 && hasMech('sureshot')) {
+        final rem = (u.traitTimers['sureshot'] ?? 1.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['sureshot'] = 1.0;
+          final pct = switch (sureTier) {
+            1 => 0.06,
+            2 => 0.11,
+            3 => 0.16,
+            _ => 0.24,
+          };
+          u.ad += u.baseAd * pct;
+        } else {
+          u.traitTimers['sureshot'] = rem;
+        }
+      }
     }
   }
 
@@ -2069,6 +2147,16 @@ class TraitMechanics {
     if (faeTier > 0 && hasMech('faerie') && attacker.attackCount % 3 == 0 && target.alive) {
       applyDamage(attacker, target, 36.0 * faeTier, isMagic: true);
     }
+    // v7.2.0: Machine Herald (S13 Viktor) piercing true-damage laser every 2 attacks
+    if ((teamMechs['machine_herald'] ?? 0) > 0 &&
+        hasMech('machine_herald') &&
+        attacker.attackCount % 2 == 0) {
+      final targets = units.where((e) => e.alive && e.team != attacker.team).take(2);
+      for (final e in targets) {
+        applyDamage(attacker, e, 65.0 * (attacker.ap / 100.0),
+            isMagic: false, isTrue: true);
+      }
+    }
   }
 
   /// On-cast trait effects (encore bonus bolt, incantor AP stack, porcelain AS/DR, visionary mana, etc.).
@@ -2082,6 +2170,8 @@ class TraitMechanics {
             {required bool isMagic, bool canCrit, bool isTrue})
         applyDamage,
     required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+    void Function(CombatUnit target, CcType cc, double dur)? applyCc,
+    String? activePortalId,
   }) {
     bool hasMech(String mk) => unitHasMechanic(caster, mk, mechTraitIds);
 
@@ -2132,6 +2222,42 @@ class TraitMechanics {
     if ((teamMechs['spellthief'] ?? 0) > 0 && hasMech('spellthief')) {
       caster.ap += 15.0;
     }
+    // v7.2.0: Wanderer (S9 Ryze) extra portal-themed orb on cast
+    if ((teamMechs['wanderer'] ?? 0) > 0 && hasMech('wanderer')) {
+      if (primaryTarget.alive) {
+        applyDamage(caster, primaryTarget, 45.0 * (caster.ap / 100.0), isMagic: true);
+        if (activePortalId == 'reg_freljord' || activePortalId == 'reg_shadow') {
+          applyCc?.call(primaryTarget, CcType.stun, 1.0);
+        }
+      }
+      if (activePortalId == 'reg_targon' || activePortalId == 'reg_demacia') {
+        final allies = units.where((a) => a.alive && a.team == caster.team).toList()
+          ..sort((a, b) => (a.hp / max(1.0, a.maxHp)).compareTo(b.hp / max(1.0, b.maxHp)));
+        if (allies.isNotEmpty) healUnit(caster, allies.first, 140.0 * (caster.ap / 100.0));
+      }
+    }
+    // v7.2.0: Mixmaster (S10 Sona) buffs allies AS + shields/heals lowest-HP ally
+    if ((teamMechs['mixmaster'] ?? 0) > 0 && hasMech('mixmaster')) {
+      final allies = units.where((a) => a.alive && a.team == caster.team).toList()
+        ..sort((a, b) => (a.hp / max(1.0, a.maxHp)).compareTo(b.hp / max(1.0, b.maxHp)));
+      for (final a in allies.take(3)) {
+        a.asBuffAmount = max(a.asBuffAmount, 0.20);
+        a.asBuffTimer = max(a.asBuffTimer, 4.0);
+      }
+      if (allies.isNotEmpty) {
+        final amt = 160.0 + caster.ap * 1.2;
+        allies.first.shield += amt * allies.first.healingShieldMult;
+        healUnit(caster, allies.first, amt * 0.4);
+      }
+    }
+    // v7.2.0: Machine Herald (S13 Viktor) board-wide stun + shred/sunder on cast
+    if ((teamMechs['machine_herald'] ?? 0) > 0 && hasMech('machine_herald')) {
+      for (final e in units.where((x) => x.alive && x.team != caster.team)) {
+        applyCc?.call(e, CcType.stun, 1.2);
+        e.shredTimer = max(e.shredTimer, 4.0);
+        e.sunderTimer = max(e.sunderTimer, 4.0);
+      }
+    }
     final altTier = teamMechs['altruist'] ?? 0;
     if (altTier > 0 && hasMech('altruist')) {
       final ally = units
@@ -2160,12 +2286,25 @@ class TraitMechanics {
     }
   }
 
-  /// Low-HP trait reactions (Rogue dash, Luchador cleanse/heal, Mosher berserk, Rock surge).
+  /// Low-HP trait reactions (Rogue dash, Luchador cleanse/heal, Mosher berserk, Rock surge, Prankster, Heroic, Synthwave).
   static void applyOnLowHp({
     required CombatUnit target,
     required Map<String, int> teamMechs,
     required Map<String, Set<String>> mechTraitIds,
     required void Function(CombatUnit caster, CombatUnit target, double amount) healUnit,
+    List<CombatUnit> units = const [],
+    void Function(CombatUnit target, CcType cc, double dur)? applyCc,
+    void Function({
+      required int team,
+      required String name,
+      required String spriteKey,
+      required int row,
+      required int col,
+      required double hp,
+      required double ad,
+      required int range,
+      required Color color,
+    })? spawnSummon,
   }) {
     if (!target.alive) return;
     final hpPct = target.hp / max(1.0, target.maxHp);
@@ -2190,9 +2329,61 @@ class TraitMechanics {
     if (hpPct <= 0.45 && (teamMechs['rock'] ?? 0) > 0 && hasMech('rock')) {
       target.damageReduction = (target.damageReduction + 0.15).clamp(0.0, 0.70);
     }
+    // v7.2.0: Prankster (S8) <=50% HP spawns decoy dummy, briefly untargetable, heals & stuns attacker
+    final prankTier = teamMechs['prankster'] ?? 0;
+    if (hpPct <= 0.50 &&
+        prankTier > 0 &&
+        hasMech('prankster') &&
+        target.triggeredLowHpTraits.add('prankster')) {
+      target.untargetableTimer = max(target.untargetableTimer, 1.1);
+      healUnit(target, target, target.maxHp * 0.15);
+      spawnSummon?.call(
+        team: target.team,
+        name: 'Hình Nhân',
+        spriteKey: 'jade_statue',
+        row: target.row,
+        col: target.col,
+        hp: 250.0 * prankTier,
+        ad: 0.0,
+        range: 1,
+        color: const Color(0xFFF59E0B),
+      );
+      final nearestEnemy = units
+          .where((e) => e.alive && e.team != target.team)
+          .toList()
+        ..sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
+            .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
+      if (nearestEnemy.isNotEmpty) {
+        applyCc?.call(nearestEnemy.first, CcType.stun, 1.5);
+      }
+    }
+    // v7.2.0: Heroic (S16 Galio) <=70% HP slams AoE knockup + shields all allies
+    if (hpPct <= 0.70 &&
+        (teamMechs['heroic'] ?? 0) > 0 &&
+        hasMech('heroic') &&
+        target.triggeredLowHpTraits.add('heroic')) {
+      final shieldAmt = target.maxHp * 0.18;
+      for (final a in units.where((x) => x.alive && x.team == target.team)) {
+        a.shield += shieldAmt * a.healingShieldMult;
+      }
+      for (final e in units.where((x) =>
+          x.alive &&
+          x.team != target.team &&
+          HexGrid.hexDistance(target.row, target.col, x.row, x.col) <= 2)) {
+        applyCc?.call(e, CcType.knockup, 1.5);
+      }
+    }
+    // v7.2.0: Synthwave (S19) <=35% HP grants shield equal to 40% of heal/shield received
+    if (hpPct <= 0.35 &&
+        (teamMechs['synthwave'] ?? 0) > 0 &&
+        hasMech('synthwave') &&
+        target.triggeredLowHpTraits.add('synthwave')) {
+      final amt = max(220.0, target.combatHealAndShieldReceived * 0.40);
+      target.shield += amt * target.healingShieldMult;
+    }
   }
 
-  /// On-kill trait reactions (Frost statue, Empress coral, Harvester mana, Immortal stack, Flora harvest).
+  /// On-kill trait reactions (Frost statue, Empress coral, Harvester mana, Immortal stack, Flora harvest, Dragonslayer).
   static void applyOnKill({
     required CombatUnit attacker,
     required CombatUnit victim,
@@ -2238,6 +2429,18 @@ class TraitMechanics {
     if ((teamMechs['flora_fatalis'] ?? 0) > 0 && hasMech('flora_fatalis')) {
       healUnit(attacker, attacker, attacker.maxHp * 0.12);
       attacker.ap += 10.0;
+    }
+    // v7.2.0: Dragonslayer (S5) takedown shares AP to entire team!
+    final dsTier = teamMechs['dragonslayer'] ?? 0;
+    if (dsTier > 0 && hasMech('dragonslayer')) {
+      final teamAp = switch (dsTier) {
+        1 => 15.0,
+        2 => 30.0,
+        _ => 50.0,
+      };
+      for (final a in units.where((x) => x.alive && x.team == attacker.team)) {
+        a.ap += teamAp;
+      }
     }
   }
 

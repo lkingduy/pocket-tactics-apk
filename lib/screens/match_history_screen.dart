@@ -547,7 +547,15 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                         child: Row(
                           children: [
                             for (final u in entry.finalBoard)
-                              _buildBoardUnitTile(u, setDef),
+                              _buildBoardUnitTile(
+                                u,
+                                setDef,
+                                onTap: () => _showHistoryUnitDialog(
+                                  u,
+                                  setDef,
+                                  'Bạn',
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -632,7 +640,13 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     );
   }
 
-  Widget _buildBoardUnitTile(MatchUnitSnapshot u, SetDefinition? setDef) {
+  Widget _buildBoardUnitTile(
+    MatchUnitSnapshot u,
+    SetDefinition? setDef, {
+    bool compact = false,
+    Key? tileKey,
+    VoidCallback? onTap,
+  }) {
     final champ = setDef?.getChampion(u.championId);
     final costCol = champ != null
         ? PixelTheme.costColor(champ.shopTier)
@@ -641,51 +655,65 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
         ? PixelTheme.cyan
         : (u.starLevel == 3
             ? PixelTheme.gold
-            : (u.starLevel == 2 ? const Color(0xFFE2E8F0) : const Color(0xFFD97706)));
+            : (u.starLevel == 2
+                ? const Color(0xFFE2E8F0)
+                : const Color(0xFFD97706)));
+    final tileW = compact ? 32.0 : 36.0;
+    final boxSize = compact ? 26.0 : 32.0;
+    final iconSize = compact ? 24.0 : 30.0;
+    final itemSize = compact ? 9.0 : 10.5;
+    final starFont = compact ? 6.6 : 7.2;
 
-    return Padding(
-      padding: const EdgeInsets.only(right: 4),
-      child: SizedBox(
-        width: 36,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '★' * u.starLevel.clamp(1, 4),
-              maxLines: 1,
-              style: TextStyle(
-                color: starCol,
-                fontSize: 7.2,
-                height: 0.95,
-                fontWeight: FontWeight.w900,
-              ),
+    final tile = SizedBox(
+      key: tileKey,
+      width: tileW,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '★' * u.starLevel.clamp(1, 4),
+            maxLines: 1,
+            style: TextStyle(
+              color: starCol,
+              fontSize: starFont,
+              height: 0.95,
+              fontWeight: FontWeight.w900,
             ),
-            const SizedBox(height: 1),
-            Stack(
+          ),
+          const SizedBox(height: 1),
+          SizedBox(
+            width: tileW,
+            height: boxSize + (u.itemIds.isNotEmpty ? 3.5 : 0.0),
+            child: Stack(
               clipBehavior: Clip.none,
+              alignment: Alignment.topCenter,
               children: [
                 Container(
-                  width: 32,
-                  height: 32,
+                  width: boxSize,
+                  height: boxSize,
                   decoration: BoxDecoration(
                     color: PixelTheme.bg,
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(
                       color: u.isChosen ? PixelTheme.gold : costCol,
-                      width: u.isChosen ? 1.6 : 1.1,
+                      width: u.isChosen ? 1.5 : 1.0,
                     ),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: champ != null
-                      ? PixelUnitIcon(champion: champ, size: 30)
+                      ? PixelUnitIcon(champion: champ, size: iconSize)
                       : Center(
                           child: Text(
                             u.championId.split('_').last.isNotEmpty
-                                ? u.championId.split('_').last.substring(0, 1).toUpperCase()
+                                ? u.championId
+                                    .split('_')
+                                    .last
+                                    .substring(0, 1)
+                                    .toUpperCase()
                                 : '?',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: PixelTheme.textMuted,
-                              fontSize: 10,
+                              fontSize: compact ? 8.5 : 10,
                               fontWeight: FontWeight.w900,
                             ),
                           ),
@@ -693,7 +721,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                 ),
                 if (u.itemIds.isNotEmpty)
                   Positioned(
-                    bottom: -2,
+                    bottom: 0,
                     left: 0,
                     right: 0,
                     child: Row(
@@ -702,8 +730,9 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                         for (final iid in u.itemIds.take(3))
                           if (ItemsData.byId(iid) case final itemDef?)
                             Container(
-                              width: 10.5,
-                              height: 10.5,
+                              width: itemSize,
+                              height: itemSize,
+                              margin: const EdgeInsets.symmetric(horizontal: 0.3),
                               decoration: BoxDecoration(
                                 color: Colors.black,
                                 borderRadius: BorderRadius.circular(2),
@@ -712,18 +741,314 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                                   width: 0.5,
                                 ),
                               ),
-                              child: PixelItemIcon(item: itemDef, size: 9.5),
+                              child: PixelItemIcon(
+                                item: itemDef,
+                                size: itemSize - 1.0,
+                              ),
+                            )
+                          else
+                            Container(
+                              width: itemSize,
+                              height: itemSize,
+                              margin: const EdgeInsets.symmetric(horizontal: 0.3),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF334155),
+                                borderRadius: BorderRadius.circular(2),
+                                border: Border.all(
+                                  color: Colors.white54,
+                                  width: 0.5,
+                                ),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '?',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: compact ? 5.5 : 6.5,
+                                    fontWeight: FontWeight.w900,
+                                    height: 1.0,
+                                  ),
+                                ),
+                              ),
                             ),
                       ],
                     ),
                   ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(right: compact ? 3 : 4),
+      child: onTap != null
+          ? InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(4),
+              child: tile,
+            )
+          : tile,
+    );
+  }
+
+  void _showHistoryUnitDialog(
+    MatchUnitSnapshot u,
+    SetDefinition? setDef,
+    String ownerName,
+  ) {
+    final champ = setDef?.getChampion(u.championId);
+    final starCol = u.starLevel >= 4
+        ? PixelTheme.cyan
+        : (u.starLevel == 3
+            ? PixelTheme.gold
+            : (u.starLevel == 2
+                ? const Color(0xFFE2E8F0)
+                : const Color(0xFFD97706)));
+    final costCol = champ != null
+        ? PixelTheme.costColor(champ.shopTier)
+        : PixelTheme.border;
+    final traitNames = champ == null
+        ? const <String>[]
+        : champ.traits
+            .map((tid) => setDef?.getTrait(tid)?.name ?? tid)
+            .toList();
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: PixelTheme.panel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: u.isChosen ? PixelTheme.gold : costCol, width: 1.5),
+        ),
+        contentPadding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+        titlePadding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+        title: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: PixelTheme.bg,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: u.isChosen ? PixelTheme.gold : costCol,
+                  width: 1.6,
+                ),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: champ != null
+                  ? PixelUnitIcon(champion: champ, size: 40)
+                  : const Center(
+                      child: Icon(Icons.person, color: PixelTheme.textMuted),
+                    ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          champ?.name ?? u.championId,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: PixelTheme.textPrimary,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '★' * u.starLevel.clamp(1, 4),
+                        style: TextStyle(
+                          color: starCol,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [
+                      Text(
+                        'Người chơi: $ownerName',
+                        style: const TextStyle(
+                          color: PixelTheme.textMuted,
+                          fontSize: 9.8,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      if (champ != null)
+                        Text(
+                          '${champ.cost}g',
+                          style: TextStyle(
+                            color: costCol,
+                            fontSize: 9.8,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      if (u.isChosen)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0.5),
+                          decoration: BoxDecoration(
+                            color: PixelTheme.gold.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(3),
+                            border: Border.all(color: PixelTheme.gold, width: 0.7),
+                          ),
+                          child: const Text(
+                            'Tinh Anh',
+                            style: TextStyle(
+                              color: PixelTheme.gold,
+                              fontSize: 8.2,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340, maxHeight: 240),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (traitNames.isNotEmpty) ...[
+                  Text(
+                    'Tộc/Hệ: ${traitNames.join(' • ')}',
+                    style: const TextStyle(
+                      color: PixelTheme.cyan,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                const Text(
+                  'TRANG BỊ',
+                  style: TextStyle(
+                    color: PixelTheme.textMuted,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                if (u.itemIds.isEmpty)
+                  const Text(
+                    'Không có trang bị',
+                    style: TextStyle(
+                      color: PixelTheme.textMuted,
+                      fontSize: 10.5,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  )
+                else
+                  for (final iid in u.itemIds) ...[
+                    Builder(
+                      builder: (_) {
+                        final def = ItemsData.byId(iid);
+                        final displayName = setDef != null
+                            ? ItemsData.displayNameFor(iid, setDef)
+                            : (def?.name ?? iid);
+                        final displayDesc = setDef != null
+                            ? ItemsData.displayDescriptionFor(iid, setDef)
+                            : (def?.description ?? '');
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 5),
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0E1524),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(color: PixelTheme.border, width: 0.8),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 26,
+                                height: 26,
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(color: Colors.white38, width: 0.7),
+                                ),
+                                child: def != null
+                                    ? PixelItemIcon(item: def, size: 24)
+                                    : const Center(
+                                        child: Text(
+                                          '?',
+                                          style: TextStyle(color: Colors.white70),
+                                        ),
+                                      ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      displayName,
+                                      style: const TextStyle(
+                                        color: PixelTheme.gold,
+                                        fontSize: 10.6,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                    if (displayDesc.isNotEmpty)
+                                      Text(
+                                        displayDesc,
+                                        style: const TextStyle(
+                                          color: PixelTheme.textMuted,
+                                          fontSize: 9.2,
+                                          height: 1.25,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text(
+              'Đóng',
+              style: TextStyle(
+                color: PixelTheme.gold,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
+
 
   Widget _buildMiniTraitChip(MatchTraitSnapshot t, SetDefinition? setDef) {
     final tr = setDef?.getTrait(t.traitId);
@@ -786,100 +1111,154 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
           const SizedBox(height: 4),
           for (final p in sortedLobby)
             Container(
-              margin: const EdgeInsets.only(bottom: 3),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+              key: Key('lobby_player_${p.playerId}'),
+              margin: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               decoration: BoxDecoration(
                 color: p.isHuman
                     ? const Color(0x28FACC15)
                     : const Color(0xFF101829),
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(
-                  color: p.isHuman ? PixelTheme.gold : PixelTheme.border.withValues(alpha: 0.5),
+                  color: p.isHuman
+                      ? PixelTheme.gold
+                      : PixelTheme.border.withValues(alpha: 0.5),
                   width: p.isHuman ? 1.1 : 0.7,
                 ),
               ),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  SizedBox(
-                    width: 24,
-                    child: Text(
-                      '#${p.placement}',
-                      style: TextStyle(
-                        color: _placementColor(p.placement),
-                        fontSize: 10,
-                        fontWeight: FontWeight.w900,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 24,
+                        child: Text(
+                          '#${p.placement}',
+                          style: TextStyle(
+                            color: _placementColor(p.placement),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  PixelTacticianIcon(tacticianId: p.tacticianId, size: 18),
-                  const SizedBox(width: 5),
-                  SizedBox(
-                    width: 82,
-                    child: Text(
-                      p.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: p.isHuman ? PixelTheme.gold : PixelTheme.textPrimary,
-                        fontSize: 9.8,
-                        fontWeight: p.isHuman ? FontWeight.w900 : FontWeight.w700,
+                      PixelTacticianIcon(tacticianId: p.tacticianId, size: 18),
+                      const SizedBox(width: 5),
+                      SizedBox(
+                        width: 82,
+                        child: Text(
+                          p.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: p.isHuman
+                                ? PixelTheme.gold
+                                : PixelTheme.textPrimary,
+                            fontSize: 9.8,
+                            fontWeight:
+                                p.isHuman ? FontWeight.w900 : FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 34,
-                    child: Text(
-                      'Lv.${p.level}',
-                      style: const TextStyle(
-                        color: PixelTheme.cyan,
-                        fontSize: 8.8,
-                        fontWeight: FontWeight.w800,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                      SizedBox(
+                        width: 34,
+                        child: Text(
+                          'Lv.${p.level}',
+                          style: const TextStyle(
+                            color: PixelTheme.cyan,
+                            fontSize: 8.8,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: 44,
-                    child: Text(
-                      '${p.hpRemaining} HP',
-                      style: const TextStyle(
-                        color: PixelTheme.textMuted,
-                        fontSize: 8.6,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                      SizedBox(
+                        width: 44,
+                        child: Text(
+                          '${p.hpRemaining} HP',
+                          style: const TextStyle(
+                            color: PixelTheme.textMuted,
+                            fontSize: 8.6,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
                       ),
-                    ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              for (final u in p.boardUnits)
+                                _buildBoardUnitTile(
+                                  u,
+                                  setDef,
+                                  compact: true,
+                                  tileKey: Key(
+                                    'history_unit_${p.playerId}_${u.championId}',
+                                  ),
+                                  onTap: () => _showHistoryUnitDialog(
+                                    u,
+                                    setDef,
+                                    p.name,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: SingleChildScrollView(
+                  if (p.activeTraits.isNotEmpty || p.augmentIds.isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         children: [
-                          for (final u in p.boardUnits)
+                          for (final t in (List<MatchTraitSnapshot>.from(
+                                p.activeTraits,
+                              )..sort((a, b) {
+                                final byTier =
+                                    b.tierIndex.compareTo(a.tierIndex);
+                                if (byTier != 0) return byTier;
+                                return b.count.compareTo(a.count);
+                              }))
+                              .take(6))
                             Padding(
-                              padding: const EdgeInsets.only(right: 2.5),
-                              child: setDef?.getChampion(u.championId) != null
-                                  ? Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        border: Border.all(
-                                          color: PixelTheme.costColor(
-                                            setDef!.getChampion(u.championId)!.shopTier,
-                                          ),
-                                          width: 0.9,
-                                        ),
-                                      ),
-                                      child: PixelUnitIcon(
-                                        champion: setDef.getChampion(u.championId)!,
-                                        size: 20,
-                                      ),
-                                    )
-                                  : const SizedBox.shrink(),
+                              padding: const EdgeInsets.only(right: 3),
+                              child: _buildMiniTraitChip(t, setDef),
+                            ),
+                          for (final aid in p.augmentIds.take(3))
+                            Container(
+                              margin: const EdgeInsets.only(right: 3),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 1,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF172338),
+                                borderRadius: BorderRadius.circular(3),
+                                border: Border.all(
+                                  color: PixelTheme.border,
+                                  width: 0.7,
+                                ),
+                              ),
+                              child: Text(
+                                AugmentsData.byId(aid)?.name ?? aid,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: PixelTheme.textMuted,
+                                  fontSize: 7.4,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
                             ),
                         ],
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

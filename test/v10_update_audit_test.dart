@@ -44,15 +44,27 @@ void main() {
       final eMaster = master.units.firstWhere((u) => u.team == 1);
       final eChal = chal.units.firstWhere((u) => u.team == 1);
 
-      expect(eMaster.maxHp / eBronze.maxHp, closeTo(1.08, 0.005));
-      expect(eMaster.ad / eBronze.ad, closeTo(1.08, 0.005));
-      expect(eMaster.ap - eBronze.ap, closeTo(8.0, 0.05));
-      expect(eMaster.armor - eBronze.armor, closeTo(0.0, 0.05));
+      final pBronze = RankBotProfile.forRank(RankTier.bronze, 5);
+      final pMaster = RankBotProfile.forRank(RankTier.master, 5);
+      final pChal = RankBotProfile.forRank(RankTier.challenger, 0);
+      final masterRatio =
+          (1.0 + pMaster.botStatBuffPct) / (1.0 + pBronze.botStatBuffPct);
+      final chalRatio =
+          (1.0 + pChal.botStatBuffPct) / (1.0 + pBronze.botStatBuffPct);
 
-      expect(eChal.maxHp / eBronze.maxHp, closeTo(1.12, 0.005));
-      expect(eChal.ad / eBronze.ad, closeTo(1.12, 0.005));
-      expect(eChal.ap - eBronze.ap, closeTo(12.0, 0.05));
-      expect(eChal.armor - eBronze.armor, closeTo(0.0, 0.05));
+      expect(eMaster.maxHp / eBronze.maxHp, closeTo(masterRatio, 0.005));
+      expect(eMaster.ad / eBronze.ad, closeTo(masterRatio, 0.005));
+      expect(eMaster.ap - eBronze.ap,
+          closeTo((pMaster.botStatBuffPct - pBronze.botStatBuffPct) * 100.0, 0.05));
+      expect(eMaster.armor - eBronze.armor,
+          closeTo(pMaster.botResistFlat - pBronze.botResistFlat, 0.05));
+
+      expect(eChal.maxHp / eBronze.maxHp, closeTo(chalRatio, 0.005));
+      expect(eChal.ad / eBronze.ad, closeTo(chalRatio, 0.005));
+      expect(eChal.ap - eBronze.ap,
+          closeTo((pChal.botStatBuffPct - pBronze.botStatBuffPct) * 100.0, 0.05));
+      expect(eChal.armor - eBronze.armor,
+          closeTo(pChal.botResistFlat - pBronze.botResistFlat, 0.05));
 
       final pveBronze = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
       final pveMaster = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.master, seed: 1);

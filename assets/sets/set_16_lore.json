@@ -688,7 +688,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "heroic"
     },
     {
       "id": "hexmech",
@@ -1811,7 +1812,12 @@
         "shieldPower": 430.0,
         "asBuff": 0.0,
         "vfxStyle": "fire",
-        "targeting": "self"
+        "targeting": "self",
+        "starScaling": [
+          430,
+          666,
+          1032
+        ]
       }
     },
     {
@@ -1841,7 +1847,7 @@
         "type": "shieldBuff",
         "description": "Nội Tại: Mỗi 4 giây và khi thi triển, đòn đánh tiếp theo gây sát thương trong phạm vi hình tròn rộng 1 ô và gây thêm 345/517.5/776.2 sát thương phép. Kích Hoạt: Nhận 400/600/900 Lá Chắn trong 4 giây.",
         "power": 345,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2384,7 +2390,7 @@
         "type": "healTeam",
         "description": "Nội tại: Tất cả các đồng minh nhận 15/30 Kháng Phép. Một lần mỗi giao tranh, sau khi còn dưới 35% Máu tối đa, hồi lại 300/700/2500 máu trong 2 giây. Kích Hoạt: Nhận 700/1050/1575 Lá Chắn và trao cho 2 đồng minh thấp Máu nhất 125/150/1000 Lá Chắn trong 4 giây. 2/10 Đòn đánh tiếp theo gây thêm 300/450/675 sát thương phép.",
         "power": 300,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2571,8 +2577,8 @@
         "power": 500,
         "isMagic": true,
         "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "stun",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3346,7 +3352,7 @@
         "type": "knockupSlam",
         "description": "Tăng vĩnh viễn 10/15/25 Máu tối đa. Hồi lại 200/225/400 Máu và làm rạn nứt trong phạm vi 2 ô dưới chân mục tiêu. Sau một khoảng trễ ngắn, các kẻ địch sẽ bị hất tung lên trong 1.5 giây và nhận 225/337.5/506.2 sát thương phép.",
         "power": 225,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
         "ccDuration": 1.5,
@@ -3367,6 +3373,10 @@
             "type": "permanentStack",
             "statKey": "hp",
             "value": 30
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ],
         "customHandlerKey": "chogath_feast_hp"
@@ -4119,9 +4129,18 @@
             "value": 15,
             "targetMode": "self",
             "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ],
-        "customHandlerKey": "singed_fling"
+        "customHandlerKey": "singed_fling",
+        "starScaling": [
+          296,
+          444,
+          666
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "stage",
@@ -4161,7 +4180,7 @@
         "sunder": false,
         "shred": false,
         "wound": false,
-        "isTrueDamage": false,
+        "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
@@ -4322,6 +4341,12 @@
           280.0,
           420.0,
           630.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -4648,7 +4673,7 @@
         "radius": 1,
         "ccType": "knockup",
         "ccDuration": 1.5,
-        "sunder": false,
+        "sunder": true,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
@@ -4849,7 +4874,7 @@
         "sunder": false,
         "shred": false,
         "wound": false,
-        "isTrueDamage": false,
+        "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "void",
@@ -5152,7 +5177,12 @@
         "shieldPower": 950.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
-        "targeting": "self"
+        "targeting": "self",
+        "starScaling": [
+          950,
+          1472,
+          2280
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "level",
@@ -5373,7 +5403,7 @@
         "type": "dashStrike",
         "description": "Bắn ra 10/99 vụ nổ ma thuật nhắm ngẫu nhiên vào 4/10 kẻ địch gần nhất, mỗi vụ nổ gây 650 / 975 / 1462.5 sát thương phép.",
         "power": 650,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -5760,7 +5790,7 @@
         "sunder": false,
         "shred": false,
         "wound": false,
-        "isTrueDamage": false,
+        "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "fire",
@@ -5804,7 +5834,7 @@
         "sunder": false,
         "shred": false,
         "wound": false,
-        "isTrueDamage": false,
+        "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.5,
         "vfxStyle": "default",
@@ -5857,6 +5887,12 @@
           296.0,
           444.0,
           666.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -5902,6 +5938,12 @@
           172.0,
           258.0,
           387.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -5954,6 +5996,10 @@
             "value": 15,
             "targetMode": "self",
             "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ]
       },
@@ -6182,7 +6228,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          224,
+          336,
+          504
+        ]
       }
     },
     {
@@ -6325,6 +6376,13 @@
           224.0,
           336.0,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "count": 2,
+            "ratio": 0.15
+          }
         ]
       }
     }

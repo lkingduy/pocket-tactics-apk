@@ -628,6 +628,9 @@ class ShopManager {
       return (null, false);
     }
     if (item.isComponent) {
+      final hasTG = unit.itemIds
+          .any((id) => ItemsData.byId(id)?.passiveKey == 'thiefs_gloves');
+      if (hasTG) return (null, false);
       final compIdx = unit.itemIds.indexWhere(
         (id) => ItemsData.byId(id)?.isComponent ?? false,
       );
@@ -635,6 +638,12 @@ class ShopManager {
         final combined = ItemsData.combineItems(unit.itemIds[compIdx], itemId);
         if (combined != null) return (combined, true);
       }
+    }
+    final existingTG = unit.itemIds
+        .any((id) => ItemsData.byId(id)?.passiveKey == 'thiefs_gloves');
+    if (existingTG) return (null, false);
+    if (item.passiveKey == 'thiefs_gloves' && unit.itemIds.isNotEmpty) {
+      return (null, false);
     }
     if (unit.itemIds.length < 3) return (item, true);
     return (null, false);
@@ -660,6 +669,16 @@ class ShopManager {
       } else {
         player.itemBag.remove(itemId);
       }
+    }
+
+    final existingTG = unit.itemIds
+        .any((id) => ItemsData.byId(id)?.passiveKey == 'thiefs_gloves');
+    if (existingTG ||
+        (item.passiveKey == 'thiefs_gloves' && unit.itemIds.isNotEmpty)) {
+      if (!fromBag) {
+        player.itemBag.add(itemId);
+      }
+      return false;
     }
 
     if (item.isComponent) {

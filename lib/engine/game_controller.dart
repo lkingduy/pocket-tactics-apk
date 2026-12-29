@@ -730,6 +730,7 @@ class GameController extends ChangeNotifier {
       set: set,
       players: match.players,
       rng: _rng,
+      lilacNebula: match.activeGalaxyId == 'lilac_nebula',
       onPick: _onCarouselActorPicked,
     );
     match.phase = MatchPhase.carousel;
@@ -965,14 +966,20 @@ class GameController extends ChangeNotifier {
       currentTier,
       legendId: human.selectedLegendId,
     );
+    final owned = human.augmentIds.toSet();
     final others = poolAll
-        .where((a) => !match.offeredAugmentIds.contains(a.id))
+        .where((a) =>
+            !owned.contains(a.id) && !match.offeredAugmentIds.contains(a.id))
         .toList()
       ..shuffle(_rng);
     if (others.length >= 3) {
       match.offeredAugmentIds = others.take(3).map((a) => a.id).toList();
     } else {
-      final all = List<AugmentDefinition>.from(poolAll)..shuffle(_rng);
+      final unowned = poolAll.where((a) => !owned.contains(a.id)).toList()
+        ..shuffle(_rng);
+      final all = unowned.length >= 3
+          ? unowned
+          : (List<AugmentDefinition>.from(poolAll)..shuffle(_rng));
       match.offeredAugmentIds = all.take(3).map((a) => a.id).toList();
     }
     match.augmentRerollUsed = true;
@@ -1115,11 +1122,34 @@ class GameController extends ChangeNotifier {
         p.gold += aug.value.round();
       case AugmentEffectType.heroBuff:
         if (p.boardUnits.isNotEmpty) {
-          final top = p.boardUnits.reduce((a, b) =>
-              (set.getChampion(a.championId)?.cost ?? 1) >=
-                      (set.getChampion(b.championId)?.cost ?? 1)
-                  ? a
-                  : b);
+          final UnitInstance top;
+          if (aug.id == 's8_hero_tank_titan') {
+            final sorted = List<UnitInstance>.from(p.boardUnits)
+              ..sort((a, b) {
+                final ca = set.getChampion(a.championId);
+                final cb = set.getChampion(b.championId);
+                final sa = ((ca?.range ?? 1) <= 1 ? 1000 : 0) +
+                    (ca?.hp ?? 500) +
+                    a.starLevel * 200;
+                final sb = ((cb?.range ?? 1) <= 1 ? 1000 : 0) +
+                    (cb?.hp ?? 500) +
+                    b.starLevel * 200;
+                return sb.compareTo(sa);
+              });
+            top = sorted.first;
+          } else {
+            final sorted = List<UnitInstance>.from(p.boardUnits)
+              ..sort((a, b) {
+                final sa = (set.getChampion(a.championId)?.cost ?? 1) * 10 +
+                    a.itemIds.length * 6 +
+                    a.starLevel * 8;
+                final sb = (set.getChampion(b.championId)?.cost ?? 1) * 10 +
+                    b.itemIds.length * 6 +
+                    b.starLevel * 8;
+                return sb.compareTo(sa);
+              });
+            top = sorted.first;
+          }
           top.heroAugmentActive = true;
         }
       case AugmentEffectType.combatStats:
@@ -1732,6 +1762,29 @@ class GameController extends ChangeNotifier {
         summaryLabel: label,
       ));
     }
+
+    if (match.activeGalaxyId == 'treasure_trove' ||
+        match.activePortalId == 's10_scuttle') {
+      final extraGold = 4 + _rng.nextInt(3);
+      final extraComp = ItemsData.standardComponentIds[
+          _rng.nextInt(ItemsData.standardComponentIds.length)];
+      lootOrbs.add(LootOrb(
+        id: 'orb_${_orbSerial++}',
+        tier: OrbTier.gold,
+        x: 0.36 + (_rng.nextDouble() - 0.5) * 0.1,
+        y: 0.58 + (_rng.nextDouble() - 0.5) * 0.08,
+        gold: extraGold,
+        summaryLabel: '+${extraGold}g (Kho Báu)',
+      ));
+      lootOrbs.add(LootOrb(
+        id: 'orb_${_orbSerial++}',
+        tier: OrbTier.blue,
+        x: 0.62 + (_rng.nextDouble() - 0.5) * 0.1,
+        y: 0.58 + (_rng.nextDouble() - 0.5) * 0.08,
+        itemIds: [extraComp],
+        summaryLabel: '${ItemsData.byId(extraComp)?.shortName ?? extraComp} (Kho Báu)',
+      ));
+    }
   }
 
   void collectOrb(LootOrb orb) {
@@ -1833,6 +1886,7 @@ class GameController extends ChangeNotifier {
         stage: match.stage,
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
+        activePortalId: match.activePortalId,
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
       );
@@ -1845,6 +1899,7 @@ class GameController extends ChangeNotifier {
         stage: match.stage,
         spotlightHexes: match.spotlightHexes,
         activeGalaxyId: match.activeGalaxyId,
+        activePortalId: match.activePortalId,
         elementalHexType: match.elementalHexType,
         collabChampionIds: match.collabChampionIds,
         rankTier: match.rankTier,
@@ -2160,6 +2215,8 @@ class GameController extends ChangeNotifier {
         match.stageResults[match.stageLabel] = 'W';
         human.roundHistory.add('W');
         if (opp != null) {
+          opp.lossStreak++;
+          opp.winStreak = 0;
           _damagePlayer(opp, totalDmg);
           if (enemyTactician != null) {
             humanTactician.animState = TacticianAnimState.attack;
@@ -2191,22 +2248,25 @@ class GameController extends ChangeNotifier {
         match.stageResults[match.stageLabel] = 'L';
         human.roundHistory.add('L');
         _damagePlayer(human, totalDmg);
-        if (opp != null && enemyTactician != null) {
-          enemyTactician!.animState = TacticianAnimState.attack;
-          enemyTactician!.attackAnim = 1.0;
-          enemyTactician!.stateTimer = 1.0;
-          enemyTactician!.facingRight = humanTactician.x >= enemyTactician!.x;
-          _spawnTacticianDamageBolts(
-            winnerTeam: 1,
-            totalDamage: totalDmg,
-            loser: human,
-            winnerTact: enemyTactician!,
-            loserTact: humanTactician,
-          );
+        if (opp != null) {
           opp.winStreak++;
           opp.lossStreak = 0;
           opp.lastRoundResult = 'W';
           opp.warlordWins++;
+          opp.gold += 1;
+          if (enemyTactician != null) {
+            enemyTactician!.animState = TacticianAnimState.attack;
+            enemyTactician!.attackAnim = 1.0;
+            enemyTactician!.stateTimer = 1.0;
+            enemyTactician!.facingRight = humanTactician.x >= enemyTactician!.x;
+            _spawnTacticianDamageBolts(
+              winnerTeam: 1,
+              totalDamage: totalDmg,
+              loser: human,
+              winnerTact: enemyTactician!,
+              loserTact: humanTactician,
+            );
+          }
           match.roundFeed.add('${opp.name} thắng Bạn (-$totalDmg HP)');
           roundResultBanner = 'THẤT BẠI! Bạn -$totalDmg HP';
         } else {
@@ -2255,6 +2315,31 @@ class GameController extends ChangeNotifier {
         totalDeaths: res.totalDeaths,
         damageToOpponent: res.winnerTeam == 0 ? res.damageToLoser : 0,
       );
+      if (opp != null) {
+        TraitMechanics.applyPostPvPRoundEcon(
+          player: opp,
+          syn: SynergyCalculator.calculate(
+            opp.boardUnits,
+            set,
+            collabChampionIds: match.collabChampionIds,
+          ),
+          wonRound: res.winnerTeam == 1,
+          stage: match.stage,
+          rng: _rng,
+          onToast: (_) {},
+          kills: res.killsTeam1,
+          damageDealt: res.totalDamageTeam1,
+          casts: res.totalCastsTeam1,
+          totalDeaths: res.totalDeaths,
+          damageToOpponent: res.winnerTeam == 1 ? res.damageToLoser : 0,
+        );
+      }
+      // S19 Prismatic Quest 3-win milestone reward (human & bot)
+      if (res.winnerTeam == 0) {
+        _checkPrismaticQuestReward(human);
+      } else if (opp != null) {
+        _checkPrismaticQuestReward(opp);
+      }
     }
 
     // Resolve ALL bots simultaneously (Ghost Board when odd!)
@@ -2279,6 +2364,7 @@ class GameController extends ChangeNotifier {
           pveRound: match.round,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          activePortalId: match.activePortalId,
           collabChampionIds: match.collabChampionIds,
           seed: _rng.nextInt(1 << 20),
         );
@@ -2290,6 +2376,12 @@ class GameController extends ChangeNotifier {
         b.gold += goldGain + pveDiffGoldBonus;
         b.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        if (match.activeGalaxyId == 'treasure_trove' ||
+            match.activePortalId == 's10_scuttle') {
+          b.gold += 4 + _rng.nextInt(3);
+          b.itemBag.add(ItemsData.standardComponentIds[
+              _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        }
         if (match.stage >= 2 && (isMidPlus || isHigh)) {
           b.itemBag.add(ItemsData.standardComponentIds[
               _rng.nextInt(ItemsData.standardComponentIds.length)]);
@@ -2303,9 +2395,9 @@ class GameController extends ChangeNotifier {
             : (match.stage == 4 ? 0.32 : (match.stage == 3 ? 0.22 : 0.0));
         final rankDupeBonus = match.stage >= 4
             ? switch (match.rankTier) {
-                RankTier.challenger => 0.30,
-                RankTier.grandmaster => 0.22,
-                RankTier.master => 0.15,
+                RankTier.challenger => 0.35,
+                RankTier.grandmaster => 0.26,
+                RankTier.master => 0.18,
                 _ => 0.0,
               }
             : 0.0;
@@ -2333,6 +2425,7 @@ class GameController extends ChangeNotifier {
           enemyPlayer: b,
           stage: match.stage,
           spotlightHexes: match.spotlightHexes,
+          activePortalId: match.activePortalId,
           collabChampionIds: match.collabChampionIds,
           rankTier: match.rankTier,
           rankDivision: match.rankDivision,
@@ -2347,7 +2440,10 @@ class GameController extends ChangeNotifier {
           a.lastRoundResult = 'W';
           a.warlordWins++;
           a.gold += 1;
+          b.lossStreak++;
+          b.winStreak = 0;
           _damagePlayer(b, dmg);
+          _checkPrismaticQuestReward(a);
           match.roundFeed.add('${a.name} thắng ${b.name} (-$dmg HP)');
         } else {
           b.winStreak++;
@@ -2355,7 +2451,10 @@ class GameController extends ChangeNotifier {
           b.lastRoundResult = 'W';
           b.warlordWins++;
           b.gold += 1;
+          a.lossStreak++;
+          a.winStreak = 0;
           _damagePlayer(a, dmg);
+          _checkPrismaticQuestReward(b);
           match.roundFeed.add('${b.name} thắng ${a.name} (-$dmg HP)');
         }
         TraitMechanics.applyPostPvPRoundEcon(
@@ -2406,6 +2505,7 @@ class GameController extends ChangeNotifier {
             enemyPlayer: ghost,
             stage: match.stage,
             spotlightHexes: match.spotlightHexes,
+            activePortalId: match.activePortalId,
             collabChampionIds: match.collabChampionIds,
             rankTier: match.rankTier,
             rankDivision: match.rankDivision,
@@ -2413,18 +2513,43 @@ class GameController extends ChangeNotifier {
           );
           final simRes = sim.runToCompletion();
           if (simRes.winnerTeam == 1) {
+            loneBot.lossStreak++;
+            loneBot.winStreak = 0;
             final dmg = simRes.damageToLoser;
             _damagePlayer(loneBot, dmg);
             match.roundFeed.add('${loneBot.name} thua bóng ma ${ghost.name} (-$dmg HP)');
           } else {
+            loneBot.winStreak++;
+            loneBot.lossStreak = 0;
+            loneBot.warlordWins++;
             loneBot.lastRoundResult = 'W';
             loneBot.gold += 1;
+            _checkPrismaticQuestReward(loneBot);
           }
         }
       }
     }
 
     notifyListeners();
+  }
+
+  void _checkPrismaticQuestReward(PlayerState p) {
+    if (p.prismaticQuestProgress <= 0) return;
+    final wins = (p.traitStacks['prismatic_quest_wins'] ?? 0) + 1;
+    p.traitStacks['prismatic_quest_wins'] = wins;
+    final claimed = p.traitStacks['prismatic_quest_claimed'] ?? 0;
+    final targetWins = (claimed + 1) * 3;
+    if (claimed < p.prismaticQuestProgress && wins >= targetWins) {
+      p.traitStacks['prismatic_quest_claimed'] = claimed + 1;
+      p.gold += 12;
+      final rad = ItemsData.radiantItems;
+      if (rad.isNotEmpty) {
+        p.itemBag.add(rad[_rng.nextInt(rad.length)].id);
+      }
+      if (p.isHuman) {
+        showToast('✨ HOÀN THÀNH NHIỆM VỤ KIM CƯƠNG! +12g & 1 Đồ Ánh Sáng!');
+      }
+    }
   }
 
   /// Headless full round helper used by automated tests.
@@ -2518,6 +2643,20 @@ class GameController extends ChangeNotifier {
           showToast('✨ PHÚC LÀNH THẦN THÁNH (<40 HP): +12g, Nhân Bản & Đồ Ánh Sáng!');
         }
       }
+      // S9 Targon Portal: once when HP <= 40, grant +20g & 1 completed item!
+      if (match.activePortalId == 'reg_targon' &&
+          p.hp <= 40 &&
+          (p.traitStacks['reg_targon_claimed'] ?? 0) == 0) {
+        p.traitStacks['reg_targon_claimed'] = 1;
+        p.gold += 20;
+        final combined = ItemsData.combinedItems;
+        if (combined.isNotEmpty) {
+          p.itemBag.add(combined[_rng.nextInt(combined.length)].id);
+        }
+        if (p.isHuman) {
+          showToast('⛰️ ĐỈNH THIÊN SƠN (≤40 HP): +20g & 1 Đồ Lớn!');
+        }
+      }
       // S14 Hacked Egg countdown!
       if (p.hackEggRoundsLeft > 0) {
         p.hackEggRoundsLeft--;
@@ -2607,17 +2746,22 @@ class GameController extends ChangeNotifier {
                   : match.stage == 3
                       ? AugmentTier.gold
                       : AugmentTier.prismatic;
-      final pool = List<AugmentDefinition>.from(
+      final owned = human.augmentIds.toSet();
+      final rawPool = List<AugmentDefinition>.from(
         AugmentsData.forSeasonTier(
           set.seasonNumber,
           tier,
           legendId: human.selectedLegendId,
         ),
       )..shuffle(_rng);
+      final unownedPool = rawPool.where((a) => !owned.contains(a.id)).toList();
+      final pool = unownedPool.length >= 3 ? unownedPool : rawPool;
       final picks = <String>[];
-      // S9 Legend guarantee in slot 0!
+      // S9 Legend guarantee in slot 0 (only if not already owned)!
       if (human.selectedLegendId != null) {
-        final legPool = AugmentsData.legendAugmentsFor(human.selectedLegendId!, tier);
+        final legPool = AugmentsData.legendAugmentsFor(human.selectedLegendId!, tier)
+            .where((a) => !owned.contains(a.id))
+            .toList();
         if (legPool.isNotEmpty) picks.add(legPool.first.id);
       }
       for (final a in pool) {

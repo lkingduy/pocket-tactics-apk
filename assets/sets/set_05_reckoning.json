@@ -320,7 +320,7 @@
       "description": "Tướng Đồ Long nhận mạnh SMPT và chia sẻ thêm SMPT cho toàn đội.",
       "color": "#F97316",
       "isOrigin": false,
-      "teamWide": false,
+      "teamWide": true,
       "tiers": [
         {
           "count": 2,
@@ -352,7 +352,10 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "dragonslayer",
+      "atom": "on_kill_team_ap",
+      "trigger": "onKill"
     },
     {
       "id": "eternal",
@@ -545,11 +548,12 @@
           }
         }
       ],
-      "mechanicKey": "steel_invuln",
+      "mechanicKey": null,
       "mechanicSpec": {
         "atom": "low_hp_threshold_buff",
         "trigger": "onLowHp"
-      }
+      },
+      "atom": "stat_team"
     },
     {
       "id": "knight",
@@ -833,7 +837,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "renewer"
     },
     {
       "id": "revenant",
@@ -1124,6 +1129,12 @@
           250.0,
           375.0,
           562.5
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1342,7 +1353,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {
@@ -1648,7 +1664,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          172,
+          258,
+          387
+        ]
       }
     },
     {
@@ -1692,6 +1713,12 @@
           250.0,
           387.5,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2187,7 +2214,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          345,
+          518,
+          776
+        ]
       }
     },
     {
@@ -2231,6 +2263,12 @@
           250.0,
           387.5,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2927,7 +2965,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -3421,7 +3464,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          390,
+          585,
+          878
+        ]
       }
     },
     {

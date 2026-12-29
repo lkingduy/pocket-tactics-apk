@@ -1540,6 +1540,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2084,6 +2090,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          600,
+          900,
+          1350
         ]
       }
     },
@@ -2129,7 +2140,13 @@
           397.5,
           596.2
         ],
-        "customHandlerKey": "elise_spider_form"
+        "customHandlerKey": "elise_spider_form",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2219,6 +2236,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2358,6 +2381,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2629,6 +2658,12 @@
           195.0,
           292.5,
           438.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2714,7 +2749,12 @@
         "isTrueDamage": false,
         "shieldPower": 431.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          345,
+          518,
+          776
+        ]
       }
     },
     {
@@ -2853,6 +2893,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3039,6 +3085,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          345,
+          518,
+          776
         ]
       }
     },
@@ -3370,7 +3421,13 @@
           292.5,
           438.8
         ],
-        "customHandlerKey": "reksai_burrow"
+        "customHandlerKey": "reksai_burrow",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -3413,6 +3470,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3457,6 +3520,12 @@
           265.0,
           397.5,
           596.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3650,6 +3719,10 @@
             "value": 15,
             "targetMode": "self",
             "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ],
         "customHandlerKey": "sett_showstopper"
@@ -3963,7 +4036,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.0
+        "asBuff": 0.0,
+        "starScaling": [
+          185,
+          278,
+          416
+        ]
       }
     },
     {
@@ -4060,6 +4138,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -4201,6 +4285,12 @@
           195.0,
           292.5,
           438.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },

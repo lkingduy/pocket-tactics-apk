@@ -1173,7 +1173,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "machine_herald"
     },
     {
       "id": "blood_hunter",
@@ -2096,6 +2097,12 @@
           210.0,
           325.5,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2142,7 +2149,13 @@
           444.0,
           666.0
         ],
-        "customHandlerKey": "elise_spider_form"
+        "customHandlerKey": "elise_spider_form",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2325,6 +2338,12 @@
           220.0,
           330.0,
           495.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2510,7 +2529,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "fire",
-        "customHandlerKey": "sevika_roulette"
+        "customHandlerKey": "sevika_roulette",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -2628,7 +2652,7 @@
         "type": "healTeam",
         "description": "Nội Tại: Khi hồi máu, đồng thời hồi máu cho 2 đồng minh gần nhất bằng 25% giá trị gốc. Kích Hoạt: Hồi 283 / 424.5 / 636.8 Máu và tấn công mục tiêu gây 283 / 424.5 / 636.8 sát thương phép.",
         "power": 283,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2828,6 +2852,12 @@
           240.0,
           372.0,
           576.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3138,6 +3168,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3270,6 +3306,12 @@
           175.0,
           262.5,
           393.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3455,6 +3497,12 @@
           224.0,
           336.0,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3529,7 +3577,7 @@
         "type": "executeStrike",
         "description": "Nội Tại: Đòn đánh gây thêm 345 / 517.5 / 776.2 sát thương phép. Kích Hoạt: Nhận 25% Tốc Độ Đánh cộng dồn cho đến khi kết thúc giao tranh. Sau mỗi 3 lần thi triển, nhận +1 Tầm Đánh.",
         "power": 345,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -3826,6 +3874,12 @@
           300.0,
           465.0,
           720.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3868,7 +3922,12 @@
         "asBuff": 0.35,
         "vfxStyle": "fire",
         "targeting": "self",
-        "customHandlerKey": "urgot_grind"
+        "customHandlerKey": "urgot_grind",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {

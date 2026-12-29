@@ -790,7 +790,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "starship"
     },
     {
       "id": "vanguard",
@@ -1097,6 +1098,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1270,7 +1277,12 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "targeting": "farthest",
-        "customHandlerKey": "urgot_grind"
+        "customHandlerKey": "urgot_grind",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -2139,9 +2151,22 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 750.0,
-        "asBuff": 0.0,
+        "asBuff": 0.3,
         "vfxStyle": "default",
-        "customHandlerKey": "thresh_lantern_pull"
+        "customHandlerKey": "thresh_lantern_pull",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ],
+        "effects": [
+          {
+            "type": "manaGrant",
+            "value": 25,
+            "targetMode": "ally",
+            "count": 2
+          }
+        ]
       }
     },
     {

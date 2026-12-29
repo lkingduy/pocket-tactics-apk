@@ -549,7 +549,8 @@ void main() {
         }
         prevBotHp = bu.maxHp;
       }
-      expect(prevBotHp! / refHumanHp!, closeTo(1.12, 0.005));
+      final pChal = RankBotProfile.forRank(RankTier.challenger, 0);
+      expect(prevBotHp! / refHumanHp!, closeTo(1.0 + pChal.botStatBuffPct, 0.005));
     });
 
     test('zero BotDifficulty references remain anywhere under lib/', () {

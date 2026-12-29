@@ -1556,7 +1556,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "synthwave"
     },
     {
       "id": "tango",
@@ -1716,7 +1717,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          455,
+          682,
+          1024
+        ]
       }
     },
     {
@@ -2174,7 +2180,7 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.0,
+        "asBuff": 0.35,
         "vfxStyle": "default",
         "starScaling": [
           345.0,
@@ -2556,7 +2562,12 @@
             "duration": 0.9
           }
         ],
-        "customHandlerKey": "elise_spider_form"
+        "customHandlerKey": "elise_spider_form",
+        "starScaling": [
+          195,
+          292,
+          439
+        ]
       }
     },
     {
@@ -2595,7 +2606,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          345,
+          518,
+          776
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "traits",
@@ -3587,7 +3603,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "light",
-        "customHandlerKey": "leesin_kick"
+        "customHandlerKey": "leesin_kick",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "goldSpent",
@@ -3816,7 +3837,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.35,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "rerolls",
@@ -3853,7 +3879,7 @@
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
-        "sunder": false,
+        "sunder": true,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
@@ -4093,7 +4119,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
-        "targeting": "lowestHpAlly"
+        "targeting": "lowestHpAlly",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {
@@ -4294,6 +4325,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          195,
+          292,
+          439
         ]
       }
     },
@@ -4334,7 +4370,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "customHandlerKey": "pyke_phantom_stun"
+        "customHandlerKey": "pyke_phantom_stun",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "rerolls",
@@ -4603,7 +4644,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "goldSpent",
@@ -4950,6 +4996,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -5082,7 +5134,12 @@
         "shieldPower": 244.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
-        "targeting": "self"
+        "targeting": "self",
+        "starScaling": [
+          195,
+          292,
+          439
+        ]
       }
     },
     {
@@ -5176,7 +5233,12 @@
             "ratio": 0.14
           }
         ],
-        "customHandlerKey": "thresh_lantern_pull"
+        "customHandlerKey": "thresh_lantern_pull",
+        "starScaling": [
+          455,
+          682,
+          1024
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "stage",
@@ -5312,7 +5374,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.7,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -5547,6 +5614,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          600,
+          900,
+          1350
         ]
       },
       "isUnlockable": true,
@@ -5788,6 +5860,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -5920,6 +5998,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       },
       "isUnlockable": true,

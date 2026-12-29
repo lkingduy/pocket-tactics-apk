@@ -1700,7 +1700,13 @@
           341.0,
           528.0
         ],
-        "customHandlerKey": "elise_spider_form"
+        "customHandlerKey": "elise_spider_form",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2152,6 +2158,12 @@
           300.0,
           465.0,
           720.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2297,6 +2309,11 @@
         "effects": [
           {
             "type": "transform"
+          },
+          {
+            "type": "allyHeal",
+            "count": 2,
+            "ratio": 0.15
           }
         ]
       }
@@ -2520,6 +2537,12 @@
           255.0,
           395.2,
           612.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3250,6 +3273,12 @@
           500.0,
           750.0,
           1125.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3900,7 +3929,12 @@
         "shieldPower": 480.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
-        "targeting": "self"
+        "targeting": "self",
+        "starScaling": [
+          480,
+          744,
+          1152
+        ]
       }
     }
   ]

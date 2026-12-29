@@ -2165,6 +2165,10 @@
             "type": "push",
             "radius": 1,
             "duration": 0.8
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ],
         "customHandlerKey": "ksante_knockout"
@@ -2437,7 +2441,13 @@
           517.5,
           776.2
         ],
-        "customHandlerKey": "reksai_burrow"
+        "customHandlerKey": "reksai_burrow",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2481,6 +2491,12 @@
           270.0,
           418.5,
           648.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3212,6 +3228,10 @@
             "value": 15,
             "targetMode": "self",
             "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ]
       }
@@ -3390,6 +3410,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3479,6 +3505,12 @@
           350.0,
           542.5,
           840.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3702,7 +3734,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "light"
+        "vfxStyle": "light",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {

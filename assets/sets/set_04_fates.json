@@ -1011,6 +1011,10 @@
             "value": 15,
             "targetMode": "self",
             "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ],
         "customHandlerKey": "elise_spider_form"
@@ -1228,7 +1232,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          225,
+          338,
+          506
+        ]
       }
     },
     {
@@ -1401,7 +1410,12 @@
         "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          195,
+          292,
+          439
+        ]
       }
     },
     {
@@ -1574,7 +1588,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "summonId": "turret"
+        "summonId": "turret",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {
@@ -1619,6 +1638,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          250,
+          375,
+          562
         ]
       }
     },
@@ -1978,7 +2002,12 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "lowestHpAlly",
-        "customHandlerKey": "thresh_lantern_pull"
+        "customHandlerKey": "thresh_lantern_pull",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {
@@ -2150,7 +2179,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "void"
+        "vfxStyle": "void",
+        "starScaling": [
+          350,
+          525,
+          788
+        ]
       }
     },
     {
@@ -2467,7 +2501,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          300,
+          450,
+          675
+        ]
       }
     },
     {
@@ -2780,7 +2819,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          455,
+          682,
+          1024
+        ]
       }
     },
     {
@@ -2863,7 +2907,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          455,
+          682,
+          1024
+        ]
       }
     },
     {
@@ -2908,6 +2957,11 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
+        ],
+        "starScaling": [
+          296,
+          444,
+          666
         ]
       }
     },
@@ -3144,7 +3198,12 @@
             "ratio": 0.14
           }
         ],
-        "customHandlerKey": "warwick_hunt"
+        "customHandlerKey": "warwick_hunt",
+        "starScaling": [
+          60,
+          75,
+          200
+        ]
       }
     },
     {

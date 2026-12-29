@@ -1482,7 +1482,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          195,
+          292,
+          439
+        ]
       }
     },
     {
@@ -1526,6 +1531,12 @@
           275.0,
           426.2,
           660.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1566,7 +1577,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.35,
-        "vfxStyle": "fire"
+        "vfxStyle": "fire",
+        "starScaling": [
+          172,
+          258,
+          387
+        ]
       }
     },
     {
@@ -1918,7 +1934,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          265,
+          398,
+          596
+        ]
       }
     },
     {
@@ -2376,7 +2397,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.5,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          345,
+          518,
+          776
+        ]
       }
     },
     {
@@ -3358,7 +3384,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          390,
+          585,
+          878
+        ]
       }
     },
     {
@@ -3444,7 +3475,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {
@@ -3569,8 +3605,8 @@
         "power": 533,
         "isMagic": true,
         "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "knockup",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,

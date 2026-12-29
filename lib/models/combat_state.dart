@@ -52,39 +52,88 @@ class CombatUnit {
   double damageAmp;
   double damageReduction;
 
-  // Passives from items
+  // Passives from items (stackable counts + compatibility getters/setters)
   bool hasBurn;
-  bool hasGiantSlayer;
+  int giantSlayerCount;
+  bool get hasGiantSlayer => giantSlayerCount > 0;
+  set hasGiantSlayer(bool v) => giantSlayerCount = v ? (giantSlayerCount > 0 ? giantSlayerCount : 1) : 0;
   bool hasSpellCrit;
+  bool innateSpellCrit;
   bool hasRevive;
   bool reviveUsed;
-  bool hasGuinsoo;
-  bool hasTitans;
-  bool hasArchangels;
-  bool hasShojin;
-  bool hasBlueBuff;
-  bool hasNashors;
-  bool hasStatikk;
-  bool hasRunaans;
+  int guinsooCount;
+  bool get hasGuinsoo => guinsooCount > 0;
+  set hasGuinsoo(bool v) => guinsooCount = v ? (guinsooCount > 0 ? guinsooCount : 1) : 0;
+  int titansCount;
+  bool get hasTitans => titansCount > 0;
+  set hasTitans(bool v) => titansCount = v ? (titansCount > 0 ? titansCount : 1) : 0;
+  int archangelsCount;
+  bool get hasArchangels => archangelsCount > 0;
+  set hasArchangels(bool v) => archangelsCount = v ? (archangelsCount > 0 ? archangelsCount : 1) : 0;
+  int shojinCount;
+  bool get hasShojin => shojinCount > 0;
+  set hasShojin(bool v) => shojinCount = v ? (shojinCount > 0 ? shojinCount : 1) : 0;
+  int blueBuffCount;
+  bool get hasBlueBuff => blueBuffCount > 0;
+  set hasBlueBuff(bool v) => blueBuffCount = v ? (blueBuffCount > 0 ? blueBuffCount : 1) : 0;
+  int nashorsCount;
+  bool get hasNashors => nashorsCount > 0;
+  set hasNashors(bool v) => nashorsCount = v ? (nashorsCount > 0 ? nashorsCount : 1) : 0;
+  int statikkCount;
+  bool get hasStatikk => statikkCount > 0;
+  set hasStatikk(bool v) => statikkCount = v ? (statikkCount > 0 ? statikkCount : 1) : 0;
+  int runaansCount;
+  bool get hasRunaans => runaansCount > 0;
+  set hasRunaans(bool v) => runaansCount = v ? (runaansCount > 0 ? runaansCount : 1) : 0;
   bool hasLastWhisper;
-  bool hasGunblade;
-  bool hasBloodthirster;
-  bool hasSteraks;
+  int gunbladeCount;
+  bool get hasGunblade => gunbladeCount > 0;
+  set hasGunblade(bool v) => gunbladeCount = v ? (gunbladeCount > 0 ? gunbladeCount : 1) : 0;
+  int bloodthirsterCount;
+  bool get hasBloodthirster => bloodthirsterCount > 0;
+  set hasBloodthirster(bool v) => bloodthirsterCount = v ? (bloodthirsterCount > 0 ? bloodthirsterCount : 1) : 0;
+  int steraksCount;
+  bool get hasSteraks => steraksCount > 0;
+  set hasSteraks(bool v) => steraksCount = v ? (steraksCount > 0 ? steraksCount : 1) : 0;
   bool hasEdgeOfNight;
-  bool hasProtectorsVow;
-  bool hasCrownguard;
-  bool hasSunfire;
+  int vowCount;
+  bool get hasProtectorsVow => vowCount > 0;
+  set hasProtectorsVow(bool v) => vowCount = v ? (vowCount > 0 ? vowCount : 1) : 0;
+  int crownguardCount;
+  bool get hasCrownguard => crownguardCount > 0;
+  set hasCrownguard(bool v) => crownguardCount = v ? (crownguardCount > 0 ? crownguardCount : 1) : 0;
+  int sunfireCount;
+  bool get hasSunfire => sunfireCount > 0;
+  set hasSunfire(bool v) => sunfireCount = v ? (sunfireCount > 0 ? sunfireCount : 1) : 0;
   bool hasIonicSpark;
-  bool hasEvenshroud;
-  bool hasBramble;
-  bool hasDragonsClaw;
-  bool hasGargoyle;
-  bool hasRedemption;
-  bool hasQuicksilver;
+  int evenshroudCount;
+  bool get hasEvenshroud => evenshroudCount > 0;
+  set hasEvenshroud(bool v) => evenshroudCount = v ? (evenshroudCount > 0 ? evenshroudCount : 1) : 0;
+  int brambleCount;
+  bool get hasBramble => brambleCount > 0;
+  set hasBramble(bool v) => brambleCount = v ? (brambleCount > 0 ? brambleCount : 1) : 0;
+  int dclawCount;
+  bool get hasDragonsClaw => dclawCount > 0;
+  set hasDragonsClaw(bool v) => dclawCount = v ? (dclawCount > 0 ? dclawCount : 1) : 0;
+  int gargoyleCount;
+  bool get hasGargoyle => gargoyleCount > 0;
+  set hasGargoyle(bool v) => gargoyleCount = v ? (gargoyleCount > 0 ? gargoyleCount : 1) : 0;
+  int redemptionCount;
+  bool get hasRedemption => redemptionCount > 0;
+  set hasRedemption(bool v) => redemptionCount = v ? (redemptionCount > 0 ? redemptionCount : 1) : 0;
+  int qssCount;
+  bool get hasQuicksilver => qssCount > 0;
+  set hasQuicksilver(bool v) => qssCount = v ? (qssCount > 0 ? qssCount : 1) : 0;
   bool hasSteadfast;
-  bool hasGuardbreaker;
-  bool hasWarmogs;
-  bool hasRadiantWarmogs;
+  int guardbreakerCount;
+  bool get hasGuardbreaker => guardbreakerCount > 0;
+  set hasGuardbreaker(bool v) => guardbreakerCount = v ? (guardbreakerCount > 0 ? guardbreakerCount : 1) : 0;
+  int warmogsCount;
+  bool get hasWarmogs => warmogsCount > 0;
+  set hasWarmogs(bool v) => warmogsCount = v ? (warmogsCount > 0 ? warmogsCount : 1) : 0;
+  int radWarmogsCount;
+  bool get hasRadiantWarmogs => radWarmogsCount > 0;
+  set hasRadiantWarmogs(bool v) => radWarmogsCount = v ? (radWarmogsCount > 0 ? radWarmogsCount : 1) : 0;
   bool hasShadowSelfBurn;
   bool hasTacticiansCape;
   bool hasTacticiansShield;
@@ -92,10 +141,47 @@ class CombatUnit {
   bool hasAscension;
   bool hasTrickstersClone;
   bool hasGoldCollector;
-  bool hasSnipersFocus;
+  int snipersFocusCount;
+  bool get hasSnipersFocus => snipersFocusCount > 0;
+  set hasSnipersFocus(bool v) => snipersFocusCount = v ? (snipersFocusCount > 0 ? snipersFocusCount : 1) : 0;
   bool hasLudens;
   bool hasMogulsMail;
   bool hasSilvermere;
+
+  // Radiant item counts (for 1.5x passive scaling)
+  int radiantGuinsooCount;
+  int radiantArchangelsCount;
+  int radiantShojinCount;
+  int radiantTitansCount;
+  int radiantCrownguardCount;
+  int radiantBlueBuffCount;
+  int radiantBloodthirsterCount;
+  int radiantSunfireCount;
+  int radiantRedemptionCount;
+  int radiantGargoyleCount;
+  int radiantDclawCount;
+  int radiantBrambleCount;
+  int radiantNashorsCount;
+  int radiantRunaansCount;
+
+  // Special Artifact, Support, Shadow & Seasonal item flags/timers
+  bool hasManazane;
+  bool manazaneTriggered;
+  double manazaneTimer;
+  bool hasDeathsDefiance;
+  double ddBleedPool;
+  bool hasShimmerGold;
+  int shimmerGoldEarned;
+  bool hasExecute15;
+  bool hasInkFury;
+  bool hasShadowCritRecoil;
+  bool hasShadowAttackBurn;
+  bool hasBanshees;
+  double evenshroudBuffTimer;
+  double evenshroudAppliedBonus;
+  double blueBuffAmpTimer;
+  double combatHealAndShieldReceived;
+  final Set<String> triggeredLowHpTraits;
 
   // Item stack counters & timers
   int guinsooStacks;
@@ -311,37 +397,62 @@ class CombatUnit {
     this.damageAmp = 0,
     this.damageReduction = 0,
     this.hasBurn = false,
-    this.hasGiantSlayer = false,
+    bool hasGiantSlayer = false,
+    int? giantSlayerCount,
     this.hasSpellCrit = false,
+    this.innateSpellCrit = false,
     this.hasRevive = false,
     this.reviveUsed = false,
-    this.hasGuinsoo = false,
-    this.hasTitans = false,
-    this.hasArchangels = false,
-    this.hasShojin = false,
-    this.hasBlueBuff = false,
-    this.hasNashors = false,
-    this.hasStatikk = false,
-    this.hasRunaans = false,
+    bool hasGuinsoo = false,
+    int? guinsooCount,
+    bool hasTitans = false,
+    int? titansCount,
+    bool hasArchangels = false,
+    int? archangelsCount,
+    bool hasShojin = false,
+    int? shojinCount,
+    bool hasBlueBuff = false,
+    int? blueBuffCount,
+    bool hasNashors = false,
+    int? nashorsCount,
+    bool hasStatikk = false,
+    int? statikkCount,
+    bool hasRunaans = false,
+    int? runaansCount,
     this.hasLastWhisper = false,
-    this.hasGunblade = false,
-    this.hasBloodthirster = false,
-    this.hasSteraks = false,
+    bool hasGunblade = false,
+    int? gunbladeCount,
+    bool hasBloodthirster = false,
+    int? bloodthirsterCount,
+    bool hasSteraks = false,
+    int? steraksCount,
     this.hasEdgeOfNight = false,
-    this.hasProtectorsVow = false,
-    this.hasCrownguard = false,
-    this.hasSunfire = false,
+    bool hasProtectorsVow = false,
+    int? vowCount,
+    bool hasCrownguard = false,
+    int? crownguardCount,
+    bool hasSunfire = false,
+    int? sunfireCount,
     this.hasIonicSpark = false,
-    this.hasEvenshroud = false,
-    this.hasBramble = false,
-    this.hasDragonsClaw = false,
-    this.hasGargoyle = false,
-    this.hasRedemption = false,
-    this.hasQuicksilver = false,
+    bool hasEvenshroud = false,
+    int? evenshroudCount,
+    bool hasBramble = false,
+    int? brambleCount,
+    bool hasDragonsClaw = false,
+    int? dclawCount,
+    bool hasGargoyle = false,
+    int? gargoyleCount,
+    bool hasRedemption = false,
+    int? redemptionCount,
+    bool hasQuicksilver = false,
+    int? qssCount,
     this.hasSteadfast = false,
-    this.hasGuardbreaker = false,
-    this.hasWarmogs = false,
-    this.hasRadiantWarmogs = false,
+    bool hasGuardbreaker = false,
+    int? guardbreakerCount,
+    bool hasWarmogs = false,
+    int? warmogsCount,
+    bool hasRadiantWarmogs = false,
+    int? radWarmogsCount,
     this.hasShadowSelfBurn = false,
     this.hasTacticiansCape = false,
     this.hasTacticiansShield = false,
@@ -349,10 +460,42 @@ class CombatUnit {
     this.hasAscension = false,
     this.hasTrickstersClone = false,
     this.hasGoldCollector = false,
-    this.hasSnipersFocus = false,
+    bool hasSnipersFocus = false,
+    int? snipersFocusCount,
     this.hasLudens = false,
     this.hasMogulsMail = false,
     this.hasSilvermere = false,
+    this.radiantGuinsooCount = 0,
+    this.radiantArchangelsCount = 0,
+    this.radiantShojinCount = 0,
+    this.radiantTitansCount = 0,
+    this.radiantCrownguardCount = 0,
+    this.radiantBlueBuffCount = 0,
+    this.radiantBloodthirsterCount = 0,
+    this.radiantSunfireCount = 0,
+    this.radiantRedemptionCount = 0,
+    this.radiantGargoyleCount = 0,
+    this.radiantDclawCount = 0,
+    this.radiantBrambleCount = 0,
+    this.radiantNashorsCount = 0,
+    this.radiantRunaansCount = 0,
+    this.hasManazane = false,
+    this.manazaneTriggered = false,
+    this.manazaneTimer = 0.0,
+    this.hasDeathsDefiance = false,
+    this.ddBleedPool = 0.0,
+    this.hasShimmerGold = false,
+    this.shimmerGoldEarned = 0,
+    this.hasExecute15 = false,
+    this.hasInkFury = false,
+    this.hasShadowCritRecoil = false,
+    this.hasShadowAttackBurn = false,
+    this.hasBanshees = false,
+    this.evenshroudBuffTimer = 0.0,
+    this.evenshroudAppliedBonus = 0.0,
+    this.blueBuffAmpTimer = 0.0,
+    this.combatHealAndShieldReceived = 0.0,
+    Set<String>? triggeredLowHpTraits,
     this.guinsooStacks = 0,
     this.titanStacks = 0,
     this.archangelStacks = 0,
@@ -512,7 +655,33 @@ class CombatUnit {
     this.jumped = false,
     this.alive = true,
     this.targetId,
-  })  : traits = traits ?? const [],
+  })  : giantSlayerCount = giantSlayerCount ?? (hasGiantSlayer ? 1 : 0),
+        guinsooCount = guinsooCount ?? (hasGuinsoo ? 1 : 0),
+        titansCount = titansCount ?? (hasTitans ? 1 : 0),
+        archangelsCount = archangelsCount ?? (hasArchangels ? 1 : 0),
+        shojinCount = shojinCount ?? (hasShojin ? 1 : 0),
+        blueBuffCount = blueBuffCount ?? (hasBlueBuff ? 1 : 0),
+        nashorsCount = nashorsCount ?? (hasNashors ? 1 : 0),
+        statikkCount = statikkCount ?? (hasStatikk ? 1 : 0),
+        runaansCount = runaansCount ?? (hasRunaans ? 1 : 0),
+        gunbladeCount = gunbladeCount ?? (hasGunblade ? 1 : 0),
+        bloodthirsterCount = bloodthirsterCount ?? (hasBloodthirster ? 1 : 0),
+        steraksCount = steraksCount ?? (hasSteraks ? 1 : 0),
+        vowCount = vowCount ?? (hasProtectorsVow ? 1 : 0),
+        crownguardCount = crownguardCount ?? (hasCrownguard ? 1 : 0),
+        sunfireCount = sunfireCount ?? (hasSunfire ? 1 : 0),
+        evenshroudCount = evenshroudCount ?? (hasEvenshroud ? 1 : 0),
+        brambleCount = brambleCount ?? (hasBramble ? 1 : 0),
+        dclawCount = dclawCount ?? (hasDragonsClaw ? 1 : 0),
+        gargoyleCount = gargoyleCount ?? (hasGargoyle ? 1 : 0),
+        redemptionCount = redemptionCount ?? (hasRedemption ? 1 : 0),
+        qssCount = qssCount ?? (hasQuicksilver ? 1 : 0),
+        guardbreakerCount = guardbreakerCount ?? (hasGuardbreaker ? 1 : 0),
+        warmogsCount = warmogsCount ?? (hasWarmogs ? 1 : 0),
+        radWarmogsCount = radWarmogsCount ?? (hasRadiantWarmogs ? 1 : 0),
+        snipersFocusCount = snipersFocusCount ?? (hasSnipersFocus ? 1 : 0),
+        triggeredLowHpTraits = triggeredLowHpTraits ?? <String>{},
+        traits = traits ?? const [],
         traitTimers = traitTimers ?? <String, double>{},
         traitCounters = traitCounters ?? <String, int>{},
         itemIds = List<String>.from(itemIds),
@@ -546,7 +715,10 @@ class CombatUnit {
         guinsooStacks * 0.05 +
         wildStacks * 0.10 +
         duelistStacks * duelistAsPerStack;
-    if (nashorTimer > 0) asMult += 0.40;
+    if (nashorTimer > 0) {
+      asMult += 0.40 * (nashorsCount > 0 ? nashorsCount : 1) +
+          0.20 * radiantNashorsCount;
+    }
     if (asBuffTimer > 0) asMult += asBuffAmount;
     if (kdaDecayAsTimer > 0) asMult += kdaDecayAsAmount * (kdaDecayAsTimer / 8.0).clamp(0.0, 1.0);
     if (challengerBuffTimer > 0) asMult += 0.55;

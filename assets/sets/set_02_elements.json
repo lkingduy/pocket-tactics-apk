@@ -1100,6 +1100,12 @@
           127.0,
           190.5,
           285.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1371,6 +1377,12 @@
           200.0,
           300.0,
           450.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1947,7 +1959,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          245,
+          368,
+          551
+        ]
       }
     },
     {
@@ -2575,8 +2592,8 @@
         "power": 224,
         "isMagic": true,
         "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2588,6 +2605,12 @@
           224.0,
           336.0,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 18
+          }
         ]
       }
     },
@@ -3174,7 +3197,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.6,
-        "vfxStyle": "wind"
+        "vfxStyle": "wind",
+        "starScaling": [
+          600,
+          900,
+          1350
+        ]
       }
     },
     {

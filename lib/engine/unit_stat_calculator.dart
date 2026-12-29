@@ -121,13 +121,15 @@ class UnitStatCalculator {
 
     var rawItemBonus = const StatBonus();
     final sources = <ItemStatSource>[];
-    bool hasWarmogs = false;
-    bool hasRadiantWarmogs = false;
-    bool hasBramble = false;
-    bool hasDclaw = false;
-    bool hasBlueBuff = false;
-    bool hasCrownguard = false;
-    bool hasSnipersFocus = false;
+    int warmogsCount = 0;
+    int radWarmogsCount = 0;
+    int brambleCount = 0;
+    int dclawCount = 0;
+    int blueBuffCount = 0;
+    int radiantBlueBuffCount = 0;
+    int crownguardCount = 0;
+    int radiantCrownguardCount = 0;
+    int snipersFocusCount = 0;
     bool hasSpellCrit = false;
     double adaptiveArMr = 0;
     double adaptiveAp = 0;
@@ -137,6 +139,7 @@ class UnitStatCalculator {
     for (final iid in allItems) {
       final def = ItemsData.byId(iid);
       if (def == null) continue;
+      final isRad = iid.startsWith('rad_');
       rawItemBonus = rawItemBonus + def.stats;
       sources.add(ItemStatSource(
         itemId: iid,
@@ -145,23 +148,27 @@ class UnitStatCalculator {
       ));
       switch (def.passiveKey) {
         case 'warmogs':
-          hasWarmogs = true;
+          warmogsCount++;
         case 'rad_warmogs':
-          hasRadiantWarmogs = true;
+          radWarmogsCount++;
         case 'bramble':
-          hasBramble = true;
+          brambleCount++;
         case 'dclaw':
-          hasDclaw = true;
+          dclawCount++;
         case 'blue_buff':
-          hasBlueBuff = true;
+          blueBuffCount++;
+          if (isRad) radiantBlueBuffCount++;
         case 'crownguard':
-          hasCrownguard = true;
+          crownguardCount++;
+          if (isRad) radiantCrownguardCount++;
         case 'artifact_snipers':
-          hasSnipersFocus = true;
+          snipersFocusCount++;
         case 'ie':
         case 'jg':
         case 'spellCrit':
           hasSpellCrit = true;
+        case 'item_execute_15':
+          if (iid == 'exo_pulse_stabilizer') hasSpellCrit = true;
         case 'adaptive_helm':
           if (isFrontRow) {
             adaptiveArMr += 40;
@@ -299,10 +306,10 @@ class UnitStatCalculator {
     final otherHpFlat = synBonus.hp + augmentBonus.hp + hexBonus.hp + chosenHp + permHp;
     final prePctHp = max(100.0, (baseHp + rawItemBonus.hp + otherHpFlat) * spotlightHpMult * extraHpMult);
     double pctMult = 1.0;
-    if (hasWarmogs) pctMult *= 1.12;
-    if (hasRadiantWarmogs) pctMult *= 1.18;
-    if (hasBramble) pctMult *= 1.07;
-    if (hasDclaw) pctMult *= 1.09;
+    if (warmogsCount > 0) pctMult *= pow(1.12, warmogsCount);
+    if (radWarmogsCount > 0) pctMult *= pow(1.18, radWarmogsCount);
+    if (brambleCount > 0) pctMult *= pow(1.07, brambleCount);
+    if (dclawCount > 0) pctMult *= pow(1.09, dclawCount);
     final totalHp = prePctHp * pctMult;
     final hpPctItemBonus = prePctHp * (pctMult - 1.0);
     final totalItemHp = rawItemBonus.hp + hpPctItemBonus;
@@ -332,7 +339,9 @@ class UnitStatCalculator {
     final otherMr = synBonus.mr + augmentBonus.mr + hexBonus.mr + star3Res + extraResFlat;
 
     final baseMaxMana = champion.maxMana.toDouble();
-    final itemMaxManaDelta = hasBlueBuff ? -10.0 : 0.0;
+    final itemMaxManaDelta = radiantBlueBuffCount > 0
+        ? -20.0
+        : (blueBuffCount > 0 ? -10.0 : 0.0);
     final targetMaxMana = (baseMaxMana * manaMult + itemMaxManaDelta).clamp(20.0, 220.0);
     final otherMaxManaDelta = targetMaxMana - baseMaxMana - itemMaxManaDelta;
 
@@ -353,7 +362,10 @@ class UnitStatCalculator {
     final excessCrit = max(0.0, rawCrit - 1.0);
     final itemCritMult = hasSpellCrit ? excessCrit * 0.5 : 0.0;
 
-    final itemShield = rawItemBonus.shield + (hasCrownguard ? totalHp * 0.30 : 0.0);
+    final crownguardShieldMult =
+        (crownguardCount - radiantCrownguardCount) * 0.30 +
+            radiantCrownguardCount * 0.45;
+    final itemShield = rawItemBonus.shield + totalHp * crownguardShieldMult;
     final otherShield = synBonus.shield + augmentBonus.shield + hexBonus.shield;
 
     return UnitStatBreakdown(
@@ -392,7 +404,7 @@ class UnitStatCalculator {
         itemBonus: rawItemBonus.manaPerSec + adaptiveMps,
         otherBonus: synBonus.manaPerSec + augmentBonus.manaPerSec + hexBonus.manaPerSec + chosenMps,
       ),
-      range: champion.range + (hasSnipersFocus ? 1 : 0),
+      range: champion.range + snipersFocusCount,
       hasSpellCrit: hasSpellCrit,
       itemSources: sources,
       starHpMult: starHp,
@@ -412,11 +424,12 @@ class UnitStatCalculator {
     final starAd = CombatEngine.starAdMult(live.starLevel, champion.cost);
     var itemBonus = const StatBonus();
     final sources = <ItemStatSource>[];
-    bool hasWarmogs = false;
-    bool hasRadiantWarmogs = false;
-    bool hasBramble = false;
-    bool hasDclaw = false;
-    bool hasBlueBuff = false;
+    int warmogsCount = 0;
+    int radWarmogsCount = 0;
+    int brambleCount = 0;
+    int dclawCount = 0;
+    int blueBuffCount = 0;
+    int radiantBlueBuffCount = 0;
     final isFrontRow = live.team == 0 ? live.row <= 5 : live.row >= 2;
     double adaptiveArMr = 0;
     double adaptiveAp = 0;
@@ -433,15 +446,16 @@ class UnitStatCalculator {
       ));
       switch (def.passiveKey) {
         case 'warmogs':
-          hasWarmogs = true;
+          warmogsCount++;
         case 'rad_warmogs':
-          hasRadiantWarmogs = true;
+          radWarmogsCount++;
         case 'bramble':
-          hasBramble = true;
+          brambleCount++;
         case 'dclaw':
-          hasDclaw = true;
+          dclawCount++;
         case 'blue_buff':
-          hasBlueBuff = true;
+          blueBuffCount++;
+          if (iid.startsWith('rad_')) radiantBlueBuffCount++;
         case 'adaptive_helm':
           if (isFrontRow) {
             adaptiveArMr += 40;
@@ -453,10 +467,10 @@ class UnitStatCalculator {
     }
 
     double pctMult = 1.0;
-    if (hasWarmogs) pctMult *= 1.12;
-    if (hasRadiantWarmogs) pctMult *= 1.18;
-    if (hasBramble) pctMult *= 1.07;
-    if (hasDclaw) pctMult *= 1.09;
+    if (warmogsCount > 0) pctMult *= pow(1.12, warmogsCount);
+    if (radWarmogsCount > 0) pctMult *= pow(1.18, radWarmogsCount);
+    if (brambleCount > 0) pctMult *= pow(1.07, brambleCount);
+    if (dclawCount > 0) pctMult *= pow(1.09, dclawCount);
     final itemHpTotal = itemBonus.hp + (live.maxHp - live.maxHp / pctMult);
 
     final baseHp = champion.hp * starHp;
@@ -466,6 +480,9 @@ class UnitStatCalculator {
     final itemArmor = itemBonus.armor + (isFrontRow ? adaptiveArMr : 0);
     final itemMr = itemBonus.mr + (isFrontRow ? adaptiveArMr : 0);
     final itemAp = itemBonus.ap + adaptiveAp;
+    final bbManaDelta = radiantBlueBuffCount > 0
+        ? -20.0
+        : (blueBuffCount > 0 ? -10.0 : 0.0);
 
     return UnitStatBreakdown(
       maxHp: StatValue(base: baseHp, itemBonus: itemHpTotal, otherBonus: live.maxHp - baseHp - itemHpTotal),
@@ -475,7 +492,7 @@ class UnitStatCalculator {
       mr: StatValue(base: champion.mr.toDouble(), itemBonus: itemMr, otherBonus: live.mr - champion.mr - itemMr),
       attackSpeed: StatValue(base: baseAs, itemBonus: itemAs, otherBonus: live.effectiveAttackSpeed - baseAs - itemAs),
       startMana: StatValue(base: live.mana, itemBonus: 0, otherBonus: 0),
-      maxMana: StatValue(base: champion.maxMana.toDouble(), itemBonus: hasBlueBuff ? -10.0 : 0.0, otherBonus: live.maxMana - champion.maxMana - (hasBlueBuff ? -10.0 : 0.0)),
+      maxMana: StatValue(base: champion.maxMana.toDouble(), itemBonus: bbManaDelta, otherBonus: live.maxMana - champion.maxMana - bbManaDelta),
       critChance: StatValue(base: 0.25, itemBonus: itemBonus.critChance, otherBonus: live.critChance - 0.25 - itemBonus.critChance),
       critMultiplier: StatValue(base: 1.40, itemBonus: live.critDamage - 1.40, otherBonus: 0),
       omnivamp: StatValue(base: 0, itemBonus: itemBonus.lifesteal, otherBonus: live.lifesteal - itemBonus.lifesteal),
@@ -504,6 +521,54 @@ class UnitStatCalculator {
         continue;
       }
       b = b + a.combatBonus;
+    }
+    return b;
+  }
+
+  /// Computes augment stat bonus for a specific unit including S8 Hero Augments.
+  static StatBonus augmentBonusForUnit(
+    PlayerState? p,
+    UnitInstance? unit,
+    SetDefinition set,
+  ) {
+    var b = augmentBonusFor(p);
+    if (p == null || unit == null) return b;
+    final board = p.boardUnits;
+    if (board.isEmpty) return b;
+    final byCarry = List<UnitInstance>.from(board)
+      ..sort((a, b2) {
+        final sa = (set.getChampion(a.championId)?.cost ?? 1) * 10 +
+            a.itemIds.length * 6 +
+            a.starLevel * 8;
+        final sb = (set.getChampion(b2.championId)?.cost ?? 1) * 10 +
+            b2.itemIds.length * 6 +
+            b2.starLevel * 8;
+        return sb.compareTo(sa);
+      });
+    final byTank = List<UnitInstance>.from(board)
+      ..sort((a, b2) {
+        final ca = set.getChampion(a.championId);
+        final cb = set.getChampion(b2.championId);
+        final sa = ((ca?.range ?? 1) <= 1 ? 1000 : 0) +
+            (ca?.hp ?? 500) +
+            a.starLevel * 200;
+        final sb = ((cb?.range ?? 1) <= 1 ? 1000 : 0) +
+            (cb?.hp ?? 500) +
+            b2.starLevel * 200;
+        return sb.compareTo(sa);
+      });
+    for (final aid in p.augmentIds) {
+      if (aid != 's8_hero_carry_blade' &&
+          aid != 's8_hero_carry_spell' &&
+          aid != 's8_hero_tank_titan') {
+        continue;
+      }
+      final a = AugmentsData.byId(aid);
+      if (a == null) continue;
+      final isTarget = aid == 's8_hero_tank_titan'
+          ? unit.id == byTank.first.id
+          : unit.id == byCarry.first.id;
+      if (isTarget) b = b + a.combatBonus;
     }
     return b;
   }

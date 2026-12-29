@@ -1160,6 +1160,12 @@
           220.0,
           330.0,
           495.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1344,6 +1350,12 @@
           225.0,
           337.5,
           506.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1662,6 +1674,12 @@
           224.0,
           336.0,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2080,7 +2098,12 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default"
+        "vfxStyle": "default",
+        "starScaling": [
+          455,
+          682,
+          1024
+        ]
       }
     },
     {
@@ -2214,7 +2237,13 @@
           438.7,
           679.2
         ],
-        "customHandlerKey": "nidalee_cougar_form"
+        "customHandlerKey": "nidalee_cougar_form",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2259,6 +2288,12 @@
           285.0,
           442.0,
           684.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2401,6 +2436,12 @@
           384.0,
           595.2,
           921.6
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2523,7 +2564,7 @@
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
-        "sunder": false,
+        "sunder": true,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
@@ -2897,7 +2938,12 @@
         "isTrueDamage": false,
         "shieldPower": 500.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature"
+        "vfxStyle": "nature",
+        "starScaling": [
+          500,
+          775,
+          1200
+        ]
       }
     },
     {
@@ -3400,7 +3446,13 @@
           585.0,
           877.5
         ],
-        "customHandlerKey": "viego_possess"
+        "customHandlerKey": "viego_possess",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -3578,6 +3630,12 @@
           250.0,
           375.0,
           562.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3754,6 +3812,12 @@
           270.0,
           418.5,
           648.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },

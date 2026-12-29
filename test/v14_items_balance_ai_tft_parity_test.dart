@@ -374,7 +374,7 @@ void main() {
 
       // Direct verification: melee carry gets fighter item, not tank item; emblem never duplicates existing trait
       final match = GameController.newMatch(s4, rankTier: RankTier.master).match;
-      match.stage = 4;
+      match.stage = 1;
       match.round = 2;
       final bot = match.players.firstWhere((p) => !p.isHuman);
       bot.units
