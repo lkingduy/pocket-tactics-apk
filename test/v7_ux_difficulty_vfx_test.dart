@@ -156,12 +156,10 @@ void main() {
 
       final bronzeEnemy = bronzePvP.units.firstWhere((u) => u.team == 1);
       final chalEnemy = chalPvP.units.firstWhere((u) => u.team == 1);
-      final pBronze = RankBotProfile.forRank(RankTier.bronze, 5);
-      final pChal = RankBotProfile.forRank(RankTier.challenger, 0);
-      final expectedRatio =
-          (1.0 + pChal.botStatBuffPct) / (1.0 + pBronze.botStatBuffPct);
-      expect(chalEnemy.maxHp / bronzeEnemy.maxHp, closeTo(expectedRatio, 0.005));
-      expect(chalEnemy.ad / bronzeEnemy.ad, closeTo(expectedRatio, 0.005));
+      expect(chalEnemy.maxHp, equals(bronzeEnemy.maxHp));
+      expect(chalEnemy.maxHp, equals(chalHuman.maxHp));
+      expect(chalEnemy.ad, equals(bronzeEnemy.ad));
+      expect(chalEnemy.ad, equals(chalHuman.ad));
 
       final bronzePvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
       final chalPvE = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.challenger, seed: 1);

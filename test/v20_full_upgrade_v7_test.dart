@@ -552,12 +552,12 @@ void main() {
         refHumanHp ??= hu.maxHp;
         expect(hu.maxHp, equals(refHumanHp));
         if (prevBotHp != null) {
-          expect(bu.maxHp, greaterThanOrEqualTo(prevBotHp));
+          expect(bu.maxHp, equals(prevBotHp));
         }
+        expect(bu.maxHp, equals(refHumanHp));
         prevBotHp = bu.maxHp;
       }
-      final pChal = RankBotProfile.forRank(RankTier.challenger, 0);
-      expect(prevBotHp! / refHumanHp!, closeTo(1.0 + pChal.botStatBuffPct, 0.005));
+      expect(prevBotHp, equals(refHumanHp));
     });
 
     test('zero BotDifficulty references remain anywhere under lib/', () {

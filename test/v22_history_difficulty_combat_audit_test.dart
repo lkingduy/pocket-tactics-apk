@@ -171,43 +171,36 @@ void main() {
     });
   });
 
-  group('v7.2.0 Brutal 32-level Difficulty Scaling (PvE strictly invariant)', () {
-    test('all 6 bot combat buffs scale monotonically while pveStatBuffPct stays 0.0', () {
-      double prevStat = -1;
-      double prevAs = -1;
-      double prevRes = -1;
-      double prevAmp = -1;
-      double prevMana = -1;
-      double prevVamp = -1;
+  group('v7.3.0 Fair 32-level Difficulty Scaling (zero stat buffs, PvE strictly invariant)', () {
+    test('all 6 bot combat buffs and PvE buff stay 0.0 while bonusSlotStage is preserved', () {
+      double prevIntel = -1;
+      int prevGold = -1;
 
       for (final d in DifficultyRank.allLevels) {
         final p = RankBotProfile.forRank(d.tier, d.division);
         expect(p.pveStatBuffPct, 0.0, reason: 'PvE must never scale at $d');
-        expect(p.botStatBuffPct, greaterThanOrEqualTo(prevStat));
-        expect(p.botAsBuffPct, greaterThanOrEqualTo(prevAs));
-        expect(p.botResistFlat, greaterThanOrEqualTo(prevRes));
-        expect(p.botDamageAmp, greaterThanOrEqualTo(prevAmp));
-        expect(p.botStartMana, greaterThanOrEqualTo(prevMana));
-        expect(p.botOmnivamp, greaterThanOrEqualTo(prevVamp));
-        prevStat = p.botStatBuffPct;
-        prevAs = p.botAsBuffPct;
-        prevRes = p.botResistFlat;
-        prevAmp = p.botDamageAmp;
-        prevMana = p.botStartMana;
-        prevVamp = p.botOmnivamp;
+        expect(p.botStatBuffPct, 0.0, reason: 'botStatBuffPct must be 0 at $d');
+        expect(p.botAsBuffPct, 0.0, reason: 'botAsBuffPct must be 0 at $d');
+        expect(p.botResistFlat, 0.0, reason: 'botResistFlat must be 0 at $d');
+        expect(p.botDamageAmp, 0.0, reason: 'botDamageAmp must be 0 at $d');
+        expect(p.botStartMana, 0.0, reason: 'botStartMana must be 0 at $d');
+        expect(p.botOmnivamp, 0.0, reason: 'botOmnivamp must be 0 at $d');
+        expect(p.freeRerollChance, 0.0, reason: 'freeRerollChance must be 0 at $d');
+        expect(p.luckyChance, 0.0, reason: 'luckyChance must be 0 at $d');
+        expect(p.focusedChaseChance, 0.0, reason: 'focusedChaseChance must be 0 at $d');
+        expect(p.aiIntelligence, greaterThanOrEqualTo(prevIntel));
+        expect(p.goldStipendPerRound + p.stageBonusGold, greaterThanOrEqualTo(prevGold));
+        prevIntel = p.aiIntelligence;
+        prevGold = p.goldStipendPerRound + p.stageBonusGold;
       }
 
-      final chal = RankBotProfile.forRank(RankTier.challenger, 0);
-      expect(chal.botStatBuffPct, closeTo(1.20, 0.001));
-      expect(chal.botAsBuffPct, closeTo(0.50, 0.001));
-      expect(chal.botResistFlat, closeTo(55.0, 0.001));
-      expect(chal.botDamageAmp, closeTo(0.42, 0.001));
-      expect(chal.botStartMana, closeTo(25.0, 0.001));
-      expect(chal.botOmnivamp, closeTo(0.10, 0.001));
-      expect(chal.bonusSlotStage, 4);
+      expect(RankBotProfile.forRank(RankTier.diamond, 1).bonusSlotStage, 0);
+      expect(RankBotProfile.forRank(RankTier.master, 5).bonusSlotStage, 5);
+      expect(RankBotProfile.forRank(RankTier.grandmaster, 0).bonusSlotStage, 4);
+      expect(RankBotProfile.forRank(RankTier.challenger, 0).bonusSlotStage, 4);
     });
 
-    test('CombatEngine applies all 6 RankBotProfile buffs only to enemy bots', () {
+    test('CombatEngine spawns identical stats for human and enemy bots at every difficulty', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
       final human = _makePlayer('h', isHuman: true, units: [
         UnitInstance(id: 'u1', championId: 's1_garen', starLevel: 2, boardRow: 4, boardCol: 3),
@@ -226,12 +219,16 @@ void main() {
 
       final eB = bronze.units.firstWhere((u) => u.team == 1);
       final eC = chal.units.firstWhere((u) => u.team == 1);
-      expect(eC.maxHp, greaterThan(eB.maxHp * 1.9));
-      expect(eC.attackSpeed, greaterThan(eB.attackSpeed));
-      expect(eC.armor - eB.armor, closeTo(51.0, 0.1));
-      expect(eC.damageAmp - eB.damageAmp, closeTo(0.42, 0.001));
-      expect(eC.mana - eB.mana, closeTo(25.0, 0.01));
-      expect(eC.lifesteal - eB.lifesteal, closeTo(0.10, 0.001));
+      expect(eC.maxHp, equals(hC.maxHp));
+      expect(eB.maxHp, equals(hB.maxHp));
+      expect(eC.ad, equals(hC.ad));
+      expect(eC.ap, equals(hC.ap));
+      expect(eC.attackSpeed, equals(hC.attackSpeed));
+      expect(eC.armor, equals(hC.armor));
+      expect(eC.mr, equals(hC.mr));
+      expect(eC.damageAmp, equals(hC.damageAmp));
+      expect(eC.mana, equals(hC.mana));
+      expect(eC.lifesteal, equals(hC.lifesteal));
     });
   });
 

@@ -156,6 +156,286 @@ class BotAI {
   static bool _isCasualTier(RankTier t) =>
       t == RankTier.bronze || t == RankTier.silver;
 
+  static bool _isGoldPlus(RankTier t) => t.index >= RankTier.gold.index;
+
+  static int _countContestedCopies(
+    MatchState match,
+    PlayerState self,
+    String championId,
+  ) {
+    int total = 0;
+    for (final p in match.players) {
+      if (!p.alive || p.id == self.id) continue;
+      for (final u in p.units) {
+        if (u.championId != championId) continue;
+        total += switch (u.starLevel) {
+          2 => 3,
+          3 => 9,
+          4 => 27,
+          _ => 1,
+        };
+      }
+    }
+    return total;
+  }
+
+  static BotStyle _effectiveStrategy(
+    PlayerState bot,
+    RankTier rankTier,
+    RankBotProfile profile,
+  ) {
+    if (rankTier == RankTier.bronze) return BotStyle.flex;
+    if (rankTier == RankTier.silver) {
+      return switch (bot.botStyle) {
+        BotStyle.econ || BotStyle.lossStreak => BotStyle.econ,
+        BotStyle.reroll || BotStyle.hyperRoll => BotStyle.reroll,
+        _ => BotStyle.flex,
+      };
+    }
+    if (rankTier == RankTier.gold) {
+      return switch (bot.botStyle) {
+        BotStyle.hyperRoll => BotStyle.reroll,
+        BotStyle.lossStreak => BotStyle.econ,
+        BotStyle.vertical => BotStyle.aggro,
+        _ => bot.botStyle,
+      };
+    }
+    // Platinum+ uses all 7 authentic TFT archetypes!
+    return bot.botStyle;
+  }
+
+  static ({int targetLevel, int goldReserve, int maxRolls, bool isRollDownRound})
+      _computeStrategyPlan({
+    required MatchState match,
+    required PlayerState bot,
+    required SetDefinition set,
+    required RankTier rankTier,
+    required RankBotProfile profile,
+    required BotStyle strategy,
+    required Set<String> threeStarTargets,
+    required Set<String> highCostTargets,
+  }) {
+    final primaryChaseCost = threeStarTargets.isEmpty
+        ? 0
+        : (set.getChampion(threeStarTargets.first)?.cost ?? 0);
+    final maxChaseCopies = threeStarTargets.isEmpty
+        ? 0
+        : _totalRawCopies(bot, threeStarTargets.first);
+    final panicHp = profile.panicHp;
+
+    final isStandardRollDown = _isSmartTier(rankTier) &&
+        ((match.stage == 3 &&
+                match.round == 2 &&
+                (bot.hp <= 78 || _avgStar(bot) < 1.5)) ||
+            (match.stage == 4 && (match.round == 1 || match.round == 2)) ||
+            (match.stage == 5 && match.round == 1));
+
+    if (_isCasualTier(rankTier)) {
+      final lvl = (strategy == BotStyle.reroll && match.stage <= 4)
+          ? (match.stage + 1).clamp(3, 6)
+          : (match.stage + 2).clamp(3, 8);
+      final reserve = (match.stage >= 3 && bot.hp > 35)
+          ? (strategy == BotStyle.econ
+              ? profile.interestTarget
+              : max(10, profile.interestTarget - 10))
+          : 0;
+      final rolls = bot.hp <= 35
+          ? profile.maxRollsBase + 1
+          : (strategy == BotStyle.reroll
+              ? profile.maxRollsBase + 1
+              : profile.maxRollsBase);
+      return (
+        targetLevel: lvl,
+        goldReserve: reserve,
+        maxRolls: rolls,
+        isRollDownRound: false,
+      );
+    }
+
+    int targetLevel = _optimalTempoLevel(match.stage, match.round, strategy);
+    int goldReserve;
+    int maxRolls;
+    bool isRollDownRound = isStandardRollDown;
+
+    switch (strategy) {
+      case BotStyle.aggro:
+        // Tempo Win-Streak: aggressive early leveling to preserve streak!
+        goldReserve = bot.hp <= panicHp
+            ? 0
+            : (isRollDownRound
+                ? (rankTier == RankTier.challenger ? 0 : 10)
+                : (bot.winStreak >= 2
+                    ? max(10, profile.interestTarget - 20)
+                    : max(20, profile.interestTarget - 10)));
+        maxRolls = bot.hp <= panicHp
+            ? profile.maxRollsBase + 5
+            : (isRollDownRound
+                ? profile.maxRollsBase + 3
+                : (bot.winStreak >= 2
+                    ? profile.maxRollsBase + 2
+                    : profile.maxRollsBase));
+      case BotStyle.econ:
+        // Fast 8 / Fast 9: protect strict interest through Stages 2-3, roll deep at 4-2 / 5-1.
+        final isFastRollWindow = (match.stage == 4 && match.round == 2) ||
+            (match.stage == 5 && match.round == 1) ||
+            match.stage >= 6;
+        isRollDownRound = isFastRollWindow;
+        if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 6;
+        } else if (isFastRollWindow) {
+          goldReserve = rankTier == RankTier.challenger ? 0 : 10;
+          maxRolls = profile.maxRollsBase + 6;
+        } else if (match.stage <= 3) {
+          goldReserve = profile.interestTarget;
+          maxRolls = match.stage <= 2 ? 1 : 2;
+        } else {
+          goldReserve = profile.interestTarget;
+          maxRolls = profile.maxRollsBase;
+        }
+      case BotStyle.reroll:
+        // Slow-Roll 3★: pause at optimal odds level, roll only excess gold above interest target.
+        final shouldSlowRoll = profile.chasesThreeStars &&
+            threeStarTargets.isNotEmpty &&
+            primaryChaseCost <= 3 &&
+            match.stage <= 5;
+        if (shouldSlowRoll && match.stage < 5) {
+          final capLvl =
+              primaryChaseCost == 1 ? 5 : (primaryChaseCost == 2 ? 6 : 7);
+          targetLevel = min(targetLevel, capLvl);
+        }
+        if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 6;
+        } else if (maxChaseCopies >= 7 && match.stage >= 3) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 8;
+          isRollDownRound = true;
+        } else if (shouldSlowRoll) {
+          goldReserve = profile.interestTarget;
+          maxRolls = profile.maxRollsBase + 8;
+        } else {
+          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          maxRolls = profile.maxRollsBase;
+        }
+      case BotStyle.hyperRoll:
+        // Hyper-Roll 3-1: save XP in Stage 2, big roll-down at 3-1 (and 3-2 if close).
+        final isHyperWindow = (match.stage == 3 && match.round == 1) ||
+            (match.stage == 3 &&
+                match.round == 2 &&
+                primaryChaseCost <= 2 &&
+                maxChaseCopies >= 5);
+        if (isHyperWindow) isRollDownRound = true;
+        if (match.stage <= 2) {
+          targetLevel = min(targetLevel, 4);
+          goldReserve = bot.hp <= panicHp ? 0 : min(30, profile.interestTarget);
+          maxRolls = 1;
+        } else if (isHyperWindow) {
+          goldReserve = 10;
+          maxRolls = profile.maxRollsBase + 9;
+        } else if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 6;
+        } else {
+          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          maxRolls = (primaryChaseCost <= 2 && maxChaseCopies >= 5 && match.stage <= 4)
+              ? profile.maxRollsBase + 6
+              : profile.maxRollsBase;
+        }
+      case BotStyle.lossStreak:
+        // Open-Fort / Loss-Streak Comeback: protect 50g through Stage 2 & 3-1 while healthy,
+        // then flip into a big stabilization roll-down at 3-2 / 4-1 or HP <= 48!
+        final isOpenPhase = match.stage <= 2 || (match.stage == 3 && match.round == 1);
+        final isStabilizeWindow = (match.stage == 3 && match.round == 2) ||
+            (match.stage == 4 && match.round == 1) ||
+            bot.hp <= 48;
+        if (isStabilizeWindow) isRollDownRound = true;
+        if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 7;
+        } else if (isOpenPhase && bot.lossStreak >= 2 && bot.hp > 48) {
+          goldReserve = profile.interestTarget;
+          maxRolls = 0;
+        } else if (isStabilizeWindow) {
+          goldReserve = 10;
+          maxRolls = profile.maxRollsBase + 6;
+        } else {
+          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          maxRolls = profile.maxRollsBase;
+        }
+      case BotStyle.vertical:
+        // Vertical Trait Chase: level smoothly to fit 6/8+ breakpoints and roll down at spikes.
+        if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 5;
+        } else if (isRollDownRound) {
+          goldReserve = rankTier == RankTier.challenger ? 0 : 10;
+          maxRolls = profile.maxRollsBase + 3;
+        } else {
+          goldReserve = match.stage >= 6
+              ? 0
+              : (match.stage >= 3 ? profile.interestTarget : 20);
+          maxRolls = profile.maxRollsBase;
+        }
+      case BotStyle.flex:
+        // Meta Flex Pivot: balanced econ, roll down cleanly on 3-2 / 4-1 / 4-2 / 5-1.
+        final shouldSlowRollFlex = profile.chasesThreeStars &&
+            maxChaseCopies >= 5 &&
+            match.stage >= 3;
+        if (bot.hp <= panicHp) {
+          goldReserve = 0;
+          maxRolls = profile.maxRollsBase + 5;
+        } else if (isRollDownRound) {
+          goldReserve = rankTier == RankTier.challenger ? 0 : 10;
+          maxRolls = profile.maxRollsBase + 3;
+        } else if (shouldSlowRollFlex) {
+          goldReserve = profile.interestTarget;
+          maxRolls = profile.maxRollsBase + 6;
+        } else {
+          goldReserve = match.stage >= 6
+              ? 0
+              : (match.stage >= 3 ? profile.interestTarget : 20);
+          maxRolls = profile.maxRollsBase;
+        }
+    }
+
+    // Pause at optimal shop-odds level on Platinum+ when actively chasing a 3-cost+ 3★!
+    if (profile.chasesHighCostThreeStars &&
+        highCostTargets.isNotEmpty &&
+        maxChaseCopies >= 4) {
+      final chaseCost = set.getChampion(highCostTargets.first)?.cost ?? 3;
+      if (chaseCost == 3 && match.stage <= 4) {
+        targetLevel = min(targetLevel, 7);
+      } else if (chaseCost == 4 && match.stage <= 5) {
+        targetLevel = min(targetLevel, max(8, min(9, bot.level)));
+      } else if (chaseCost >= 5 && match.stage >= 5) {
+        targetLevel = max(targetLevel, 9);
+      }
+    }
+
+    final shouldAllInChase = profile.chasesThreeStars &&
+        match.stage >= 3 &&
+        (maxChaseCopies >= 6 ||
+            (profile.chasesHighCostThreeStars &&
+                primaryChaseCost >= 3 &&
+                maxChaseCopies >= 5));
+    if (shouldAllInChase) {
+      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : 10);
+      maxRolls = max(maxRolls, rankTier == RankTier.challenger ? 18 : 14);
+    }
+
+    if (rankTier == RankTier.gold) {
+      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : profile.interestTarget);
+    }
+
+    return (
+      targetLevel: targetLevel,
+      goldReserve: goldReserve,
+      maxRolls: maxRolls,
+      isRollDownRound: isRollDownRound,
+    );
+  }
+
   static void runPlanningTurn(
     MatchState match,
     PlayerState bot,
@@ -165,8 +445,10 @@ class BotAI {
     if (!bot.alive) return;
     final rankTier = match.rankTier;
     final profile = RankBotProfile.forRank(rankTier, match.rankDivision);
+    final strategy = _effectiveStrategy(bot, rankTier, profile);
 
-    // 1. Escalating economy, bonus team slot & item tempo across all 8 tiers (Bronze -> Challenger).
+    // 1. Halved economy bonus & preserved +1 team slot (Master Stage 5+, GM/Challenger Stage 4+).
+    //    ZERO bonus items/special items and ZERO difficulty free rerolls!
     if (match.stage >= 2) {
       bot.gold += profile.goldStipendPerRound;
     }
@@ -182,81 +464,26 @@ class BotAI {
       if (profile.stageBonusXp > 0) {
         ShopManager.addXp(bot, profile.stageBonusXp);
       }
-      if (rankTier.index >= RankTier.diamond.index && match.stage <= 5) {
-        bot.itemBag.add(ItemsData.standardComponentIds[
-            rng.nextInt(ItemsData.standardComponentIds.length)]);
-      }
-      if (rankTier.index >= RankTier.diamond.index &&
-          (match.stage == 4 || match.stage == 5)) {
-        bot.itemBag.add('duplicator');
-      }
-      if (rankTier.index >= RankTier.master.index) {
-        if (match.stage == 3) {
-          final combined = ItemsData.combinedItems;
-          if (combined.isNotEmpty) {
-            bot.itemBag.add(combined[rng.nextInt(combined.length)].id);
-          }
-        } else if (match.stage == 4 && rankTier == RankTier.master) {
-          final arts = ItemsData.artifactItems;
-          if (arts.isNotEmpty) {
-            bot.itemBag.add(arts[rng.nextInt(arts.length)].id);
-          }
-        } else if (match.stage == 5 && rankTier == RankTier.master) {
-          final radiant = ItemsData.radiantItems;
-          if (radiant.isNotEmpty) {
-            bot.itemBag.add(radiant[rng.nextInt(radiant.length)].id);
-          }
-        }
-      }
-      if (rankTier == RankTier.grandmaster || rankTier == RankTier.challenger) {
-        if (match.stage == 3) {
-          final arts = ItemsData.artifactItems;
-          if (arts.isNotEmpty) {
-            bot.itemBag.add(arts[rng.nextInt(arts.length)].id);
-          }
-        } else if (match.stage == 4) {
-          final radiant = ItemsData.radiantItems;
-          if (radiant.isNotEmpty) {
-            bot.itemBag.add(radiant[rng.nextInt(radiant.length)].id);
-          }
-          if (rankTier == RankTier.challenger) {
-            bot.itemBag.add('duplicator');
-          }
-        } else if (match.stage == 5) {
-          final radiant = ItemsData.radiantItems;
-          if (radiant.isNotEmpty) {
-            bot.itemBag.add(radiant[rng.nextInt(radiant.length)].id);
-          }
-          final emblems = ItemsData.emblems;
-          if (emblems.isNotEmpty) {
-            bot.itemBag.add(emblems[rng.nextInt(emblems.length)].id);
-          }
-          if (rankTier == RankTier.challenger) {
-            bot.itemBag.add('duplicator');
-          }
-        }
-      }
     }
 
-    // Extra free rerolls scaled strongly across tiers.
-    if (profile.freeRerollChance > 0 && match.stage >= 2) {
-      if (rankTier == RankTier.challenger) {
-        bot.freeRerolls += match.stage >= 3 ? 3 : 2;
-      } else if (rankTier == RankTier.grandmaster) {
-        bot.freeRerolls += match.stage >= 3 ? 2 : 1;
-      } else if (rankTier == RankTier.master) {
-        bot.freeRerolls += match.stage >= 4 ? 2 : 1;
-      } else if (rng.nextDouble() < profile.freeRerollChance) {
-        bot.freeRerolls += 1;
-      }
-    }
-
-    // 2. Pick committed core traits & active 3★ chase targets FIRST so leveling/pruning respects them!
+    // 2. Pick committed core traits & active 3★ chase targets FIRST (with scouting on Diamond+!).
     final coreTraits = _isCasualTier(rankTier)
-        ? _pickCoreTraits(bot, set).take(1).toSet()
-        : _pickCoreTraits(bot, set);
+        ? _pickCoreTraits(
+            match,
+            bot,
+            set,
+            strategy: strategy,
+            profile: profile,
+          ).take(1).toSet()
+        : _pickCoreTraits(
+            match,
+            bot,
+            set,
+            strategy: strategy,
+            profile: profile,
+          );
     final threeStarTargets = profile.chasesThreeStars
-        ? _pickThreeStarTargets(match, bot, set, coreTraits, rankTier)
+        ? _pickThreeStarTargets(match, bot, set, coreTraits, rankTier, profile)
         : <String>{};
     final highCostTargets = profile.chasesHighCostThreeStars
         ? threeStarTargets
@@ -264,95 +491,35 @@ class BotAI {
             .toSet()
         : <String>{};
 
-    // Determine primary chase cost for reroll slow-roll level pause.
-    final primaryChaseCost = threeStarTargets.isEmpty
-        ? 0
-        : (set.getChampion(threeStarTargets.first)?.cost ?? 0);
+    // 3. Determine strategy-driven leveling curve, gold reserve & roll-down budgets.
+    final plan = _computeStrategyPlan(
+      match: match,
+      bot: bot,
+      set: set,
+      rankTier: rankTier,
+      profile: profile,
+      strategy: strategy,
+      threeStarTargets: threeStarTargets,
+      highCostTargets: highCostTargets,
+    );
+    final targetLevel = plan.targetLevel;
+    final goldReserve = plan.goldReserve;
+    final maxRolls = plan.maxRolls;
+    final isRollDownRound = plan.isRollDownRound;
+    final panicHp = profile.panicHp;
+
     final maxChaseCopies = threeStarTargets.isEmpty
         ? 0
         : _totalRawCopies(bot, threeStarTargets.first);
-    final isRerollBot = bot.botStyle == BotStyle.reroll;
-    final shouldSlowRoll = profile.chasesThreeStars &&
-        threeStarTargets.isNotEmpty &&
-        ((isRerollBot && match.stage <= 5 && primaryChaseCost <= 3) ||
-            (maxChaseCopies >= 5 && match.stage >= 3) ||
-            (profile.chasesHighCostThreeStars &&
-                highCostTargets.isNotEmpty &&
-                maxChaseCopies >= 4 &&
-                match.stage >= 3));
+    final primaryChaseCost = threeStarTargets.isEmpty
+        ? 0
+        : (set.getChampion(threeStarTargets.first)?.cost ?? 0);
     final shouldAllInChase = profile.chasesThreeStars &&
         match.stage >= 3 &&
         (maxChaseCopies >= 6 ||
             (profile.chasesHighCostThreeStars &&
                 primaryChaseCost >= 3 &&
                 maxChaseCopies >= 5));
-
-    // 3. Determine leveling curve, gold reserve & roll-down budgets.
-    final isRollDownRound = _isSmartTier(rankTier) &&
-        ((match.stage == 3 && match.round == 2 && (bot.hp <= 78 || _avgStar(bot) < 1.5)) ||
-            (match.stage == 4 && (match.round == 1 || match.round == 2)) ||
-            (match.stage == 5 && match.round == 1));
-    final panicHp = profile.panicHp;
-
-    int targetLevel;
-    int goldReserve;
-    int maxRolls;
-    if (_isCasualTier(rankTier)) {
-      targetLevel = (match.stage + 2).clamp(3, 8);
-      goldReserve = (match.stage >= 3 && bot.hp > 35) ? profile.interestTarget : 0;
-      maxRolls = bot.hp <= 35 ? profile.maxRollsBase + 1 : profile.maxRollsBase;
-    } else if (rankTier == RankTier.gold) {
-      targetLevel = switch (bot.botStyle) {
-        BotStyle.aggro => (match.stage + 3).clamp(3, 9),
-        BotStyle.econ => (match.stage + 2).clamp(3, 9),
-        BotStyle.reroll => (match.stage + 2).clamp(3, 8),
-        BotStyle.flex => (match.stage + 2).clamp(3, 9),
-      };
-      goldReserve = bot.hp <= panicHp
-          ? 0
-          : (bot.botStyle == BotStyle.econ || shouldSlowRoll ? 30 : 20);
-      maxRolls = bot.hp <= panicHp
-          ? 7
-          : (shouldSlowRoll ? 9 : (bot.botStyle == BotStyle.reroll ? 6 : 4));
-    } else {
-      targetLevel = _optimalTempoLevel(match.stage, match.round, bot.botStyle);
-      if (bot.hp <= panicHp) {
-        goldReserve = 0;
-        maxRolls = profile.maxRollsBase + 5;
-      } else if (isRollDownRound) {
-        goldReserve = rankTier == RankTier.challenger ? 0 : 10;
-        maxRolls = profile.maxRollsBase + 3;
-      } else if (shouldSlowRoll) {
-        goldReserve = 50;
-        maxRolls = profile.maxRollsBase + 8;
-      } else {
-        goldReserve = match.stage >= 6
-            ? 0
-            : (match.stage >= 3 ? profile.interestTarget : 20);
-        maxRolls = profile.maxRollsBase;
-      }
-    }
-
-    // Pause leveling for reroll bots chasing 1-3 cost 3★ until hit or Stage 5!
-    if (isRerollBot && !_isCasualTier(rankTier) && match.stage < 5 && primaryChaseCost > 0 && primaryChaseCost <= 3) {
-      final capLvl = primaryChaseCost == 1 ? 5 : (primaryChaseCost == 2 ? 6 : 7);
-      targetLevel = min(targetLevel, capLvl);
-    }
-    // Pause at optimal shop-odds level on Diamond+ when actively chasing a 3-cost+ 3★!
-    if (profile.chasesHighCostThreeStars && highCostTargets.isNotEmpty && maxChaseCopies >= 4) {
-      final chaseCost = set.getChampion(highCostTargets.first)?.cost ?? 3;
-      if (chaseCost == 3 && match.stage <= 4) {
-        targetLevel = min(targetLevel, 7);
-      } else if (chaseCost == 4 && match.stage <= 5) {
-        targetLevel = min(targetLevel, max(8, min(9, bot.level)));
-      } else if (chaseCost >= 5 && match.stage >= 5) {
-        targetLevel = max(targetLevel, 9);
-      }
-    }
-    if (shouldAllInChase) {
-      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : 10);
-      maxRolls = max(maxRolls, rankTier == RankTier.challenger ? 18 : 14);
-    }
 
     // Clean obsolete bench units before spending so bots don't bench-lock (NEVER prune 3★ targets!).
     if (!_isCasualTier(rankTier)) {
@@ -362,12 +529,22 @@ class BotAI {
         set,
         coreTraits,
         threeStarTargets,
+        strategy: strategy,
         aggressive: isRollDownRound || bot.hp <= panicHp || shouldAllInChase,
       );
-      _trimBenchForInterest(match, bot, set, coreTraits, threeStarTargets);
+      _trimBenchForInterest(
+        match,
+        bot,
+        set,
+        coreTraits,
+        threeStarTargets,
+        interestTarget: profile.interestTarget,
+        strategy: strategy,
+        isDiamondPlus: profile.scoutsContested,
+      );
     }
 
-    // Level up smoothly along TFT tempo curve (slow-roll bots pause at chase level).
+    // Level up smoothly along strategy tempo curve (hyper-roll & slow-roll pause appropriately).
     while (bot.level < targetLevel &&
         bot.gold >= goldReserve + 4 &&
         bot.hp > 0) {
@@ -375,15 +552,22 @@ class BotAI {
       ShopManager.addXp(bot, 4);
     }
 
-    // 4. Roll & buy units (core vertical synergies, 3★ chase targets, pairs, 4/5-cost carries).
-    // NOTE: Human ShopManager.rollShop is NEVER affected by rankTier!
-    final luckyChance = profile.luckyChance;
-    final focusedChaseChance = match.stage >= 5
-        ? profile.focusedChaseChance
-        : (match.stage >= 3 ? profile.focusedChaseChance * 0.78 : profile.focusedChaseChance * 0.35);
-    int rollsLeft = maxRolls + (!_isCasualTier(rankTier) && bot.hp <= panicHp ? 3 : 0);
+    // 4. Roll & buy units — 100% FAIR ShopManager.rollShop identical to player odds!
+    int rollsLeft =
+        maxRolls + (!_isCasualTier(rankTier) && bot.hp <= panicHp ? 3 : 0);
     while (rollsLeft >= 0) {
-      _buyUsefulUnits(match, bot, set, rankTier, coreTraits, threeStarTargets, highCostTargets, rng);
+      _buyUsefulUnits(
+        match,
+        bot,
+        set,
+        rankTier,
+        coreTraits,
+        threeStarTargets,
+        highCostTargets,
+        rng,
+        strategy: strategy,
+        profile: profile,
+      );
       if (rollsLeft == 0) break;
       final rollCost = bot.freeRerolls > 0 ? 0 : 2;
       if (!_isCasualTier(rankTier) &&
@@ -398,24 +582,15 @@ class BotAI {
         bot.gold -= 2;
         bot.totalRerolls++;
       }
-      final hack2 = match.activeHackIds.contains('hack_2star_shop');
-      final lucky = (match.activeHackIds.contains('hack_lucky_shop') &&
-              rng.nextDouble() < 0.28) ||
-          (luckyChance > 0 && rng.nextDouble() < luckyChance);
-      final activeChaseIds = {
-        ...highCostTargets,
-        if (_isHighTier(rankTier)) ...threeStarTargets,
-      }.where((id) => _totalRawCopies(bot, id) < 9).toSet();
       bot.shop = ShopManager.rollShop(
         bot,
         set,
         match.poolCounts,
         rng,
-        hackTwoStarEnabled: hack2,
-        hackLuckyShop: lucky,
+        hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
+        hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
+            rng.nextDouble() < 0.28,
         currentStage: match.stage,
-        focusedChaseIds: activeChaseIds,
-        focusedChaseChance: focusedChaseChance,
       );
       rollsLeft--;
       if (bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
@@ -425,6 +600,7 @@ class BotAI {
           set,
           coreTraits,
           threeStarTargets,
+          strategy: strategy,
           aggressive: !_isCasualTier(rankTier),
         );
       }
@@ -433,7 +609,12 @@ class BotAI {
     // 4b. Smart post-roll XP purchase to hit level spikes when excess gold remains.
     if (bot.level < PlayerState.maxLevel && bot.hp > 0) {
       final xpToNext = ShopManager.xpNeededFor(bot.level) - bot.xp;
-      if (xpToNext > 0 && xpToNext <= 4 && bot.gold >= 4 && (!_isCasualTier(rankTier) || bot.gold >= 14)) {
+      final skipHyperXp = strategy == BotStyle.hyperRoll && match.stage <= 2;
+      if (!skipHyperXp &&
+          xpToNext > 0 &&
+          xpToNext <= 4 &&
+          bot.gold >= 4 &&
+          (!_isCasualTier(rankTier) || bot.gold >= 14)) {
         bot.gold -= 4;
         ShopManager.addXp(bot, 4);
       }
@@ -445,14 +626,18 @@ class BotAI {
       }
     }
 
-    // 5. Optimize board composition (multi-pass 1-swap + 2-swap local search) & tactical positioning.
+    // 5. Optimize board composition (rank-scaled multi-pass local search) & tactical positioning.
+    final effSynWeight = strategy == BotStyle.vertical
+        ? profile.synergyScoreWeight * 1.28
+        : profile.synergyScoreWeight;
     _deployBestBoard(
       match,
       bot,
       set,
       rankTier,
+      profile,
       rng,
-      synergyWeight: profile.synergyScoreWeight,
+      synergyWeight: effSynWeight,
     );
 
     // 6. Trim bench if nearly full (protecting 3★ targets!).
@@ -460,11 +645,13 @@ class BotAI {
       _trimWeakestBench(match, bot, set, coreTraits, threeStarTargets);
     }
 
-    // 7. Rebalance (free unequip from item holders -> carry/tank) & globally optimal BIS crafting!
+    // 7. Rebalance & globally optimal BIS crafting (scales cleanly from Bronze -> Challenger!).
     _rebalanceAndEquipItems(bot, set, rankTier, rng);
 
     // 8. Use Duplicators smartly (pair / 3-star / high-cost carry).
-    if (profile.usesConsumablesSmartly && bot.duplicatorCount > 0 && bot.boardUnits.isNotEmpty) {
+    if (profile.usesConsumablesSmartly &&
+        bot.duplicatorCount > 0 &&
+        bot.boardUnits.isNotEmpty) {
       _useBotDuplicator(match, bot, set, rankTier);
     }
 
@@ -472,6 +659,7 @@ class BotAI {
     if ((set.features.hasCharms || set.features.hasWisps) &&
         !bot.charmBoughtThisRound &&
         bot.offeredShopCharmId != null &&
+        _isGoldPlus(rankTier) &&
         profile.usesConsumablesSmartly) {
       final charm = CharmsWispsData.byId(bot.offeredShopCharmId);
       if (charm != null && bot.gold >= charm.cost) {
@@ -513,7 +701,9 @@ class BotAI {
     }
 
     // 10. S15 Power Snax auto-assign on strongest carry.
-    if (set.features.hasPowerUps && bot.powerSnaxCount > 0 && bot.boardUnits.isNotEmpty) {
+    if (set.features.hasPowerUps &&
+        bot.powerSnaxCount > 0 &&
+        bot.boardUnits.isNotEmpty) {
       final target = _primaryCarry(bot, set);
       if (target != null && target.powerUpId == null) {
         final pu = _pickBestEnhancement(target, set, AnomaliesPowerUpsData.powerUps);
@@ -530,28 +720,118 @@ class BotAI {
   }
 
   static int _optimalTempoLevel(int stage, int round, BotStyle style) {
-    if (stage == 1) return 2;
-    if (stage == 2) return round >= 5 ? 5 : 4;
-    if (stage == 3) return round >= 5 ? 7 : (round >= 2 ? 6 : 5);
-    if (stage == 4) return round >= 1 ? 8 : 7;
-    if (stage == 5) return style == BotStyle.reroll ? 8 : 9;
-    return 10;
+    return switch (style) {
+      BotStyle.aggro => switch (stage) {
+          1 => 2,
+          2 => round >= 5 ? 5 : 4,
+          3 => round >= 5 ? 7 : (round >= 2 ? 6 : 5),
+          4 => round >= 2 ? 8 : 7,
+          5 => round >= 2 ? 9 : 8,
+          _ => 10,
+        },
+      BotStyle.econ => switch (stage) {
+          1 => 2,
+          2 => round >= 5 ? 5 : 4,
+          3 => round >= 5 ? 7 : (round >= 2 ? 6 : 5),
+          4 => round >= 2 ? 8 : 7,
+          5 => 9,
+          _ => 10,
+        },
+      BotStyle.reroll => switch (stage) {
+          1 => 2,
+          2 => round >= 5 ? 5 : 4,
+          3 => round >= 5 ? 6 : 5,
+          4 => 7,
+          5 => 8,
+          _ => 9,
+        },
+      BotStyle.hyperRoll => switch (stage) {
+          1 => 2,
+          2 => 4,
+          3 => round >= 5 ? 6 : 5,
+          4 => round >= 2 ? 7 : 6,
+          5 => 8,
+          _ => 9,
+        },
+      BotStyle.lossStreak => switch (stage) {
+          1 => 2,
+          2 => 4,
+          3 => round >= 2 ? 6 : 5,
+          4 => round >= 1 ? 8 : 7,
+          5 => 9,
+          _ => 10,
+        },
+      BotStyle.vertical => switch (stage) {
+          1 => 2,
+          2 => round >= 5 ? 5 : 4,
+          3 => round >= 5 ? 7 : (round >= 2 ? 6 : 5),
+          4 => round >= 1 ? 8 : 7,
+          5 => 9,
+          _ => 10,
+        },
+      BotStyle.flex => switch (stage) {
+          1 => 2,
+          2 => round >= 5 ? 5 : 4,
+          3 => round >= 5 ? 7 : (round >= 2 ? 6 : 5),
+          4 => round >= 1 ? 8 : 7,
+          5 => 9,
+          _ => 10,
+        },
+    };
   }
 
   /// Identifies top 2 committed vertical traits for this bot based on owned units,
-  /// Chosen/Headliner bonuses, emblems, and vertical breakpoint depth.
-  static Set<String> _pickCoreTraits(PlayerState bot, SetDefinition set) {
+  /// Chosen/Headliner bonuses, emblems, strategy affinity, item direction (flex), and scouting!
+  static Set<String> _pickCoreTraits(
+    MatchState match,
+    PlayerState bot,
+    SetDefinition set, {
+    required BotStyle strategy,
+    required RankBotProfile profile,
+  }) {
+    // Detect AD vs AP item lean for flex pivoting
+    int adLean = 0;
+    int apLean = 0;
+    final allItems = <String>[
+      ...bot.itemBag,
+      for (final u in bot.units) ...u.itemIds,
+    ];
+    for (final iid in allItems) {
+      if (iid == 'rod' || iid == 'tear' || _apBis.contains(iid)) apLean++;
+      if (iid == 'sword' || iid == 'bow' || _adBis.contains(iid)) adLean++;
+    }
+
     final scores = <String, double>{};
     for (final u in bot.units) {
       final champ = set.getChampion(u.championId);
       if (champ == null) continue;
-      final weight = (u.isChosen ? 4.5 : 1.0) +
+      double weight = (u.isChosen ? 4.5 : 1.0) +
           (u.starLevel - 1) * 1.4 +
           (champ.cost >= 4 ? 1.8 : (champ.cost == 3 ? 0.6 : 0.0));
+      // Flex pivots dynamically around late-game 4/5-cost carries or 2★ 3-cost hits!
+      if (strategy == BotStyle.flex && match.stage >= 3) {
+        if (champ.cost >= 4) weight += 2.4;
+        if (champ.cost == 3 && u.starLevel >= 2) weight += 1.6;
+        if (apLean > adLean && champ.ability.isMagic) weight += 0.9;
+        if (adLean > apLean && !champ.ability.isMagic) weight += 0.9;
+      }
+      // Diamond+ scouts contested copies and slightly shifts away from heavily contested lines
+      if (profile.scoutsContested && !u.isChosen && u.starLevel == 1) {
+        final contested = _countContestedCopies(match, bot, champ.id);
+        if (contested >= 4) {
+          weight *= 0.62;
+        } else if (contested == 0) {
+          weight *= 1.12;
+        }
+      }
       for (final tid in SynergyCalculator.effectiveTraitsOf(u, set)) {
         final tDef = set.getTrait(tid);
         if (tDef == null) continue;
-        final verticalBonus = tDef.tiers.isNotEmpty && tDef.tiers.last.count >= 4 ? 1.3 : 1.0;
+        final maxBp = tDef.tiers.isNotEmpty ? tDef.tiers.last.count : 0;
+        double verticalBonus = maxBp >= 4 ? 1.3 : 1.0;
+        if (strategy == BotStyle.vertical) {
+          verticalBonus = maxBp >= 6 ? 1.85 : (maxBp >= 5 ? 1.55 : 0.9);
+        }
         scores[tid] = (scores[tid] ?? 0) + weight * verticalBonus;
       }
     }
@@ -559,7 +839,7 @@ class BotAI {
     for (final iid in bot.itemBag) {
       final t = set.emblemTraitFor(iid);
       if (t != null) {
-        scores[t.id] = (scores[t.id] ?? 0) + 6.5;
+        scores[t.id] = (scores[t.id] ?? 0) + (strategy == BotStyle.vertical ? 9.5 : 6.5);
       }
     }
     final ranked = scores.entries.toList()
@@ -581,19 +861,20 @@ class BotAI {
     return total;
   }
 
-  /// Picks up to 2 high-value 3★ chase targets based on raw copy count, pool feasibility, style, cost, and core traits.
+  /// Picks up to 2 high-value 3★ chase targets based on raw copy count, pool feasibility, scouting, style, cost, and core traits.
   static Set<String> _pickThreeStarTargets(
     MatchState match,
     PlayerState bot,
     SetDefinition set,
     Set<String> coreTraits,
     RankTier rankTier,
+    RankBotProfile profile,
   ) {
     final counts = <String, int>{};
     for (final u in bot.units) {
       counts[u.championId] = _totalRawCopies(bot, u.championId);
     }
-    final isReroll = bot.botStyle == BotStyle.reroll;
+    final isReroll = bot.botStyle == BotStyle.reroll || bot.botStyle == BotStyle.hyperRoll;
     final isHigh = _isHighTier(rankTier);
     final stage = match.stage;
     final candidates = <({String id, double score})>[];
@@ -602,9 +883,15 @@ class BotAI {
       if (raw >= 9) continue; // Already 3★
       final champ = set.getChampion(entry.key);
       if (champ == null) continue;
+      final contested = profile.scoutsContested
+          ? _countContestedCopies(match, bot, entry.key)
+          : 0;
       if (isHigh) {
         final possible = raw + (match.poolCounts[entry.key] ?? 0) + bot.duplicatorCount;
-        if (possible < 9) continue; // Don't chase contested/dead targets
+        if (possible < 9) continue; // Don't chase dead targets
+      }
+      if (profile.scoutsContested && contested >= 5 && raw < 6) {
+        continue; // Avoid chasing heavily contested carries!
       }
       final onBoard = bot.boardUnits.any((u) => u.championId == entry.key);
       final inCore = champ.traits.any(coreTraits.contains);
@@ -622,6 +909,15 @@ class BotAI {
       if (inCore) score += 18.0;
       if (isReroll && champ.cost <= 3) score += 22.0;
       if (!isReroll && champ.cost >= 3) score += 16.0;
+      if (profile.scoutsContested) {
+        if (contested >= 4) {
+          score -= 42.0;
+        } else if (contested >= 2) {
+          score -= 14.0;
+        } else if (contested == 0) {
+          score += 18.0;
+        }
+      }
       if (isHigh) {
         if (champ.cost == 3) score += 48.0;
         if (champ.cost == 4 && stage >= 4) score += 72.0;
@@ -639,9 +935,11 @@ class BotAI {
     SetDefinition set,
     Set<String> coreTraits,
     Set<String> threeStarTargets, {
+    required BotStyle strategy,
     required bool aggressive,
   }) {
     if (match.stage <= 2 && bot.benchUnits.length < 7) return;
+    final protectVertical = strategy == BotStyle.vertical;
     final candidates = bot.benchUnits.where((u) {
       if (u.isChosen || u.starLevel >= 3) return false;
       if (threeStarTargets.contains(u.championId)) return false;
@@ -650,6 +948,7 @@ class BotAI {
       final rawCopies = _totalRawCopies(bot, u.championId);
       if (rawCopies >= 4) return false; // Never break a strong 3★ progress!
       final inCore = SynergyCalculator.effectiveTraitsOf(u, set).any(coreTraits.contains);
+      if (protectVertical && inCore) return false;
       if (u.starLevel == 1 &&
           rawCopies == 1 &&
           champ.cost <= (match.stage >= 4 ? 2 : 1) &&
@@ -725,10 +1024,16 @@ class BotAI {
     PlayerState bot,
     SetDefinition set,
     Set<String> coreTraits,
-    Set<String> threeStarTargets,
-  ) {
+    Set<String> threeStarTargets, {
+    required int interestTarget,
+    required BotStyle strategy,
+    required bool isDiamondPlus,
+  }) {
+    final capGold = min(bot.interestCap * 10, interestTarget);
     final rem = bot.gold % 10;
-    if (rem >= 7 && bot.gold < bot.interestCap * 10) {
+    final strictEcon = strategy == BotStyle.econ || strategy == BotStyle.lossStreak;
+    final threshold = (strictEcon || isDiamondPlus) ? 6 : 7;
+    if (rem >= threshold && bot.gold < capGold) {
       final need = 10 - rem;
       final candidates = bot.benchUnits
           .where((u) =>
@@ -736,9 +1041,11 @@ class BotAI {
               !threeStarTargets.contains(u.championId) &&
               u.starLevel == 1 &&
               _totalRawCopies(bot, u.championId) == 1 &&
-              (set.getChampion(u.championId)?.cost ?? 1) <= 2 &&
+              (set.getChampion(u.championId)?.cost ?? 1) <= (strictEcon ? 3 : 2) &&
               !SynergyCalculator.effectiveTraitsOf(u, set).any(coreTraits.contains))
-          .toList();
+          .toList()
+        ..sort((a, b) => (set.getChampion(a.championId)?.cost ?? 1)
+            .compareTo(set.getChampion(b.championId)?.cost ?? 1));
       int val = 0;
       final toSell = <UnitInstance>[];
       for (final u in candidates) {
@@ -843,8 +1150,10 @@ class BotAI {
     Set<String> coreTraits,
     Set<String> threeStarTargets,
     Set<String> highCostTargets,
-    Random rng,
-  ) {
+    Random rng, {
+    required BotStyle strategy,
+    required RankBotProfile profile,
+  }) {
     final synResult = SynergyCalculator.calculate(bot.boardUnits, set);
     final activeTraitIds = synResult.traits.map((t) => t.trait.id).toSet();
     final rawCounts = <String, int>{};
@@ -890,6 +1199,22 @@ class BotAI {
       final isHighChaseTarget = highCostTargets.contains(champ.id) && raw < 9;
       final chaseThreeStar = isChaseTarget || (raw >= 3 && raw < 9 && (matchesCore || matchesActive));
 
+      // Diamond+ scouting: avoid cluttering bench with heavily contested 1-copy off-trait units
+      if (profile.scoutsContested &&
+          !willMerge &&
+          !needBody &&
+          !isChosenUpgrade &&
+          raw == 0 &&
+          _countContestedCopies(match, bot, champ.id) >= 5 &&
+          !matchesCore) {
+        continue;
+      }
+
+      // Vertical strategy strongly prioritizes collecting any core trait unit to reach 6/8+ breakpoints
+      final verticalCorePick = strategy == BotStyle.vertical &&
+          matchesCore &&
+          bot.benchUnits.length < PlayerState.maxBenchSize;
+
       // While actively chasing a high-cost 3★ on high ranks, avoid filling bench with off-trait clutter
       if (focusHighChase &&
           !isHighChaseTarget &&
@@ -905,13 +1230,14 @@ class BotAI {
       final shouldBuy = _isSmartTier(rankTier)
           ? (willMerge ||
               chaseThreeStar ||
+              verticalCorePick ||
               needBody ||
               isChosenUpgrade ||
               (isUpgrade && (matchesCore || matchesActive || champ.cost >= 3 || match.stage <= 2)) ||
               (matchesCore && (champ.cost >= (match.stage - 1).clamp(1, 4) || bot.gold >= 24)) ||
               (matchesActive && champ.cost >= match.stage.clamp(1, 4) && bot.benchUnits.length < 7) ||
               (isCarryTier && !focusHighChase && bot.benchUnits.length < 7))
-          : (willMerge || chaseThreeStar || needBody || isUpgrade || matchesActive || champ.cost >= 3 || slot.isChosen);
+          : (willMerge || chaseThreeStar || verticalCorePick || needBody || isUpgrade || matchesActive || champ.cost >= 3 || slot.isChosen);
 
       if (shouldBuy) {
         if (ShopManager.buySlot(match, bot, set, i)) {
@@ -979,6 +1305,7 @@ class BotAI {
     PlayerState bot,
     SetDefinition set,
     RankTier rankTier,
+    RankBotProfile profile,
     Random rng, {
     double synergyWeight = 1.0,
   }) {
@@ -986,20 +1313,28 @@ class BotAI {
     all.sort((a, b) {
       final ca = set.getChampion(a.championId);
       final cb = set.getChampion(b.championId);
-      final mult = rankTier == RankTier.challenger
-          ? 1.65
-          : (_isSmartTier(rankTier) ? 1.48 : (rankTier == RankTier.gold ? 1.25 : 1.0));
-      final lateCarryA = (match.stage >= 4 && (ca?.cost ?? 1) >= 4 && a.starLevel >= 2) ? 28.0 : 0.0;
-      final lateCarryB = (match.stage >= 4 && (cb?.cost ?? 1) >= 4 && b.starLevel >= 2) ? 28.0 : 0.0;
+      final mult = 1.0 + profile.aiIntelligence * 0.72;
+      final lateScale = 18.0 + profile.aiIntelligence * 26.0;
+      final lateCarryA = (match.stage >= 4 && (ca?.cost ?? 1) >= 4 && a.starLevel >= 2) ? lateScale : 0.0;
+      final lateCarryB = (match.stage >= 4 && (cb?.cost ?? 1) >= 4 && b.starLevel >= 2) ? lateScale : 0.0;
+      // Gently demote 1-cost non-3★ filler in late game on smart ranks to cap out!
+      final fillerPenaltyA = (match.stage >= 5 && (ca?.cost ?? 1) == 1 && a.starLevel < 3 && !a.isChosen)
+          ? profile.aiIntelligence * 16.0
+          : 0.0;
+      final fillerPenaltyB = (match.stage >= 5 && (cb?.cost ?? 1) == 1 && b.starLevel < 3 && !b.isChosen)
+          ? profile.aiIntelligence * 16.0
+          : 0.0;
       final sa = (ca?.cost ?? 1) * 13 * mult +
           a.starLevel * 26 +
-          lateCarryA +
+          lateCarryA -
+          fillerPenaltyA +
           (a.isChosen ? 36 : 0) +
           ((ca?.isDragon ?? false) ? 38 : 0) +
           a.itemIds.length * 9;
       final sb = (cb?.cost ?? 1) * 13 * mult +
           b.starLevel * 26 +
-          lateCarryB +
+          lateCarryB -
+          fillerPenaltyB +
           (b.isChosen ? 36 : 0) +
           ((cb?.isDragon ?? false) ? 38 : 0) +
           b.itemIds.length * 9;
@@ -1020,10 +1355,10 @@ class BotAI {
       }
     }
 
-    // Multi-pass 1-swap local search for Silver+ / Smart / High ranks (and 1 pass for Bronze)!
+    // Multi-pass 1-swap local search (1..4 passes scaled by RankBotProfile.boardSearchPasses)!
     if (chosenBoard.isNotEmpty && chosenBench.isNotEmpty) {
       double bestScore = _scoreBoard(chosenBoard, set, synergyWeight: synergyWeight);
-      final maxPasses = _isHighTier(rankTier) ? 3 : (_isSmartTier(rankTier) ? 2 : 1);
+      final maxPasses = profile.boardSearchPasses.clamp(1, 4);
       for (int pass = 0; pass < maxPasses; pass++) {
         bool improved = false;
         for (int bi = 0; bi < chosenBench.length; bi++) {
@@ -1048,7 +1383,7 @@ class BotAI {
         }
         if (!improved) break;
       }
-      // 2-swap local search pass to unlock higher vertical trait breakpoints!
+      // 2-swap local search pass to unlock higher vertical trait breakpoints (Platinum+)!
       if (_isSmartTier(rankTier) && chosenBoard.length >= 2 && chosenBench.length >= 2) {
         final bLen = min(chosenBench.length, 5);
         final bdLen = min(chosenBoard.length, 6);
@@ -1103,7 +1438,8 @@ class BotAI {
 
     // Counter-positioning for Platinum+ ranks: scout human carry, assassins & hooks!
     bool flipCorner = false;
-    if (_isSmartTier(rankTier)) {
+    int? enemyCarryCol;
+    if (profile.counterPositions) {
       final h = match.human;
       final rightThreats = h.boardUnits.where((u) {
         final c = set.getChampion(u.championId);
@@ -1124,19 +1460,35 @@ class BotAI {
         return isThreat && (u.boardCol ?? 3) <= 2;
       }).length;
       flipCorner = rightThreats > leftThreats;
+
+      // Diamond+: align main tank in front of opponent's main carry (mirrored column!)
+      if (profile.scoutsContested && h.boardUnits.isNotEmpty) {
+        final enemyCarry = _primaryCarry(h, set);
+        if (enemyCarry?.boardCol != null) {
+          enemyCarryCol = (HexGrid.cols - 1 - enemyCarry!.boardCol!).clamp(0, HexGrid.cols - 1);
+        }
+      }
     }
 
-    final frontOrder = [3, 2, 4, 1, 5, 0, 6];
+    final isApexSpread = rankTier == RankTier.grandmaster || rankTier == RankTier.challenger;
+    final frontOrder = enemyCarryCol != null
+        ? [
+            enemyCarryCol,
+            ...[3, 2, 4, 1, 5, 0, 6].where((c) => c != enemyCarryCol),
+          ]
+        : [3, 2, 4, 1, 5, 0, 6];
     final flankOrder = [0, 6, 1, 5, 2, 4, 3];
-    // Put main carry in safe corner, weakest backliner as bait on opposite corner!
-    final backOrder = _isSmartTier(rankTier)
-        ? (flipCorner ? [6, 0, 5, 1, 4, 2, 3] : [0, 6, 1, 5, 2, 4, 3])
+    // Put main carry in safe corner; GM/Challenger spread ranged backliners to dodge AoE!
+    final backOrder = profile.counterPositions
+        ? (isApexSpread
+            ? (flipCorner ? [6, 3, 1, 5, 2, 4, 0] : [0, 3, 5, 1, 4, 2, 6])
+            : (flipCorner ? [6, 0, 5, 1, 4, 2, 3] : [0, 6, 1, 5, 2, 4, 3]))
         : [3, 2, 4, 1, 5, 0, 6];
     int frontIdx = 0;
     int flankIdx = 0;
     int backIdx = 0;
 
-    // Sort tanks so Gargoyle Stoneplate tank takes center frontline first; carries get safe corner/flank first.
+    // Sort tanks so Gargoyle Stoneplate tank takes primary frontline first; carries get safe corner/flank first.
     final sortedBoard = List<UnitInstance>.from(chosenBoard)
       ..sort((a, b) {
         final ca = set.getChampion(a.championId);
@@ -1154,7 +1506,7 @@ class BotAI {
         .where((u) => (set.getChampion(u.championId)?.range ?? 1) > 1)
         .toList();
     final UnitInstance? baitUnit =
-        (_isSmartTier(rankTier) && rangedUnits.length >= 2) ? rangedUnits.last : null;
+        (profile.counterPositions && rangedUnits.length >= 2) ? rangedUnits.last : null;
 
     for (final u in sortedBoard) {
       final champ = set.getChampion(u.championId);
@@ -1436,6 +1788,7 @@ class BotAI {
             if (res == null) continue;
             var (score, target) = _scoreCraftedItem(
               res.id,
+              rankTier: rankTier,
               mainCarryRole: mainCarryRole,
               mainCarryMaxMana: mainCarryMaxMana.toDouble(),
               isApCarry: isApCarry,
@@ -1528,6 +1881,7 @@ class BotAI {
 
   static (double, UnitInstance?) _scoreCraftedItem(
     String itemId, {
+    required RankTier rankTier,
     required _UnitRole mainCarryRole,
     required double mainCarryMaxMana,
     required bool isApCarry,
@@ -1541,6 +1895,31 @@ class BotAI {
     if (def == null) return (0, null);
     if (def.isCrown) return (200, fallback);
     final dupPenalty = existingIds.contains(itemId) ? -14.0 : 0.0;
+    final isMasterPlus = rankTier.index >= RankTier.master.index;
+
+    // Master+ smart team utility check: value shred/sunder & anti-heal if missing!
+    double utilityBonus = 0.0;
+    if (isMasterPlus) {
+      final hasAntiHeal = existingIds.contains('sunfire') ||
+          existingIds.contains('morellonomicon') ||
+          existingIds.contains('red_buff');
+      final hasShred = existingIds.contains('ionic_spark') ||
+          existingIds.contains('statikk_shiv');
+      final hasSunder = existingIds.contains('evenshroud') ||
+          existingIds.contains('last_whisper');
+      if (!hasAntiHeal &&
+          (itemId == 'sunfire' ||
+              itemId == 'morellonomicon' ||
+              itemId == 'red_buff')) {
+        utilityBonus += 16.0;
+      }
+      if (isApCarry && !hasShred && (itemId == 'ionic_spark' || itemId == 'statikk_shiv')) {
+        utilityBonus += 18.0;
+      }
+      if (!isApCarry && !hasSunder && (itemId == 'evenshroud' || itemId == 'last_whisper')) {
+        utilityBonus += 18.0;
+      }
+    }
 
     if (mainCarry != null && mainCarry.itemIds.length < 3) {
       if (mainCarryRole == _UnitRole.meleeCarry && _meleeCarryBis.contains(itemId)) {
@@ -1551,7 +1930,7 @@ class BotAI {
                 itemId == 'edge_of_night')
             ? 24.0
             : 12.0;
-        return (90.0 + bonus + dupPenalty, mainCarry);
+        return (90.0 + bonus + utilityBonus + dupPenalty, mainCarry);
       }
       if (mainCarryRole == _UnitRole.rangedAd && _adBis.contains(itemId)) {
         final bonus = (itemId == 'infinity_edge' ||
@@ -1559,14 +1938,14 @@ class BotAI {
                 itemId == 'last_whisper')
             ? 22.0
             : 10.0;
-        return (88.0 + bonus + dupPenalty, mainCarry);
+        return (88.0 + bonus + utilityBonus + dupPenalty, mainCarry);
       }
       if (isApCarry && _apBis.contains(itemId)) {
         double bonus = 10.0;
         if (itemId == 'blue_buff') bonus = mainCarryMaxMana <= 50 ? 25.0 : 8.0;
         if (itemId == 'spear_shojin') bonus = mainCarryMaxMana > 50 ? 25.0 : 12.0;
         if (itemId == 'jeweled_gauntlet' || itemId == 'rabadons') bonus = 22.0;
-        return (88.0 + bonus + dupPenalty, mainCarry);
+        return (88.0 + bonus + utilityBonus + dupPenalty, mainCarry);
       }
     }
     if (mainTank != null && mainTank.itemIds.length < 3 && _tankBis.contains(itemId)) {
@@ -1577,16 +1956,16 @@ class BotAI {
       // Smart shred/sunder match with main carry damage type!
       if (itemId == 'ionic_spark' && isApCarry) bonus = 24.0;
       if (itemId == 'evenshroud' && !isApCarry) bonus = 24.0;
-      return (84.0 + bonus + dupPenalty, mainTank);
+      return (84.0 + bonus + utilityBonus + dupPenalty, mainTank);
     }
     if (secondaryCarry != null && secondaryCarry.itemIds.length < 3 &&
         (_adBis.contains(itemId) || _apBis.contains(itemId) || _meleeCarryBis.contains(itemId))) {
-      return (64.0 + dupPenalty, secondaryCarry);
+      return (64.0 + utilityBonus + dupPenalty, secondaryCarry);
     }
     if (_tankBis.contains(itemId) || _adBis.contains(itemId) || _apBis.contains(itemId)) {
-      return (40.0 + dupPenalty, fallback);
+      return (40.0 + utilityBonus + dupPenalty, fallback);
     }
-    return (18.0, fallback);
+    return (18.0 + utilityBonus, fallback);
   }
 
   /// Picks the highest-value role-appropriate Armory item for a bot.
@@ -1630,6 +2009,7 @@ class BotAI {
     SetDefinition? set,
     int stage = 2,
   }) {
+    final profile = RankBotProfile.forTier(rankTier);
     final rawPool = AugmentsData.forSeasonTier(seasonNumber, tier);
     final owned = bot?.augmentIds.toSet() ?? const <String>{};
     final filtered = rawPool.where((a) => !owned.contains(a.id)).toList();
@@ -1646,6 +2026,7 @@ class BotAI {
       final carryIsAp = carry != null &&
           set != null &&
           (set.getChampion(carry.championId)?.ability.isMagic ?? false);
+      final style = bot?.botStyle ?? BotStyle.flex;
 
       int scoreAug(AugmentDefinition x) {
         int s = switch (x.effectType) {
@@ -1670,9 +2051,40 @@ class BotAI {
           AugmentEffectType.xpNow => stage <= 3 ? 72 : 58,
           AugmentEffectType.hpRegenPlayer => (bot != null && bot.hp <= 40) ? 82 : 42,
         };
+        // TFT Strategy affinity bonus!
+        switch (style) {
+          case BotStyle.econ || BotStyle.lossStreak:
+            if (x.effectType == AugmentEffectType.bonusInterestCap ||
+                x.effectType == AugmentEffectType.goldNow ||
+                x.effectType == AugmentEffectType.xpNow) {
+              s += 22;
+            }
+          case BotStyle.reroll || BotStyle.hyperRoll:
+            if (x.effectType == AugmentEffectType.freeRerollsPerRound ||
+                x.effectType == AugmentEffectType.bonusDuplicator) {
+              s += 24;
+            }
+          case BotStyle.vertical:
+            if (x.effectType == AugmentEffectType.bonusEmblem ||
+                x.effectType == AugmentEffectType.bonusFryingPan) {
+              s += 24;
+            }
+          case BotStyle.aggro:
+            if (x.effectType == AugmentEffectType.combatStats ||
+                x.effectType == AugmentEffectType.heroBuff ||
+                x.effectType == AugmentEffectType.bonusComponents) {
+              s += 18;
+            }
+          case BotStyle.flex:
+            if (x.effectType == AugmentEffectType.bonusComponents ||
+                x.effectType == AugmentEffectType.combatStats ||
+                x.effectType == AugmentEffectType.extraMaxUnits) {
+              s += 12;
+            }
+        }
         // Huge synergy bonus when augment directly boosts an active/played trait!
         if (x.traitId != null && activeTraitIds.contains(x.traitId)) {
-          s += 34;
+          s += style == BotStyle.vertical ? 44 : 34;
         }
         // Match AD/AP combat augments to primary carry damage profile
         final desc = x.description.toLowerCase();
@@ -1688,12 +2100,7 @@ class BotAI {
 
       final scored = List<AugmentDefinition>.from(pool)
         ..sort((a, b) => scoreAug(b).compareTo(scoreAug(a)));
-      final topCount = switch (rankTier) {
-        RankTier.challenger => min(2, scored.length),
-        RankTier.grandmaster || RankTier.master => min(3, scored.length),
-        RankTier.diamond || RankTier.platinum => min(4, scored.length),
-        _ => scored.length,
-      };
+      final topCount = min(profile.augmentTopChoices, scored.length).clamp(1, scored.length);
       return scored[rng.nextInt(topCount)];
     }
     return rawPool[rng.nextInt(rawPool.length)];

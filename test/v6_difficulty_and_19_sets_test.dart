@@ -123,36 +123,41 @@ void main() {
       expect(RankTier.challenger.displayName, 'Thách Đấu');
     });
 
-    test('master & challenger receive escalating stage bonuses on stage >= 2 round 1', () {
+    test('master & challenger receive halved stage gold, XP, +1 slot, zero bonus items & zero free rerolls', () {
       final s1 = _loadSet('assets/sets/set_01_classic.json');
       final expectations = {
-        RankTier.master: (minBonusXp: 3, minFreeRolls: 1, minItems: 0),
-        RankTier.challenger: (minBonusXp: 4, minFreeRolls: 1, minItems: 1),
+        RankTier.master: (stage: 5, minBonusXp: 10, expectedSlot: 1),
+        RankTier.challenger: (stage: 4, minBonusXp: 14, expectedSlot: 1),
       };
       for (final entry in expectations.entries) {
         final tier = entry.key;
         final exp = entry.value;
         final gc = GameController.newMatch(s1, rankTier: tier);
         final bot = gc.match.players.firstWhere((p) => !p.isHuman);
-        gc.match.stage = 4;
+        gc.match.stage = exp.stage;
         gc.match.round = 1;
         bot.gold = 0;
         bot.xp = 0;
         bot.level = 5;
         bot.freeRerolls = 0;
+        bot.bonusMaxUnits = 0;
+        bot.traitStacks.remove('bot_diff_slot');
         bot.itemBag.clear();
         bot.units.clear();
         BotAI.runPlanningTurn(gc.match, bot, s1, Random(42));
         final gainedXp = bot.xp + (bot.level - 5) * 20;
         expect(bot.gold > 0 || bot.units.isNotEmpty || gainedXp > exp.minBonusXp, isTrue,
-            reason: '$tier should gain stage bonus gold (or spend it on units/XP)');
+            reason: '$tier should gain halved stage bonus gold (or spend it on units/XP)');
         expect(gainedXp, greaterThanOrEqualTo(exp.minBonusXp),
-            reason: '$tier should gain escalating bonus XP on stage 4-1');
+            reason: '$tier should gain escalating bonus XP on stage ${exp.stage}-1');
         final totalItems = bot.itemBag.length +
             bot.units.fold<int>(0, (s, u) => s + u.itemIds.length);
-        expect(totalItems, greaterThanOrEqualTo(exp.minItems),
-            reason: '$tier should gain stage bonus item(s) on stage 4-1');
-        expect(exp.minFreeRolls, greaterThanOrEqualTo(1));
+        expect(totalItems, 0,
+            reason: '$tier must receive ZERO bonus items on stage ${exp.stage}-1');
+        expect(bot.freeRerolls, 0,
+            reason: '$tier must receive ZERO free rerolls on stage ${exp.stage}-1');
+        expect(bot.bonusMaxUnits, exp.expectedSlot,
+            reason: '$tier should keep +1 bonus team slot at stage ${exp.stage}-1');
       }
     });
 

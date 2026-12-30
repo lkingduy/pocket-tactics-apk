@@ -8,6 +8,7 @@ import 'package:pocket_tactics/engine/bot_ai.dart';
 import 'package:pocket_tactics/engine/combat_engine.dart';
 import 'package:pocket_tactics/engine/game_controller.dart';
 import 'package:pocket_tactics/engine/shop_manager.dart';
+import 'package:pocket_tactics/engine/synergy_calculator.dart';
 import 'package:pocket_tactics/models/player_state.dart';
 import 'package:pocket_tactics/models/rank_models.dart';
 import 'package:pocket_tactics/models/set_definition.dart';
@@ -250,12 +251,12 @@ void main() {
     });
   });
 
-  group('v7.0.0 High-rank 3-cost+ 3★ AI rate', () {
-    test('Grandmaster & Challenger bots hit significantly more cost>=3 3★ units than Bronze/Gold while conserving pool', () {
+  group('v7.3.0 Fair-odds high-rank AI board strength & pool conservation', () {
+    test('Grandmaster & Challenger bots build stronger boards than Bronze/Gold under fair shop odds while conserving pool', () {
       final s4 = _loadSet('assets/sets/set_04_fates.json');
 
-      int simulateHighCostThreeStars(RankTier tier) {
-        int count = 0;
+      int simulateBoardStrength(RankTier tier) {
+        int score = 0;
         for (int seed = 0; seed < 3; seed++) {
           final gc = GameController.newMatch(s4, rankTier: tier);
           final match = gc.match;
@@ -274,13 +275,16 @@ void main() {
             }
           }
 
-          // Count unique 3★ units of cost >= 3 across all bots
+          // Measure total board strength (cost * star weight + active synergies) across all bots
           for (final bot in bots) {
-            for (final u in bot.units) {
-              if (u.starLevel >= 3 && (s4.getChampion(u.championId)?.cost ?? 1) >= 3) {
-                count++;
-              }
+            for (final u in bot.boardUnits) {
+              final cost = s4.getChampion(u.championId)?.cost ?? 1;
+              final starWeight = u.starLevel >= 3 ? 9 : (u.starLevel == 2 ? 3 : 1);
+              score += cost * starWeight;
             }
+            final syn = SynergyCalculator.calculate(bot.boardUnits, s4);
+            final activeTraitCount = syn.traits.where((t) => t.isActive).length;
+            score += activeTraitCount * 10;
           }
 
           // Verify shared pool counts are never negative
@@ -288,20 +292,20 @@ void main() {
             expect(rem, greaterThanOrEqualTo(0));
           }
         }
-        return count;
+        return score;
       }
 
-      final bronzeCount = simulateHighCostThreeStars(RankTier.bronze);
-      final goldCount = simulateHighCostThreeStars(RankTier.gold);
-      final gmCount = simulateHighCostThreeStars(RankTier.grandmaster);
-      final chalCount = simulateHighCostThreeStars(RankTier.challenger);
+      final bronzeScore = simulateBoardStrength(RankTier.bronze);
+      final goldScore = simulateBoardStrength(RankTier.gold);
+      final gmScore = simulateBoardStrength(RankTier.grandmaster);
+      final chalScore = simulateBoardStrength(RankTier.challenger);
 
-      expect(gmCount, greaterThan(bronzeCount),
-          reason: 'Grandmaster ($gmCount) should beat Bronze ($bronzeCount) on 3g+ 3★');
-      expect(chalCount, greaterThan(goldCount),
-          reason: 'Challenger ($chalCount) should beat Gold ($goldCount) on 3g+ 3★');
-      expect(gmCount + chalCount, greaterThanOrEqualTo(6),
-          reason: 'Expected substantial 3g+ 3★ rate on Grandmaster ($gmCount) & Challenger ($chalCount)');
+      expect(gmScore, greaterThan(bronzeScore),
+          reason: 'Grandmaster ($gmScore) should build stronger boards than Bronze ($bronzeScore)');
+      expect(chalScore, greaterThan(bronzeScore),
+          reason: 'Challenger ($chalScore) should build stronger boards than Bronze ($bronzeScore)');
+      expect(chalScore, greaterThan(goldScore),
+          reason: 'Challenger ($chalScore) should build stronger boards than Gold ($goldScore)');
     });
 
     test('Human ShopManager.rollShop stays identical with default parameters across all 8 RankTiers', () {

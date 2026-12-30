@@ -40,31 +40,21 @@ void main() {
       final master = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.master, seed: 1);
       final chal = CombatEngine(set: s1, player: human, enemyPlayer: bot, rankTier: RankTier.challenger, seed: 1);
 
+      final hBronze = bronze.units.firstWhere((u) => u.team == 0);
       final eBronze = bronze.units.firstWhere((u) => u.team == 1);
       final eMaster = master.units.firstWhere((u) => u.team == 1);
       final eChal = chal.units.firstWhere((u) => u.team == 1);
 
-      final pBronze = RankBotProfile.forRank(RankTier.bronze, 5);
-      final pMaster = RankBotProfile.forRank(RankTier.master, 5);
-      final pChal = RankBotProfile.forRank(RankTier.challenger, 0);
-      final masterRatio =
-          (1.0 + pMaster.botStatBuffPct) / (1.0 + pBronze.botStatBuffPct);
-      final chalRatio =
-          (1.0 + pChal.botStatBuffPct) / (1.0 + pBronze.botStatBuffPct);
+      expect(eBronze.maxHp, equals(hBronze.maxHp));
+      expect(eMaster.maxHp, equals(hBronze.maxHp));
+      expect(eMaster.ad, equals(hBronze.ad));
+      expect(eMaster.ap, equals(hBronze.ap));
+      expect(eMaster.armor, equals(hBronze.armor));
 
-      expect(eMaster.maxHp / eBronze.maxHp, closeTo(masterRatio, 0.005));
-      expect(eMaster.ad / eBronze.ad, closeTo(masterRatio, 0.005));
-      expect(eMaster.ap - eBronze.ap,
-          closeTo((pMaster.botStatBuffPct - pBronze.botStatBuffPct) * 100.0, 0.05));
-      expect(eMaster.armor - eBronze.armor,
-          closeTo(pMaster.botResistFlat - pBronze.botResistFlat, 0.05));
-
-      expect(eChal.maxHp / eBronze.maxHp, closeTo(chalRatio, 0.005));
-      expect(eChal.ad / eBronze.ad, closeTo(chalRatio, 0.005));
-      expect(eChal.ap - eBronze.ap,
-          closeTo((pChal.botStatBuffPct - pBronze.botStatBuffPct) * 100.0, 0.05));
-      expect(eChal.armor - eBronze.armor,
-          closeTo(pChal.botResistFlat - pBronze.botResistFlat, 0.05));
+      expect(eChal.maxHp, equals(hBronze.maxHp));
+      expect(eChal.ad, equals(hBronze.ad));
+      expect(eChal.ap, equals(hBronze.ap));
+      expect(eChal.armor, equals(hBronze.armor));
 
       final pveBronze = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.bronze, seed: 1);
       final pveMaster = CombatEngine(set: s1, player: human, pveStage: 3, pveRound: 7, rankTier: RankTier.master, seed: 1);

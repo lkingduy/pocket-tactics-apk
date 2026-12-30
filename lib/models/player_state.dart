@@ -52,7 +52,7 @@ class ShopSlot {
       );
 }
 
-enum BotStyle { aggro, econ, reroll, flex }
+enum BotStyle { aggro, econ, reroll, flex, hyperRoll, lossStreak, vertical }
 
 class PlayerState {
   static const int maxBenchSize = 9;

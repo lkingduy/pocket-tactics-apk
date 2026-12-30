@@ -186,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   glowColor: PixelTheme.gold,
                                 ),
                                 child: const Text(
-                                  'V7.1 • FULL 2.5D PIXEL TFT',
+                                  'V7.3 • FULL 2.5D PIXEL TFT',
                                   style: TextStyle(
                                     color: PixelTheme.gold,
                                     fontSize: 10,

@@ -30,7 +30,6 @@ class CombatEngine {
   final String? activePortalId;
   final String? elementalHexType;
   final List<String> collabChampionIds;
-  final bool _boostEnemyBot;
   late final Map<String, Set<String>> _mechTraitIds =
       TraitMechanics.buildMechanicTraitMap(set);
   final List<CombatUnit> units = [];
@@ -267,8 +266,7 @@ class CombatEngine {
     this.elementalHexType,
     this.collabChampionIds = const [],
     int seed = 0,
-  })  : _boostEnemyBot = player.isHuman && enemyPlayer != null && !enemyPlayer.isHuman,
-        _rng = seed == 0 ? Random() : Random(seed) {
+  }) : _rng = seed == 0 ? Random() : Random(seed) {
     _spawnTeam(player, team: 0, mirror: false);
     if (enemyPlayer != null) {
       _spawnTeam(enemyPlayer, team: 1, mirror: true);
@@ -435,9 +433,6 @@ class CombatEngine {
         }
       }
     }
-
-    final profile = RankBotProfile.forRank(rankTier, rankDivision);
-    final bool applyDiffBoost = team == 1 && _boostEnemyBot;
 
     for (final u in board) {
       final champ = set.getChampion(u.championId);
@@ -691,15 +686,6 @@ class CombatEngine {
         }
       }
 
-      // Difficulty-tiered combat buff applied ONLY to enemy bots (Bronze -> Challenger),
-      // NEVER debuffs player or PvE!
-      final double diffHpMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
-      final double diffAdMult = applyDiffBoost ? (1.0 + profile.botStatBuffPct) : 1.0;
-      final double diffApFlat = applyDiffBoost ? (profile.botStatBuffPct * 100.0) : 0.0;
-      final double diffAsFlat = applyDiffBoost ? profile.botAsBuffPct : 0.0;
-      final double diffResFlat = applyDiffBoost ? profile.botResistFlat : 0.0;
-      final double diffAmpFlat = applyDiffBoost ? profile.botDamageAmp : 0.0;
-      final double diffVampFlat = applyDiffBoost ? profile.botOmnivamp : 0.0;
       final double star3CcImmune = u.starLevel >= 3
           ? (champ.cost >= 5 ? 8.0 : (champ.cost == 4 ? 3.0 : 0.0))
           : 0.0;
@@ -715,13 +701,13 @@ class CombatEngine {
         spotlightHexes: spotlightHexes,
         elementalHexType: elementalHexType,
         collabChampionIds: collabChampionIds,
-        extraHpMult: diffHpMult,
-        extraAdMult: diffAdMult,
-        extraApFlat: diffApFlat,
-        extraAsFlat: diffAsFlat,
-        extraResFlat: diffResFlat,
-        extraAmp: hojBonusAmp + diffAmpFlat,
-        extraLs: hojBonusLs + diffVampFlat,
+        extraHpMult: 1.0,
+        extraAdMult: 1.0,
+        extraApFlat: 0.0,
+        extraAsFlat: 0.0,
+        extraResFlat: 0.0,
+        extraAmp: hojBonusAmp,
+        extraLs: hojBonusLs,
       );
 
       final onSpotlight = set.mechanic == SetMechanic.headliner &&
@@ -757,10 +743,7 @@ class CombatEngine {
               ? (0.15 * (syn.activeMechanics['true_damage'] ?? 1)).clamp(0.15, 0.6)
               : 0.0;
 
-      final startManaWithDiff = applyDiffBoost && breakdown.maxMana.total > 0
-          ? (breakdown.startMana.total + profile.botStartMana)
-              .clamp(0.0, breakdown.maxMana.total)
-          : breakdown.startMana.total;
+      final startManaWithDiff = breakdown.startMana.total;
 
       final spawned = CombatUnit(
         uid: '${team}_${u.id}',

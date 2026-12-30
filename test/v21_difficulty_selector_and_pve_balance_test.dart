@@ -75,8 +75,7 @@ void main() {
       expect(levels[30].displayLabel, 'Đại Cao Thủ');
       expect(levels[31].displayLabel, 'Thách Đấu');
 
-      double prevStat = -1;
-      double prevReroll = -1;
+      double prevIntel = -1;
       double prevSyn = -1;
       int prevGold = -1;
       for (int i = 0; i < levels.length; i++) {
@@ -84,12 +83,14 @@ void main() {
         expect(d.levelIndex, i);
         final p = RankBotProfile.forRank(d.tier, d.division);
         expect(p.pveStatBuffPct, 0.0, reason: 'PvE must never scale for $d');
-        expect(p.botStatBuffPct, greaterThanOrEqualTo(prevStat));
-        expect(p.freeRerollChance, greaterThanOrEqualTo(prevReroll));
+        expect(p.botStatBuffPct, 0.0, reason: 'Champion stat buff must be 0 for $d');
+        expect(p.freeRerollChance, 0.0, reason: 'Free rerolls must be 0 for $d');
+        expect(p.luckyChance, 0.0, reason: 'Lucky shop bias must be 0 for $d');
+        expect(p.focusedChaseChance, 0.0, reason: 'Focused chase bias must be 0 for $d');
+        expect(p.aiIntelligence, greaterThanOrEqualTo(prevIntel));
         expect(p.synergyScoreWeight, greaterThanOrEqualTo(prevSyn));
         expect(p.goldStipendPerRound + p.stageBonusGold, greaterThanOrEqualTo(prevGold));
-        prevStat = p.botStatBuffPct;
-        prevReroll = p.freeRerollChance;
+        prevIntel = p.aiIntelligence;
         prevSyn = p.synergyScoreWeight;
         prevGold = p.goldStipendPerRound + p.stageBonusGold;
       }

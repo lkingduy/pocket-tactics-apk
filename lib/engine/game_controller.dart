@@ -89,9 +89,9 @@ class GameController extends ChangeNotifier {
     ('MinhTact', '#38BDF8', BotStyle.econ),
     ('HuyReroll', '#F59E0B', BotStyle.reroll),
     ('AnFlex', '#10B981', BotStyle.flex),
-    ('KhoaDrag', '#A855F7', BotStyle.econ),
-    ('NamNinja', '#F43F5E', BotStyle.reroll),
-    ('VyPopstar', '#EC4899', BotStyle.flex),
+    ('KhoaDrag', '#A855F7', BotStyle.vertical),
+    ('NamNinja', '#F43F5E', BotStyle.hyperRoll),
+    ('VyPopstar', '#EC4899', BotStyle.lossStreak),
   ];
 
   factory GameController.newMatch(
@@ -1625,24 +1625,11 @@ class GameController extends ChangeNotifier {
       }
     }
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
-      final isHigh = match.rankTier.index >= RankTier.master.index;
-      b.gold += (match.stage >= 4 ? 12 : 8) + (isHigh ? 2 : 0);
+      b.gold += (match.stage >= 4 ? 12 : 8);
       b.itemBag.add(ItemsData.standardComponentIds[
           _rng.nextInt(ItemsData.standardComponentIds.length)]);
       if (_rng.nextDouble() < 0.35) {
         b.itemBag.add('duplicator');
-      }
-      if (isHigh) {
-        if (_rng.nextDouble() < 0.63) {
-          b.itemBag.add(ItemsData.combinedItems[
-              _rng.nextInt(ItemsData.combinedItems.length)].id);
-        } else {
-          b.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        }
-      } else if (match.rankTier.index >= RankTier.platinum.index) {
-        b.itemBag.add(ItemsData.standardComponentIds[
-            _rng.nextInt(ItemsData.standardComponentIds.length)]);
       }
     }
     match.treasureOffers.clear();
@@ -2344,17 +2331,19 @@ class GameController extends ChangeNotifier {
 
     // Resolve ALL bots simultaneously (Ghost Board when odd!)
     if (isPvE) {
-      final isHigh = match.rankTier.index >= RankTier.master.index;
-      final isMidPlus = match.rankTier.index >= RankTier.gold.index;
       final pveDiffGoldBonus = match.stage < 2
           ? 0
           : switch (match.rankTier) {
-              RankTier.bronze => 0,
-              RankTier.silver => 1,
-              RankTier.gold || RankTier.platinum => 1,
-              RankTier.diamond || RankTier.master => 2,
-              RankTier.grandmaster => 2,
-              RankTier.challenger => 3,
+              RankTier.bronze ||
+              RankTier.silver ||
+              RankTier.gold ||
+              RankTier.platinum =>
+                0,
+              RankTier.diamond ||
+              RankTier.master ||
+              RankTier.grandmaster ||
+              RankTier.challenger =>
+                1,
             };
       for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
         final sim = CombatEngine(
@@ -2369,7 +2358,7 @@ class GameController extends ChangeNotifier {
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
-        // Realistic PvE Loot Orb parity scaling with stage & difficulty tier!
+        // Realistic PvE Loot Orb parity scaling with stage (no difficulty item bonus!)
         final goldGain = match.stage == 1
             ? (match.round <= 2 ? 3 : 4)
             : (match.stage >= 4 ? 8 : 6);
@@ -2382,27 +2371,10 @@ class GameController extends ChangeNotifier {
           b.itemBag.add(ItemsData.standardComponentIds[
               _rng.nextInt(ItemsData.standardComponentIds.length)]);
         }
-        if (match.stage >= 2 && (isMidPlus || isHigh)) {
-          b.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        }
-        if (match.stage >= 4 && isHigh) {
-          b.itemBag.add(ItemsData.combinedItems[
-              _rng.nextInt(ItemsData.combinedItems.length)].id);
-        }
         final baseDupeChance = match.stage >= 5
             ? 0.40
             : (match.stage == 4 ? 0.32 : (match.stage == 3 ? 0.22 : 0.0));
-        final rankDupeBonus = match.stage >= 4
-            ? switch (match.rankTier) {
-                RankTier.challenger => 0.35,
-                RankTier.grandmaster => 0.26,
-                RankTier.master => 0.18,
-                _ => 0.0,
-              }
-            : 0.0;
-        final botDupeChance = (baseDupeChance + rankDupeBonus).clamp(0.0, 0.90);
-        if (botDupeChance > 0 && _rng.nextDouble() < botDupeChance) {
+        if (baseDupeChance > 0 && _rng.nextDouble() < baseDupeChance) {
           b.itemBag.add('duplicator');
         }
         if (simRes.winnerTeam == 1) {
