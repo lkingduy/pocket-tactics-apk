@@ -55,7 +55,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "amp_s14"
     },
     {
       "id": "anima_squad",
@@ -110,7 +111,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "anima_squad_s14"
     },
     {
       "id": "bastion",
@@ -274,7 +276,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "cyberboss"
     },
     {
       "id": "cypher",
@@ -404,7 +407,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "divinicorp"
     },
     {
       "id": "dynamo",
@@ -697,7 +701,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "overlord"
     },
     {
       "id": "rapidfire",
@@ -958,7 +963,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "syndicate"
     },
     {
       "id": "techie",
@@ -1008,7 +1014,8 @@
       "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "techie"
     },
     {
       "id": "vanguard",
@@ -1071,7 +1078,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "virus"
     }
   ],
   "champions": [
@@ -1255,8 +1263,7 @@
           224.0,
           347.2,
           537.6
-        ],
-        "customHandlerKey": "elise_spider_form"
+        ]
       }
     },
     {
@@ -1952,8 +1959,7 @@
           384.0,
           576.0,
           864.0
-        ],
-        "customHandlerKey": "veigar_perm_ap"
+        ]
       }
     },
     {
@@ -2053,10 +2059,6 @@
           {
             "type": "untargetable",
             "duration": 0.9
-          },
-          {
-            "type": "clone",
-            "ratio": 0.65
           }
         ],
         "customHandlerKey": "zed_clone"
@@ -2237,7 +2239,6 @@
           438.7,
           679.2
         ],
-        "customHandlerKey": "nidalee_cougar_form",
         "effects": [
           {
             "type": "selfHeal",
@@ -2927,7 +2928,7 @@
         "name": "Ném Khiên",
         "type": "shieldBuff",
         "description": "Ném khiên vào kẻ địch ở xa nhất trong phạm vi 4 ô, gây (GiápSMPT) sát thương phép lên chúng và (GiápSMPT) sát thương phép lên các kẻ địch trong phạm vi 1 ô. Nhận 500 / 775 / 1200 Lá Chắn.",
-        "power": 150,
+        "power": 210,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2940,9 +2941,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          500,
-          775,
-          1200
+          210.0,
+          315.0,
+          480.0
         ]
       }
     },
@@ -3447,12 +3448,7 @@
           877.5
         ],
         "customHandlerKey": "viego_possess",
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.18
-          }
-        ]
+        "effects": []
       }
     },
     {

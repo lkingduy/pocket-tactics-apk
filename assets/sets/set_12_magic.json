@@ -60,7 +60,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "arcana"
     },
     {
       "id": "ascendant",
@@ -322,7 +323,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "druid"
     },
     {
       "id": "eldritch",
@@ -1091,7 +1093,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "warrior"
     },
     {
       "id": "witchcraft",
@@ -1140,7 +1143,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "witchcraft"
     }
   ],
   "champions": [
@@ -1277,17 +1281,9 @@
         ],
         "effects": [
           {
-            "type": "selfHeal",
-            "ratio": 0.14
-          },
-          {
             "type": "permanentStack",
             "statKey": "ad",
             "value": 3
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
           }
         ],
         "customHandlerKey": "warwick_hunt"
@@ -1654,8 +1650,7 @@
           225.0,
           349.0,
           540.0
-        ],
-        "customHandlerKey": "blitzcrank_hook"
+        ]
       }
     },
     {
@@ -1980,8 +1975,7 @@
           172.0,
           266.6,
           412.8
-        ],
-        "customHandlerKey": "kassadin_mana_steal"
+        ]
       }
     },
     {
@@ -2447,8 +2441,7 @@
           340.0,
           527.0,
           816.0
-        ],
-        "customHandlerKey": "veigar_perm_ap"
+        ]
       }
     },
     {
@@ -2767,8 +2760,7 @@
           296.0,
           444.0,
           666.0
-        ],
-        "customHandlerKey": "tahm_kench_devour"
+        ]
       }
     },
     {
@@ -2948,12 +2940,7 @@
           585.0,
           877.5
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "briar_frenzy_leap"
       }
     },
@@ -3370,13 +3357,7 @@
           705.2,
           1092.0
         ],
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.5
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -3422,13 +3403,7 @@
           397.5,
           596.2
         ],
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.5
-          }
-        ]
+        "effects": []
       }
     },
     {

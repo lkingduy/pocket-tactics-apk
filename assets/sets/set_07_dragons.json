@@ -1985,13 +1985,7 @@
           400.0,
           800.0
         ],
-        "effects": [
-          {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "farthest"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "thresh_lantern_pull"
       }
     },
@@ -2350,13 +2344,7 @@
           347.2,
           537.6
         ],
-        "effects": [
-          {
-            "type": "push",
-            "radius": 1,
-            "duration": 0.8
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "leesin_kick"
       }
     },
@@ -2497,10 +2485,6 @@
             "type": "permanentStack",
             "statKey": "ad",
             "value": 3
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
           }
         ]
       }
@@ -2648,10 +2632,9 @@
         ],
         "effects": [
           {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.0
           }
         ]
       }

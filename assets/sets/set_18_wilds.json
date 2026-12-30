@@ -50,7 +50,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "adaptor"
     },
     {
       "id": "apex_predator",
@@ -96,7 +97,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "attuned"
     },
     {
       "id": "avatar",
@@ -118,7 +120,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "avatar"
     },
     {
       "id": "blackthorn",
@@ -308,7 +311,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "caustic"
     },
     {
       "id": "coven",
@@ -619,7 +623,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "greenfather"
     },
     {
       "id": "hunter",
@@ -889,7 +894,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "monolith"
     },
     {
       "id": "old_growth",
@@ -942,7 +948,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "primal"
     },
     {
       "id": "rapidfire",
@@ -1275,7 +1282,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "thornmaiden"
     },
     {
       "id": "vanguard",
@@ -2581,7 +2589,7 @@
       "armor": 55,
       "mr": 55,
       "startMana": 0,
-      "maxMana": 25,
+      "maxMana": 35,
       "spriteArchetype": "monster",
       "primaryColor": "#22C55E",
       "secondaryColor": "#1E293B",
@@ -2607,14 +2615,7 @@
           517.5,
           776.2
         ],
-        "effects": [
-          {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "ally",
-            "count": 2
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -2799,12 +2800,7 @@
           397.5,
           596.2
         ],
-        "effects": [
-          {
-            "type": "clone",
-            "ratio": 0.65
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -3236,12 +3232,7 @@
           682.5,
           1023.8
         ],
-        "effects": [
-          {
-            "type": "transform"
-          }
-        ],
-        "customHandlerKey": "nidalee_cougar_form"
+        "effects": []
       }
     },
     {
@@ -3422,12 +3413,7 @@
           438.8
         ],
         "customHandlerKey": "reksai_burrow",
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.18
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -3904,13 +3890,7 @@
           900.0,
           1350.0
         ],
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.5
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -4087,14 +4067,7 @@
           292.5,
           438.8
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ap",
-            "value": 3
-          }
-        ],
-        "customHandlerKey": "veigar_perm_ap"
+        "effects": []
       }
     },
     {
@@ -4189,12 +4162,7 @@
           397.5,
           596.2
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "warwick_hunt"
       }
     },

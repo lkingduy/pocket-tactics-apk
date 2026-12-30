@@ -89,7 +89,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "big_shot"
     },
     {
       "id": "breakout",
@@ -111,7 +112,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "breakout"
     },
     {
       "id": "bruiser",
@@ -776,7 +778,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "maestro"
     },
     {
       "id": "mixmaster",
@@ -1428,8 +1431,7 @@
           225.0,
           337.5,
           506.2
-        ],
-        "customHandlerKey": "ksante_knockout"
+        ]
       }
     },
     {
@@ -1640,7 +1642,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Da Sống",
-        "type": "aoeBlast",
+        "type": "shieldBuff",
         "description": "Nội Tại: Sát thương nhận vào mỗi đợt giảm 283 / 438.7 / 679.2.",
         "power": 283,
         "isMagic": true,
@@ -1651,7 +1653,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 250.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1659,7 +1661,7 @@
           438.7,
           679.2
         ],
-        "customHandlerKey": "tahm_kench_devour"
+        "targeting": "self"
       }
     },
     {
@@ -3178,8 +3180,7 @@
           296.0,
           444.0,
           666.0
-        ],
-        "customHandlerKey": "blitzcrank_hook"
+        ]
       }
     },
     {
@@ -3420,8 +3421,7 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
-        ],
-        "customHandlerKey": "thresh_lantern_pull"
+        ]
       }
     },
     {
@@ -3604,14 +3604,6 @@
           {
             "type": "untargetable",
             "duration": 0.9
-          },
-          {
-            "type": "clone",
-            "ratio": 0.65
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
           }
         ],
         "customHandlerKey": "zed_clone"
@@ -3660,11 +3652,7 @@
           585.0,
           877.5
         ],
-        "effects": [
-          {
-            "type": "revive"
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -3855,11 +3843,6 @@
             "type": "push",
             "radius": 1,
             "duration": 0.8
-          },
-          {
-            "type": "permanentStack",
-            "statKey": "ad",
-            "value": 3
           }
         ]
       }

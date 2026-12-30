@@ -319,7 +319,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "heavyweight"
     },
     {
       "id": "juggernaut",
@@ -610,7 +611,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "rogue_captain"
     },
     {
       "id": "rosemother",
@@ -631,7 +633,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "rosemother"
     },
     {
       "id": "sniper",
@@ -804,7 +807,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "stance_master"
     },
     {
       "id": "star_guardian",
@@ -1810,11 +1814,13 @@
           787.5,
           1181.2
         ],
-        "customHandlerKey": "ksante_knockout",
         "effects": [
           {
             "type": "selfHeal",
             "ratio": 0.18
+          },
+          {
+            "type": "revive"
           }
         ]
       }
@@ -1912,12 +1918,7 @@
           424.5,
           636.8
         ],
-        "effects": [
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ]
+        "effects": []
       }
     },
     {

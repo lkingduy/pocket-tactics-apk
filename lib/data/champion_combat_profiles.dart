@@ -293,20 +293,21 @@ class ChampionCombatProfile {
   static SignatureSkill _resolveSignature(String key, AbilityType abType) {
     return switch (key) {
       'ahri' => SignatureSkill.ahriBoomerang,
-      'blitzcrank' => SignatureSkill.hookPull,
+      'blitzcrank' when abType == AbilityType.assassinStrike => SignatureSkill.hookPull,
       'thresh' when abType == AbilityType.knockupSlam => SignatureSkill.hookPull,
-      'leesin' => SignatureSkill.leeSinKick,
+      'leesin' when abType != AbilityType.shieldBuff && abType != AbilityType.spinWhirlwind =>
+        SignatureSkill.leeSinKick,
       'yasuo' when abType == AbilityType.lineShot || abType == AbilityType.knockupSlam =>
         SignatureSkill.yasuoTornado,
       'yone' when abType == AbilityType.knockupSlam || abType == AbilityType.lineShot =>
         SignatureSkill.yasuoTornado,
-      'darius' => SignatureSkill.dariusDunk,
+      'darius' when abType != AbilityType.spinWhirlwind => SignatureSkill.dariusDunk,
       'pyke' when abType == AbilityType.executeStrike => SignatureSkill.dariusDunk,
       'lux' => SignatureSkill.luxFinalSpark,
       'viktor' when abType == AbilityType.laserBeam => SignatureSkill.luxFinalSpark,
       'velkoz' when abType == AbilityType.laserBeam => SignatureSkill.luxFinalSpark,
       'caitlyn' => SignatureSkill.sniperLock,
-      'jhin' => SignatureSkill.sniperLock,
+      'jhin' when abType != AbilityType.multiShot => SignatureSkill.sniperLock,
       'jinx' when abType == AbilityType.aoeBlast ||
               abType == AbilityType.meteorStrike ||
               abType == AbilityType.multiShot =>
@@ -317,7 +318,8 @@ class ChampionCombatProfile {
       'lucian' when abType == AbilityType.multiShot || abType == AbilityType.dashStrike =>
         SignatureSkill.mfBulletTime,
       'samira' when abType == AbilityType.multiShot => SignatureSkill.mfBulletTime,
-      'ashe' => SignatureSkill.asheCrystalArrow,
+      'ashe' when abType != AbilityType.empowerBuff && abType != AbilityType.multiShot =>
+        SignatureSkill.asheCrystalArrow,
       'varus' when abType == AbilityType.lineShot => SignatureSkill.asheCrystalArrow,
       'twistedfate' => SignatureSkill.tfThreeCards,
       'brand' => SignatureSkill.brandBounce,
@@ -340,8 +342,6 @@ class ChampionCombatProfile {
       'gangplank' when abType == AbilityType.meteorStrike || abType == AbilityType.aoeBlast =>
         SignatureSkill.karthusRequiem,
       'veigar' => SignatureSkill.veigarDarkStar,
-      'syndra' when abType == AbilityType.executeStrike || abType == AbilityType.singleNuke =>
-        SignatureSkill.veigarDarkStar,
       'aurelionsol' => SignatureSkill.dragonSweep,
       'daeja' => SignatureSkill.dragonSweep,
       'shyvana' when abType == AbilityType.meteorStrike || abType == AbilityType.laserBeam =>

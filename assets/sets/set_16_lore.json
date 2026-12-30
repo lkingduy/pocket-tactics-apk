@@ -96,7 +96,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "assimilator"
     },
     {
       "id": "bilgewater",
@@ -259,7 +260,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "chainbreaker"
     },
     {
       "id": "chronokeeper",
@@ -479,7 +481,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "disruptor"
     },
     {
       "id": "dragonborn",
@@ -524,7 +527,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "emperor"
     },
     {
       "id": "eternal",
@@ -546,7 +550,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "s16_eternal"
     },
     {
       "id": "freljord",
@@ -711,7 +716,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "hexmech"
     },
     {
       "id": "huntress",
@@ -733,7 +739,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "huntress"
     },
     {
       "id": "immortal",
@@ -880,7 +887,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "ixtal"
     },
     {
       "id": "juggernaut",
@@ -1146,7 +1154,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "rune_mage"
     },
     {
       "id": "shadow_isles",
@@ -1299,7 +1308,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "soulbound"
     },
     {
       "id": "star_forger",
@@ -1367,7 +1377,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "boss"
     },
     {
       "id": "vanquisher",
@@ -1508,7 +1519,8 @@
       "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "warden"
     },
     {
       "id": "world_ender",
@@ -2680,17 +2692,7 @@
           292.5,
           438.8
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ad",
-            "value": 3
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -3369,11 +3371,6 @@
           506.2
         ],
         "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "hp",
-            "value": 30
-          },
           {
             "type": "selfHeal",
             "ratio": 0.18
@@ -4125,17 +4122,10 @@
         "vfxStyle": "nature",
         "effects": [
           {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
-          },
-          {
             "type": "selfHeal",
             "ratio": 0.18
           }
         ],
-        "customHandlerKey": "singed_fling",
         "starScaling": [
           296,
           444,
@@ -4220,7 +4210,7 @@
         "name": "Bão Hắc Ám",
         "type": "meteorStrike",
         "description": "Nội Tại: Nhận thêm 50% Sức Mạnh Phép Thuật từ mọi nguồn. Kích Hoạt: Gọi một cơn bão 12/24 thiên thạch xuống chiến trường, gây 56/84/199 sát thương phép mỗi thiên thạch. Chúng có thể mặc định gây chí mạng. Với mỗi thiên thạch kết liễu một kẻ địch, vĩnh viễn nhận 1 Sức Mạnh Phép Thuật. (Sức Mạnh Phép Thuật Vĩnh Viễn: % ).",
-        "power": 296,
+        "power": 360,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -4233,22 +4223,11 @@
         "asBuff": 0.0,
         "vfxStyle": "void",
         "starScaling": [
-          56.0,
-          84.0,
-          199.0
+          360.0,
+          540.0,
+          1200.0
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ap",
-            "value": 3
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ],
-        "customHandlerKey": "veigar_perm_ap"
+        "effects": []
       }
     },
     {
@@ -4441,12 +4420,7 @@
           444.0,
           666.0
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "warwick_hunt"
       },
       "isUnlockable": true,
@@ -5231,13 +5205,7 @@
           444.0,
           666.0
         ],
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.5
-          }
-        ]
+        "effects": []
       },
       "isUnlockable": true,
       "unlockKey": "rerolls",
@@ -5466,16 +5434,10 @@
         ],
         "effects": [
           {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "current"
-          },
-          {
             "type": "selfHeal",
             "ratio": 0.14
           }
-        ],
-        "customHandlerKey": "thresh_lantern_pull"
+        ]
       },
       "isUnlockable": true,
       "unlockKey": "level",
@@ -6188,8 +6150,7 @@
           195.0,
           302.2,
           468.0
-        ],
-        "customHandlerKey": "blitzcrank_hook"
+        ]
       }
     },
     {

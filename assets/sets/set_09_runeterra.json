@@ -532,7 +532,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "multicaster"
     },
     {
       "id": "noxus",
@@ -1562,13 +1563,7 @@
           424.5,
           636.8
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "hp",
-            "value": 30
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "chogath_feast_hp"
       }
     },
@@ -2110,12 +2105,7 @@
           496.5,
           744.8
         ],
-        "effects": [
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -2161,11 +2151,6 @@
           900.0
         ],
         "effects": [
-          {
-            "type": "push",
-            "radius": 1,
-            "duration": 0.8
-          },
           {
             "type": "selfHeal",
             "ratio": 0.18
@@ -2442,12 +2427,7 @@
           776.2
         ],
         "customHandlerKey": "reksai_burrow",
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.18
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -2728,12 +2708,7 @@
           285.0,
           427.5
         ],
-        "effects": [
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -2971,12 +2946,7 @@
           397.5,
           596.2
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "warwick_hunt"
       }
     },
@@ -3075,12 +3045,7 @@
           397.5,
           596.2
         ],
-        "effects": [
-          {
-            "type": "clone",
-            "ratio": 0.65
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "zed_clone"
       }
     },

@@ -183,7 +183,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "cavalier"
     },
     {
       "id": "coven",
@@ -377,7 +378,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "s5_eternal"
     },
     {
       "id": "forgotten",
@@ -440,7 +442,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "god_king"
     },
     {
       "id": "hellion",
@@ -548,7 +551,7 @@
           }
         }
       ],
-      "mechanicKey": null,
+      "mechanicKey": "ironclad_s5",
       "mechanicSpec": {
         "atom": "low_hp_threshold_buff",
         "trigger": "onLowHp"
@@ -643,7 +646,8 @@
       "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "legionnaire"
     },
     {
       "id": "mystic",
@@ -1080,10 +1084,9 @@
         ],
         "effects": [
           {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.0
           }
         ]
       }
@@ -1857,8 +1860,7 @@
           250.0,
           387.5,
           600.0
-        ],
-        "customHandlerKey": "leesin_kick"
+        ]
       }
     },
     {
@@ -1903,13 +1905,7 @@
           310.0,
           480.0
         ],
-        "effects": [
-          {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "farthest"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "thresh_lantern_pull"
       }
     },
@@ -3196,11 +3192,7 @@
           250.0,
           1500.0
         ],
-        "effects": [
-          {
-            "type": "revive"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "viego_possess"
       }
     },

@@ -202,6 +202,21 @@ class TraitMechanics {
     // v7.2.0 newly implemented keys
     'dragonslayer', 'renewer', 'starship', 'prankster', 'sureshot',
     'mixmaster', 'machine_herald', 'heroic', 's17_dark_star', 'synthwave',
+    // v7.3.0 Wave 1 (Sets 1–4) newly implemented keys
+    'avatar', 'battlecast', 'mana_reaver', 'paragon', 'mercenary_s3',
+    // v7.3.0 Waves 2–5 (Sets 5–19) newly implemented keys (total 569/569 traits covered)
+    's5_eternal', 'god_king', 'ironclad_s5', 'legionnaire',
+    'arsenal', 'civilian', 'quickdraw', 'supers',
+    'multicaster', 'big_shot', 'breakout', 'maestro',
+    'behemoth', 'fated', 'mythic', 'spirit_walker', 'warden',
+    'arcana', 'druid', 'witchcraft',
+    'experiment', 'pit_fighter', 'watcher',
+    'amp_s14', 'anima_squad_s14', 'cyberboss', 'divinicorp', 'overlord', 'techie', 'virus',
+    'heavyweight', 'rogue_captain', 'rosemother', 'stance_master',
+    'assimilator', 'chainbreaker', 'disruptor', 's16_eternal', 'hexmech', 'huntress', 'ixtal', 'rune_mage',
+    'arbiter', 'gun_goddess', 'dark_lady', 'doomer', 'eradicator', 'marauder', 'nova', 'party_animal', 'redeemer', 'replicator',
+    'adaptor', 'attuned', 'caustic', 'greenfather', 'monolith', 'primal', 'thornmaiden',
+    'beat_master', 'goth', 'melodic_heart', 'producer', 'windblessed',
   };
 
   /// Maps each [TraitDefinition.mechanicKey] in [set] to all trait IDs that use it.
@@ -292,6 +307,18 @@ class TraitMechanics {
     final crTier = mech('crystal_cap');
     if (crTier > 0 && has('crystal')) {
       u.maxHitDamageCap = crTier >= 2 ? 60.0 : 100.0;
+    }
+
+    // Avatar (S2 Lux): empowered elemental incarnation (+30 AP & +2 mana/s)
+    if (mech('avatar') > 0 && hasMech('avatar')) {
+      u.ap += 30.0;
+      u.manaPerSec += 2.0;
+    }
+
+    // Mercenary (S3 Gangplank/Miss Fortune): upgraded abilities (+15% damageAmp, +20 AP)
+    if (mech('mercenary_s3') > 0 && hasMech('mercenary_s3')) {
+      u.damageAmp += 0.15;
+      u.ap += 20.0;
     }
 
     // Sniper / Deadeye / Longshot / Swiftshot: bonus damage per hex distance
@@ -1028,6 +1055,203 @@ class TraitMechanics {
         u.modelScale = max(u.modelScale, 1.25);
         u.damageAmp += 0.20;
       }
+    }
+    // v7.3.0: Waves 2–5 (Sets 5–19) start-of-combat trait stats
+    void addAs(double pct) {
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + pct)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    void addHp(double flat) {
+      u.maxHp += flat;
+      u.hp = u.maxHp;
+      u.displayHp = u.maxHp;
+    }
+    if (mech('s5_eternal') > 0 && hasMech('s5_eternal')) {
+      addAs(0.25);
+      u.shield += u.maxHp * 0.15 * u.healingShieldMult;
+    }
+    if (mech('god_king') > 0 && hasMech('god_king')) {
+      u.damageAmp += 0.22;
+    }
+    if (mech('ironclad_s5') > 0) {
+      u.armor += 30.0 * mech('ironclad_s5');
+    }
+    if (mech('legionnaire') > 0 && hasMech('legionnaire')) {
+      final t = mech('legionnaire');
+      addAs(0.18 * t);
+      u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
+    }
+    if (mech('arsenal') > 0 && hasMech('arsenal')) {
+      u.ad += 25.0;
+      u.damageAmp += 0.12;
+    }
+    if (mech('breakout') > 0 && hasMech('breakout')) {
+      addAs(0.20);
+      u.lifesteal = (u.lifesteal + 0.15).clamp(0.0, 0.65);
+    }
+    if (mech('maestro') > 0 && hasMech('maestro')) {
+      u.ad += 35.0;
+    }
+    if (mech('fated') > 0 && hasMech('fated')) {
+      final t = mech('fated');
+      addHp(120.0 * t);
+      u.ap += 12.0 * t;
+    }
+    if (mech('mythic') > 0 && hasMech('mythic')) {
+      final t = mech('mythic');
+      addHp(100.0 * t);
+      u.ad += 10.0 * t;
+      u.ap += 12.0 * t;
+    }
+    if (mech('warden') > 0 && hasMech('warden')) {
+      u.damageReduction = (u.damageReduction + 0.14 * mech('warden')).clamp(0.0, 0.72);
+    }
+    if (mech('arcana') > 0) {
+      final t = mech('arcana');
+      u.damageAmp += 0.08 * t;
+      u.ap += 10.0 * t;
+    }
+    if (mech('druid') > 0 && hasMech('druid')) {
+      u.armor += 45.0;
+      u.mr += 45.0;
+      addHp(250.0);
+    }
+    if (mech('experiment') > 0 && hasMech('experiment')) {
+      addHp(150.0 * mech('experiment'));
+    }
+    if (mech('pit_fighter') > 0 && hasMech('pit_fighter')) {
+      final t = mech('pit_fighter');
+      u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+      u.trueDamageRatio = (u.trueDamageRatio + 0.10 * t).clamp(0.0, 0.75);
+    }
+    if (mech('watcher') > 0 && hasMech('watcher')) {
+      u.damageReduction = (u.damageReduction + 0.15 * mech('watcher')).clamp(0.0, 0.72);
+    }
+    if (mech('amp_s14') > 0 && hasMech('amp_s14')) {
+      final t = mech('amp_s14');
+      addHp(100.0 * t);
+      u.damageAmp += 0.10 * t;
+    }
+    if (mech('cyberboss') > 0 && hasMech('cyberboss')) {
+      final t = mech('cyberboss');
+      addHp(u.maxHp * 0.18 * t);
+      u.ap += 22.0 * t;
+    }
+    if (mech('divinicorp') > 0) {
+      final t = mech('divinicorp');
+      u.armor += 12.0 * t;
+      u.mr += 12.0 * t;
+      u.ap += 10.0 * t;
+    }
+    if (mech('overlord') > 0 && hasMech('overlord')) {
+      addHp(350.0);
+      u.ad += 35.0;
+    }
+    if (mech('virus') > 0 && hasMech('virus')) {
+      addHp(300.0);
+      u.ap += 25.0;
+    }
+    if (mech('heavyweight') > 0 && hasMech('heavyweight')) {
+      final t = mech('heavyweight');
+      addHp(200.0 * t);
+      u.ad += u.maxHp * 0.025 * t;
+    }
+    if (mech('rogue_captain') > 0 && hasMech('rogue_captain')) {
+      u.trueDamageRatio = (u.trueDamageRatio + 0.15).clamp(0.0, 0.75);
+    }
+    if (mech('stance_master') > 0 && hasMech('stance_master')) {
+      addAs(0.25);
+      u.critChance = (u.critChance + 0.20).clamp(0.0, 1.0);
+      u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+    }
+    if (mech('assimilator') > 0 && hasMech('assimilator')) {
+      if (u.ad >= u.ap * 0.7) {
+        u.ad += 20.0;
+      } else {
+        u.ap += 25.0;
+      }
+    }
+    if (mech('chainbreaker') > 0 && hasMech('chainbreaker')) {
+      u.ap += 25.0;
+      u.damageAmp += 0.10;
+    }
+    if (mech('hexmech') > 0 && hasMech('hexmech')) {
+      addHp(280.0);
+      u.ad += 25.0;
+      u.shield += u.maxHp * 0.22 * u.healingShieldMult;
+    }
+    if (mech('huntress') > 0 && hasMech('huntress')) {
+      u.dodgeChance = max(u.dodgeChance, 0.18);
+      u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+    }
+    if (mech('ixtal') > 0 && hasMech('ixtal')) {
+      final t = mech('ixtal');
+      addHp(140.0 * t);
+      u.damageAmp += 0.08 * t;
+    }
+    if (mech('rune_mage') > 0 && hasMech('rune_mage')) {
+      u.ap += 12.0 * max(1, activeTraitCount);
+    }
+    if (mech('arbiter') > 0) {
+      u.damageAmp += 0.08 * mech('arbiter');
+    }
+    if (mech('gun_goddess') > 0 && hasMech('gun_goddess')) {
+      u.ad += 22.0;
+      u.ap += 22.0;
+      addAs(0.20);
+    }
+    if (mech('dark_lady') > 0) {
+      u.damageReduction = (u.damageReduction + 0.08).clamp(0.0, 0.72);
+    }
+    if (mech('marauder') > 0) {
+      final t = mech('marauder');
+      u.lifesteal = (u.lifesteal + 0.05).clamp(0.0, 0.65);
+      if (hasMech('marauder')) {
+        u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
+        u.ad += 15.0 * t;
+        u.ap += 15.0 * t;
+      }
+    }
+    if (mech('nova') > 0 && hasMech('nova')) {
+      u.shield += u.maxHp * (0.14 + 0.06 * mech('nova')) * u.healingShieldMult;
+    }
+    if (mech('redeemer') > 0) {
+      addAs((0.02 * max(1, activeTraitCount)).clamp(0.02, 0.25));
+    }
+    if (mech('adaptor') > 0 && hasMech('adaptor')) {
+      final t = mech('adaptor');
+      if (u.ad >= u.ap * 0.7) {
+        u.ad += 18.0 * t;
+      } else {
+        u.ap += 22.0 * t;
+      }
+    }
+    if (mech('greenfather') > 0 && hasMech('greenfather')) {
+      u.shield += 260.0 * u.healingShieldMult;
+      u.ap += 25.0;
+    }
+    if (mech('monolith') > 0 && hasMech('monolith')) {
+      final t = mech('monolith');
+      u.armor += 25.0 * t;
+      u.mr += 25.0 * t;
+    }
+    if (mech('primal') > 0 && hasMech('primal')) {
+      final t = mech('primal');
+      addHp(120.0 * t);
+      addAs(0.12 * t);
+    }
+    if (mech('thornmaiden') > 0) {
+      u.damageReduction = (u.damageReduction + 0.09).clamp(0.0, 0.72);
+      if (hasMech('thornmaiden')) u.ap += 25.0;
+    }
+    if (mech('melodic_heart') > 0 && hasMech('melodic_heart')) {
+      u.armor += 35.0;
+      u.mr += 35.0;
+      u.untargetableTimer = max(u.untargetableTimer, 1.5);
+    }
+    if (mech('producer') > 0 && hasMech('producer')) {
+      u.ap += 30.0;
+      u.manaPerSec += 3.0;
     }
   }
 
@@ -1820,6 +2044,55 @@ class TraitMechanics {
         sorted[1].asBuffAmount = max(sorted[1].asBuffAmount, 0.25);
         sorted[1].asBuffTimer = max(sorted[1].asBuffTimer, 8.0);
       }
+      // v7.3.0: Doomer & Eradicator (S17) shred & sunder all enemies at combat start
+      if ((mechs['doomer'] ?? 0) > 0 || (mechs['eradicator'] ?? 0) > 0) {
+        for (final e in enemies) {
+          e.sunderTimer = max(e.sunderTimer, 6.0);
+          e.shredTimer = max(e.shredTimer, 6.0);
+        }
+      }
+      // v7.3.0: Windblessed (S19 Janna) knocks up 1 random enemy for 1.5s at start
+      if ((mechs['windblessed'] ?? 0) > 0 && enemies.isNotEmpty) {
+        final target = enemies[rng.nextInt(enemies.length)];
+        applyCc(target, CcType.knockup, 1.5);
+      }
+      // v7.3.0: Supers (S8) teamwide damage amp scaling with number of 3★ units
+      if ((mechs['supers'] ?? 0) > 0) {
+        final threeStarCnt = allies.where((a) => a.starLevel >= 3).length;
+        final ampGain = (0.08 + 0.03 * threeStarCnt).clamp(0.08, 0.35);
+        for (final a in allies) {
+          a.damageAmp += ampGain;
+        }
+      }
+      // v7.3.0: Rosemother (S15) / Thornmaiden (S18) / Greenfather (S18) helper summons
+      if ((mechs['rosemother'] ?? 0) > 0 || (mechs['thornmaiden'] ?? 0) > 0) {
+        final anchor = allies.first;
+        spawnSummon(
+          team: team,
+          name: 'Cây Gai',
+          spriteKey: 'jade_statue',
+          row: anchor.row,
+          col: anchor.col,
+          hp: 340.0,
+          ad: 42.0,
+          range: 3,
+          color: const Color(0xFF4ADE80),
+        );
+      }
+      if ((mechs['greenfather'] ?? 0) > 0) {
+        final anchor = allies.first;
+        spawnSummon(
+          team: team,
+          name: 'Daisy',
+          spriteKey: 'mech_bear',
+          row: anchor.row,
+          col: anchor.col,
+          hp: 850.0,
+          ad: 65.0,
+          range: 1,
+          color: const Color(0xFF22C55E),
+        );
+      }
     }
   }
 
@@ -2072,6 +2345,45 @@ class TraitMechanics {
           u.traitTimers['sureshot'] = rem;
         }
       }
+
+      // v7.3.0: Civilian (S8) while alive grants +5*tier mana to all alive allies every 2.5s
+      final civTier = tm['civilian'] ?? 0;
+      if (civTier > 0 && hasMech('civilian')) {
+        final rem = (u.traitTimers['civilian'] ?? 2.5) - dt;
+        if (rem <= 0) {
+          u.traitTimers['civilian'] = 2.5;
+          final manaGain = 5.0 * civTier;
+          for (final a in units.where((x) => x.alive && x.team == u.team && x.maxMana > 0)) {
+            a.mana = min(a.maxMana, a.mana + manaGain);
+          }
+        } else {
+          u.traitTimers['civilian'] = rem;
+        }
+      }
+
+      // v7.3.0: Anima Squad (S14) fires weapon volley every 4s
+      final animaTier = tm['anima_squad_s14'] ?? 0;
+      if (animaTier > 0 && hasMech('anima_squad_s14')) {
+        final rem = (u.traitTimers['anima_squad_s14'] ?? 4.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['anima_squad_s14'] = 4.0;
+          final enemies = units.where((e) => e.alive && e.team != u.team).toList();
+          if (enemies.isNotEmpty) {
+            final target = enemies[u.attackCount % enemies.length];
+            applyDamage(u, target, 75.0 * animaTier, isMagic: true);
+            effects.add(VisualEffect(
+              type: VfxType.burst,
+              row: target.visualRow,
+              col: target.visualCol,
+              radiusHex: 0.85,
+              color: const Color(0xFF38BDF8),
+              duration: 0.28,
+            ));
+          }
+        } else {
+          u.traitTimers['anima_squad_s14'] = rem;
+        }
+      }
     }
   }
 
@@ -2156,6 +2468,64 @@ class TraitMechanics {
         applyDamage(attacker, e, 65.0 * (attacker.ap / 100.0),
             isMagic: false, isTrue: true);
       }
+    }
+    // v7.3.0: Mana-Reaver (S3) drains target mana on attack (simulating +30% mana cost)
+    if ((teamMechs['mana_reaver'] ?? 0) > 0 &&
+        hasMech('mana_reaver') &&
+        target.alive &&
+        target.maxMana > 0) {
+      target.mana = max(0.0, target.mana - 12.0);
+    }
+    // v7.3.0: Battlecast (S3) every 3 attacks heals if <50% HP, else deals magic damage
+    final bcTier = teamMechs['battlecast'] ?? 0;
+    if (bcTier > 0 && hasMech('battlecast') && target.alive) {
+      final hits = (attacker.traitCounters['bc_hits'] ?? 0) + 1;
+      if (hits >= 3) {
+        attacker.traitCounters['bc_hits'] = 0;
+        final val = switch (bcTier) {
+          1 => 70.0,
+          2 => 160.0,
+          3 => 320.0,
+          _ => 600.0,
+        };
+        if (attacker.hp < attacker.maxHp * 0.5) {
+          healUnit(attacker, attacker, val);
+        } else {
+          applyDamage(attacker, target, val, isMagic: true);
+        }
+      } else {
+        attacker.traitCounters['bc_hits'] = hits;
+      }
+    }
+    // v7.3.0: Quickdraw (S8) every 3 attacks fires bonus magic bolt
+    final qdTier = teamMechs['quickdraw'] ?? 0;
+    if (qdTier > 0 && hasMech('quickdraw') && attacker.attackCount % 3 == 0 && target.alive) {
+      applyDamage(attacker, target, 55.0 * qdTier, isMagic: true);
+    }
+    // v7.3.0: Experiment (S13) every 3 attacks deals bonus magic dmg
+    final expTier = teamMechs['experiment'] ?? 0;
+    if (expTier > 0 && hasMech('experiment') && attacker.attackCount % 3 == 0 && target.alive) {
+      applyDamage(attacker, target, 50.0 * expTier, isMagic: true);
+    }
+    // v7.3.0: Eternal (S16 Kindred) every 3rd attack Wolf bites for 90% AD
+    if ((teamMechs['s16_eternal'] ?? 0) > 0 &&
+        hasMech('s16_eternal') &&
+        attacker.attackCount % 3 == 0 &&
+        target.alive) {
+      applyDamage(attacker, target, attacker.ad * 0.90, isMagic: false, canCrit: true);
+    }
+    // v7.3.0: Caustic (S18) sunder & shred on attack
+    if ((teamMechs['caustic'] ?? 0) > 0 && hasMech('caustic') && target.alive) {
+      target.sunderTimer = max(target.sunderTimer, 4.0);
+      target.shredTimer = max(target.shredTimer, 4.0);
+    }
+    // v7.3.0: Goth (S19 Zeri) every 2 attacks bat heal + magic dmg
+    if ((teamMechs['goth'] ?? 0) > 0 &&
+        hasMech('goth') &&
+        attacker.attackCount % 2 == 0 &&
+        target.alive) {
+      healUnit(attacker, attacker, 35.0);
+      applyDamage(attacker, target, 45.0, isMagic: true);
     }
   }
 
@@ -2284,6 +2654,41 @@ class TraitMechanics {
         a.asBuffTimer = max(a.asBuffTimer, 5.0);
       }
     }
+    // v7.3.0: Big Shot (S10) gain AD on cast (capped at 4 procs)
+    final bsTier = teamMechs['big_shot'] ?? 0;
+    if (bsTier > 0 && hasMech('big_shot')) {
+      final procs = caster.traitCounters['big_shot'] ?? 0;
+      if (procs < 4) {
+        caster.traitCounters['big_shot'] = procs + 1;
+        caster.ad += 18.0 * bsTier;
+      }
+    }
+    // v7.3.0: Witchcraft (S12) curse target with shred/sunder + magic dmg
+    final wcTier = teamMechs['witchcraft'] ?? 0;
+    if (wcTier > 0 && hasMech('witchcraft') && primaryTarget.alive) {
+      primaryTarget.shredTimer = max(primaryTarget.shredTimer, 4.0);
+      primaryTarget.sunderTimer = max(primaryTarget.sunderTimer, 4.0);
+      applyDamage(caster, primaryTarget, 50.0 * wcTier, isMagic: true);
+    }
+    // v7.3.0: Techie (S14) & Disruptor (S16) dazzle target on cast
+    if (((teamMechs['techie'] ?? 0) > 0 && hasMech('techie')) ||
+        ((teamMechs['disruptor'] ?? 0) > 0 && hasMech('disruptor'))) {
+      if (primaryTarget.alive) {
+        primaryTarget.dazzledTimer = max(primaryTarget.dazzledTimer, 4.0);
+      }
+    }
+    // v7.3.0: Chainbreaker (S16 Sylas) shield on cast
+    if ((teamMechs['chainbreaker'] ?? 0) > 0 && hasMech('chainbreaker')) {
+      caster.shield += 180.0 * caster.healingShieldMult;
+    }
+    // v7.3.0: Attuned (S18 Alune) cycles moon phase on cast (odd: +18 AP, even: heal 14% maxHp)
+    if ((teamMechs['attuned'] ?? 0) > 0 && hasMech('attuned')) {
+      if (caster.castCount.isOdd) {
+        caster.ap += 18.0;
+      } else {
+        healUnit(caster, caster, caster.maxHp * 0.14);
+      }
+    }
   }
 
   /// Low-HP trait reactions (Rogue dash, Luchador cleanse/heal, Mosher berserk, Rock surge, Prankster, Heroic, Synthwave).
@@ -2380,6 +2785,45 @@ class TraitMechanics {
         target.triggeredLowHpTraits.add('synthwave')) {
       final amt = max(220.0, target.combatHealAndShieldReceived * 0.40);
       target.shield += amt * target.healingShieldMult;
+    }
+    // v7.3.0: Spirit Walker (S11) <=50% HP cleanse CC, heal 35% maxHp, +40% AS
+    if (hpPct <= 0.50 &&
+        (teamMechs['spirit_walker'] ?? 0) > 0 &&
+        hasMech('spirit_walker') &&
+        target.triggeredLowHpTraits.add('spirit_walker')) {
+      target.stunTimer = 0;
+      target.freezeTimer = 0;
+      target.knockupTimer = 0;
+      healUnit(target, target, target.maxHp * 0.35);
+      target.asBuffAmount = max(target.asBuffAmount, 0.40);
+      target.asBuffTimer = max(target.asBuffTimer, 6.0);
+    }
+    // v7.3.0: Party Animal (S17) <=45% HP untargetable + heal 25% maxHp
+    if (hpPct <= 0.45 &&
+        (teamMechs['party_animal'] ?? 0) > 0 &&
+        hasMech('party_animal') &&
+        target.triggeredLowHpTraits.add('party_animal')) {
+      target.untargetableTimer = max(target.untargetableTimer, 1.0);
+      healUnit(target, target, target.maxHp * 0.25);
+    }
+    // v7.3.0: Beat Master (S19 Rell) <=50% HP heal 40% maxHp and -25 maxMana
+    if (hpPct <= 0.50 &&
+        (teamMechs['beat_master'] ?? 0) > 0 &&
+        hasMech('beat_master') &&
+        target.triggeredLowHpTraits.add('beat_master')) {
+      healUnit(target, target, target.maxHp * 0.40);
+      if (target.maxMana > 0) {
+        target.maxMana = max(20.0, target.maxMana - 25.0);
+        target.mana = min(target.mana, target.maxMana);
+      }
+    }
+    // v7.3.0: Virus (S14 Zac) <=50% HP heal 30% maxHp and gain +150 maxHp
+    if (hpPct <= 0.50 &&
+        (teamMechs['virus'] ?? 0) > 0 &&
+        hasMech('virus') &&
+        target.triggeredLowHpTraits.add('virus')) {
+      target.maxHp += 150.0;
+      healUnit(target, target, target.maxHp * 0.30);
     }
   }
 
@@ -2500,6 +2944,19 @@ class TraitMechanics {
     if ((teamMechs['honeymancy'] ?? 0) > 0 && deadUnit.beeCount > 0 && allies.isNotEmpty) {
       final target = allies.first;
       target.beeCount += deadUnit.beeCount;
+    }
+    // v7.3.0: Behemoth (S11) on death transfers +30*tier Armor & MR to nearest alive Behemoth ally
+    final behTier = teamMechs['behemoth'] ?? 0;
+    if (behTier > 0 && hasMech('behemoth')) {
+      final behAllies = allies
+          .where((a) => unitHasMechanic(a, 'behemoth', mechTraitIds))
+          .toList()
+        ..sort((a, b) => HexGrid.hexDistance(deadUnit.row, deadUnit.col, a.row, a.col)
+            .compareTo(HexGrid.hexDistance(deadUnit.row, deadUnit.col, b.row, b.col)));
+      if (behAllies.isNotEmpty) {
+        behAllies.first.armor += 30.0 * behTier;
+        behAllies.first.mr += 30.0 * behTier;
+      }
     }
   }
 

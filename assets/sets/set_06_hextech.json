@@ -1718,13 +1718,7 @@
           300.0,
           900.0
         ],
-        "effects": [
-          {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "farthest"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "blitzcrank_hook"
       }
     },
@@ -2339,13 +2333,7 @@
           950.0,
           1050.0
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "hp",
-            "value": 30
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "chogath_feast_hp"
       },
       "slots": 2
@@ -2477,7 +2465,6 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "summonId": "turret",
-        "customHandlerKey": "heimer_turret_upgrade",
         "starScaling": [
           300,
           450,

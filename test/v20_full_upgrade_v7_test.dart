@@ -320,9 +320,16 @@ void main() {
       yuuEng.tick(1 / 30);
       expect(ally.hp, greaterThan(hpBefore), reason: 'Yuumi healTeam must restore ally HP');
 
-      // 4. Veigar permanentStack
+      // 4. Veigar permanentStack (on spell kill)
       final pVei = _makePlayer('p0', [
-        UnitInstance(id: 'vg', championId: 's4_veigar', starLevel: 2, boardRow: 6, boardCol: 3),
+        UnitInstance(
+          id: 'vg',
+          championId: 's4_veigar',
+          starLevel: 2,
+          boardRow: 6,
+          boardCol: 3,
+          itemIds: const ['rabadons'],
+        ),
       ]);
       final pWeak = _makePlayer(
         'p1',

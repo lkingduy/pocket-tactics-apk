@@ -139,7 +139,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "beat_master"
     },
     {
       "id": "bodyguard",
@@ -381,7 +382,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "country"
     },
     {
       "id": "disco",
@@ -574,7 +576,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "goth"
     },
     {
       "id": "gu_feng",
@@ -1151,7 +1154,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "melodic_heart"
     },
     {
       "id": "one_monster_band",
@@ -1291,7 +1295,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "producer"
     },
     {
       "id": "rnb",
@@ -1677,7 +1682,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "windblessed"
     }
   ],
   "champions": [
@@ -2326,12 +2332,7 @@
           517.5,
           776.2
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "briar_frenzy_leap"
       }
     },
@@ -2562,7 +2563,6 @@
             "duration": 0.9
           }
         ],
-        "customHandlerKey": "elise_spider_form",
         "starScaling": [
           195,
           292,
@@ -3557,13 +3557,7 @@
           517.5,
           776.2
         ],
-        "effects": [
-          {
-            "type": "push",
-            "radius": 1,
-            "duration": 0.8
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "ksante_knockout"
       }
     },
@@ -3727,7 +3721,7 @@
       "armor": 65,
       "mr": 65,
       "startMana": 0,
-      "maxMana": 25,
+      "maxMana": 40,
       "spriteArchetype": "assassin",
       "primaryColor": "#E879F9",
       "secondaryColor": "#1E293B",
@@ -4170,13 +4164,7 @@
           292.5,
           438.8
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ap",
-            "value": 3
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -4226,8 +4214,7 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
-        ],
-        "customHandlerKey": "nidalee_cougar_form"
+        ]
       }
     },
     {
@@ -5233,7 +5220,6 @@
             "ratio": 0.14
           }
         ],
-        "customHandlerKey": "thresh_lantern_pull",
         "starScaling": [
           455,
           682,
@@ -5562,13 +5548,7 @@
           517.5,
           776.2
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ad",
-            "value": 3
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "viego_possess"
       }
     },

@@ -199,7 +199,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "arsenal"
     },
     {
       "id": "brawler",
@@ -287,7 +288,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "mechanicKey": "civilian"
     },
     {
       "id": "corrupted",
@@ -820,7 +822,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "quickdraw"
     },
     {
       "id": "renegade",
@@ -860,7 +863,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "renegade"
     },
     {
       "id": "spellslinger",
@@ -982,7 +986,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "supers"
     },
     {
       "id": "sureshot",
@@ -2171,7 +2176,7 @@
       "ability": {
         "name": "Chế Độ: Đồ Sát",
         "type": "spinWhirlwind",
-        "description": "Twisted Fate rút lá bài và bắt đầu rút thêm một lá sau mỗi đòn tấn công cơ bản. Sau 7 giây, Twisted Fate ném ra tất cả số bài đã rút, mỗi lá gây 455/682.5/1023.8 sát thương phép. Lá bài cuối cùng được ném ra là bài đỏ, gây 455/682.5/1023.8 sát thương phép lên những kẻ địch gần đó.",
+        "description": "Zed phân thân bóng tối ra sau lưng mục tiêu, xoay phi tiêu gây 455/682.5/1023.8 sát thương vật lý lên kẻ địch xung quanh.",
         "power": 455,
         "isMagic": true,
         "radius": 2,
@@ -2829,7 +2834,6 @@
         "shieldPower": 244.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
-        "customHandlerKey": "blitzcrank_hook",
         "starScaling": [
           195,
           292,
@@ -2974,8 +2978,7 @@
           265.0,
           397.5,
           596.2
-        ],
-        "customHandlerKey": "leesin_kick"
+        ]
       }
     },
     {
@@ -3106,15 +3109,7 @@
           336.0,
           504.0
         ],
-        "effects": [
-          {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
-          }
-        ],
-        "customHandlerKey": "chogath_feast_hp"
+        "effects": []
       }
     },
     {

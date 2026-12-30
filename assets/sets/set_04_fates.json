@@ -1007,12 +1007,6 @@
         ],
         "effects": [
           {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
-          },
-          {
             "type": "selfHeal",
             "ratio": 0.18
           }
@@ -1308,9 +1302,9 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Da Dày",
-        "type": "aoeBlast",
-        "description": "Giảm 283 / 438.7 / 679.2 sát thương nhận vào từ mọi nguồn.",
-        "power": 283,
+        "type": "shieldBuff",
+        "description": "Tạo 250 / 380 / 575 Lá Chắn và giảm sát thương nhận vào từ mọi nguồn.",
+        "power": 250,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -1319,15 +1313,15 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 250.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          283.0,
-          438.7,
-          679.2
+          250.0,
+          380.0,
+          575.0
         ],
-        "customHandlerKey": "tahm_kench_devour"
+        "targeting": "self"
       }
     },
     {
@@ -1912,10 +1906,9 @@
         ],
         "effects": [
           {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.0
           }
         ]
       }
@@ -2002,7 +1995,6 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "lowestHpAlly",
-        "customHandlerKey": "thresh_lantern_pull",
         "starScaling": [
           265,
           398,
@@ -2577,8 +2569,8 @@
       "ability": {
         "name": "Dạ Hoa Công Kích",
         "type": "singleNuke",
-        "description": "Tung chưởng vào kẻ địch thấp Máu nhất, gây 500 / 775 / 1200 sát thương phép. Nếu mục tiêu bị tiêu diệt, vĩnh viễn nhận thêm 1/2 Sức Mạnh Phép Thuật.",
-        "power": 500,
+        "description": "Tung chưởng vào kẻ địch thấp Máu nhất, gây 475 / 675 / 1000 sát thương phép. Nếu mục tiêu bị tiêu diệt, vĩnh viễn nhận thêm 1 / 1 / 2 Sức Mạnh Phép Thuật.",
+        "power": 475,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2592,17 +2584,11 @@
         "vfxStyle": "nature",
         "targeting": "lowestHp",
         "starScaling": [
-          500.0,
-          775.0,
-          1200.0
+          475.0,
+          675.0,
+          1000.0
         ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ap",
-            "value": 3
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "veigar_perm_ap"
       }
     },
@@ -2807,8 +2793,8 @@
       "ability": {
         "name": "Chú Tâm Tiễn",
         "type": "multiShot",
-        "description": "Nhận 40% Tốc đánh trong 5 giây và các đòn đánh bắn ra một loạt mũi tên gây.",
-        "power": 455,
+        "description": "Nhận 50% Tốc đánh trong 5 giây và bắn loạt tên gây 240 / 360 / 600 sát thương vật lý.",
+        "power": 240,
         "isMagic": false,
         "radius": 2,
         "ccType": "none",
@@ -2821,9 +2807,9 @@
         "asBuff": 0.5,
         "vfxStyle": "fire",
         "starScaling": [
-          455,
-          682,
-          1024
+          240.0,
+          360.0,
+          600.0
         ]
       }
     },
@@ -2887,7 +2873,7 @@
       "armor": 20,
       "mr": 20,
       "startMana": 0,
-      "maxMana": 30,
+      "maxMana": 40,
       "spriteArchetype": "gun",
       "primaryColor": "#DC2626",
       "secondaryColor": "#1E293B",
@@ -2895,8 +2881,8 @@
       "ability": {
         "name": "Lời Thì Thầm",
         "type": "multiShot",
-        "description": "Nội Tại: Tốc độ đánh cố định ở 0.9/1.2 lần mỗi giây. Chuyển mỗi 1% Tốc Độ Đánh cộng thêm thành 0.8 Sức Mạnh Công Kích. Nội Tại: Mỗi phát bắn thứ tư gây Sức Mạnh Công Kích.",
-        "power": 455,
+        "description": "Nội Tại: Tốc độ đánh cố định, chuyển tốc đánh cộng thêm thành SMCK. Mỗi phát bắn thứ tư gây 380 / 570 / 1100 sát thương vật lý.",
+        "power": 380,
         "isMagic": false,
         "radius": 2,
         "ccType": "none",
@@ -2909,9 +2895,9 @@
         "asBuff": 0.5,
         "vfxStyle": "default",
         "starScaling": [
-          455,
-          682,
-          1024
+          380.0,
+          570.0,
+          1100.0
         ]
       }
     },
@@ -3146,10 +3132,6 @@
           {
             "type": "untargetable",
             "duration": 0.9
-          },
-          {
-            "type": "execute",
-            "ratio": 0.15
           }
         ]
       }
@@ -3180,7 +3162,7 @@
         "name": "Cơn Đói Vĩnh Cửu",
         "type": "empowerBuff",
         "description": "Nhận 40% Tốc đánh, 40/200% Hút Máu và tăng tốc độ di chuyển cho đến hết giao tranh. Khi ở trong trạng thái này, hắn hú lên ghi tham gia hạ gục, ban cho tất cả đồng minh có chung Tộc/Hệ thêm 60/75/200% Tốc Độ Đánh trong 3 giây.",
-        "power": 455,
+        "power": 150,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -3192,17 +3174,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.5,
         "vfxStyle": "default",
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "warwick_hunt",
         "starScaling": [
-          60,
-          75,
-          200
+          150.0,
+          225.0,
+          450.0
         ]
       }
     },
@@ -3236,7 +3213,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 3.0,
+        "ccDuration": 2.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3397,13 +3374,7 @@
           375.0,
           1000.0
         ],
-        "effects": [
-          {
-            "type": "push",
-            "radius": 1,
-            "duration": 0.8
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "leesin_kick"
       }
     },
@@ -3435,8 +3406,8 @@
         "power": 500,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "stun",
+        "ccDuration": 2.5,
         "sunder": false,
         "shred": false,
         "wound": false,

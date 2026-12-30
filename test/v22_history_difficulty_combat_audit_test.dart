@@ -523,11 +523,11 @@ void main() {
       expect(s19.getTrait('synthwave')!.mechanicKey, 'synthwave');
     });
 
-    test('veigarDarkStar records +3 perm AP on kill and zedShadow spawns real clone', () {
-      final s1 = _loadSet('assets/sets/set_01_classic.json');
+    test('veigarDarkStar records authentic perm AP on kill for S4 Veigar and zedShadow spawns real clone', () {
+      final s4 = _loadSet('assets/sets/set_04_fates.json');
       final veigar = UnitInstance(
         id: 'v1',
-        championId: 's1_veigar',
+        championId: 's4_veigar',
         starLevel: 2,
         boardRow: 6,
         boardCol: 3,
@@ -535,13 +535,13 @@ void main() {
       );
       final weak = UnitInstance(
         id: 'w1',
-        championId: 's1_tristana',
+        championId: 's4_nami',
         starLevel: 1,
         boardRow: 4,
         boardCol: 3,
       );
       final engineV = CombatEngine(
-        set: s1,
+        set: s4,
         player: _makePlayer('h', isHuman: true, units: [veigar]),
         enemyPlayer: _makePlayer('b', isHuman: false, units: [weak]),
         seed: 1,
@@ -549,7 +549,9 @@ void main() {
       final lv = engineV.units.firstWhere((u) => u.sourceUnitId == 'v1');
       lv.mana = lv.maxMana;
       engineV.runToCompletion();
-      expect(engineV.permanentUnitStacks['v1']?['ap'], greaterThanOrEqualTo(3));
+      expect(engineV.permanentUnitStacks['v1']?['ap'], 1);
+
+      final s1 = _loadSet('assets/sets/set_01_classic.json');
 
       final zed = UnitInstance(
         id: 'z1',

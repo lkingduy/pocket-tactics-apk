@@ -264,7 +264,7 @@ class SeasonalItemsData {
       id: 'rad_blue_buff',
       name: 'Bùa Xanh Ánh Sáng',
       shortName: 'BX AS',
-      description: 'Ánh Sáng: +40 SMCK, +50 SMPT, -10 Mana tối đa & hồi Mana cực nhanh.',
+      description: 'Ánh Sáng (Duy nhất): +40 SMCK, +50 SMPT, -20 Mana tối đa (tối thiểu 20) & hồi 20 Mana sau khi tung chiêu.',
       isComponent: false,
       colorHex: '#FEF08A',
       accentHex: '#2563EB',

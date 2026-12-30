@@ -166,7 +166,9 @@ class AbilityEffectPipeline {
           color: caster.accentColor,
           duration: 0.42,
         ));
-        displaceUnit(target, caster.row, caster.col);
+        if (target.ccImmuneTimer <= 0) {
+          displaceUnit(target, caster.row, caster.col);
+        }
         applyDamage(caster, target, power, isMagic: true, canCrit: caster.hasSpellCrit);
         applyCc(target, CcType.stun, max(1.5, ccDur));
         debuff(target);
@@ -174,13 +176,25 @@ class AbilityEffectPipeline {
 
       case 'leesin_kick':
       case 'ksante_knockout':
+        final targetImmune = primaryTarget.ccImmuneTimer > 0;
         final dr = (primaryTarget.row - caster.row).sign;
         final dc = (primaryTarget.col - caster.col).sign;
         final isEdge = primaryTarget.row <= 0 ||
             primaryTarget.row >= HexGrid.rows - 1 ||
             primaryTarget.col <= 0 ||
             primaryTarget.col >= HexGrid.cols - 1;
-        if (isEdge && caster.cost >= 4 && star >= 3) {
+        if (targetImmune) {
+          if (isEdge) {
+            floatingTexts.add(FloatingText(
+              text: 'MIỄN KHỐNG CHẾ',
+              row: primaryTarget.visualRow - 0.3,
+              col: primaryTarget.visualCol,
+              color: const Color(0xFF93C5FD),
+            ));
+          }
+          applyDamage(caster, primaryTarget, power, isMagic: isMagic, isTrue: isTrue);
+          debuff(primaryTarget);
+        } else if (isEdge && caster.cost >= 4 && star >= 3) {
           floatingTexts.add(FloatingText(
             text: 'ĐÁ VĂNG!',
             row: primaryTarget.visualRow - 0.3,
@@ -248,7 +262,7 @@ class AbilityEffectPipeline {
         applyDamage(caster, target, power, isMagic: true, canCrit: caster.hasSpellCrit);
         debuff(target);
         if (wasAlive && !target.alive) {
-          const apGain = 3;
+          final apGain = star >= 3 ? 2 : 1;
           caster.ap += apGain;
           caster.permanentApBonus += apGain;
           recordPermanentStack(caster, 'ap', apGain);
@@ -419,7 +433,9 @@ class AbilityEffectPipeline {
         final destR = (caster.row + (caster.row - primaryTarget.row).sign)
             .clamp(0, HexGrid.rows - 1);
         final destC = primaryTarget.col;
-        displaceUnit(primaryTarget, destR, destC);
+        if (primaryTarget.ccImmuneTimer <= 0) {
+          displaceUnit(primaryTarget, destR, destC);
+        }
         applyDamage(caster, primaryTarget, power, isMagic: true);
         applyCc(primaryTarget, CcType.stun, max(1.2, ccDur));
         debuff(primaryTarget);
@@ -489,6 +505,7 @@ class AbilityEffectPipeline {
     required void Function(CombatUnit unit, String statKey, int amount)
         recordPermanentStack,
     required List<VisualEffect> effects,
+    Set<AbilityEffectType> skipEffectTypes = const {},
   }) {
     final specs = caster.ability.effects;
     if (specs.isEmpty) return;
@@ -497,6 +514,13 @@ class AbilityEffectPipeline {
     final apScale = caster.ap / 100.0;
 
     for (final eff in specs) {
+      if (skipEffectTypes.contains(eff.type)) continue;
+      if (caster.isMageDoubleCast &&
+          (eff.type == AbilityEffectType.permanentStack ||
+              eff.type == AbilityEffectType.revive ||
+              eff.type == AbilityEffectType.transform)) {
+        continue;
+      }
       switch (eff.type) {
         case AbilityEffectType.pull:
           final pullTarget = eff.targetMode == 'farthest'
@@ -507,7 +531,9 @@ class AbilityEffectPipeline {
                   targeting: AbilityTargeting.farthest,
                 )
               : primaryTarget;
-          if (pullTarget.alive && pullTarget.team != caster.team) {
+          if (pullTarget.alive &&
+              pullTarget.team != caster.team &&
+              pullTarget.ccImmuneTimer <= 0) {
             effects.add(VisualEffect(
               type: VfxType.hookChain,
               row: pullTarget.visualRow,
@@ -526,7 +552,9 @@ class AbilityEffectPipeline {
 
         case AbilityEffectType.push:
         case AbilityEffectType.throwUnit:
-          if (primaryTarget.alive && primaryTarget.team != caster.team) {
+          if (primaryTarget.alive &&
+              primaryTarget.team != caster.team &&
+              primaryTarget.ccImmuneTimer <= 0) {
             final dr = (primaryTarget.row - caster.row).sign;
             final dc = (primaryTarget.col - caster.col).sign;
             final dist = eff.radius.clamp(1, 2);
@@ -600,8 +628,10 @@ class AbilityEffectPipeline {
           }
 
         case AbilityEffectType.permanentStack:
+          if (eff.targetMode != 'always' && primaryTarget.alive) break;
           final stat = eff.statKey ?? 'ap';
-          final inc = max(1, eff.value.round());
+          final rawInc = max(1, eff.value.round());
+          final inc = stat == 'hp' ? min(rawInc, 40) : min(rawInc, 3);
           if (stat == 'hp') {
             caster.maxHp += inc;
             caster.hp = min(caster.maxHp, caster.hp + inc);
@@ -639,7 +669,9 @@ class AbilityEffectPipeline {
           );
 
         case AbilityEffectType.revive:
-          caster.hasRevive = true;
+          if (!caster.reviverUsed) {
+            caster.hasRevive = true;
+          }
 
         case AbilityEffectType.summon:
           if (caster.ability.type != AbilityType.summonUnit) {

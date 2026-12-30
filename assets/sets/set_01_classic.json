@@ -901,9 +901,6 @@
           {
             "type": "selfHeal",
             "ratio": 0.14
-          },
-          {
-            "type": "transform"
           }
         ],
         "customHandlerKey": "elise_spider_form",
@@ -1085,13 +1082,7 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "self",
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.5
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "kassadin_mana_steal",
         "starScaling": [
           195,
@@ -1227,11 +1218,7 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "lowestHpAlly",
-        "effects": [
-          {
-            "type": "transform"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "nidalee_cougar_form",
         "starScaling": [
           150,
@@ -1460,13 +1447,7 @@
           375.0,
           562.5
         ],
-        "effects": [
-          {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "farthest"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "blitzcrank_hook"
       }
     },
@@ -1786,16 +1767,7 @@
           258.0,
           387.0
         ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          },
-          {
-            "type": "untargetable",
-            "duration": 0.9
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "reksai_burrow"
       }
     },
@@ -2470,8 +2442,7 @@
           350.0,
           525.0,
           787.5
-        ],
-        "customHandlerKey": "veigar_perm_ap"
+        ]
       }
     },
     {

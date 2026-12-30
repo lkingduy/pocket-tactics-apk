@@ -83,7 +83,8 @@
       "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "battlecast"
     },
     {
       "id": "blademaster",
@@ -438,7 +439,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "mana_reaver"
     },
     {
       "id": "mech_pilot",
@@ -483,7 +485,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "mercenary_s3"
     },
     {
       "id": "mystic",
@@ -536,7 +539,8 @@
       ],
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "mechanicKey": "paragon"
     },
     {
       "id": "protector",
@@ -1778,12 +1782,7 @@
           595.2,
           921.6
         ],
-        "effects": [
-          {
-            "type": "execute",
-            "ratio": 0.15
-          }
-        ]
+        "effects": []
       }
     },
     {
@@ -2153,7 +2152,6 @@
         "shieldPower": 750.0,
         "asBuff": 0.3,
         "vfxStyle": "default",
-        "customHandlerKey": "thresh_lantern_pull",
         "starScaling": [
           600,
           900,
@@ -2789,13 +2787,7 @@
           465.0,
           720.0
         ],
-        "effects": [
-          {
-            "type": "pull",
-            "duration": 1.2,
-            "targetMode": "farthest"
-          }
-        ],
+        "effects": [],
         "customHandlerKey": "blitzcrank_hook"
       }
     },
@@ -3185,24 +3177,24 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Vụ Nổ Độc Hại",
-        "type": "shieldBuff",
-        "description": "Phóng độc vào kẻ địch gần nhất không dính độc, gây 500 / 775 / 1200 sát thương phép trong 14 giây và giảm hiệu quả của các Lá Chắn mới đi 50%.",
-        "power": 500,
+        "type": "singleNuke",
+        "description": "Phóng độc vào kẻ địch gần nhất không dính độc, gây 240 / 360 / 580 sát thương phép, gây Vết thương sâu và giảm hiệu quả Lá Chắn.",
+        "power": 240,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
-        "wound": false,
+        "wound": true,
         "isTrueDamage": false,
-        "shieldPower": 431.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          500.0,
-          775.0,
-          1200.0
+          240.0,
+          360.0,
+          580.0
         ]
       }
     },

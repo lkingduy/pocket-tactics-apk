@@ -1242,16 +1242,12 @@ class CombatEngine {
                 countKey(newAllItems, 'crownguard', radOnly: true)) *
             0.30 +
         countKey(newAllItems, 'crownguard', radOnly: true) * 0.45;
-    final oldBbRed =
-        (countKey(oldAllItems, 'blue_buff') -
-                countKey(oldAllItems, 'blue_buff', radOnly: true)) *
-            10.0 +
-        countKey(oldAllItems, 'blue_buff', radOnly: true) * 20.0;
-    final newBbRed =
-        (countKey(newAllItems, 'blue_buff') -
-                countKey(newAllItems, 'blue_buff', radOnly: true)) *
-            10.0 +
-        countKey(newAllItems, 'blue_buff', radOnly: true) * 20.0;
+    final oldHasRadBb = countKey(oldAllItems, 'blue_buff', radOnly: true) > 0;
+    final oldHasBb = countKey(oldAllItems, 'blue_buff') > 0;
+    final oldBbRed = oldHasRadBb ? 20.0 : (oldHasBb ? 10.0 : 0.0);
+    final newHasRadBb = countKey(newAllItems, 'blue_buff', radOnly: true) > 0;
+    final newHasBb = countKey(newAllItems, 'blue_buff') > 0;
+    final newBbRed = newHasRadBb ? 20.0 : (newHasBb ? 10.0 : 0.0);
     final oldSnipers = countKey(oldAllItems, 'artifact_snipers');
     final newSnipers = countKey(newAllItems, 'artifact_snipers');
     final oldAdaptive = countKey(oldAllItems, 'adaptive_helm');
@@ -1290,7 +1286,7 @@ class CombatEngine {
     final cgShieldDelta = (live.maxHp * newCgMult) - (preMaxHp * oldCgMult);
     if (cgShieldDelta > 0) _addShield(live, cgShieldDelta);
     if (live.maxMana > 0 && (newBbRed - oldBbRed) != 0) {
-      live.maxMana = max(10.0, live.maxMana - (newBbRed - oldBbRed));
+      live.maxMana = (live.maxMana - (newBbRed - oldBbRed)).clamp(20.0, 220.0);
       live.mana = min(live.mana, live.maxMana);
     }
     if (startManaDelta > 0 && live.maxMana > 0) {
@@ -2184,7 +2180,7 @@ class CombatEngine {
       }
       if (u.manazaneTimer > 0) {
         u.manazaneTimer = max(0, u.manazaneTimer - dt);
-        if (u.maxMana > 0) {
+        if (u.maxMana > 0 && u.manaLockTimer <= 0 && !u.isStunned) {
           u.mana = min(u.maxMana, u.mana + 24.0 * dt);
         }
       }
@@ -2628,9 +2624,7 @@ class CombatEngine {
         u.manaLockTimer = 0.85;
         _castAbility(u, target);
         if (u.hasBlueBuff) {
-          final bbRefund =
-              (u.blueBuffCount - u.radiantBlueBuffCount) * 10.0 +
-                  u.radiantBlueBuffCount * 20.0;
+          final bbRefund = u.radiantBlueBuffCount > 0 ? 20.0 : 10.0;
           u.mana = min(u.maxMana, u.mana + bbRefund);
         }
         if (u.hasManazane && !u.manazaneTriggered) {
@@ -2902,7 +2896,18 @@ class CombatEngine {
   }) {
     if (!target.alive) return;
     final elem = attacker.combatProfile.element;
-    _applyDamage(attacker, target, attacker.ad, isMagic: false, canCrit: true);
+    final paragonActive = (_teamMechanics[attacker.team]?['paragon'] ?? 0) > 0;
+    if (paragonActive) {
+      if (TraitMechanics.unitHasMechanic(attacker, 'star_guardian', _mechTraitIds)) {
+        _applyDamage(attacker, target, attacker.ad * 0.65, isMagic: true, canCrit: true);
+        _applyDamage(attacker, target, attacker.ad * 0.35,
+            isMagic: false, canCrit: true, isTrue: true);
+      } else {
+        _applyDamage(attacker, target, attacker.ad, isMagic: true, canCrit: true);
+      }
+    } else {
+      _applyDamage(attacker, target, attacker.ad, isMagic: false, canCrit: true);
+    }
     if (spawnImpactVfx) {
       _spawnElementalHitSpark(target, elem, radius: 0.36);
     }
@@ -3730,6 +3735,34 @@ class CombatEngine {
       }
     }
 
+    // Compute secondary effect types already executed by the primary handler to prevent double-triggering.
+    final skipEffectTypes = <AbilityEffectType>{};
+    final sig = caster.combatProfile.signature;
+    final customKey = caster.ability.customHandlerKey;
+    if ((handledCustom && (customKey == 'veigar_perm_ap' || customKey == 'chogath_feast_hp')) ||
+        (!handledCustom && sig == SignatureSkill.veigarDarkStar)) {
+      skipEffectTypes.add(AbilityEffectType.permanentStack);
+    }
+    if ((handledCustom && (customKey == 'leesin_kick' || customKey == 'ksante_knockout')) ||
+        (!handledCustom && sig == SignatureSkill.leeSinKick)) {
+      skipEffectTypes.add(AbilityEffectType.push);
+      skipEffectTypes.add(AbilityEffectType.throwUnit);
+    }
+    if ((handledCustom && (customKey == 'blitzcrank_hook' || customKey == 'thresh_lantern_pull')) ||
+        (!handledCustom && sig == SignatureSkill.hookPull)) {
+      skipEffectTypes.add(AbilityEffectType.pull);
+    }
+    if ((handledCustom && customKey == 'zed_clone') ||
+        (!handledCustom && sig == SignatureSkill.zedShadow && caster.championId.contains('zed'))) {
+      skipEffectTypes.add(AbilityEffectType.clone);
+    }
+    if (handledCustom && customKey == 'kassadin_mana_steal') {
+      skipEffectTypes.add(AbilityEffectType.manaDrain);
+    }
+    if (handledCustom && (customKey == 'elise_spider_form' || customKey == 'nidalee_cougar_form')) {
+      skipEffectTypes.add(AbilityEffectType.transform);
+    }
+
     // Execute composable secondary ability effects (pull, push, manaDrain/Grant, heal, stacks, clone, transform, etc.)
     AbilityEffectPipeline.executeSecondaryEffects(
       caster: caster,
@@ -3747,6 +3780,7 @@ class CombatEngine {
       spawnSummon: _spawnSummonNear,
       recordPermanentStack: _recordPermanentStack,
       effects: effects,
+      skipEffectTypes: skipEffectTypes,
     );
 
     // v7.0 On-cast trait mechanics (Encore, Incantor, Porcelain, Visionary, High Roller, Altruist, etc.)
@@ -3775,6 +3809,28 @@ class CombatEngine {
       caster.isMageDoubleCast = true;
       final dblScale = mageTier >= 3 ? 1.15 : (mageTier == 2 ? 0.95 : 0.75);
       _castAbility(caster, primaryTarget, powerScale: dblScale);
+      caster.isMageDoubleCast = false;
+    }
+
+    // Multicaster (S9): bonus cast at reduced effectiveness
+    final mcTier = _teamMechanics[caster.team]?['multicaster'] ?? 0;
+    if (mcTier > 0 &&
+        !caster.isMageDoubleCast &&
+        TraitMechanics.unitHasMechanic(caster, 'multicaster', _mechTraitIds)) {
+      caster.isMageDoubleCast = true;
+      final mcScale = mcTier >= 2 ? 0.55 : 0.40;
+      _castAbility(caster, primaryTarget, powerScale: mcScale);
+      caster.isMageDoubleCast = false;
+    }
+
+    // Replicator (S17): bonus cast at reduced effectiveness
+    final repTier = _teamMechanics[caster.team]?['replicator'] ?? 0;
+    if (repTier > 0 &&
+        !caster.isMageDoubleCast &&
+        TraitMechanics.unitHasMechanic(caster, 'replicator', _mechTraitIds)) {
+      caster.isMageDoubleCast = true;
+      final repScale = repTier >= 2 ? 0.50 : 0.30;
+      _castAbility(caster, primaryTarget, powerScale: repScale);
       caster.isMageDoubleCast = false;
     }
   }
@@ -3927,7 +3983,8 @@ class CombatEngine {
             if (!hooked.alive) return;
             final pullDest =
                 _findNearestEmptyAdjacent(caster.row, caster.col, exclude: hooked);
-            if (pullDest != null &&
+            if (hooked.ccImmuneTimer <= 0 &&
+                pullDest != null &&
                 HexGrid.hexDistance(caster.row, caster.col, hooked.row, hooked.col) > 1) {
               hooked.dashFromRow = hooked.visualRow;
               hooked.dashFromCol = hooked.visualCol;
@@ -3966,6 +4023,7 @@ class CombatEngine {
         return true;
 
       case SignatureSkill.leeSinKick:
+        final targetImmune = primaryTarget.ccImmuneTimer > 0;
         final dr = primaryTarget.row - caster.row;
         final dc = primaryTarget.col - caster.col;
         final ang = atan2(dr.toDouble(), dc.toDouble());
@@ -3992,39 +4050,53 @@ class CombatEngine {
             angle: ang,
             duration: 0.48,
           ));
-          effects.add(VisualEffect(
-            type: VfxType.dashTrail,
-            row: oldR,
-            col: oldC,
-            fromRow: oldR,
-            fromCol: oldC,
-            toRow: outR,
-            toCol: outC,
-            radiusHex: 0.95,
-            color: const Color(0xFFFDE047),
-            duration: 0.46,
-          ));
-          floatingTexts.add(FloatingText(
-            text: 'ĐÁ VĂNG KHỎI SÀN!',
-            row: oldR - 0.35,
-            col: oldC,
-            color: const Color(0xFFFDE047),
-            isBig: true,
-            duration: 1.15,
-          ));
-          _spawnBurstParticles(
-            oldR,
-            oldC,
-            count: 18,
-            color: const Color(0xFFFDE047),
-            coreColor: const Color(0xFFFFFFFF),
-            shape: ParticleShape.star,
-            speed: 4.0,
-            size: 8.5,
-          );
-          final kickDmg = max(power, kickTarget.maxHp + kickTarget.shield + 9999.0);
-          _applyDamage(caster, kickTarget, kickDmg,
-              isMagic: false, canCrit: false, isTrue: true);
+          if (targetImmune) {
+            floatingTexts.add(FloatingText(
+              text: 'MIỄN KHỐNG CHẾ',
+              row: oldR - 0.35,
+              col: oldC,
+              color: const Color(0xFF93C5FD),
+              isBig: true,
+              duration: 0.95,
+            ));
+            _applyDamage(caster, kickTarget, power * 2.5,
+                isMagic: false, canCrit: true, isTrue: true);
+            applyAbDebuffs(kickTarget);
+          } else {
+            effects.add(VisualEffect(
+              type: VfxType.dashTrail,
+              row: oldR,
+              col: oldC,
+              fromRow: oldR,
+              fromCol: oldC,
+              toRow: outR,
+              toCol: outC,
+              radiusHex: 0.95,
+              color: const Color(0xFFFDE047),
+              duration: 0.46,
+            ));
+            floatingTexts.add(FloatingText(
+              text: 'ĐÁ VĂNG KHỎI SÀN!',
+              row: oldR - 0.35,
+              col: oldC,
+              color: const Color(0xFFFDE047),
+              isBig: true,
+              duration: 1.15,
+            ));
+            _spawnBurstParticles(
+              oldR,
+              oldC,
+              count: 18,
+              color: const Color(0xFFFDE047),
+              coreColor: const Color(0xFFFFFFFF),
+              shape: ParticleShape.star,
+              speed: 4.0,
+              size: 8.5,
+            );
+            final kickDmg = max(power, kickTarget.maxHp + kickTarget.shield + 9999.0);
+            _applyDamage(caster, kickTarget, kickDmg,
+                isMagic: false, canCrit: false, isTrue: true);
+          }
 
           // Massive 2-hex shockwave around primary target
           final splashEnemies = units
@@ -4036,7 +4108,8 @@ class CombatEngine {
               .toList();
           final shockStun = max(4.5, caster.ability.ccDuration * ccScale);
           for (final e in splashEnemies) {
-            final edgeKick = isAtEdge(e);
+            final eImmune = e.ccImmuneTimer > 0;
+            final edgeKick = isAtEdge(e) && !eImmune;
             final eDr = e.row - caster.row;
             final eDc = e.col - caster.col;
             final ePush = _findNearestEmptyAdjacent(
@@ -4046,7 +4119,7 @@ class CombatEngine {
               preferAwayFromRow: caster.row,
               preferAwayFromCol: caster.col,
             );
-            if (ePush != null && !edgeKick) {
+            if (ePush != null && !edgeKick && !eImmune) {
               e.dashFromRow = e.visualRow;
               e.dashFromCol = e.visualCol;
               e.afterimageTimer = 0.7;
@@ -4087,6 +4160,20 @@ class CombatEngine {
         ));
         final oldR = primaryTarget.visualRow;
         final oldC = primaryTarget.visualCol;
+        if (targetImmune) {
+          if (kickOffEdge) {
+            floatingTexts.add(FloatingText(
+              text: 'MIỄN KHỐNG CHẾ',
+              row: oldR - 0.30,
+              col: oldC,
+              color: const Color(0xFF93C5FD),
+            ));
+          }
+          _applyDamage(caster, primaryTarget, power,
+              isMagic: isMagic, canCrit: true, isTrue: isTrue);
+          applyAbDebuffs(primaryTarget);
+          return true;
+        }
         if (kickOffEdge) {
           addShake(0.14);
           floatingTexts.add(FloatingText(
@@ -4796,15 +4883,17 @@ class CombatEngine {
         caster.dashFromCol = oldC;
         caster.afterimageTimer = 1.0;
         caster.untargetableTimer = max(caster.untargetableTimer, 0.6);
-        final activeClones = units
-            .where((u) =>
-                u.alive &&
-                u.isSummon &&
-                u.team == caster.team &&
-                u.name == 'Phân Thân ${caster.name}')
-            .length;
-        if (activeClones < 2) {
-          _spawnClone(caster, hpRatio: isHigh3 ? 0.80 : 0.60, adRatio: isHigh3 ? 0.80 : 0.60);
+        if (caster.championId.contains('zed')) {
+          final activeClones = units
+              .where((u) =>
+                  u.alive &&
+                  u.isSummon &&
+                  u.team == caster.team &&
+                  u.name == 'Phân Thân ${caster.name}')
+              .length;
+          if (activeClones < 2) {
+            _spawnClone(caster, hpRatio: isHigh3 ? 0.80 : 0.60, adRatio: isHigh3 ? 0.80 : 0.60);
+          }
         }
         effects.add(VisualEffect(
           type: VfxType.shadowClone,
@@ -4931,12 +5020,14 @@ class CombatEngine {
       case SignatureSkill.veigarDarkStar:
         final weakest = units.where((e) => e.alive && e.team != caster.team).toList()
           ..sort((a, b) => a.hp.compareTo(b.hp));
-        final meteorCount = is5g3
-            ? weakest.length
-            : (isHigh3 ? 3 : (is3Star && caster.cost >= 3 ? 2 : 1));
+        final meteorCount = is5g3 ? weakest.length : (isHigh3 ? 2 : 1);
         final picked = weakest.isNotEmpty
             ? weakest.take(max(1, meteorCount)).toList()
             : [primaryTarget];
+        final isLowerStarVeigar =
+            caster.championId == 's1_veigar' || caster.championId == 's2_veigar';
+        final grantsPermApOnKill =
+            caster.ability.customHandlerKey == 'veigar_perm_ap';
         for (int mi = 0; mi < picked.length; mi++) {
           final t = picked[mi];
           effects.add(VisualEffect(
@@ -4967,15 +5058,18 @@ class CombatEngine {
                 t.visualRow, t.visualCol, VfxElement.voidElement,
                 count: 14, speed: 3.4);
             final wasAlive = t.alive;
-            final execMult = t.hp < t.maxHp * 0.45 ? 1.45 : 1.0;
+            final execMult =
+                isLowerStarVeigar && t.starLevel < caster.starLevel ? 3.5 : 1.0;
             _applyDamage(caster, t, power * execMult,
                 isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
             applyAbDebuffs(t);
-            if (wasAlive && !t.alive) {
-              caster.ap += 3;
-              _recordPermanentStack(caster, 'ap', 3);
+            if (grantsPermApOnKill && wasAlive && !t.alive) {
+              final apGain = caster.starLevel >= 3 ? 2 : 1;
+              caster.ap += apGain;
+              caster.permanentApBonus += apGain;
+              _recordPermanentStack(caster, 'ap', apGain);
               floatingTexts.add(FloatingText(
-                text: '+3 SMPT',
+                text: '+$apGain SMPT',
                 row: caster.visualRow - 0.15,
                 col: caster.visualCol,
                 color: const Color(0xFFC084FC),

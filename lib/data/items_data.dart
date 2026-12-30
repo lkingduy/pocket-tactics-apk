@@ -445,7 +445,7 @@ class ItemsData {
       name: 'Bùa Xanh',
       shortName: 'Bùa Xanh',
       description:
-          '+18 SMCK, +22 SMPT, +20 Mana khởi đầu. Nội tại: Giảm 10 Mana tối đa, hồi 10 Mana sau khi tung chiêu, và tăng +8% sát thương trong 8s khi tham gia hạ gục.',
+          '+18 SMCK, +22 SMPT, +20 Mana khởi đầu. Nội tại (Duy nhất): Giảm 10 Mana tối đa (tối thiểu 20), hồi 10 Mana sau khi tung chiêu, và tăng +8% sát thương trong 8s khi tham gia hạ gục.',
       isComponent: false,
       colorHex: '#2563EB',
       accentHex: '#93C5FD',
