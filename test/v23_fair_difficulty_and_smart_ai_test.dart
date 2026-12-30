@@ -29,14 +29,14 @@ void main() {
   group('v7.3.0 Fair Difficulty Rebalance', () {
     test('halved gold values, zero stat buffs, zero free rerolls, zero shop odds cheats, preserved bonusSlotStage', () {
       const expectedStipend = {
-        RankTier.bronze: 0,
-        RankTier.silver: 1,
-        RankTier.gold: 1,
-        RankTier.platinum: 2,
-        RankTier.diamond: 2,
-        RankTier.master: 3,
-        RankTier.grandmaster: 4,
-        RankTier.challenger: 5,
+        RankTier.bronze: 2,
+        RankTier.silver: 3,
+        RankTier.gold: 3,
+        RankTier.platinum: 4,
+        RankTier.diamond: 4,
+        RankTier.master: 5,
+        RankTier.grandmaster: 6,
+        RankTier.challenger: 7,
       };
       const expectedStageGold = {
         RankTier.bronze: 1,

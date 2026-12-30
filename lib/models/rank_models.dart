@@ -157,7 +157,8 @@ class DifficultyRank {
 
 /// Fair, balanced AI director profile for each difficulty level (Đồng V -> Thách Đấu).
 /// Never buffs bot champion combat stats, never alters shop odds, pool fairness,
-/// player stats, or PvE monster strength. Halves bonus gold and removes free rerolls.
+/// player stats, or PvE monster strength. Removes free rerolls and grants +2 bonus
+/// gold per round across all tiers compared to v7.3.0.
 class RankBotProfile {
   final RankTier tier;
   final double botStatBuffPct; // Always 0.0: champion stats match player 100%.
@@ -168,7 +169,7 @@ class RankBotProfile {
   final double botOmnivamp; // Always 0.0: champion stats match player 100%.
   final int bonusSlotStage; // 0 = none, 5 = +1 slot at Stage 5+, 4 = +1 slot at Stage 4+
   final double pveStatBuffPct; // Always 0.0: PvE rounds are strictly difficulty-independent.
-  final int goldStipendPerRound; // Halved (floor integer) from v7.2.0
+  final int goldStipendPerRound; // v7.4.0: +2g per round over v7.3.0 for all tiers
   final int stageBonusGold; // Halved (50%) from v7.2.0
   final int stageBonusXp;
   final int interestTarget; // 20..50
@@ -234,7 +235,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 0,
+            goldStipendPerRound: 2,
             stageBonusGold: 1,
             stageBonusXp: 2,
             interestTarget: 20,
@@ -266,7 +267,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 1,
+            goldStipendPerRound: 3,
             stageBonusGold: 2,
             stageBonusXp: 3,
             interestTarget: 30,
@@ -298,7 +299,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 1,
+            goldStipendPerRound: 3,
             stageBonusGold: 3,
             stageBonusXp: 4,
             interestTarget: 40,
@@ -330,7 +331,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 2,
+            goldStipendPerRound: 4,
             stageBonusGold: 4,
             stageBonusXp: 6,
             interestTarget: 50,
@@ -362,7 +363,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 2,
+            goldStipendPerRound: 4,
             stageBonusGold: 5,
             stageBonusXp: 8,
             interestTarget: 50,
@@ -394,7 +395,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 5,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 3,
+            goldStipendPerRound: 5,
             stageBonusGold: 6,
             stageBonusXp: 10,
             interestTarget: 50,
@@ -426,7 +427,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 4,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 4,
+            goldStipendPerRound: 6,
             stageBonusGold: 7,
             stageBonusXp: 12,
             interestTarget: 50,
@@ -458,7 +459,7 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 4,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 5,
+            goldStipendPerRound: 7,
             stageBonusGold: 9,
             stageBonusXp: 14,
             interestTarget: 50,

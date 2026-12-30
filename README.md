@@ -1,17 +1,16 @@
-# Pocket Tactics v7.3.0
+# Pocket Tactics v7.4.0
 
 Game cờ nhân phẩm phong cách **Đấu Trường Chân Lý (TFT / TFT Mobile)** 19 mùa, chạy **100% offline**, hỗ trợ cảm ứng và tay cầm Android.
 
-## Tải file APK mới nhất (v7.3.0)
+## Tải file APK mới nhất (v7.4.0)
 
-Tải trực tiếp file [`releases/pocket-tactics-v7.3.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v7.3.0.apk) (phiên bản `v7.3.0`, `86.8 MiB` / `91.0 MB`).
+Tải trực tiếp file [`releases/pocket-tactics-v7.4.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v7.4.0.apk) (phiên bản `v7.4.0`, `86.9 MiB` / `91.2 MB`).
 
 > Mở link trên bằng trình duyệt điện thoại / máy chơi game Android → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**.
 
-## Thay đổi mới nhất (v7.3.0)
+## Thay đổi mới nhất (v7.4.0)
 
-- **Cân bằng lại toàn bộ 32 bậc độ khó (Đồng V → Thách Đấu)**: xoá hoàn toàn buff chỉ số áp dụng lên tướng bot (Máu/SMCK/SMPT/Tốc đánh/Giáp/Kháng phép/KĐST/Mana đầu trận/Hút máu = `0%`), xoá toàn bộ trang bị và trang bị đặc biệt bonus theo độ khó (mảnh, đồ lớn, Tạo Tác, Ánh Sáng, Ấn, Máy Nhân Bản ở đầu Stage, vòng PvE và Rồng Kho Báu), xoá toàn bộ lượt roll miễn phí theo độ khó, giảm **50%** vàng cộng thêm ngoài lợi tức (làm tròn số nguyên), và giữ nguyên **+1 ô đội hình** (Cao Thủ từ Stage 5, Đại Cao Thủ/Thách Đấu từ Stage 4).
-- **Chuẩn hoá tỷ lệ roll tướng 100% công bằng**: bot ở mọi cấp độ khó đều dùng chung bảng tỷ lệ cửa hàng (`shopOddsByLevel`) và bể tướng chung giống hệt người chơi (gỡ bỏ hoàn toàn cơ chế ép tỷ lệ roll 3★ & Shop May Mắn ẩn).
-- **Nâng cấp trí tuệ AI TFT đa chiến thuật theo bậc hạng**: 7 bot trong sảnh áp dụng 7 phong cách chơi TFT thực thụ (**Tempo Đẩy Cấp**, **Fast 8/9 Tích Lợi Tức**, **Slow-Roll 3★**, **Hyper-Roll 3-1**, **Chuỗi Thua Lật Kèo**, **Xoay Bài Linh Hoạt**, **Chơi Sâu Tộc/Hệ**); bậc càng cao bot càng thông minh (soi bài cả sảnh để tránh tranh tướng, tối ưu đổi ô đa lượt, xếp tank chắn chủ lực & tản đội hình né AoE, ghép đồ BIS có phá giáp/giảm hồi máu và chọn Lõi chuẩn theo chiến thuật).
-- **Bao gồm bản kiểm toán & cân bằng chuẩn TFT cho cả 19 mùa (`457dbcc`)**: rà soát tướng, trang bị và toàn bộ 569 tộc/hệ trên 19 mùa để đảm bảo sát chuẩn gốc hơn.
-
+- **Nâng cấp trang bị AI chuẩn 5 vai trò (chấm dứt tình trạng tướng phép cầm đồ AD)**: tách bạch rõ `rangedAd`, `meleeAd`, `meleeAp`, `apCarry`, `tank`; từ chối trang bị sai hệ (`deathblade`/`infinity_edge`/`last_whisper`/`runaans`/`steraks_gage` không gán cho AP, `rabadons`/`archangels`/`blue_buff`/`jeweled_gauntlet` không gán cho AD), cân bằng chỉ số chống trùng lặp (`IE + JG`, `BB + Shojin`, đồ giảm hồi/phá giáp/phá kháng phép trùng), tối ưu ghép đồ toàn cục trên toàn bàn (bao gồm Tạo Tác/Ánh Sáng/Hắc Ám/Hỗ Trợ/Ấn), tự giữ mảnh không khớp khi đang khoẻ đầu-giữa trận, và dùng Nam Châm Gỡ Đồ / Búa Rèn thông minh.
+- **Tối ưu tộc/hệ sâu hơn**: `_pickCoreTraits` tính thêm Ấn đang mặc trên bàn, Lõi tộc/hệ, hướng đồ AD/AP và ưu tiên cặp công-thủ cân bằng; `_scoreBoard` chấm theo bậc kích hoạt + trần tộc/hệ + khoảng cách 1 tướng tới mốc kế tiếp của tộc đang kích + phạt bản sao trùng dư thừa, kèm tìm kiếm đổi 2 ô (`2-swap`) mở rộng trên Cao Thủ/Đại Cao Thủ/Thách Đấu; cửa hàng ưu tiên mua tướng mở mốc và tránh phá tộc đơn (`exactCounts` như Ninja 1).
+- **Tư duy lên 3★ chủ lực, xoay bài, chọn Lõi & đi chợ thông minh**: chỉ tập trung 1 chủ lực 3★ chính (tối đa 2 ở bài reroll hoặc khi đã có ≥5 bản) dựa trên đồ đang cầm, bể tướng còn lại, cấp độ cửa hàng và tình trạng bị tranh bài (bỏ hẳn thói quen gom bừa tướng 2★ không phải mục tiêu); tự xoay bài đẩy cấp ở 4-2 nếu bài reroll bị kẹt; giữ lợi tức chặt hoặc xả tiền (all-in) khi lên 7+ bản; nâng cấp chọn Lõi (chấm điểm `combatBonus` thực tế, ưu tiên Lõi anh hùng đang sở hữu, Duplicator khi đang roll 3★, hồi phục/combat khi thấp máu), chọn Lò Rèn và Đi Chợ (`CarouselEngine`) ưu tiên mảnh ghép đủ BIS, Vương Miện/Xẻng/Chảo hoặc tướng gộp sao.
+- **Tăng vàng ngoài lợi tức cho bot thêm `+2g/vòng` ở toàn bộ 32 bậc độ khó**: giữ nguyên công bằng về chỉ số tướng, tỷ lệ shop, bể tướng chung và sức mạnh quái PvE; riêng `goldStipendPerRound` tăng từ `0..5` lên `2..7` (Đồng `2`, Bạc `3`, Vàng `3`, Bạch Kim `4`, Kim Cương `4`, Cao Thủ `5`, Đại Cao Thủ `6`, Thách Đấu `7`).

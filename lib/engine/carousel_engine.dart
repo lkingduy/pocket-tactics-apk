@@ -3,6 +3,7 @@ import '../data/items_data.dart';
 import '../models/carousel_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
+import 'bot_ai.dart';
 
 class CarouselEngine {
   static const double ringRadius = 0.24;
@@ -15,15 +16,18 @@ class CarouselEngine {
 
   final CarouselState state;
   final SetDefinition set;
+  final Map<String, PlayerState> _playersById;
   final math.Random _rng;
   final void Function(CarouselActor actor, CarouselSlot slot)? onPick;
 
   CarouselEngine({
     required this.state,
     required this.set,
+    Map<String, PlayerState>? playersById,
     math.Random? rng,
     this.onPick,
-  }) : _rng = rng ?? math.Random();
+  })  : _playersById = playersById ?? const {},
+        _rng = rng ?? math.Random();
 
   factory CarouselEngine.create({
     required int stage,
@@ -278,20 +282,25 @@ class CarouselEngine {
   CarouselSlot? _pickBestBotSlot(CarouselActor actor) {
     final open = state.slots.where((s) => !s.isTaken).toList();
     if (open.isEmpty) return null;
+    final bot = _playersById[actor.playerId];
     CarouselSlot best = open.first;
     double bestScore = -1e9;
     for (final s in open) {
       final (sx, sy) = s.positionAt(state.rotationAngle, radius: ringRadius);
       final dist = math.sqrt((sx - actor.x) * (sx - actor.x) + (sy - actor.y) * (sy - actor.y));
-      final champCost = set.getChampion(s.championId)?.cost ?? 1;
-      final itemBonus = (s.itemId == 'tacticians_crown' ||
-              s.itemId == 'tacticians_cape' ||
-              s.itemId == 'tacticians_shield')
-          ? 20.0
-          : (s.itemId == 'spatula' || s.itemId == 'frying_pan')
-              ? 12.0
-              : (ItemsData.byId(s.itemId)?.isComponent == false ? 10.0 : 0.0);
-      final score = champCost * 2.5 + itemBonus - dist * 18.0;
+      final baseScore = bot != null
+          ? BotAI.scoreCarouselSlot(bot, set, s.championId, s.itemId)
+          : ((set.getChampion(s.championId)?.cost ?? 1) * 2.5 +
+              ((s.itemId == 'tacticians_crown' ||
+                      s.itemId == 'tacticians_cape' ||
+                      s.itemId == 'tacticians_shield')
+                  ? 20.0
+                  : (s.itemId == 'spatula' || s.itemId == 'frying_pan')
+                      ? 12.0
+                      : (ItemsData.byId(s.itemId)?.isComponent == false
+                          ? 10.0
+                          : 0.0)));
+      final score = baseScore - dist * 16.0;
       if (score > bestScore) {
         bestScore = score;
         best = s;
