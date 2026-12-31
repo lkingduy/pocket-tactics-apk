@@ -327,7 +327,7 @@ void main() {
 
       expect(s1.traits.firstWhere((t) => t.id == 'yordle').mechanicKey, 'yordle_dodge');
       expect(s6.traits.firstWhere((t) => t.id == 'yordle').mechanicKey, 'yordle_free_unit');
-      expect(s9.traits.firstWhere((t) => t.id == 'yordle').mechanicKey, 'yordle_4star');
+      expect(s9.traits.firstWhere((t) => t.id == 'bilgewater').mechanicKey, 'bilgewater_s9');
       expect(s1.traits.firstWhere((t) => t.id == 'void').mechanicKey, 'void_truedmg');
       expect(s9.traits.firstWhere((t) => t.id == 'void').mechanicKey, 'void_summon');
       expect(s1.traits.firstWhere((t) => t.id == 'phantom').mechanicKey, 's1_phantom');

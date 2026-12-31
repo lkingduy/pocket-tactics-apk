@@ -1,8 +1,8 @@
 {
   "id": "set_07_dragons",
   "seasonNumber": 7,
-  "name": "Mùa 7: Vùng Đất Rồng",
-  "subtitle": "Long Thần 2 ô (8g/10g) & 58 Tướng",
+  "name": "Mùa 7.5: Vùng Đất Rồng - Vùng Đất Vô Định",
+  "subtitle": "12 Long Thần (1–6 Rồng) • Rồng Kho Báu • Kim Long",
   "description": "Đầy đủ 58 tướng gốc Mùa 7 (gồm 7 Long Thần 8g/10g chiếm 2 ô, +3 Tộc) + Đền Rồng Kho Báu & Vòng Đi Chợ.",
   "mechanic": "dragons",
   "mechanicDescription": "Long Thần chiếm 2 ô (+3 Tộc), Đền Rồng Kho Báu (2-7 & 4-7) xoay rương 1g!",
@@ -13,39 +13,385 @@
   "boardBorder": "#059669",
   "traits": [
     {
-      "id": "astral",
-      "name": "Thượng Long",
-      "description": "Thượng Long tăng SMPT và SMCK cho bản thân.",
+      "id": "guild",
+      "name": "Bang Hội",
+      "description": "Cho những hiệu ứng riêng biệt cho đội hình; thành viên Bang Hội được nhận gấp đôi hiệu ứng.",
       "color": "#6366F1",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 2,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 3,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 5,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 7,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 8,
+          "label": "% Hiệu Ứng Bang Hội",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "guild",
+      "mechanicSpec": {
+        "atom": "stat_team",
+        "scope": "team"
+      },
+      "emblemComponent": "sword"
+    },
+    {
+      "id": "darkflight",
+      "name": "Bạo Long",
+      "description": "Triệu hồi một tế đàn hiến tế. Bắt đầu giao tranh: Đơn vị đặt trong tế đàn sẽ bị hiến tế, cho một bản sao trang bị ngẫu nhiên mà họ sở hữu cho tất cả tướng Bạo Long, kèm theo máu cộng thêm. Ấn và trang bị không thể ghép sẽ bị hắc hóa khi sao chép, biến thành Tinh Hoa Bạo Long.",
+      "color": "#EAB308",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+450 Máu & +18 SMCK/SMPT từ Hiến Tế",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 450,
+            "ad": 18,
+            "ap": 18
+          }
+        },
+        {
+          "count": 4,
+          "label": "+700 Máu & +30 SMCK/SMPT từ Hiến Tế",
+          "tier": "silver",
+          "bonus": {
+            "hp": 700,
+            "ad": 30,
+            "ap": 30
+          }
+        },
+        {
+          "count": 6,
+          "label": "+1050 Máu & +48 SMCK/SMPT từ Hiến Tế",
+          "tier": "gold",
+          "bonus": {
+            "hp": 1050,
+            "ad": 48,
+            "ap": 48
+          }
+        },
+        {
+          "count": 8,
+          "label": "+1500 Máu & +75 SMCK/SMPT từ Hiến Tế",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 1500,
+            "ad": 75,
+            "ap": 75
+          }
+        }
+      ],
+      "mechanicKey": "darkflight",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "ragewing",
+      "name": "Cuồng Long",
+      "description": "Nội Tại: Năng Lượng được chuyển thành Nộ; đòn đánh sẽ cho 15 Nộ. Sau khi sử dụng Kỹ Năng, trở nên cuồng nộ trong 4 giây: Tăng 25% Tốc Độ Đánh nhưng không thể nhận thêm Nộ.",
+      "color": "#EC4899",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 8,
+          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "duelist",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      },
+      "emblemComponent": "rod"
+    },
+    {
+      "id": "mirage",
+      "name": "Huyễn Long",
+      "description": "Tướng Huyễn Long nhận hiệu ứng tộc ngẫu nhiên trong từng trận đấu.",
+      "color": "#C084FC",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "Mốc (2) kích hoạt hiệu ứng",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "Mốc (4) kích hoạt hiệu ứng",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "Mốc (6) kích hoạt hiệu ứng",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 8,
+          "label": "Mốc (8) kích hoạt hiệu ứng",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "mirage",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "shimmerscale",
+      "name": "Kim Long",
+      "description": "Nhận trang bị Hoàng Kim ngẫu nhiên. trang bị đặc biệt trang bị đặc biệt bao gồm Vương Miện Vô Địch Bạn có thể gỡ trang bị Kim Long bằng cách đưa chủ sở hữu lên hàng chờ dự bị.",
+      "color": "#8B5CF6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
+          "label": "trang bị đặc biệt",
           "tier": "bronze",
-          "bonus": {
-            "ap": 15,
-            "ad": 6
-          },
-          "label": "+15 SMPT, +6 SMCK"
+          "bonus": {}
         },
         {
-          "count": 6,
-          "tier": "silver",
-          "bonus": {
-            "ap": 40,
-            "ad": 14
-          },
-          "label": "+40 SMPT, +14 SMCK"
+          "count": 5,
+          "label": "trang bị đặc biệt",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 7,
+          "label": "trang bị đặc biệt",
+          "tier": "gold",
+          "bonus": {}
         },
         {
           "count": 9,
+          "label": "trang bị đặc biệt",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "econ_shimmerscale",
+      "mechanicSpec": {
+        "atom": "econ_item_grant",
+        "scope": "team",
+        "trigger": "postRound"
+      }
+    },
+    {
+      "id": "tempest",
+      "name": "Lôi Long",
+      "description": "Sau giây, sấm sét sẽ giáng xuống chiến trường. Kẻ địch bị choáng trong giây và nhận sát thương chuẩn tương đương với một phần Máu tối đa. Sau đó, tướng Lôi Long sẽ được tăng sát thương gây ra. % sát thương tia sét, % sát thương tăng",
+      "color": "#F59E0B",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "10% sát thương tia sét, 10% sát thương tăng",
+          "tier": "bronze",
+          "bonus": {
+            "damageAmp": 0.1
+          }
+        },
+        {
+          "count": 4,
+          "label": "20% sát thương tia sét, 30% sát thương tăng",
           "tier": "gold",
           "bonus": {
-            "ap": 80,
-            "ad": 26
-          },
-          "label": "+80 SMPT, +26 SMCK"
+            "damageAmp": 0.3
+          }
+        },
+        {
+          "count": 6,
+          "label": "30% sát thương tia sét, 60% sát thương tăng",
+          "tier": "gold",
+          "bonus": {
+            "damageAmp": 0.6
+          }
+        },
+        {
+          "count": 8,
+          "label": "45% sát thương tia sét, 120% sát thương tăng",
+          "tier": "prismatic",
+          "bonus": {
+            "damageAmp": 1.2
+          }
+        }
+      ],
+      "mechanicKey": "tempest",
+      "mechanicSpec": {
+        "atom": "periodic_wraith_strike",
+        "scope": "team",
+        "trigger": "periodic"
+      }
+    },
+    {
+      "id": "jade",
+      "name": "Ngọc Long",
+      "description": "Triệu hồi các Tượng Ngọc có thể được đặt trên sân đấu, tăng dần sức mạnh. Mỗi giao tranh, các đồng minh bắt đầu trận chiến cạnh một tượng ngọc sẽ được hồi phục theo Máu tối đa mỗi giây và nhận thêm tốc độ đánh.",
+      "color": "#10B981",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "1 tượng, +2% hồi máu, +10% Tốc Độ Đánh",
+          "tier": "bronze",
+          "bonus": {
+            "attackSpeed": 0.1
+          }
+        },
+        {
+          "count": 5,
+          "label": "1 tượng, +3% hồi máu, +22% Tốc Độ Đánh",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.22
+          }
+        },
+        {
+          "count": 7,
+          "label": "1 tượng, +5% hồi máu, +55% Tốc Độ Đánh",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.45
+          }
+        },
+        {
+          "count": 9,
+          "label": "1 tượng, +8% hồi máu, +88% Tốc Độ Đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.68
+          }
+        }
+      ],
+      "mechanicKey": "jade",
+      "mechanicSpec": {
+        "atom": "stat_team",
+        "scope": "team"
+      },
+      "emblemComponent": "tear"
+    },
+    {
+      "id": "prodigy",
+      "name": "Rồng Luyện",
+      "description": "Măm Măm nhận một tộc ngẫu nhiên mỗi trận đấu. Nó sẽ triệu hồi ra các tướng Luyện Rồng để trợ giúp mình trong trận chiến, và cũng sẽ hưởng lợi từ tộc này. Sức Mạnh Phép Thuật của tướng Luyện Rồng sẽ luôn bằng với Sức Mạnh Phép Thuật của Măm Măm.",
+      "color": "#EF4444",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Nomsy +30 SMPT và triệu hồi 1 Huấn Luyện Viên hỗ trợ",
+          "tier": "gold",
+          "bonus": {
+            "ap": 30
+          }
+        }
+      ],
+      "mechanicKey": "prodigy_s7",
+      "mechanicSpec": {
+        "atom": "summon_pet",
+        "scope": "team",
+        "trigger": "combatStart"
+      }
+    },
+    {
+      "id": "astral",
+      "name": "Thượng Long",
+      "description": "Sau mỗi giao tranh với người chơi, nhận một Viên Thượng Long. Tổng cấp sao của tướng Thượng Long sẽ tăng chất lượng của viên. Tướng Thượng Long nhận thêm Sức Mạnh Phép Thuật. Sức Mạnh Phép Thuật",
+      "color": "#EC4899",
+      "isOrigin": true,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "Sức Mạnh Phép Thuật",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 5,
+          "label": "Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 8,
+          "label": "Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {}
         }
       ],
       "mechanicKey": "astral",
@@ -56,244 +402,140 @@
       }
     },
     {
-      "id": "jade",
-      "name": "Ngọc Long",
-      "description": "Triệu hồi các Tượng Ngọc có thể đặt trên sân. Bắt đầu giao tranh, đồng minh đứng cạnh tượng được hồi Máu tối đa mỗi 2 giây và nhận thêm Tốc đánh.",
-      "color": "#10B981",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "1 tượng, 2% Máu, 10% Tốc đánh",
-          "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.1
-          }
-        },
-        {
-          "count": 6,
-          "label": "2 Tượng Ngọc (+40% TĐ)",
-          "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.22
-          }
-        },
-        {
-          "count": 9,
-          "label": "3 Tượng Ngọc (+70% TĐ)",
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.55
-          }
-        }
-      ],
-      "mechanicKey": "jade",
-      "emblemComponent": "belt",
-      "mechanicSpec": {
-        "atom": "summon_relic",
-        "scope": "team",
-        "trigger": "combatStart"
-      }
-    },
-    {
-      "id": "ragewing",
-      "name": "Cuồng Long",
-      "description": "Cuồng Long hóa Nộ nhận Tốc đánh và Hút máu toàn phần.",
-      "color": "#EF4444",
+      "id": "lagoon",
+      "name": "Thủy Long",
+      "description": "Triệu hồi một Thủy Thạch sẽ cho phần thưởng dựa trên số lượng chiêu thức mà các đơn vị Thủy Long tung ra theo thời gian. Tướng Thủy Long cũng nhận được Sức Mạnh Phép Thuật và Tốc Độ Đánh.",
+      "color": "#EAB308",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
+          "label": "+15 SMPT & TĐ; tích điểm Đá Biển nhận kho báu",
           "tier": "bronze",
           "bonus": {
-            "attackSpeed": 0.2,
-            "lifesteal": 0.12
-          },
-          "label": "+20% Tốc đánh, +12% Hút máu"
+            "ap": 15,
+            "attackSpeed": 0.15
+          }
         },
         {
           "count": 6,
+          "label": "+30 SMPT & TĐ; thưởng Đá Biển nhanh hơn",
           "tier": "silver",
           "bonus": {
-            "attackSpeed": 0.4,
-            "lifesteal": 0.2
-          },
-          "label": "+40% Tốc đánh, +20% Hút máu"
+            "ap": 30,
+            "attackSpeed": 0.3
+          }
         },
         {
           "count": 9,
-          "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.65,
-            "lifesteal": 0.3
-          },
-          "label": "+65% Tốc đánh, +30% Hút máu"
-        }
-      ],
-      "mechanicKey": "duelist",
-      "emblemComponent": "sword",
-      "mechanicSpec": {
-        "atom": "on_attack_stack_ad",
-        "trigger": "onAttack"
-      }
-    },
-    {
-      "id": "tempest",
-      "name": "Lôi Long",
-      "description": "Sau 8 giây, các tia sét sẽ đánh xuống sân đấu, gây sát thương chuẩn lên kẻ địch, Làm Choáng chúng trong 1 giây, đồng thời trao Khuếch Đại Sát Thương cho các tướng Lôi Long cho đến hết giao tranh. 10% Máu sát thương, 10% Khuếch đại ST 10% Máu sát thương, 10% Khuếch đại ST, đánh thêm lần hai",
-      "color": "#38BDF8",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "10% Máu sát thương, 10% Khuếch đại ST",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.1
-          }
-        },
-        {
-          "count": 4,
-          "label": "20% Máu sát thương, 30% Khuếch đại ST",
+          "label": "+55 SMPT & TĐ; mưa trang bị Đá Biển",
           "tier": "gold",
           "bonus": {
-            "damageAmp": 0.3
+            "ap": 55,
+            "attackSpeed": 0.5
           }
         },
         {
-          "count": 6,
-          "label": "30% Máu sát thương, 60% Khuếch đại ST",
+          "count": 12,
+          "label": "+120 SMPT & TĐ; kho báu Kim Cương",
           "tier": "prismatic",
           "bonus": {
-            "damageAmp": 0.6
+            "ap": 120,
+            "attackSpeed": 0.7
           }
         }
       ],
-      "mechanicKey": "tempest",
-      "emblemComponent": "tear",
+      "mechanicKey": "econ_lagoon",
       "mechanicSpec": {
-        "atom": "periodic_wraith_strike",
+        "atom": "econ_periodic_reward",
         "scope": "team",
-        "trigger": "periodic"
-      }
+        "trigger": "postRound"
+      },
+      "emblemComponent": "bow"
     },
     {
-      "id": "guild",
-      "name": "Bang Hội",
-      "description": "Ban chỉ số cộng thêm cho cả đội theo từng tướng Bang Hội trên sân. Riêng tướng Bang Hội nhận gấp đôi hiệu ứng.",
-      "color": "#FACC15",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "100% Thưởng Bang Hội",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 100
-          }
-        },
-        {
-          "count": 3,
-          "label": "120% Thưởng Bang Hội",
-          "tier": "silver",
-          "bonus": {
-            "hp": 220,
-            "ad": 15,
-            "ap": 15
-          }
-        },
-        {
-          "count": 5,
-          "label": "140% Thưởng Bang Hội",
-          "tier": "gold",
-          "bonus": {
-            "hp": 400,
-            "ad": 30,
-            "ap": 30
-          }
-        }
-      ],
-      "mechanicKey": "guild",
-      "emblemComponent": "cloak",
-      "mechanicSpec": {
-        "atom": "stat_team",
-        "scope": "team"
-      }
-    },
-    {
-      "id": "mirage",
-      "name": "Ảo Ảnh",
-      "description": "Tướng Huyễn Long nhận hiệu ứng tộc ngẫu nhiên trong từng trận đấu.",
-      "color": "#2DD4BF",
+      "id": "whispers",
+      "name": "Ám Long",
+      "description": "Sát thương từ Ám Long nguyền rủa kẻ địch, giảm Giáp và Kháng Phép của chúng đi 40% trong giây. Khi gây sát thương lên kẻ địch bị ám, tướng Ám Long nhận thêm chỉ số cộng dồn: + Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+      "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+15% TĐ & ST",
+          "label": "+ Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
           "tier": "bronze",
-          "bonus": {
-            "hp": 150,
-            "ap": 18,
-            "attackSpeed": 0.06
-          }
+          "bonus": {}
         },
         {
           "count": 4,
-          "label": "+30% TĐ & ST",
+          "label": "+ Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
           "tier": "gold",
-          "bonus": {
-            "hp": 300,
-            "ap": 33,
-            "attackSpeed": 0.12
-          }
+          "bonus": {}
         },
         {
           "count": 6,
-          "label": "+55% TĐ & ST",
-          "tier": "prismatic",
-          "bonus": {
-            "hp": 500,
-            "ap": 50,
-            "attackSpeed": 0.2
-          }
+          "label": "+ Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {}
         }
       ],
-      "mechanicKey": "mirage",
-      "emblemComponent": "rod",
+      "mechanicKey": "whispers",
       "mechanicSpec": {
         "atom": "stat_bonus"
       }
     },
     {
+      "id": "monolith",
+      "name": "Địa Long",
+      "description": "Địa Long Terra tạo ra 3 ô đặc biệt trên sân đấu. Bắt đầu giao chiến: Đơn vị đứng trên các ô này ở đầu giao tranh sẽ được giảm % sát thương.",
+      "color": "#FB923C",
+      "isOrigin": true,
+      "teamWide": true,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "3 ô Monolith: đồng minh đứng trên giảm 18% ST nhận vào",
+          "tier": "gold",
+          "bonus": {
+            "damageReduction": 0.18,
+            "hp": 200
+          }
+        }
+      ],
+      "mechanicKey": "monolith_s7",
+      "mechanicSpec": {
+        "atom": "start_shield_front_back",
+        "scope": "team",
+        "trigger": "combatStart"
+      }
+    },
+    {
       "id": "scalescorn",
       "name": "Đồ Long",
-      "description": "Tướng Đồ Long gây một phần sát thương dưới dạng sát thương phép cộng thêm. Họ cũng sẽ được giảm 15% sát thương từ kẻ địch có hơn 1900 Máu. 15% sát thương phép cộng thêm",
-      "color": "#94A3B8",
+      "description": "Đồ Long được giảm % sát thương nhận vào từ kẻ địch có nhiều hơn máu. Họ sẽ gây thêm sát thương phép tương đương với một phần sát thương gây ra. % sát thương phép",
+      "color": "#F43F5E",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "15% sát thương phép cộng thêm",
+          "label": "% sát thương phép",
           "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.15,
-            "damageReduction": 0.15
-          }
+          "bonus": {}
         },
         {
           "count": 4,
-          "label": "35% sát thương phép cộng thêm",
+          "label": "% sát thương phép",
           "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.35,
-            "damageReduction": 0.15
-          }
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "% sát thương phép",
+          "tier": "prismatic",
+          "bonus": {}
         }
       ],
       "mechanicKey": "scalescorn",
@@ -302,405 +544,42 @@
       }
     },
     {
-      "id": "shimmerscale",
-      "name": "Kim Long",
-      "description": "Nhận 1 trang bị Kim Long độc nhất. hoặc Ngọc Tham Lam Vương Miện Vô Địch Các trang bị biến thành dạng Ánh Sáng",
-      "color": "#F59E0B",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "hoặc Ngọc Tham Lam",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.15,
-            "hp": 150
-          }
-        },
-        {
-          "count": 5,
-          "label": "+30% ST & +300 Máu",
-          "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.3,
-            "hp": 300
-          }
-        }
-      ],
-      "mechanicKey": "econ_shimmerscale",
-      "emblemComponent": "glove",
-      "mechanicSpec": {
-        "atom": "econ_cashout",
-        "scope": "team",
-        "trigger": "postRound"
-      }
-    },
-    {
-      "id": "trainer",
-      "name": "Luyện Rồng",
-      "description": "Sau mỗi giao tranh, tướng Luyện Rồng ném 1 Bánh Quy với mỗi cấp sao cho Măm Măm, cho nó thêm Máu và Sức Mạnh Phép Thuật. Cấp sao của Măm Măm tăng lên mỗi 25 Bánh Quy! Triệu Hồi Măm Măm! Kỹ Năng của Măm Măm gây thêm % sát thương",
-      "color": "#F472B6",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "Triệu Hồi Măm Măm!",
-          "tier": "gold",
-          "bonus": {
-            "shield": 180
-          }
-        }
-      ],
-      "mechanicKey": "trainer",
-      "mechanicSpec": {
-        "atom": "summon_dragon",
-        "scope": "team",
-        "trigger": "combatStart"
-      }
-    },
-    {
-      "id": "whispers",
-      "name": "Ám Long",
-      "description": "Sát thương nguyền rủa kẻ địch, áp dụng 20% hiệu ứng Cào Xé, Phân Tách trong 6 giây. Khi tướng Ám Long gây sát thương lên một kẻ địch đã bị nguyền rủa, họ sẽ nhận cộng dồn Sức Mạnh Công Kích và Sức Mạnh Phép Thuật: +1% SMCK/SMPT",
-      "color": "#9333EA",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+1% SMCK/SMPT",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 20,
-            "ap": 20
-          }
-        },
-        {
-          "count": 4,
-          "label": "+3% SMCK/SMPT",
-          "tier": "gold",
-          "bonus": {
-            "ad": 42,
-            "ap": 42
-          }
-        },
-        {
-          "count": 6,
-          "label": "+7% SMCK/SMPT",
-          "tier": "prismatic",
-          "bonus": {
-            "ad": 75,
-            "ap": 75
-          }
-        }
-      ],
-      "mechanicKey": "whispers",
-      "mechanicSpec": {
-        "atom": "on_attack_stack_ad",
-        "trigger": "onAttack"
-      }
-    },
-    {
-      "id": "revel",
-      "name": "Lễ Hội",
-      "description": "Sau khi gây sát thương với Kỹ Năng, bắn ra một pháo hoa gây sát thương phép lên kẻ địch ngẫu nhiên. 110 sát thương phép",
-      "color": "#EC4899",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "110 sát thương phép",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 25,
-            "damageAmp": 0.12
-          }
-        },
-        {
-          "count": 4,
-          "label": "210 sát thương phép",
-          "tier": "gold",
-          "bonus": {
-            "ap": 60,
-            "damageAmp": 0.28
-          }
-        }
-      ],
-      "mechanicKey": "cannoneer",
-      "mechanicSpec": {
-        "atom": "on_attack_orb_proc",
-        "trigger": "onAttack"
-      }
-    },
-    {
-      "id": "starcaller",
-      "name": "Tinh Linh",
-      "description": "Tinh Nữ đầu tiên sử dụng Kỹ Năng trong giao tranh người chơi sẽ hồi (1/3/75) Máu cho Linh Thú của bạn, phụ thuộc vào cấp sao. Hồi máu phụ trội sẽ hủy diệt 1 tướng của đối thủ.",
-      "color": "#FDE047",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+200 Khiên & hồi HP đội",
-          "tier": "gold",
-          "bonus": {
-            "shield": 200
-          }
-        }
-      ],
-      "mechanicKey": "starcaller",
-      "mechanicSpec": {
-        "atom": "econ_tactician_save",
-        "trigger": "onCast"
-      }
-    },
-    {
-      "id": "bard",
-      "name": "Nhạc Công",
-      "description": "Đồng đội sống sót sau giao tranh người chơi sẽ có 2% tỉ lệ sinh ra một Nốt Nhạc. Bard luôn sinh ra 1 Nốt Nhạc khi nhảy. Mỗi Nốt Nhạc thu thập được sẽ tăng tỉ lệ ra tướng cấp cao thêm 1%.",
-      "color": "#FBBF24",
-      "isOrigin": true,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+3 Mana/s toàn đội",
-          "tier": "gold",
-          "bonus": {
-            "manaPerSec": 3
-          }
-        }
-      ],
-      "mechanicKey": "bard",
-      "mechanicSpec": {
-        "atom": "econ_gold_round",
-        "scope": "team",
-        "trigger": "postRound"
-      }
-    },
-    {
-      "id": "spellthief",
-      "name": "Đạo Chích Phép",
-      "description": "Zoe mượn kỹ năng đặc biệt.",
-      "color": "#C084FC",
-      "isOrigin": true,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "+35 SMPT",
-          "tier": "gold",
-          "bonus": {
-            "ap": 35
-          }
-        }
-      ],
-      "mechanicKey": "spellthief",
-      "mechanicSpec": {
-        "atom": "on_cast_spellthief",
-        "trigger": "onCast"
-      }
-    },
-    {
-      "id": "dragon",
-      "name": "Long Thần",
-      "description": "Nội Tại: Cần 2 vị trí đội hình. Rồng trao +3 cho tộc/hệ được đánh dấu và nhận thêm chỉ số thưởng. 500 Máu và None Giáp & Kháng Phép và % Khuếch Đại Sát Thương và +None kích cỡ đội hình và hồi lại None Máu mỗi giây và Rồng của bạn sẽ thăng hoa! 300 Máu, 30 Giáp và Kháng phép, 30 SMCK, 30 SMPT, 30% Tốc Độ Đánh",
-      "color": "#F59E0B",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 1,
-          "label": "500 Máu",
-          "tier": "gold",
-          "bonus": {
-            "hp": 500
-          }
-        }
-      ],
-      "mechanicKey": "s7_dragon",
-      "mechanicSpec": {
-        "atom": "stat_bonus"
-      }
-    },
-    {
-      "id": "guardian",
-      "name": "Hộ Vệ",
-      "description": "Khi xuống dưới 50% Máu, Hộ Vệ tạo Khiên cho bản thân và đồng minh lân cận.",
-      "color": "#FACC15",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "tier": "bronze",
-          "bonus": {
-            "armor": 20,
-            "shield": 150
-          },
-          "label": "+20 Giáp & Khiên 25% Máu khi dưới 50% HP"
-        },
-        {
-          "count": 4,
-          "tier": "silver",
-          "bonus": {
-            "armor": 40,
-            "shield": 280
-          },
-          "label": "+40 Giáp & Khiên 40% Máu khi dưới 50% HP"
-        },
-        {
-          "count": 6,
-          "tier": "gold",
-          "bonus": {
-            "armor": 65,
-            "shield": 440
-          },
-          "label": "+65 Giáp & Khiên 55% Máu khi dưới 50% HP"
-        }
-      ],
-      "mechanicKey": "guardian_shield",
-      "mechanicSpec": {
-        "atom": "low_hp_threshold_buff",
-        "trigger": "onLowHp"
-      }
-    },
-    {
-      "id": "bruiser",
-      "name": "Đấu Sĩ",
-      "description": "Đội của bạn nhận Máu. Tướng Đấu Sĩ nhận gấp đôi. 180 Máu",
-      "color": "#16A34A",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "180 Máu",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 180
-          }
-        },
-        {
-          "count": 4,
-          "label": "375 Máu",
-          "tier": "gold",
-          "bonus": {
-            "hp": 375
-          }
-        },
-        {
-          "count": 6,
-          "label": "700 Máu",
-          "tier": "prismatic",
-          "bonus": {
-            "hp": 700
-          }
-        }
-      ],
-      "mechanicKey": "bruiser",
-      "mechanicSpec": {
-        "atom": "stat_team",
-        "scope": "team"
-      }
-    },
-    {
-      "id": "cavalier",
-      "name": "Kỵ Binh",
-      "description": "Nội Tại: Lao nhanh đến mục tiêu mỗi khi di chuyển. Kỵ Sĩ nhận thêm Giáp và Kháng Phép. Khi bắt đầu giao tranh và sau mỗi lần lao, nhận 200% hiệu ứng này trong 4 giây. 35 Giáp/KP",
-      "color": "#0EA5E9",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "35 Giáp/KP",
-          "tier": "bronze",
-          "bonus": {
-            "mr": 35
-          }
-        },
-        {
-          "count": 4,
-          "label": "65 Giáp/KP",
-          "tier": "gold",
-          "bonus": {
-            "mr": 65
-          }
-        }
-      ],
-      "mechanicKey": "cavalier",
-      "emblemComponent": "vest",
-      "mechanicSpec": {
-        "atom": "stat_bonus"
-      }
-    },
-    {
-      "id": "mage",
-      "name": "Pháp Sư",
-      "description": "Pháp Sư sẽ thi triển Kỹ Năng hai lần, với SMPT tổng Sức Mạnh Phép Thuật được thay đổi. 90% SMPT",
-      "color": "#8B5CF6",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "90% SMPT",
-          "tier": "bronze",
-          "bonus": {
-            "ap": 15
-          }
-        },
-        {
-          "count": 5,
-          "label": "120% SMPT",
-          "tier": "gold",
-          "bonus": {
-            "ap": 40
-          }
-        },
-        {
-          "count": 7,
-          "label": "150% SMPT",
-          "tier": "prismatic",
-          "bonus": {
-            "ap": 75
-          }
-        }
-      ],
-      "mechanicKey": "mage",
-      "mechanicSpec": {
-        "atom": "on_cast_double_cast",
-        "trigger": "onCast"
-      }
-    },
-    {
       "id": "mystic",
       "name": "Bí Ẩn",
-      "description": "Đội của bạn nhận thêm Kháng Phép. 30 Kháng phép",
-      "color": "#34D399",
+      "description": "Cả đội nhận thêm Kháng Phép. Kháng Phép",
+      "color": "#2DD4BF",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "30 Kháng phép",
+          "label": "40 Kháng Phép",
           "tier": "bronze",
           "bonus": {
-            "mr": 30
+            "mr": 40.0
+          }
+        },
+        {
+          "count": 3,
+          "label": "80 Kháng Phép",
+          "tier": "gold",
+          "bonus": {
+            "mr": 80.0
           }
         },
         {
           "count": 4,
-          "label": "130 Kháng phép",
+          "label": "150 Kháng Phép",
           "tier": "gold",
           "bonus": {
-            "mr": 130
+            "mr": 150.0
           }
+        },
+        {
+          "count": 5,
+          "label": "300 Kháng Phép",
+          "tier": "prismatic",
+          "bonus": {}
         }
       ],
       "mechanicKey": "mystic",
@@ -710,27 +589,523 @@
       }
     },
     {
-      "id": "swiftshot",
-      "name": "Xạ Tiễn",
-      "description": "Nội Tại: Nhận +2 Tầm Đánh. Tướng Xạ Tiễn nhận thêm Tốc Độ Đánh với mỗi ô khoảng cách giữa bản thân và mục tiêu. 10% Tốc đánh",
-      "color": "#22C55E",
+      "id": "warrior",
+      "name": "Chiến Binh",
+      "description": "Chiến Binh có % tỉ lệ được tăng sát thương cho đòn đánh tiếp theo. +% sát thương",
+      "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "10% Tốc đánh",
+          "label": "+75% sát thương",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "+150% sát thương",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "+275% sát thương",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "warrior",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "dragonmancer",
+      "name": "Chiến Binh Rồng",
+      "description": "Sử dụng Thần Long Ban Phước để chọn ra một Đại Hiệp. Thần Long Đại Hiệp được tăng lượng lớn Máu và Sức Mạnh Phép Thuật, và được tăng thêm % với mỗi cấp sao của các Chiến Binh Rồng. + Máu, + Sức Mạnh Phép Thuật",
+      "color": "#06B6D4",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+275 Máu, + Sức Mạnh Phép Thuật",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 275.0
+          }
+        },
+        {
+          "count": 4,
+          "label": "+575 Máu, + Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {
+            "hp": 575.0
+          }
+        },
+        {
+          "count": 6,
+          "label": "+775 Máu, + Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {
+            "hp": 775.0
+          }
+        },
+        {
+          "count": 8,
+          "label": "+1000 Máu, + Sức Mạnh Phép Thuật",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 1000.0
+          }
+        }
+      ],
+      "mechanicKey": "dragonmancer",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      },
+      "emblemComponent": "glove"
+    },
+    {
+      "id": "shapeshifter",
+      "name": "Hóa Hình",
+      "description": "Biến hình cho thêm Máu tối đa. % Máu cộng thêm",
+      "color": "#84CC16",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "60% Máu cộng thêm",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "150% Máu cộng thêm",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "shapeshifter_transform",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "guardian",
+      "name": "Hộ Pháp",
+      "description": "Một lần mỗi giao tranh, khi xuống dưới % Máu, Hộ Pháp tạo một lá chắn theo Máu tối đa của bản thân cho mình và đồng minh gần nhất. Những lá chắn cộng dồn với nhau! Lá chắn giá trị % máu",
+      "color": "#A855F7",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "Lá chắn giá trị % máu",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "Lá chắn giá trị % máu",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "Lá chắn giá trị % máu",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 8,
+          "label": "Lá chắn giá trị % máu",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "guardian_shield",
+      "mechanicSpec": {
+        "atom": "start_shield_front_back",
+        "trigger": "combatStart"
+      },
+      "emblemComponent": "vest"
+    },
+    {
+      "id": "cavalier",
+      "name": "Kỵ Sĩ",
+      "description": "Nội Tại: Lao nhanh đến kẻ địch khi di chuyển. Kỵ Sĩ được tăng Giáp và Kháng Phép. Ở đầu trận chiến và sau mỗi lần xung phong, chỉ số này được tăng thêm % trong giây. Giáp, Kháng Phép",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "35 Giáp, 35 Kháng Phép",
+          "tier": "bronze",
+          "bonus": {
+            "armor": 35.0,
+            "mr": 35.0
+          }
+        },
+        {
+          "count": 3,
+          "label": "50 Giáp, 50 Kháng Phép",
+          "tier": "gold",
+          "bonus": {
+            "armor": 50.0,
+            "mr": 50.0
+          }
+        },
+        {
+          "count": 4,
+          "label": "65 Giáp, 65 Kháng Phép",
+          "tier": "gold",
+          "bonus": {
+            "armor": 65.0,
+            "mr": 65.0
+          }
+        },
+        {
+          "count": 5,
+          "label": "85 Giáp, 85 Kháng Phép",
+          "tier": "gold",
+          "bonus": {
+            "armor": 85.0,
+            "mr": 85.0
+          }
+        },
+        {
+          "count": 6,
+          "label": "110 Giáp, 110 Kháng Phép",
+          "tier": "prismatic",
+          "bonus": {
+            "armor": 110.0,
+            "mr": 110.0
+          }
+        }
+      ],
+      "mechanicKey": "cavalier",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      },
+      "emblemComponent": "cloak"
+    },
+    {
+      "id": "bard",
+      "name": "Nhạc Công",
+      "description": "Đồng đội sống sót sau trận đấu với người chơi sẽ có % tỉ lệ sinh ra một Nốt Nhạc. Bard luôn sinh ra một Nốt Nhạc khi ăn mừng thắng trận. Mỗi Nốt Nhạc thu thập được sẽ tăng tỉ lệ ra tướng cấp cao thêm 1%.",
+      "color": "#14B8A6",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Đồng đội sống sót sau trận đấu với người chơi sẽ có % tỉ lệ sinh ra một Nốt Nhạc. Bard luôn sinh ra một Nốt Nhạc khi...",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "bard",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "cannoneer",
+      "name": "Pháo Thủ",
+      "description": "Mỗi đòn đánh thứ 5 bắn ra một quả đại pháo phát nổ gây sát thương vật lý ra xung quanh mục tiêu. % Sức Mạnh Công Kích",
+      "color": "#38BDF8",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "% Sức Mạnh Công Kích",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "% Sức Mạnh Công Kích",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "% Sức Mạnh Công Kích",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "cannoneer",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "mage",
+      "name": "Pháp Sư",
+      "description": "Pháp Sư sẽ tung kỹ năng hai lần, với tổng Sức Mạnh Phép Thuật được thay đổi. % Sức Mạnh Phép Thuật",
+      "color": "#F97316",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 3,
+          "label": "% Sức Mạnh Phép Thuật",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 5,
+          "label": "% Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 7,
+          "label": "% Sức Mạnh Phép Thuật",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 9,
+          "label": "% Sức Mạnh Phép Thuật",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "mage",
+      "mechanicSpec": {
+        "atom": "on_cast_double_cast",
+        "trigger": "onCast"
+      },
+      "emblemComponent": "belt"
+    },
+    {
+      "id": "dragon",
+      "name": "Rồng",
+      "description": "Rồng chiếm 2 ô đội hình và cộng +3 cho Tộc nguyên tố đầu tiên. Ra sân nhiều Rồng sẽ nhận thêm hiệu ứng thưởng, đặc biệt mốc 4 Rồng cho +1 ô đội hình!",
+      "color": "#10B981",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "+450 Máu cho Rồng",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 450
+          }
+        },
+        {
+          "count": 2,
+          "label": "+25 Giáp & Kháng phép cho Rồng",
+          "tier": "bronze",
+          "bonus": {
+            "hp": 450,
+            "armor": 25,
+            "mr": 25
+          }
+        },
+        {
+          "count": 3,
+          "label": "+12% Khuếch đại ST cho Rồng",
+          "tier": "silver",
+          "bonus": {
+            "hp": 450,
+            "armor": 25,
+            "mr": 25,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 4,
+          "label": "+1 ô đội hình & +180 Máu",
+          "tier": "gold",
+          "bonus": {
+            "hp": 630,
+            "armor": 25,
+            "mr": 25,
+            "damageAmp": 0.12
+          }
+        },
+        {
+          "count": 5,
+          "label": "+20% Tốc đánh cho Rồng",
+          "tier": "gold",
+          "bonus": {
+            "hp": 630,
+            "armor": 25,
+            "mr": 25,
+            "damageAmp": 0.12,
+            "attackSpeed": 0.2
+          }
+        },
+        {
+          "count": 6,
+          "label": "Thăng Hoa: +25% ST & +25% Tốc đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 680,
+            "armor": 30,
+            "mr": 30,
+            "damageAmp": 0.37,
+            "attackSpeed": 0.45
+          }
+        }
+      ],
+      "mechanicKey": "s7_dragon",
+      "mechanicSpec": {
+        "atom": "stat_bonus",
+        "trigger": "combatStart"
+      }
+    },
+    {
+      "id": "assassin",
+      "name": "Sát Thủ",
+      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch khi giao tranh bắt đầu. Kỹ năng của Sát Thủ có thể chí mạng, và họ nhận được thêm Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng. +% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+      "color": "#A855F7",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 6,
+          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "tier": "prismatic",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "assassin",
+      "mechanicSpec": {
+        "atom": "stat_crit_spell"
+      }
+    },
+    {
+      "id": "evoker",
+      "name": "Thuật Sĩ",
+      "description": "Thuật Sĩ nhận Năng Lượng mỗi khi đồng minh hoặc kẻ địch sử dụng Kỹ Năng. Năng Lượng",
+      "color": "#84CC16",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "Năng Lượng",
+          "tier": "bronze",
+          "bonus": {}
+        },
+        {
+          "count": 3,
+          "label": "Năng Lượng",
+          "tier": "gold",
+          "bonus": {}
+        },
+        {
+          "count": 4,
+          "label": "Năng Lượng",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "ocean",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "starcaller",
+      "name": "Tinh Nữ",
+      "description": "Tinh Nữ đầu tiên sử dụng Kỹ Năng sẽ hồi (//) máu cho linh thú của bạn, phụ thuộc vào cấp sao. Hồi máu phụ trội sẽ hủy diệt một tướng của đối thủ.",
+      "color": "#38BDF8",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Tinh Nữ đầu tiên sử dụng Kỹ Năng sẽ hồi (//) máu cho linh thú của bạn, phụ thuộc vào cấp sao. Hồi máu phụ trội sẽ...",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "starcaller",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "spell_thief",
+      "name": "Trộm Phép",
+      "description": "Zoe lấy một Kỹ Năng mới mỗi lần tung chiêu hoặc ở đầu mỗi vòng đấu.",
+      "color": "#F59E0B",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 1,
+          "label": "Zoe lấy một Kỹ Năng mới mỗi lần tung chiêu hoặc ở đầu mỗi vòng đấu.",
+          "tier": "gold",
+          "bonus": {}
+        }
+      ],
+      "mechanicKey": "spellthief",
+      "mechanicSpec": {
+        "atom": "stat_bonus"
+      }
+    },
+    {
+      "id": "swiftshot",
+      "name": "Xạ Tiễn",
+      "description": "Nội Tại: nhận thêm 2 ô Tầm Đánh. Xạ Tiễn nhận thêm Tốc Độ Đánh dựa trên khoảng cách giữa bản thân và mục tiêu tính theo ô. % Tốc Độ Đánh",
+      "color": "#6366F1",
+      "isOrigin": false,
+      "teamWide": false,
+      "tiers": [
+        {
+          "count": 2,
+          "label": "10% Tốc Độ Đánh",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.1
           }
         },
         {
-          "count": 4,
-          "label": "30% Tốc đánh",
+          "count": 3,
+          "label": "15% Tốc Độ Đánh",
           "tier": "gold",
           "bonus": {
-            "attackSpeed": 0.3
+            "attackSpeed": 0.15
+          }
+        },
+        {
+          "count": 4,
+          "label": "25% Tốc Độ Đánh",
+          "tier": "gold",
+          "bonus": {
+            "attackSpeed": 0.25
+          }
+        },
+        {
+          "count": 5,
+          "label": "40% Tốc Độ Đánh",
+          "tier": "prismatic",
+          "bonus": {
+            "attackSpeed": 0.4
           }
         }
       ],
@@ -740,263 +1115,53 @@
       }
     },
     {
-      "id": "cannoneer",
-      "name": "Pháo Thủ",
-      "description": "Mỗi đòn đánh thứ năm bắn ra một quả đại pháo phát nổ gây sát thương vật lý xung quanh mục tiêu. Sát thương tăng theo Sức Mạnh Công Kích Cơ Bản. 175%",
-      "color": "#FB923C",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "175%",
-          "tier": "bronze",
-          "bonus": {
-            "ad": 20
-          }
-        },
-        {
-          "count": 4,
-          "label": "350%",
-          "tier": "gold",
-          "bonus": {
-            "ad": 45
-          }
-        }
-      ],
-      "mechanicKey": "cannoneer",
-      "mechanicSpec": {
-        "atom": "on_attack_orb_proc",
-        "trigger": "onAttack"
-      }
-    },
-    {
-      "id": "assassin",
-      "name": "Sát Thủ",
-      "description": "Nội Tại: Nhảy vào hàng sau đội hình địch khi giao tranh bắt đầu. Tướng Sát Thủ nhận thêm Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng. Kỹ năng của họ có thể chí mạng. +20% TLCM; 5% STCM",
-      "color": "#F43F5E",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+20% TLCM; 5% STCM",
-          "tier": "bronze",
-          "bonus": {
-            "critChance": 0.2
-          }
-        },
-        {
-          "count": 4,
-          "label": "+50% TLCM; 15% STCM",
-          "tier": "gold",
-          "bonus": {
-            "critChance": 0.5
-          }
-        }
-      ],
-      "mechanicKey": "assassin",
-      "emblemComponent": "bow",
-      "mechanicSpec": {
-        "atom": "stat_bonus"
-      }
-    },
-    {
-      "id": "warrior",
-      "name": "Chiến Binh",
-      "description": "Các đòn đánh của tướng Chiến Binh có 50% tỉ lệ tăng sát thương cho đòn đánh tiếp theo. +75% sát thương",
-      "color": "#E11D48",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "+75% sát thương",
-          "tier": "bronze",
-          "bonus": {
-            "damageAmp": 0.22
-          }
-        },
-        {
-          "count": 4,
-          "label": "+150% sát thương",
-          "tier": "gold",
-          "bonus": {
-            "damageAmp": 0.45
-          }
-        }
-      ],
-      "mechanicKey": "warrior",
-      "mechanicSpec": {
-        "atom": "on_attack_extra_strike",
-        "trigger": "onAttack"
-      }
-    },
-    {
-      "id": "dragonmancer",
-      "name": "Chiến Binh Rồng",
-      "description": "Sử dụng Thần Long Ban Phước để chọn ra một Đại Hiệp. Đại Hiệp được tăng lượng lớn Máu và Sức Mạnh Phép Thuật, và được tăng thêm 20% với mỗi cấp sao của các Chiến Binh Rồng. +300 Máu, +30% SMPT",
+      "id": "bruiser",
+      "name": "Đấu Sĩ",
+      "description": "Cả đội nhận thêm Máu tối đa. Đấu Sĩ nhận gấp đôi lượng máu này.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
-          "count": 3,
-          "label": "+350 Máu, +35 SMPT",
+          "count": 2,
+          "label": "180 Máu",
           "tier": "bronze",
           "bonus": {
-            "hp": 300,
-            "ap": 30
+            "hp": 180.0
+          }
+        },
+        {
+          "count": 4,
+          "label": "375 Máu",
+          "tier": "gold",
+          "bonus": {
+            "hp": 375.0
           }
         },
         {
           "count": 6,
-          "label": "+850 Máu, +60% SMPT",
+          "label": "700 Máu",
           "tier": "gold",
           "bonus": {
-            "hp": 850,
-            "ap": 60
-          }
-        }
-      ],
-      "mechanicKey": "dragonmancer",
-      "mechanicSpec": {
-        "atom": "stat_bonus"
-      }
-    },
-    {
-      "id": "evoker",
-      "name": "Thuật Sĩ",
-      "description": "Tướng Thuật Sĩ nhận Năng Lượng mỗi khi đồng minh hoặc kẻ địch sử dụng Kỹ Năng. 3 Mana",
-      "color": "#67E8F9",
-      "isOrigin": false,
-      "teamWide": true,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "3 Mana",
-          "tier": "bronze",
-          "bonus": {
-            "manaPerSec": 4
+            "hp": 700.0
           }
         },
         {
-          "count": 4,
-          "label": "8 Mana",
-          "tier": "gold",
+          "count": 8,
+          "label": "1500 Máu",
+          "tier": "prismatic",
           "bonus": {
-            "manaPerSec": 9
+            "hp": 1500.0
           }
         }
       ],
-      "mechanicKey": "ocean",
-      "mechanicSpec": {
-        "atom": "periodic_mana_team",
-        "scope": "team",
-        "trigger": "periodic"
-      }
-    },
-    {
-      "id": "legend",
-      "name": "Huyền Thoại",
-      "description": "Tăng sức mạnh từ đồng minh kề cạnh.",
-      "color": "#A3E635",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 3,
-          "label": "Mỗi trận chiến: Tướng kề bên sẽ hiến tế bản thân cho tướng Thần Thoại, cho họ 100% Máu, Giáp, và Kháng Phép, cộng thêm 30% Sức Mạnh Phép Thuật của họ.",
-          "tier": "gold",
-          "bonus": {
-            "hp": 350,
-            "armor": 35,
-            "mr": 35
-          }
-        }
-      ],
-      "mechanicKey": "legend",
+      "mechanicKey": "bruiser",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
-    },
-    {
-      "id": "shapeshifter",
-      "name": "Hóa Hình",
-      "description": "Tăng Máu sau khi biến đổi từ một Kỹ Năng. 55% Máu",
-      "color": "#4ADE80",
-      "isOrigin": false,
-      "teamWide": false,
-      "tiers": [
-        {
-          "count": 2,
-          "label": "55% Máu",
-          "tier": "bronze",
-          "bonus": {
-            "hp": 300
-          }
-        },
-        {
-          "count": 4,
-          "label": "140% Máu",
-          "tier": "gold",
-          "bonus": {
-            "hp": 600
-          }
-        }
-      ],
-      "mechanicKey": "shapeshifter_transform",
-      "mechanicSpec": {
-        "atom": "on_cast_dragonborn_form",
-        "trigger": "onCast"
       }
     }
   ],
   "champions": [
-    {
-      "id": "s7_aatrox",
-      "name": "Aatrox",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "shimmerscale",
-        "warrior"
-      ],
-      "hp": 650,
-      "ad": 65,
-      "attackSpeed": 0.65,
-      "range": 1,
-      "armor": 45,
-      "mr": 45,
-      "startMana": 50,
-      "maxMana": 100,
-      "spriteArchetype": "warrior",
-      "primaryColor": "#F59E0B",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Đường Kiếm Tuyệt Diệt",
-        "type": "singleNuke",
-        "description": "Aatrox tấn công mục tiêu, gây 283/424.5/636.8 sát thương vật lý (275/305/385% Sức Mạnh Công Kích ) và hồi cho bản thân 300/350/400 Máu.",
-        "power": 283,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          283.0,
-          424.5,
-          636.8
-        ]
-      }
-    },
     {
       "id": "s7_ezreal",
       "name": "Ezreal",
@@ -1010,8 +1175,8 @@
       "ad": 35,
       "attackSpeed": 0.7,
       "range": 3,
-      "armor": 20,
-      "mr": 20,
+      "armor": 15,
+      "mr": 15,
       "startMana": 0,
       "maxMana": 40,
       "spriteArchetype": "gun",
@@ -1020,11 +1185,11 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phát Bắn Thần Bí",
-        "type": "multiShot",
-        "description": "Bắn ra một tia năng lượng về phía mục tiêu, gây 190 / 294.5 / 456 sát thương phép lên kẻ địch đầu tiên trúng đòn. Nhận 190 / 294.5 / 456 Tốc Độ Đánh, cộng dồn tối đa 5 lần.",
-        "power": 190,
+        "type": "singleNuke",
+        "description": "Ezreal bắn một luồng năng lượng về phía mục tiêu của mình. Kẻ địch đầu tiên trúng chiêu nhận 200 / 275 / 415 sát thương phép và cho Ezreal Tốc Độ Đánh cộng thêm, cộng dồn tối đa 5 lần.",
+        "power": 200,
         "isMagic": true,
-        "radius": 2,
+        "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1032,59 +1197,13 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.35,
-        "vfxStyle": "fire",
-        "starScaling": [
-          190.0,
-          294.5,
-          456.0
-        ]
-      }
-    },
-    {
-      "id": "s7_heimerdinger",
-      "name": "Heimerdinger",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "trainer",
-        "mage"
-      ],
-      "hp": 500,
-      "ad": 40,
-      "attackSpeed": 0.65,
-      "range": 4,
-      "armor": 15,
-      "mr": 15,
-      "startMana": 50,
-      "maxMana": 100,
-      "spriteArchetype": "yordle",
-      "primaryColor": "#F472B6",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Ném Trứng",
-        "type": "singleNuke",
-        "description": "Heimerdinger ném trứng nổ vào kẻ địch có tỉ lệ Máu cao nhất, gây 225/337.5/506.2 sát thương phép và làm choáng chúng trong 1.5 giây.",
-        "power": 225,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.5,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "targeting": "highestHp",
         "starScaling": [
-          225.0,
-          337.5,
-          506.2
-        ],
-        "customHandlerKey": "heimer_turret_upgrade"
+          200.0,
+          275.0,
+          415.0
+        ]
       }
     },
     {
@@ -1103,7 +1222,7 @@
       "armor": 20,
       "mr": 20,
       "startMana": 0,
-      "maxMana": 40,
+      "maxMana": 50,
       "spriteArchetype": "mage",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
@@ -1111,10 +1230,10 @@
       "ability": {
         "name": "Nội Hỏa",
         "type": "aoeBlast",
-        "description": "Chưởng ra một luồng năng lượng về phía mục tiêu hiện tại, gây 200 / 310 / 480 sát thương phép trong phạm vi 1 ô xung quanh kẻ địch đầu tiên trúng đòn.",
+        "description": "Karma chưởng ra một luồng năng lượng về phía mục tiêu của mình, gây sát thương phép trong một khu vực nhỏ xung quanh mục tiêu đầu tiên trúng chiêu.",
         "power": 200,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1126,8 +1245,8 @@
         "vfxStyle": "fire",
         "starScaling": [
           200.0,
-          310.0,
-          480.0
+          265.0,
+          380.0
         ]
       }
     },
@@ -1140,23 +1259,112 @@
         "mirage",
         "guardian"
       ],
-      "hp": 700,
+      "hp": 650,
       "ad": 75,
       "attackSpeed": 0.55,
       "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 10,
-      "maxMana": 50,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 40,
+      "maxMana": 80,
       "spriteArchetype": "knight",
       "primaryColor": "#2DD4BF",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
-        "name": "Lá Chắn Thái Dương",
+        "name": "Khiên Mặt Trời",
+        "type": "dashStrike",
+        "description": "Leona giương khiên, giảm tất cả sát thương lên bản thân đi trong 4 giây.",
+        "power": 160,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          160.0,
+          240.0,
+          368.0
+        ]
+      }
+    },
+    {
+      "id": "s7_malphite",
+      "name": "Malphite",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "lagoon",
+        "bruiser"
+      ],
+      "hp": 700,
+      "ad": 80,
+      "attackSpeed": 0.6,
+      "range": 1,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 90,
+      "maxMana": 90,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Lá Chắn San Hô",
         "type": "shieldBuff",
-        "description": "Tạo một lá chắn bao quanh, giúp giảm tất cả sát thương nhận vào đi 195 / 302.2 / 468 trong 4 giây.",
-        "power": 195,
+        "description": "Malphite tự tạo lá chắn giá trị Máu ( + 10% máu tối đa) trong 5 giây.",
+        "power": 185,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 240.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          185.0,
+          277.5,
+          416.2
+        ],
+        "targeting": "self"
+      }
+    },
+    {
+      "id": "s7_nasus",
+      "name": "Nasus",
+      "cost": 1,
+      "shopTier": 1,
+      "traits": [
+        "shimmerscale",
+        "guardian"
+      ],
+      "hp": 600,
+      "ad": 60,
+      "attackSpeed": 0.55,
+      "range": 1,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 30,
+      "maxMana": 90,
+      "spriteArchetype": "tank",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Bình Minh Thịnh Nộ",
+        "type": "shieldBuff",
+        "description": "Nasus bao phủ bản thân trong ánh sáng trong 6 giây, cho 225 / 350 / 650 máu tối đa và gây 70 / 100 / 205 sát thương phép lên kẻ địch kề bên mỗi giây.",
+        "power": 70,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -1165,15 +1373,15 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 240.0,
         "asBuff": 0.0,
         "vfxStyle": "light",
-        "targeting": "self",
         "starScaling": [
-          195.0,
-          302.2,
-          468.0
-        ]
+          70.0,
+          100.0,
+          205.0
+        ],
+        "targeting": "self"
       }
     },
     {
@@ -1185,25 +1393,25 @@
         "astral",
         "shapeshifter"
       ],
-      "hp": 650,
+      "hp": 600,
       "ad": 60,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.7,
       "range": 4,
-      "armor": 45,
-      "mr": 45,
+      "armor": 30,
+      "mr": 30,
       "startMana": 0,
-      "maxMana": 30,
+      "maxMana": 50,
       "spriteArchetype": "archer",
       "primaryColor": "#6366F1",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Sức Mạnh Hoang Dã",
-        "type": "empowerBuff",
-        "description": "Biến thành Dạng Báo cho đến hết giao tranh, giảm Tầm Đánh về 1 và nhận thêm Tốc Độ Di Chuyển cũng như 195 / 292.5 / 438.8 Tốc Độ Đánh. Khi ở Dạng Báo, mỗi đòn đánh thứ 3 sẽ là một cú vồ gây 195 / 292.5 / 438.8 sát thương vật lý.",
-        "power": 195,
+        "type": "multiShot",
+        "description": "Nidalee biến hình thành Dạng Báo trong phần còn lại của giao tranh, giảm Tầm Đánh về 1 và nhận thêm Tốc Độ Di Chuyển cũng như Tốc Độ Đánh. Khi ở dạng báo, mỗi đòn đánh thứ 3 sẽ là một phát vồ chí mạng gây sát thương vật lý (225% Sức Mạnh Công Kích SMCK).",
+        "power": 185,
         "isMagic": false,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1211,12 +1419,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.35,
-        "vfxStyle": "nature",
+        "asBuff": 0.0,
+        "vfxStyle": "ice",
         "starScaling": [
-          195.0,
-          292.5,
-          438.8
+          185.0,
+          277.5,
+          416.2
         ],
         "customHandlerKey": "nidalee_cougar_form"
       }
@@ -1230,23 +1438,23 @@
         "guild",
         "cavalier"
       ],
-      "hp": 700,
+      "hp": 650,
       "ad": 60,
       "attackSpeed": 0.55,
       "range": 1,
       "armor": 40,
       "mr": 40,
-      "startMana": 30,
-      "maxMana": 80,
+      "startMana": 25,
+      "maxMana": 75,
       "spriteArchetype": "tank",
       "primaryColor": "#FACC15",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Mùa Đông Thịnh Nộ",
-        "type": "knockupSlam",
-        "description": "Sejuani vung chùy, tấn công tất cả kẻ địch theo hình nón gây 195/292.5/438.8 sát thương phép (195/292.5/438.8 Máu tối đa). Cô sau đó sẽ nhanh chóng tấn công lần nữa, gây lượng sát thương tương đương với mục tiêu của mình và những kẻ địch phía sau chúng, đồng thời làm choáng trong 1.5/1.8/2 giây.",
-        "power": 195,
+        "type": "shieldBuff",
+        "description": "Sejuani vung chùy, tấn công tất cả kẻ địch theo hình nón gây Máu sát thương phép ( Máu tối đa). Cô sau đó sẽ nhanh chóng tấn công lần nữa, gây lượng sát thương tương đương với mục tiêu của mình và những kẻ địch phía sau chúng, đồng thời làm choáng trong 1.5 / 1.8 / 2 giây.",
+        "power": 100,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
@@ -1255,14 +1463,15 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 0.0,
+        "shieldPower": 240.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          195.0,
-          292.5,
-          438.8
-        ]
+          100.0,
+          100.0,
+          100.0
+        ],
+        "targeting": "self"
       }
     },
     {
@@ -1278,8 +1487,8 @@
       "ad": 50,
       "attackSpeed": 0.7,
       "range": 4,
-      "armor": 20,
-      "mr": 20,
+      "armor": 15,
+      "mr": 15,
       "startMana": 15,
       "maxMana": 75,
       "spriteArchetype": "gun",
@@ -1288,11 +1497,11 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Trói Buộc",
-        "type": "assassinStrike",
-        "description": "Bắn ra một luồng sương về phía kẻ địch xa nhất, gây 283 / 438.7 / 679.2 sát thương vật lý trong phạm vi 1 ô xung quanh kẻ địch đầu tiên trúng đòn và gây thêm 283 / 438.7 / 679.2 sát thương phép lên mục tiêu.",
-        "power": 283,
+        "type": "aoeBlast",
+        "description": "Senna bắn ra một luồng sương đen về phía kẻ địch xa nhất, tấn công kẻ địch đầu tiên trúng phải và gây sát thương vật lý (200 / 240 / 300% Sức Mạnh Công Kích SMCK) trong một phạm vi nhỏ xung quanh và gây thêm sát thương phép lên kẻ địch đầu tiên trúng chiêu.",
+        "power": 300,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1302,12 +1511,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "targeting": "farthest",
         "starScaling": [
-          283.0,
-          438.7,
-          679.2
-        ]
+          300.0,
+          450.0,
+          650.0
+        ],
+        "targeting": "farthest"
       }
     },
     {
@@ -1319,12 +1528,12 @@
         "ragewing",
         "dragonmancer"
       ],
-      "hp": 700,
+      "hp": 650,
       "ad": 60,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.7,
       "range": 1,
-      "armor": 35,
-      "mr": 35,
+      "armor": 40,
+      "mr": 40,
       "startMana": 30,
       "maxMana": 60,
       "spriteArchetype": "brawler",
@@ -1333,9 +1542,9 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Không Trượt Phát Nào",
-        "type": "empowerBuff",
-        "description": "Trong 4 giây, nhận 195 / 292.5 / 438.8 Giáp và Kháng Phép. Cứ mỗi hai cú đấm sẽ gây thêm 195 / 292.5 / 438.8 sát thương vật lý.",
-        "power": 195,
+        "type": "knockupSlam",
+        "description": "Trong 4 giây tiếp theo, Sett nhận Giáp và Kháng Phép, và cứ mỗi hai đòn đánh sẽ gây thêm sát thương vật lý (150 / 155 / 170% Sức Mạnh Công Kích SMCK).",
+        "power": 50,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -1345,14 +1554,13 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.35,
+        "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          195.0,
-          292.5,
-          438.8
-        ],
-        "customHandlerKey": "sett_showstopper"
+          50.0,
+          60.0,
+          80.0
+        ]
       }
     },
     {
@@ -1364,24 +1572,24 @@
         "astral",
         "bruiser"
       ],
-      "hp": 700,
+      "hp": 650,
       "ad": 60,
       "attackSpeed": 0.6,
       "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 10,
-      "maxMana": 50,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 40,
+      "maxMana": 90,
       "spriteArchetype": "monster",
       "primaryColor": "#6366F1",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Lớp Vỏ Tinh Thể",
-        "type": "shieldBuff",
-        "description": "Nhận 300 / 465 / 720 Lá Chắn trong 8 giây và 160/180/200% Tốc Độ Đánh khi nó đang tồn tại.",
-        "power": 195,
-        "isMagic": true,
+        "type": "executeStrike",
+        "description": "Skarner tạo lá chắn cho bản thân trong 8 giây, và nhận 160 / 180 / 200% Tốc Độ Đánh khi nó còn hiệu lực.",
+        "power": 160,
+        "isMagic": false,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1390,9 +1598,8 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 300.0,
-        "asBuff": 0.35,
-        "vfxStyle": "nature",
-        "targeting": "self",
+        "asBuff": 1.5,
+        "vfxStyle": "default",
         "starScaling": [
           160.0,
           180.0,
@@ -1401,79 +1608,33 @@
       }
     },
     {
-      "id": "s7_tahm_kench",
-      "name": "Tahm Kench",
+      "id": "s7_taliyah",
+      "name": "Taliyah",
       "cost": 1,
       "shopTier": 1,
       "traits": [
-        "revel",
-        "bruiser"
+        "lagoon",
+        "mage"
       ],
-      "hp": 650,
-      "ad": 80,
-      "attackSpeed": 0.5,
-      "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 60,
-      "maxMana": 120,
-      "spriteArchetype": "tank",
-      "primaryColor": "#EC4899",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Da Rất Dày",
-        "type": "shieldBuff",
-        "description": "Tahm Kench tự tạo lá chắn giá trị 240/360/540 + 10% Máu tối đa cho bản thân trong 6 giây. 3 đòn đánh tiếp theo từ kẻ địch mà hắn nhận phải trong thời gian này gây 195/292.5/438.8 sát thương phép lên kẻ tấn công.",
-        "power": 195,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 240.0,
-        "asBuff": 0.0,
-        "vfxStyle": "nature",
-        "targeting": "self",
-        "starScaling": [
-          195.0,
-          292.5,
-          438.8
-        ],
-        "customHandlerKey": "tahm_kench_devour"
-      }
-    },
-    {
-      "id": "s7_taric",
-      "name": "Taric",
-      "cost": 1,
-      "shopTier": 1,
-      "traits": [
-        "jade",
-        "guardian"
-      ],
-      "hp": 700,
-      "ad": 70,
-      "attackSpeed": 0.6,
-      "range": 1,
-      "armor": 45,
-      "mr": 45,
+      "hp": 550,
+      "ad": 30,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 15,
+      "mr": 15,
       "startMana": 0,
-      "maxMana": 50,
-      "spriteArchetype": "knight",
+      "maxMana": 60,
+      "spriteArchetype": "mage",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Pháo Đài Kiên Cố",
+        "name": "Phi Thạch",
         "type": "aoeBlast",
-        "description": "Taric tạo cho bản thân và đồng minh gần nhất một cổ ngữ bảo vệ, tăng cho cả hai Giáp trong 6 giây.",
-        "power": 195,
+        "description": "Taliyah ném ra 3 thủy thạch về phía mục tiêu, mỗi viên gây sát thương phép lên kẻ địch đầu tiên trúng chiêu.",
+        "power": 160,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1482,11 +1643,11 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default",
+        "vfxStyle": "ice",
         "starScaling": [
-          195,
-          292,
-          439
+          160.0,
+          240.0,
+          380.0
         ]
       }
     },
@@ -1503,8 +1664,8 @@
       "ad": 40,
       "attackSpeed": 0.6,
       "range": 2,
-      "armor": 40,
-      "mr": 40,
+      "armor": 45,
+      "mr": 45,
       "startMana": 0,
       "maxMana": 70,
       "spriteArchetype": "mage",
@@ -1513,11 +1674,11 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Truyền Máu",
-        "type": "singleNuke",
-        "description": "Hồi lại 275 / 426.2 / 660 máu và gây 275 / 426.2 / 660 sát thương phép lên mục tiêu.",
+        "type": "aoeBlast",
+        "description": "Vladimir gây 275 / 325 / 375 sát thương phép lên mục tiêu và hồi lại 275 / 325 / 375 Máu.",
         "power": 275,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1529,59 +1690,96 @@
         "vfxStyle": "default",
         "starScaling": [
           275.0,
-          426.2,
-          660.0
-        ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.18
-          }
+          325.0,
+          375.0
         ]
       }
     },
     {
-      "id": "s7_ashe",
-      "name": "Ashe",
-      "cost": 2,
-      "shopTier": 2,
+      "id": "s7_wukong",
+      "name": "Wukong",
+      "cost": 1,
+      "shopTier": 1,
       "traits": [
         "jade",
-        "dragonmancer",
-        "swiftshot"
+        "warrior"
       ],
-      "hp": 600,
-      "ad": 50,
+      "hp": 650,
+      "ad": 65,
       "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 20,
-      "mr": 20,
-      "startMana": 40,
-      "maxMana": 90,
-      "spriteArchetype": "archer",
+      "range": 1,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 0,
+      "maxMana": 60,
+      "spriteArchetype": "brawler",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Tán Xạ Tiễn",
-        "type": "multiShot",
-        "description": "Ashe bắn một loạt 6 mũi tên tán xạ. Kẻ địch trúng chiêu nhận sát thương phép và chịu 30% giảm Tốc Độ Đánh trong 3 giây.",
-        "power": 172,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "name": "Thiết Bảng Ngàn Cân",
+        "type": "knockupSlam",
+        "description": "Ngộ Không dùng thiết bảng tấn công mục tiêu của gã, gây sát thương vật lý (185 / 200 / 250% Sức Mạnh Công Kích SMCK cộng ) và làm choáng chúng trong 1 / 1.2 / 1.5 giây.",
+        "power": 50,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "stun",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.35,
-        "vfxStyle": "fire",
+        "asBuff": 0.0,
+        "vfxStyle": "default",
         "starScaling": [
-          172,
-          258,
-          387
+          50.0,
+          75.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "id": "s7_aphelios",
+      "name": "Aphelios",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "darkflight",
+        "cannoneer"
+      ],
+      "hp": 500,
+      "ad": 60,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 80,
+      "maxMana": 175,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Nguyệt Thực Trói Buộc<br>",
+        "type": "multiShot",
+        "description": "Aphelios bắn ra 5 / 5 / 7 tia đạn theo hình nón, mỗi tia gây sát thương vật lý (325 / 350 / 400% Sức Mạnh Công Kích SMCK). Mỗi kẻ địch chỉ có thể nhận sát thương từ một tia đạn. Sau đó cậu sẽ làm choáng tất cả kẻ địch trúng chiêu trong 1.2 / 1.5 / 1.8 giây.",
+        "power": 1200,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "stun",
+        "ccDuration": 1.5,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          1200.0,
+          1200.0,
+          1200.0
         ]
       }
     },
@@ -1598,20 +1796,20 @@
       "ad": 85,
       "attackSpeed": 0.6,
       "range": 1,
-      "armor": 45,
-      "mr": 45,
-      "startMana": 40,
-      "maxMana": 70,
+      "armor": 60,
+      "mr": 60,
+      "startMana": 30,
+      "maxMana": 60,
       "spriteArchetype": "ice",
       "primaryColor": "#94A3B8",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Tối Kiên Cường",
-        "type": "shieldBuff",
-        "description": "Giương lá chắn về phía nhóm kẻ địch đông nhất trong 4 giây, nhận 265 / 410.8 / 636 Chống Chịu đối với sát thương đến từ hướng đó.",
-        "power": 265,
-        "isMagic": true,
+        "type": "singleNuke",
+        "description": "Braum dựng khiên hướng về phía có đông kẻ địch nhất trong 4 giây, giảm sát thương nhận được từ hướng đó đi 0.7 / 0.8 / 0.9.",
+        "power": 245,
+        "isMagic": false,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1619,14 +1817,15 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature",
+        "vfxStyle": "default",
         "starScaling": [
-          265.0,
-          410.8,
-          636.0
-        ]
+          245.0,
+          367.5,
+          551.2
+        ],
+        "targeting": "densestCluster"
       }
     },
     {
@@ -1638,69 +1837,70 @@
         "jade",
         "shapeshifter"
       ],
-      "hp": 850,
+      "hp": 750,
       "ad": 50,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.7,
       "range": 2,
-      "armor": 50,
-      "mr": 50,
+      "armor": 40,
+      "mr": 40,
       "startMana": 0,
-      "maxMana": 40,
+      "maxMana": 70,
       "spriteArchetype": "monster",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Gnar Khổng Lồ",
-        "type": "spinWhirlwind",
-        "description": "Nhảy đến mục tiêu hiện tại và Làm Choáng các kẻ địch ở gần trong 1 giây. Nhận 95/100% Sức Mạnh Công Kích và 40/60/80 Giáp, nhưng giảm Tầm Đánh về 1 ô.",
-        "power": 265,
+        "type": "knockupSlam",
+        "description": "Gnar biến hình thành dạng Khổng Lồ, nhảy về phía mục tiêu của nó và hất tung kẻ địch xung quanh trong 1 giây. Gnar đồng thời nhận Sức Mạnh Công Kích và 40 / 60 / 90 Giáp, nhưng tầm đánh bị giảm còn 1.",
+        "power": 60,
         "isMagic": false,
-        "radius": 2,
-        "ccType": "stun",
-        "ccDuration": 1.0,
+        "radius": 1,
+        "ccType": "knockup",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default",
+        "vfxStyle": "ice",
         "starScaling": [
-          40.0,
           60.0,
-          80.0
+          90.0,
+          150.0
         ]
       }
     },
     {
-      "id": "s7_jinx",
-      "name": "Jinx",
+      "id": "s7_jax",
+      "name": "Jax",
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "revel",
-        "cannoneer"
+        "jade",
+        "shimmerscale",
+        "bruiser"
       ],
-      "hp": 550,
-      "ad": 60,
+      "hp": 750,
+      "ad": 55,
       "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 20,
-      "mr": 20,
-      "startMana": 50,
-      "maxMana": 100,
-      "spriteArchetype": "gun",
-      "primaryColor": "#EC4899",
+      "range": 1,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 70,
+      "maxMana": 140,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Lựu Đạn Ma Hỏa",
+        "name": "Phản Đòn",
         "type": "aoeBlast",
-        "description": "Jinx ném ra một hàng bẫy lựu đạn với tâm là mục tiêu hiện tại của cô. Bẫy sẽ phát nổ sau chốc lát, gây 250/375/562.5 sát thương phép và làm choáng kẻ địch trúng chiêu trong 1.5/2 giây. Jinx nhận lại 25 Năng Lượng với mỗi bẫy nổ không trúng ai.",
-        "power": 250,
+        "description": "Jax né tất cả các đòn tấn công lên bản thân trong 2 giây, sau đó phản đòn tất cả kẻ địch xung quanh, gây 225 / 350 / 750 sát thương phép và làm choáng chúng trong 1 / 1.2 / 1.5 giây.",
+        "power": 225,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "stun",
         "ccDuration": 1.5,
         "sunder": false,
@@ -1709,43 +1909,42 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature",
+        "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          225.0,
+          350.0,
+          750.0
         ]
       }
     },
     {
-      "id": "s7_kayn",
-      "name": "Kayn",
+      "id": "s7_kaisa",
+      "name": "Kai'Sa",
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "ragewing",
-        "shimmerscale",
-        "assassin"
+        "lagoon",
+        "dragonmancer"
       ],
-      "hp": 750,
-      "ad": 60,
-      "attackSpeed": 0.75,
-      "range": 1,
-      "armor": 35,
-      "mr": 35,
+      "hp": 550,
+      "ad": 35,
+      "attackSpeed": 0.8,
+      "range": 4,
+      "armor": 25,
+      "mr": 25,
       "startMana": 0,
-      "maxMana": 30,
-      "spriteArchetype": "assassin",
-      "primaryColor": "#EF4444",
+      "maxMana": 45,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Phá",
-        "type": "lineShot",
-        "description": "Kayn quét lưỡi hái của mình theo đường thẳng xuyên qua mục tiêu, gây 172/258/387 sát thương vật lý (275% Sức Mạnh Công Kích ) lên tất cả kẻ địch và thêm 172/258/387 sát thương phép lên kẻ địch đầu tiên trúng chiêu.",
-        "power": 172,
+        "name": "Mưa Thủy Triều",
+        "type": "meteorStrike",
+        "description": "Kai'Sa bắn ra 4 loạt tên lửa chia sẻ cho mục tiêu chính và tối đa 2 mục tiêu trong tầm đánh, gây 40 / 55 / 85 sát thương phép. Mỗi lần tung chiêu sẽ tăng thêm 2 tên lửa, tối đa 12.",
+        "power": 220,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1754,11 +1953,11 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default",
+        "vfxStyle": "fire",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
+          220.0,
+          330.0,
+          506.0
         ]
       }
     },
@@ -1768,18 +1967,18 @@
       "cost": 2,
       "shopTier": 2,
       "traits": [
+        "scalescorn",
         "cavalier",
-        "mage",
-        "scalescorn"
+        "mage"
       ],
-      "hp": 850,
+      "hp": 750,
       "ad": 50,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.75,
       "range": 1,
       "armor": 50,
       "mr": 50,
       "startMana": 0,
-      "maxMana": 30,
+      "maxMana": 50,
       "spriteArchetype": "archer",
       "primaryColor": "#94A3B8",
       "secondaryColor": "#1E293B",
@@ -1787,10 +1986,10 @@
       "ability": {
         "name": "Nện Cái Nè!",
         "type": "aoeBlast",
-        "description": "Gây 215 / 333.2 / 516 sát thương phép chia đều giữa mục tiêu và tất cả kẻ địch trong phạm vi 1 ô và gây thêm 215 / 333.2 / 516 sát thương phép lên mục tiêu.",
+        "description": "Lillia tấn công trong một khu vực nhỏ tại mục tiêu hiện tại, gây 215 / 275 / 370 sát thương phép chia đều cho tất cả kẻ địch trúng chiêu và 190 / 240 / 340 sát thương phép cộng thêm với kẻ địch ở vùng tâm chấn động.",
         "power": 215,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1802,38 +2001,37 @@
         "vfxStyle": "default",
         "starScaling": [
           215.0,
-          333.2,
-          516.0
+          275.0,
+          370.0
         ]
       }
     },
     {
-      "id": "s7_nami",
-      "name": "Nami",
+      "id": "s7_lux",
+      "name": "Lux",
       "cost": 2,
       "shopTier": 2,
       "traits": [
         "astral",
-        "mage",
-        "mystic"
+        "mage"
       ],
       "hp": 600,
-      "ad": 40,
-      "attackSpeed": 0.65,
-      "range": 3,
+      "ad": 30,
+      "attackSpeed": 0.7,
+      "range": 4,
       "armor": 20,
       "mr": 20,
-      "startMana": 50,
-      "maxMana": 90,
+      "startMana": 0,
+      "maxMana": 60,
       "spriteArchetype": "mage",
-      "primaryColor": "#6366F1",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Thủy Triều",
-        "type": "healTeam",
-        "description": "Nami bắn ra một đợt sóng vào mục tiêu, nảy đi thêm 2 mục tiêu khác, ưu tiên mục tiêu thấp Máu và sẽ nảy xen kẽ giữa đồng minh và kẻ địch. Kẻ địch trúng chiêu nhận 172/258/387 sát thương phép trong khi đồng minh trúng chiêu được hồi 170/190/210 máu.",
-        "power": 172,
+        "name": "Cầu Vồng Vũ Trụ",
+        "type": "aoeBlast",
+        "description": "Lux bắn ra một tia sáng về phía kẻ địch xa nhất, gây sát thương phép lên kẻ địch đầu tiên trúng chiêu, và sát thương phép lên các kẻ địch sau đó.",
+        "power": 325,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -1845,12 +2043,12 @@
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
-        "targeting": "lowestHpAlly",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
-        ]
+          325.0,
+          410.0,
+          525.0
+        ],
+        "targeting": "farthest"
       }
     },
     {
@@ -1864,12 +2062,12 @@
       ],
       "hp": 700,
       "ad": 55,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.75,
       "range": 1,
       "armor": 35,
       "mr": 35,
-      "startMana": 15,
-      "maxMana": 45,
+      "startMana": 30,
+      "maxMana": 90,
       "spriteArchetype": "assassin",
       "primaryColor": "#38BDF8",
       "secondaryColor": "#1E293B",
@@ -1877,8 +2075,8 @@
       "ability": {
         "name": "Lưỡi Kiếm Nguyên Tố",
         "type": "dashStrike",
-        "description": "Lướt đến vị trí thích hợp nhất để tấn công kẻ địch bằng lưỡi kiếm, gây 185 / 286.8 / 444 sát thương phép trên một đường thẳng ngắn xuyên qua mục tiêu và Cấm Đánh chúng trong 2 / 2 / 2 giây.",
-        "power": 185,
+        "description": "Qiyana lướt đến vị trí thích hợp nhất để tấn công kẻ địch của mình bằng lưỡi kiếm, gây sát thương phép theo một quãng ngắn và giải giới kẻ địch trúng chiêu trong 1.5 / 1.8 / 2 giây.",
+        "power": 225,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -1891,146 +2089,55 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          185.0,
-          286.8,
-          444.0
+          225.0,
+          300.0,
+          450.0
         ]
       }
     },
     {
-      "id": "s7_shen",
-      "name": "Shen",
+      "id": "s7_rell",
+      "name": "Rell",
       "cost": 2,
       "shopTier": 2,
       "traits": [
-        "ragewing",
-        "bruiser",
-        "warrior"
+        "darkflight",
+        "cavalier"
       ],
-      "hp": 800,
-      "ad": 60,
-      "attackSpeed": 0.65,
+      "hp": 700,
+      "ad": 50,
+      "attackSpeed": 0.6,
       "range": 1,
       "armor": 45,
       "mr": 45,
-      "startMana": 60,
-      "maxMana": 105,
+      "startMana": 0,
+      "maxMana": 70,
       "spriteArchetype": "tank",
-      "primaryColor": "#EF4444",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Cuồng Long Bảo Hộ",
-        "type": "spinWhirlwind",
-        "description": "Shen tạo ra một vùng bảo hộ xung quanh bản thân trong 2 / 3 / 4 giây, giúp đồng minh bên trong né tránh sát thương vật lý. Khi kích hoạt, Shen nhận Kháng Phép.",
-        "power": 265,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          265,
-          398,
-          596
-        ]
-      }
-    },
-    {
-      "id": "s7_thresh",
-      "name": "Thresh",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "whispers",
-        "guardian"
-      ],
-      "hp": 750,
-      "ad": 70,
-      "attackSpeed": 0.6,
-      "range": 2,
-      "armor": 45,
-      "mr": 45,
-      "startMana": 150,
-      "maxMana": 150,
-      "spriteArchetype": "undead",
-      "primaryColor": "#9333EA",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Án Tử",
-        "type": "assassinStrike",
-        "description": "Thresh kéo kẻ địch xa nhất, gây 250/400/800 sát thương phép, đồng thời làm choáng và kéo chúng về phía hắn trong vòng 2 giây.",
-        "power": 250,
+        "name": "Liên Kết Từ Trường",
+        "type": "shieldBuff",
+        "description": "Rell tạo một lá chắn giữa bản thân và đồng minh thấp máu nhất, gây 160 / 240 / 440 sát thương phép lên tất cả kẻ địch giữa bản thân và đồng minh được kết nối. Cô cũng cho bản thân và đồng minh thêm 35 / 40 / 50% lượng Giáp và Kháng Phép của mình trong 4 giây.",
+        "power": 160,
         "isMagic": true,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 2.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "targeting": "farthest",
-        "starScaling": [
-          250.0,
-          400.0,
-          800.0
-        ],
-        "effects": [],
-        "customHandlerKey": "thresh_lantern_pull"
-      }
-    },
-    {
-      "id": "s7_tristana",
-      "name": "Tristana",
-      "cost": 2,
-      "shopTier": 2,
-      "traits": [
-        "trainer",
-        "cannoneer"
-      ],
-      "hp": 600,
-      "ad": 60,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 20,
-      "mr": 20,
-      "startMana": 0,
-      "maxMana": 60,
-      "spriteArchetype": "yordle",
-      "primaryColor": "#F472B6",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Gói Chất Nổ",
-        "type": "spinWhirlwind",
-        "description": "Tristana ném đến tối đa 2 gói chất nổ, ưu tiên các kẻ địch ở gần chưa có gói chất nổ. Gói chất nổ sẽ phát nổ sau 1 giây, gây 172/258/387 sát thương vật lý (140/170/210% Sức Mạnh Công Kích ) lên kẻ địch xung quanh và thêm 130/160/200 sát thương phép lên mục tiêu chính.",
-        "power": 172,
-        "isMagic": true,
-        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 0.0,
+        "shieldPower": 300.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire",
+        "vfxStyle": "default",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
-        ]
+          160.0,
+          240.0,
+          440.0
+        ],
+        "targeting": "lowestHpAlly"
       }
     },
     {
@@ -2046,8 +2153,8 @@
       "ad": 55,
       "attackSpeed": 0.7,
       "range": 3,
-      "armor": 25,
-      "mr": 25,
+      "armor": 20,
+      "mr": 20,
       "startMana": 40,
       "maxMana": 80,
       "spriteArchetype": "gun",
@@ -2057,10 +2164,10 @@
       "ability": {
         "name": "Lọ Thuốc Phát Nổ",
         "type": "aoeBlast",
-        "description": "Gây 172 / 258 / 387 sát thương vật lý lên kẻ địch trong bán kính 1 ô quanh mục tiêu và gây 20% Phân Tách lên chúng trong 5 giây.",
-        "power": 172,
+        "description": "Twitch ném một lọ thuốc phát nổ trong một khu vực, gây sát thương vật lý (160% Sức Mạnh Công Kích SMCK + 40 / 80 / 150) và giảm Giáp kẻ địch trúng chiêu đi 40% trong 5 giây.",
+        "power": 220,
         "isMagic": false,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": true,
@@ -2071,9 +2178,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
+          220.0,
+          330.0,
+          506.0
         ]
       }
     },
@@ -2093,16 +2200,16 @@
       "armor": 40,
       "mr": 40,
       "startMana": 0,
-      "maxMana": 60,
+      "maxMana": 70,
       "spriteArchetype": "warrior",
       "primaryColor": "#2DD4BF",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Đạo Của Kẻ Săn",
-        "type": "empowerBuff",
-        "description": "Nội Tại: Đòn đánh chuyển qua lại giữa việc gây 172 / 266.6 / 412.8 sát thương phép cộng thêm và 172 / 266.6 / 412.8 sát thương vật lý cộng thêm.",
-        "power": 172,
+        "type": "singleNuke",
+        "description": "Nội Tại: Đòn đánh cơ bản của Yone chuyển qua lại giữa việc gây 85 / 125 / 180 sát thương phép cộng thêm và sát thương vật lý cộng thêm (30 / 35 / 40% Sức Mạnh Công Kích SMCK).",
+        "power": 85,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2112,57 +2219,100 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.35,
+        "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          172.0,
-          266.6,
-          412.8
+          85.0,
+          125.0,
+          180.0
         ]
       }
     },
     {
-      "id": "s7_anivia",
-      "name": "Anivia",
-      "cost": 3,
-      "shopTier": 3,
+      "id": "s7_zac",
+      "name": "Zac",
+      "cost": 2,
+      "shopTier": 2,
       "traits": [
-        "jade",
-        "evoker",
-        "legend"
+        "lagoon",
+        "guardian"
       ],
-      "hp": 650,
-      "ad": 40,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 25,
-      "mr": 25,
-      "startMana": 40,
-      "maxMana": 80,
-      "spriteArchetype": "ice",
+      "hp": 800,
+      "ad": 60,
+      "attackSpeed": 0.6,
+      "range": 1,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 0,
+      "maxMana": 60,
+      "spriteArchetype": "monster",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Bão Tuyết Thần Thoại",
-        "type": "meteorStrike",
-        "description": "Anivia hiệu triệu một cơn bão tuyết đa sắc xung quanh mục tiêu, gây 325/475/750 sát thương phép trong vòng 3 giây. Kẻ địch trong cơn bão bị giảm Kháng Phép đi 40%.",
-        "power": 325,
+        "name": "Dòng Nước Bất Ổn",
+        "type": "aoeBlast",
+        "description": "Zac phát nổ, gây sát thương lên kẻ địch xung quanh trong vòng 2 ô, gây sát thương tương đương 0.1 / 0.1 / 0.2 Máu tối đa thành sát thương phép và hồi 220 / 250 / 300 máu cho bản thân.",
+        "power": 220,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
-        "shred": true,
+        "shred": false,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
+          220.0,
+          330.0,
+          495.0
+        ]
+      }
+    },
+    {
+      "id": "s7_zyra",
+      "name": "Zyra",
+      "cost": 2,
+      "shopTier": 2,
+      "traits": [
+        "whispers",
+        "evoker"
+      ],
+      "hp": 600,
+      "ad": 40,
+      "attackSpeed": 0.65,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 50,
+      "maxMana": 125,
+      "spriteArchetype": "mage",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Rễ Cây Trói Buộc",
+        "type": "aoeBlast",
+        "description": "Zyra hiệu triệu dây leo tấn công vào hàng có nhiều kẻ địch nhất, gây 225 / 325 / 550 sát thương phép và làm choáng chúng trong 1 / 1.2 / 1.5 giây.",
+        "power": 225,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "stun",
+        "ccDuration": 1.5,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "ice",
+        "starScaling": [
+          225.0,
           325.0,
-          475.0,
-          750.0
+          550.0
         ]
       }
     },
@@ -2175,14 +2325,14 @@
         "scalescorn",
         "assassin"
       ],
-      "hp": 750,
+      "hp": 700,
       "ad": 55,
-      "attackSpeed": 0.8,
+      "attackSpeed": 0.75,
       "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 15,
-      "maxMana": 45,
+      "armor": 35,
+      "mr": 35,
+      "startMana": 30,
+      "maxMana": 90,
       "spriteArchetype": "assassin",
       "primaryColor": "#94A3B8",
       "secondaryColor": "#1E293B",
@@ -2190,8 +2340,8 @@
       "ability": {
         "name": "Thác Bạc",
         "type": "shieldBuff",
-        "description": "Nhận 300 / 465 / 720 Lá Chắn trong vòng 6 giây và triệu hồi 5/6/7 quả cầu xoay tròn xung quanh. Những quả cầu sẽ phát nổ gây 345 / 534.8 / 828 sát thương phép khi trúng một kẻ địch, tái tạo Lá Chắn khi quả cầu cuối cùng phát nổ.",
-        "power": 345,
+        "description": "Diana che chắn bản thân khỏi sát thương trong 6 giây và triệu hồi 5 / 6 / 7 quả cầu quay xung quanh mình. Những quả cầu sẽ phát nổ gây sát thương phép khi trúng một kẻ địch, tái tạo lại Lá chắn khi quả cầu cuối cùng phát nổ.",
+        "power": 90,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2202,104 +2352,13 @@
         "isTrueDamage": false,
         "shieldPower": 300.0,
         "asBuff": 0.0,
-        "vfxStyle": "ice",
-        "targeting": "self",
-        "starScaling": [
-          345.0,
-          534.8,
-          828.0
-        ]
-      }
-    },
-    {
-      "id": "s7_elise",
-      "name": "Elise",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "whispers",
-        "shapeshifter"
-      ],
-      "hp": 700,
-      "ad": 50,
-      "attackSpeed": 0.75,
-      "range": 2,
-      "armor": 30,
-      "mr": 30,
-      "startMana": 0,
-      "maxMana": 40,
-      "spriteArchetype": "monster",
-      "primaryColor": "#9333EA",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Dạng Nhện",
-        "type": "executeStrike",
-        "description": "Elise biến thành Dạng Nhện trong phần còn lại của giao tranh, giảm Tầm Đánh xuống 1 và thay thế kỹ năng của ả với Cắn Độc và lập tức thi triển nó. Cắn Độc: Đòn đánh tiếp theo của Elise gây thêm 230/270/310 sát thương phép. Nếu kỹ năng này hạ gục kẻ địch cô sẽ đánh đu, trở nên không thể định vị trong thoáng chốc và đáp xuống kẻ địch thấp máu nhất, sau đó sử dụng Cắn Độc một lần nữa.",
-        "power": 230,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "nature",
-        "targeting": "lowestHp",
-        "starScaling": [
-          230.0,
-          270.0,
-          310.0
-        ],
-        "customHandlerKey": "elise_spider_form"
-      }
-    },
-    {
-      "id": "s7_illaoi",
-      "name": "Illaoi",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "astral",
-        "bruiser"
-      ],
-      "hp": 750,
-      "ad": 55,
-      "attackSpeed": 0.6,
-      "range": 1,
-      "armor": 50,
-      "mr": 50,
-      "startMana": 50,
-      "maxMana": 100,
-      "spriteArchetype": "brawler",
-      "primaryColor": "#6366F1",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Xúc Tu Vũ Trụ",
-        "type": "summonUnit",
-        "description": "Illaoi dậm tượng thần của mình xuống đất, triệu hồi 3 xúc tu quật vào kẻ địch, gây 224/336/504 sát thương phép theo một hình nón. Illaoi đánh cắp 33% Giáp và Kháng Phép từ các kẻ địch trúng chiêu trong 5 giây.",
-        "power": 224,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
         "vfxStyle": "default",
-        "summonId": "jade_statue",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
-        ]
+          90.0,
+          105.0,
+          120.0
+        ],
+        "targeting": "self"
       }
     },
     {
@@ -2311,14 +2370,14 @@
         "tempest",
         "dragonmancer"
       ],
-      "hp": 900,
+      "hp": 800,
       "ad": 55,
-      "attackSpeed": 0.85,
+      "attackSpeed": 0.75,
       "range": 1,
-      "armor": 60,
-      "mr": 60,
-      "startMana": 15,
-      "maxMana": 45,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 30,
+      "maxMana": 90,
       "spriteArchetype": "brawler",
       "primaryColor": "#38BDF8",
       "secondaryColor": "#1E293B",
@@ -2326,71 +2385,25 @@
       "ability": {
         "name": "Lôi Vân Long Cước",
         "type": "knockupSlam",
-        "description": "Đá mục tiêu, Làm Choáng chúng trong 1.2 giây và đẩy lùi chúng. Mục tiêu và tất cả kẻ địch trúng đòn chịu 224 / 347.2 / 537.6 sát thương phép. Gây 20% Cào Xé lên kẻ địch chịu sát thương trong 5 giây.",
-        "power": 224,
+        "description": "Lee Sin đá mục tiêu, làm choáng chúng trong 1.2 giây và hất ngược chúng về sau. Mục tiêu và tất cả kẻ địch trên dường bay chịu 215 / 285 / 385 sát thương phép và bị giảm Kháng Phép đi 40% trong 5 giây.",
+        "power": 215,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": true,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "lightning",
-        "starScaling": [
-          224.0,
-          347.2,
-          537.6
-        ],
-        "effects": [],
-        "customHandlerKey": "leesin_kick"
-      }
-    },
-    {
-      "id": "s7_lulu",
-      "name": "Lulu",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "trainer",
-        "mystic",
-        "evoker"
-      ],
-      "hp": 650,
-      "ad": 40,
-      "attackSpeed": 0.7,
-      "range": 3,
-      "armor": 25,
-      "mr": 25,
-      "startMana": 75,
-      "maxMana": 150,
-      "spriteArchetype": "archer",
-      "primaryColor": "#F472B6",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Biến Hóa",
-        "type": "aoeBlast",
-        "description": "Lulu biến hóa 3/4/5 đơn vị xung quanh cô. Đồng minh được biến hóa nhận 0.7/0.8/1.2 Tốc Độ Đánh cộng thêm trong 5 giây. Kẻ địch bị biến hóa bị choáng và biến thành một thú vô hại trong 1.5 giây, nhận 20% sát thương thêm. Nếu có ít hơn 3 đơn vị xung quanh, Lulu có thể biến hóa bản thân mình.",
-        "power": 345,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.5,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.5,
         "vfxStyle": "default",
         "starScaling": [
-          345,
-          518,
-          776
-        ]
+          215.0,
+          285.0,
+          385.0
+        ],
+        "customHandlerKey": "leesin_kick"
       }
     },
     {
@@ -2408,8 +2421,8 @@
       "range": 1,
       "armor": 50,
       "mr": 50,
-      "startMana": 30,
-      "maxMana": 90,
+      "startMana": 40,
+      "maxMana": 100,
       "spriteArchetype": "monster",
       "primaryColor": "#2DD4BF",
       "secondaryColor": "#1E293B",
@@ -2417,8 +2430,8 @@
       "ability": {
         "name": "Nuốt Chửng",
         "type": "executeStrike",
-        "description": "Cắn lấy mục tiêu, gây 500 / 775 / 1200 sát thương phép. Nếu kẻ địch có ít Máu hơn Nunu & Willump trước cú cắn, gây thêm 50% sát thương.",
-        "power": 500,
+        "description": "Nunu ra lệnh cho Willump cắn mục tiêu, gây 375 / 525 / 925 sát thương phép. Nếu mục tiêu của Willump có ít máu hơn nó trước cú cắn, nó gây thêm 50% sát thương.",
+        "power": 375,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2431,9 +2444,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          500.0,
-          775.0,
-          1200.0
+          375.0,
+          525.0,
+          925.0
         ]
       }
     },
@@ -2447,23 +2460,23 @@
         "bruiser",
         "warrior"
       ],
-      "hp": 900,
-      "ad": 53,
-      "attackSpeed": 0.85,
+      "hp": 800,
+      "ad": 55,
+      "attackSpeed": 0.7,
       "range": 1,
-      "armor": 60,
-      "mr": 60,
-      "startMana": 20,
-      "maxMana": 40,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 30,
+      "maxMana": 100,
       "spriteArchetype": "warrior",
       "primaryColor": "#94A3B8",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Chiến Binh Cuồng Nộ",
-        "type": "empowerBuff",
-        "description": "Nội Tại: Olaf tìm kiếm cái chết vinh quang, vĩnh viễn nhận thêm 4 Sức Mạnh Công Kích (8 ở Xúc Xắc Điên Cuồng) khi bị hạ gục (Cộng Thêm Hiện Tại: Sát Thương). Kích Hoạt: Olaf bổ mục tiêu, gây 345/517.5/776.2 sát thương vật lý (220/230/240% Sức Mạnh Công Kích ) và nhận thêm 0.3/0.4/0.6 Tốc Độ Đánh trong 6 giây. Nếu ông đang ở dưới 50% Máu, lượng Tốc Độ Đánh được gấp đôi.",
-        "power": 345,
+        "type": "singleNuke",
+        "description": "Nội Tại: Olaf tìm kiếm cái chết vinh quang, vĩnh viễn nhận thêm SMCK 4 Sức Mạnh Công Kích (8 ở Xúc Xắc Điên Cuồng) khi bị hạ gục (Cộng Thêm Hiện Tại: SMCK Sát Thương). Kích Hoạt: Olaf bổ mục tiêu, gây sát thương vật lý (220 / 230 / 240% Sức Mạnh Công Kích SMCK) và nhận thêm 0.3 / 0.4 / 0.6 Tốc Độ Đánh trong 6 giây. Nếu ông đang ở dưới 50% Máu, lượng Tốc Độ Đánh được gấp đôi.",
+        "power": 220,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -2473,102 +2486,88 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.5,
-        "vfxStyle": "default",
-        "starScaling": [
-          345.0,
-          517.5,
-          776.2
-        ],
-        "effects": [
-          {
-            "type": "permanentStack",
-            "statKey": "ad",
-            "value": 3
-          }
-        ]
-      }
-    },
-    {
-      "id": "s7_ryze",
-      "name": "Ryze",
-      "cost": 3,
-      "shopTier": 3,
-      "traits": [
-        "guild",
-        "mage"
-      ],
-      "hp": 600,
-      "ad": 40,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 25,
-      "mr": 25,
-      "startMana": 0,
-      "maxMana": 30,
-      "spriteArchetype": "mage",
-      "primaryColor": "#FACC15",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Quá Tải",
-        "type": "multiShot",
-        "description": "Ryze ném 1 cầu năng lượng vào mục tiêu, gây 345/517.5/776.2 sát thương phép (180/260/420% Năng Lượng Tối Đa ). Mỗi lần sử dụng chiêu sẽ tăng Năng Lượng tối đa của ông thêm 20 và số lượng cầu ném ra thêm 1.",
-        "power": 345,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          345.0,
-          517.5,
-          776.2
-        ],
-        "effects": [
-          {
-            "type": "manaGrant",
-            "value": 15,
-            "targetMode": "self",
-            "count": 1
-          }
+          220.0,
+          230.0,
+          240.0
         ]
       }
     },
     {
-      "id": "s7_swain",
-      "name": "Swain",
+      "id": "s7_rakan",
+      "name": "Rakan",
       "cost": 3,
       "shopTier": 3,
       "traits": [
         "ragewing",
-        "dragonmancer",
-        "shapeshifter"
+        "guardian",
+        "mystic"
       ],
-      "hp": 600,
-      "ad": 45,
-      "attackSpeed": 0.7,
-      "range": 4,
+      "hp": 800,
+      "ad": 55,
+      "attackSpeed": 0.75,
+      "range": 2,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 15,
+      "maxMana": 75,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Vũ Điệu Thần Tốc",
+        "type": "shieldBuff",
+        "description": "Rakan lướt đến kẻ địch xa nhất trong tầm đánh, Giải Giới tất cả kẻ địch anh lướt qua trong 1.5 giây, và khiêu khích mục tiêu của mình. Sau đó trong vòng 4 giây, Rakan tạo cho bản thân lá chắn và mỗi đòn đánh đòn đánh của anh cho anh thêm lá chắn.",
+        "power": 230,
+        "isMagic": true,
+        "radius": 1,
+        "ccType": "taunt",
+        "ccDuration": 2.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 230.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          230.0,
+          345.0,
+          517.5
+        ],
+        "targeting": "farthest"
+      }
+    },
+    {
+      "id": "s7_rengar",
+      "name": "Rengar",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "darkflight",
+        "assassin"
+      ],
+      "hp": 700,
+      "ad": 70,
+      "attackSpeed": 0.75,
+      "range": 1,
       "armor": 30,
       "mr": 30,
-      "startMana": 0,
-      "maxMana": 45,
-      "spriteArchetype": "fire",
-      "primaryColor": "#EF4444",
+      "startMana": 70,
+      "maxMana": 140,
+      "spriteArchetype": "assassin",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Ác Long Thăng Hoa",
-        "type": "aoeBlast",
-        "description": "Swain biến thành Dạng Rồng, thay thế những đòn đánh cơ bản của mình thành những quả cầu lửa gây 65/105/165 sát thương phép và chuyển Kỹ Năng của mình thành Cầu Lửa Khổng Lồ. Cầu Lửa Khổng Lồ: Cầu lửa tiếp theo của Swain gây thêm 100% sát thương và phát nổ trong một khu vực xung quanh mục tiêu.",
-        "power": 345,
-        "isMagic": true,
+        "name": "Thú Săn Mồi Lẩn Khuất",
+        "type": "assassinStrike",
+        "description": "Rengar nhảy về phía kẻ địch có giáp thấp nhất, gây sát thương vật lý (240 / 245 / 275% Sức Mạnh Công Kích SMCK + ). Hắn sau đó sẽ được tăng mạnh tốc độ đánh trong 2 đòn đánh tiếp theo.",
+        "power": 60,
+        "isMagic": false,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2578,12 +2577,58 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire",
+        "vfxStyle": "default",
         "starScaling": [
-          65.0,
-          105.0,
-          165.0
+          60.0,
+          80.0,
+          100.0
         ]
+      }
+    },
+    {
+      "id": "s7_seraphine",
+      "name": "Seraphine",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "lagoon",
+        "evoker",
+        "mystic"
+      ],
+      "hp": 750,
+      "ad": 50,
+      "attackSpeed": 0.7,
+      "range": 3,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 100,
+      "maxMana": 175,
+      "spriteArchetype": "idol",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Khúc Ca Của Biển",
+        "type": "shieldBuff",
+        "description": "Seraphine cất lên khúc ca của biến cả, cho 120 / 160 / 240 lá chắn và 15 / 25 / 45 sát thương phép trên đòn đánh cho tất cả đồng minh trong vòng 2 ô trong 4 giây.",
+        "power": 120,
+        "isMagic": true,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 120.0,
+        "asBuff": 0.2,
+        "vfxStyle": "default",
+        "starScaling": [
+          120.0,
+          160.0,
+          240.0
+        ],
+        "targeting": "self"
       }
     },
     {
@@ -2596,25 +2641,25 @@
         "mage",
         "bruiser"
       ],
-      "hp": 900,
+      "hp": 800,
       "ad": 60,
-      "attackSpeed": 0.85,
+      "attackSpeed": 0.6,
       "range": 1,
-      "armor": 60,
-      "mr": 60,
-      "startMana": 20,
-      "maxMana": 60,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 60,
+      "maxMana": 120,
       "spriteArchetype": "mage",
       "primaryColor": "#9333EA",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Kháng Ma Thuật",
-        "type": "shieldBuff",
-        "description": "Gây 224 / 347.2 / 537.6 sát thương phép lên những kẻ địch ở gần và nhận 365 / 565.8 / 876 Lá Chắn trong 6 giây. Nếu Lá Chắn đã kích hoạt, ra đòn trong một phạm vi rộng hơn và gây 30% Tăng Năng Lượng lên những kẻ địch trúng chiêu.",
-        "power": 224,
+        "type": "aoeBlast",
+        "description": "Sylas múa xích, gây 140 / 200 / 320 sát thương phép lên kẻ địch trúng chiêu và tạo 365 / 415 / 525 lá chắn cho bản thân trong 6 giây. Nếu đã có lá chắn, Sylas sẽ tung chiêu trên một diện rộng hơn và áp dụng hiệu ứng Phá Năng Lượng lên kẻ địch, tăng năng lượng sử dụng cho kỹ năng tiếp theo của chúng thêm 35%.",
+        "power": 140,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -2623,19 +2668,11 @@
         "isTrueDamage": false,
         "shieldPower": 365.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature",
-        "targeting": "self",
+        "vfxStyle": "default",
         "starScaling": [
-          224.0,
-          347.2,
-          537.6
-        ],
-        "effects": [
-          {
-            "type": "manaDrain",
-            "value": 20,
-            "ratio": 0.0
-          }
+          140.0,
+          200.0,
+          320.0
         ]
       }
     },
@@ -2652,23 +2689,23 @@
       "ad": 55,
       "attackSpeed": 0.7,
       "range": 3,
-      "armor": 30,
-      "mr": 30,
-      "startMana": 0,
-      "maxMana": 110,
+      "armor": 25,
+      "mr": 25,
+      "startMana": 75,
+      "maxMana": 150,
       "spriteArchetype": "archer",
       "primaryColor": "#6366F1",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Sợi Xích Tinh Vân",
-        "type": "spinWhirlwind",
-        "description": "Varus phóng thích một sợi xích mang sức mạnh vũ trụ, bám vào mục tiêu đầu tiên trúng phải, gây 224/336/504 sát thương vật lý (300% Sức Mạnh Công Kích ) và gây choáng chúng trong 1.5/1.8/2 giây. Sợi xích sẽ lan sang 3 mục tiêu xung quanh, gây 150/250/400 sát thương phép và làm choáng chúng với thời gian tương tự.",
-        "power": 224,
+        "type": "aoeBlast",
+        "description": "Varus phóng thích một sợi xích mang sức mạnh vũ trụ, bám vào mục tiêu đầu tiên trúng phải, gây sát thương vật lý (300% Sức Mạnh Công Kích SMCK) và gây choáng chúng trong 1.5 / 1.8 / 2 giây. Sợi xích sẽ lan sang 3 mục tiêu xung quanh, gây 150 / 250 / 400 sát thương phép và làm choáng chúng với thời gian tương tự.",
+        "power": 150,
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.0,
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2677,9 +2714,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          150.0,
+          250.0,
+          400.0
         ]
       }
     },
@@ -2690,17 +2727,16 @@
       "shopTier": 3,
       "traits": [
         "shimmerscale",
-        "dragonmancer",
-        "legend"
+        "dragonmancer"
       ],
       "hp": 800,
-      "ad": 60,
-      "attackSpeed": 0.8,
+      "ad": 50,
+      "attackSpeed": 0.75,
       "range": 1,
-      "armor": 55,
-      "mr": 55,
+      "armor": 50,
+      "mr": 50,
       "startMana": 0,
-      "maxMana": 60,
+      "maxMana": 40,
       "spriteArchetype": "mecha",
       "primaryColor": "#F59E0B",
       "secondaryColor": "#1E293B",
@@ -2708,9 +2744,97 @@
       "ability": {
         "name": "Bão Tố Vĩnh Cửu",
         "type": "chainLightning",
-        "description": "Volibear sẽ nổi điên, nhận Máu cộng thêm. Cho đến hết giao tranh, mỗi đòn đánh thứ 3 sẽ gây thêm 500 / 775 / 1200 sát thương phép lên mục tiêu và 500 / 775 / 1200 sát thương phép lên tối đa 4 kẻ địch khác.",
-        "power": 500,
+        "description": "Volibear nổi điên, nhận thêm 400 / 700 / 1200 Máu. Trong phần còn lại của giao tranh, mỗi 3 đòn đánh sẽ phóng sét gây 130 / 185 / 250 sát thương phép cộng thêm lên mục tiêu, và 130 / 185 / 250 sát thương phép lên 4 kẻ địch xung quanh.",
+        "power": 130,
         "isMagic": true,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "lightning",
+        "starScaling": [
+          130.0,
+          185.0,
+          250.0
+        ]
+      }
+    },
+    {
+      "id": "s7_zeri",
+      "name": "Zeri",
+      "cost": 3,
+      "shopTier": 3,
+      "traits": [
+        "lagoon",
+        "cannoneer"
+      ],
+      "hp": 600,
+      "ad": 65,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 20,
+      "maxMana": 70,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Xung Điện Cao Thế",
+        "type": "aoeBlast",
+        "description": "Zeri bắn ra một tia nước về phía kẻ địch gần nhất trong vòng 3 ô, hoặc kẻ địch ở gần tâm sân đấu nhất, làm choáng nhẹ chúng trong 0.8 giây. Khi tia nước phát nổ nó sẽ gây (110 / 115 / 120% Sức Mạnh Công Kích SMCK) sát thương vật lý và tạo ra một luồng điện phía sau mục tiêu gây 275 / 375 / 525 sát thương phép lên tất cả mục tiêu trúng phải.",
+        "power": 275,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "stun",
+        "ccDuration": 1.5,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "lightning",
+        "starScaling": [
+          275.0,
+          375.0,
+          525.0
+        ]
+      }
+    },
+    {
+      "id": "s7_graves",
+      "name": "Graves",
+      "cost": 4,
+      "shopTier": 4,
+      "traits": [
+        "tempest",
+        "cannoneer"
+      ],
+      "hp": 800,
+      "ad": 65,
+      "attackSpeed": 0.65,
+      "range": 3,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 0,
+      "maxMana": 40,
+      "spriteArchetype": "knight",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Rút Súng Nhanh",
+        "type": "dashStrike",
+        "description": "Nội Tại: Đòn đánh của Graves là 4 tia đạn tỏa ra theo hình nón trước mặt gã, mỗi viên đạn sẽ gây 65 / 65 / 145% Sức Mạnh Công Kích của gã lên kẻ địch đầu tiên trúng phải (sát thương mỗi viên đạn). Kích Hoạt: Graves lướt về phía mục tiêu và bắn hai lần liên tục, đồng thời cho bản thân 30 / 40 / 80 Giáp và Kháng Phép trong 4 giây.",
+        "power": 65,
+        "isMagic": false,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2722,53 +2846,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          500.0,
-          775.0,
-          1200.0
-        ]
-      }
-    },
-    {
-      "id": "s7_corki",
-      "name": "Corki",
-      "cost": 4,
-      "shopTier": 4,
-      "traits": [
-        "revel",
-        "cannoneer"
-      ],
-      "hp": 750,
-      "ad": 75,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 30,
-      "mr": 30,
-      "startMana": 20,
-      "maxMana": 80,
-      "spriteArchetype": "gun",
-      "primaryColor": "#EC4899",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Liên Hoàn Pháo Kích",
-        "type": "multiShot",
-        "description": "Corki bắn ra một loạt đạn với 4 tên lửa vào mục tiêu hiện tại, mỗi tên lửa gây 296/444/666 sát thương vật lý (50/70/200% Sức Mạnh Công Kích ). Tên lửa cuối cùng là một Tên Lửa Cỡ Đại gây 296/444/666 sát thương vật lý (155/185/400% Sức Mạnh Công Kích + 90/140/600) trong một vùng rộng lớn.",
-        "power": 296,
-        "isMagic": false,
-        "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "fire",
-        "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          65.0,
+          65.0,
+          145.0
         ]
       }
     },
@@ -2781,7 +2861,7 @@
         "ragewing",
         "cavalier"
       ],
-      "hp": 1100,
+      "hp": 1000,
       "ad": 60,
       "attackSpeed": 0.75,
       "range": 1,
@@ -2795,53 +2875,9 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Bóng Ma Kỵ Sĩ",
-        "type": "knockupSlam",
-        "description": "Triệu hồi những kỵ sĩ ma lao xuyên qua mục tiêu, gây 296 / 458.8 / 710.4 sát thương phép và Làm Choáng kẻ địch trúng chiêu trong 2 / 2 / 8 giây.",
-        "power": 296,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "stun",
-        "ccDuration": 1.75,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          296.0,
-          458.8,
-          710.4
-        ]
-      }
-    },
-    {
-      "id": "s7_neeko",
-      "name": "Neeko",
-      "cost": 4,
-      "shopTier": 4,
-      "traits": [
-        "jade",
-        "shapeshifter"
-      ],
-      "hp": 1000,
-      "ad": 60,
-      "attackSpeed": 0.7,
-      "range": 2,
-      "armor": 20,
-      "mr": 20,
-      "startMana": 0,
-      "maxMana": 150,
-      "spriteArchetype": "archer",
-      "primaryColor": "#10B981",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Huyền Ảnh",
-        "type": "shieldBuff",
-        "description": "Mỗi Trận Chiến: Neeko giả dạng thành đồng minh gần mình nhất, nhận Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cho bản thân và sao chép tất cả các chỉ số khác ngoại trừ Máu. Cô sau đó nhận một lá chắn giá trị 275/400/2000 cộng 10/20/50% Máu của đồng minh. Khi lá chắn bị phá hủy, cô sẽ trở lại hình dạng Neeko với chỉ số của bản thân và sử dụng Nổ Hoa, gây 300/425/1500 sát thương phép lên kẻ địch xung quanh và làm choáng chúng trong 1.5 giây. Neeko sau đó sẽ sử dụng Nổ Hoa mỗi khi hồi đầy năng lượng.",
-        "power": 300,
+        "type": "lineShot",
+        "description": "Hecarim triệu hồi những kỵ sĩ ma lao xuyên qua mục tiêu của hắn, gây 200 / 300 / 1500 sát thương phép và làm choáng kẻ địch trúng chiêu trong 1.5 / 2 / 8 giây.",
+        "power": 200,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
@@ -2850,133 +2886,86 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 275.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "nature",
-        "targeting": "self",
+        "vfxStyle": "default",
         "starScaling": [
+          200.0,
           300.0,
-          425.0,
           1500.0
         ]
       }
     },
     {
-      "id": "s7_ornn",
-      "name": "Ornn",
+      "id": "s7_jayce",
+      "name": "Jayce",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "tempest",
-        "bruiser",
-        "legend"
+        "guild",
+        "shapeshifter"
       ],
-      "hp": 1000,
+      "hp": 900,
       "ad": 60,
-      "attackSpeed": 0.6,
-      "range": 1,
-      "armor": 60,
-      "mr": 60,
-      "startMana": 80,
-      "maxMana": 180,
+      "attackSpeed": 0.8,
+      "range": 3,
+      "armor": 25,
+      "mr": 25,
+      "startMana": 20,
+      "maxMana": 80,
       "spriteArchetype": "mecha",
-      "primaryColor": "#38BDF8",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Lôi Dương Hiệu Triệu",
-        "type": "knockupSlam",
-        "description": "Ornn triệu hồi một linh hồn lôi dương lao về phía mình từ kẻ địch ở xa nhất, gây 150/250/1000 sát thương phép lên tất cả kẻ địch trúng chiêu và làm chậm Tốc Độ Đánh của chúng đi 50% trong 2 giây. Khi lôi dương chạm đến Ornn, ông sẽ húc nó ngược về phía một kẻ địch ở xa khác, gây 150/250/1000 sát thương phép lên tất cả kẻ địch trúng chiêu và làm choáng chúng trong 1.2/1.8 giây.",
-        "power": 296,
-        "isMagic": true,
-        "radius": 2,
-        "ccType": "knockup",
-        "ccDuration": 1.5,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.5,
-        "vfxStyle": "lightning",
-        "starScaling": [
-          150.0,
-          250.0,
-          1000.0
-        ]
-      }
-    },
-    {
-      "id": "s7_sona",
-      "name": "Sona",
-      "cost": 4,
-      "shopTier": 4,
-      "traits": [
-        "revel",
-        "evoker"
-      ],
-      "hp": 750,
-      "ad": 40,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 30,
-      "mr": 30,
-      "startMana": 100,
-      "maxMana": 160,
-      "spriteArchetype": "idol",
-      "primaryColor": "#EC4899",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Khúc Cao Trào",
-        "type": "assassinStrike",
-        "description": "Sona chơi một giai điệu tối thượng về phía kẻ địch xa nhất, gây 296/444/666 sát thương phép lên tất cả kẻ địch trúng chiêu và làm choáng chúng trong 1/4 giây.",
-        "power": 296,
+        "name": "Công Lý Tối Cao",
+        "type": "chainLightning",
+        "description": "Jayce chuyển thành dạng cận chiến, sau đó dậm mạnh xuống mặt đất xung quanh mục tiêu, gây sát thương phép và nhận 40 Giáp và Kháng Phép. Anh sau đó sẽ chuyển kỹ năng của mình thành Lôi Phạt trong phần còn lại của trận chiến. Lôi Phạt: Jayce hiệu triệu sấm sét lên mục tiêu của mình, gây sát thương phép, đồng thời gây sát thương phép lên các kẻ địch khác trong vùng.",
+        "power": 300,
         "isMagic": true,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.0,
+        "ccType": "none",
+        "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "default",
-        "targeting": "farthest",
+        "vfxStyle": "ice",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          300.0,
+          400.0,
+          1500.0
         ]
       }
     },
     {
-      "id": "s7_talon",
-      "name": "Talon",
+      "id": "s7_nilah",
+      "name": "Nilah",
       "cost": 4,
       "shopTier": 4,
       "traits": [
-        "guild",
+        "lagoon",
         "assassin"
       ],
       "hp": 800,
-      "ad": 60,
-      "attackSpeed": 0.8,
-      "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 75,
-      "maxMana": 125,
-      "spriteArchetype": "assassin",
-      "primaryColor": "#FACC15",
+      "ad": 70,
+      "attackSpeed": 0.75,
+      "range": 2,
+      "armor": 45,
+      "mr": 45,
+      "startMana": 0,
+      "maxMana": 50,
+      "spriteArchetype": "archer",
+      "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
+      "accentColor": "#FACC15",
       "ability": {
-        "name": "Đột Kích Hắc Ám",
-        "type": "assassinStrike",
-        "description": "Talon tàng hình trong 1.5 giây và phóng ra một vòng ám khí, gây 296/444/666 sát thương vật lý (75/100/300% Sức Mạnh Công Kích ) lên kẻ địch trúng chiêu. Hắn sau đó nhảy về phía kẻ địch xa nhất trong vòng 4 ô và triệu hồi các thanh kiếm, gây lượng sát thương tương đương một lần nữa và gây 296/444/666 sát thương vật lý (325% Sức Mạnh Công Kích + 120/200/1200) lên mục tiêu của hắn.",
-        "power": 296,
+        "name": "Lướt Trên Mặt Nước",
+        "type": "dashStrike",
+        "description": "Nilah quất lưỡi roi kiếm về phía mục tiêu, sau đó lướt xuyên qua chúng và gây 130 / 200 / 700 sát thương vật lý (200 / 225 / 500% Sức Mạnh Công Kích SMCK + 130 / 200 / 700). Nếu gây sát thương lên lá chắn, cô sẽ nhận lại lá chắn tương đương 80 / 100 / 300% lượng sát thương mình đã gây lên họ trong 4 giây. Cô sẽ ngay lập tức sử dụng lại kỹ năng nếu mục tiêu vẫn còn lá chắn hoặc bị hạ gục.",
+        "power": 130,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -2987,18 +2976,55 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "void",
-        "targeting": "farthest",
+        "vfxStyle": "ice",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
-        ],
-        "effects": [
-          {
-            "type": "untargetable",
-            "duration": 0.9
-          }
+          130.0,
+          200.0,
+          700.0
+        ]
+      }
+    },
+    {
+      "id": "s7_pantheon",
+      "name": "Pantheon",
+      "cost": 4,
+      "shopTier": 4,
+      "traits": [
+        "whispers",
+        "warrior"
+      ],
+      "hp": 1000,
+      "ad": 60,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 30,
+      "maxMana": 60,
+      "spriteArchetype": "brawler",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Công Kích Vũ Bão",
+        "type": "aoeBlast",
+        "description": "Nội Tại: Pantheon được giảm 20 / 25 / 40% sát thương. Kích Hoạt: Pantheon chặn khiên trong 2 giây, tăng gấp đôi hiệu lực của nội tại và gây sát thương vật lý (265 / 280 / 380% Sức Mạnh Công Kích SMCK + 70 / 110 / 700) lên khu vực trước mặt gã trong thời gian này. Kẻ địch trúng sát thương sẽ bị giảm khả năng hồi phục đi 50% trong 3 giây.",
+        "power": 70,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "lightning",
+        "starScaling": [
+          70.0,
+          110.0,
+          700.0
         ]
       }
     },
@@ -3015,8 +3041,8 @@
       "ad": 70,
       "attackSpeed": 0.75,
       "range": 3,
-      "armor": 35,
-      "mr": 35,
+      "armor": 25,
+      "mr": 25,
       "startMana": 0,
       "maxMana": 60,
       "spriteArchetype": "archer",
@@ -3025,10 +3051,190 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Bão Lông Vũ",
-        "type": "spinWhirlwind",
-        "description": "Trong 4 giây, đòn đánh sẽ để lại một lông vũ phía sau mục tiêu và 2/4 kẻ địch ở gần. Khi hết thời gian này, thu về tất cả lông vũ, gây 455 / 682.5 / 1023.8 sát thương vật lý mỗi lông vũ lên những kẻ địch trúng đòn.",
-        "power": 455,
+        "type": "dashStrike",
+        "description": "Trong 4 giây, mỗi khi Xayah tấn công cô sẽ bắn lông vũ ra sau kẻ địch và 2 / 2 / 4 kẻ địch xung quanh. Khi hết thời gian hiệu lực, Xayah sẽ triệu hồi tất cả lông vũ, gây 13 / 20 / 75 sát thương vật lý (20 / 20 / 30% Sức Mạnh Công Kích SMCK + ) mỗi lông vũ lên kẻ địch chúng lướt qua.",
+        "power": 430,
         "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "lightning",
+        "starScaling": [
+          430.0,
+          645.0,
+          967.5
+        ]
+      }
+    },
+    {
+      "id": "s7_bard",
+      "name": "Bard",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "guild",
+        "mystic",
+        "bard"
+      ],
+      "hp": 850,
+      "ad": 60,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 40,
+      "mr": 40,
+      "startMana": 160,
+      "maxMana": 240,
+      "spriteArchetype": "idol",
+      "primaryColor": "#FBBF24",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Thiên Mệnh Khả Biến",
+        "type": "healTeam",
+        "description": "Bard ném một luồng đạn ma thuật về phía đám kẻ địch đông nhất, làm choáng chúng trong 1.2 / 2 / 15 giây và khiến chúng nhận thêm 0.2 / 0.2 / 100 sát thương trong khi bị choáng. Nếu quăng chiêu trúng ít nhất một kẻ địch, Bard sẽ nhảy để ăn mừng.",
+        "power": 575,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "stun",
+        "ccDuration": 1.5,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          575.0,
+          862.5,
+          1293.8
+        ],
+        "targeting": "lowestHpAlly"
+      }
+    },
+    {
+      "id": "s7_soraka",
+      "name": "Soraka",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "jade",
+        "starcaller"
+      ],
+      "hp": 800,
+      "ad": 40,
+      "attackSpeed": 0.7,
+      "range": 4,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 100,
+      "maxMana": 200,
+      "spriteArchetype": "angel",
+      "primaryColor": "#FDE047",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Vẫn Tinh",
+        "type": "singleNuke",
+        "description": "Nội Tại: Khi có bất kỳ đồng minh nào có ít hơn 50% Máu, Soraka sẽ nhận thêm 15 năng lượng mỗi đòn đánh. Kích Hoạt: Soraka hiệu triệu một loạt 14 ngôi sao rơi xuống sân đấu trong 2 giây tiếp theo. Đồng minh được hồi 105 / 165 / 1000 máu mỗi khi một ánh sao rơi trúng họ.",
+        "power": 105,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          105.0,
+          165.0,
+          1000.0
+        ]
+      }
+    },
+    {
+      "id": "s7_yasuo",
+      "name": "Yasuo",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "mirage",
+        "dragonmancer",
+        "warrior"
+      ],
+      "hp": 1000,
+      "ad": 90,
+      "attackSpeed": 1.0,
+      "range": 1,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 0,
+      "maxMana": 25,
+      "spriteArchetype": "warrior",
+      "primaryColor": "#2DD4BF",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Quét Kiếm",
+        "type": "knockupSlam",
+        "description": "Yasuo tạo 180 / 240 / 2500 lá chắn cho bản thân trong 2 / 2 / 20 giây và lướt xuyên mục tiêu, chém tất cả kẻ địch xung quanh gây sát thương vật lý (150 / 180 / 3000% Sức Mạnh Công Kích SMCK). Mỗi lần tung chiêu thứ ba sẽ gây 250% sát thương, tấn công trên một vùng rộng hơn, và hất tung kẻ địch trong 1.5 giây.",
+        "power": 250,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "knockup",
+        "ccDuration": 1.5,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 180.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          250.0,
+          250.0,
+          250.0
+        ]
+      }
+    },
+    {
+      "id": "s7_zoe",
+      "name": "Zoe",
+      "cost": 5,
+      "shopTier": 5,
+      "traits": [
+        "shimmerscale",
+        "spell_thief",
+        "mage"
+      ],
+      "hp": 800,
+      "ad": 45,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 20,
+      "mr": 20,
+      "startMana": 40,
+      "maxMana": 110,
+      "spriteArchetype": "mage",
+      "primaryColor": "#C084FC",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Trộm Phép",
+        "type": "aoeBlast",
+        "description": "Zoe mượn tạm Kỹ Năng từ những chiều không gian khác và sử dụng chúng tương tự như đó là kỹ năng của mình.",
+        "power": 575,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -3040,27 +3246,121 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          455.0,
-          682.5,
-          1023.8
+          575.0,
+          862.5,
+          1293.8
         ]
       }
     },
     {
+      "id": "s7_nomsy",
+      "name": "Nomsy",
+      "cost": 6,
+      "shopTier": 3,
+      "traits": [
+        "prodigy",
+        "dragon",
+        "mage"
+      ],
+      "hp": 650,
+      "ad": 60,
+      "attackSpeed": 0.75,
+      "range": 3,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 0,
+      "maxMana": 90,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Cầu Lửa!",
+        "type": "aoeBlast",
+        "description": "Măm Măm khạc một quả cầu lửa khổng lồ về phía một kẻ địch ngẫu nhiên, thứ sẽ phát nổ khi va chạm, gây sát thương phép lên kẻ địch trong vòng 1 ô, và nổ bung ra thành các quả cầu lửa khác gây 30 / 35 / 40% lượng sát thương.",
+        "power": 190,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "fire",
+        "starScaling": [
+          190.0,
+          270.0,
+          420.0
+        ]
+      },
+      "slots": 2,
+      "traitBonusCount": 3
+    },
+    {
+      "id": "s7_zippy",
+      "name": "Zippy",
+      "cost": 6,
+      "shopTier": 3,
+      "traits": [
+        "guild",
+        "dragon"
+      ],
+      "hp": 800,
+      "ad": 85,
+      "attackSpeed": 0.75,
+      "range": 1,
+      "armor": 50,
+      "mr": 50,
+      "startMana": 40,
+      "maxMana": 100,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Tưng Tửng Tung Tăng",
+        "type": "meteorStrike",
+        "description": "Tưng Tửng tạo 375 / 450 / 650 lá chắn cho bản thân trong 2 giây và lộn nhào về phía kẻ địch có phần trăm máu cao nhất, gây sát thương vật lý (400 / 425 / 600% Sức Mạnh Công Kích SMCK) và đẩy lùi nhẹ chúng.",
+        "power": 375,
+        "isMagic": false,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 375.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          375.0,
+          450.0,
+          650.0
+        ],
+        "targeting": "highestHp"
+      },
+      "slots": 2,
+      "traitBonusCount": 3
+    },
+    {
       "id": "s7_daeja",
       "name": "Daeja",
-      "cost": 8,
+      "cost": 7,
       "shopTier": 4,
       "traits": [
         "mirage",
         "dragon"
       ],
       "hp": 800,
-      "ad": 30,
+      "ad": 20,
       "attackSpeed": 0.6,
       "range": 4,
-      "armor": 35,
-      "mr": 35,
+      "armor": 30,
+      "mr": 30,
       "startMana": 0,
       "maxMana": 100,
       "spriteArchetype": "dragon",
@@ -3070,8 +3370,8 @@
       "ability": {
         "name": "Cuồng Phong",
         "type": "lineShot",
-        "description": "Nội Tại: Đòn đánh của Daeja là một loạt ba luồng năng lượng liên hoàn gây thêm 25/40/150 sát thương phép và giảm Kháng Phép của kẻ địch đi 5. Kích Hoạt: Daeja bắn ra một luồng gió cực mạnh về phía đám kẻ địch đông nhất theo đường thẳng, gây 250/335/1350 sát thương phép.",
-        "power": 442,
+        "description": "Nội Tại: Đòn đánh của Daeja là một loạt ba luồng năng lượng liên hoàn gây thêm 25 / 40 / 150 sát thương phép và giảm Kháng Phép của kẻ địch đi 5. Kích Hoạt: Daeja bắn ra một luồng gió cực mạnh về phía đám kẻ địch đông nhất theo đường thẳng, gây 250 / 335 / 1350 sát thương phép.",
+        "power": 250,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -3095,30 +3395,30 @@
     {
       "id": "s7_idas",
       "name": "Idas",
-      "cost": 8,
+      "cost": 7,
       "shopTier": 4,
       "traits": [
         "shimmerscale",
         "dragon",
         "guardian"
       ],
-      "hp": 1050,
+      "hp": 950,
       "ad": 90,
       "attackSpeed": 0.55,
       "range": 1,
       "armor": 60,
       "mr": 60,
-      "startMana": 40,
-      "maxMana": 100,
+      "startMana": 80,
+      "maxMana": 160,
       "spriteArchetype": "dragon",
       "primaryColor": "#F59E0B",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Lớp Vảy Hoàng Kim",
-        "type": "healTeam",
-        "description": "Trong 2 giây, giảm sát thương nhận phải đi 30/50/400. Sau đó, hồi lại 450 / 697.5 / 1080 Máu và trao cho các đồng minh ở gần 150 / 232.5 / 360 Lá Chắn trong 5 giây. Lá Chắn sẽ cho 30% Tốc Độ Đánh trong thời gian tác dụng.",
-        "power": 450,
+        "type": "meteorStrike",
+        "description": "Idas hóa cứng lớp vảy của mình trong 2 giây, giảm sát thương nhận vào đi 30 / 50 / 300. Nó sau đó gầm lên, hồi cho bản thân 450 / 600 / 3000 Máu và tạo 150 / 250 / 1200 lá chắn cho đồng minh trong 5 giây. Lá chắn cho 30% Tốc Độ Đánh khi tồn tại.",
+        "power": 150,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -3128,36 +3428,35 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 150.0,
-        "asBuff": 0.7,
-        "vfxStyle": "nature",
-        "targeting": "lowestHpAlly",
+        "asBuff": 0.0,
+        "vfxStyle": "default",
         "starScaling": [
-          450.0,
-          697.5,
-          1080.0
+          150.0,
+          225.0,
+          337.5
         ]
       },
       "slots": 2,
       "traitBonusCount": 3
     },
     {
-      "id": "s7_shi_oh_yu",
+      "id": "s7_shiohyu",
       "name": "Shi Oh Yu",
-      "cost": 8,
+      "cost": 7,
       "shopTier": 4,
       "traits": [
         "jade",
         "dragon",
         "mystic"
       ],
-      "hp": 1000,
+      "hp": 850,
       "ad": 75,
       "attackSpeed": 0.75,
       "range": 1,
-      "armor": 65,
-      "mr": 65,
+      "armor": 60,
+      "mr": 60,
       "startMana": 30,
-      "maxMana": 50,
+      "maxMana": 100,
       "spriteArchetype": "dragon",
       "primaryColor": "#10B981",
       "secondaryColor": "#1E293B",
@@ -3165,23 +3464,116 @@
       "ability": {
         "name": "Dạng Ngọc Bích",
         "type": "knockupSlam",
-        "description": "Shi Oh Yu chuyển thành dạng ngọc, nhận 0.2/0.4 giảm sát thương, miễn nhiễm hiệu ứng khống chế, và cường hóa ba đòn đánh tiếp theo với các hiệu ứng đặc biệt gây tổng cộng 680/1020/1530 sát thương (250/300/1000% Sức Mạnh Công Kích ). Đòn Đánh 1: Gây 680/1020/1530 sát thương vật lý và hất tung kẻ địch trong 1 giây. Đòn Đánh 2: Gây 680/1020/1530 sát thương chuẩn. Đòn Đánh 3: Kết thúc dạng ngọc bích, gây 680/1020/1530 sát thương vật lý lên tất cả kẻ địch trên đường thẳng và hất tung chúng trong 1 giây.",
-        "power": 680,
+        "description": "Shi Oh Yu chuyển thành dạng ngọc, nhận 0.2 / 0.2 / 0.4 giảm sát thương, miễn nhiễm hiệu ứng khống chế, và cường hóa ba đòn đánh tiếp theo với các hiệu ứng đặc biệt gây tổng cộng sát thương (250 / 300 / 1000% Sức Mạnh Công Kích SMCK). Đòn Đánh 1: Gây sát thương vật lý và hất tung kẻ địch trong 1 giây. Đòn Đánh 2: Gây sát thương chuẩn.",
+        "power": 780,
         "isMagic": false,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccType": "knockup",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": true,
         "shieldPower": 0.0,
         "asBuff": 0.0,
+        "vfxStyle": "ice",
+        "starScaling": [
+          780.0,
+          1170.0,
+          1755.0
+        ]
+      },
+      "slots": 2,
+      "traitBonusCount": 3
+    },
+    {
+      "id": "s7_sohm",
+      "name": "Sohm",
+      "cost": 7,
+      "shopTier": 4,
+      "traits": [
+        "lagoon",
+        "dragon",
+        "mage"
+      ],
+      "hp": 800,
+      "ad": 30,
+      "attackSpeed": 0.75,
+      "range": 4,
+      "armor": 30,
+      "mr": 30,
+      "startMana": 0,
+      "maxMana": 40,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Thủy Hoa Bừng Nở",
+        "type": "aoeBlast",
+        "description": "Sohm tạo ra một đợt sóng về phía kẻ địch chưa bị đánh dấu, đánh dấu chúng bằng một Thủy Hoa và gây sát thương phép lên kẻ địch trúng chiêu. Thủy Hoa sẽ chuyển sang một mục tiêu gần đó nếu như kẻ địch bị hạ gục. Sau 3 lần tung chiêu, kỹ năng tiếp theo của nó sẽ triệu hồi một xoáy nước bên dưới mỗi Thủy Hoa, gây sát thương phép lên kẻ địch trong vùng.",
+        "power": 165,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "ice",
+        "starScaling": [
+          165.0,
+          225.0,
+          600.0
+        ]
+      },
+      "slots": 2,
+      "traitBonusCount": 3
+    },
+    {
+      "id": "s7_swain",
+      "name": "Swain",
+      "cost": 7,
+      "shopTier": 4,
+      "traits": [
+        "darkflight",
+        "dragon"
+      ],
+      "hp": 900,
+      "ad": 40,
+      "attackSpeed": 0.6,
+      "range": 2,
+      "armor": 70,
+      "mr": 70,
+      "startMana": 60,
+      "maxMana": 110,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#EF4444",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FDE047",
+      "ability": {
+        "name": "Ý Chỉ Ác Long",
+        "type": "aoeBlast",
+        "description": "Swain giải phóng bầy rồng con, gồm 8 con bay về phía kẻ địch xung quanh và gây 90 / 130 / 600 sát thương lên mục tiêu của chúng, sau đó quay về Swain và hồi cho hắn 12% lượng Máu đã mất.",
+        "power": 90,
+        "isMagic": true,
+        "radius": 2,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          680.0,
-          1020.0,
-          1530.0
+          90.0,
+          130.0,
+          600.0
         ]
       },
       "slots": 2,
@@ -3190,34 +3582,34 @@
     {
       "id": "s7_syfen",
       "name": "Sy'fen",
-      "cost": 8,
+      "cost": 7,
       "shopTier": 4,
       "traits": [
         "whispers",
         "dragon",
         "bruiser"
       ],
-      "hp": 1050,
+      "hp": 900,
       "ad": 90,
-      "attackSpeed": 0.85,
+      "attackSpeed": 0.7,
       "range": 1,
-      "armor": 65,
-      "mr": 65,
-      "startMana": 30,
-      "maxMana": 75,
+      "armor": 60,
+      "mr": 60,
+      "startMana": 100,
+      "maxMana": 170,
       "spriteArchetype": "dragon",
       "primaryColor": "#9333EA",
       "secondaryColor": "#1E293B",
       "accentColor": "#FDE047",
       "ability": {
         "name": "Càn Quét",
-        "type": "assassinStrike",
-        "description": "Lao tới kẻ địch ở xa nhất trong phạm vi 2.5 ô, gây 680 / 1020 / 1530 sát thương vật lý và Làm Choáng kẻ địch trúng đòn. Sau đó, cắn một kẻ địch, gây 680 / 1020 / 1530 sát thương vật lý và bỏ qua % 680 / 1020 / 1530 Giáp của mục tiêu.",
-        "power": 680,
+        "type": "knockupSlam",
+        "description": "Sy'fen lao đến kẻ địch xa nhất trong vòng 2.5 ô, gây sát thương vật lý (150 / 170 / 450% SMCK SMCK) và hất tung các kẻ địch nó lướt qua. Sau cú càn quét, Sy'fen sẽ cắn một kẻ địch, gây sát thương vật lý (450 / 550 / 2500% SMCK SMCK) và bỏ qua 33% Giáp của mục tiêu. Cú cắn này không thể bị né tránh.",
+        "power": 150,
         "isMagic": false,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccType": "knockup",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3226,250 +3618,19 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          680.0,
-          1020.0,
-          1530.0
-        ]
+          150.0,
+          170.0,
+          450.0
+        ],
+        "targeting": "farthest"
       },
       "slots": 2,
       "traitBonusCount": 3
     },
     {
-      "id": "s7_bard",
-      "name": "Bard",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "guild",
-        "bard",
-        "mystic"
-      ],
-      "hp": 850,
-      "ad": 60,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 160,
-      "maxMana": 220,
-      "spriteArchetype": "idol",
-      "primaryColor": "#FBBF24",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Thiên Mệnh Khả Biến",
-        "type": "aoeBlast",
-        "description": "Làm Choáng nhóm kẻ địch đông nhất trong 1.2/15 giây. Khi Bị Choáng, kẻ địch bị mất 600 / 930 / 1440 Chống Chịu. Nếu có ít nhất 1 kẻ địch bị đánh trúng, Bard sẽ nhảy múa.",
-        "power": 600,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.25,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          600.0,
-          930.0,
-          1440.0
-        ]
-      }
-    },
-    {
-      "id": "s7_pyke",
-      "name": "Pyke",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "whispers",
-        "assassin"
-      ],
-      "hp": 900,
-      "ad": 70,
-      "attackSpeed": 1.0,
-      "range": 1,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 0,
-      "maxMana": 60,
-      "spriteArchetype": "assassin",
-      "primaryColor": "#9333EA",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Tử Thần Đáy Sâu",
-        "type": "executeStrike",
-        "description": "Pyke lặn xuống và dịch chuyển đến kẻ địch thấp máu nhất, sau đó chém theo một vùng chữ X, gây 375/475/15000 sát thương phép lên mục tiêu và 180/250/15000 lên tất cả kẻ địch khác trúng chiêu. Kẻ địch trúng chiêu bị giảm 50% khả năng hồi máu trong 8 giây. Nếu Pyke tấn công một kẻ địch dưới 25/33/1% Máu, hắn sẽ ngay lập tức kết liễu chúng và tái kích hoạt Tử Thần Đáy Sâu.",
-        "power": 390,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "targeting": "lowestHp",
-        "starScaling": [
-          375.0,
-          475.0,
-          15000.0
-        ],
-        "effects": [
-          {
-            "type": "selfHeal",
-            "ratio": 0.14
-          }
-        ],
-        "customHandlerKey": "pyke_phantom_stun"
-      }
-    },
-    {
-      "id": "s7_soraka",
-      "name": "Soraka",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "jade",
-        "starcaller"
-      ],
-      "hp": 800,
-      "ad": 40,
-      "attackSpeed": 0.7,
-      "range": 4,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 100,
-      "maxMana": 200,
-      "spriteArchetype": "angel",
-      "primaryColor": "#FDE047",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Vẫn Tinh",
-        "type": "aoeBlast",
-        "description": "Spell_TFT7_SorakaR_Tooltip.",
-        "power": 390,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          390,
-          585,
-          878
-        ]
-      }
-    },
-    {
-      "id": "s7_yasuo",
-      "name": "Yasuo",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "mirage",
-        "dragonmancer",
-        "warrior"
-      ],
-      "hp": 1000,
-      "ad": 90,
-      "attackSpeed": 1.0,
-      "range": 1,
-      "armor": 70,
-      "mr": 70,
-      "startMana": 0,
-      "maxMana": 40,
-      "spriteArchetype": "warrior",
-      "primaryColor": "#2DD4BF",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Quét Kiếm",
-        "type": "shieldBuff",
-        "description": "Yasuo tạo 180/240/2500 lá chắn cho bản thân trong 2/20 giây và lướt xuyên mục tiêu, chém tất cả kẻ địch xung quanh gây 600/900/1350 sát thương vật lý (150/180/3000% Sức Mạnh Công Kích ). Mỗi lần tung chiêu thứ ba sẽ gây 250% sát thương, tấn công trên một vùng rộng hơn, và hất tung kẻ địch trong 1.5 giây. Nếu Yasuo tấn công một kẻ địch duy nhất còn sống sót, anh sẽ thực hiện những nhát chém liên tiếp cho đến khi kẻ địch bị hạ.",
-        "power": 600,
-        "isMagic": false,
-        "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 180.0,
-        "asBuff": 0.0,
-        "vfxStyle": "nature",
-        "targeting": "self",
-        "starScaling": [
-          600.0,
-          900.0,
-          1350.0
-        ]
-      }
-    },
-    {
-      "id": "s7_zoe",
-      "name": "Zoe",
-      "cost": 5,
-      "shopTier": 5,
-      "traits": [
-        "shimmerscale",
-        "spellthief",
-        "mage"
-      ],
-      "hp": 800,
-      "ad": 45,
-      "attackSpeed": 0.75,
-      "range": 4,
-      "armor": 40,
-      "mr": 40,
-      "startMana": 40,
-      "maxMana": 90,
-      "spriteArchetype": "mage",
-      "primaryColor": "#C084FC",
-      "secondaryColor": "#1E293B",
-      "accentColor": "#FDE047",
-      "ability": {
-        "name": "Trộm Phép",
-        "type": "meteorStrike",
-        "description": "Cuỗm một Kỹ Năng từ chiều không gian khác và thi triển nó.",
-        "power": 600,
-        "isMagic": true,
-        "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
-        "wound": false,
-        "isTrueDamage": false,
-        "shieldPower": 0.0,
-        "asBuff": 0.0,
-        "vfxStyle": "default",
-        "starScaling": [
-          600,
-          900,
-          1350
-        ]
-      }
-    },
-    {
       "id": "s7_ao_shin",
       "name": "Ao Shin",
-      "cost": 10,
+      "cost": 8,
       "shopTier": 5,
       "traits": [
         "tempest",
@@ -3479,10 +3640,10 @@
       "ad": 60,
       "attackSpeed": 0.8,
       "range": 4,
-      "armor": 40,
+      "armor": 35,
       "mr": 35,
       "startMana": 0,
-      "maxMana": 160,
+      "maxMana": 190,
       "spriteArchetype": "dragon",
       "primaryColor": "#38BDF8",
       "secondaryColor": "#1E293B",
@@ -3490,8 +3651,8 @@
       "ability": {
         "name": "Long Thần Lôi Vũ",
         "type": "chainLightning",
-        "description": "Bắn ra 20/100 tia sét vào các kẻ địch ngẫu nhiên. Mỗi tia gây 533 / 826.1 / 1279.2 sát thương phép và loại bỏ 10 Năng Lượng hiện tại của mục tiêu hiện tại.",
-        "power": 533,
+        "description": "Ao Shin bắn ra một loạt 20 / 20 / 100 quả cầu tích điện vào kẻ địch ngẫu nhiên. Mỗi quả cầu sét gây 185 / 275 / 2000 sát thương phép và giảm 10 Năng lượng hiện tại từ mục tiêu.",
+        "power": 185,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -3502,11 +3663,11 @@
         "isTrueDamage": false,
         "shieldPower": 0.0,
         "asBuff": 0.0,
-        "vfxStyle": "fire",
+        "vfxStyle": "lightning",
         "starScaling": [
-          533.0,
-          826.1,
-          1279.2
+          185.0,
+          275.0,
+          2000.0
         ]
       },
       "slots": 2,
@@ -3515,7 +3676,7 @@
     {
       "id": "s7_aurelion_sol",
       "name": "Aurelion Sol",
-      "cost": 10,
+      "cost": 8,
       "shopTier": 5,
       "traits": [
         "astral",
@@ -3526,8 +3687,8 @@
       "ad": 60,
       "attackSpeed": 0.75,
       "range": 4,
-      "armor": 40,
-      "mr": 40,
+      "armor": 35,
+      "mr": 35,
       "startMana": 0,
       "maxMana": 60,
       "spriteArchetype": "dragon",
@@ -3536,9 +3697,9 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Hố Đen Vũ Trụ",
-        "type": "aoeBlast",
-        "description": "Aurelion Sol triệu hồi một hố đen bất ổn bên dưới một kẻ địch ngẫu nhiên. Sau 2 giây nó sẽ hút vào trong, gây 370/600/4000 sát thương phép lên tất cả kẻ địch trong vùng và tăng sát thương chúng phải nhận thêm 20% trong 10 giây. Hố đen sinh ra sau 18 giây giao tranh sẽ lớn hơn và gây thêm 20% sát thương.",
-        "power": 533,
+        "type": "meteorStrike",
+        "description": "Aurelion Sol triệu hồi một hố đen bất ổn bên dưới một kẻ địch ngẫu nhiên. Sau 2 giây nó sẽ hút vào trong, gây 370 / 600 / 4000 sát thương phép lên tất cả kẻ địch trong vùng và tăng sát thương chúng phải nhận thêm 20% trong 10 giây. Hố đen sinh ra sau 18 giây giao tranh sẽ lớn hơn và gây thêm 20% sát thương.",
+        "power": 370,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -3562,18 +3723,18 @@
     {
       "id": "s7_shyvana",
       "name": "Shyvana",
-      "cost": 10,
+      "cost": 8,
       "shopTier": 5,
       "traits": [
         "ragewing",
         "dragon",
         "shapeshifter"
       ],
-      "hp": 1200,
+      "hp": 900,
       "ad": 120,
-      "attackSpeed": 0.9,
+      "attackSpeed": 0.8,
       "range": 1,
-      "armor": 60,
+      "armor": 70,
       "mr": 70,
       "startMana": 15,
       "maxMana": 60,
@@ -3583,12 +3744,12 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Hóa Rồng",
-        "type": "aoeBlast",
-        "description": "Shyvana biến hình thành Dạng Rồng trong phần còn lại của giao tranh, thay thế kỹ năng của mình bằng Hơi Thở Cuồng Long. Cô sau đó trở nên không thể bị định vị trước khi đâm xuống nhóm kẻ địch đông nhất, gây 80/150/1500 sát thương phép và làm choáng chúng trong 1.2/10 giây. Sau khi hạ cánh, Shyvana sẽ ngay lập tức sử dụng Hơi Thở Cuồng Long. Hơi Thở Cuồng Long: Shyvana khạc lửa theo hình nón, gây tối đa 700/1200/20000 sát thương phép. Khi khạc lửa, Shyvana sẽ luôn ở trong trạng thái cuồng nộ.",
-        "power": 533,
+        "type": "meteorStrike",
+        "description": "Shyvana biến hình thành Dạng Rồng trong phần còn lại của giao tranh, thay thế kỹ năng của mình bằng Hơi Thở Cuồng Long. Cô sau đó trở nên không thể bị định vị trước khi đâm xuống nhóm kẻ địch đông nhất, gây 80 / 150 / 1500 sát thương phép và làm choáng chúng trong 1.2 / 1.2 / 10 giây. Sau khi hạ cánh, Shyvana sẽ ngay lập tức sử dụng Hơi Thở Cuồng Long.",
+        "power": 80,
         "isMagic": true,
         "radius": 2,
-        "ccType": "knockup",
+        "ccType": "stun",
         "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
@@ -3598,14 +3759,55 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          700.0,
-          1200.0,
-          20000.0
-        ],
-        "effects": [
-          {
-            "type": "transform"
-          }
+          80.0,
+          150.0,
+          1500.0
+        ]
+      },
+      "slots": 2,
+      "traitBonusCount": 3
+    },
+    {
+      "id": "s7_terra",
+      "name": "Terra",
+      "cost": 8,
+      "shopTier": 5,
+      "traits": [
+        "monolith",
+        "dragon"
+      ],
+      "hp": 1050,
+      "ad": 80,
+      "attackSpeed": 0.65,
+      "range": 1,
+      "armor": 100,
+      "mr": 100,
+      "startMana": 30,
+      "maxMana": 70,
+      "spriteArchetype": "dragon",
+      "primaryColor": "#10B981",
+      "secondaryColor": "#1E293B",
+      "accentColor": "#FACC15",
+      "ability": {
+        "name": "Địa Chấn",
+        "type": "knockupSlam",
+        "description": "Terra dậm mạnh xuống mặt đất ba lần, tạo nên một cơn địa chấn khủng khiếp xung quanh nó, gây sát thương vật lý (150 / 200 / 2500% tổng Giáp và Kháng Phép cộng với 200% Sức Mạnh Công Kích của nó) Sau khi cơn địa chấn kết thúc, lớp vảy của Terra sẽ hóa cứng trong 8 giây, cho nó 130 / 165 / 4000 Giáp và Kháng Phép.",
+        "power": 130,
+        "isMagic": false,
+        "radius": 1,
+        "ccType": "none",
+        "ccDuration": 0.0,
+        "sunder": false,
+        "shred": false,
+        "wound": false,
+        "isTrueDamage": false,
+        "shieldPower": 0.0,
+        "asBuff": 0.0,
+        "vfxStyle": "default",
+        "starScaling": [
+          130.0,
+          165.0,
+          4000.0
         ]
       },
       "slots": 2,

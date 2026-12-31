@@ -54,8 +54,8 @@ void main() {
           UnitInstance(id: 'e1', championId: 's4_sejuani', starLevel: 2, boardRow: 4, boardCol: 3),
           UnitInstance(id: 'e2', championId: 's4_shen', starLevel: 2, boardRow: 4, boardCol: 2),
           UnitInstance(id: 'e3', championId: 's4_aatrox', starLevel: 2, boardRow: 4, boardCol: 4),
-          UnitInstance(id: 'e4', championId: 's4_ashe', starLevel: 2, boardRow: 6, boardCol: 1),
-          UnitInstance(id: 'e5', championId: 's4_ahri', starLevel: 2, boardRow: 6, boardCol: 5),
+          UnitInstance(id: 'e4', championId: 's4_xayah', starLevel: 2, boardRow: 6, boardCol: 1),
+          UnitInstance(id: 'e5', championId: 's4_aurelion_sol', starLevel: 2, boardRow: 6, boardCol: 5),
         ],
         isHuman: false,
       );
@@ -147,10 +147,10 @@ void main() {
       // Verify several 4g/5g 3★ champions decisively beat a trio of 2★ enemies
       final matchups = <(SetDefinition, String)>[
         (s4, 's4_yone'),
-        (s4, 's4_kayn'),
+        (s4, 's4_samira'),
         (s4, 's4_sett'),
-        (s4, 's4_ezreal'),
-        (s4, 's4_ahri'),
+        (s4, 's4_swain'),
+        (s4, 's4_aurelion_sol'),
         (s4, 's4_azir'),
         (s1, 's1_karthus'),
         (s6, 's6_jinx'),

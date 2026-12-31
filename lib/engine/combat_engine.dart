@@ -1565,6 +1565,8 @@ class CombatEngine {
       teamMechanics: _teamMechanics,
       stage: stage,
       seasonNumber: set.seasonNumber,
+      activePortalId: activePortalId,
+      mechTraitIds: _mechTraitIds,
       rng: _rng,
       spawnSummon: _spawnSummonNear,
       applyCc: _applyCc,

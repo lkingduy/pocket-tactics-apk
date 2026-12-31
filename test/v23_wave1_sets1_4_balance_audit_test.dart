@@ -34,7 +34,7 @@ void main() {
   group('v7.3.0 Phase 0: Global Mana Economy & Item Parity', () {
     test('Blue Buff is Unique (non-stacking) and enforces minimum maxMana floor of 20', () {
       final s4 = _loadSet('assets/sets/set_04_fates.json');
-      final vei = s4.getChampion('s4_veigar')!; // maxMana 45
+      final vei = s4.getChampion('s4_veigar')!; // maxMana 55 in Set 4.5
       final singleBb = UnitStatCalculator.calculate(
         champion: vei,
         set: s4,
@@ -45,14 +45,14 @@ void main() {
         set: s4,
         itemIdsOverride: const ['blue_buff', 'blue_buff'],
       );
-      expect(singleBb.maxMana.total, 35.0);
-      expect(doubleBb.maxMana.total, 35.0);
+      expect(singleBb.maxMana.total, 45.0);
+      expect(doubleBb.maxMana.total, 45.0);
 
-      // Chosen Mana (x0.75) + Blue Buff (-10) on 30-mana unit stays >= 20
-      final riven = s4.getChampion('s4_riven')!; // maxMana 30
+      // Chosen Mana (x0.75) + Blue Buff (-10) on 40-mana unit stays >= 20
+      final trist = s4.getChampion('s4_tristana')!; // maxMana 40
       final chosenUnit = UnitInstance(
         id: 'rv',
-        championId: 's4_riven',
+        championId: 's4_tristana',
         starLevel: 2,
         boardRow: 4,
         boardCol: 3,
@@ -61,7 +61,7 @@ void main() {
         itemIds: const ['blue_buff', 'blue_buff'],
       );
       final chosenBd = UnitStatCalculator.calculate(
-        champion: riven,
+        champion: trist,
         set: s4,
         unit: chosenUnit,
       );
@@ -264,7 +264,7 @@ void main() {
         enemyPlayer: _makePlayer(
           'p1',
           [
-            UnitInstance(id: 'w1', championId: 's4_nami', starLevel: 1, boardRow: 4, boardCol: 3),
+            UnitInstance(id: 'w1', championId: 's4_tristana', starLevel: 1, boardRow: 4, boardCol: 3),
           ],
           isHuman: false,
         ),
@@ -341,11 +341,7 @@ void main() {
           isNot(SignatureSkill.dariusDunk));
       expect(sigOf(s2.getChampion('s2_ashe')!),
           isNot(SignatureSkill.asheCrystalArrow));
-      expect(sigOf(s4.getChampion('s4_ashe')!),
-          isNot(SignatureSkill.asheCrystalArrow));
       expect(sigOf(s3.getChampion('s3_jhin')!),
-          isNot(SignatureSkill.sniperLock));
-      expect(sigOf(s4.getChampion('s4_jhin')!),
           isNot(SignatureSkill.sniperLock));
 
       // Talon S4 should NOT spawn a clone

@@ -217,6 +217,13 @@ class TraitMechanics {
     'arbiter', 'gun_goddess', 'dark_lady', 'doomer', 'eradicator', 'marauder', 'nova', 'party_animal', 'redeemer', 'replicator',
     'adaptor', 'attuned', 'caustic', 'greenfather', 'monolith', 'primal', 'thornmaiden',
     'beat_master', 'goth', 'melodic_heart', 'producer', 'windblessed',
+    // v7.7.0 .5 mid-set upgrade keys (Sets 4.5–9.5)
+    'fabled', 'dragonsoul', 'syphoner', 'daredevil',
+    'sentinel_s5', 'inanimate', 'victorious',
+    's6_hextech', 'debonair', 'striker', 'mastermind',
+    'econ_lagoon', 'darkflight', 'monolith_s7', 'prodigy_s7',
+    'infiniteam', 'riftwalker',
+    'bilgewater_s9', 'vanquisher', 'reaver_king',
   };
 
   /// Maps each [TraitDefinition.mechanicKey] in [set] to all trait IDs that use it.
@@ -836,9 +843,120 @@ class TraitMechanics {
       u.critDamage += 0.15 * t;
     }
     if (mech('s7_dragon') > 0 && hasMech('s7_dragon')) {
-      boostHp(260.0);
-      u.armor += 20.0;
-      u.mr += 20.0;
+      final t = mech('s7_dragon');
+      boostHp(t >= 6 ? 680.0 : (t >= 4 ? 630.0 : 450.0));
+      if (t >= 2) {
+        u.armor += t >= 6 ? 30.0 : 25.0;
+        u.mr += t >= 6 ? 30.0 : 25.0;
+      }
+      if (t >= 3) u.damageAmp += t >= 6 ? 0.37 : 0.12;
+      if (t >= 5) {
+        u.baseAttackSpeed =
+            (u.baseAttackSpeed * (t >= 6 ? 1.45 : 1.20)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
+    }
+    // v7.7.0: Set 4.5 mid-set traits
+    if (mech('fabled') > 0 && hasMech('fabled')) {
+      u.ap += 35.0;
+      u.damageAmp += 0.20;
+      if (u.range <= 2) {
+        u.damageReduction = (u.damageReduction + 0.18).clamp(0.0, 0.65);
+      }
+    }
+    if (mech('dragonsoul') > 0 && hasMech('dragonsoul')) {
+      final t = mech('dragonsoul');
+      final asBonus = t >= 3 ? 1.40 : (t == 2 ? 0.80 : 0.40);
+      final apBonus = t >= 3 ? 140.0 : (t == 2 ? 80.0 : 40.0);
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asBonus)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+      u.ap += apBonus;
+    }
+    if (mech('syphoner') > 0) {
+      final t = mech('syphoner');
+      final vamp = hasMech('syphoner')
+          ? (t >= 2 ? 0.65 : 0.35)
+          : (t >= 2 ? 0.25 : 0.10);
+      u.lifesteal = (u.lifesteal + vamp).clamp(0.0, 0.65);
+    }
+    if (mech('daredevil') > 0 && hasMech('daredevil')) {
+      u.ad += 25.0;
+      u.baseAttackSpeed = (u.baseAttackSpeed * 1.25).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    // v7.7.0: Set 5.5 mid-set traits
+    if (mech('sentinel_s5') > 0 && hasMech('sentinel_s5')) {
+      final t = mech('sentinel_s5');
+      u.baseAttackSpeed = (u.baseAttackSpeed *
+              (t >= 3 ? 2.50 : (t == 2 ? 1.90 : 1.25)))
+          .clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('inanimate') > 0 && hasMech('inanimate')) {
+      u.damageReduction = (u.damageReduction + 0.30).clamp(0.0, 0.65);
+    }
+    if (mech('victorious') > 0 && hasMech('victorious')) {
+      u.ad += 20.0;
+      u.damageAmp += 0.15;
+    }
+    // v7.7.0: Set 6.5 mid-set traits
+    if (mech('s6_hextech') > 0 && hasMech('s6_hextech')) {
+      final t = mech('s6_hextech');
+      u.ap += switch (t) { 1 => 15.0, 2 => 25.0, 3 => 40.0, _ => 65.0 };
+    }
+    if (mech('debonair') > 0 && hasMech('debonair')) {
+      final t = mech('debonair');
+      boostHp(t >= 3 ? 800.0 : (t == 2 ? 450.0 : 200.0));
+      u.ap += t >= 3 ? 80.0 : (t == 2 ? 45.0 : 20.0);
+    }
+    if (mech('striker') > 0 && hasMech('striker')) {
+      final t = mech('striker');
+      u.ad += t >= 3 ? 110.0 : (t == 2 ? 65.0 : 30.0);
+    }
+    // v7.7.0: Set 7.5 mid-set traits
+    if (mech('econ_lagoon') > 0 && hasMech('econ_lagoon')) {
+      final t = mech('econ_lagoon');
+      final apB = switch (t) { 1 => 15.0, 2 => 30.0, 3 => 55.0, _ => 120.0 };
+      final asB = switch (t) { 1 => 0.15, 2 => 0.30, 3 => 0.55, _ => 1.00 };
+      u.ap += apB;
+      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asB)).clamp(0.4, 3.8);
+      u.attackSpeed = u.baseAttackSpeed;
+    }
+    if (mech('darkflight') > 0 && hasMech('darkflight')) {
+      final t = mech('darkflight');
+      boostHp(switch (t) { 1 => 450.0, 2 => 700.0, 3 => 1050.0, _ => 1500.0 });
+      final stat = switch (t) { 1 => 18.0, 2 => 30.0, 3 => 48.0, _ => 75.0 };
+      u.ad += stat;
+      u.ap += stat;
+    }
+    if (mech('prodigy_s7') > 0 && hasMech('prodigy_s7')) {
+      u.ap += 30.0;
+    }
+    // v7.7.0: Set 8.5 mid-set traits
+    if (mech('infiniteam') > 0 && hasMech('infiniteam')) {
+      final t = mech('infiniteam');
+      boostHp(t >= 3 ? 420.0 : (t == 2 ? 240.0 : 120.0));
+      u.ad += t >= 3 ? 45.0 : (t == 2 ? 25.0 : 15.0);
+    }
+    // v7.7.0: Set 9.5 mid-set traits
+    if (mech('vanquisher') > 0 && hasMech('vanquisher')) {
+      final t = mech('vanquisher');
+      u.critChance =
+          (u.critChance + (t >= 3 ? 0.55 : (t == 2 ? 0.35 : 0.15))).clamp(0.0, 1.0);
+      u.critDamage += t >= 3 ? 0.45 : (t == 2 ? 0.25 : 0.10);
+      u.hasSpellCrit = true;
+    }
+    if (mech('reaver_king') > 0 && hasMech('reaver_king')) {
+      final isFrontRow = (u.team == 0 && u.row <= 4) || (u.team == 1 && u.row >= 3);
+      if (isFrontRow) {
+        u.armor += 45.0;
+        u.mr += 45.0;
+      } else {
+        u.range = (u.range + 2).clamp(1, 6);
+        u.baseAttackSpeed = (u.baseAttackSpeed * 1.25).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+        u.manaPerSec += 4.0;
+      }
     }
     if (mech('sister') > 0 && hasMech('sister')) {
       u.ad += 20.0;
@@ -1261,6 +1379,8 @@ class TraitMechanics {
     required Map<int, Map<String, int>> teamMechanics,
     required int stage,
     int seasonNumber = 4,
+    String? activePortalId,
+    Map<String, Set<String>> mechTraitIds = const {},
     required Random rng,
     required void Function({
       required int team,
@@ -1514,6 +1634,119 @@ class TraitMechanics {
           ad: vAd,
           range: 1,
           color: const Color(0xFFA855F7),
+        );
+      }
+
+      // v7.7.0: Set 9.5 Ixtal portal team bonus
+      if (activePortalId == 'reg_ixtal') {
+        for (final a in allies) {
+          a.maxHp += 150.0;
+          a.hp += 150.0;
+          a.ap += 12.0;
+          a.baseAttackSpeed = (a.baseAttackSpeed * 1.12).clamp(0.4, 3.8);
+          a.attackSpeed = a.baseAttackSpeed;
+        }
+      }
+      // v7.7.0: Set 5.5 Sentinel shield on strongest Sentinel
+      final sentTier = mechs['sentinel_s5'] ?? 0;
+      if (sentTier > 0) {
+        final sents = allies.where((u) => unitHasMechanic(u, 'sentinel_s5', mechTraitIds)).toList();
+        if (sents.isNotEmpty) {
+          sents.sort((a, b) => b.maxHp.compareTo(a.maxHp));
+          final sh = sentTier >= 3 ? 2000.0 : (sentTier == 2 ? 800.0 : 200.0);
+          sents.first.shield += sh * sents.first.healingShieldMult;
+        }
+      }
+      // v7.7.0: Set 5.5 Inanimate (Gwen Hallowed Mist) team DR aura
+      if ((mechs['inanimate'] ?? 0) > 0) {
+        for (final a in allies) {
+          a.damageReduction = (a.damageReduction + 0.12).clamp(0.0, 0.65);
+        }
+      }
+      // v7.7.0: Set 6.5 Debonair VIP bonus
+      if ((mechs['debonair'] ?? 0) > 0) {
+        final debs = allies.where((u) => unitHasMechanic(u, 'debonair', mechTraitIds)).toList();
+        if (debs.isNotEmpty) {
+          debs.sort((a, b) => b.cost.compareTo(a.cost));
+          final vip = debs.first;
+          final bonusHp = vip.maxHp * 0.30;
+          vip.maxHp += bonusHp;
+          vip.hp += bonusHp;
+          vip.damageAmp += 0.25;
+        }
+      }
+      // v7.7.0: Set 6.5 Mastermind (Silco) +40 mana to up to 2 allies
+      if ((mechs['mastermind'] ?? 0) > 0) {
+        final nonSilco = allies
+            .where((u) => !unitHasMechanic(u, 'mastermind', mechTraitIds) && u.maxMana > 0)
+            .toList()
+          ..sort((a, b) => a.row.compareTo(b.row));
+        for (final a in nonSilco.take(2)) {
+          a.mana = min(a.maxMana, a.mana + 40.0);
+        }
+      }
+      // v7.7.0: Set 7.5 Monolith DR to 3 frontline allies
+      if ((mechs['monolith_s7'] ?? 0) > 0) {
+        final front = allies.toList()
+          ..sort((a, b) => team == 0 ? a.row.compareTo(b.row) : b.row.compareTo(a.row));
+        for (final a in front.take(3)) {
+          a.damageReduction = (a.damageReduction + 0.18).clamp(0.0, 0.65);
+        }
+      }
+      // v7.7.0: Set 7.5 Prodigy Trainer summon
+      if ((mechs['prodigy_s7'] ?? 0) > 0) {
+        final backRow = team == 0 ? 7 : 0;
+        spawnSummon(
+          team: team,
+          name: 'Huấn Luyện Viên',
+          spriteKey: 'golem',
+          row: backRow,
+          col: 2,
+          hp: 650.0 + stage * 110,
+          ad: 48.0 + stage * 7,
+          range: 3,
+          color: const Color(0xFF38BDF8),
+        );
+      }
+      // v7.7.0: Set 8.5 InfiniTeam portal clone(s)
+      final infTier = mechs['infiniteam'] ?? 0;
+      if (infTier > 0) {
+        final infs = allies.where((u) => unitHasMechanic(u, 'infiniteam', mechTraitIds)).toList()
+          ..sort((a, b) => b.cost.compareTo(a.cost));
+        if (infs.isNotEmpty) {
+          final cloneCount = infTier >= 2 ? 2 : 1;
+          final mult = infTier >= 3 ? 0.90 : (infTier == 2 ? 0.60 : 0.50);
+          for (int i = 0; i < cloneCount; i++) {
+            final src = infs[i % infs.length];
+            spawnSummon(
+              team: team,
+              name: '${src.name} (Vô Cực)',
+              spriteKey: src.spriteArchetype,
+              row: src.row,
+              col: (src.col + i + 1) % 7,
+              hp: src.maxHp * mult,
+              ad: src.ad * mult,
+              range: src.range,
+              color: const Color(0xFFFACC15),
+            );
+          }
+        }
+      }
+      // v7.7.0: Set 8.5 Riftwalker Zac summon
+      if ((mechs['riftwalker'] ?? 0) > 0) {
+        final rStarSum = allies
+            .where((u) => unitHasMechanic(u, 'riftwalker', mechTraitIds))
+            .fold<int>(0, (sum, u) => sum + u.starLevel);
+        spawnSummon(
+          team: team,
+          name: 'Zac (Hư Không)',
+          spriteKey: 'krug',
+          row: frontRow,
+          col: 4,
+          hp: 1100.0 + rStarSum * 240 + stage * 130,
+          ad: 70.0 + rStarSum * 12 + stage * 10,
+          range: 1,
+          color: const Color(0xFF7C3AED),
         );
       }
 
@@ -2384,6 +2617,36 @@ class TraitMechanics {
           u.traitTimers['anima_squad_s14'] = rem;
         }
       }
+
+      // v7.7.0: Set 9.5 Bilgewater periodic cannonball barrage
+      final bwTier = tm['bilgewater_s9'] ?? 0;
+      if (bwTier > 0 && hasMech('bilgewater_s9')) {
+        final rem = (u.traitTimers['bilgewater_s9'] ?? 2.0) - dt;
+        if (rem <= 0) {
+          u.traitTimers['bilgewater_s9'] = 2.0;
+          final enemies = units.where((e) => e.alive && e.team != u.team).toList();
+          if (enemies.isNotEmpty) {
+            final target = enemies[u.attackCount % enemies.length];
+            final dmg = switch (bwTier) {
+              1 => 140.0,
+              2 => 300.0,
+              3 => 525.0,
+              _ => 1000.0,
+            };
+            applyDamage(u, target, dmg, isMagic: false);
+            effects.add(VisualEffect(
+              type: VfxType.burst,
+              row: target.visualRow,
+              col: target.visualCol,
+              radiusHex: 0.9,
+              color: const Color(0xFFF97316),
+              duration: 0.30,
+            ));
+          }
+        } else {
+          u.traitTimers['bilgewater_s9'] = rem;
+        }
+      }
     }
   }
 
@@ -2526,6 +2789,30 @@ class TraitMechanics {
         target.alive) {
       healUnit(attacker, attacker, 35.0);
       applyDamage(attacker, target, 45.0, isMagic: true);
+    }
+    // v7.7.0: Set 4.5 Dragonsoul every 5th attack fires Dragon Breath (% max HP magic damage)
+    final dsoulTier = teamMechs['dragonsoul'] ?? 0;
+    if (dsoulTier > 0 && hasMech('dragonsoul') && attacker.attackCount % 5 == 0 && target.alive) {
+      final pct = dsoulTier >= 3 ? 0.50 : (dsoulTier == 2 ? 0.35 : 0.25);
+      final cap = dsoulTier >= 3 ? 1100.0 : (dsoulTier == 2 ? 700.0 : 450.0);
+      final breathDmg = min(cap, target.maxHp * pct);
+      applyDamage(attacker, target, breathDmg, isMagic: true);
+      effects.add(VisualEffect(
+        type: VfxType.burst,
+        row: target.visualRow,
+        col: target.visualCol,
+        radiusHex: 0.9,
+        color: const Color(0xFFEF4444),
+        duration: 0.30,
+      ));
+    }
+    // v7.7.0: Set 4.5 Daredevil (Samira) every 2nd attack shield + extra rapid shot
+    if ((teamMechs['daredevil'] ?? 0) > 0 &&
+        hasMech('daredevil') &&
+        attacker.attackCount % 2 == 0 &&
+        target.alive) {
+      attacker.shield += attacker.maxHp * 0.10;
+      applyDamage(attacker, target, attacker.ad * 0.65, isMagic: false, canCrit: true);
     }
   }
 
@@ -2885,6 +3172,11 @@ class TraitMechanics {
       for (final a in units.where((x) => x.alive && x.team == attacker.team)) {
         a.ap += teamAp;
       }
+    }
+    // v7.7.0: Set 5.5 Victorious (Garen) takedown empowers AD & heals
+    if ((teamMechs['victorious'] ?? 0) > 0 && hasMech('victorious')) {
+      attacker.ad += 15.0;
+      healUnit(attacker, attacker, attacker.maxHp * 0.14);
     }
   }
 
@@ -3468,6 +3760,39 @@ class TraitMechanics {
         rc['blacksmith'] = r;
       }
     }
+    // v7.7.0: Set 7.5 Lagoon Seastone cast stack rewards
+    final lagTier = m['econ_lagoon'] ?? 0;
+    if (lagTier > 0) {
+      final gain = switch (lagTier) { 1 => 6, 2 => 10, 3 => 16, _ => 24 };
+      final prev = st['lagoon_casts'] ?? 0;
+      final next = prev + gain;
+      st['lagoon_casts'] = next;
+      const milestones = [20, 40, 70, 100, 140, 190];
+      for (final ms in milestones) {
+        if (prev < ms && next >= ms) {
+          if (ms <= 40) {
+            player.gold += 6;
+            lr['lagoon'] = '+6g (Đá Biển $ms)';
+            toast('ĐÁ BIỂN THỦY LONG ($ms)! Thưởng +6g!');
+          } else if (ms <= 100) {
+            final cid = ItemsData.standardComponentIds[
+                rng.nextInt(ItemsData.standardComponentIds.length)];
+            player.itemBag.add(cid);
+            player.gold += 4;
+            lr['lagoon'] = '+1 Mảnh & +4g';
+            toast('ĐÁ BIỂN THỦY LONG ($ms)! Thưởng Mảnh đồ & +4g!');
+          } else {
+            final aid = ItemsData.radiantItems[
+                rng.nextInt(ItemsData.radiantItems.length)].id;
+            player.itemBag.add(aid);
+            player.gold += 10;
+            lr['lagoon'] = '+1 Ánh Sáng & +10g';
+            toast('KHO BÁU ĐÁ BIỂN ($ms)! Thưởng Ánh Sáng & +10g!');
+          }
+          break;
+        }
+      }
+    }
     if ((m['periodic_oracle'] ?? 0) > 0) {
       final r = (rc['oracle'] ?? 0) + 1;
       if (r >= 3) {
@@ -4017,6 +4342,19 @@ class TraitMechanics {
           statusDetail: 'Đúc 1 Tạo Tác Ornn miễn phí sau mỗi 3 vòng PvP ($r/3).',
           lastReward: last,
           accentColor: const Color(0xFFF97316),
+        );
+      case 'econ_lagoon':
+        final casts = st['lagoon_casts'] ?? 0;
+        const milestones = [20, 40, 70, 100, 140, 190];
+        final nextMs = milestones.firstWhere((m) => m > casts, orElse: () => casts + 50);
+        return TraitTrackerInfo(
+          badgeText: '$casts/$nextMs',
+          title: 'Đá Biển Thủy Long',
+          currentValue: casts,
+          targetValue: nextMs,
+          statusDetail: 'Tích $casts tầng Đá Biển. Mốc kế: $nextMs (Vàng / Mảnh đồ / Ánh Sáng).',
+          lastReward: last,
+          accentColor: const Color(0xFF0EA5E9),
         );
       case 'periodic_oracle':
         final r = rc['oracle'] ?? 0;

@@ -13,8 +13,8 @@ void main() {
       const expectedCounts = {
         'set_01_classic': 57,
         'set_04_fates': 58,
-        'set_06_hextech': 58,
-        'set_07_dragons': 58,
+        'set_06_hextech': 59,
+        'set_07_dragons': 59,
         'set_10_remix': 60,
       };
       expect(SetRepository.bundledSetAssets.length, 19);
@@ -34,16 +34,16 @@ void main() {
       }
     });
 
-    test('Set 7 dragons cost 8/10g, occupy 2 slots, roll at shopTier 4/5, and grant +3 origin trait', () {
+    test('Set 7.5 dragons cost 6/7/8g, occupy 2 slots, roll at shopTier 3/4/5, and grant +3 origin trait', () {
       final raw = File('assets/sets/set_07_dragons.json').readAsStringSync();
       final set7 = SetDefinition.fromJson(jsonDecode(raw) as Map<String, dynamic>);
       final dragons = set7.champions.where((c) => c.isDragon).toList();
-      expect(dragons.length, 7);
+      expect(dragons.length, 12);
       for (final d in dragons) {
         expect(d.slots, 2);
         expect(d.traitBonusCount, 3);
-        expect(d.cost == 8 || d.cost == 10, isTrue);
-        expect(d.shopTier == 4 || d.shopTier == 5, isTrue);
+        expect(d.cost == 6 || d.cost == 7 || d.cost == 8, isTrue);
+        expect(d.shopTier == 3 || d.shopTier == 4 || d.shopTier == 5, isTrue);
       }
     });
   });
@@ -88,7 +88,7 @@ void main() {
     test('art_manifest maps all 1209 champions to existing portraits AND non-null chibi sprites', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-      expect(manifest.length, 1209);
+      expect(manifest.length, 1210);
       for (final entry in manifest.entries) {
         final m = entry.value as Map<String, dynamic>;
         expect(File(m['portrait'] as String).existsSync(), isTrue,

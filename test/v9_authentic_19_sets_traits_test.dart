@@ -75,31 +75,34 @@ void main() {
       final s4 = _loadSet('set_04_fates.json');
       expect(s4.champions.length, 58);
 
-      // S5: Reckoning (5.0 authentic Coven, Verdant, Dragonslayer, God-King)
+      // S5.5: Dawn of Heroes (Sentinel, Victorious, Inanimate, Abomination)
       final s5 = _loadSet('set_05_reckoning.json');
-      expect(s5.getTrait('coven'), isNotNull);
-      expect(s5.getTrait('verdant'), isNotNull);
+      expect(s5.getTrait('sentinel'), isNotNull);
+      expect(s5.getTrait('victorious'), isNotNull);
+      expect(s5.getTrait('inanimate'), isNotNull);
       expect(s5.getTrait('abomination'), isNotNull);
 
-      // S6: Gizmos & Gadgets (2-slot Colossus)
+      // S6.5: Neon Nights (2-slot Colossus, Hextech, Debonair)
       final s6 = _loadSet('set_06_hextech.json');
       expect(s6.champions.where((c) => c.slots == 2).length, 3);
-      expect(s6.getTrait('academy')!.tiers.map((t) => t.count).toList(), [2, 4, 6, 8]);
+      expect(s6.getTrait('hextech'), isNotNull);
+      expect(s6.getTrait('debonair'), isNotNull);
 
-      // S7: Dragonlands (Ornn has legend!)
+      // S7.5: Uncharted Realms (12 Dragons, Lagoon)
       final s7 = _loadSet('set_07_dragons.json');
-      expect(s7.getChampion('s7_ornn')!.traits, contains('legend'));
-      expect(s7.champions.where((c) => c.traits.contains('legend')).length, 3);
+      expect(s7.champions.where((c) => c.isDragon).length, 12);
+      expect(s7.getTrait('lagoon'), isNotNull);
+      expect(s7.getChampion('s7_sohm'), isNotNull);
 
-      // S8: Monsters Attack! (no Hackerim/Egg/Archive)
+      // S8.5: Monsters Attack! Glitched Out!! (no Hackerim/Egg/Archive)
       final s8 = _loadSet('set_08_monsters.json');
       expect(s8.champions.any((c) => c.name == 'Hackerim'), isFalse);
       expect(s8.champions.any((c) => c.name == 'The Golden Egg'), isFalse);
 
-      // S9: Runeterra Reforged (1 Ryze, Yordle 4★)
+      // S9.5: Horizonbound (1 Ryze, Bilgewater)
       final s9 = _loadSet('set_09_runeterra.json');
       expect(s9.champions.where((c) => c.name == 'Ryze').length, 1);
-      expect(s9.getTrait('yordle')!.mechanicKey, 'yordle_4star');
+      expect(s9.getTrait('bilgewater')!.mechanicKey, 'bilgewater_s9');
 
       // S10: Remix Rumble (no empty exhibitionist, Kayn has heartsteel!)
       final s10 = _loadSet('set_10_remix.json');
@@ -179,14 +182,14 @@ void main() {
       final engM = CombatEngine(set: s2, player: pMtn, enemyPlayer: e2, seed: 1);
       expect(engM.units.any((u) => u.team == 0 && u.shield >= 1500), isTrue);
 
-      // S7 Legend (3) activates with Ornn + Anivia + Volibear
+      // S7.5 Lagoon (3) activates with Malphite + Taliyah + Kai'Sa
       final s7 = _loadSet('set_07_dragons.json');
       final syn7 = SynergyCalculator.calculate([
-        UnitInstance(id: 'o', championId: 's7_ornn', starLevel: 1, boardRow: 4, boardCol: 2),
-        UnitInstance(id: 'a', championId: 's7_anivia', starLevel: 1, boardRow: 6, boardCol: 2),
-        UnitInstance(id: 'v', championId: 's7_volibear', starLevel: 1, boardRow: 4, boardCol: 3),
+        UnitInstance(id: 'o', championId: 's7_malphite', starLevel: 1, boardRow: 4, boardCol: 2),
+        UnitInstance(id: 'a', championId: 's7_taliyah', starLevel: 1, boardRow: 6, boardCol: 2),
+        UnitInstance(id: 'v', championId: 's7_kaisa', starLevel: 1, boardRow: 6, boardCol: 3),
       ], s7);
-      expect(syn7.isTraitActive('legend'), isTrue);
+      expect(syn7.isTraitActive('lagoon'), isTrue);
 
       // S19 Boy Band Rakan spawns 2 clones
       final s19 = _loadSet('set_19_prismatic.json');

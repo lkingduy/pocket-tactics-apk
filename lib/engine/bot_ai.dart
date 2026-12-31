@@ -206,6 +206,11 @@ class BotAI {
     'ravager',
     'marauder',
     'divine_duelist',
+    'daredevil',
+    'dragonsoul',
+    'victorious',
+    'inanimate',
+    'reaver_king',
   };
 
   static const _tankTraits = {
@@ -236,6 +241,8 @@ class BotAI {
     'shapeshifter',
     'monolith',
     'steel',
+    'darkflight',
+    'riftwalker',
   };
 
   static const _casterTraits = {
@@ -267,6 +274,11 @@ class BotAI {
     'heart',
     'oracle',
     'starcaller',
+    'fabled',
+    'debonair',
+    'lagoon',
+    'syphoner',
+    'mastermind',
   };
 
   static const _rangedAdTraits = {
@@ -293,6 +305,8 @@ class BotAI {
     'blaster',
     'hitmaker',
     'ace',
+    'infiniteam',
+    'bilgewater',
   };
 
   static String _canonicalItemKey(String id) {

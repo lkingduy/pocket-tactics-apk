@@ -537,7 +537,7 @@ void main() {
       );
       final weak = UnitInstance(
         id: 'w1',
-        championId: 's4_nami',
+        championId: 's4_tristana',
         starLevel: 1,
         boardRow: 4,
         boardCol: 3,

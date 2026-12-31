@@ -64,6 +64,7 @@ class AugmentsData {
     HextechPortal(id: 'reg_shadow', name: 'Quần Đảo Bóng Đêm', description: 'Mỗi Stage mới nhận +1 Máy Nhân Bản Tướng!', badge: 'NHÂN BẢN', colorValue: 0xFF14B8A6, seasonNumber: 9),
     HextechPortal(id: 'reg_targon', name: 'Targon: Đỉnh Thiên Sơn', description: 'Khi còn ≤40 HP nhận ngay gói tiếp tế +20g & +1 Đồ Lớn!', badge: 'CỨU NGUY', colorValue: 0xFF60A5FA, seasonNumber: 9),
     HextechPortal(id: 'reg_bilgewater', name: 'Bilgewater: Bến Cảng', description: 'Tặng ngay +15 Vàng & +1 Xẻng Vàng!', badge: 'XẺNG + 15g', colorValue: 0xFFF97316, seasonNumber: 9),
+    HextechPortal(id: 'reg_ixtal', name: 'Ixtal: Rừng Nguyên Sinh', description: 'Đầu trận toàn đội nhận +150 Máu & +12% Tốc đánh/SMPT!', badge: 'NGUYÊN SINH', colorValue: 0xFF10B981, seasonNumber: 9),
     HextechPortal(id: 'reg_bandle', name: 'Bandle City: Quán Trọ', description: 'Nhận ngay +1 ô đội hình khi lên Cấp 6!', badge: '+1 Ô ĐỘI', colorValue: 0xFF22C55E, seasonNumber: 9),
     HextechPortal(id: 'reg_void', name: 'Hư Không: Khe Nứt', description: 'Mỗi vòng nhận +3 Kinh Nghiệm (XP)!', badge: '+3 XP/VÒNG', colorValue: 0xFFA855F7, seasonNumber: 9),
     // Set 10 Remix Portals

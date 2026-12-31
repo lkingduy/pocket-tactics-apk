@@ -241,7 +241,7 @@ void main() {
           }
         }
       }
-      expect(totalChamps, 1209);
+      expect(totalChamps, 1210);
       expect(totalTraits, 569);
 
       final s16 = _loadSet('set_16_lore.json');

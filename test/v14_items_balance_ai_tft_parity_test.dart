@@ -242,7 +242,7 @@ void main() {
         UnitInstance(id: 'e1', championId: 's4_garen', starLevel: 2, boardRow: 3, boardCol: 1),
         UnitInstance(id: 'e2', championId: 's4_maokai', starLevel: 2, boardRow: 3, boardCol: 2),
         UnitInstance(id: 'e3', championId: 's4_jarvan', starLevel: 2, boardRow: 3, boardCol: 3),
-        UnitInstance(id: 'e4', championId: 's4_vayne', starLevel: 2, boardRow: 0, boardCol: 2),
+        UnitInstance(id: 'e4', championId: 's4_tristana', starLevel: 2, boardRow: 0, boardCol: 2),
       ]);
 
       final engine = CombatEngine(set: s4, player: p0, enemyPlayer: p1, seed: 42);
@@ -297,7 +297,7 @@ void main() {
         UnitInstance(id: 'az', championId: 's4_azir', starLevel: 2, boardRow: 6, boardCol: 3),
       ]);
       final p1 = _makePlayer('p1', [
-        UnitInstance(id: 'e1', championId: 's4_vayne', starLevel: 1, boardRow: 0, boardCol: 3),
+        UnitInstance(id: 'e1', championId: 's4_tristana', starLevel: 1, boardRow: 0, boardCol: 3),
       ]);
       final engine = CombatEngine(set: s4, player: p0, enemyPlayer: p1, stage: 3, seed: 7);
       final summons = engine.units.where((u) => u.team == 0 && u.isSummon).toList();

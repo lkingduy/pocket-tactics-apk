@@ -249,7 +249,7 @@ void main() {
           }
         }
       }
-      expect(totalChamps, 1209);
+      expect(totalChamps, 1210);
     });
 
     test('Blitzcrank pull, Kassadin manaDrain, Yuumi healTeam, and Veigar permanentStack work', () {

@@ -2617,11 +2617,43 @@ class GameController extends ChangeNotifier {
       if (match.activeGalaxyId == 'superdense' && match.stage == 3 && match.round == 1) {
         p.bonusMaxUnits += 1;
       }
+      // v7.7.0: Set 4.5 Lucky Lantern at Stage 3-1!
+      if (set.seasonNumber == 4 &&
+          match.stage == 3 &&
+          match.round == 1 &&
+          (p.traitStacks['s45_lantern_claimed'] ?? 0) == 0) {
+        p.traitStacks['s45_lantern_claimed'] = 1;
+        p.gold += 6;
+        p.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        p.itemBag.add(_rng.nextBool() ? 'duplicator' : 'reforger');
+        if (p.isHuman) {
+          showToast('🏮 LỒNG ĐÈN MAY MẮN (Mùa 4.5): +6g, +1 Mảnh đồ & +1 Công cụ!');
+        }
+      }
+      // v7.7.0: Set 7.5 Dragon (4) authentic +1 Team Size slot sync
+      if (set.seasonNumber == 7) {
+        final uniqueDragons = p.boardUnits
+            .map((u) => set.getChampion(u.championId))
+            .where((c) => c != null && c.isDragon)
+            .map((c) => c!.id)
+            .toSet()
+            .length;
+        final hasBonus = (p.traitStacks['dragon4_slot'] ?? 0) == 1;
+        if (uniqueDragons >= 4 && !hasBonus) {
+          p.traitStacks['dragon4_slot'] = 1;
+          p.bonusMaxUnits += 1;
+          if (p.isHuman) showToast('🐉 4 LONG THẦN: Mở thêm +1 ô đội hình!');
+        } else if (uniqueDragons < 4 && hasBonus) {
+          p.traitStacks['dragon4_slot'] = 0;
+          p.bonusMaxUnits = max(0, p.bonusMaxUnits - 1);
+        }
+      }
       // S15 Power Snax grants at Stage 3-1 and 4-1!
       if (set.features.hasPowerUps && enteredNewStage && (match.stage == 3 || match.stage == 4)) {
         p.powerSnaxCount += 1;
       }
-      // S5 Divine Blessing auto-triggers once when HP <= 40!
+      // S5.5 Divine Blessing auto-triggers once when HP <= 40!
       if (set.mechanic == SetMechanic.reckoning && !p.divineBlessingClaimed && p.hp <= 40) {
         p.divineBlessingClaimed = true;
         p.gold += 12;

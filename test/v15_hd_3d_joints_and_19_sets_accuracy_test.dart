@@ -65,7 +65,7 @@ void main() {
     test('all 1209 champions map to existing 192x192 HD portraits, 192x192 sprites & 768x768 4x4 sheets', () {
       final manifest = jsonDecode(File('assets/art_manifest.json').readAsStringSync())
           as Map<String, dynamic>;
-      expect(manifest.length, 1209);
+      expect(manifest.length, 1210);
 
       final checkedPaths = <String>{};
       for (final entry in manifest.entries) {
@@ -168,7 +168,7 @@ void main() {
           }
         }
       }
-      expect(totalChamps, 1209);
+      expect(totalChamps, 1210);
       expect(totalTraits, 569);
     });
 

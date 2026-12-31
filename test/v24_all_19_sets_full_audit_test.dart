@@ -110,7 +110,7 @@ void main() {
           }
         }
       }
-      expect(totalChamps, 1209);
+      expect(totalChamps, 1210);
     });
 
     test('Engine safety: permanentStack requires kill, revive does not re-arm, non-hook Blitzcranks & S14/S18 Veigar cleaned', () {
@@ -221,13 +221,14 @@ void main() {
     });
 
     test('Wave 2–5 trait spot checks: multicaster, replicator, civilian, spirit_walker, behemoth, caustic, windblessed, beat_master', () {
-      // Civilian (S8): periodic +5 mana to team while alive
+      // Riftwalker (S8.5): 3 Riftwalkers summon Zac on board start
       final s8 = _loadSet('assets/sets/set_08_monsters.json');
-      final civChamp = s8.champions.firstWhere((c) => c.traits.contains('civilian'));
-      final engCiv = CombatEngine(
+      final engRw = CombatEngine(
         set: s8,
         player: _makePlayer('p0', [
-          UnitInstance(id: 'cv', championId: civChamp.id, starLevel: 2, boardRow: 6, boardCol: 3),
+          UnitInstance(id: 'rw1', championId: 's8_pyke', starLevel: 2, boardRow: 4, boardCol: 2),
+          UnitInstance(id: 'rw2', championId: 's8_vex', starLevel: 2, boardRow: 6, boardCol: 2),
+          UnitInstance(id: 'rw3', championId: 's8_jhin', starLevel: 2, boardRow: 6, boardCol: 4),
         ]),
         enemyPlayer: _makePlayer(
           'p1',
@@ -236,20 +237,7 @@ void main() {
         ),
         seed: 1,
       );
-      final cv = engCiv.units.firstWhere((u) => u.sourceUnitId == 'cv');
-      cv.mana = 0;
-      cv.maxMana = 100;
-      TraitMechanics.applyPeriodicTick(
-        dt: 3.0,
-        units: engCiv.units,
-        teamMechanics: const {0: {'civilian': 1}},
-        mechTraitIds: TraitMechanics.buildMechanicTraitMap(s8),
-        applyDamage: (_, _, _, {required bool isMagic, bool canCrit = false, bool isTrue = false}) {},
-        healUnit: (_, _, _) {},
-        effects: [],
-        floatingTexts: [],
-      );
-      expect(cv.mana, 5.0);
+      expect(engRw.units.any((u) => u.team == 0 && u.isSummon && u.name.contains('Zac')), isTrue);
 
       // Spirit Walker (S11): <=50% HP cleanse CC + heal
       final s11 = _loadSet('assets/sets/set_11_inkborn.json');

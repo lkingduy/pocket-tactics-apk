@@ -105,7 +105,7 @@ void main() {
         }
       }
 
-      expect(totalChamps, 291);
+      expect(totalChamps, 293);
       expect(seenAttacks.length, greaterThanOrEqualTo(10));
       expect(seenCasts.length, greaterThanOrEqualTo(8));
       expect(seenElements.length, greaterThanOrEqualTo(10));
@@ -190,15 +190,15 @@ void main() {
       expect(sigProj.contains(ProjectileStyle.boomerang), isTrue);
       expect(sawReturningOrb, isTrue);
 
-      // 3. Lux sniperLine + laserBeam (Set 4 has Lux)
-      final s4 = _loadSet('set_04_fates.json');
+      // 3. Lux sniperLine + laserBeam (Set 2 has Lux; s4_lux removed in Set 4.5)
+      final s2 = _loadSet('set_02_elements.json');
       final engLux = CombatEngine(
-        set: s4,
+        set: s2,
         player: _makeTeam('p0', [
-          UnitInstance(id: 'lx', championId: 's4_lux', starLevel: 2, boardRow: 6, boardCol: 2),
+          UnitInstance(id: 'lx', championId: 's2_lux', starLevel: 2, boardRow: 6, boardCol: 2),
         ]),
         enemyPlayer: _makeTeam('p1', [
-          UnitInstance(id: 'g1', championId: 's4_garen', starLevel: 2, boardRow: 4, boardCol: 2),
+          UnitInstance(id: 'g1', championId: 's2_braum', starLevel: 2, boardRow: 4, boardCol: 2),
         ]),
         seed: 19,
       );

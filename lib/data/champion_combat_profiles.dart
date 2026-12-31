@@ -614,6 +614,7 @@ const Map<String, _ChampBaseProfile> _championBases = {
   'singed': _ChampBaseProfile(AttackStyle.brawlerPunch, VfxElement.nature),
   'sion': _ChampBaseProfile(AttackStyle.heavySlam, VfxElement.blood),
   'skarner': _ChampBaseProfile(AttackStyle.beastClaw, VfxElement.sand),
+  'sohm': _ChampBaseProfile(AttackStyle.dragonBreath, VfxElement.ice, ProjectileStyle.orb),
   'sona': _ChampBaseProfile(AttackStyle.musicWave, VfxElement.music, ProjectileStyle.musicNote),
   'soraka': _ChampBaseProfile(AttackStyle.magicOrb, VfxElement.light, ProjectileStyle.orb),
   'swain': _ChampBaseProfile(AttackStyle.magicOrb, VfxElement.fire, ProjectileStyle.fireball),
@@ -625,6 +626,7 @@ const Map<String, _ChampBaseProfile> _championBases = {
   'talon': _ChampBaseProfile(AttackStyle.twinDagger, VfxElement.blood),
   'taric': _ChampBaseProfile(AttackStyle.heavySlam, VfxElement.light),
   'teemo': _ChampBaseProfile(AttackStyle.bowArrow, VfxElement.nature, ProjectileStyle.arrow),
+  'terra': _ChampBaseProfile(AttackStyle.heavySlam, VfxElement.sand),
   'thresh': _ChampBaseProfile(AttackStyle.spearThrust, VfxElement.shadow),
   'tristana': _ChampBaseProfile(AttackStyle.gunBullet, VfxElement.fire, ProjectileStyle.bullet),
   'trundle': _ChampBaseProfile(AttackStyle.heavySlam, VfxElement.ice),
@@ -664,6 +666,7 @@ const Map<String, _ChampBaseProfile> _championBases = {
   'zed': _ChampBaseProfile(AttackStyle.twinDagger, VfxElement.shadow),
   'ziggs': _ChampBaseProfile(AttackStyle.thrownBlade, VfxElement.fire, ProjectileStyle.rocket),
   'zilean': _ChampBaseProfile(AttackStyle.magicOrb, VfxElement.lightning, ProjectileStyle.orb),
+  'zippy': _ChampBaseProfile(AttackStyle.brawlerPunch, VfxElement.sand),
   'zoe': _ChampBaseProfile(AttackStyle.magicOrb, VfxElement.light, ProjectileStyle.orb),
   'zyra': _ChampBaseProfile(AttackStyle.magicOrb, VfxElement.nature, ProjectileStyle.orb),
 };

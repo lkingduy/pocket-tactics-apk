@@ -1897,5 +1897,29 @@
     "dd_key": "Zaahen",
     "tft_icon_version": null,
     "tft_icon_path": null
+  },
+  "sohm": {
+    "display": "Sohm",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_aquaticdragon",
+    "tft_icon_version": "13.7",
+    "tft_icon_path": "assets/ux/tft/championsplashes/tft7_sohm.tft_set7_stage2.png"
+  },
+  "terra": {
+    "display": "Terra",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragonearth",
+    "tft_icon_version": "13.7",
+    "tft_icon_path": "assets/ux/tft/championsplashes/tft7_dragonearth.tft_set7_stage2.png"
+  },
+  "zippy": {
+    "display": "Zippy",
+    "source": "tft",
+    "cd_version": "latest",
+    "cd_char": "tft7_dragonguild",
+    "tft_icon_version": "13.7",
+    "tft_icon_path": "assets/ux/tft/championsplashes/tft7_zippy.tft_set7_stage2.png"
   }
 }
