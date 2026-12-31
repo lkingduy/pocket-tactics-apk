@@ -344,11 +344,11 @@ void main() {
           .units
           .firstWhere((u) => u.id == 'chal_carry');
 
-      // Challenger strips holder's sword and crafts Infinity Edge onto 2★ high-cost carry!
+      // v7.6.0: ALL ranks (including Bronze & Challenger) consolidate holder sword and craft IE onto carry!
       expect(cCarry.itemIds.contains('infinity_edge'), isTrue,
           reason: 'Challenger should transfer holder sword & craft IE on carry');
-      expect(bCarry.itemIds.contains('infinity_edge'), isFalse,
-          reason: 'Bronze should NOT strip items from holder to optimize BIS');
+      expect(bCarry.itemIds.contains('infinity_edge'), isTrue,
+          reason: 'v7.6.0: Bronze should also transfer holder sword & craft IE on carry');
     });
 
     test('Diamond+ scouting skips heavily contested off-trait unit and Challenger picks #1 augment deterministically', () {

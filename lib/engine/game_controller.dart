@@ -965,6 +965,7 @@ class GameController extends ChangeNotifier {
           stage: match.stage,
         ),
       );
+      BotAI.refreshBoardAndItems(match, bot, set, _rng);
     }
     match.offeredAugmentIds.clear();
     match.augmentRerollUsed = false;
@@ -1185,10 +1186,9 @@ class GameController extends ChangeNotifier {
     human.itemBag.add(itemId);
     for (final b in match.players.where((p) => !p.isHuman && p.alive)) {
       if (match.armoryItemOptions.isNotEmpty) {
-        final pick = match.rankTier == RankTier.bronze
-            ? match.armoryItemOptions[_rng.nextInt(match.armoryItemOptions.length)]
-            : BotAI.pickBestArmoryItem(b, set, match.armoryItemOptions, _rng);
+        final pick = BotAI.pickBestArmoryItem(b, set, match.armoryItemOptions, _rng);
         b.itemBag.add(pick);
+        BotAI.refreshBoardAndItems(match, b, set, _rng);
       }
     }
     final name = ItemsData.displayNameFor(itemId, set);

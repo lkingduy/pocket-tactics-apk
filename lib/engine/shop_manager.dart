@@ -587,6 +587,91 @@ class ShopManager {
     return true;
   }
 
+  /// Uses a Reforger to reroll a single item inside [player.itemBag] at [bagIndex]
+  /// into a different random item of the same tier.
+  static bool reforgeBagItem(
+    PlayerState player,
+    int bagIndex,
+    Random rng,
+  ) {
+    if (player.reforgerCount <= 0) return false;
+    if (bagIndex < 0 || bagIndex >= player.itemBag.length) return false;
+    final id = player.itemBag[bagIndex];
+    final def = ItemsData.byId(id);
+    if (def == null || def.isConsumable) return false;
+
+    final removedIdx = player.itemBag.indexOf('reforger');
+    int adjustedIdx = bagIndex;
+    if (removedIdx != -1) {
+      if (removedIdx == bagIndex) return false;
+      player.itemBag.removeAt(removedIdx);
+      if (removedIdx < bagIndex) adjustedIdx--;
+    } else if (player.reforgers > 0) {
+      player.reforgers--;
+    } else {
+      return false;
+    }
+
+    final stdComps = ItemsData.standardComponentIds;
+    final combined = ItemsData.combinedItems.map((i) => i.id).toList();
+    const crownPool = ['tacticians_crown', 'tacticians_cape', 'tacticians_shield'];
+    String replacement;
+    if (id == 'spatula') {
+      replacement = 'frying_pan';
+    } else if (id == 'frying_pan') {
+      replacement = 'spatula';
+    } else if (def.isCrown) {
+      final pool = crownPool.where((c) => c != id).toList();
+      replacement = pool[rng.nextInt(pool.length)];
+    } else if (def.isComponent) {
+      final pool = stdComps.where((c) => c != id).toList();
+      replacement = pool[rng.nextInt(pool.length)];
+    } else if (def.isEmblem) {
+      final pool = ItemsData.emblems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      replacement = pool[rng.nextInt(pool.length)];
+    } else if (def.category == ItemCategory.radiant) {
+      final pool = ItemsData.radiantItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      replacement = pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    } else if (def.category == ItemCategory.artifact) {
+      final pool = ItemsData.artifactItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      replacement = pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    } else if (def.category == ItemCategory.shadow) {
+      final pool = ItemsData.shadowItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      replacement = pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    } else if (def.category == ItemCategory.support) {
+      final pool = ItemsData.supportItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      replacement = pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    } else {
+      final pool = combined.where((c) => c != id).toList();
+      replacement = pool[rng.nextInt(pool.length)];
+    }
+    player.itemBag[adjustedIdx] = replacement;
+    return true;
+  }
+
   /// Removes a single equipped item at [itemIndex] back into the item bag (free).
   static bool unequipItemFromUnit(
     PlayerState player,

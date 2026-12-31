@@ -33,7 +33,7 @@ class UnitInstance {
     this.powerUpId,
     this.heroAugmentActive = false,
     this.isHackedTwoStar = false,
-  }) : itemIds = itemIds ?? [];
+  }) : itemIds = itemIds != null ? List<String>.from(itemIds) : [];
 
   bool get isOnBoard => boardRow != null && boardCol != null;
   bool get isOnBench => benchIndex != null;

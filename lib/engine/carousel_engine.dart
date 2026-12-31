@@ -17,7 +17,6 @@ class CarouselEngine {
   final CarouselState state;
   final SetDefinition set;
   final Map<String, PlayerState> _playersById;
-  final math.Random _rng;
   final void Function(CarouselActor actor, CarouselSlot slot)? onPick;
 
   CarouselEngine({
@@ -26,8 +25,7 @@ class CarouselEngine {
     Map<String, PlayerState>? playersById,
     math.Random? rng,
     this.onPick,
-  })  : _playersById = playersById ?? const {},
-        _rng = rng ?? math.Random();
+  }) : _playersById = playersById ?? const {};
 
   factory CarouselEngine.create({
     required int stage,
@@ -140,6 +138,7 @@ class CarouselEngine {
         actors: actors,
       ),
       set: set,
+      playersById: {for (final p in players) p.id: p},
       rng: rng,
       onPick: onPick,
     );
@@ -317,15 +316,31 @@ class CarouselEngine {
     onPick?.call(actor, slot);
   }
 
-  /// Auto-assigns remaining unpicked actors to untaken slots and marks finished.
+  /// Auto-assigns remaining unpicked actors in authentic lowest-HP-first order
+  /// using [BotAI.scoreCarouselSlot] for bots instead of random assignment.
   void forceFinish() {
     if (state.finished) return;
-    final remainingSlots = state.slots.where((s) => !s.isTaken).toList()..shuffle(_rng);
-    int idx = 0;
-    for (final a in state.actors) {
-      if (!a.hasPicked && idx < remainingSlots.length) {
-        _assignPick(a, remainingSlots[idx++]);
+    final unpicked = state.actors.where((a) => !a.hasPicked).toList()
+      ..sort((a, b) => a.hpRank.compareTo(b.hpRank));
+    for (final a in unpicked) {
+      final open = state.slots.where((s) => !s.isTaken).toList();
+      if (open.isEmpty) break;
+      final bot = a.isHuman ? null : _playersById[a.playerId];
+      CarouselSlot chosen;
+      if (bot != null) {
+        chosen = open.first;
+        double bestScore = -1e9;
+        for (final s in open) {
+          final sc = BotAI.scoreCarouselSlot(bot, set, s.championId, s.itemId);
+          if (sc > bestScore) {
+            bestScore = sc;
+            chosen = s;
+          }
+        }
+      } else {
+        chosen = open.first;
       }
+      _assignPick(a, chosen);
     }
     state.finished = true;
   }
