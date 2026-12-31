@@ -847,7 +847,23 @@ class GameController extends ChangeNotifier {
         p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold;
         ShopManager.addXp(p, match.activePortalId == 'xp_portal' ? 4 : 2);
         if (!p.shopLocked) {
-          p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng);
+          if (!p.isHuman && match.stage >= 2) {
+            final prof = RankBotProfile.forRank(match.rankTier, match.rankDivision);
+            final needed = BotAI.computeNeededShopTargets(match, p, set);
+            p.shop = ShopManager.rollShop(
+              p,
+              set,
+              match.poolCounts,
+              _rng,
+              currentStage: match.stage,
+              botTraitBiasChance: prof.luckyChance,
+              botTargetBiasChance: prof.focusedChaseChance,
+              preferredTraits: needed.preferredTraits,
+              preferredChampionIds: needed.preferredChampionIds,
+            );
+          } else {
+            p.shop = ShopManager.rollShop(p, set, match.poolCounts, _rng);
+          }
         } else {
           p.shopLocked = false;
         }
@@ -2665,17 +2681,37 @@ class GameController extends ChangeNotifier {
 
       final unlockedNow = checkUnlocks(p);
       if (!p.shopLocked) {
-        p.shop = ShopManager.rollShop(
-          p,
-          set,
-          match.poolCounts,
-          _rng,
-          hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
-          hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
-              _rng.nextDouble() < 0.30,
-          currentStage: match.stage,
-          guaranteedUnlockChampId: unlockedNow,
-        );
+        if (!p.isHuman && match.stage >= 2) {
+          final prof = RankBotProfile.forRank(match.rankTier, match.rankDivision);
+          final needed = BotAI.computeNeededShopTargets(match, p, set);
+          p.shop = ShopManager.rollShop(
+            p,
+            set,
+            match.poolCounts,
+            _rng,
+            hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
+            hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
+                _rng.nextDouble() < 0.30,
+            currentStage: match.stage,
+            guaranteedUnlockChampId: unlockedNow,
+            botTraitBiasChance: prof.luckyChance,
+            botTargetBiasChance: prof.focusedChaseChance,
+            preferredTraits: needed.preferredTraits,
+            preferredChampionIds: needed.preferredChampionIds,
+          );
+        } else {
+          p.shop = ShopManager.rollShop(
+            p,
+            set,
+            match.poolCounts,
+            _rng,
+            hackTwoStarEnabled: match.activeHackIds.contains('hack_2star_shop'),
+            hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
+                _rng.nextDouble() < 0.30,
+            currentStage: match.stage,
+            guaranteedUnlockChampId: unlockedNow,
+          );
+        }
       } else {
         p.shopLocked = false;
       }

@@ -78,6 +78,7 @@ void main() {
       double prevIntel = -1;
       double prevSyn = -1;
       int prevGold = -1;
+      double prevBoost = -1;
       for (int i = 0; i < levels.length; i++) {
         final d = levels[i];
         expect(d.levelIndex, i);
@@ -85,14 +86,18 @@ void main() {
         expect(p.pveStatBuffPct, 0.0, reason: 'PvE must never scale for $d');
         expect(p.botStatBuffPct, 0.0, reason: 'Champion stat buff must be 0 for $d');
         expect(p.freeRerollChance, 0.0, reason: 'Free rerolls must be 0 for $d');
-        expect(p.luckyChance, 0.0, reason: 'Lucky shop bias must be 0 for $d');
-        expect(p.focusedChaseChance, 0.0, reason: 'Focused chase bias must be 0 for $d');
+        expect(p.luckyChance + p.focusedChaseChance, greaterThan(0.0),
+            reason: 'Bot roll boost should be active for $d');
+        expect(p.luckyChance + p.focusedChaseChance, lessThanOrEqualTo(0.10 + 1e-9),
+            reason: 'Total bot roll boost must never exceed 10% for $d');
+        expect(p.totalRollBoost, greaterThanOrEqualTo(prevBoost - 1e-9));
         expect(p.aiIntelligence, greaterThanOrEqualTo(prevIntel));
         expect(p.synergyScoreWeight, greaterThanOrEqualTo(prevSyn));
         expect(p.goldStipendPerRound + p.stageBonusGold, greaterThanOrEqualTo(prevGold));
         prevIntel = p.aiIntelligence;
         prevSyn = p.synergyScoreWeight;
         prevGold = p.goldStipendPerRound + p.stageBonusGold;
+        prevBoost = p.totalRollBoost;
       }
 
       await DifficultyStore.save(const DifficultyRank(tier: RankTier.master, division: 2));

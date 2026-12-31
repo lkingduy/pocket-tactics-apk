@@ -359,6 +359,70 @@ class BotAI {
     return bot.botStyle;
   }
 
+  static int _effectiveInterestCapGold(
+    PlayerState bot,
+    RankBotProfile profile,
+    RankTier rankTier,
+  ) {
+    final capFromState = bot.interestCap * 10;
+    if (bot.bonusInterestCap > 0 && _isGoldPlus(rankTier)) {
+      return capFromState;
+    }
+    return min(capFromState, profile.interestTarget);
+  }
+
+  /// Computes a bot's currently needed traits & champion IDs (3★ targets + active
+  /// 2★ pairs) so [ShopManager.rollShop] can apply the hard-capped <=10% boost.
+  static ({Set<String> preferredTraits, Set<String> preferredChampionIds})
+      computeNeededShopTargets(
+    MatchState match,
+    PlayerState bot,
+    SetDefinition set,
+  ) {
+    final rankTier = match.rankTier;
+    final profile = RankBotProfile.forRank(rankTier, match.rankDivision);
+    final strategy = _effectiveStrategy(bot, rankTier, profile);
+    final coreTraits = _isCasualTier(rankTier)
+        ? _pickCoreTraits(
+            match,
+            bot,
+            set,
+            strategy: strategy,
+            profile: profile,
+          ).take(1).toSet()
+        : _pickCoreTraits(
+            match,
+            bot,
+            set,
+            strategy: strategy,
+            profile: profile,
+          );
+    final threeStarTargets = profile.chasesThreeStars
+        ? _pickThreeStarTargets(match, bot, set, coreTraits, rankTier, profile)
+        : <String>{};
+    final preferredChamps = <String>{...threeStarTargets};
+    final onBoardIds = bot.boardUnits.map((u) => u.championId).toSet();
+    final seen = <String>{};
+    for (final u in bot.units) {
+      if (!seen.add(u.championId)) continue;
+      final raw = _totalRawCopies(bot, u.championId);
+      if (raw >= 9) continue;
+      if (raw == 2) {
+        final champ = set.getChampion(u.championId);
+        if (champ == null) continue;
+        final inCore = SynergyCalculator.effectiveTraitsOf(u, set)
+            .any(coreTraits.contains);
+        if (onBoardIds.contains(u.championId) || inCore) {
+          preferredChamps.add(u.championId);
+        }
+      }
+    }
+    return (
+      preferredTraits: coreTraits,
+      preferredChampionIds: preferredChamps,
+    );
+  }
+
   static ({int targetLevel, int goldReserve, int maxRolls, bool isRollDownRound})
       _computeStrategyPlan({
     required MatchState match,
@@ -377,6 +441,7 @@ class BotAI {
         ? 0
         : _totalRawCopies(bot, threeStarTargets.first);
     final panicHp = profile.panicHp;
+    final effectiveCap = _effectiveInterestCapGold(bot, profile, rankTier);
 
     final isStandardRollDown = _isSmartTier(rankTier) &&
         ((match.stage == 3 &&
@@ -391,8 +456,8 @@ class BotAI {
           : (match.stage + 2).clamp(3, 8);
       final reserve = (match.stage >= 3 && bot.hp > 35)
           ? (strategy == BotStyle.econ
-              ? profile.interestTarget
-              : max(10, profile.interestTarget - 10))
+              ? effectiveCap
+              : max(10, effectiveCap - 10))
           : 0;
       final rolls = bot.hp <= 35
           ? profile.maxRollsBase + 1
@@ -420,8 +485,8 @@ class BotAI {
             : (isRollDownRound
                 ? (rankTier == RankTier.challenger ? 0 : 10)
                 : (bot.winStreak >= 2
-                    ? max(10, profile.interestTarget - 20)
-                    : max(20, profile.interestTarget - 10)));
+                    ? max(10, effectiveCap - 20)
+                    : max(20, effectiveCap - 10)));
         maxRolls = bot.hp <= panicHp
             ? profile.maxRollsBase + 5
             : (isRollDownRound
@@ -442,10 +507,10 @@ class BotAI {
           goldReserve = rankTier == RankTier.challenger ? 0 : 10;
           maxRolls = profile.maxRollsBase + 6;
         } else if (match.stage <= 3) {
-          goldReserve = profile.interestTarget;
+          goldReserve = effectiveCap;
           maxRolls = match.stage <= 2 ? 1 : 2;
         } else {
-          goldReserve = profile.interestTarget;
+          goldReserve = effectiveCap;
           maxRolls = profile.maxRollsBase;
         }
       case BotStyle.reroll:
@@ -463,14 +528,14 @@ class BotAI {
           goldReserve = 0;
           maxRolls = profile.maxRollsBase + 6;
         } else if (maxChaseCopies >= 7 && match.stage >= 3) {
-          goldReserve = 0;
-          maxRolls = profile.maxRollsBase + 8;
+          goldReserve = maxChaseCopies >= 8 ? 0 : 10;
+          maxRolls = max(profile.maxRollsBase + 8, 18);
           isRollDownRound = true;
         } else if (shouldSlowRoll) {
-          goldReserve = profile.interestTarget;
+          goldReserve = effectiveCap;
           maxRolls = profile.maxRollsBase + 8;
         } else {
-          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          goldReserve = match.stage >= 6 ? 0 : effectiveCap;
           maxRolls = profile.maxRollsBase;
         }
       case BotStyle.hyperRoll:
@@ -483,7 +548,7 @@ class BotAI {
         if (isHyperWindow) isRollDownRound = true;
         if (match.stage <= 2) {
           targetLevel = min(targetLevel, 4);
-          goldReserve = bot.hp <= panicHp ? 0 : min(30, profile.interestTarget);
+          goldReserve = bot.hp <= panicHp ? 0 : min(30, effectiveCap);
           maxRolls = 1;
         } else if (isHyperWindow) {
           goldReserve = 10;
@@ -492,13 +557,13 @@ class BotAI {
           goldReserve = 0;
           maxRolls = profile.maxRollsBase + 6;
         } else {
-          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          goldReserve = match.stage >= 6 ? 0 : effectiveCap;
           maxRolls = (primaryChaseCost <= 2 && maxChaseCopies >= 5 && match.stage <= 4)
               ? profile.maxRollsBase + 6
               : profile.maxRollsBase;
         }
       case BotStyle.lossStreak:
-        // Open-Fort / Loss-Streak Comeback: protect 50g through Stage 2 & 3-1 while healthy,
+        // Open-Fort / Loss-Streak Comeback: protect 50g+ through Stage 2 & 3-1 while healthy,
         // then flip into a big stabilization roll-down at 3-2 / 4-1 or HP <= 48!
         final isOpenPhase = match.stage <= 2 || (match.stage == 3 && match.round == 1);
         final isStabilizeWindow = (match.stage == 3 && match.round == 2) ||
@@ -509,13 +574,13 @@ class BotAI {
           goldReserve = 0;
           maxRolls = profile.maxRollsBase + 7;
         } else if (isOpenPhase && bot.lossStreak >= 2 && bot.hp > 48) {
-          goldReserve = profile.interestTarget;
+          goldReserve = effectiveCap;
           maxRolls = 0;
         } else if (isStabilizeWindow) {
           goldReserve = 10;
           maxRolls = profile.maxRollsBase + 6;
         } else {
-          goldReserve = match.stage >= 6 ? 0 : profile.interestTarget;
+          goldReserve = match.stage >= 6 ? 0 : effectiveCap;
           maxRolls = profile.maxRollsBase;
         }
       case BotStyle.vertical:
@@ -529,7 +594,7 @@ class BotAI {
         } else {
           goldReserve = match.stage >= 6
               ? 0
-              : (match.stage >= 3 ? profile.interestTarget : 20);
+              : (match.stage >= 3 ? effectiveCap : 20);
           maxRolls = profile.maxRollsBase;
         }
       case BotStyle.flex:
@@ -544,12 +609,12 @@ class BotAI {
           goldReserve = rankTier == RankTier.challenger ? 0 : 10;
           maxRolls = profile.maxRollsBase + 3;
         } else if (shouldSlowRollFlex) {
-          goldReserve = profile.interestTarget;
+          goldReserve = effectiveCap;
           maxRolls = profile.maxRollsBase + 6;
         } else {
           goldReserve = match.stage >= 6
               ? 0
-              : (match.stage >= 3 ? profile.interestTarget : 20);
+              : (match.stage >= 3 ? effectiveCap : 20);
           maxRolls = profile.maxRollsBase;
         }
     }
@@ -568,11 +633,30 @@ class BotAI {
       }
     }
 
-    // Pause at optimal shop-odds level on Platinum+ when actively chasing a feasible 3-cost+ 3★!
+    // Optimal shop-odds level pause & slow-roll across ALL strategies when at 5+ copies of a 3★ target!
     if (!missedRerollPivot &&
+        profile.chasesThreeStars &&
+        threeStarTargets.isNotEmpty &&
+        maxChaseCopies >= 5 &&
+        bot.hp > panicHp) {
+      if (primaryChaseCost == 1 && match.stage <= 4) {
+        targetLevel = min(targetLevel, 5);
+      } else if (primaryChaseCost == 2 && match.stage <= 4) {
+        targetLevel = min(targetLevel, 6);
+      } else if (primaryChaseCost == 3 && match.stage <= 5) {
+        targetLevel = min(targetLevel, 7);
+      } else if (primaryChaseCost == 4 && match.stage <= 5) {
+        targetLevel = min(targetLevel, max(8, min(9, bot.level)));
+      } else if (primaryChaseCost >= 5 && match.stage >= 5) {
+        targetLevel = max(targetLevel, 9);
+      }
+      goldReserve = max(goldReserve, effectiveCap);
+      maxRolls = max(maxRolls, profile.maxRollsBase + 6);
+    } else if (!missedRerollPivot &&
         profile.chasesHighCostThreeStars &&
         highCostTargets.isNotEmpty &&
-        maxChaseCopies >= 4) {
+        maxChaseCopies >= 4 &&
+        bot.hp > panicHp) {
       final chaseCost = set.getChampion(highCostTargets.first)?.cost ?? 3;
       if (chaseCost == 3 && match.stage <= 4) {
         targetLevel = min(targetLevel, 7);
@@ -597,12 +681,15 @@ class BotAI {
                 maxChaseCopies >= 5 &&
                 match.stage >= 4));
     if (shouldAllInChase) {
-      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : 10);
-      maxRolls = max(maxRolls, rankTier == RankTier.challenger ? 20 : 15);
+      isRollDownRound = true;
+      goldReserve = (maxChaseCopies >= 8 || bot.hp <= panicHp)
+          ? 0
+          : min(goldReserve, 10);
+      maxRolls = max(maxRolls, 18);
     }
 
-    if (rankTier == RankTier.gold) {
-      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : profile.interestTarget);
+    if (rankTier == RankTier.gold && !shouldAllInChase) {
+      goldReserve = min(goldReserve, bot.hp <= panicHp ? 0 : effectiveCap);
     }
 
     return (
@@ -623,9 +710,11 @@ class BotAI {
     final rankTier = match.rankTier;
     final profile = RankBotProfile.forRank(rankTier, match.rankDivision);
     final strategy = _effectiveStrategy(bot, rankTier, profile);
+    final effectiveInterestCap =
+        _effectiveInterestCapGold(bot, profile, rankTier);
 
-    // 1. Halved economy bonus & preserved +1 team slot (Master Stage 5+, GM/Challenger Stage 4+).
-    //    ZERO bonus items/special items and ZERO difficulty free rerolls!
+    // 1. Halved economy bonus (+2g/round in v7.5.0) & preserved +1 team slot.
+    //    ZERO bonus combat/PvE stat buffs and ZERO difficulty free rerolls!
     if (match.stage >= 2) {
       bot.gold += profile.goldStipendPerRound;
     }
@@ -698,26 +787,29 @@ class BotAI {
                 primaryChaseCost >= 3 &&
                 maxChaseCopies >= 5));
 
-    // Clean obsolete bench units before spending so bots don't bench-lock (NEVER prune 3★ targets!).
+    // Clean dead/obsolete bench units before spending so bots don't bench-lock.
+    _pruneObsoleteUnits(
+      match,
+      bot,
+      set,
+      coreTraits,
+      threeStarTargets,
+      strategy: strategy,
+      aggressive: !_isCasualTier(rankTier) &&
+          (isRollDownRound || bot.hp <= panicHp || shouldAllInChase),
+      isCasual: _isCasualTier(rankTier),
+    );
     if (!_isCasualTier(rankTier)) {
-      _pruneObsoleteUnits(
-        match,
-        bot,
-        set,
-        coreTraits,
-        threeStarTargets,
-        strategy: strategy,
-        aggressive: isRollDownRound || bot.hp <= panicHp || shouldAllInChase,
-      );
       _trimBenchForInterest(
         match,
         bot,
         set,
         coreTraits,
         threeStarTargets,
-        interestTarget: profile.interestTarget,
+        interestTarget: effectiveInterestCap,
         strategy: strategy,
         isDiamondPlus: profile.scoutsContested,
+        rankTier: rankTier,
       );
     }
 
@@ -729,7 +821,7 @@ class BotAI {
       ShopManager.addXp(bot, 4);
     }
 
-    // 4. Roll & buy units — 100% FAIR ShopManager.rollShop identical to player odds!
+    // 4. Roll & buy units — ShopManager.rollShop respects level odds & pool with <=10% bot boost!
     int rollsLeft =
         maxRolls + (!_isCasualTier(rankTier) && bot.hp <= panicHp ? 3 : 0);
     while (rollsLeft >= 0) {
@@ -744,6 +836,10 @@ class BotAI {
         rng,
         strategy: strategy,
         profile: profile,
+        goldReserve: goldReserve,
+        effectiveInterestCap: effectiveInterestCap,
+        isRollDownRound: isRollDownRound,
+        panicHp: panicHp,
       );
       if (rollsLeft == 0) break;
       final rollCost = bot.freeRerolls > 0 ? 0 : 2;
@@ -759,6 +855,19 @@ class BotAI {
         bot.gold -= 2;
         bot.totalRerolls++;
       }
+
+      final preferredChamps = <String>{...threeStarTargets};
+      final onBoardIds = bot.boardUnits.map((u) => u.championId).toSet();
+      for (final u in bot.units) {
+        final raw = _totalRawCopies(bot, u.championId);
+        if (raw == 2 &&
+            (onBoardIds.contains(u.championId) ||
+                SynergyCalculator.effectiveTraitsOf(u, set)
+                    .any(coreTraits.contains))) {
+          preferredChamps.add(u.championId);
+        }
+      }
+
       bot.shop = ShopManager.rollShop(
         bot,
         set,
@@ -768,9 +877,13 @@ class BotAI {
         hackLuckyShop: match.activeHackIds.contains('hack_lucky_shop') &&
             rng.nextDouble() < 0.28,
         currentStage: match.stage,
+        botTraitBiasChance: profile.luckyChance,
+        botTargetBiasChance: profile.focusedChaseChance,
+        preferredTraits: coreTraits,
+        preferredChampionIds: preferredChamps,
       );
       rollsLeft--;
-      if (bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
+      if (bot.benchUnits.length >= PlayerState.maxBenchSize - 2) {
         _pruneObsoleteUnits(
           match,
           bot,
@@ -779,19 +892,27 @@ class BotAI {
           threeStarTargets,
           strategy: strategy,
           aggressive: !_isCasualTier(rankTier),
+          isCasual: _isCasualTier(rankTier),
         );
       }
     }
 
-    // 4b. Smart post-roll XP purchase to hit level spikes when excess gold remains.
+    // 4b. Smart post-roll XP purchase — respect interest brackets unless hitting tempo/streak/panic!
     if (bot.level < PlayerState.maxLevel && bot.hp > 0) {
       final xpToNext = ShopManager.xpNeededFor(bot.level) - bot.xp;
       final skipHyperXp = strategy == BotStyle.hyperRoll && match.stage <= 2;
-      if (!skipHyperXp &&
+      final sameBracket = bot.gold >= 4 &&
+          ((bot.gold - 4) ~/ 10 == bot.gold ~/ 10 ||
+              bot.gold - 4 >= effectiveInterestCap);
+      final canFinishLevel = !skipHyperXp &&
           xpToNext > 0 &&
           xpToNext <= 4 &&
           bot.gold >= 4 &&
-          (!_isCasualTier(rankTier) || bot.gold >= 14)) {
+          (sameBracket ||
+              (bot.level < targetLevel && bot.gold >= goldReserve + 4) ||
+              bot.winStreak >= 3 ||
+              bot.hp <= panicHp);
+      if (canFinishLevel && (!_isCasualTier(rankTier) || bot.gold >= 14)) {
         bot.gold -= 4;
         ShopManager.addXp(bot, 4);
       }
@@ -816,12 +937,34 @@ class BotAI {
       rng,
       synergyWeight: effSynWeight,
       coreTraits: coreTraits,
+      ignoreTransferableItems: rankTier != RankTier.bronze,
     );
 
-    // 6. Trim bench if nearly full (protecting 3★ targets!).
-    if (bot.benchUnits.length >= PlayerState.maxBenchSize - 1) {
-      _trimWeakestBench(match, bot, set, coreTraits, threeStarTargets);
-    }
+    // 6. Post-deploy dead-bench cleanup (before make-econ & item rebalancing so sold items return to bag!).
+    _cleanupBenchAfterDeploy(
+      match,
+      bot,
+      set,
+      coreTraits,
+      threeStarTargets,
+      rankTier: rankTier,
+      strategy: strategy,
+      isRollDownRound: isRollDownRound,
+    );
+
+    // 6b. Post-turn make-econ: sell dead/low-value bench units to lock the next 10g interest bracket!
+    _trimBenchForInterest(
+      match,
+      bot,
+      set,
+      coreTraits,
+      threeStarTargets,
+      interestTarget: effectiveInterestCap,
+      strategy: strategy,
+      isDiamondPlus: profile.scoutsContested,
+      rankTier: rankTier,
+      postTurn: true,
+    );
 
     // 7. Rebalance & globally optimal BIS crafting (scales cleanly from Bronze -> Challenger!).
     _rebalanceAndEquipItems(
@@ -830,13 +973,14 @@ class BotAI {
       rankTier,
       rng,
       stage: match.stage,
+      coreTraits: coreTraits,
     );
 
     // 8. Use Duplicators smartly (pair / 3-star / high-cost carry).
     if (profile.usesConsumablesSmartly &&
         bot.duplicatorCount > 0 &&
-        bot.boardUnits.isNotEmpty) {
-      _useBotDuplicator(match, bot, set, rankTier);
+        bot.units.isNotEmpty) {
+      _useBotDuplicator(match, bot, set, rankTier, threeStarTargets);
     }
 
     // 9. S12 Charms & S18 Wisps purchase for Gold+.
@@ -981,6 +1125,14 @@ class BotAI {
       if (a?.traitId != null) traitAugIds.add(a!.traitId!);
     }
 
+    // Set-roster reachability: count distinct champions per trait in the current set.
+    final traitRosterCount = <String, int>{};
+    for (final c in set.champions) {
+      for (final tid in c.traits) {
+        traitRosterCount[tid] = (traitRosterCount[tid] ?? 0) + 1;
+      }
+    }
+
     final scores = <String, double>{};
     final seenChamps = <String>{};
     for (final u in bot.units) {
@@ -988,10 +1140,18 @@ class BotAI {
       if (champ == null) continue;
       final isFirstCopy = seenChamps.add(champ.id);
       final role = _classifyUnitRole(champ);
-      double weight = (u.isChosen ? 5.0 : (isFirstCopy ? 1.15 : 0.45)) +
-          (u.starLevel - 1) * 1.45 +
-          (champ.cost >= 4 ? 2.0 : (champ.cost == 3 ? 0.75 : 0.0)) +
+      double weight = (u.isChosen ? 5.2 : (isFirstCopy ? 1.2 : 0.45)) +
+          (u.starLevel - 1) * 1.55 +
+          (champ.cost >= 4 ? 2.1 : (champ.cost == 3 ? 0.85 : 0.0)) +
           u.itemIds.length * 0.9;
+      // Stabilize direction: weight board units strongly, unplayed 1★ bench fillers weakly.
+      if (u.isOnBoard) {
+        weight *= 1.15;
+      } else if (u.starLevel == 1 && !u.isChosen && u.itemIds.isEmpty) {
+        weight *= 0.35;
+      } else if (!u.isChosen) {
+        weight *= 0.65;
+      }
       // Align core traits with AD/AP item direction across smart strategies!
       if (match.stage >= 2) {
         if (dir.apLean > dir.adLean + 1 && _isApRole(role)) weight += 1.25;
@@ -1018,6 +1178,13 @@ class BotAI {
         double verticalBonus = maxBp >= 4 ? 1.32 : 1.0;
         if (strategy == BotStyle.vertical) {
           verticalBonus = maxBp >= 6 ? 1.9 : (maxBp >= 5 ? 1.6 : 0.92);
+        }
+        // Favor traits with healthy roster depth (avoid committing early to tiny traits).
+        final roster = traitRosterCount[tid] ?? 0;
+        if (roster >= 6) {
+          verticalBonus *= 1.12;
+        } else if (roster <= 2 && maxBp > 1 && match.stage <= 3) {
+          verticalBonus *= 0.72;
         }
         // Avoid committing to exactCount solo traits as "core vertical" unless vertical
         if ((tDef.mechanicSpec?.exactCounts.isNotEmpty ?? false) && maxBp <= 1) {
@@ -1054,18 +1221,46 @@ class BotAI {
     }
     final first = ranked.first.key;
     final second = ranked[1].key;
+    final chosen = <String>{first, second};
+
     // Prefer a balanced pairing (don't lock into two pure backline traits with 0 frontline!)
     if (!_tankTraits.contains(first) && !_tankTraits.contains(second)) {
       final tankPick = ranked
           .skip(2)
           .take(3)
-          .where((e) => _tankTraits.contains(e.key) && e.value >= ranked[1].value * 0.72)
+          .where((e) =>
+              _tankTraits.contains(e.key) &&
+              e.value >= ranked[1].value * 0.72)
           .firstOrNull;
       if (tankPick != null && strategy != BotStyle.vertical) {
-        return {first, tankPick.key};
+        chosen
+          ..clear()
+          ..add(first)
+          ..add(tankPick.key);
       }
     }
-    return {first, second};
+
+    // Optional 3rd splash trait when active or 1 away from breakpoint on board!
+    if (match.stage >= 3 && bot.boardUnits.isNotEmpty) {
+      final boardSyn = SynergyCalculator.calculate(bot.boardUnits, set);
+      final nearOrActive = <String>{
+        for (final t in boardSyn.traits)
+          if (t.isActive ||
+              (t.trait.tiers.isNotEmpty &&
+                  t.trait.tiers.first.count - t.count == 1))
+            t.trait.id,
+      };
+      final thirdPick = ranked
+          .where((e) => !chosen.contains(e.key))
+          .where((e) =>
+              e.value >= ranked[1].value * 0.65 &&
+              nearOrActive.contains(e.key))
+          .firstOrNull;
+      if (thirdPick != null) {
+        chosen.add(thirdPick.key);
+      }
+    }
+    return chosen;
   }
 
   static int _totalRawCopies(PlayerState bot, String championId) {
@@ -1082,10 +1277,10 @@ class BotAI {
     return total;
   }
 
-  /// Picks disciplined 3★ chase targets: focuses on 1 primary carry (plus optionally
-  /// 1 secondary tank/carry on reroll comps or when already at 5+ copies), NEVER
-  /// blindly chasing random off-role/low-value units! Checks pool feasibility,
-  /// shop-odds level relevance, item direction, held items, and contested copies.
+  /// Picks disciplined 3★ chase targets: unlocks primary carry/main tank from 2★
+  /// (`raw >= 3`) inside the right level/stage odds window, checks pool feasibility,
+  /// item direction, held items, and scouting, and refuses to chase bare 1-cost
+  /// fillers outside reroll comps.
   static Set<String> _pickThreeStarTargets(
     MatchState match,
     PlayerState bot,
@@ -1120,7 +1315,7 @@ class BotAI {
         if (possible < 9) continue;
       }
 
-      // Contested check on Platinum+/Diamond+
+      // Contested check on Diamond+
       final contested = profile.scoutsContested
           ? _countContestedCopies(match, bot, entry.key)
           : 0;
@@ -1128,33 +1323,48 @@ class BotAI {
         continue; // Pivot away from heavily contested carry!
       }
 
-      // Stage / level shop-odds sanity check: don't chase dead 1-cost at Lv8+ Stage 5!
+      // Stage / level shop-odds sanity check: don't chase dead 1-cost at Lv7+ Stage 4+!
       if (champ.cost == 1 && bot.level >= 7 && stage >= 4 && raw < 6) continue;
       if (champ.cost == 2 && bot.level >= 8 && stage >= 5 && raw < 6) continue;
 
       final ownedCopies = bot.units.where((u) => u.championId == entry.key);
       final onBoard = ownedCopies.any((u) => u.isOnBoard);
       final heldItems = ownedCopies.fold<int>(0, (s, u) => s + u.itemIds.length);
-      final inCore = champ.traits.any(coreTraits.contains);
+      final inCore = ownedCopies.any(
+        (u) => SynergyCalculator.effectiveTraitsOf(u, set)
+            .any(coreTraits.contains),
+      );
       if (!onBoard && !inCore && raw < 4) continue;
 
-      // Minimum copy threshold: higher discipline for non-reroll comps so bots don't hoard everything!
-      final minRaw = isReroll
-          ? (champ.cost <= 3 ? (stage <= 3 ? 2 : 4) : 4)
-          : (isHigh
-              ? (champ.cost >= 4
-                  ? (stage >= 4 ? 2 : 3)
-                  : (champ.cost == 3
-                      ? (heldItems > 0 ? 3 : 4)
-                      : 5))
-              : (stage >= 4 && champ.cost >= 3 ? 3 : 5));
-      if (raw < minRaw) continue;
+      // Unlock disciplined 3★ targets starting at 2★ (raw >= 3) inside the right odds window!
+      bool eligible;
+      if (champ.cost == 1) {
+        eligible = (isReroll && bot.level <= 6 && stage <= 4 && raw >= (stage <= 3 ? 2 : 3)) ||
+            (heldItems >= 2 && raw >= 4 && stage <= 4) ||
+            raw >= 6;
+      } else if (champ.cost == 2) {
+        eligible = (isReroll && raw >= (stage <= 3 ? 2 : 3) && bot.level <= 7 && stage <= 4) ||
+            (inCore && (heldItems > 0 || onBoard) && bot.level <= 7 && stage <= 4 && raw >= 3) ||
+            raw >= 5;
+      } else if (champ.cost == 3) {
+        eligible = ((inCore || heldItems > 0 || onBoard) &&
+                bot.level <= 8 &&
+                stage <= 5 &&
+                raw >= ((profile.chasesHighCostThreeStars || isReroll) ? 3 : 4)) ||
+            raw >= 4;
+      } else {
+        // 4/5-cost carry
+        eligible = profile.chasesHighCostThreeStars &&
+            stage >= 4 &&
+            (raw >= 3 || (isHigh && heldItems > 0 && contested == 0 && raw >= 2));
+      }
+      if (!eligible) continue;
 
       double score = raw * 18.0 + champ.cost * 9.0;
       // Strongly prefer TRUE carries & itemized units over random trait-bot fillers!
       if (heldItems > 0) score += 26.0 + heldItems * 12.0;
       if (_isCarryRole(role)) score += 18.0;
-      if (role == _UnitRole.tank && champ.cost >= 2) score += 8.0;
+      if (role == _UnitRole.tank && champ.cost >= 2) score += 10.0;
       if (dir.apLean > dir.adLean + 1 && _isApRole(role)) score += 14.0;
       if (dir.adLean > dir.apLean + 1 && _isAdRole(role)) score += 14.0;
       if (onBoard) score += 20.0;
@@ -1191,6 +1401,103 @@ class BotAI {
     return result;
   }
 
+  /// Evaluates how valuable it is to keep a bench unit.
+  /// Returns >= 1000 for protected units (never sell), < 0 for dead bench units (sell immediately).
+  static int _benchKeepPriority(
+    MatchState match,
+    PlayerState bot,
+    UnitInstance u,
+    SetDefinition set,
+    Set<String> coreTraits,
+    Set<String> threeStarTargets, {
+    required BotStyle strategy,
+  }) {
+    if (u.isChosen || u.starLevel >= 3) return 1000;
+    if (threeStarTargets.contains(u.championId)) return 1000;
+    final raw = _totalRawCopies(bot, u.championId);
+    if (raw >= 6) return 1000;
+
+    final champ = set.getChampion(u.championId);
+    if (champ == null) return -100;
+
+    final inCore = SynergyCalculator.effectiveTraitsOf(u, set)
+        .any(coreTraits.contains);
+    final onBoard = bot.boardUnits.any((b) => b.championId == u.championId);
+    final activeBoardTraits = <String>{
+      for (final b in bot.boardUnits)
+        ...SynergyCalculator.effectiveTraitsOf(b, set),
+    };
+    final matchesActive = SynergyCalculator.effectiveTraitsOf(u, set)
+        .any(activeBoardTraits.contains);
+    final role = _classifyUnitRole(champ);
+    final dir = _itemDirection(bot);
+    final matchesDir =
+        (dir.apLean > dir.adLean + 1 && _isApRole(role)) ||
+            (dir.adLean > dir.apLean + 1 && _isAdRole(role));
+    final isVertical = strategy == BotStyle.vertical;
+
+    // 1. Dead extra copy of an already 2★ unit NOT in 3★ targets (fixes permanent raw==4 bench-lock!).
+    if (u.starLevel == 1 && raw >= 4) {
+      return -50 + champ.cost;
+    }
+
+    // 2. Dead 2★ unit bumped off the board onto bench (not a 3★ target).
+    if (u.starLevel == 2) {
+      if (match.stage <= 2 && inCore && bot.benchUnits.length <= 3) {
+        return 35 + champ.cost * 4;
+      }
+      if (isVertical && inCore && champ.cost >= 3 && bot.benchUnits.length <= 3) {
+        return 30 + champ.cost * 4;
+      }
+      return -40 + champ.cost;
+    }
+
+    // 3. Single copy (raw == 1) off-trait filler after deploy
+    if (u.starLevel == 1 && raw == 1) {
+      if (!inCore && !matchesActive) {
+        final keepHighCarry = (champ.cost >= 4 || champ.isDragon) &&
+            matchesDir &&
+            match.stage >= 4 &&
+            bot.benchUnits.length <= 4;
+        if (!keepHighCarry) {
+          return -35 + champ.cost * 2;
+        }
+        return 25 + champ.cost * 5;
+      }
+      if (!inCore && champ.cost <= 2 && match.stage >= 3) {
+        return -30 + champ.cost * 2;
+      }
+      if (!inCore && match.stage >= 5 && champ.cost <= 3) {
+        return -25 + champ.cost * 2;
+      }
+      if (inCore && !onBoard) {
+        return (isVertical ? 55 : 32) + champ.cost * 6;
+      }
+      return 12 + champ.cost * 4 + (matchesActive ? 8 : 0);
+    }
+
+    // 4. Pairs (raw == 2)
+    if (raw == 2) {
+      if (!onBoard && !inCore && champ.cost <= 2 && match.stage >= 3) {
+        return -20 + champ.cost * 2;
+      }
+      if (!onBoard && !inCore && champ.cost <= 3 && match.stage >= 4) {
+        return -15 + champ.cost * 2;
+      }
+      final boardCopyItemized = bot.boardUnits
+          .any((b) => b.championId == u.championId && b.itemIds.isNotEmpty);
+      return (onBoard ? 65 : 35) +
+          champ.cost * 7 +
+          (inCore ? 18 : 0) +
+          (boardCopyItemized ? 25 : 0);
+    }
+
+    // 5. Fallback for rare extra copies of 2★ (raw == 3 handled via u.starLevel == 2 above,
+    //    or three 1★ wait-merged copies).
+    if (raw >= 3 && !inCore) return -28 + champ.cost;
+    return 18 + champ.cost * 3;
+  }
+
   static void _pruneObsoleteUnits(
     MatchState match,
     PlayerState bot,
@@ -1199,104 +1506,147 @@ class BotAI {
     Set<String> threeStarTargets, {
     required BotStyle strategy,
     required bool aggressive,
+    bool isCasual = false,
   }) {
-    if (match.stage <= 2 && bot.benchUnits.length < 7) return;
-    final protectVertical = strategy == BotStyle.vertical;
-    final candidates = bot.benchUnits.where((u) {
-      if (u.isChosen || u.starLevel >= 3) return false;
-      if (threeStarTargets.contains(u.championId)) return false;
-      final champ = set.getChampion(u.championId);
-      if (champ == null) return false;
-      final rawCopies = _totalRawCopies(bot, u.championId);
-      if (rawCopies >= 6) return false; // Protect near-3★ natural hits!
-      final inCore =
-          SynergyCalculator.effectiveTraitsOf(u, set).any(coreTraits.contains);
-      if (protectVertical && inCore && rawCopies >= 1 && champ.cost >= 2) {
-        return false;
-      }
-      // Clean 1-copy filler
-      if (u.starLevel == 1 &&
-          rawCopies == 1 &&
-          champ.cost <= (match.stage >= 4 ? 2 : 1) &&
-          (!inCore || aggressive)) {
-        return true;
-      }
-      // Pivot cleanup: sell off non-target, non-core low-cost pairs in Stage 4+!
-      if (aggressive &&
-          match.stage >= 4 &&
-          u.starLevel == 1 &&
-          champ.cost <= 2 &&
-          !inCore &&
-          rawCopies <= 2) {
-        return true;
-      }
-      if (aggressive &&
-          match.stage >= 4 &&
-          u.starLevel == 1 &&
-          champ.cost == 1 &&
-          !threeStarTargets.contains(u.championId) &&
-          bot.units.length > bot.maxTeamSlots + 1) {
-        return true;
-      }
-      if (aggressive &&
-          match.stage >= 5 &&
-          u.starLevel == 2 &&
-          champ.cost == 1 &&
-          !inCore &&
-          bot.units.length > bot.maxTeamSlots + 2) {
-        return true;
-      }
-      return false;
-    }).toList()
-      ..sort((a, b) {
-        final ca = set.getChampion(a.championId)?.cost ?? 1;
-        final cb = set.getChampion(b.championId)?.cost ?? 1;
-        return ca.compareTo(cb);
-      });
+    if (isCasual && match.stage <= 2 && bot.benchUnits.length < 6) return;
+    if (!isCasual && match.stage <= 1 && bot.benchUnits.length < 5) return;
+
+    final scored = [
+      for (final u in bot.benchUnits)
+        (
+          unit: u,
+          prio: _benchKeepPriority(
+            match,
+            bot,
+            u,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          ),
+        ),
+    ]
+        .where((e) => e.prio < 1000 && (e.prio < 0 || aggressive))
+        .toList()
+      ..sort((a, b) => a.prio.compareTo(b.prio));
 
     int sold = 0;
-    for (final u in candidates) {
-      if (!aggressive && bot.benchUnits.length < 6) break;
-      if (sold >= (aggressive ? 4 : 2)) break;
+    final maxSell = aggressive ? 6 : (isCasual ? 2 : 4);
+    for (final e in scored) {
+      if (e.prio >= 0) {
+        if (!aggressive || bot.benchUnits.length < 5) break;
+        if (e.prio >= 40) break;
+      }
+      if (sold >= maxSell) break;
       if (bot.units.length - 1 < bot.maxTeamSlots) break;
-      ShopManager.sellUnit(match, bot, set, u);
+      ShopManager.sellUnit(match, bot, set, e.unit);
       sold++;
     }
   }
 
-  static void _trimWeakestBench(
+  static void _cleanupBenchAfterDeploy(
     MatchState match,
     PlayerState bot,
     SetDefinition set,
     Set<String> coreTraits,
-    Set<String> threeStarTargets,
-  ) {
-    final activeTraits = SynergyCalculator.calculate(bot.boardUnits, set)
-        .traits
-        .where((t) => t.isActive)
-        .map((t) => t.trait.id)
-        .toSet();
-    final spare = bot.benchUnits
-        .where((u) =>
-            !u.isChosen &&
-            !threeStarTargets.contains(u.championId) &&
-            u.starLevel == 1 &&
-            _totalRawCopies(bot, u.championId) <= 1)
+    Set<String> threeStarTargets, {
+    required RankTier rankTier,
+    required BotStyle strategy,
+    required bool isRollDownRound,
+  }) {
+    if (bot.benchUnits.isEmpty) return;
+
+    // 1. Always sell dead units (raw>=4 non-target, benched 2★, off-trait 1★ fillers, dead pairs).
+    final deadList = [
+      for (final u in bot.benchUnits)
+        (
+          unit: u,
+          prio: _benchKeepPriority(
+            match,
+            bot,
+            u,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          ),
+        ),
+    ]
+        .where((e) => e.prio < 0)
         .toList()
-      ..sort((a, b) {
-        final ca = set.getChampion(a.championId);
-        final cb = set.getChampion(b.championId);
-        final sa = (ca?.cost ?? 1) * 10 +
-            ((ca?.traits.any(activeTraits.contains) ?? false) ? 12 : 0) +
-            ((ca?.traits.any(coreTraits.contains) ?? false) ? 14 : 0);
-        final sb = (cb?.cost ?? 1) * 10 +
-            ((cb?.traits.any(activeTraits.contains) ?? false) ? 12 : 0) +
-            ((cb?.traits.any(coreTraits.contains) ?? false) ? 14 : 0);
-        return sa.compareTo(sb);
-      });
-    if (spare.isNotEmpty) {
-      ShopManager.sellUnit(match, bot, set, spare.first);
+      ..sort((a, b) => a.prio.compareTo(b.prio));
+
+    for (final e in deadList) {
+      if (bot.units.length - 1 < bot.maxTeamSlots) break;
+      ShopManager.sellUnit(match, bot, set, e.unit);
     }
+
+    // 2. Enforce clean bench budget outside protected 3★ targets so bot never locks 9/9!
+    final maxNonTargetBench = _isCasualTier(rankTier)
+        ? 4
+        : (_isHighTier(rankTier)
+            ? ((match.stage >= 5 || isRollDownRound)
+                ? 1
+                : (match.stage >= 3 ? 2 : 3))
+            : (match.stage >= 5 ? 2 : 3));
+
+    final remainingNonProtected = [
+      for (final u in bot.benchUnits)
+        (
+          unit: u,
+          prio: _benchKeepPriority(
+            match,
+            bot,
+            u,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          ),
+        ),
+    ]
+        .where((e) => e.prio < 1000)
+        .toList()
+      ..sort((a, b) => a.prio.compareTo(b.prio));
+
+    int excess = remainingNonProtected.length - maxNonTargetBench;
+    for (int i = 0; i < remainingNonProtected.length && excess > 0; i++) {
+      if (bot.units.length - 1 < bot.maxTeamSlots) break;
+      ShopManager.sellUnit(match, bot, set, remainingNonProtected[i].unit);
+      excess--;
+    }
+  }
+
+  static bool _sellOneLowestPriorityBenchUnit(
+    MatchState match,
+    PlayerState bot,
+    SetDefinition set,
+    Set<String> coreTraits,
+    Set<String> threeStarTargets, {
+    required BotStyle strategy,
+  }) {
+    if (bot.units.length - 1 < bot.maxTeamSlots) return false;
+    final candidates = [
+      for (final u in bot.benchUnits)
+        (
+          unit: u,
+          prio: _benchKeepPriority(
+            match,
+            bot,
+            u,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          ),
+        ),
+    ]
+        .where((e) => e.prio < 1000)
+        .toList()
+      ..sort((a, b) => a.prio.compareTo(b.prio));
+    if (candidates.isEmpty) return false;
+    ShopManager.sellUnit(match, bot, set, candidates.first.unit);
+    return true;
   }
 
   static void _trimBenchForInterest(
@@ -1308,47 +1658,53 @@ class BotAI {
     required int interestTarget,
     required BotStyle strategy,
     required bool isDiamondPlus,
+    required RankTier rankTier,
+    bool postTurn = false,
   }) {
-    final capGold = min(bot.interestCap * 10, interestTarget);
+    final capGold = _isGoldPlus(rankTier) && bot.bonusInterestCap > 0
+        ? bot.interestCap * 10
+        : min(bot.interestCap * 10, interestTarget);
+    if (bot.gold >= capGold) return;
     final rem = bot.gold % 10;
     final strictEcon = strategy == BotStyle.econ || strategy == BotStyle.lossStreak;
-    final threshold = (strictEcon || isDiamondPlus) ? 6 : 7;
-    if (rem >= threshold && bot.gold < capGold) {
-      final need = 10 - rem;
-      final candidates = bot.benchUnits
-          .where((u) {
-            if (u.isChosen || threeStarTargets.contains(u.championId)) {
-              return false;
-            }
-            if (u.starLevel != 1) return false;
-            final cost = set.getChampion(u.championId)?.cost ?? 1;
-            final raw = _totalRawCopies(bot, u.championId);
-            final inCore = SynergyCalculator.effectiveTraitsOf(u, set)
-                .any(coreTraits.contains);
-            if (inCore) return false;
-            if (raw == 1 && cost <= (strictEcon ? 3 : 2)) return true;
-            if (raw == 2 &&
-                cost <= 2 &&
-                (strictEcon || match.stage >= 4) &&
-                !bot.boardUnits.any((b) => b.championId == u.championId)) {
-              return true;
-            }
-            return false;
-          })
-          .toList()
-        ..sort((a, b) => (set.getChampion(a.championId)?.cost ?? 1)
-            .compareTo(set.getChampion(b.championId)?.cost ?? 1));
-      int val = 0;
-      final toSell = <UnitInstance>[];
-      for (final u in candidates) {
-        toSell.add(u);
-        val += ShopManager.sellValue(u, set);
-        if (val >= need) break;
-      }
-      if (val >= need && bot.units.length - toSell.length >= bot.maxTeamSlots) {
-        for (final u in toSell) {
-          ShopManager.sellUnit(match, bot, set, u);
-        }
+    final minRem = rankTier == RankTier.bronze
+        ? 8
+        : (postTurn ? 5 : ((strictEcon || isDiamondPlus) ? 6 : 7));
+    if (rem < minRem) return;
+
+    final need = 10 - rem;
+    final maxKeepPrio = rankTier == RankTier.bronze
+        ? 0
+        : ((strictEcon || isDiamondPlus) ? 60 : 45);
+    final candidates = [
+      for (final u in bot.benchUnits)
+        (
+          unit: u,
+          prio: _benchKeepPriority(
+            match,
+            bot,
+            u,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          ),
+        ),
+    ]
+        .where((e) => e.prio < maxKeepPrio)
+        .toList()
+      ..sort((a, b) => a.prio.compareTo(b.prio));
+
+    int val = 0;
+    final toSell = <UnitInstance>[];
+    for (final e in candidates) {
+      toSell.add(e.unit);
+      val += ShopManager.sellValue(e.unit, set);
+      if (val >= need) break;
+    }
+    if (val >= need && bot.units.length - toSell.length >= bot.maxTeamSlots) {
+      for (final u in toSell) {
+        ShopManager.sellUnit(match, bot, set, u);
       }
     }
   }
@@ -1358,23 +1714,33 @@ class BotAI {
     PlayerState bot,
     SetDefinition set,
     RankTier rankTier,
+    Set<String> threeStarTargets,
   ) {
+    final allUnits = List<UnitInstance>.from(bot.units);
+    if (allUnits.isEmpty) return;
     final board = List<UnitInstance>.from(bot.boardUnits);
-    if (board.isEmpty) return;
     final dupes = bot.duplicatorCount;
     final isHigh = _isHighTier(rankTier);
 
-    // Priority 1: Complete a 3★ immediately! (On high tiers prefer cost >= 3)
-    final finishCandidates = board.where((u) {
+    // Priority 0: Finish a 3★ immediately on ANY board OR bench 3★ target at 8 copies (or 7 with 2+ dupes)!
+    final finishCandidates = allUnits.where((u) {
       final raw = _totalRawCopies(bot, u.championId);
-      return raw == 8 || (raw == 7 && dupes >= 2);
+      final isFinish = raw == 8 || (raw == 7 && dupes >= 2);
+      return isFinish && (u.isOnBoard || threeStarTargets.contains(u.championId));
     }).toList()
-      ..sort((a, b) => (set.getChampion(b.championId)?.cost ?? 1)
-          .compareTo(set.getChampion(a.championId)?.cost ?? 1));
+      ..sort((a, b) {
+        final ta = threeStarTargets.contains(a.championId) ? 1 : 0;
+        final tb = threeStarTargets.contains(b.championId) ? 1 : 0;
+        if (ta != tb) return tb.compareTo(ta);
+        return (set.getChampion(b.championId)?.cost ?? 1)
+            .compareTo(set.getChampion(a.championId)?.cost ?? 1);
+      });
     if (finishCandidates.isNotEmpty) {
       ShopManager.useDuplicator(match, bot, finishCandidates.first);
       return;
     }
+
+    if (board.isEmpty) return;
 
     // Priority 1b (Diamond+/Master+): push high-cost 3★ chases instead of spending early on 2★!
     if (isHigh) {
@@ -1445,6 +1811,10 @@ class BotAI {
     Random rng, {
     required BotStyle strategy,
     required RankBotProfile profile,
+    required int goldReserve,
+    required int effectiveInterestCap,
+    required bool isRollDownRound,
+    required int panicHp,
   }) {
     final synResult = SynergyCalculator.calculate(bot.boardUnits, set);
     final activeTraitIds = synResult.traits.map((t) => t.trait.id).toSet();
@@ -1456,6 +1826,20 @@ class BotAI {
     for (final u in bot.units) {
       rawCounts[u.championId] = _totalRawCopies(bot, u.championId);
     }
+    // Combined board + 1 core bench unit trait counts for breakpoint lookahead.
+    final benchCoreTraitBonus = <String, int>{};
+    final seenBenchIds = <String>{};
+    for (final u in bot.benchUnits) {
+      if (!seenBenchIds.add(u.championId)) continue;
+      if (ownedBoardIds.contains(u.championId)) continue;
+      final eff = SynergyCalculator.effectiveTraitsOf(u, set);
+      if (eff.any(coreTraits.contains)) {
+        for (final tid in eff) {
+          benchCoreTraitBonus[tid] = (benchCoreTraitBonus[tid] ?? 0) + 1;
+        }
+      }
+    }
+
     final dir = _itemDirection(bot);
     final frontlineCount = bot.boardUnits
         .where((u) => (set.getChampion(u.championId)?.range ?? 1) <= 1)
@@ -1478,12 +1862,22 @@ class BotAI {
         final tDef = set.getTrait(tid);
         if (tDef == null || tDef.tiers.isEmpty) continue;
         final cur = traitCounts[tid] ?? 0;
-        final next = cur + (champ.traitBonusCount > 1 && tid == champ.traits.first ? champ.traitBonusCount : 1);
+        final add = (champ.traitBonusCount > 1 && tid == champ.traits.first)
+            ? champ.traitBonusCount
+            : 1;
+        final next = cur + add;
         final exact = tDef.mechanicSpec?.exactCounts;
         if (exact != null && exact.isNotEmpty && !exact.contains(next)) {
           continue;
         }
         if (tDef.tiers.any((bp) => bp.count > cur && bp.count <= next)) {
+          return true;
+        }
+        // Lookahead with 1 core bench unit already waiting!
+        final lookahead = next + ((benchCoreTraitBonus[tid] ?? 0) > 0 ? 1 : 0);
+        if (coreTraits.contains(tid) &&
+            (exact == null || exact.isEmpty) &&
+            tDef.tiers.any((bp) => bp.count > cur && bp.count <= lookahead)) {
           return true;
         }
       }
@@ -1511,24 +1905,22 @@ class BotAI {
       final needBody = ShopManager.usedTeamSlots(bot, set) < bot.maxTeamSlots;
       final raw = rawCounts[champ.id] ?? 0;
 
-      if (rankTier == RankTier.bronze) {
-        final matchesCore = champ.traits.any(coreTraits.contains);
-        if (needBody || raw >= 1 || matchesCore) {
-          if (ShopManager.buySlot(match, bot, set, i)) {
-            rawCounts[champ.id] = _totalRawCopies(bot, champ.id);
-          }
-        }
-        continue;
-      }
+      // Hard discipline: NEVER buy copies of an already 3★ unit!
+      if (raw >= 9) continue;
+
+      final willMerge = ShopManager.predictedMergeStar(bot, slot) > 0;
+      final isChaseTarget = threeStarTargets.contains(champ.id) && raw < 9;
+      final isHighChaseTarget = highCostTargets.contains(champ.id) && raw < 9;
+      final chaseThreeStar = isChaseTarget || (raw >= 6 && raw < 9);
+
+      // Critical bench fix: NEVER buy a 4th/5th copy of an already 2★ unit unless it's a 3★ target!
+      if (raw >= 3 && !chaseThreeStar && !willMerge) continue;
 
       final role = _classifyUnitRole(champ);
       final matchesActive = champ.traits.any(activeTraitIds.contains);
       final matchesCore = champ.traits.any(coreTraits.contains);
       final isChosenUpgrade =
           slot.isChosen && (matchesCore || champ.cost >= match.stage.clamp(1, 4));
-      final willMerge = ShopManager.predictedMergeStar(bot, slot) > 0;
-      final isChaseTarget = threeStarTargets.contains(champ.id) && raw < 9;
-      final isHighChaseTarget = highCostTargets.contains(champ.id) && raw < 9;
       final unlocksBp = activatesOrUpgradesTrait(champ);
       final breaksSolo = breaksSoloExactTrait(champ);
       final matchesItemDir =
@@ -1536,12 +1928,48 @@ class BotAI {
               (dir.adLean > dir.apLean + 1 && _isAdRole(role));
       final isCarryTier = champ.cost >= 4 || champ.isDragon;
 
-      // Disciplined 3★ chasing: ONLY hoard copies for chosen 3★ carry targets
-      // (or natural 6+ copy high-rolls / 4-5g carries), NEVER random 2★ trait-bots!
-      final chaseThreeStar = isChaseTarget || (raw >= 6 && raw < 9);
+      final canAutoMergeImmediately = slot.isChosen
+          ? ShopManager.countCopies(bot, champ.id, 2) >= 2
+          : ShopManager.countCopies(bot, champ.id, 1) >= 2;
+
+      void tryBuy({bool highPriority = false}) {
+        if (highPriority &&
+            bot.firstEmptyBenchSlot() == null &&
+            !canAutoMergeImmediately) {
+          _sellOneLowestPriorityBenchUnit(
+            match,
+            bot,
+            set,
+            coreTraits,
+            threeStarTargets,
+            strategy: strategy,
+          );
+        }
+        if (ShopManager.buySlot(match, bot, set, i)) {
+          rawCounts[champ.id] = _totalRawCopies(bot, champ.id);
+        }
+      }
+
+      if (rankTier == RankTier.bronze) {
+        final bronzeBuy = needBody ||
+            willMerge ||
+            (raw == 1 && (matchesCore || champ.cost >= 2)) ||
+            (matchesCore &&
+                !ownedBoardIds.contains(champ.id) &&
+                bot.benchUnits.length < 5);
+        if (bronzeBuy) {
+          tryBuy(highPriority: needBody || willMerge);
+        }
+        continue;
+      }
+
       // Still allow buying a 2nd copy to make 2★ (raw == 1 -> pair, raw == 2 -> merge!)
       final makingTwoStar = raw == 1 &&
-          (matchesCore || matchesActive || champ.cost >= 3 || match.stage <= 2 || needFrontline && role == _UnitRole.tank);
+          (matchesCore ||
+              matchesActive ||
+              champ.cost >= 3 ||
+              match.stage <= 2 ||
+              (needFrontline && role == _UnitRole.tank));
 
       // Avoid breaking active solo exactCount traits (e.g. Ninja(1)) on smart ranks!
       if (_isSmartTier(rankTier) &&
@@ -1587,12 +2015,23 @@ class BotAI {
       final pivotCarryPick = match.stage >= 3 &&
           isCarryTier &&
           (matchesItemDir || matchesCore || unlocksBp) &&
-          bot.benchUnits.length < PlayerState.maxBenchSize;
+          bot.benchUnits.length < 5;
 
       final frontlinePick = needFrontline &&
           role == _UnitRole.tank &&
+          !ownedBoardIds.contains(champ.id) &&
           (matchesCore || matchesActive || unlocksBp) &&
-          champ.cost >= (match.stage - 1).clamp(1, 4);
+          champ.cost >= (match.stage - 1).clamp(1, 4) &&
+          bot.benchUnits.length < 6;
+
+      final benchOk = bot.benchUnits.length < 6;
+      final smartCarryPick = isCarryTier &&
+          !focusHighChase &&
+          (matchesItemDir ||
+              matchesCore ||
+              unlocksBp ||
+              (champ.cost == 5 && match.stage >= 5)) &&
+          bot.benchUnits.length < 5;
 
       final shouldBuy = _isSmartTier(rankTier)
           ? (willMerge ||
@@ -1600,20 +2039,60 @@ class BotAI {
               verticalCorePick ||
               needBody ||
               isChosenUpgrade ||
-              (unlocksBp && (matchesCore || champ.cost >= (match.stage - 1).clamp(1, 4) || bot.benchUnits.length < 7)) ||
+              (unlocksBp &&
+                  (matchesCore ||
+                      champ.cost >= (match.stage - 1).clamp(1, 4) ||
+                      bot.benchUnits.length < 6)) ||
               frontlinePick ||
               pivotCarryPick ||
               makingTwoStar ||
-              (matchesCore && (champ.cost >= (match.stage - 1).clamp(1, 4) || (bot.gold >= 24 && !ownedBoardIds.contains(champ.id)))) ||
-              (matchesActive && champ.cost >= match.stage.clamp(1, 4) && !ownedBoardIds.contains(champ.id) && bot.benchUnits.length < 7) ||
-              (isCarryTier && !focusHighChase && bot.benchUnits.length < 7))
-          : (willMerge || chaseThreeStar || verticalCorePick || needBody || makingTwoStar || unlocksBp || matchesActive || champ.cost >= 3 || slot.isChosen);
+              (matchesCore &&
+                  !ownedBoardIds.contains(champ.id) &&
+                  benchOk &&
+                  (champ.cost >= (match.stage - 1).clamp(1, 4) ||
+                      bot.gold >= 24)) ||
+              (matchesActive &&
+                  champ.cost >= match.stage.clamp(1, 4) &&
+                  !ownedBoardIds.contains(champ.id) &&
+                  bot.benchUnits.length < 5) ||
+              smartCarryPick)
+          : (willMerge ||
+              chaseThreeStar ||
+              verticalCorePick ||
+              needBody ||
+              isChosenUpgrade ||
+              makingTwoStar ||
+              (unlocksBp && (matchesCore || bot.benchUnits.length < 5)) ||
+              frontlinePick ||
+              pivotCarryPick ||
+              (matchesCore &&
+                  !ownedBoardIds.contains(champ.id) &&
+                  bot.benchUnits.length < 5));
 
-      if (shouldBuy) {
-        if (ShopManager.buySlot(match, bot, set, i)) {
-          rawCounts[champ.id] = _totalRawCopies(bot, champ.id);
+      if (!shouldBuy) continue;
+
+      // Interest-bracket protection (Silver+): don't break 10/20/30/40/50g+ interest for low-priority buys!
+      if (!isRollDownRound &&
+          bot.hp > panicHp &&
+          bot.gold < effectiveInterestCap + 10) {
+        final oldBracket = min(bot.gold, effectiveInterestCap) ~/ 10;
+        final newBracket = min(bot.gold - slot.cost, effectiveInterestCap) ~/ 10;
+        final breaksInterest = newBracket < oldBracket;
+        if (breaksInterest) {
+          final keepForHighPriority = willMerge ||
+              chaseThreeStar ||
+              needBody ||
+              isChosenUpgrade ||
+              (isCarryTier && matchesCore && matchesItemDir && match.stage >= 4) ||
+              (unlocksBp && matchesCore && match.stage >= 3);
+          if (!keepForHighPriority) continue;
         }
       }
+
+      tryBuy(
+        highPriority:
+            willMerge || chaseThreeStar || isChosenUpgrade || needBody,
+      );
     }
   }
 
@@ -1624,20 +2103,21 @@ class BotAI {
     double synergyWeight = 1.0,
     Set<String> coreTraits = const {},
     Set<String> traitAugmentIds = const {},
+    bool ignoreTransferableItems = false,
   }) {
     final syn = SynergyCalculator.calculate(board, set);
     double score = 0;
     for (final t in syn.traits) {
       if (t.isActive) {
         final baseTierScore = switch (t.activeTier?.tier) {
-          'prismatic' => 240.0,
-          'gold' => 148.0,
-          'silver' => 76.0,
-          _ => 34.0,
+          'prismatic' => 270.0,
+          'gold' => 175.0,
+          'silver' => 92.0,
+          _ => 42.0,
         };
-        final depthBonus = (t.activeTierIndex - 1).clamp(0, 4) * 16.0;
-        final coreBonus = coreTraits.contains(t.trait.id) ? 16.0 : 0.0;
-        final augBonus = traitAugmentIds.contains(t.trait.id) ? 26.0 : 0.0;
+        final depthBonus = (t.activeTierIndex - 1).clamp(0, 4) * 18.0;
+        final coreBonus = coreTraits.contains(t.trait.id) ? 18.0 : 0.0;
+        final augBonus = traitAugmentIds.contains(t.trait.id) ? 28.0 : 0.0;
         score += (baseTierScore + depthBonus + coreBonus + augBonus) * synergyWeight;
         // Also reward being 1 unit away from the NEXT breakpoint of an active trait!
         if (t.nextTier != null && t.nextTier!.count - t.count == 1) {
@@ -1673,8 +2153,8 @@ class BotAI {
       score += (c?.cost ?? 1) * 11.5 * starPower;
       if (u.isChosen) score += 38;
       if (c?.isDragon ?? false) score += 30;
-      // Strongly keep itemized units on the board!
-      score += u.itemIds.length * 19;
+      // Reduce item-holder bias when items are freely transferable right after deploy!
+      score += u.itemIds.length * (ignoreTransferableItems ? 3.0 : 19.0);
       if (u.anomalyId != null) score += 28;
       if (u.powerUpId != null) score += 26;
       // Penalize redundant duplicate low-cost/1★ copies that waste a synergy slot
@@ -1701,12 +2181,14 @@ class BotAI {
     Random rng, {
     double synergyWeight = 1.0,
     Set<String> coreTraits = const {},
+    bool ignoreTransferableItems = false,
   }) {
     final traitAugIds = <String>{
       for (final aid in bot.augmentIds)
         if (AugmentsData.byId(aid)?.traitId != null)
           AugmentsData.byId(aid)!.traitId!,
     };
+    final itemWeight = ignoreTransferableItems ? 3 : 14;
     final all = List<UnitInstance>.from(bot.units);
     all.sort((a, b) {
       final ca = set.getChampion(a.championId);
@@ -1731,7 +2213,7 @@ class BotAI {
           fillerPenaltyA +
           (a.isChosen ? 36 : 0) +
           ((ca?.isDragon ?? false) ? 38 : 0) +
-          a.itemIds.length * 14;
+          a.itemIds.length * itemWeight;
       final sb = (cb?.cost ?? 1) * 13 * mult +
           b.starLevel * 26 +
           lateCarryB +
@@ -1739,7 +2221,7 @@ class BotAI {
           fillerPenaltyB +
           (b.isChosen ? 36 : 0) +
           ((cb?.isDragon ?? false) ? 38 : 0) +
-          b.itemIds.length * 14;
+          b.itemIds.length * itemWeight;
       return sb.compareTo(sa);
     });
 
@@ -1765,79 +2247,90 @@ class BotAI {
             synergyWeight: synergyWeight,
             coreTraits: coreTraits,
             traitAugmentIds: traitAugIds,
+            ignoreTransferableItems: ignoreTransferableItems,
           );
       double bestScore = evalBoard(chosenBoard);
-      final maxPasses = profile.boardSearchPasses.clamp(1, 4);
-      for (int pass = 0; pass < maxPasses; pass++) {
-        bool improved = false;
-        for (int bi = 0; bi < chosenBench.length; bi++) {
-          final benchU = chosenBench[bi];
-          final bSlots = set.getChampion(benchU.championId)?.slots ?? 1;
-          for (int i = 0; i < chosenBoard.length; i++) {
-            final boardU = chosenBoard[i];
-            final uSlots = set.getChampion(boardU.championId)?.slots ?? 1;
-            if (usedSlots - uSlots + bSlots > bot.maxTeamSlots) continue;
-            chosenBoard[i] = benchU;
-            final candScore = evalBoard(chosenBoard);
-            if (candScore > bestScore + 0.5) {
-              bestScore = candScore;
-              chosenBench[bi] = boardU;
-              usedSlots = usedSlots - uSlots + bSlots;
-              improved = true;
-              break;
-            } else {
-              chosenBoard[i] = boardU;
+      void runOneSwapPasses(int passes) {
+        for (int pass = 0; pass < passes; pass++) {
+          bool improved = false;
+          for (int bi = 0; bi < chosenBench.length; bi++) {
+            final benchU = chosenBench[bi];
+            final bSlots = set.getChampion(benchU.championId)?.slots ?? 1;
+            for (int i = 0; i < chosenBoard.length; i++) {
+              final boardU = chosenBoard[i];
+              final uSlots = set.getChampion(boardU.championId)?.slots ?? 1;
+              if (usedSlots - uSlots + bSlots > bot.maxTeamSlots) continue;
+              chosenBoard[i] = benchU;
+              final candScore = evalBoard(chosenBoard);
+              if (candScore > bestScore + 0.5) {
+                bestScore = candScore;
+                chosenBench[bi] = boardU;
+                usedSlots = usedSlots - uSlots + bSlots;
+                improved = true;
+                break;
+              } else {
+                chosenBoard[i] = boardU;
+              }
             }
           }
+          if (!improved) break;
         }
-        if (!improved) break;
       }
-      // 2-swap local search pass to unlock higher vertical trait breakpoints (Platinum+)!
+
+      runOneSwapPasses(profile.boardSearchPasses.clamp(1, 4));
+
+      // 2-swap local search (up to 2 iterations) to unlock higher vertical trait breakpoints (Platinum+)!
       if (_isSmartTier(rankTier) && chosenBoard.length >= 2 && chosenBench.length >= 2) {
-        chosenBench.sort((a, b) {
-          final ca = set.getChampion(a.championId);
-          final cb = set.getChampion(b.championId);
-          final sa = ((ca?.traits.any(coreTraits.contains) ?? false) ? 20 : 0) +
-              (ca?.cost ?? 1) * 4 +
-              a.starLevel * 8;
-          final sb = ((cb?.traits.any(coreTraits.contains) ?? false) ? 20 : 0) +
-              (cb?.cost ?? 1) * 4 +
-              b.starLevel * 8;
-          return sb.compareTo(sa);
-        });
-        final bLen = min(chosenBench.length, _isHighTier(rankTier) ? 7 : 5);
-        final bdLen = min(chosenBoard.length, _isHighTier(rankTier) ? 8 : 6);
-        outer2:
-        for (int bi1 = 0; bi1 < bLen; bi1++) {
-          for (int bi2 = bi1 + 1; bi2 < bLen; bi2++) {
-            final u1 = chosenBench[bi1];
-            final u2 = chosenBench[bi2];
-            final inSlots = (set.getChampion(u1.championId)?.slots ?? 1) +
-                (set.getChampion(u2.championId)?.slots ?? 1);
-            for (int i1 = 0; i1 < bdLen; i1++) {
-              for (int i2 = i1 + 1; i2 < bdLen; i2++) {
-                final o1 = chosenBoard[i1];
-                final o2 = chosenBoard[i2];
-                final outSlots = (set.getChampion(o1.championId)?.slots ?? 1) +
-                    (set.getChampion(o2.championId)?.slots ?? 1);
-                if (usedSlots - outSlots + inSlots > bot.maxTeamSlots) continue;
-                chosenBoard[i1] = u1;
-                chosenBoard[i2] = u2;
-                final candScore = evalBoard(chosenBoard);
-                if (candScore > bestScore + 1.0) {
-                  bestScore = candScore;
-                  chosenBench[bi1] = o1;
-                  chosenBench[bi2] = o2;
-                  usedSlots = usedSlots - outSlots + inSlots;
-                  break outer2;
-                } else {
-                  chosenBoard[i1] = o1;
-                  chosenBoard[i2] = o2;
+        for (int iter2 = 0; iter2 < 2; iter2++) {
+          chosenBench.sort((a, b) {
+            final ca = set.getChampion(a.championId);
+            final cb = set.getChampion(b.championId);
+            final sa = ((ca?.traits.any(coreTraits.contains) ?? false) ? 20 : 0) +
+                (ca?.cost ?? 1) * 4 +
+                a.starLevel * 8;
+            final sb = ((cb?.traits.any(coreTraits.contains) ?? false) ? 20 : 0) +
+                (cb?.cost ?? 1) * 4 +
+                b.starLevel * 8;
+            return sb.compareTo(sa);
+          });
+          final bLen = min(chosenBench.length, _isHighTier(rankTier) ? 7 : 5);
+          final bdLen = min(chosenBoard.length, _isHighTier(rankTier) ? 8 : 6);
+          bool improved2 = false;
+          outer2:
+          for (int bi1 = 0; bi1 < bLen; bi1++) {
+            for (int bi2 = bi1 + 1; bi2 < bLen; bi2++) {
+              final u1 = chosenBench[bi1];
+              final u2 = chosenBench[bi2];
+              final inSlots = (set.getChampion(u1.championId)?.slots ?? 1) +
+                  (set.getChampion(u2.championId)?.slots ?? 1);
+              for (int i1 = 0; i1 < bdLen; i1++) {
+                for (int i2 = i1 + 1; i2 < bdLen; i2++) {
+                  final o1 = chosenBoard[i1];
+                  final o2 = chosenBoard[i2];
+                  final outSlots = (set.getChampion(o1.championId)?.slots ?? 1) +
+                      (set.getChampion(o2.championId)?.slots ?? 1);
+                  if (usedSlots - outSlots + inSlots > bot.maxTeamSlots) continue;
+                  chosenBoard[i1] = u1;
+                  chosenBoard[i2] = u2;
+                  final candScore = evalBoard(chosenBoard);
+                  if (candScore > bestScore + 1.0) {
+                    bestScore = candScore;
+                    chosenBench[bi1] = o1;
+                    chosenBench[bi2] = o2;
+                    usedSlots = usedSlots - outSlots + inSlots;
+                    improved2 = true;
+                    break outer2;
+                  } else {
+                    chosenBoard[i1] = o1;
+                    chosenBoard[i2] = o2;
+                  }
                 }
               }
             }
           }
+          if (!improved2) break;
         }
+        runOneSwapPasses(1);
       }
     }
 
@@ -2011,6 +2504,7 @@ class BotAI {
     };
     return c.cost * 14 +
         u.starLevel * 24 +
+        (u.starLevel >= 3 ? 38.0 : 0.0) +
         (u.isChosen ? 28 : 0) +
         (c.isDragon ? 30 : 0) +
         roleBonus +
@@ -2141,6 +2635,18 @@ class BotAI {
     final role = _classifyUnitRole(champ);
     final key = _canonicalItemKey(itemId);
     final unitKeys = unit.itemIds.map(_canonicalItemKey).toSet();
+
+    // Dedicated Thief's Gloves scoring: strong on empty secondary/fighter units, never overwrite items!
+    if (def.passiveKey == 'thiefs_gloves') {
+      if (unit.itemIds.isNotEmpty) return -999;
+      if (!isMainCarry && !isMainTank) {
+        final bonus = (role == _UnitRole.meleeAd || role == _UnitRole.meleeAp)
+            ? 8.0
+            : (champ.cost >= 3 ? 6.0 : 0.0);
+        return 98.0 + bonus + unit.starLevel * 4.0;
+      }
+      return 72.0 + unit.starLevel * 3.0;
+    }
 
     // Strict off-role rejection so AP casters NEVER get pure AD items, etc.
     if (_isOffRoleItem(itemId, role)) return -120;
@@ -2389,6 +2895,7 @@ class BotAI {
     RankTier rankTier,
     Random rng, {
     int stage = 3,
+    Set<String> coreTraits = const {},
   }) {
     if (bot.boardUnits.isEmpty) return;
 
@@ -2428,33 +2935,55 @@ class BotAI {
     final secondaryCarry = carries.length >= 2 ? carries[1] : null;
     final mainTank = tanks.isNotEmpty ? tanks.first : _primaryTank(bot, set);
 
-    // Silver/Gold always rescue items stranded on bench units.
+    // Silver+: rescue items stranded on bench units & freely unequip off-role items on board.
+    // (Bronze is intentionally left simple to keep difficulty progression clear.)
     if (rankTier != RankTier.bronze) {
       for (final u in List<UnitInstance>.from(bot.benchUnits)) {
         if (u.itemIds.isNotEmpty) {
           ShopManager.unequipAllItemsFromUnit(bot, u);
         }
       }
+      for (final u in bot.boardUnits) {
+        final c = set.getChampion(u.championId);
+        if (c == null || u.itemIds.isEmpty) continue;
+        final role = _classifyUnitRole(c);
+        for (int idx = u.itemIds.length - 1; idx >= 0; idx--) {
+          if (_isOffRoleItem(u.itemIds[idx], role)) {
+            ShopManager.unequipItemFromUnit(bot, u, idx);
+          }
+        }
+      }
     }
 
-    // Platinum+: smart item transfer from low-cost holders & loose components back to bag!
-    if (_isSmartTier(rankTier) && (mainCarry != null || mainTank != null)) {
+    // Gold+: smart item transfer from ANY lower-priority board holder & strip loose components!
+    if (_isGoldPlus(rankTier) && (mainCarry != null || mainTank != null)) {
       final topCarryScore =
           mainCarry != null ? _carryPriorityScore(mainCarry, set) : 0;
       for (final u in bot.boardUnits) {
-        if (u == mainCarry ||
-            u == mainTank ||
-            u == secondaryCarry ||
-            u.itemIds.isEmpty) {
-          continue;
-        }
+        if (u == mainCarry || u == mainTank || u.itemIds.isEmpty) continue;
+        final isDemotedHolder = _carryPriorityScore(u, set) + 14 < topCarryScore;
         final c = set.getChampion(u.championId);
-        final isLowHolder = (c?.cost ?? 1) <= 2 &&
-            _carryPriorityScore(u, set) + 18 < topCarryScore;
+        final role = c != null ? _classifyUnitRole(c) : _UnitRole.tank;
+        final isCarryHolder = _isCarryRole(role);
+        final needsCarryTransfer = mainCarry != null &&
+            mainCarry.itemIds.length < 3 &&
+            isCarryHolder &&
+            isDemotedHolder;
+        final needsTankTransfer = mainTank != null &&
+            mainTank.itemIds.length < 3 &&
+            !isCarryHolder &&
+            u != mainTank;
         final hasRoom = (mainCarry != null && mainCarry.itemIds.length < 3) ||
             (mainTank != null && mainTank.itemIds.length < 3);
-        if (isLowHolder && hasRoom) {
+        if (u != secondaryCarry && isDemotedHolder && hasRoom) {
           ShopManager.unequipAllItemsFromUnit(bot, u);
+        } else if (needsCarryTransfer || needsTankTransfer) {
+          // Move non-emblem/non-crown completed items from demoted holder to main carry/tank.
+          for (int idx = u.itemIds.length - 1; idx >= 0; idx--) {
+            final def = ItemsData.byId(u.itemIds[idx]);
+            if (def == null || def.isEmblem || def.isCrown) continue;
+            ShopManager.unequipItemFromUnit(bot, u, idx);
+          }
         }
       }
 
@@ -2468,8 +2997,8 @@ class BotAI {
         }
       }
 
-      // Also strip clearly off-role completed items from board units on Platinum+ (free Remover logic when bot has a remover, or high-tier optimization).
-      if (bot.itemBag.contains('remover')) {
+      // Smart Remover usage (checks removerCount, including legacy counter).
+      if (bot.removerCount > 0) {
         for (final u in bot.boardUnits) {
           final c = set.getChampion(u.championId);
           if (c == null || u.itemIds.isEmpty) continue;
@@ -2482,8 +3011,8 @@ class BotAI {
         }
       }
 
-      // Smart Reforger usage: reforge clearly off-role completed items on main carry/tank.
-      if (bot.itemBag.contains('reforger')) {
+      // Smart Reforger usage (checks reforgerCount, including legacy counter).
+      if (bot.reforgerCount > 0) {
         for (final u in [mainCarry, mainTank, secondaryCarry]) {
           if (u == null || u.itemIds.isEmpty) continue;
           final c = set.getChampion(u.championId);
@@ -2606,9 +3135,84 @@ class BotAI {
       }
     }
 
-    // 2. Globally score ALL component pairs across ALL eligible board units!
+    // 2. Globally score ALL component pairs across ALL eligible board units (with 2-pair lookahead on Gold+!).
     final existingKeys = currentTeamItemKeys();
     final desperate = bot.hp <= 40 || stage >= 5;
+
+    ({double score, String resId, UnitInstance target})? evalPair(
+      int idxA,
+      int idxB,
+      Set<String> keysSnapshot,
+    ) {
+      final res = ItemsData.combineItems(bot.itemBag[idxA], bot.itemBag[idxB]);
+      if (res == null) return null;
+
+      if (res.isCrown) {
+        final t = bot.boardUnits
+            .where((u) => canAcceptItem(u, res.id))
+            .firstOrNull;
+        if (t == null) return null;
+        return (score: 240.0, resId: res.id, target: t);
+      }
+
+      if (res.isEmblem) {
+        final emTrait = set.emblemTraitFor(res.id);
+        final eligible = bot.boardUnits.where((u) {
+          if (!canAcceptItem(u, res.id)) return false;
+          if (emTrait == null) return true;
+          return !SynergyCalculator.effectiveTraitsOf(u, set)
+              .contains(emTrait.id);
+        }).toList()
+          ..sort((x, y) =>
+              _carryPriorityScore(y, set).compareTo(_carryPriorityScore(x, set)));
+        if (eligible.isEmpty) return null;
+        final curCount = emTrait == null
+            ? 0
+            : bot.boardUnits
+                .where((u) => SynergyCalculator.effectiveTraitsOf(u, set)
+                    .contains(emTrait.id))
+                .length;
+        final hitBp = emTrait?.tiers
+            .where((bp) => bp.count == curCount + 1)
+            .firstOrNull;
+        double emblemScore = hitBp != null ? 148.0 : (curCount >= 2 ? 96.0 : 40.0);
+        if (emTrait != null && coreTraits.contains(emTrait.id)) {
+          emblemScore += 35.0;
+        }
+        if (hitBp != null &&
+            (hitBp.tier == 'gold' || hitBp.tier == 'prismatic')) {
+          emblemScore += 35.0;
+        }
+        return (score: emblemScore, resId: res.id, target: eligible.first);
+      }
+
+      double bestUnitScore = -1e9;
+      UnitInstance? bestUnit;
+      for (final u in bot.boardUnits) {
+        if (!canAcceptItem(u, res.id)) continue;
+        final c = set.getChampion(u.championId);
+        if (c == null) continue;
+        final sc = _scoreItemForUnit(
+          res.id,
+          u,
+          c,
+          rankTier: rankTier,
+          teamItemKeys: keysSnapshot,
+          isMainCarry: u == mainCarry,
+          isSecondaryCarry: u == secondaryCarry,
+          isMainTank: u == mainTank,
+          teamHasApCarry: teamHasApCarry,
+          teamHasAdCarry: teamHasAdCarry,
+        );
+        if (sc > bestUnitScore) {
+          bestUnitScore = sc;
+          bestUnit = u;
+        }
+      }
+      if (bestUnit == null) return null;
+      return (score: bestUnitScore, resId: res.id, target: bestUnit);
+    }
+
     while (true) {
       final comps = <int>[];
       for (int i = 0; i < bot.itemBag.length; i++) {
@@ -2616,8 +3220,18 @@ class BotAI {
       }
       if (comps.length < 2) break;
 
-      double bestScore = desperate ? 10.0 : 42.0; // Hold incompatible comps when healthy early!
-      if (comps.length >= 5) bestScore = 10.0;
+      final coreEmpty = stage >= 3 &&
+          ((mainCarry != null && mainCarry.itemIds.isEmpty) ||
+              (mainTank != null && mainTank.itemIds.isEmpty));
+      double minSingleThreshold = desperate
+          ? 10.0
+          : (comps.length >= 5 ? 10.0 : (coreEmpty ? 36.0 : 42.0));
+
+      final useLookahead =
+          _isGoldPlus(rankTier) && comps.length >= 4 && comps.length <= 8;
+
+      double bestRankScore = -1e9;
+      double bestSingleScore = -1e9;
       int bestI = -1;
       int bestJ = -1;
       String? bestResId;
@@ -2627,78 +3241,34 @@ class BotAI {
         for (int b = a + 1; b < comps.length; b++) {
           final idxA = comps[a];
           final idxB = comps[b];
-          final res =
-              ItemsData.combineItems(bot.itemBag[idxA], bot.itemBag[idxB]);
-          if (res == null) continue;
+          final first = evalPair(idxA, idxB, existingKeys);
+          if (first == null || first.score <= minSingleThreshold) continue;
 
-          if (res.isCrown) {
-            final t = bot.boardUnits
-                .where((u) => canAcceptItem(u, res.id))
-                .firstOrNull;
-            if (t != null && 240.0 > bestScore) {
-              bestScore = 240.0;
-              bestI = idxA;
-              bestJ = idxB;
-              bestResId = res.id;
-              bestTarget = t;
-            }
-            continue;
-          }
-
-          if (res.isEmblem) {
-            final emTrait = set.emblemTraitFor(res.id);
-            final eligible = bot.boardUnits.where((u) {
-              if (!canAcceptItem(u, res.id)) return false;
-              if (emTrait == null) return true;
-              return !SynergyCalculator.effectiveTraitsOf(u, set)
-                  .contains(emTrait.id);
-            }).toList()
-              ..sort((x, y) =>
-                  _carryPriorityScore(y, set).compareTo(_carryPriorityScore(x, set)));
-            if (eligible.isNotEmpty) {
-              final curCount = emTrait == null
-                  ? 0
-                  : bot.boardUnits
-                      .where((u) => SynergyCalculator.effectiveTraitsOf(u, set)
-                          .contains(emTrait.id))
-                      .length;
-              final hitsBp = emTrait != null &&
-                  emTrait.tiers.any((bp) => bp.count == curCount + 1);
-              final emblemScore = hitsBp ? 148.0 : (curCount >= 2 ? 96.0 : 40.0);
-              if (emblemScore > bestScore) {
-                bestScore = emblemScore;
-                bestI = idxA;
-                bestJ = idxB;
-                bestResId = res.id;
-                bestTarget = eligible.first;
+          double rankScore = first.score;
+          if (useLookahead) {
+            final nextKeys = {...existingKeys, _canonicalItemKey(first.resId)};
+            double bestSecond = 0.0;
+            for (int c = 0; c < comps.length; c++) {
+              if (c == a || c == b) continue;
+              for (int d = c + 1; d < comps.length; d++) {
+                if (d == a || d == b) continue;
+                final second = evalPair(comps[c], comps[d], nextKeys);
+                if (second != null && second.score > bestSecond) {
+                  bestSecond = second.score;
+                }
               }
             }
-            continue;
+            rankScore = first.score + bestSecond * 0.85;
           }
 
-          for (final u in bot.boardUnits) {
-            if (!canAcceptItem(u, res.id)) continue;
-            final c = set.getChampion(u.championId);
-            if (c == null) continue;
-            final sc = _scoreItemForUnit(
-              res.id,
-              u,
-              c,
-              rankTier: rankTier,
-              teamItemKeys: existingKeys,
-              isMainCarry: u == mainCarry,
-              isSecondaryCarry: u == secondaryCarry,
-              isMainTank: u == mainTank,
-              teamHasApCarry: teamHasApCarry,
-              teamHasAdCarry: teamHasAdCarry,
-            );
-            if (sc > bestScore) {
-              bestScore = sc;
-              bestI = idxA;
-              bestJ = idxB;
-              bestResId = res.id;
-              bestTarget = u;
-            }
+          if (rankScore > bestRankScore ||
+              (rankScore == bestRankScore && first.score > bestSingleScore)) {
+            bestRankScore = rankScore;
+            bestSingleScore = first.score;
+            bestI = idxA;
+            bestJ = idxB;
+            bestResId = first.resId;
+            bestTarget = first.target;
           }
         }
       }

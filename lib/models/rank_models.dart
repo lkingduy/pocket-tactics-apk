@@ -156,10 +156,12 @@ class DifficultyRank {
 }
 
 /// Fair, balanced AI director profile for each difficulty level (Đồng V -> Thách Đấu).
-/// Never buffs bot champion combat stats, never alters shop odds, pool fairness,
-/// player stats, or PvE monster strength. Removes free rerolls and grants +2 bonus
-/// gold per round across all tiers compared to v7.3.0.
+/// Never buffs bot champion combat stats, never alters PvE monster strength, and
+/// grants zero free rerolls. v7.5.0 grants +2 bonus gold per round across all tiers
+/// and a hard-capped (<=10%) needed-champion roll boost for bots only.
 class RankBotProfile {
+  static const double maxTotalRollBoost = 0.10;
+
   final RankTier tier;
   final double botStatBuffPct; // Always 0.0: champion stats match player 100%.
   final double botAsBuffPct; // Always 0.0: champion stats match player 100%.
@@ -169,15 +171,15 @@ class RankBotProfile {
   final double botOmnivamp; // Always 0.0: champion stats match player 100%.
   final int bonusSlotStage; // 0 = none, 5 = +1 slot at Stage 5+, 4 = +1 slot at Stage 4+
   final double pveStatBuffPct; // Always 0.0: PvE rounds are strictly difficulty-independent.
-  final int goldStipendPerRound; // v7.4.0: +2g per round over v7.3.0 for all tiers
+  final int goldStipendPerRound; // v7.5.0: +2g per round over v7.4.0 for all tiers
   final int stageBonusGold; // Halved (50%) from v7.2.0
   final int stageBonusXp;
   final int interestTarget; // 20..50
   final int maxRollsBase;
   final int panicHp;
   final double freeRerollChance; // Always 0.0: no difficulty free rerolls.
-  final double luckyChance; // Always 0.0: shop roll odds match player 100%.
-  final double focusedChaseChance; // Always 0.0: shop roll odds match player 100%.
+  final double luckyChance; // v7.5.0: core-trait needed-champion boost (sum <= 0.10).
+  final double focusedChaseChance; // v7.5.0: 3★ target / pair upgrade boost (sum <= 0.10).
   final double synergyScoreWeight;
   final bool optimizesBis;
   final bool usesSmartPositioning;
@@ -190,6 +192,9 @@ class RankBotProfile {
   final bool counterPositions; // Platinum+ counter-positions vs threats/carry
   final int boardSearchPasses; // 1..4 local search swap passes
   final int augmentTopChoices; // Bronze picks from top 8 -> Challenger picks #1
+
+  double get totalRollBoost =>
+      (luckyChance + focusedChaseChance).clamp(0.0, maxTotalRollBoost);
 
   const RankBotProfile({
     required this.tier,
@@ -235,15 +240,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 2,
+            goldStipendPerRound: 4,
             stageBonusGold: 1,
             stageBonusXp: 2,
             interestTarget: 20,
             maxRollsBase: 3,
             panicHp: 32,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.015,
+            focusedChaseChance: 0.005,
             synergyScoreWeight: 1.0,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -267,15 +272,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 3,
+            goldStipendPerRound: 5,
             stageBonusGold: 2,
             stageBonusXp: 3,
             interestTarget: 30,
             maxRollsBase: 5,
             panicHp: 36,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.020,
+            focusedChaseChance: 0.010,
             synergyScoreWeight: 1.2,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -299,15 +304,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 3,
+            goldStipendPerRound: 5,
             stageBonusGold: 3,
             stageBonusXp: 4,
             interestTarget: 40,
             maxRollsBase: 7,
             panicHp: 40,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.030,
+            focusedChaseChance: 0.020,
             synergyScoreWeight: 1.4,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -331,15 +336,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 4,
+            goldStipendPerRound: 6,
             stageBonusGold: 4,
             stageBonusXp: 6,
             interestTarget: 50,
             maxRollsBase: 9,
             panicHp: 44,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.035,
+            focusedChaseChance: 0.025,
             synergyScoreWeight: 1.6,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -363,15 +368,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 0,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 4,
+            goldStipendPerRound: 6,
             stageBonusGold: 5,
             stageBonusXp: 8,
             interestTarget: 50,
             maxRollsBase: 11,
             panicHp: 48,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.045,
+            focusedChaseChance: 0.035,
             synergyScoreWeight: 1.8,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -395,15 +400,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 5,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 5,
+            goldStipendPerRound: 7,
             stageBonusGold: 6,
             stageBonusXp: 10,
             interestTarget: 50,
             maxRollsBase: 13,
             panicHp: 52,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.050,
+            focusedChaseChance: 0.040,
             synergyScoreWeight: 2.0,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -427,15 +432,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 4,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 6,
+            goldStipendPerRound: 8,
             stageBonusGold: 7,
             stageBonusXp: 12,
             interestTarget: 50,
             maxRollsBase: 15,
             panicHp: 56,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.050,
+            focusedChaseChance: 0.045,
             synergyScoreWeight: 2.15,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -459,15 +464,15 @@ class RankBotProfile {
             botOmnivamp: 0.0,
             bonusSlotStage: 4,
             pveStatBuffPct: 0.0,
-            goldStipendPerRound: 7,
+            goldStipendPerRound: 9,
             stageBonusGold: 9,
             stageBonusXp: 14,
             interestTarget: 50,
             maxRollsBase: 18,
             panicHp: 60,
             freeRerollChance: 0.0,
-            luckyChance: 0.0,
-            focusedChaseChance: 0.0,
+            luckyChance: 0.050,
+            focusedChaseChance: 0.050,
             synergyScoreWeight: 2.30,
             optimizesBis: true,
             usesSmartPositioning: true,
@@ -484,8 +489,8 @@ class RankBotProfile {
       };
 
   /// Smoothly interpolates numeric bot tuning across divisions V..I while keeping
-  /// major tier capability unlocks and guaranteeing zero stat buff, zero shop bias,
-  /// zero free rerolls, and zero PvE buff/debuff.
+  /// major tier capability unlocks and guaranteeing zero stat buff, zero free rerolls,
+  /// zero PvE buff/debuff, and luckyChance + focusedChaseChance <= 0.10.
   static RankBotProfile forRank(RankTier tier, [int division = 5]) {
     if (!tier.hasDivisions) return forTier(tier);
     final safeDiv = division.clamp(1, 5);
@@ -497,6 +502,15 @@ class RankBotProfile {
     final next = forTier(RankTier.values[tier.index + 1]);
     double lerpD(double a, double b) => a + (b - a) * frac;
     int lerpI(int a, int b) => (a + (b - a) * frac).round();
+
+    var lucky = lerpD(base.luckyChance, next.luckyChance);
+    var focused = lerpD(base.focusedChaseChance, next.focusedChaseChance);
+    final sum = lucky + focused;
+    if (sum > maxTotalRollBoost) {
+      final scale = maxTotalRollBoost / sum;
+      lucky *= scale;
+      focused *= scale;
+    }
 
     return RankBotProfile(
       tier: tier,
@@ -516,8 +530,8 @@ class RankBotProfile {
       maxRollsBase: lerpI(base.maxRollsBase, next.maxRollsBase),
       panicHp: lerpI(base.panicHp, next.panicHp),
       freeRerollChance: 0.0,
-      luckyChance: 0.0,
-      focusedChaseChance: 0.0,
+      luckyChance: lucky,
+      focusedChaseChance: focused,
       synergyScoreWeight:
           lerpD(base.synergyScoreWeight, next.synergyScoreWeight),
       optimizesBis: base.optimizesBis,

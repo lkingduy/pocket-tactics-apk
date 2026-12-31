@@ -29,14 +29,14 @@ void main() {
   group('v7.3.0 Fair Difficulty Rebalance', () {
     test('halved gold values, zero stat buffs, zero free rerolls, zero shop odds cheats, preserved bonusSlotStage', () {
       const expectedStipend = {
-        RankTier.bronze: 2,
-        RankTier.silver: 3,
-        RankTier.gold: 3,
-        RankTier.platinum: 4,
-        RankTier.diamond: 4,
-        RankTier.master: 5,
-        RankTier.grandmaster: 6,
-        RankTier.challenger: 7,
+        RankTier.bronze: 4,
+        RankTier.silver: 5,
+        RankTier.gold: 5,
+        RankTier.platinum: 6,
+        RankTier.diamond: 6,
+        RankTier.master: 7,
+        RankTier.grandmaster: 8,
+        RankTier.challenger: 9,
       };
       const expectedStageGold = {
         RankTier.bronze: 1,
@@ -76,8 +76,8 @@ void main() {
         expect(p.botOmnivamp, 0.0);
         expect(p.pveStatBuffPct, 0.0);
         expect(p.freeRerollChance, 0.0);
-        expect(p.luckyChance, 0.0);
-        expect(p.focusedChaseChance, 0.0);
+        expect(p.luckyChance + p.focusedChaseChance, greaterThan(0.0));
+        expect(p.luckyChance + p.focusedChaseChance, lessThanOrEqualTo(0.10 + 1e-9));
       }
     });
 

@@ -175,6 +175,7 @@ void main() {
     test('all 6 bot combat buffs and PvE buff stay 0.0 while bonusSlotStage is preserved', () {
       double prevIntel = -1;
       int prevGold = -1;
+      double prevBoost = -1;
 
       for (final d in DifficultyRank.allLevels) {
         final p = RankBotProfile.forRank(d.tier, d.division);
@@ -186,12 +187,16 @@ void main() {
         expect(p.botStartMana, 0.0, reason: 'botStartMana must be 0 at $d');
         expect(p.botOmnivamp, 0.0, reason: 'botOmnivamp must be 0 at $d');
         expect(p.freeRerollChance, 0.0, reason: 'freeRerollChance must be 0 at $d');
-        expect(p.luckyChance, 0.0, reason: 'luckyChance must be 0 at $d');
-        expect(p.focusedChaseChance, 0.0, reason: 'focusedChaseChance must be 0 at $d');
+        expect(p.luckyChance + p.focusedChaseChance, greaterThan(0.0),
+            reason: 'bot roll boost must be active at $d');
+        expect(p.luckyChance + p.focusedChaseChance, lessThanOrEqualTo(0.10 + 1e-9),
+            reason: 'total roll boost must be <= 10% at $d');
+        expect(p.totalRollBoost, greaterThanOrEqualTo(prevBoost - 1e-9));
         expect(p.aiIntelligence, greaterThanOrEqualTo(prevIntel));
         expect(p.goldStipendPerRound + p.stageBonusGold, greaterThanOrEqualTo(prevGold));
         prevIntel = p.aiIntelligence;
         prevGold = p.goldStipendPerRound + p.stageBonusGold;
+        prevBoost = p.totalRollBoost;
       }
 
       expect(RankBotProfile.forRank(RankTier.diamond, 1).bonusSlotStage, 0);

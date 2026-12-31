@@ -27,14 +27,14 @@ void main() {
   group('v7.4.0 Smart Bot AI & +2 Gold/Round Rebalance', () {
     test('goldStipendPerRound increased by +2 across ALL 32 difficulty levels while staying fair', () {
       const baseExpected = {
-        RankTier.bronze: 2,
-        RankTier.silver: 3,
-        RankTier.gold: 3,
-        RankTier.platinum: 4,
-        RankTier.diamond: 4,
-        RankTier.master: 5,
-        RankTier.grandmaster: 6,
-        RankTier.challenger: 7,
+        RankTier.bronze: 4,
+        RankTier.silver: 5,
+        RankTier.gold: 5,
+        RankTier.platinum: 6,
+        RankTier.diamond: 6,
+        RankTier.master: 7,
+        RankTier.grandmaster: 8,
+        RankTier.challenger: 9,
       };
       for (final tier in RankTier.values) {
         expect(RankBotProfile.forTier(tier).goldStipendPerRound, baseExpected[tier]);
@@ -44,7 +44,8 @@ void main() {
         expect(p.goldStipendPerRound, greaterThanOrEqualTo(baseExpected[d.tier]!));
         expect(p.botStatBuffPct, 0.0);
         expect(p.freeRerollChance, 0.0);
-        expect(p.luckyChance, 0.0);
+        expect(p.totalRollBoost, greaterThan(0.0));
+        expect(p.totalRollBoost, lessThanOrEqualTo(0.10 + 1e-9));
         expect(p.pveStatBuffPct, 0.0);
       }
     });

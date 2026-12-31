@@ -123,6 +123,10 @@ class ShopManager {
     bool hackLuckyShop = false,
     int currentStage = 1,
     String? guaranteedUnlockChampId,
+    double botTraitBiasChance = 0.0,
+    double botTargetBiasChance = 0.0,
+    Set<String> preferredTraits = const {},
+    Set<String> preferredChampionIds = const {},
   }) {
     final eligible = set.champions
         .where((c) => isChampionUnlocked(player, c, set))
@@ -222,6 +226,15 @@ class ShopManager {
         continue;
       }
 
+      final rawTarget =
+          player.isHuman ? 0.0 : botTargetBiasChance.clamp(0.0, 0.10);
+      final rawTrait =
+          player.isHuman ? 0.0 : botTraitBiasChance.clamp(0.0, 0.10);
+      final rawSum = rawTarget + rawTrait;
+      final totalBias = rawSum.clamp(0.0, 0.10);
+      final scale = rawSum > 0.10 ? (0.10 / rawSum) : 1.0;
+      final targetCap = rawTarget * scale;
+
       ChampionDefinition pick;
       if (hackLuckyShop && activeTraits.isNotEmpty && rng.nextDouble() < 0.55) {
         final traitMatch = candidates
@@ -230,6 +243,34 @@ class ShopManager {
         pick = traitMatch.isNotEmpty
             ? pickWeighted(traitMatch, drawnInShop)
             : pickWeighted(candidates, drawnInShop);
+      } else if (totalBias > 0) {
+        final biasRoll = rng.nextDouble();
+        if (biasRoll < targetCap && preferredChampionIds.isNotEmpty) {
+          final targetMatch = candidates
+              .where((c) => preferredChampionIds.contains(c.id))
+              .toList();
+          if (targetMatch.isNotEmpty) {
+            pick = pickWeighted(targetMatch, drawnInShop);
+          } else if (preferredTraits.isNotEmpty) {
+            final traitMatch = candidates
+                .where((c) => c.traits.any(preferredTraits.contains))
+                .toList();
+            pick = traitMatch.isNotEmpty
+                ? pickWeighted(traitMatch, drawnInShop)
+                : pickWeighted(candidates, drawnInShop);
+          } else {
+            pick = pickWeighted(candidates, drawnInShop);
+          }
+        } else if (biasRoll < totalBias && preferredTraits.isNotEmpty) {
+          final traitMatch = candidates
+              .where((c) => c.traits.any(preferredTraits.contains))
+              .toList();
+          pick = traitMatch.isNotEmpty
+              ? pickWeighted(traitMatch, drawnInShop)
+              : pickWeighted(candidates, drawnInShop);
+        } else {
+          pick = pickWeighted(candidates, drawnInShop);
+        }
       } else {
         pick = pickWeighted(candidates, drawnInShop);
       }
