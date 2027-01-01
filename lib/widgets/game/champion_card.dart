@@ -109,37 +109,11 @@ String _abilityTypeLabel(AbilityDefinition ab) {
 }
 
 String? _threeStarUltimateDesc(ChampionDefinition champ) {
-  if (champ.cost < 4) return null;
-  final norm = champ.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
-  if (champ.cost >= 5 && norm.contains('leesin')) {
+  if (champ.cost >= 5 &&
+      champ.ability.signatureKey == 'leeSinKick') {
     return 'Đá văng ngay mục tiêu khỏi sàn đấu + sóng xung kích choáng 2 ô (kẻ địch ở rìa cũng bị đá văng)!';
   }
-  if (champ.cost >= 5) {
-    return switch (champ.ability.type) {
-      AbilityType.healTeam =>
-        'Hồi máu toàn đội, +30% Tốc đánh & tỏa sóng ánh sáng diện rộng +8s miễn CC, 65% mana đầu!',
-      AbilityType.shieldBuff =>
-        'Khiên ×6, chia 50% khiên cho toàn đội, nổ rộng +2 ô & 8s miễn CC, 65% mana đầu!',
-      AbilityType.summonUnit =>
-        'Triệu hồi 3 đơn vị mạnh ×4.5 HP & gây sát thương rộng 2 ô! Miễn CC 8s, 65% mana đầu.',
-      AbilityType.executeStrike =>
-        'Kết liễu dưới 65% máu, chém lan 2 ô, hoàn 70% mana! Miễn CC 8s, 65% mana đầu.',
-      _ =>
-        'Kỹ năng tối thượng (+2 tầm/6 mục tiêu, ×2.6 CC, 8s miễn CC, 65% mana đầu, +35 Giáp/KP, +25% hút máu)!',
-    };
-  }
-  return switch (champ.ability.type) {
-    AbilityType.healTeam =>
-      'Hồi máu toàn đội, +30% Tốc đánh & tỏa sóng sát thương 2 ô (+3s miễn CC)!',
-    AbilityType.shieldBuff =>
-      'Khiên ×3.8, chia 50% khiên đồng minh 2 ô & gây sát thương rộng +1 ô (+3s miễn CC)!',
-    AbilityType.summonUnit =>
-      'Triệu hồi 2 đơn vị mạnh ×3.75 HP & nổ rộng 2 ô (+3s miễn CC)!',
-    AbilityType.executeStrike =>
-      'Kết liễu dưới 55% máu, chém lan 1 ô & hoàn 70% mana (+3s miễn CC)!',
-    _ =>
-      'Sát thương/tầm ảnh hưởng bùng nổ (+1 ô/3 mục tiêu, ×1.85 CC, +3s miễn CC, +18 Giáp/KP, +12% hút máu)!',
-  };
+  return null;
 }
 
 Color _starBadgeColor(int star) => switch (star) {
@@ -641,6 +615,7 @@ void showChampionDetailDialog({
                                     CcType.freeze => 'Đóng băng',
                                     CcType.chill => 'Làm chậm',
                                     CcType.taunt => 'Khiêu khích',
+                                    CcType.disarm => 'Giải giới',
                                     CcType.none => '',
                                   }} ${ab.ccDuration.toStringAsFixed(1)}s',
                                   const Color(0xFFFDE047),
@@ -1015,7 +990,7 @@ void showChampionDetailDialog({
                                       final itemDef = ItemsData.byId(iid)!;
                                       final (previewRes, canEq) =
                                           ShopManager.previewEquipResult(
-                                              unit, iid);
+                                              unit, iid, set: set);
                                       final isCombine = !itemDef.isConsumable &&
                                           itemDef.isComponent &&
                                           previewRes != null &&

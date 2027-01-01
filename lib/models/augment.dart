@@ -60,6 +60,12 @@ enum AugmentEffectType {
   hackedDual,
 }
 
+enum AugmentTargetScope {
+  team,
+  strongestCarry,
+  tankiestFrontline,
+}
+
 class AugmentDefinition {
   final String id;
   final String name;
@@ -75,6 +81,30 @@ class AugmentDefinition {
   final String? heroChampionId;
   final String? seasonalGroup; // e.g. 'shimmerscale', 'inkshadow', 'chembaron', 'exotech'
 
+  // Declarative SSOT reward fields (eliminates aug.id hardcoding in GameController)
+  final int instantGold;
+  final int instantXp;
+  final int instantFreeRerolls;
+  final int freeRerollsPerRound;
+  final int instantPlayerHp;
+  final int bonusInterestCap;
+  final int extraMaxUnits;
+  final int bonusPowerSnax;
+  final int bonusComponents;
+  final int bonusArtifacts;
+  final int bonusRadiants;
+  final int bonusSupports;
+  final int bonusShadows;
+  final int bonusEmblems;
+  final int bonusSeasonalItems;
+  final int bonusDuplicators;
+  final int bonusSpatulas;
+  final int bonusFryingPans;
+  final int bonusReforgers;
+  final int unlockInstantCount;
+  final int prismaticQuestSteps;
+  final AugmentTargetScope targetScope;
+
   const AugmentDefinition({
     required this.id,
     required this.name,
@@ -89,5 +119,27 @@ class AugmentDefinition {
     this.traitId,
     this.heroChampionId,
     this.seasonalGroup,
+    this.instantGold = 0,
+    this.instantXp = 0,
+    this.instantFreeRerolls = 0,
+    this.freeRerollsPerRound = 0,
+    this.instantPlayerHp = 0,
+    this.bonusInterestCap = 0,
+    this.extraMaxUnits = 0,
+    this.bonusPowerSnax = 0,
+    this.bonusComponents = 0,
+    this.bonusArtifacts = 0,
+    this.bonusRadiants = 0,
+    this.bonusSupports = 0,
+    this.bonusShadows = 0,
+    this.bonusEmblems = 0,
+    this.bonusSeasonalItems = 0,
+    this.bonusDuplicators = 0,
+    this.bonusSpatulas = 0,
+    this.bonusFryingPans = 0,
+    this.bonusReforgers = 0,
+    this.unlockInstantCount = 0,
+    this.prismaticQuestSteps = 0,
+    this.targetScope = AugmentTargetScope.team,
   });
 }

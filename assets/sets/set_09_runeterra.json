@@ -136,20 +136,20 @@
     {
       "id": "freljord",
       "name": "Freljord",
-      "description": "Sau giây, một cơn bão băng tuyết ập xuống chiến trường. Kẻ địch nhận sát thương chuẩn bằng một phần Máu tối đa và nhận hiệu ứng bất lợi.",
+      "description": "Sau 8 giây, bão tuyết giáng xuống gây sát thương chuẩn theo Máu tối đa và Phân Tách / Cào Xé toàn bộ kẻ địch trong 10 giây.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "8% Máu, kẻ địch nhận 30% Phân Tách và Cào Xé trong 10 giây",
+          "label": "8% Máu, 30% Phân Tách & Cào Xé (10s)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "15% Máu, kẻ địch nhận % Phân Tách và Cào Xé trong 10 giây",
+          "label": "15% Máu, 45% Phân Tách & Cào Xé (10s)",
           "tier": "gold",
           "bonus": {}
         }
@@ -255,26 +255,26 @@
     {
       "id": "ixtal",
       "name": "Ixtal",
-      "description": "Các ô nguyên tố xuất hiện, mang đến những hiệu ứng thưởng khác nhau qua mỗi trận đấu.",
+      "description": "Tạo các ô nguyên tố trên bàn đấu, cường hóa tướng đứng trên ô khi bắt đầu giao tranh.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Mốc (2) kích hoạt hiệu ứng",
+          "label": "Tạo 1 ô nguyên tố",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "Mốc (3) kích hoạt hiệu ứng",
+          "label": "Tạo 2 ô nguyên tố",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Mốc (4) kích hoạt hiệu ứng",
+          "label": "Tạo 3 ô nguyên tố",
           "tier": "gold",
           "bonus": {}
         }
@@ -287,14 +287,14 @@
     {
       "id": "wanderer",
       "name": "Lãng Khách",
-      "description": "Kỹ năng của Ryze sẽ thay đổi dựa vào Cổng Dịch Chuyển Khu Vực mà người đã chơi bầu chọn ở đầu trận đấu.",
+      "description": "Kỹ năng của Ryze thay đổi theo Cổng Dịch Chuyển Khu Vực đang kích hoạt.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Kỹ năng biến đổi theo Cổng Khu Vực",
           "tier": "gold",
           "bonus": {}
         }
@@ -307,14 +307,14 @@
     {
       "id": "noxus",
       "name": "Noxus",
-      "description": "Tướng Noxus nhận thêm Máu, Sức Mạnh Phép Thuật và Sức Mạnh Công Kích. Hiệu ứng này được tăng % với mỗi đối thủ khác nhau mà bạn đã thắng trong giao tranh hoặc đã bị loại. Máu, SMPT, % SMCK Thưởng chinh phạt: % / %",
+      "description": "Tướng Noxus nhận thêm Máu, SMPT và SMCK (tăng thêm 10% với mỗi đối thủ khác nhau đã thắng, tối đa 70%).",
       "color": "#8B5CF6",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "160 Máu, 16 SMPT, 16% SMCK",
+          "label": "+160 Máu, +16 SMPT, +16 SMCK",
           "tier": "bronze",
           "bonus": {
             "hp": 160.0,
@@ -324,7 +324,7 @@
         },
         {
           "count": 5,
-          "label": "300 Máu, 30 SMPT, 30% SMCK",
+          "label": "+300 Máu, +30 SMPT, +30 SMCK",
           "tier": "gold",
           "bonus": {
             "hp": 300.0,
@@ -334,7 +334,7 @@
         },
         {
           "count": 7,
-          "label": "420 Máu, 42 SMPT, 42% SMCK",
+          "label": "+420 Máu, +42 SMPT, +42 SMCK",
           "tier": "gold",
           "bonus": {
             "hp": 420.0,
@@ -344,7 +344,7 @@
         },
         {
           "count": 9,
-          "label": "750 Máu, 75 SMPT, 75% SMCK",
+          "label": "+750 Máu, +75 SMPT, +75 SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 750.0,
@@ -362,14 +362,14 @@
     {
       "id": "empress",
       "name": "Nữ Chúa",
-      "description": "Khi Bel'Veth hạ gục kẻ địch, chúng để lại San Hô Hư Không. San Hô đầu tăng 50% Máu tối đa, các San Hô sau hồi 20% Máu tối đa.",
+      "description": "Bel'Veth hạ gục kẻ địch sẽ để lại San Hô Hư Không: San Hô đầu +50% Máu tối đa, các San Hô sau hồi 20% Máu tối đa.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Tạo San Hô Hư Không khi hạ gục",
           "tier": "gold",
           "bonus": {}
         }
@@ -450,26 +450,26 @@
     {
       "id": "targon",
       "name": "Targon",
-      "description": "Đội của bạn được tăng khả năng hồi máu và tạo lá chắn. % gia tăng khả năng hồi máu và tạo lá chắn",
+      "description": "Toàn đội được tăng 18% / 35% / 60% hiệu quả hồi máu và tạo lá chắn.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "18% gia tăng khả năng hồi máu và tạo lá chắn",
+          "label": "+18% hồi máu & lá chắn",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "35% gia tăng khả năng hồi máu và tạo lá chắn",
+          "label": "+35% hồi máu & lá chắn",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "60% gia tăng khả năng hồi máu và tạo lá chắn",
+          "label": "+60% hồi máu & lá chắn",
           "tier": "gold",
           "bonus": {}
         }
@@ -484,14 +484,14 @@
     {
       "id": "technogenius",
       "name": "Thiên Tài",
-      "description": "Nhận 1 Ụ Súng Tối Tân có thể di chuyển với 3 ô nâng cấp. Nâng cấp cho Ụ Súng Tối Tân sẽ được bán trong cửa hàng với giá vàng. Ụ Súng Tối Tân sẽ được chia sẻ Tốc Độ Đánh và Sức Mạnh Phép Thuật của Heimerdinger. Bạn chỉ có thể sở hữu 1 Ụ Súng Tối Tân.",
+      "description": "Heimerdinger triệu hồi Ụ Súng Tối Tân chia sẻ SMPT/TĐ và có thể nâng cấp tối đa 3 ô.",
       "color": "#EAB308",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Triệu hồi Ụ Súng Tối Tân",
           "tier": "gold",
           "bonus": {}
         }
@@ -537,26 +537,26 @@
     {
       "id": "gunner",
       "name": "Bắn Tỉa",
-      "description": "Khi tướng Bắn Tỉa tấn công, họ nhận thêm Sức mạnh Công kích lên tới cộng dồn. % SMCK mỗi cộng dồn",
+      "description": "Mỗi đòn đánh cộng dồn SMCK cho tướng Bắn Tỉa (6% / 12% / 25% mỗi cộng dồn, tối đa 8 lần).",
       "color": "#FB923C",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "6% SMCK mỗi cộng dồn",
+          "label": "+6% SMCK mỗi đòn đánh",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "12% SMCK mỗi cộng dồn",
+          "label": "+12% SMCK mỗi đòn đánh",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "25% SMCK mỗi cộng dồn",
+          "label": "+25% SMCK mỗi đòn đánh",
           "tier": "gold",
           "bonus": {}
         }
@@ -621,14 +621,14 @@
     {
       "id": "vanquisher",
       "name": "Chinh Phạt",
-      "description": "Sát thương từ Kỹ Năng của tướng Chinh Phạt có thể chí mạng. Tướng Chinh Phạt nhận thêm Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng. % TLCM, % STCM",
+      "description": "Kỹ năng của Chinh Phạt có thể chí mạng và nhận thêm Tỉ Lệ Chí Mạng cùng Sát Thương Chí Mạng.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Kỹ năng chí mạng, +15% CM & +10% STCM",
+          "label": "+15% TLCM, +10% STCM",
           "tier": "bronze",
           "bonus": {
             "critChance": 0.15
@@ -636,7 +636,7 @@
         },
         {
           "count": 4,
-          "label": "Kỹ năng chí mạng, +35% CM & +25% STCM",
+          "label": "+35% TLCM, +25% STCM",
           "tier": "silver",
           "bonus": {
             "critChance": 0.35
@@ -644,7 +644,7 @@
         },
         {
           "count": 6,
-          "label": "Kỹ năng chí mạng, +55% CM & +45% STCM",
+          "label": "+55% TLCM, +45% STCM",
           "tier": "gold",
           "bonus": {
             "critChance": 0.55
@@ -660,26 +660,26 @@
     {
       "id": "juggernaut",
       "name": "Dũng Sĩ",
-      "description": "Các tướng Dũng Sĩ chịu ít sát thương hơn khi Máu của họ giảm xuống. % tối đa % sát thương nhận vào",
+      "description": "Dũng Sĩ nhận giảm sát thương tăng dần khi Máu giảm xuống.",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "15% tối đa 25% sát thương nhận vào",
+          "label": "Giảm 15% - 25% sát thương",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "20% tối đa 35% sát thương nhận vào",
+          "label": "Giảm 20% - 35% sát thương",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "35% tối đa 50% sát thương nhận vào",
+          "label": "Giảm 35% - 50% sát thương",
           "tier": "gold",
           "bonus": {}
         }
@@ -732,14 +732,14 @@
     {
       "id": "multicaster",
       "name": "Pháp Sư Đa Chú",
-      "description": "Pháp Sư Đa Chú thi triển Kỹ Năng của họ nhiều lần. Thi triển cộng thêm giảm % hiệu lực. thi triển thêm",
+      "description": "Pháp Sư Đa Chú thi triển Kỹ Năng thêm 1 / 2 lần với hiệu lực 55%.",
       "color": "#2DD4BF",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "1 thi triển thêm",
+          "label": "Thi triển thêm 1 lần (55%)",
           "tier": "bronze",
           "bonus": {
             "damageReduction": 0.55
@@ -747,7 +747,7 @@
         },
         {
           "count": 4,
-          "label": "2 thi triển thêm",
+          "label": "Thi triển thêm 2 lần (55%)",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.55
@@ -763,14 +763,14 @@
     {
       "id": "sorcerer",
       "name": "Phù Thủy",
-      "description": "Tướng Phù Thủy nhận thêm Sức Mạnh Phép Thuật. Nếu một kẻ địch tử trận sau khi nhận sát thương từ Phù Thủy, họ biến một phần Máu tối đa của kẻ địch đó thành sát thương lên một kẻ địch khác. SMPT; % Máu tối đa SMPT; % Máu tối đa lên kẻ địch",
+      "description": "Phù Thủy nhận thêm SMPT. Khi kẻ địch bị hạ sau khi dính sát thương Phù Thủy, phát nổ gây 7% / 10% / 12% / 15% Máu tối đa.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25 SMPT; 7% Máu tối đa",
+          "label": "+25 SMPT; nổ 7% Máu tối đa",
           "tier": "bronze",
           "bonus": {
             "ap": 25.0
@@ -778,7 +778,7 @@
         },
         {
           "count": 4,
-          "label": "50 SMPT; 10% Máu tối đa",
+          "label": "+50 SMPT; nổ 10% Máu tối đa",
           "tier": "gold",
           "bonus": {
             "ap": 50.0
@@ -786,7 +786,7 @@
         },
         {
           "count": 6,
-          "label": "90 SMPT; 12% Máu tối đa",
+          "label": "+90 SMPT; nổ 12% Máu tối đa",
           "tier": "gold",
           "bonus": {
             "ap": 90.0
@@ -794,7 +794,7 @@
         },
         {
           "count": 8,
-          "label": "135 SMPT; 15% Máu tối đa",
+          "label": "+135 SMPT; nổ 15% Máu tối đa",
           "tier": "gold",
           "bonus": {
             "ap": 135.0
@@ -1082,7 +1082,7 @@
       "ability": {
         "name": "Xơi Tái",
         "type": "executeStrike",
-        "description": "Gây (MáuSMPT) sát thương phép lên kẻ địch thấp Máu nhất trong tầm hiệu lực. Nếu chúng bị gạ gục, nuốt chửng chúng và tăng vĩnh viễn 30 / 35 / 40 Máu tối đa (gấp đôi hiệu lực trong chế độ Xúc Xắc Điên Cuồng). (Thưởng Hiện Tại: + Máu)",
+        "description": "Gây 270 / 370 / 500 sát thương phép cộng 12% Máu tối đa lên kẻ địch thấp Máu nhất. Nếu hạ gục, tăng vĩnh viễn 30 / 35 / 40 Máu tối đa.",
         "power": 270,
         "isMagic": true,
         "radius": 1,
@@ -1772,8 +1772,8 @@
         "power": 135,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "disarm",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2531,6 +2531,13 @@
           150.0,
           225.0,
           360.0
+        ],
+        "effects": [
+          {
+            "type": "pull",
+            "count": 2,
+            "duration": 0.6
+          }
         ]
       }
     },
@@ -3701,7 +3708,8 @@
           575.0,
           862.5,
           1293.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {

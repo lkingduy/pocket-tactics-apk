@@ -553,11 +553,11 @@ void main() {
       engineV.runToCompletion();
       expect(engineV.permanentUnitStacks['v1']?['ap'], 1);
 
-      final s1 = _loadSet('assets/sets/set_01_classic.json');
+      final s2 = _loadSet('assets/sets/set_02_elements.json');
 
       final zed = UnitInstance(
         id: 'z1',
-        championId: 's1_zed',
+        championId: 's2_zed',
         starLevel: 2,
         boardRow: 6,
         boardCol: 3,
@@ -565,13 +565,13 @@ void main() {
       );
       final tank = UnitInstance(
         id: 't1',
-        championId: 's1_garen',
+        championId: 's2_braum',
         starLevel: 2,
         boardRow: 4,
         boardCol: 3,
       );
       final engineZ = CombatEngine(
-        set: s1,
+        set: s2,
         player: _makePlayer('h', isHuman: true, units: [zed]),
         enemyPlayer: _makePlayer('b', isHuman: false, units: [tank]),
         seed: 2,

@@ -33,6 +33,7 @@ class AbilityEffectPipeline {
     'viego_possess',
     'warwick_hunt',
     'mel_shield_reflect',
+    'samira_inferno_trigger',
   };
 
   /// Selects the primary target based on the champion's authentic [AbilityTargeting].
@@ -482,6 +483,61 @@ class AbilityEffectPipeline {
         }
         return true;
 
+      case 'samira_inferno_trigger':
+        // Authentic TFT Set 4.5 Samira: dash away slightly, become Unstoppable +
+        // 100% dodge for 2s, and unleash rapid physical barrage at 3/3/9 enemies
+        // within 2.5 hexes — strictly ZERO shield!
+        final backR = (caster.row + (caster.row - primaryTarget.row).sign)
+            .clamp(0, HexGrid.rows - 1);
+        final backC = (caster.col + (caster.col - primaryTarget.col).sign)
+            .clamp(0, HexGrid.cols - 1);
+        displaceUnit(
+          caster,
+          backR,
+          backC,
+          preferAway: true,
+          fromRow: primaryTarget.row,
+          fromCol: primaryTarget.col,
+        );
+        caster.ccImmuneTimer = max(caster.ccImmuneTimer, 2.0);
+        caster.tempDodgeTimer = max(caster.tempDodgeTimer, 2.0);
+        final maxTargets = star >= 3 ? 9 : 3;
+        final nearby = units
+            .where((x) => x.alive && x.team != caster.team)
+            .toList()
+          ..sort((a, b) => HexGrid.hexDistance(caster.row, caster.col, a.row, a.col)
+              .compareTo(HexGrid.hexDistance(caster.row, caster.col, b.row, b.col)));
+        final picked = nearby
+            .where((x) => HexGrid.hexDistance(caster.row, caster.col, x.row, x.col) <= 3)
+            .take(maxTargets)
+            .toList();
+        if (picked.isEmpty && primaryTarget.alive) picked.add(primaryTarget);
+        final shots = star >= 3 ? 5 : 3;
+        final perShot = (power * 0.55 + caster.ad * 0.45) / (shots == 5 ? 1.5 : 1.0);
+        for (final t in picked) {
+          for (int s = 0; s < shots && t.alive; s++) {
+            applyDamage(caster, t, perShot, isMagic: false, canCrit: true);
+          }
+          if (t.alive) debuff(t);
+        }
+        effects.add(VisualEffect(
+          type: VfxType.burst,
+          row: caster.visualRow,
+          col: caster.visualCol,
+          radiusHex: star >= 3 ? 2.8 : 2.1,
+          color: const Color(0xFFEF4444),
+          secondaryColor: const Color(0xFFFDE047),
+          duration: 0.45,
+        ));
+        floatingTexts.add(FloatingText(
+          text: 'HỎA NGỤC!',
+          row: caster.visualRow - 0.35,
+          col: caster.visualCol,
+          color: const Color(0xFFF97316),
+          isBig: true,
+        ));
+        return true;
+
       default:
         return false;
     }
@@ -825,6 +881,7 @@ class AbilityEffectPipeline {
           caster.stunTimer = 0;
           caster.freezeTimer = 0;
           caster.knockupTimer = 0;
+          caster.disarmTimer = 0;
 
         case AbilityEffectType.invulnerableParry:
           final dur = eff.duration > 0 ? eff.duration : 1.5;

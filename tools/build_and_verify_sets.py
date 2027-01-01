@@ -25,8 +25,16 @@ SHIELD_BREAK_KW = ('phá hủy', 'phá lá chắn', 'xuyên lá chắn', 'lên l
 DASH_KW = ('lướt', 'lao', 'nhảy', 'xung phong', 'dịch chuyển', 'tới gần', 'áp sát', 'phóng tới', 'tốc biến', 'bay tới', 'đâm')
 SPIN_KW = ('xoay', 'cơn lốc', 'bão kiếm', 'cuồng phong')
 HEAL_KW = ('hồi máu', 'hồi phục', 'hồi lại', 'hồi sinh', 'chữa', 'ngăn đồng minh', 'hồi ')
-BROKEN_AB_RE = re.compile(r'@|\bthêm\s+%|\btrong\s+giây|\bđi\s+%|\s+/\s+/|\bNone\b')
-BROKEN_TR_RE = re.compile(r'@|\bthêm\s+%|\bmất\s+%|\bnhận\s+%|\bcòn\s+%|\btối đa\s+lần|\btrong\s+giây|(?<!\d)\s+lần\s+hoặc|\bsau\s+giây|\bxuống\s+dưới\s+%|\bđi\s+%|\bđạt\s+%|\+\s*%|\bNone\b|\.\.\.')
+BROKEN_AB_RE = re.compile(r'@|\bthêm\s+%|\btrong\s+giây|\bđi\s+%|\s+/\s+/|\bNone\b|\bnull\b|\(MáuSMPT\)|\(MáuSMCK\)')
+BROKEN_TR_RE = re.compile(
+    r'@|(?<!\d)%|\bthêm\s+%|\bmất\s+%|\bnhận\s+%|\bcòn\s+%|\btối đa\s+lần|'
+    r'\btrong\s+giây|(?<!\d)\s+lần\s+hoặc|\bsau\s+giây|\bxuống\s+dưới\s+%|'
+    r'\bđi\s+%|\bđạt\s+%|\+\s*%|\bNone\b|\bnull\b|\.\.\.|'
+    r'Lá chắn,\s*giây|\bSMCK\s+SMPT\b|\bTốc đánh\s+Tốc Độ Đánh\b|'
+    r'\bHút máu TP\s+Hút Máu Toàn Phần\b|\bTLCM\s+Tỉ Lệ Chí Mạng\b|'
+    r'\bSTCM\s+Sát Thương Chí Mạng\b|\bKhuếch đại ST\s+Khuếch Đại Sát Thương\b|'
+    r'\bChống chịu\s+Chống Chịu\b|Mốc\s*\(\d+\)\s*kích hoạt hiệu ứng'
+)
 
 
 def is_multi_tier(trait: dict) -> bool:
@@ -81,18 +89,112 @@ def apply_registries() -> int:
     return changed_files
 
 
-def check_items(errors: list[str]) -> None:
+STAT_PATTERNS = {
+    'hp': (r'([+-]?\d+)\s*Máu(?!\s*tối đa)', 1.0),
+    'ad': (r'([+-]?\d+)\s*SMCK', 1.0),
+    'ap': (r'([+-]?\d+)\s*SMPT', 1.0),
+    'attackSpeed': (r'([+-]?\d+)%\s*(?:Tốc đánh|TĐ)', 100.0),
+    'armor': (r'([+-]?\d+)\s*Giáp', 1.0),
+    'mr': (r'([+-]?\d+)\s*(?:Kháng phép|KP)', 1.0),
+    'critChance': (r'([+-]?\d+)%\s*(?:Chí mạng|CM)', 100.0),
+    'lifesteal': (r'([+-]?\d+)%\s*(?:Hút máu(?:\s*TP|\s*toàn phần)?|HM)', 100.0),
+    'startMana': (r'([+-]?\d+)\s*Mana\s*(?:đầu|khởi đầu)', 1.0),
+    'manaPerSec': (r'([+-]?\d+)\s*Mana/s', 1.0),
+    'damageAmp': (r'([+-]?\d+)%\s*(?:Khuếch đại\s*(?:sát thương|ST)|ST(?![\w]))', 100.0),
+    'damageReduction': (r'([+-]?\d+)%\s*Giảm\s*(?:sát thương|ST)', 100.0),
+    'shield': (r'([+-]?\d+)\s*(?:Khiên|Lá chắn)', 1.0),
+}
+
+
+def _extract_desc_stat(desc: str, field: str) -> list[int]:
+    """Extracts all integer values matching [field] in Vietnamese prose, including paired slash labels."""
+    vals: list[int] = []
+    pat, _ = STAT_PATTERNS[field]
+    for m in re.finditer(pat, desc):
+        vals.append(int(m.group(1)))
+    # Support paired shorthand: "+35 SMCK/SMPT", "+45 Giáp/KP", "+45 Giáp/Kháng phép", "+20% TĐ/SMPT"
+    if field == 'ap':
+        for m in re.finditer(r'([+-]?\d+)%?\s*(?:SMCK|TĐ|Tốc đánh)\s*/\s*SMPT', desc):
+            vals.append(int(m.group(1)))
+    elif field == 'ad':
+        for m in re.finditer(r'([+-]?\d+)\s*SMCK\s*/\s*SMPT', desc):
+            vals.append(int(m.group(1)))
+    elif field == 'mr':
+        for m in re.finditer(r'([+-]?\d+)\s*Giáp\s*(?:/|&)\s*(?:Kháng phép|KP)', desc):
+            vals.append(int(m.group(1)))
+    elif field == 'armor':
+        for m in re.finditer(r'([+-]?\d+)\s*Giáp\s*(?:/|&)\s*(?:Kháng phép|KP)', desc):
+            vals.append(int(m.group(1)))
+    elif field == 'attackSpeed':
+        for m in re.finditer(r'([+-]?\d+)%\s*(?:TĐ|Tốc đánh)\s*/\s*SMPT', desc):
+            vals.append(int(m.group(1)))
+    return vals
+
+
+def _parse_stat_bonus(st_str: str) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for m in re.finditer(r'([a-zA-Z]+):\s*(-?[\d.]+)', st_str):
+        val = float(m.group(2))
+        if abs(val) > 1e-6:
+            out[m.group(1)] = val
+    return out
+
+
+def _iter_dart_blocks(txt: str, ctor_name: str) -> list[str]:
+    blocks: list[str] = []
+    idx = 0
+    needle = f'{ctor_name}('
+    while True:
+        pos = txt.find(needle, idx)
+        if pos == -1:
+            break
+        start = pos + len(needle) - 1
+        depth = 0
+        p = start
+        while p < len(txt):
+            ch = txt[p]
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    blocks.append(txt[pos:p + 1])
+                    idx = p + 1
+                    break
+            p += 1
+        else:
+            break
+    return blocks
+
+
+def check_items(errors: list[str]) -> int:
     ce_txt = (ROOT / 'lib' / 'engine' / 'combat_engine.dart').read_text(encoding='utf-8')
     usc_txt = (ROOT / 'lib' / 'engine' / 'unit_stat_calculator.dart').read_text(encoding='utf-8')
     gc_txt = (ROOT / 'lib' / 'engine' / 'game_controller.dart').read_text(encoding='utf-8')
     eng_txt = ce_txt + '\n' + usc_txt + '\n' + gc_txt
     # Stat-only passive keys that intentionally act solely via ItemDefinition.stats
     stat_only_pks = {'crown', 'deathblade', 'rabadons'}
+    # Item boolean flags that must have at least 1 read outside assignment/reset in combat_engine.dart
+    must_read_flags = [
+        'hasObsidianCleaver', 'hasWitsEnd', 'hasLichBane', 'hasFishbones',
+        'hasBlightingJewel', 'hasInnervatingLocket', 'hasEternalWinter',
+        'hasUnendingDespair', 'hasUnstableChemtech', 'hasHullcrusher',
+        'hasHorizonFocus', 'hasProwlersClaw', 'hasShadowGargoyle', 'hasMoonstone',
+        'hasRfc',
+    ]
+    for flag in must_read_flags:
+        reads = [
+            ln for ln in ce_txt.splitlines()
+            if re.search(rf'\.{flag}\b', ln)
+            and not re.search(rf'\.{flag}\s*=', ln)
+        ]
+        if not reads:
+            errors.append(f'ITEM FLAG {flag}: assigned in combat_engine.dart but never read!')
 
     total_items = 0
     for rel in ('lib/data/items_data.dart', 'lib/data/seasonal_items_data.dart'):
         txt = (ROOT / rel).read_text(encoding='utf-8')
-        for b in re.split(r'ItemDefinition\(', txt)[1:]:
+        for b in _iter_dart_blocks(txt, 'ItemDefinition'):
             mid = re.search(r"id:\s*'([^']+)'", b)
             if not mid:
                 continue
@@ -102,36 +204,126 @@ def check_items(errors: list[str]) -> None:
             mdesc = re.search(r"description:\s*(?:\n\s*)?'([^']+)'", b)
             mstats = re.search(r'stats:\s*(?:const\s+)?StatBonus\(([^)]*)\)', b)
             desc = mdesc.group(1) if mdesc else ''
-            st = mstats.group(1) if mstats else ''
+            st_map = _parse_stat_bonus(mstats.group(1)) if mstats else {}
             pk = mpk.group(1) if mpk else None
 
             if pk and pk not in stat_only_pks:
                 if f"'{pk}'" not in eng_txt and f'"{pk}"' not in eng_txt:
                     errors.append(f'ITEM {iid}: passiveKey={pk!r} not referenced in combat engine')
 
-            # Check ONLY static header stats (before "Nội tại:") against StatBonus
+            # Skip emblem dynamic suffix / consumable prose checks
+            if iid.startswith('emblem_') or iid in ('spatula', 'frying_pan', 'duplicator', 'lesser_duplicator', 'reforger', 'remover', 'tome_of_traits', 'masterwork_upgrade'):
+                continue
+
+            # Bidirectional: StatBonus -> description
+            for field, val in st_map.items():
+                if field not in STAT_PATTERNS:
+                    continue
+                _, mult = STAT_PATTERNS[field]
+                expected = round(val * mult)
+                found_vals = _extract_desc_stat(desc, field)
+                if not any(abs(fv - expected) <= 1 for fv in found_vals):
+                    errors.append(
+                        f'ITEM {iid}: StatBonus {field}={expected} missing/mismatched in desc {desc!r} (found {found_vals})'
+                    )
+
+            # Bidirectional: static description (before Nội tại:) -> StatBonus
             static_desc = re.split(r'Nội tại[^:]*:', desc)[0]
-            checks = [
-                (r'\+(\d+)\s*SMCK', 'ad', 1.0),
-                (r'\+(\d+)\s*SMPT', 'ap', 1.0),
-                (r'\+(\d+)%\s*Tốc đánh', 'attackSpeed', 100.0),
-                (r'\+(\d+)\s*Máu(?!\s*tối đa)', 'hp', 1.0),
-                (r'\+(\d+)\s*Giáp', 'armor', 1.0),
-                (r'\+(\d+)\s*Kháng phép', 'mr', 1.0),
-            ]
-            for pat, field, mult in checks:
-                m = re.search(pat, static_desc)
-                if m:
-                    expected = int(m.group(1))
-                    ms = re.search(rf'{field}:\s*([\d.]+)', st)
-                    actual = round(float(ms.group(1)) * mult) if ms else 0
-                    if abs(expected - actual) > 1:
-                        errors.append(f'ITEM {iid}: static desc {field}={expected} != StatBonus {actual} ({static_desc!r})')
+            # Strip trailing effect clauses after ". " for non-core items so passive numbers aren't mistaken for static stats
+            header_desc = re.split(r'\.\s+(?=[A-ZĐÂĂÊÔƠƯ])', static_desc)[0]
+            for field, (_, mult) in STAT_PATTERNS.items():
+                if field in ('damageAmp',):
+                    continue  # covered strictly by StatBonus->desc; prose often writes "sát thương" for conditional procs
+                found_vals = _extract_desc_stat(header_desc, field)
+                if not found_vals:
+                    continue
+                actual = round(st_map.get(field, 0.0) * mult)
+                # Skip positive "Giảm ST" / "Khiên" / "Mana đầu" only if it's conditional prose (contains "khi"/"sau"/"dưới")
+                if re.search(r'(dưới|sau|mỗi|khi|nếu|kẻ địch)', header_desc.lower()) and actual == 0:
+                    continue
+                if not any(abs(fv - actual) <= 1 for fv in found_vals):
+                    errors.append(
+                        f'ITEM {iid}: desc {field}={found_vals} != StatBonus {actual} ({header_desc!r})'
+                    )
 
     print(f'  Checked {total_items} items across items_data.dart & seasonal_items_data.dart')
+    return total_items
 
 
-def check_sets(errors: list[str]) -> None:
+def check_augments(errors: list[str]) -> int:
+    gc_txt = (ROOT / 'lib' / 'engine' / 'game_controller.dart').read_text(encoding='utf-8')
+    m_apply = re.search(r'void _applyAugment\(PlayerState p, AugmentDefinition aug\)\s*\{([\s\S]*?)\n  \}', gc_txt)
+    if not m_apply:
+        errors.append('AUGMENT: could not locate _applyAugment in game_controller.dart')
+    else:
+        body = m_apply.group(1)
+        if 'aug.id ==' in body or 'aug.id !=' in body:
+            errors.append('AUGMENT: _applyAugment still contains hardcoded aug.id branches!')
+
+    total_augs = 0
+    for rel in ('lib/data/augments_data.dart', 'lib/data/seasonal_augments_data.dart'):
+        txt = (ROOT / rel).read_text(encoding='utf-8')
+        for b in _iter_dart_blocks(txt, 'AugmentDefinition'):
+            mid = re.search(r"id:\s*'([^']+)'", b)
+            if not mid:
+                continue
+            aid = mid.group(1)
+            total_augs += 1
+            mdesc = re.search(r"description:\s*'([^']+)'", b)
+            mcb = re.search(r'combatBonus:\s*(?:const\s+)?StatBonus\(([^)]*)\)', b)
+            desc = mdesc.group(1) if mdesc else ''
+            cb = _parse_stat_bonus(mcb.group(1)) if mcb else {}
+            # Bidirectional: combatBonus -> description
+            for field, val in cb.items():
+                if field not in STAT_PATTERNS:
+                    continue
+                _, mult = STAT_PATTERNS[field]
+                expected = round(val * mult)
+                found_vals = _extract_desc_stat(desc, field)
+                if not any(abs(fv - expected) <= 1 for fv in found_vals):
+                    errors.append(
+                        f'AUGMENT {aid}: combatBonus {field}={expected} missing/mismatched in desc {desc!r} (found {found_vals})'
+                    )
+            # Bidirectional: description stat -> combatBonus
+            for field, (_, mult) in STAT_PATTERNS.items():
+                found_vals = _extract_desc_stat(desc, field)
+                if not found_vals:
+                    continue
+                # Skip player-HP healing descriptions ("Máu Linh Thú" / "HP")
+                if field == 'hp' and 'linh thú' in desc.lower():
+                    continue
+                actual = round(cb.get(field, 0.0) * mult)
+                if actual == 0 and field == 'damageAmp' and 'sát thương' not in desc.lower() and 'st' not in desc.lower():
+                    continue
+                if not any(abs(fv - actual) <= 1 for fv in found_vals):
+                    errors.append(
+                        f'AUGMENT {aid}: desc {field}={found_vals} != combatBonus {actual} ({desc!r})'
+                    )
+    if total_augs < 95:
+        errors.append(f'AUGMENT: expected >= 95 augments, found {total_augs}')
+    print(f'  Checked {total_augs} augments across augments_data.dart & seasonal_augments_data.dart')
+    return total_augs
+
+
+def check_portals(errors: list[str]) -> int:
+    aug_txt = (ROOT / 'lib' / 'data' / 'augments_data.dart').read_text(encoding='utf-8')
+    gc_txt = (ROOT / 'lib' / 'engine' / 'game_controller.dart').read_text(encoding='utf-8')
+    tm_txt = (ROOT / 'lib' / 'engine' / 'trait_mechanics.dart').read_text(encoding='utf-8')
+    eng_txt = gc_txt + '\n' + tm_txt
+    portal_ids: list[str] = []
+    for b in _iter_dart_blocks(aug_txt, 'HextechPortal'):
+        mid = re.search(r"id:\s*'([^']+)'", b)
+        if not mid:
+            continue
+        pid = mid.group(1)
+        portal_ids.append(pid)
+        if f"'{pid}'" not in eng_txt:
+            errors.append(f'PORTAL {pid}: not referenced in game_controller.dart or trait_mechanics.dart')
+    print(f'  Checked {len(portal_ids)} portals in augments_data.dart')
+    return len(portal_ids)
+
+
+def check_sets(errors: list[str]) -> tuple[int, int]:
     tm_txt = (ROOT / 'lib' / 'engine' / 'trait_mechanics.dart').read_text(encoding='utf-8')
     syn_txt = (ROOT / 'lib' / 'engine' / 'synergy_calculator.dart').read_text(encoding='utf-8')
     ce_txt = (ROOT / 'lib' / 'engine' / 'combat_engine.dart').read_text(encoding='utf-8')
@@ -248,6 +440,7 @@ def check_sets(errors: list[str]) -> None:
                 errors.append(f"{cid}: broken placeholder in desc: {desc[:80]!r}")
 
     print(f'  Checked {total_champs} champions & {total_traits} traits across 19 sets')
+    return total_champs, total_traits
 
 
 def main() -> int:
@@ -260,18 +453,23 @@ def main() -> int:
         print(f'Applied SSOT registries -> updated {changed} set JSON file(s).')
 
     errors: list[str] = []
-    check_sets(errors)
-    check_items(errors)
+    n_champs, n_traits = check_sets(errors)
+    n_items = check_items(errors)
+    n_augs = check_augments(errors)
+    n_portals = check_portals(errors)
 
     if errors:
         print(f'\nPARITY GUARD FAILED: {len(errors)} violation(s):', file=sys.stderr)
-        for e in errors[:40]:
+        for e in errors[:50]:
             print(f'  - {e}', file=sys.stderr)
-        if len(errors) > 40:
-            print(f'  ... and {len(errors) - 40} more', file=sys.stderr)
+        if len(errors) > 50:
+            print(f'  ... and {len(errors) - 50} more', file=sys.stderr)
         return 1
 
-    print('\nPARITY GUARD PASSED: 0 violations across all 19 sets, 569 traits, 1209 champions, and 185 items!')
+    print(
+        f'\nPARITY GUARD PASSED: 0 violations across 19 sets, {n_traits} traits, '
+        f'{n_champs} champions, {n_items} items, {n_augs} augments, and {n_portals} portals!'
+    )
     return 0
 
 

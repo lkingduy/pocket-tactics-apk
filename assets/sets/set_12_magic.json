@@ -66,14 +66,14 @@
     {
       "id": "ascendant",
       "name": "Thăng Hoa",
-      "description": "Tỉ Lệ Hiện Tại: %",
+      "description": "Bùa Thể Thăng Hoa có thể xuất hiện trong cửa hàng (+12% tỉ lệ mỗi vòng PvP, tối đa 50%).",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Bùa Thể Thăng Hoa có thể xuất hiện trong cửa hàng cá nhân. Tỉ lệ tăng thêm 12% sau khi giao tranh với người chơi, tối đa 50%. Sau khi mua, tỉ lệ sẽ được đặt lại.",
+          "label": "Mở khóa Bùa Thể Thăng Hoa (+85 Máu, +6% ST)",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -193,14 +193,14 @@
     {
       "id": "blaster",
       "name": "Pháo Thủ",
-      "description": "Tướng Pháo Thủ được tăng Khuếch đại ST Khuếch Đại Sát Thương, giá trị sẽ tăng thêm trong 3 giây sau khi thi triển Kỹ Năng. 15% Khuếch đại ST; 30% khi đang dồn sát thương",
+      "description": "Pháo Thủ nhận Khuếch Đại Sát Thương, tăng mạnh trong 3 giây sau khi tung Kỹ Năng.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "15% Khuếch đại ST; 30% khi đang dồn sát thương",
+          "label": "+15% ST (30% khi tung chiêu)",
           "tier": "bronze",
           "bonus": {
             "damageAmp": 0.15
@@ -208,7 +208,7 @@
         },
         {
           "count": 4,
-          "label": "35% Khuếch đại ST; 65% khi đang dồn sát thương",
+          "label": "+35% ST (65% khi tung chiêu)",
           "tier": "silver",
           "bonus": {
             "damageAmp": 0.35
@@ -216,7 +216,7 @@
         },
         {
           "count": 6,
-          "label": "60% Khuếch đại ST; 100% khi đang dồn sát thương",
+          "label": "+60% ST (100% khi tung chiêu)",
           "tier": "prismatic",
           "bonus": {
             "damageAmp": 0.6
@@ -651,14 +651,14 @@
     {
       "id": "multistriker",
       "name": "Liên Hoàn",
-      "description": "Đòn đánh của tướng Liên Hoàn có cơ hội kích hoạt 2 đòn đánh cộng thêm. 25% cơ hội 25% cơ hội; hồi lại % Máu tối đa mỗi đòn đánh",
+      "description": "Đòn đánh của Liên Hoàn có cơ hội tung thêm 2 đòn đánh liên tiếp. Mốc 7/9 hồi thêm Máu mỗi đòn.",
       "color": "#94A3B8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "25% cơ hội",
+          "label": "25% kích hoạt",
           "tier": "bronze",
           "bonus": {
             "hp": 220
@@ -666,7 +666,7 @@
         },
         {
           "count": 5,
-          "label": "65% cơ hội",
+          "label": "65% kích hoạt",
           "tier": "silver",
           "bonus": {
             "hp": 440
@@ -674,7 +674,7 @@
         },
         {
           "count": 7,
-          "label": "80% cơ hội; hồi lại 3% Máu tối đa mỗi đòn đánh",
+          "label": "80% kích hoạt & hồi 3% Máu/đòn",
           "tier": "prismatic",
           "bonus": {
             "hp": 660
@@ -682,7 +682,7 @@
         },
         {
           "count": 9,
-          "label": "100% cơ hội; hồi lại 10% Máu tối đa mỗi đòn đánh",
+          "label": "100% kích hoạt & hồi 10% Máu/đòn",
           "tier": "prismatic",
           "bonus": {
             "hp": 880
@@ -1026,14 +1026,14 @@
     {
       "id": "vanguard",
       "name": "Tiên Phong",
-      "description": "Tướng Tiên Phong được tăng 10% Chống chịu Chống Chịu khi có Lá Chắn. Khi bắt đầu giao tranh và khi còn 50% Máu: Nhận 1 Lá Chắn tỉ lệ với Máu tối đa trong 10 giây. 18% Máu tối đa 18% Máu tối đa; 15% Chống chịu khi có Lá Chắn",
+      "description": "Tiên Phong nhận Chống Chịu khi có Lá Chắn và tạo Lá Chắn đầu giao tranh cũng như khi còn 50% Máu.",
       "color": "#FACC15",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "18% Máu tối đa",
+          "label": "+153 Lá chắn, +10% Chống chịu",
           "tier": "bronze",
           "bonus": {
             "shield": 153,
@@ -1042,7 +1042,7 @@
         },
         {
           "count": 4,
-          "label": "35% Máu tối đa",
+          "label": "+297 Lá chắn, +10% Chống chịu",
           "tier": "silver",
           "bonus": {
             "shield": 297,
@@ -1051,7 +1051,7 @@
         },
         {
           "count": 6,
-          "label": "50% Máu tối đa; 15% Chống chịu khi có Lá Chắn",
+          "label": "+425 Lá chắn, +15% Chống chịu",
           "tier": "prismatic",
           "bonus": {
             "shield": 425,
@@ -1298,7 +1298,8 @@
             "value": 3
           }
         ],
-        "customHandlerKey": "warwick_hunt"
+        "customHandlerKey": "warwick_hunt",
+        "dealsDamage": false
       }
     },
     {
@@ -1662,7 +1663,8 @@
           225.0,
           349.0,
           540.0
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1689,7 +1691,7 @@
       "ability": {
         "name": "Dạng Nhện",
         "type": "knockupSlam",
-        "description": "Hóa thành dạng nhện, thay thế Kỹ Năng này bằng Độc Hóa Đá rồi thi triển nó. Độc Hóa Đá: Làm Choáng mục tiêu trong 1.5 giây và gây (MáuSMPT) sát thương phép lên chúng. Hồi lại 220 / 341 / 528 Máu.",
+        "description": "Hóa nhện và tung Độc Hóa Đá: Làm Choáng mục tiêu trong 1.5 giây, gây 220 / 341 / 528 sát thương phép và hồi lại 220 / 341 / 528 Máu.",
         "power": 220,
         "isMagic": true,
         "radius": 1,

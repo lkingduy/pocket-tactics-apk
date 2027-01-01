@@ -127,11 +127,14 @@ class SynergyCalculator {
         if (unit.starLevel > prev) kdaStarsByChamp[champ.id] = unit.starLevel;
       }
 
-      // Equipped Spatula emblems grant +1 to the emblem trait even on duplicate units
-      // if the emblem wasn't already innate to that champion.
+      // Equipped Spatula/Pan emblems grant +1 to the emblem trait only when not
+      // innate to the champion and at most once per trait per unit instance.
+      final unitEmblemTraits = <String>{};
       for (final itemId in unit.itemIds) {
         final emTrait = set.emblemTraitFor(itemId);
-        if (emTrait != null && (!firstCopy || !champ.traits.contains(emTrait.id))) {
+        if (emTrait != null &&
+            !champ.traits.contains(emTrait.id) &&
+            unitEmblemTraits.add(emTrait.id)) {
           if (isS19Kda && emTrait.id == 'kda') {
             final prev = kdaStarsByChamp[unit.id] ?? 0;
             if (unit.starLevel > prev) kdaStarsByChamp[unit.id] = unit.starLevel;

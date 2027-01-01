@@ -930,7 +930,8 @@
           127.0,
           190.5,
           285.8
-        ]
+        ],
+        "signatureKey": "dianaOrbs"
       }
     },
     {
@@ -1115,7 +1116,8 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1851,7 +1853,8 @@
           260.0,
           390.0,
           585.0
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1940,7 +1943,8 @@
           250.0,
           375.0,
           562.5
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2303,7 +2307,8 @@
           250.0,
           375.0,
           562.5
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2808,7 +2813,8 @@
           296.0,
           444.0,
           666.0
-        ]
+        ],
+        "signatureKey": "brandBounce"
       }
     },
     {
@@ -3046,7 +3052,8 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -3407,7 +3414,8 @@
           1350.0
         ],
         "effects": [],
-        "customHandlerKey": "zed_clone"
+        "customHandlerKey": "zed_clone",
+        "signatureKey": "zedShadow"
       }
     },
     {
@@ -3456,7 +3464,8 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "signatureKey": "luxFinalSpark"
       },
       "traitBonusCount": 2
     }

@@ -29,6 +29,7 @@ import 'hex_grid.dart';
 import 'shop_manager.dart';
 import 'synergy_calculator.dart';
 import 'trait_mechanics.dart';
+import 'unit_stat_calculator.dart';
 
 class GameController extends ChangeNotifier {
   final SetDefinition set;
@@ -419,7 +420,15 @@ class GameController extends ChangeNotifier {
     }
     human.gold -= 4;
     final gained = ShopManager.addXp(human, 4);
-    showToast(gained > 0 ? 'Lên Cấp ${human.level}!' : '+4 XP');
+    if (match.activePortalId == 'reg_bandle' &&
+        human.level >= 6 &&
+        (human.traitStacks['reg_bandle_claimed'] ?? 0) == 0) {
+      human.traitStacks['reg_bandle_claimed'] = 1;
+      human.bonusMaxUnits += 1;
+      showToast('Bandle City: Đạt Cấp 6, +1 ô đội hình!');
+    } else {
+      showToast(gained > 0 ? 'Lên Cấp ${human.level}!' : '+4 XP');
+    }
     return true;
   }
 
@@ -503,12 +512,14 @@ class GameController extends ChangeNotifier {
   }
 
   bool equipItemOnUnit(UnitInstance unit, String itemId, {int? bagIndex}) {
-    final (preview, canEquip) = ShopManager.previewEquipResult(unit, itemId);
+    final (preview, canEquip) =
+        ShopManager.previewEquipResult(unit, itemId, set: set);
     final ok = ShopManager.equipItemOnUnit(
       human,
       unit,
       itemId,
       bagIndex: bagIndex,
+      set: set,
     );
     if (ok && preview != null) {
       if (match.phase == MatchPhase.combat &&
@@ -518,7 +529,21 @@ class GameController extends ChangeNotifier {
       }
       showToast('Đã trang bị ${ItemsData.displayNameFor(preview.id, set)}!');
     } else if (!canEquip) {
-      showToast('Tướng đã đầy 3 trang bị!');
+      final isDupEmblem = ShopManager.wouldDuplicateEmblemTrait(
+            unit,
+            itemId,
+            set,
+          ) ||
+          unit.itemIds.any((id) {
+            final def = ItemsData.byId(id);
+            if (def == null || !def.isComponent) return false;
+            final combined = ItemsData.combineItems(id, itemId);
+            return combined != null &&
+                ShopManager.wouldDuplicateEmblemTrait(unit, combined.id, set);
+          });
+      showToast(isDupEmblem
+          ? 'Tướng đã có Tộc/Hệ này!'
+          : 'Tướng đã đầy 3 trang bị!');
     }
     notifyListeners();
     return ok;
@@ -929,9 +954,27 @@ class GameController extends ChangeNotifier {
       match.round++;
       for (final p in match.alivePlayers) {
         final baseIncome = 5;
-        final portalGold = match.activePortalId == 'gold_portal' ? 3 : 0;
+        final portalGold = (match.activePortalId == 'gold_portal' ? 3 : 0) +
+            (match.activePortalId == 's10_multi_talent' ? 2 : 0) +
+            (match.activeGalaxyId == 'big_bang' ? 2 : 0);
         p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold;
-        ShopManager.addXp(p, match.activePortalId == 'xp_portal' ? 4 : 2);
+        final portalXp = (match.activePortalId == 'xp_portal' ||
+                    match.activePortalId == 's10_multi_talent' ||
+                    match.activeGalaxyId == 'big_bang'
+                ? 2
+                : 0) +
+            (match.activePortalId == 'reg_void' ? 3 : 0);
+        ShopManager.addXp(p, 2 + portalXp);
+        if (match.activeGalaxyId == 'trade_sector' ||
+            match.activePortalId == 'reg_ionia') {
+          p.freeRerolls += 1;
+        }
+        if (match.activePortalId == 'reg_bandle' &&
+            p.level >= 6 &&
+            (p.traitStacks['reg_bandle_claimed'] ?? 0) == 0) {
+          p.traitStacks['reg_bandle_claimed'] = 1;
+          p.bonusMaxUnits += 1;
+        }
         if (!p.shopLocked) {
           if (!p.isHuman && match.stage >= 2) {
             final prof = RankBotProfile.forRank(match.rankTier, match.rankDivision);
@@ -993,9 +1036,9 @@ class GameController extends ChangeNotifier {
       for (final pl in match.alivePlayers) {
         pl.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
+        pl.itemBag.add(ItemsData.standardComponentIds[
+            _rng.nextInt(ItemsData.standardComponentIds.length)]);
         if (portalId == 'reg_zaun') {
-          pl.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
           pl.itemBag.add('remover');
         }
       }
@@ -1091,172 +1134,99 @@ class GameController extends ChangeNotifier {
 
   void _applyAugment(PlayerState p, AugmentDefinition aug) {
     p.augmentIds.add(aug.id);
-    switch (aug.effectType) {
-      case AugmentEffectType.goldNow:
-        p.gold += aug.value.round();
-        if (aug.id == 's7_astral_gift' || aug.id == 's14_cypher_payout') {
-          p.freeRerolls += 2;
-        } else if (aug.id == 's12_charm_master' || aug.id == 's18_wisp_caller') {
-          p.freeRerolls += 3;
-        } else if (aug.id == 's16_quick_unlock') {
-          p.freeRerolls += 4;
-        } else if (aug.id == 's11_fortune_rain' || aug.id == 's17_celestial_gold') {
-          p.hp = (p.hp + 10).clamp(1, 125);
-          if (p.isHuman) humanTactician.displayHp = p.hp;
-        }
-      case AugmentEffectType.xpNow:
-        ShopManager.addXp(p, aug.value.round());
-      case AugmentEffectType.extraMaxUnits:
-        p.bonusMaxUnits += aug.value.round();
-        if (aug.id == 'pris_new_recruit') {
-          p.gold += 12;
-        }
-      case AugmentEffectType.bonusComponents:
-        for (int i = 0; i < aug.value.round(); i++) {
-          p.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        }
-      case AugmentEffectType.bonusInterestCap:
-        p.bonusInterestCap += aug.value.round();
-        p.gold += aug.id == 's9_leg_tahm' ? 22 : 16;
-      case AugmentEffectType.freeRerollsPerRound:
-        p.freeRerolls += aug.value.round();
-      case AugmentEffectType.hpRegenPlayer:
-        p.hp = (p.hp + aug.value.round()).clamp(1, 125);
-        if (p.isHuman) humanTactician.displayHp = p.hp;
-      case AugmentEffectType.bonusArtifact:
-        p.itemBag.add(ItemsData.artifactItems[
-            _rng.nextInt(ItemsData.artifactItems.length)].id);
-        if (aug.id == 's16_runeterra_relic') {
-          p.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        }
-      case AugmentEffectType.bonusRadiant:
-        p.itemBag.add(ItemsData.radiantItems[
-            _rng.nextInt(ItemsData.radiantItems.length)].id);
-        if (aug.id == 's9_leg_tf') {
-          for (int i = 0; i < 2; i++) {
-            p.itemBag.add(ItemsData.standardComponentIds[
-                _rng.nextInt(ItemsData.standardComponentIds.length)]);
-          }
-        } else if (aug.id == 's8_hero_anvil' || aug.id == 's17_cosmic_offering') {
-          p.gold += 10;
-        }
-      case AugmentEffectType.bonusSupport:
-        p.itemBag.add(ItemsData.supportItems[
-            _rng.nextInt(ItemsData.supportItems.length)].id);
-        if (aug.id == 's6_binary_airdrop') {
-          p.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-          p.itemBag.add(ItemsData.standardComponentIds[
-              _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        }
-      case AugmentEffectType.bonusShadow:
-        p.itemBag.add(ItemsData.shadowItems[
-            _rng.nextInt(ItemsData.shadowItems.length)].id);
-      case AugmentEffectType.bonusEmblem:
-        final em = ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
-        p.itemBag.add(em.id);
-        if (aug.id == 's9_leg_urf') {
-          p.gold += 8;
-        }
-      case AugmentEffectType.bonusFryingPan:
-        p.itemBag.add('frying_pan');
-        if (aug.value >= 2) {
-          p.itemBag.add('spatula');
-          if (aug.id == 'pris_pan_spatula_duo') {
-            p.itemBag.add('reforger');
-          }
-        } else {
-          p.gold += aug.id == 'gold_frying_pan' ? 6 : 8;
-        }
-      case AugmentEffectType.bonusDuplicator:
-        for (int i = 0; i < aug.value.round(); i++) {
-          p.itemBag.add('duplicator');
-        }
-        if (aug.id == 's9_leg_leesin') {
-          p.freeRerolls += 3;
-        } else if (aug.id == 's10_heartsteel_beat') {
-          p.gold += 18;
-        } else if (aug.id == 's15_crystal_gambit') {
-          p.gold += 20;
-        } else {
-          p.gold += 16;
-        }
-      case AugmentEffectType.bonusPowerSnax:
-        p.powerSnaxCount += aug.value.round();
-        if (aug.value >= 2) p.gold += 12;
-      case AugmentEffectType.bonusSeasonalItem:
-        final grp = aug.seasonalGroup ?? set.features.seasonalItemGroup;
-        final pool = grp != null
-            ? ItemsData.seasonalItemsFor(grp)
-            : ItemsData.artifactItems;
-        if (pool.isNotEmpty) {
+    if (aug.instantGold != 0) p.gold += aug.instantGold;
+    if (aug.instantXp != 0) ShopManager.addXp(p, aug.instantXp);
+    if (aug.instantFreeRerolls != 0) p.freeRerolls += aug.instantFreeRerolls;
+    if (aug.freeRerollsPerRound != 0) p.freeRerolls += aug.freeRerollsPerRound;
+    if (aug.instantPlayerHp != 0) {
+      p.hp = (p.hp + aug.instantPlayerHp).clamp(1, 125);
+      if (p.isHuman) humanTactician.displayHp = p.hp;
+    }
+    if (aug.bonusInterestCap != 0) p.bonusInterestCap += aug.bonusInterestCap;
+    if (aug.extraMaxUnits != 0) p.bonusMaxUnits += aug.extraMaxUnits;
+    if (aug.bonusPowerSnax != 0) p.powerSnaxCount += aug.bonusPowerSnax;
+    if (aug.prismaticQuestSteps != 0) {
+      p.prismaticQuestProgress += aug.prismaticQuestSteps;
+    }
+    for (int i = 0; i < aug.bonusComponents; i++) {
+      p.itemBag.add(ItemsData.standardComponentIds[
+          _rng.nextInt(ItemsData.standardComponentIds.length)]);
+    }
+    for (int i = 0; i < aug.bonusArtifacts; i++) {
+      p.itemBag.add(ItemsData.artifactItems[
+          _rng.nextInt(ItemsData.artifactItems.length)].id);
+    }
+    for (int i = 0; i < aug.bonusRadiants; i++) {
+      p.itemBag.add(ItemsData.radiantItems[
+          _rng.nextInt(ItemsData.radiantItems.length)].id);
+    }
+    for (int i = 0; i < aug.bonusSupports; i++) {
+      p.itemBag.add(ItemsData.supportItems[
+          _rng.nextInt(ItemsData.supportItems.length)].id);
+    }
+    for (int i = 0; i < aug.bonusShadows; i++) {
+      p.itemBag.add(ItemsData.shadowItems[
+          _rng.nextInt(ItemsData.shadowItems.length)].id);
+    }
+    for (int i = 0; i < aug.bonusDuplicators; i++) {
+      p.itemBag.add('duplicator');
+    }
+    for (int i = 0; i < aug.bonusSpatulas; i++) {
+      p.itemBag.add('spatula');
+    }
+    for (int i = 0; i < aug.bonusFryingPans; i++) {
+      p.itemBag.add('frying_pan');
+    }
+    for (int i = 0; i < aug.bonusReforgers; i++) {
+      p.itemBag.add('reforger');
+    }
+    if (aug.bonusSeasonalItems > 0) {
+      final grp = aug.seasonalGroup ?? set.features.seasonalItemGroup;
+      final pool = grp != null
+          ? ItemsData.seasonalItemsFor(grp)
+          : ItemsData.artifactItems;
+      if (pool.isNotEmpty) {
+        for (int i = 0; i < aug.bonusSeasonalItems; i++) {
           p.itemBag.add(pool[_rng.nextInt(pool.length)].id);
         }
-        if (aug.id == 's7_dragon_hoard') {
-          p.itemBag.add('duplicator');
-        } else if (aug.id == 's11_ink_arsenal') {
-          p.itemBag.add(ItemsData.artifactItems[
-              _rng.nextInt(ItemsData.artifactItems.length)].id);
-        } else if (aug.id == 's13_shimmer_empire') {
-          p.gold += 12;
-        } else if (aug.id == 's7_shimmer_crown') {
-          p.gold += 8;
+      }
+    }
+    for (int i = 0; i < aug.bonusEmblems; i++) {
+      if (aug.traitId != null) {
+        final matchingEmblems = ItemsData.emblems
+            .where((e) => set.emblemTraitFor(e.id)?.id == aug.traitId)
+            .toList();
+        if (matchingEmblems.isNotEmpty) {
+          p.itemBag.add(matchingEmblems[_rng.nextInt(matchingEmblems.length)].id);
+          continue;
         }
-      case AugmentEffectType.prismaticQuest:
-        p.prismaticQuestProgress += 1;
-        if (aug.id == 's19_quest_kda' || aug.id == 's19_quest_heartsteel') {
-          final matchingEmblems = ItemsData.emblems
-              .where((e) => set.emblemTraitFor(e.id)?.id == aug.traitId)
-              .toList();
-          final pick = matchingEmblems.isNotEmpty
-              ? matchingEmblems[_rng.nextInt(matchingEmblems.length)]
-              : ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
-          p.itemBag.add(pick.id);
-          if (aug.id == 's19_quest_heartsteel') {
-            p.gold += 25;
-          }
-        } else if (aug.id == 's19_quest_ionicspark') {
-          p.itemBag.add(ItemsData.radiantItems[
-              _rng.nextInt(ItemsData.radiantItems.length)].id);
+        if (set.getTrait(aug.traitId!) != null) {
+          p.itemBag.add('emblem_trait_${aug.traitId!}');
+          continue;
         }
-      case AugmentEffectType.hackedDual:
-        p.gold += aug.value.round();
-      case AugmentEffectType.heroBuff:
-        if (p.boardUnits.isNotEmpty) {
-          final UnitInstance top;
-          if (aug.id == 's8_hero_tank_titan') {
-            final sorted = List<UnitInstance>.from(p.boardUnits)
-              ..sort((a, b) {
-                final ca = set.getChampion(a.championId);
-                final cb = set.getChampion(b.championId);
-                final sa = ((ca?.range ?? 1) <= 1 ? 1000 : 0) +
-                    (ca?.hp ?? 500) +
-                    a.starLevel * 200;
-                final sb = ((cb?.range ?? 1) <= 1 ? 1000 : 0) +
-                    (cb?.hp ?? 500) +
-                    b.starLevel * 200;
-                return sb.compareTo(sa);
-              });
-            top = sorted.first;
-          } else {
-            final sorted = List<UnitInstance>.from(p.boardUnits)
-              ..sort((a, b) {
-                final sa = (set.getChampion(a.championId)?.cost ?? 1) * 10 +
-                    a.itemIds.length * 6 +
-                    a.starLevel * 8;
-                final sb = (set.getChampion(b.championId)?.cost ?? 1) * 10 +
-                    b.itemIds.length * 6 +
-                    b.starLevel * 8;
-                return sb.compareTo(sa);
-              });
-            top = sorted.first;
-          }
-          top.heroAugmentActive = true;
-        }
-      case AugmentEffectType.combatStats:
-        break;
+      }
+      final em = ItemsData.emblems[_rng.nextInt(ItemsData.emblems.length)];
+      p.itemBag.add(em.id);
+    }
+    if (aug.unlockInstantCount > 0 && set.features.hasUnlocks) {
+      final locked = set.champions
+          .where((c) => c.isUnlockable && !p.unlockedChampionIds.contains(c.id))
+          .take(aug.unlockInstantCount);
+      for (final c in locked) {
+        p.unlockedChampionIds.add(c.id);
+      }
+    }
+    if (aug.targetScope != AugmentTargetScope.team && p.boardUnits.isNotEmpty) {
+      final targets = UnitStatCalculator.selectHeroAugmentTargets(
+        p.boardUnits,
+        set,
+        p.augmentIds.map(AugmentsData.byId).whereType<AugmentDefinition>(),
+      );
+      final targetId = targets[aug.id];
+      final target = p.boardUnits.where((u) => u.id == targetId).firstOrNull;
+      if (target != null) {
+        target.heroAugmentActive = true;
+      }
     }
   }
 
@@ -2681,12 +2651,13 @@ class GameController extends ChangeNotifier {
       final winGold = (match.activePortalId == 'reg_noxus' && p.lastRoundResult == 'W') ? 2 : 0;
       p.gold += baseIncome + p.currentInterest + p.streakBonus + portalGold + winGold;
 
-      final xpGain = (match.activePortalId == 'xp_portal' ||
-              match.activePortalId == 's10_multi_talent' ||
-              match.activeGalaxyId == 'big_bang')
-          ? 4
-          : (match.activePortalId == 'reg_void' ? 3 : 2);
-      ShopManager.addXp(p, xpGain);
+      final portalXp = (match.activePortalId == 'xp_portal' ||
+                  match.activePortalId == 's10_multi_talent' ||
+                  match.activeGalaxyId == 'big_bang'
+              ? 2
+              : 0) +
+          (match.activePortalId == 'reg_void' ? 3 : 0);
+      ShopManager.addXp(p, 2 + portalXp);
 
       if (enteredNewStage && match.activePortalId == 'item_portal') {
         p.itemBag.add(ItemsData.standardComponentIds[
@@ -2695,7 +2666,10 @@ class GameController extends ChangeNotifier {
       if (enteredNewStage && match.activePortalId == 'reg_shadow') {
         p.itemBag.add('duplicator');
       }
-      if (match.activePortalId == 'reg_bandle' && p.level >= 6 && p.bonusMaxUnits == 0) {
+      if (match.activePortalId == 'reg_bandle' &&
+          p.level >= 6 &&
+          (p.traitStacks['reg_bandle_claimed'] ?? 0) == 0) {
+        p.traitStacks['reg_bandle_claimed'] = 1;
         p.bonusMaxUnits += 1;
       }
       if (match.activePortalId == 'reg_shurima' &&
@@ -2824,8 +2798,8 @@ class GameController extends ChangeNotifier {
 
       for (final aid in p.augmentIds) {
         final a = AugmentsData.byId(aid);
-        if (a?.effectType == AugmentEffectType.freeRerollsPerRound) {
-          p.freeRerolls += a!.value.round();
+        if (a != null && a.freeRerollsPerRound > 0) {
+          p.freeRerolls += a.freeRerollsPerRound;
         }
       }
 

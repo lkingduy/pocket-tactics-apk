@@ -1221,7 +1221,8 @@ class BoardPainter extends CustomPainter {
     String itemId, {
     Offset? anchorOverride,
   }) {
-    final (result, canEquip) = ShopManager.previewEquipResult(target, itemId);
+    final (result, canEquip) =
+        ShopManager.previewEquipResult(target, itemId, set: set);
     if (!canEquip || result == null) return;
     final center = anchorOverride ??
         layout.centerOf(target.boardRow!.toDouble(), target.boardCol!.toDouble());

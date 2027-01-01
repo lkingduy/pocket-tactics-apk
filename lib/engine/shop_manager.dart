@@ -6,6 +6,7 @@ import '../models/match_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
 import '../models/unit_instance.dart';
+import 'synergy_calculator.dart';
 
 class ShopManager {
   /// Authentic TFT pool sizes by shopTier (1..5).
@@ -772,11 +773,25 @@ class ShopManager {
     return combined;
   }
 
+  /// Returns true when equipping [candidateItemId] (emblem) would grant a trait
+  /// that [unit] already possesses innately or via an already-equipped emblem.
+  static bool wouldDuplicateEmblemTrait(
+    UnitInstance unit,
+    String candidateItemId,
+    SetDefinition? set,
+  ) {
+    if (set == null) return false;
+    final emTrait = set.emblemTraitFor(candidateItemId);
+    if (emTrait == null) return false;
+    return SynergyCalculator.effectiveTraitsOf(unit, set).contains(emTrait.id);
+  }
+
   /// Live craft preview when dragging/hovering [itemId] over [unit].
   static (ItemDefinition? result, bool canEquip) previewEquipResult(
     UnitInstance unit,
-    String itemId,
-  ) {
+    String itemId, {
+    SetDefinition? set,
+  }) {
     final item = ItemsData.byId(itemId);
     if (item == null) return (null, false);
     if (item.isConsumable) {
@@ -795,13 +810,21 @@ class ShopManager {
       );
       if (compIdx != -1) {
         final combined = ItemsData.combineItems(unit.itemIds[compIdx], itemId);
-        if (combined != null) return (combined, true);
+        if (combined != null) {
+          if (wouldDuplicateEmblemTrait(unit, combined.id, set)) {
+            return (null, false);
+          }
+          return (combined, true);
+        }
       }
     }
     final existingTG = unit.itemIds
         .any((id) => ItemsData.byId(id)?.passiveKey == 'thiefs_gloves');
     if (existingTG) return (null, false);
     if (item.passiveKey == 'thiefs_gloves' && unit.itemIds.isNotEmpty) {
+      return (null, false);
+    }
+    if (wouldDuplicateEmblemTrait(unit, itemId, set)) {
       return (null, false);
     }
     if (unit.itemIds.length < 3) return (item, true);
@@ -814,6 +837,7 @@ class ShopManager {
     String itemId, {
     bool fromBag = true,
     int? bagIndex,
+    SetDefinition? set,
   }) {
     final item = ItemsData.byId(itemId);
     if (item == null || item.isConsumable) return false;
@@ -848,11 +872,24 @@ class ShopManager {
         final existingComp = unit.itemIds[compIdx];
         final combined = ItemsData.combineItems(existingComp, itemId);
         if (combined != null) {
+          if (wouldDuplicateEmblemTrait(unit, combined.id, set)) {
+            if (!fromBag) {
+              player.itemBag.add(itemId);
+            }
+            return false;
+          }
           removeFromBag();
           unit.itemIds[compIdx] = combined.id;
           return true;
         }
       }
+    }
+
+    if (wouldDuplicateEmblemTrait(unit, itemId, set)) {
+      if (!fromBag) {
+        player.itemBag.add(itemId);
+      }
+      return false;
     }
 
     if (unit.itemIds.length < 3) {

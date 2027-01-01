@@ -354,14 +354,14 @@
     {
       "id": "dark_star",
       "name": "Hắc Tinh",
-      "description": "Hắc Tinh triệu hồi hố đen nuốt chửng kẻ địch khi còn dưới ngưỡng Máu tối đa và nhận thêm SMCK/SMPT.",
+      "description": "Hắc Tinh triệu hồi hố đen nuốt chửng kẻ địch dưới ngưỡng Máu tối đa và nhận thêm SMCK/SMPT.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Tướng Hắc Tinh triệu hồi một hố đen nuốt chửng kẻ địch khi chúng còn % 8% máu tối đa.",
+          "label": "Nuốt chửng dưới 8% Máu tối đa",
           "tier": "bronze",
           "bonus": {
             "hp": 220
@@ -369,7 +369,7 @@
         },
         {
           "count": 4,
-          "label": "VÀ họ nhận được 45% SMCK/SMPT.",
+          "label": "+45% SMCK/SMPT",
           "tier": "silver",
           "bonus": {
             "hp": 440
@@ -377,7 +377,7 @@
         },
         {
           "count": 6,
-          "label": "VÀ tướng Hắc Tinh mạnh nhất hóa siêu khổng lồ, nhận thêm 70% hiệu ứng từ Hắc Tinh, đồng thời tạo ra 2 Hố Đen Vũ Trụ nhỏ.",
+          "label": "Mạnh nhất hóa siêu khổng lồ (+70%)",
           "tier": "prismatic",
           "bonus": {
             "hp": 660
@@ -385,7 +385,7 @@
         },
         {
           "count": 9,
-          "label": "Tất cả tướng Hắc Tinh sẽ hóa siêu khổng lồ. Ở cấp 10, NUỐT CHỬNG TẤT CẢ.",
+          "label": "Tất cả hóa siêu khổng lồ",
           "tier": "prismatic",
           "bonus": {
             "hp": 880
@@ -494,14 +494,14 @@
     {
       "id": "fateweaver",
       "name": "Định Mệnh",
-      "description": "Thiên Phú: Tướng Định Mệnh sở hữu Chuẩn Xác. Các hiệu ứng theo xác suất trên kỹ năng sẽ được hưởng May Mắn. Nhận % Tỉ Lệ Chí Mạng và % Sát Thương Chí Mạng. Đòn chí mạng cũng trở nên May Mắn. May Mắn: Tính toán hai lần, lấy kết quả tốt hơn.",
+      "description": "Tướng Định Mệnh hưởng May Mắn trên xác suất kỹ năng và đòn chí mạng (lấy kết quả tốt hơn).",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Các hiệu ứng theo xác suất trên kỹ năng sẽ được hưởng May Mắn.",
+          "label": "Kỹ năng hưởng May Mắn (+20% TLCM)",
           "tier": "bronze",
           "bonus": {
             "critChance": 0.2,
@@ -510,7 +510,7 @@
         },
         {
           "count": 4,
-          "label": "Nhận 20% Tỉ Lệ Chí Mạng và 20% Sát Thương Chí Mạng. Đòn chí mạng cũng trở nên May Mắn.",
+          "label": "+35% TLCM, +22% ST; chí mạng May Mắn",
           "tier": "prismatic",
           "bonus": {
             "critChance": 0.35,
@@ -845,14 +845,14 @@
     {
       "id": "redeemer",
       "name": "Chuộc Tội",
-      "description": "Với mỗi tộc/hệ không phải duy nhất bạn đang kích hoạt, đội của bạn nhận được 2% Tốc Độ Đánh, 2 Giáp và Kháng Phép. Tốc Độ Đánh Toàn Đội: % Tốc đánh Chống Chịu Toàn Đội: Giáp/KP",
+      "description": "Mỗi tộc/hệ không độc nhất đang kích hoạt cho toàn đội +2% Tốc đánh, +2 Giáp và +2 Kháng Phép.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 1,
-          "label": "Với mỗi tộc/hệ không phải duy nhất bạn đang kích hoạt, đội của bạn nhận được 2% Tốc Độ Đánh, 2 Giáp và Kháng Phép.",
+          "label": "+25 KP, +6% Chống chịu & buff theo tộc/hệ",
           "tier": "gold",
           "bonus": {
             "mr": 25,
@@ -1888,7 +1888,8 @@
           195.0,
           292.5,
           438.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2453,7 +2454,8 @@
             "ratio": 0.35,
             "duration": 4.0
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2627,7 +2629,7 @@
       "ability": {
         "name": "Nộ Hóa Chất",
         "type": "aoeBlast",
-        "description": "Hồi lại (MáuSMPT) trong vòng 2 giây. Sau đó, gây 384 / 595.2 / 921.6 sát thương phép lên mục tiêu và kẻ địch liền kề, đồng thời áp dụng Tê Tái 30% lên chúng trong 2 giây.",
+        "description": "Hồi lại 384 / 595.2 / 921.6 Máu trong 2 giây, sau đó gây sát thương phép lên mục tiêu và kẻ địch liền kề kèm Tê Tái 30% trong 2 giây.",
         "power": 384,
         "isMagic": true,
         "radius": 1,
@@ -2644,6 +2646,12 @@
           384.0,
           595.2,
           921.6
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.2
+          }
         ]
       }
     },
@@ -2715,7 +2723,7 @@
       "ability": {
         "name": "Susan Phiêu Nhạc",
         "type": "aoeBlast",
-        "description": "Biến hình trong 6 giây, tạm thời nhận thêm 400/600 Máu tối đa, tiến vào trạng thái và gây (MáuSMPT) sát thương phép mỗi giây lên những kẻ địch liền kề.",
+        "description": "Biến hình trong 6 giây, nhận tạm 400 / 600 Máu tối đa và gây 283 / 424 / 637 sát thương phép mỗi giây lên kẻ địch liền kề.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -3674,7 +3682,7 @@
       "ability": {
         "name": "Tăng Trưởng",
         "type": "executeStrike",
-        "description": "Gây (MáuSMPT) sát thương phép lên kẻ địch thấp Máu nhất trong tầm và vĩnh viễn nhận 18/33 Máu tối đa. Nếu kẻ địch này bị hạ gục, tăng vĩnh viễn 40/70 Máu tối đa. (Thưởng Hiện Tại: + Máu).",
+        "description": "Gây 283 / 424 / 637 sát thương phép lên kẻ địch thấp Máu nhất và tăng vĩnh viễn 18 / 33 Máu tối đa (40 / 70 nếu hạ gục).",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -3790,7 +3798,8 @@
           600,
           900,
           1350
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -4102,7 +4111,7 @@
       "ability": {
         "name": "Chấn Động",
         "type": "knockupSlam",
-        "description": "Hồi (MáuSMPT) máu, sau đó hất tung kẻ địch liền kề trong thoáng chốc và gây 220 / 341 / 528 sát thương phép.",
+        "description": "Hồi lại 220 / 341 / 528 Máu, sau đó hất tung kẻ địch liền kề và gây sát thương phép.",
         "power": 220,
         "isMagic": true,
         "radius": 1,
@@ -4148,7 +4157,7 @@
       "ability": {
         "name": "Phòng Thủ Nâng Cao",
         "type": "shieldBuff",
-        "description": "Nhận (MáuSMPT) Lá Chắn và 15% Chống Chịu trong 4 giây. Trong thời gian tác dụng, gây 265 / 397.5 / 596.2 sát thương vật lý mỗi giây lên kẻ địch theo hình nón.",
+        "description": "Nhận 300 / 450 / 675 Lá Chắn và 15% Chống Chịu trong 4 giây, gây 265 / 397.5 / 596.2 sát thương vật lý mỗi giây theo hình nón.",
         "power": 265,
         "isMagic": false,
         "radius": 1,
@@ -4166,6 +4175,13 @@
           265.0,
           397.5,
           596.2
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.15,
+            "duration": 4.0
+          }
         ]
       }
     },

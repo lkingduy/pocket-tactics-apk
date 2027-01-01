@@ -63,14 +63,14 @@
     {
       "id": "ambusher",
       "name": "Phục Kích",
-      "description": "Sát thương kỹ năng của các tướng Phục Kích có thể chí mạng. Họ đồng thời nhận thêm Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng. 25% TLCM; 10% STCM 25% TLCM; 10% STCM; cũng như % Chống Chịu.",
+      "description": "Kỹ năng Phục Kích có thể chí mạng; nhận thêm Tỉ Lệ Chí Mạng, Sát Thương Chí Mạng và Chống Chịu ở mốc 5.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25% TLCM; 10% STCM",
+          "label": "+25% TLCM, +10% STCM",
           "tier": "bronze",
           "bonus": {
             "critChance": 0.25
@@ -78,7 +78,7 @@
         },
         {
           "count": 3,
-          "label": "35% TLCM; 20% STCM",
+          "label": "+35% TLCM, +20% STCM",
           "tier": "silver",
           "bonus": {
             "critChance": 0.35
@@ -86,7 +86,7 @@
         },
         {
           "count": 4,
-          "label": "45% TLCM; 25% STCM",
+          "label": "+45% TLCM, +25% STCM",
           "tier": "silver",
           "bonus": {
             "critChance": 0.45
@@ -94,7 +94,7 @@
         },
         {
           "count": 5,
-          "label": "55% TLCM; 25% STCM; cũng như 15% Chống Chịu",
+          "label": "+55% TLCM, +25% STCM, +15% Chống chịu",
           "tier": "prismatic",
           "bonus": {
             "critChance": 0.55,
@@ -472,14 +472,14 @@
     {
       "id": "enforcer",
       "name": "Cảnh Binh",
-      "description": "Đầu giao tranh, tướng Cảnh Binh nhận Lá Chắn và Khuếch Đại Sát Thương, đồng thời truy nã kẻ địch nhiều Máu nhất khiến chúng chịu thêm sát thương.",
+      "description": "Đầu giao tranh, Cảnh Binh nhận Máu, Tốc Đánh và truy nã kẻ địch nhiều Máu nhất.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "1 tướng; % Máu, 12% Khuếch đại ST",
+          "label": "Truy nã 1 địch: +90 Máu, +30% TĐ",
           "tier": "bronze",
           "bonus": {
             "hp": 90,
@@ -488,7 +488,7 @@
         },
         {
           "count": 4,
-          "label": "2 tướng; % Máu, 20% Khuếch đại ST",
+          "label": "Truy nã 2 địch: +150 Máu, +30% TĐ",
           "tier": "silver",
           "bonus": {
             "hp": 150,
@@ -497,7 +497,7 @@
         },
         {
           "count": 6,
-          "label": "4 tướng; % Máu, 33% Khuếch đại ST",
+          "label": "Truy nã 4 địch: +225 Máu, +30% TĐ",
           "tier": "prismatic",
           "bonus": {
             "hp": 225,
@@ -506,7 +506,7 @@
         },
         {
           "count": 8,
-          "label": "5 tướng; % Máu, 50% Khuếch đại ST",
+          "label": "Truy nã 5 địch: +300 Máu, +30% TĐ",
           "tier": "prismatic",
           "bonus": {
             "hp": 300,
@@ -515,7 +515,7 @@
         },
         {
           "count": 10,
-          "label": "TẤT CẢ kẻ địch; % Máu, 150% Khuếch đại ST; Bắt Đầu Giao Tranh: Tịch thu mọi trang bị của kẻ địch!",
+          "label": "Truy nã tất cả: +750 Máu, +30% TĐ",
           "tier": "prismatic",
           "bonus": {
             "hp": 750,
@@ -1055,14 +1055,14 @@
     {
       "id": "visionary",
       "name": "Tiên Tri",
-      "description": "Mỗi khi tướng Tiên Tri nhận Năng Lượng, họ nhận thêm một lượng nhỏ nữa. 25% Mana 25% Mana, các Kỹ Năng sẽ hồi máu cho một đồng minh bằng % sát thương đã gây ra",
+      "description": "Tiên Tri nhận thêm Năng lượng từ mọi nguồn và tăng SMPT (+10 / +20 / +30 / +50). Mốc 8 hồi máu đồng minh bằng 20% ST.",
       "color": "#FACC15",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "25% Mana",
+          "label": "+25% Mana (+2 Mana/s, +10 SMPT)",
           "tier": "bronze",
           "bonus": {
             "manaPerSec": 2.0,
@@ -1071,7 +1071,7 @@
         },
         {
           "count": 4,
-          "label": "50% Mana",
+          "label": "+50% Mana (+4 Mana/s, +20 SMPT)",
           "tier": "silver",
           "bonus": {
             "manaPerSec": 4.0,
@@ -1080,7 +1080,7 @@
         },
         {
           "count": 6,
-          "label": "80% Mana",
+          "label": "+80% Mana (+6 Mana/s, +30 SMPT)",
           "tier": "prismatic",
           "bonus": {
             "manaPerSec": 6.0,
@@ -1089,7 +1089,7 @@
         },
         {
           "count": 8,
-          "label": "100% Mana, các Kỹ Năng sẽ hồi máu cho một đồng minh bằng 20% sát thương đã gây ra",
+          "label": "+100% Mana & hồi 20% ST",
           "tier": "prismatic",
           "bonus": {
             "manaPerSec": 8.0,
@@ -2318,6 +2318,11 @@
         ],
         "effects": [
           {
+            "type": "allyShield",
+            "ratio": 0.18,
+            "count": 3
+          },
+          {
             "type": "allyHeal",
             "ratio": 0.15,
             "count": 2
@@ -2562,7 +2567,8 @@
           600,
           900,
           1350
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {

@@ -712,14 +712,14 @@
     {
       "id": "space_pirate",
       "name": "Không Tặc",
-      "description": "Có tỉ lệ rơi ra thêm vật phẩm khi Không Tặc hạ sát đối thủ. 50% rơi ra 1 vàng và null% rơi ra 1 trang bị",
+      "description": "Khi Không Tặc hạ gục kẻ địch: 50% tỉ lệ rơi 1 vàng; ở mốc 4 có thêm 33% tỉ lệ rơi 1 trang bị.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "50% rơi ra 1 vàng",
+          "label": "50% rơi 1 vàng",
           "tier": "bronze",
           "bonus": {
             "hp": 80,
@@ -728,7 +728,7 @@
         },
         {
           "count": 4,
-          "label": "và 33% rơi ra 1 trang bị",
+          "label": "50% rơi 1 vàng & 33% rơi 1 trang bị",
           "tier": "gold",
           "bonus": {
             "hp": 160,
@@ -1070,7 +1070,8 @@
           244.0,
           378.0,
           586.0
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1342,7 +1343,8 @@
           390.0,
           585.0,
           877.5
-        ]
+        ],
+        "signatureKey": "ekkoChrono"
       }
     },
     {
@@ -1615,7 +1617,8 @@
           265.0,
           397.5,
           596.2
-        ]
+        ],
+        "signatureKey": "ahriBoomerang"
       }
     },
     {
@@ -1800,7 +1803,8 @@
           595.2,
           921.6
         ],
-        "effects": []
+        "effects": [],
+        "signatureKey": "dariusDunk"
       }
     },
     {
@@ -2086,7 +2090,8 @@
           265.0,
           397.5,
           596.2
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2182,7 +2187,8 @@
             "targetMode": "ally",
             "count": 2
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2227,7 +2233,8 @@
           283.0,
           438.7,
           679.2
-        ]
+        ],
+        "signatureKey": "sniperLock"
       }
     },
     {
@@ -2403,7 +2410,8 @@
           195.0,
           292.5,
           438.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2492,7 +2500,8 @@
           335.0,
           519.2,
           804.0
-        ]
+        ],
+        "signatureKey": "asheCrystalArrow"
       }
     },
     {
@@ -2626,7 +2635,8 @@
           195.0,
           292.5,
           438.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2670,7 +2680,8 @@
           475.0,
           712.5,
           1068.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2926,8 +2937,8 @@
         "power": 240,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "disarm",
+        "ccDuration": 2.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3418,7 +3429,8 @@
             "targetMode": "self",
             "count": 1
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -3462,8 +3474,7 @@
           172.0,
           266.6,
           412.8
-        ],
-        "customHandlerKey": "zed_clone"
+        ]
       }
     }
   ]

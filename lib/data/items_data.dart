@@ -1142,29 +1142,30 @@ class ItemsData {
     if (item == null) return const [];
     final s = item.stats;
     final pills = <String>[];
-    if (s.hp != 0) pills.add('+${s.hp.round()} Máu');
-    if (s.ad != 0) pills.add('+${s.ad.round()} SMCK');
-    if (s.ap != 0) pills.add('+${s.ap.round()} SMPT');
+    String fmt(int v) => v >= 0 ? '+$v' : '$v';
+    if (s.hp != 0) pills.add('${fmt(s.hp.round())} Máu');
+    if (s.ad != 0) pills.add('${fmt(s.ad.round())} SMCK');
+    if (s.ap != 0) pills.add('${fmt(s.ap.round())} SMPT');
     if (s.attackSpeed != 0) {
-      pills.add('+${(s.attackSpeed * 100).round()}% Tốc đánh');
+      pills.add('${fmt((s.attackSpeed * 100).round())}% Tốc đánh');
     }
-    if (s.armor != 0) pills.add('+${s.armor.round()} Giáp');
-    if (s.mr != 0) pills.add('+${s.mr.round()} Kháng phép');
+    if (s.armor != 0) pills.add('${fmt(s.armor.round())} Giáp');
+    if (s.mr != 0) pills.add('${fmt(s.mr.round())} Kháng phép');
     if (s.critChance != 0) {
-      pills.add('+${(s.critChance * 100).round()}% Chí mạng');
+      pills.add('${fmt((s.critChance * 100).round())}% Chí mạng');
     }
     if (s.lifesteal != 0) {
-      pills.add('+${(s.lifesteal * 100).round()}% Hút máu TP');
+      pills.add('${fmt((s.lifesteal * 100).round())}% Hút máu TP');
     }
-    if (s.startMana != 0) pills.add('+${s.startMana.round()} Mana đầu');
-    if (s.manaPerSec != 0) pills.add('+${s.manaPerSec.round()} Mana/s');
+    if (s.startMana != 0) pills.add('${fmt(s.startMana.round())} Mana đầu');
+    if (s.manaPerSec != 0) pills.add('${fmt(s.manaPerSec.round())} Mana/s');
     if (s.damageAmp != 0) {
-      pills.add('+${(s.damageAmp * 100).round()}% Khuếch đại ST');
+      pills.add('${fmt((s.damageAmp * 100).round())}% Khuếch đại ST');
     }
     if (s.damageReduction != 0) {
-      pills.add('+${(s.damageReduction * 100).round()}% Giảm ST');
+      pills.add('${fmt((s.damageReduction * 100).round())}% Giảm ST');
     }
-    if (s.shield != 0) pills.add('+${s.shield.round()} Khiên');
+    if (s.shield != 0) pills.add('${fmt(s.shield.round())} Khiên');
     if (item.isCrown) pills.add('+1 ô đội hình');
     return pills;
   }

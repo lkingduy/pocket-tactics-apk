@@ -242,7 +242,8 @@ enum CcType {
   knockup,
   freeze,
   chill,
-  taunt;
+  taunt,
+  disarm;
 
   static CcType fromString(String value) {
     return switch (value) {
@@ -251,6 +252,7 @@ enum CcType {
       'freeze' => CcType.freeze,
       'chill' => CcType.chill,
       'taunt' => CcType.taunt,
+      'disarm' => CcType.disarm,
       _ => CcType.none,
     };
   }
@@ -756,6 +758,9 @@ class AbilityDefinition {
   final List<double>? starScaling;
   final List<AbilityEffectSpec> effects;
   final String? customHandlerKey;
+  final String? signatureKey;
+  final bool? dealsDamage;
+  final String? castMode;
 
   const AbilityDefinition({
     required this.name,
@@ -778,6 +783,9 @@ class AbilityDefinition {
     this.starScaling,
     this.effects = const [],
     this.customHandlerKey,
+    this.signatureKey,
+    this.dealsDamage,
+    this.castMode,
   });
 
   /// Returns authentic `[1★, 2★, 3★]` scaled power when available, extrapolating
@@ -835,6 +843,9 @@ class AbilityDefinition {
               .map((e) => AbilityEffectSpec.fromJson(e as Map<String, dynamic>))
               .toList(),
       customHandlerKey: json['customHandlerKey'] as String?,
+      signatureKey: json['signatureKey'] as String?,
+      dealsDamage: json['dealsDamage'] as bool?,
+      castMode: json['castMode'] as String?,
     );
   }
 
@@ -860,6 +871,9 @@ class AbilityDefinition {
         if (effects.isNotEmpty)
           'effects': effects.map((e) => e.toJson()).toList(),
         if (customHandlerKey != null) 'customHandlerKey': customHandlerKey,
+        if (signatureKey != null) 'signatureKey': signatureKey,
+        if (dealsDamage != null) 'dealsDamage': dealsDamage,
+        if (castMode != null) 'castMode': castMode,
       };
 }
 

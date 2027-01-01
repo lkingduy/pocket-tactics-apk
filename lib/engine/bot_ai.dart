@@ -3741,14 +3741,14 @@ class BotAI {
         final teamKeys = currentTeamItemKeys();
         final target = bestUnitForCompleted(itemId, teamKeys);
         if (target != null && canAcceptItem(target, itemId)) {
-          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
         }
       }
       for (final itemId in tgItems) {
         final teamKeys = currentTeamItemKeys();
         final target = bestUnitForCompleted(itemId, teamKeys);
         if (target != null && canAcceptItem(target, itemId)) {
-          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
         }
       }
 
@@ -3759,7 +3759,7 @@ class BotAI {
       for (final itemId in emblems) {
         final target = bestUnitForEmblem(itemId, allowMainCarry: false);
         if (target != null && canAcceptItem(target, itemId)) {
-          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
         }
       }
     }
@@ -3863,7 +3863,7 @@ class BotAI {
           bestUnitForCrown(bestResId) == null) {
         bot.itemBag.add(bestResId);
       } else {
-        ShopManager.equipItemOnUnit(bot, bestTarget, bestResId, fromBag: false);
+        ShopManager.equipItemOnUnit(bot, bestTarget, bestResId, fromBag: false, set: set);
       }
       existingKeys.add(_canonicalItemKey(bestResId));
     }
@@ -3961,7 +3961,7 @@ class BotAI {
           bot.itemBag.add(step.resId);
         } else {
           ShopManager.equipItemOnUnit(bot, step.target, step.resId,
-              fromBag: false);
+              fromBag: false, set: set);
         }
       }
       final sortedRemove = usedBagIndices.toList()
@@ -3978,7 +3978,7 @@ class BotAI {
     for (final itemId in remEmblems) {
       final target = bestUnitForEmblem(itemId, allowMainCarry: true);
       if (target != null && canAcceptItem(target, itemId)) {
-        ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+        ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
       }
     }
 
@@ -4012,7 +4012,7 @@ class BotAI {
             for (final eid in postEmblems) {
               final target = bestUnitForEmblem(eid, allowMainCarry: true);
               if (target != null && canAcceptItem(target, eid)) {
-                ShopManager.equipItemOnUnit(bot, target, eid, fromBag: true);
+                ShopManager.equipItemOnUnit(bot, target, eid, fromBag: true, set: set);
               }
             }
           }
@@ -4114,7 +4114,7 @@ class BotAI {
       bot.itemBag.add(emblemId);
       final target = bestUnitForEmblem(emblemId, allowMainCarry: true);
       if (target != null && canAcceptItem(target, emblemId)) {
-        ShopManager.equipItemOnUnit(bot, target, emblemId, fromBag: true);
+        ShopManager.equipItemOnUnit(bot, target, emblemId, fromBag: true, set: set);
       }
     }
 
@@ -4125,7 +4125,7 @@ class BotAI {
     for (final itemId in crowns) {
       final target = bestUnitForCrown(itemId);
       if (target != null && canAcceptItem(target, itemId)) {
-        ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+        ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
       }
     }
 
@@ -4168,7 +4168,7 @@ class BotAI {
           }
         }
         if (target != null) {
-          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true);
+          ShopManager.equipItemOnUnit(bot, target, itemId, fromBag: true, set: set);
         }
       }
     }

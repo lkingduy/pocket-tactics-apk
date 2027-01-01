@@ -255,12 +255,113 @@ class TraitMechanics {
     return u.traits.contains(mechKey);
   }
 
+  /// Executes data-driven [TraitMechanicSpec] static bonuses when `tierParams` are defined.
+  /// Returns the set of `mechanicKey`s handled directly by spec so legacy fallbacks skip them.
+  static Set<String> _applySpecSpawnStats(
+    CombatUnit u,
+    List<ActiveTraitMechanic> activeSpecs,
+  ) {
+    final handled = <String>{};
+    final isFront = u.team == 0 ? u.row <= 5 : u.row >= 2;
+    for (final active in activeSpecs) {
+      final spec = active.spec;
+      if (spec.tierParams.isEmpty || spec.trigger != 'static') continue;
+      final mk = active.trait.mechanicKey;
+      final matchesTrait = u.traits.contains(active.trait.id);
+      final inScope = switch (spec.scope) {
+        'team' => true,
+        'frontline' => isFront && matchesTrait,
+        'backline' => !isFront && matchesTrait,
+        'spotlight' => u.onSpotlight,
+        _ => matchesTrait,
+      };
+      if (mk != null && mk.isNotEmpty) handled.add(mk);
+      if (!inScope) continue;
+      final p = spec.paramsForTier(active.tierIndex);
+      if (p.isEmpty) continue;
+      final hpAdd = (p['hp'] ?? 0) + u.maxHp * (p['hpPct'] ?? 0);
+      if (hpAdd != 0) {
+        u.maxHp = max(100.0, u.maxHp + hpAdd);
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+      u.ad += p['ad'] ?? 0;
+      u.ap += p['ap'] ?? 0;
+      final asAdd = p['attackSpeed'] ?? 0;
+      if (asAdd != 0) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asAdd)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
+      u.armor += p['armor'] ?? 0;
+      u.mr += p['mr'] ?? 0;
+      final sh = (p['shield'] ?? 0) + u.maxHp * (p['shieldMaxHpPct'] ?? 0);
+      if (sh > 0) u.shield += sh * u.healingShieldMult;
+      if (p.containsKey('lifesteal')) {
+        u.lifesteal = (u.lifesteal + p['lifesteal']!).clamp(0.0, 0.85);
+      }
+      if (p.containsKey('critChance')) {
+        u.critChance = (u.critChance + p['critChance']!).clamp(0.0, 1.0);
+      }
+      u.critDamage += p['critDamage'] ?? 0;
+      u.manaPerSec += p['manaPerSec'] ?? 0;
+      u.damageAmp += p['damageAmp'] ?? 0;
+      if (p.containsKey('damageReduction')) {
+        u.damageReduction =
+            (u.damageReduction + p['damageReduction']!).clamp(0.0, 0.72);
+      }
+      if (p.containsKey('dodgeChance')) {
+        u.dodgeChance = max(u.dodgeChance, p['dodgeChance']!);
+      }
+      if (p.containsKey('flatDamageBlock')) {
+        u.flatDamageBlock = max(u.flatDamageBlock, p['flatDamageBlock']!);
+      }
+      if (p.containsKey('maxHitDamageCap')) {
+        u.maxHitDamageCap = p['maxHitDamageCap']!;
+      }
+      if (p.containsKey('trueDamageRatio')) {
+        u.trueDamageRatio = max(u.trueDamageRatio, p['trueDamageRatio']!);
+      }
+      if (p.containsKey('sniperBonusPerHex')) {
+        u.sniperBonusPerHex = max(u.sniperBonusPerHex, p['sniperBonusPerHex']!);
+      }
+      if (p.containsKey('extraStrikeChance')) {
+        u.extraStrikeChance = max(u.extraStrikeChance, p['extraStrikeChance']!);
+      }
+      if (p.containsKey('duelistAsPerStack')) {
+        u.duelistAsPerStack = p['duelistAsPerStack']!;
+      }
+      if (p.containsKey('rangerAsBonus')) {
+        u.rangerAsBonus = p['rangerAsBonus']!;
+      }
+      if (p.containsKey('executeThreshold')) {
+        u.executeThreshold = max(u.executeThreshold, p['executeThreshold']!);
+      }
+      if (p.containsKey('healingShieldMult')) {
+        u.healingShieldMult = max(u.healingShieldMult, p['healingShieldMult']!);
+      }
+      if (p.containsKey('maxManaMult')) {
+        u.maxMana = max(20.0, u.maxMana * p['maxManaMult']!);
+      }
+      if (p.containsKey('maxManaFlat')) {
+        u.maxMana = max(20.0, u.maxMana + p['maxManaFlat']!);
+      }
+      if (p.containsKey('ccImmuneSec')) {
+        u.ccImmuneTimer = max(u.ccImmuneTimer, p['ccImmuneSec']!);
+      }
+      if ((p['spellCrit'] ?? 0) > 0) u.hasSpellCrit = true;
+      if ((p['fullMana'] ?? 0) > 0) u.mana = u.maxMana;
+    }
+    return handled;
+  }
+
   /// Applies per-unit spawn stats driven by active team mechanics and permanent trait stacks.
   static void applySpawnStats(
     CombatUnit u,
     Map<String, int> teamMechs, {
     required bool isTeamWideWild4,
     Map<String, Set<String>> mechTraitIds = const {},
+    List<ActiveTraitMechanic> activeSpecs = const [],
+    Map<String, StatBonus> jsonBonusByMech = const {},
     int activeTraitCount = 0,
     bool hasTeamDragon = false,
     bool isSet19Kda = false,
@@ -272,18 +373,24 @@ class TraitMechanics {
     int crewDeployedCount = 0,
     String? activePortalId,
   }) {
-    bool has(String tid) => u.traits.contains(tid);
+    final specHandled = _applySpecSpawnStats(u, activeSpecs);
     bool hasMech(String mk) => unitHasMechanic(u, mk, mechTraitIds);
-    int mech(String key) => teamMechs[key] ?? 0;
+    int mech(String key) => specHandled.contains(key) ? 0 : (teamMechs[key] ?? 0);
+    bool jsonHas(String mk, double Function(StatBonus b) sel) {
+      final b = jsonBonusByMech[mk];
+      return b != null && sel(b).abs() > 0.0001;
+    }
+    bool specHasAtom(String mk, String atom) =>
+        activeSpecs.any((s) => s.trait.mechanicKey == mk && s.spec.atom == atom);
 
     // Robot: start combat with full Mana!
-    if (mech('robot_fullmana') > 0 && has('robot')) {
+    if (mech('robot_fullmana') > 0 && hasMech('robot_fullmana')) {
       u.mana = u.maxMana;
     }
 
     // Yordle (S1 dodge) & Cloud (S2 dodge)
     final yDodge = mech('yordle_dodge');
-    if (yDodge > 0 && (hasMech('yordle_dodge') || has('yordle') || has('sprykin'))) {
+    if (yDodge > 0 && hasMech('yordle_dodge')) {
       u.dodgeChance = max(u.dodgeChance, yDodge >= 2 ? 0.60 : 0.30);
     }
     final cDodge = mech('cloud_dodge');
@@ -297,7 +404,7 @@ class TraitMechanics {
     }
 
     // Dragon (S1): 75% magic damage reduction!
-    if (mech('s1_dragon') > 0 && has('dragon')) {
+    if (mech('s1_dragon') > 0 && hasMech('s1_dragon')) {
       u.magicDamageReduction = max(u.magicDamageReduction, 0.75);
     }
 
@@ -312,49 +419,43 @@ class TraitMechanics {
 
     // Crystal (S2): cap maximum damage taken per hit
     final crTier = mech('crystal_cap');
-    if (crTier > 0 && has('crystal')) {
+    if (crTier > 0 && hasMech('crystal_cap')) {
       u.maxHitDamageCap = crTier >= 2 ? 60.0 : 100.0;
     }
 
     // Avatar (S2 Lux): empowered elemental incarnation (+30 AP & +2 mana/s)
     if (mech('avatar') > 0 && hasMech('avatar')) {
-      u.ap += 30.0;
-      u.manaPerSec += 2.0;
+      if (!jsonHas('avatar', (b) => b.ap)) u.ap += 30.0;
+      if (!jsonHas('avatar', (b) => b.manaPerSec)) u.manaPerSec += 2.0;
     }
 
     // Mercenary (S3 Gangplank/Miss Fortune): upgraded abilities (+15% damageAmp, +20 AP)
     if (mech('mercenary_s3') > 0 && hasMech('mercenary_s3')) {
-      u.damageAmp += 0.15;
-      u.ap += 20.0;
+      if (!jsonHas('mercenary_s3', (b) => b.damageAmp)) u.damageAmp += 0.15;
+      if (!jsonHas('mercenary_s3', (b) => b.ap)) u.ap += 20.0;
     }
 
     // Sniper / Deadeye / Longshot / Swiftshot: bonus damage per hex distance
     final snTier = mech('sniper');
-    if (snTier > 0 &&
-        (hasMech('sniper') ||
-            has('sniper') ||
-            has('deadeye') ||
-            has('longshot') ||
-            has('swiftshot') ||
-            has('recon'))) {
+    if (snTier > 0 && hasMech('sniper')) {
       u.sniperBonusPerHex = 0.08 * snTier;
     }
 
     // Blademaster / Multistriker extra strike chance
     final bmTier = mech('blademaster_extra');
-    if (bmTier > 0 && (hasMech('blademaster_extra') || has('blademaster') || has('multistriker'))) {
+    if (bmTier > 0 && hasMech('blademaster_extra')) {
       u.extraStrikeChance = bmTier >= 3 ? 0.65 : (bmTier == 2 ? 0.45 : 0.30);
     }
 
     // Void (S1/S3) & Void Born true damage
     final vtTier = mech('void_truedmg');
-    if (vtTier > 0 && (hasMech('void_truedmg') || has('void') || has('void_born'))) {
+    if (vtTier > 0 && hasMech('void_truedmg')) {
       u.trueDamageRatio = max(u.trueDamageRatio, vtTier >= 2 ? 0.45 : 0.25);
     }
 
     // Bastion (double AR/MR for first 10s)
     final basTier = mech('bastion');
-    if (basTier > 0 && (hasMech('bastion') || has('bastion') || has('celestial_guard') || has('rock'))) {
+    if (basTier > 0 && hasMech('bastion')) {
       u.bastionActive = true;
       u.bastionBonusArmor = 25.0 * basTier;
       u.bastionBonusMr = 25.0 * basTier;
@@ -363,14 +464,7 @@ class TraitMechanics {
     }
 
     // Executioner / Reaper / Vanquisher / Ambusher: spell crit
-    if (mech('executioner') > 0 &&
-        (hasMech('executioner') ||
-            has('executioner') ||
-            has('reaper') ||
-            has('vanquisher') ||
-            has('ambusher') ||
-            has('fateweaver') ||
-            has('supreme_cells'))) {
+    if (mech('executioner') > 0 && hasMech('executioner')) {
       u.hasSpellCrit = true;
     }
 
@@ -383,7 +477,7 @@ class TraitMechanics {
         3 => 0.35,
         _ => 0.60,
       };
-    } else {
+    } else if (!specHandled.contains('duelist')) {
       u.duelistAsPerStack = 0.0;
     }
 
@@ -398,11 +492,11 @@ class TraitMechanics {
     }
 
     // Astro / Family: reduced maxMana (scaled by Family tier 3/4/5!)
-    if (mech('astro') > 0 && has('astro')) {
+    if (mech('astro') > 0 && hasMech('astro')) {
       u.maxMana = max(20.0, u.maxMana - 25.0);
     }
     final famTier = mech('family');
-    if (famTier > 0 && has('family')) {
+    if (famTier > 0 && hasMech('family')) {
       final mult = famTier >= 3 ? 0.60 : (famTier == 2 ? 0.70 : 0.75);
       u.maxMana = max(20.0, u.maxMana * mult);
     }
@@ -415,7 +509,7 @@ class TraitMechanics {
 
     // Cavalier (S7): damage reduction for Cavaliers
     final cavTier = mech('cavalier');
-    if (cavTier > 0 && has('cavalier')) {
+    if (cavTier > 0 && hasMech('cavalier') && !jsonHas('cavalier', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.10 + 0.05 * cavTier).clamp(0.0, 0.70);
     }
 
@@ -431,7 +525,7 @@ class TraitMechanics {
 
     // Scalescorn (S7): bonus damage amp when no Dragon on team
     final scTier = mech('scalescorn');
-    if (scTier > 0 && has('scalescorn') && !hasTeamDragon) {
+    if (scTier > 0 && hasMech('scalescorn') && !hasTeamDragon) {
       u.scalescornEligible = true;
       u.damageReduction = (u.damageReduction + 0.15).clamp(0.0, 0.65);
     }
@@ -444,39 +538,45 @@ class TraitMechanics {
 
     // Desert (S2): armor shred on attacks via bonus damageAmp proxy
     final desTier = mech('desert');
-    if (desTier > 0 && has('desert')) {
+    if (desTier > 0 && hasMech('desert') && !jsonHas('desert', (b) => b.damageAmp)) {
       u.damageAmp += 0.08 * desTier;
     }
 
     // Form Swapper / Strategist / Sage positional bonuses (front vs back)
     final isFront = u.team == 0 ? u.row <= 5 : u.row >= 2;
-    if (mech('form_swapper') > 0 && (hasMech('form_swapper') || has('form_swapper') || has('transformer'))) {
+    if (mech('form_swapper') > 0 && hasMech('form_swapper')) {
       if (isFront) {
-        u.armor += 35;
-        u.mr += 35;
-        u.damageReduction = (u.damageReduction + 0.15).clamp(0.0, 0.65);
+        if (!jsonHas('form_swapper', (b) => b.armor)) u.armor += 35;
+        if (!jsonHas('form_swapper', (b) => b.mr)) u.mr += 35;
+        if (!jsonHas('form_swapper', (b) => b.damageReduction)) {
+          u.damageReduction = (u.damageReduction + 0.15).clamp(0.0, 0.65);
+        }
       } else {
-        u.damageAmp += 0.24;
+        if (!jsonHas('form_swapper', (b) => b.damageAmp)) u.damageAmp += 0.24;
       }
     }
-    if (mech('strategist') > 0 && has('strategist')) {
+    if (mech('strategist') > 0 && hasMech('strategist')) {
       if (isFront) {
-        u.shield += 260 * u.healingShieldMult;
+        if (!jsonHas('strategist', (b) => b.shield)) {
+          u.shield += 260 * u.healingShieldMult;
+        }
       } else {
-        u.ap += 35;
+        if (!jsonHas('strategist', (b) => b.ap)) u.ap += 35;
       }
     }
-    if (mech('sage') > 0 && has('sage')) {
+    if (mech('sage') > 0 && hasMech('sage')) {
       if (isFront) {
-        u.lifesteal = (u.lifesteal + 0.20).clamp(0.0, 0.80);
+        if (!jsonHas('sage', (b) => b.lifesteal)) {
+          u.lifesteal = (u.lifesteal + 0.20).clamp(0.0, 0.80);
+        }
       } else {
-        u.ap += 30;
+        if (!jsonHas('sage', (b) => b.ap)) u.ap += 30;
       }
     }
 
     // Cybernetic (bonus HP & AD when holding an item)
     final cybTier = mech('cybernetic');
-    if (cybTier > 0 && has('cybernetic') && u.itemIds.isNotEmpty) {
+    if (cybTier > 0 && hasMech('cybernetic') && u.itemIds.isNotEmpty) {
       u.maxHp += 260.0 * cybTier;
       u.hp = u.maxHp;
       u.displayHp = u.maxHp;
@@ -484,66 +584,82 @@ class TraitMechanics {
     }
 
     // Threat: inherently stronger stats
-    if (mech('threat') > 0 && has('threat')) {
-      u.maxHp += 150;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.ad += 15;
-      u.ap += 15;
+    if (mech('threat') > 0 && hasMech('threat')) {
+      if (!jsonHas('threat', (b) => b.hp)) {
+        u.maxHp += 150;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+      if (!jsonHas('threat', (b) => b.ad)) u.ad += 15;
+      if (!jsonHas('threat', (b) => b.ap)) u.ap += 15;
     }
 
     // Shadow (S2) opening surge
-    if (mech('shadow') > 0 && has('shadow')) {
+    if (mech('shadow') > 0 &&
+        hasMech('shadow') &&
+        !jsonHas('shadow', (b) => b.damageAmp)) {
       u.damageAmp += 0.30;
     }
 
     // S12 Dragon burn & wound
-    if (mech('s12_dragon') > 0 && has('dragon')) {
+    if (mech('s12_dragon') > 0 && hasMech('s12_dragon')) {
       u.hasBurn = true;
     }
 
-    // Vanguard opening shield
+    // Vanguard opening shield ONLY for shield-atom Vanguard seasons (NOT Set 3/4.5 pure armor/MR!)
     final vanTier = mech('vanguard');
-    if (vanTier > 0 && has('vanguard')) {
+    if (vanTier > 0 &&
+        hasMech('vanguard') &&
+        !jsonHas('vanguard', (b) => b.shield) &&
+        (specHasAtom('vanguard', 'start_shield_front_back') ||
+            specHasAtom('vanguard', 'start_shield_team'))) {
       u.shield += u.maxHp * (0.16 + 0.08 * vanTier) * u.healingShieldMult;
     }
 
-    // Bodyguard shield + armor
+    // Bodyguard shield
     final bgTier = mech('bodyguard');
-    if (bgTier > 0 && has('bodyguard')) {
+    if (bgTier > 0 &&
+        hasMech('bodyguard') &&
+        !jsonHas('bodyguard', (b) => b.shield)) {
       u.shield += 180.0 * bgTier * u.healingShieldMult;
     }
 
     // Set 18 Riftbeast empower
     final rbTier = mech('riftbeast');
-    if (rbTier > 0 && has('riftbeast')) {
-      u.maxHp += 140.0 * rbTier;
-      u.hp = u.maxHp;
-      u.displayHp = u.maxHp;
-      u.damageAmp += 0.08 * rbTier;
+    if (rbTier > 0 && hasMech('riftbeast')) {
+      if (!jsonHas('riftbeast', (b) => b.hp)) {
+        u.maxHp += 140.0 * rbTier;
+        u.hp = u.maxHp;
+        u.displayHp = u.maxHp;
+      }
+      if (!jsonHas('riftbeast', (b) => b.damageAmp)) {
+        u.damageAmp += 0.08 * rbTier;
+      }
     }
 
     // Set 19 Composer (Malzahar) team AP
-    if (mech('composer') > 0) {
-      u.ap += has('composer') ? 36.0 : 18.0;
+    if (mech('composer') > 0 && !jsonHas('composer', (b) => b.ap)) {
+      u.ap += hasMech('composer') ? 36.0 : 18.0;
     }
 
     // Set 19 One Monster Band (Baron Nashor) unstoppable power
-    if (mech('one_monster_band') > 0 && has('one_monster_band')) {
+    if (mech('one_monster_band') > 0 && hasMech('one_monster_band')) {
       u.ccImmuneTimer = max(u.ccImmuneTimer, 99.0);
-      u.damageAmp += 0.18;
+      if (!jsonHas('one_monster_band', (b) => b.damageAmp)) {
+        u.damageAmp += 0.18;
+      }
     }
 
     // Set 19 Collab bonus
     final collabTier = mech('collab');
-    if (collabTier > 0 && has('collab')) {
-      u.ad += collabTier >= 2 ? 25.0 : 12.0;
-      u.ap += collabTier >= 2 ? 25.0 : 12.0;
+    if (collabTier > 0 && hasMech('collab')) {
+      if (!jsonHas('collab', (b) => b.ad)) u.ad += collabTier >= 2 ? 25.0 : 12.0;
+      if (!jsonHas('collab', (b) => b.ap)) u.ap += collabTier >= 2 ? 25.0 : 12.0;
     }
 
     // Set 19 K/DA song-based power scaling (total star levels!)
     final kdaTier = mech('kda');
-    if (isSet19Kda && kdaTier > 0 && has('kda')) {
+    if (isSet19Kda && kdaTier > 0 && hasMech('kda')) {
       u.kdaTier = kdaTier;
       final boostMult = kdaTier >= 4 ? 1.25 : 1.0;
       if (kdaTier >= 1) {
@@ -580,7 +696,7 @@ class TraitMechanics {
 
     // --- Permanent accumulated stacking bonuses (driven by PlayerState.traitStacks & progress) ---
     // S4 Warlord: +10% HP & AP per win (max 5 stacks)
-    if (mech('warlord') > 0 && has('warlord') && warlordWins > 0) {
+    if (mech('warlord') > 0 && hasMech('warlord') && warlordWins > 0) {
       final st = warlordWins.clamp(0, 5);
       u.maxHp *= (1.0 + 0.10 * st);
       u.hp = u.maxHp;
@@ -742,7 +858,7 @@ class TraitMechanics {
       }
     }
 
-    // --- v7.0 Complete static/scaling trait coverage across all 19 sets ---
+    // --- v7.0 Complete static/scaling trait coverage (guarded by jsonHas -> ZERO double-dipping!) ---
     void boostHp(double flat, [double pct = 0]) {
       final add = flat + u.maxHp * pct;
       if (add <= 0) return;
@@ -754,53 +870,65 @@ class TraitMechanics {
     final isFrontRow = u.team == 0 ? u.row <= 5 : u.row >= 2;
     if (mech('arcanist') > 0) {
       final t = mech('arcanist');
-      u.ap += hasMech('arcanist') ? 20.0 * t : 8.0 * t;
-      u.manaPerSec += 1.0 * t;
+      if (!jsonHas('arcanist', (b) => b.ap)) {
+        u.ap += hasMech('arcanist') ? 20.0 * t : 8.0 * t;
+      }
+      if (!jsonHas('arcanist', (b) => b.manaPerSec)) u.manaPerSec += 1.0 * t;
     }
     if (mech('brawler') > 0 && hasMech('brawler')) {
-      boostHp(180.0 * mech('brawler'), 0.08 * mech('brawler'));
+      if (!jsonHas('brawler', (b) => b.hp)) {
+        boostHp(180.0 * mech('brawler'), 0.08 * mech('brawler'));
+      }
     }
-    if (mech('bruiser') > 0) {
+    if (mech('bruiser') > 0 && !jsonHas('bruiser', (b) => b.hp)) {
       final t = mech('bruiser');
       boostHp(hasMech('bruiser') ? 0 : 80.0, hasMech('bruiser') ? 0.22 * t : 0.05 * t);
     }
-    if (mech('clockwork') > 0) {
+    if (mech('clockwork') > 0 && !jsonHas('clockwork', (b) => b.attackSpeed)) {
       u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.08 * mech('clockwork'))).clamp(0.4, 3.8);
       u.attackSpeed = u.baseAttackSpeed;
     }
-    if (mech('defender') > 0) {
+    if (mech('defender') > 0 && !jsonHas('defender', (b) => b.armor)) {
       final t = mech('defender');
       final ar = hasMech('defender') ? 35.0 * t : 15.0 * t;
       u.armor += ar;
     }
-    if (mech('dusk') > 0) {
+    if (mech('dusk') > 0 && !jsonHas('dusk', (b) => b.ap)) {
       final t = mech('dusk');
       u.ap += hasMech('dusk') ? 25.0 * t : 12.0 * t;
     }
-    if (mech('enlightened') > 0 && hasMech('enlightened')) {
+    if (mech('enlightened') > 0 &&
+        hasMech('enlightened') &&
+        !jsonHas('enlightened', (b) => b.manaPerSec)) {
       u.manaPerSec += 2.5 * mech('enlightened');
     }
-    if (mech('frontman') > 0) {
+    if (mech('frontman') > 0 && !jsonHas('frontman', (b) => b.hp)) {
       final t = mech('frontman');
       boostHp(hasMech('frontman') ? 160.0 * t : 100.0);
     }
     if (mech('guild') > 0) {
       final t = mech('guild');
       final mult = hasMech('guild') ? 1.8 : 1.0;
-      boostHp(45.0 * t * mult);
-      u.ad += 4.0 * t * mult;
-      u.ap += 5.0 * t * mult;
+      if (!jsonHas('guild', (b) => b.hp)) boostHp(45.0 * t * mult);
+      if (!jsonHas('guild', (b) => b.ad)) u.ad += 4.0 * t * mult;
+      if (!jsonHas('guild', (b) => b.ap)) u.ap += 5.0 * t * mult;
     }
     if (mech('hitmaker') > 0 && hasMech('hitmaker')) {
       final t = mech('hitmaker');
-      u.ad *= (1.0 + 0.12 * t + u.itemIds.length * 0.04);
+      if (!jsonHas('hitmaker', (b) => b.ad)) {
+        u.ad *= (1.0 + 0.12 * t + u.itemIds.length * 0.04);
+      } else if (u.itemIds.isNotEmpty) {
+        u.ad *= (1.0 + u.itemIds.length * 0.04);
+      }
     }
     if (mech('ionia') > 0 && hasMech('ionia')) {
       final t = mech('ionia');
-      u.ad += 8.0 * t;
-      u.ap += 10.0 * t;
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.08 * t)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('ionia', (b) => b.ad)) u.ad += 8.0 * t;
+      if (!jsonHas('ionia', (b) => b.ap)) u.ap += 10.0 * t;
+      if (!jsonHas('ionia', (b) => b.attackSpeed)) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.08 * t)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
     }
     if (mech('manager') > 0 && u.onSpotlight) {
       final t = mech('manager');
@@ -810,53 +938,74 @@ class TraitMechanics {
     }
     if (mech('mirage') > 0 && hasMech('mirage')) {
       final t = mech('mirage');
-      u.ap += 12.0 * t;
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('mirage', (b) => b.ap)) u.ap += 12.0 * t;
+      if (!jsonHas('mirage', (b) => b.attackSpeed)) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
     }
     if (mech('mosher') > 0 && hasMech('mosher')) {
       final t = mech('mosher');
-      u.lifesteal = (u.lifesteal + 0.10 + 0.05 * t).clamp(0.0, 0.65);
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.14 * t)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('mosher', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.10 + 0.05 * t).clamp(0.0, 0.65);
+      }
+      if (!jsonHas('mosher', (b) => b.attackSpeed)) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.14 * t)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
     }
     if (mech('mutant') > 0 && hasMech('mutant')) {
       final t = mech('mutant');
-      u.damageAmp += 0.10 * t;
-      u.lifesteal = (u.lifesteal + 0.08 * t).clamp(0.0, 0.65);
-      u.damageReduction = (u.damageReduction + 0.06 * t).clamp(0.0, 0.65);
+      if (!jsonHas('mutant', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
+      if (!jsonHas('mutant', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.08 * t).clamp(0.0, 0.65);
+      }
+      if (!jsonHas('mutant', (b) => b.damageReduction)) {
+        u.damageReduction = (u.damageReduction + 0.06 * t).clamp(0.0, 0.65);
+      }
     }
-    if (mech('mystic') > 0) {
+    if (mech('mystic') > 0 && !jsonHas('mystic', (b) => b.mr)) {
       u.mr += 32.0 * mech('mystic');
     }
     if (mech('noxus') > 0 && hasMech('noxus')) {
       final t = mech('noxus');
       final stacks = (traitStacks['noxus_wins'] ?? 0).clamp(0, 7);
-      final mult = 1.0 + stacks * 0.10;
-      boostHp(120.0 * t * mult);
-      u.ad += 12.0 * t * mult;
-      u.ap += 14.0 * t * mult;
+      final stackMult = stacks * 0.10;
+      if (stackMult > 0) {
+        boostHp(120.0 * t * stackMult);
+        u.ad += 12.0 * t * stackMult;
+        u.ap += 14.0 * t * stackMult;
+      }
+      if (!jsonHas('noxus', (b) => b.hp)) boostHp(120.0 * t);
+      if (!jsonHas('noxus', (b) => b.ad)) u.ad += 12.0 * t;
+      if (!jsonHas('noxus', (b) => b.ap)) u.ap += 14.0 * t;
     }
     if (mech('renegade') > 0 && hasMech('renegade')) {
       final t = mech('renegade');
-      u.critChance = (u.critChance + 0.15 * t).clamp(0.0, 1.0);
+      if (!jsonHas('renegade', (b) => b.critChance)) {
+        u.critChance = (u.critChance + 0.15 * t).clamp(0.0, 1.0);
+      }
       u.critDamage += 0.15 * t;
     }
     if (mech('s7_dragon') > 0 && hasMech('s7_dragon')) {
       final t = mech('s7_dragon');
-      boostHp(t >= 6 ? 680.0 : (t >= 4 ? 630.0 : 450.0));
-      if (t >= 2) {
-        u.armor += t >= 6 ? 30.0 : 25.0;
-        u.mr += t >= 6 ? 30.0 : 25.0;
+      if (!jsonHas('s7_dragon', (b) => b.hp)) {
+        boostHp(t >= 6 ? 680.0 : (t >= 4 ? 630.0 : 450.0));
       }
-      if (t >= 3) u.damageAmp += t >= 6 ? 0.37 : 0.12;
-      if (t >= 5) {
+      if (t >= 2) {
+        if (!jsonHas('s7_dragon', (b) => b.armor)) u.armor += t >= 6 ? 30.0 : 25.0;
+        if (!jsonHas('s7_dragon', (b) => b.mr)) u.mr += t >= 6 ? 30.0 : 25.0;
+      }
+      if (t >= 3 && !jsonHas('s7_dragon', (b) => b.damageAmp)) {
+        u.damageAmp += t >= 6 ? 0.37 : 0.12;
+      }
+      if (t >= 5 && !jsonHas('s7_dragon', (b) => b.attackSpeed)) {
         u.baseAttackSpeed =
             (u.baseAttackSpeed * (t >= 6 ? 1.45 : 1.20)).clamp(0.4, 3.8);
         u.attackSpeed = u.baseAttackSpeed;
       }
     }
-    // v7.8.0: Set 4.5 mid-set traits (static flat stats come from JSON tiers[].bonus — NO double-dipping!)
+    // Set 4.5 mid-set traits (static flat stats come from JSON tiers[].bonus — NO double-dipping!)
     if (mech('fabled') > 0 && hasMech('fabled')) {
       if (u.range <= 2) {
         u.damageReduction = (u.damageReduction + 0.18).clamp(0.0, 0.65);
@@ -868,73 +1017,98 @@ class TraitMechanics {
       final extraVamp = t >= 2 ? 0.40 : 0.25;
       u.lifesteal = (u.lifesteal + extraVamp).clamp(0.0, 0.65);
     }
-    // v7.7.0: Set 5.5 mid-set traits
-    if (mech('sentinel_s5') > 0 && hasMech('sentinel_s5')) {
+    // Set 5.5 mid-set traits
+    if (mech('sentinel_s5') > 0 &&
+        hasMech('sentinel_s5') &&
+        !jsonHas('sentinel_s5', (b) => b.attackSpeed)) {
       final t = mech('sentinel_s5');
       u.baseAttackSpeed = (u.baseAttackSpeed *
               (t >= 3 ? 2.50 : (t == 2 ? 1.90 : 1.25)))
           .clamp(0.4, 3.8);
       u.attackSpeed = u.baseAttackSpeed;
     }
-    if (mech('inanimate') > 0 && hasMech('inanimate')) {
+    if (mech('inanimate') > 0 &&
+        hasMech('inanimate') &&
+        !jsonHas('inanimate', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.30).clamp(0.0, 0.65);
     }
     if (mech('victorious') > 0 && hasMech('victorious')) {
-      u.ad += 20.0;
-      u.damageAmp += 0.15;
+      if (!jsonHas('victorious', (b) => b.ad)) u.ad += 20.0;
+      if (!jsonHas('victorious', (b) => b.damageAmp)) u.damageAmp += 0.15;
     }
-    // v7.7.0: Set 6.5 mid-set traits
-    if (mech('s6_hextech') > 0 && hasMech('s6_hextech')) {
+    // Set 6.5 mid-set traits
+    if (mech('s6_hextech') > 0 &&
+        hasMech('s6_hextech') &&
+        !jsonHas('s6_hextech', (b) => b.ap)) {
       final t = mech('s6_hextech');
       u.ap += switch (t) { 1 => 15.0, 2 => 25.0, 3 => 40.0, _ => 65.0 };
     }
     if (mech('debonair') > 0 && hasMech('debonair')) {
       final t = mech('debonair');
-      boostHp(t >= 3 ? 800.0 : (t == 2 ? 450.0 : 200.0));
-      u.ap += t >= 3 ? 80.0 : (t == 2 ? 45.0 : 20.0);
+      if (!jsonHas('debonair', (b) => b.hp)) {
+        boostHp(t >= 3 ? 800.0 : (t == 2 ? 450.0 : 200.0));
+      }
+      if (!jsonHas('debonair', (b) => b.ap)) {
+        u.ap += t >= 3 ? 80.0 : (t == 2 ? 45.0 : 20.0);
+      }
     }
-    if (mech('striker') > 0 && hasMech('striker')) {
+    if (mech('striker') > 0 &&
+        hasMech('striker') &&
+        !jsonHas('striker', (b) => b.ad)) {
       final t = mech('striker');
       u.ad += t >= 3 ? 110.0 : (t == 2 ? 65.0 : 30.0);
     }
-    // v7.7.0: Set 7.5 mid-set traits
+    // Set 7.5 mid-set traits
     if (mech('econ_lagoon') > 0 && hasMech('econ_lagoon')) {
       final t = mech('econ_lagoon');
-      final apB = switch (t) { 1 => 15.0, 2 => 30.0, 3 => 55.0, _ => 120.0 };
-      final asB = switch (t) { 1 => 0.15, 2 => 0.30, 3 => 0.55, _ => 1.00 };
-      u.ap += apB;
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asB)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('econ_lagoon', (b) => b.ap)) {
+        u.ap += switch (t) { 1 => 15.0, 2 => 30.0, 3 => 55.0, _ => 120.0 };
+      }
+      if (!jsonHas('econ_lagoon', (b) => b.attackSpeed)) {
+        final asB = switch (t) { 1 => 0.15, 2 => 0.30, 3 => 0.55, _ => 1.00 };
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asB)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
     }
     if (mech('darkflight') > 0 && hasMech('darkflight')) {
       final t = mech('darkflight');
-      boostHp(switch (t) { 1 => 450.0, 2 => 700.0, 3 => 1050.0, _ => 1500.0 });
+      if (!jsonHas('darkflight', (b) => b.hp)) {
+        boostHp(switch (t) { 1 => 450.0, 2 => 700.0, 3 => 1050.0, _ => 1500.0 });
+      }
       final stat = switch (t) { 1 => 18.0, 2 => 30.0, 3 => 48.0, _ => 75.0 };
-      u.ad += stat;
-      u.ap += stat;
+      if (!jsonHas('darkflight', (b) => b.ad)) u.ad += stat;
+      if (!jsonHas('darkflight', (b) => b.ap)) u.ap += stat;
     }
-    if (mech('prodigy_s7') > 0 && hasMech('prodigy_s7')) {
+    if (mech('prodigy_s7') > 0 &&
+        hasMech('prodigy_s7') &&
+        !jsonHas('prodigy_s7', (b) => b.ap)) {
       u.ap += 30.0;
     }
-    // v7.7.0: Set 8.5 mid-set traits
+    // Set 8.5 mid-set traits
     if (mech('infiniteam') > 0 && hasMech('infiniteam')) {
       final t = mech('infiniteam');
-      boostHp(t >= 3 ? 420.0 : (t == 2 ? 240.0 : 120.0));
-      u.ad += t >= 3 ? 45.0 : (t == 2 ? 25.0 : 15.0);
+      if (!jsonHas('infiniteam', (b) => b.hp)) {
+        boostHp(t >= 3 ? 420.0 : (t == 2 ? 240.0 : 120.0));
+      }
+      if (!jsonHas('infiniteam', (b) => b.ad)) {
+        u.ad += t >= 3 ? 45.0 : (t == 2 ? 25.0 : 15.0);
+      }
     }
-    // v7.7.0: Set 9.5 mid-set traits
+    // Set 9.5 mid-set traits
     if (mech('vanquisher') > 0 && hasMech('vanquisher')) {
       final t = mech('vanquisher');
-      u.critChance =
-          (u.critChance + (t >= 3 ? 0.55 : (t == 2 ? 0.35 : 0.15))).clamp(0.0, 1.0);
+      if (!jsonHas('vanquisher', (b) => b.critChance)) {
+        u.critChance =
+            (u.critChance + (t >= 3 ? 0.55 : (t == 2 ? 0.35 : 0.15))).clamp(0.0, 1.0);
+      }
       u.critDamage += t >= 3 ? 0.45 : (t == 2 ? 0.25 : 0.10);
       u.hasSpellCrit = true;
     }
     if (mech('reaver_king') > 0 && hasMech('reaver_king')) {
-      final isFrontRow = (u.team == 0 && u.row <= 4) || (u.team == 1 && u.row >= 3);
-      if (isFrontRow) {
-        u.armor += 45.0;
-        u.mr += 45.0;
+      final isFrontR = (u.team == 0 && u.row <= 4) || (u.team == 1 && u.row >= 3);
+      if (isFrontR) {
+        if (!jsonHas('reaver_king', (b) => b.armor)) u.armor += 45.0;
+        if (!jsonHas('reaver_king', (b) => b.mr)) u.mr += 45.0;
       } else {
         u.range = (u.range + 2).clamp(1, 6);
         u.baseAttackSpeed = (u.baseAttackSpeed * 1.25).clamp(0.4, 3.8);
@@ -943,9 +1117,11 @@ class TraitMechanics {
       }
     }
     if (mech('sister') > 0 && hasMech('sister')) {
-      u.ad += 20.0;
-      u.baseAttackSpeed = (u.baseAttackSpeed * 1.15).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('sister', (b) => b.ad)) u.ad += 20.0;
+      if (!jsonHas('sister', (b) => b.attackSpeed)) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * 1.15).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
       u.range = u.range >= 3 ? u.range + 1 : u.range;
     }
     if (mech('socialite') > 0 && u.onSpotlight) {
@@ -956,69 +1132,79 @@ class TraitMechanics {
     }
     if (mech('syndicate') > 0 && hasMech('syndicate')) {
       final t = mech('syndicate');
-      u.armor += 28.0 * t;
-      u.mr += 28.0 * t;
-      u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+      if (!jsonHas('syndicate', (b) => b.armor)) u.armor += 28.0 * t;
+      if (!jsonHas('syndicate', (b) => b.mr)) u.mr += 28.0 * t;
+      if (!jsonHas('syndicate', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+      }
     }
     if (mech('tormented') > 0 && hasMech('tormented')) {
-      u.damageAmp += 0.16;
-      u.lifesteal = (u.lifesteal + 0.12).clamp(0.0, 0.65);
+      if (!jsonHas('tormented', (b) => b.damageAmp)) u.damageAmp += 0.16;
+      if (!jsonHas('tormented', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.12).clamp(0.0, 0.65);
+      }
     }
     if (mech('zaun') > 0 && hasMech('zaun')) {
       final t = mech('zaun');
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.12 * t)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
-      u.damageAmp += 0.08 * t;
+      if (!jsonHas('zaun', (b) => b.attackSpeed)) {
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.12 * t)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
+      if (!jsonHas('zaun', (b) => b.damageAmp)) u.damageAmp += 0.08 * t;
     }
     if (mech('admin') > 0 && hasMech('admin')) {
       final t = mech('admin');
-      boostHp(80.0 * t);
-      u.ap += 15.0 * t;
-      u.manaPerSec += 1.5 * t;
+      if (!jsonHas('admin', (b) => b.hp)) boostHp(80.0 * t);
+      if (!jsonHas('admin', (b) => b.ap)) u.ap += 15.0 * t;
+      if (!jsonHas('admin', (b) => b.manaPerSec)) u.manaPerSec += 1.5 * t;
     }
     if (mech('heavenly') > 0) {
       final t = mech('heavenly');
       final mult = hasMech('heavenly') ? 1.5 : 1.0;
-      boostHp(40.0 * t * mult);
-      u.ad += 4.0 * t * mult;
-      u.ap += 5.0 * t * mult;
-      u.armor += 6.0 * t * mult;
-      u.mr += 6.0 * t * mult;
+      if (!jsonHas('heavenly', (b) => b.hp)) boostHp(40.0 * t * mult);
+      if (!jsonHas('heavenly', (b) => b.ad)) u.ad += 4.0 * t * mult;
+      if (!jsonHas('heavenly', (b) => b.ap)) u.ap += 5.0 * t * mult;
+      if (!jsonHas('heavenly', (b) => b.armor)) u.armor += 6.0 * t * mult;
+      if (!jsonHas('heavenly', (b) => b.mr)) u.mr += 6.0 * t * mult;
     }
     if (mech('rival') > 0 && hasMech('rival')) {
-      boostHp(220.0);
-      u.ad += 24.0;
-      u.ap += 24.0;
-      u.damageAmp += 0.18;
+      if (!jsonHas('rival', (b) => b.hp)) boostHp(220.0);
+      if (!jsonHas('rival', (b) => b.ad)) u.ad += 24.0;
+      if (!jsonHas('rival', (b) => b.ap)) u.ap += 24.0;
+      if (!jsonHas('rival', (b) => b.damageAmp)) u.damageAmp += 0.18;
     }
     if (mech('faerie') > 0 && hasMech('faerie')) {
       final t = mech('faerie');
-      boostHp(120.0 * t);
-      u.damageAmp += 0.10 * t;
+      if (!jsonHas('faerie', (b) => b.hp)) boostHp(120.0 * t);
+      if (!jsonHas('faerie', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
     }
     if (mech('rock') > 0 && hasMech('rock')) {
       final t = mech('rock');
-      u.armor += 20.0 * t;
-      u.mr += 20.0 * t;
-      u.damageAmp += 0.10 * t;
+      if (!jsonHas('rock', (b) => b.armor)) u.armor += 20.0 * t;
+      if (!jsonHas('rock', (b) => b.mr)) u.mr += 20.0 * t;
+      if (!jsonHas('rock', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
     }
-    if (mech('high_roller') > 0 && hasMech('high_roller')) {
+    if (mech('high_roller') > 0 &&
+        hasMech('high_roller') &&
+        !jsonHas('high_roller', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.70);
     }
     if (mech('world_ender') > 0 && hasMech('world_ender')) {
       u.ad += u.lifesteal * 200.0;
     }
     if (mech('apex_predator') > 0 && hasMech('apex_predator')) {
-      boostHp(300.0);
-      u.ad += 20.0;
-      u.damageAmp += 0.15;
+      if (!jsonHas('apex_predator', (b) => b.hp)) boostHp(300.0);
+      if (!jsonHas('apex_predator', (b) => b.ad)) u.ad += 20.0;
+      if (!jsonHas('apex_predator', (b) => b.damageAmp)) u.damageAmp += 0.15;
     }
     if (mech('banished_mage') > 0 && hasMech('banished_mage')) {
-      u.ap += 25.0;
-      u.damageAmp += 0.12;
+      if (!jsonHas('banished_mage', (b) => b.ap)) u.ap += 25.0;
+      if (!jsonHas('banished_mage', (b) => b.damageAmp)) u.damageAmp += 0.12;
     }
     if (mech('blood_hunter') > 0 && hasMech('blood_hunter')) {
-      u.lifesteal = (u.lifesteal + 0.22).clamp(0.0, 0.65);
+      if (!jsonHas('blood_hunter', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.22).clamp(0.0, 0.65);
+      }
       u.executeThreshold = max(u.executeThreshold, 0.15);
     }
     if (mech('ace') > 0 && hasMech('ace')) {
@@ -1031,9 +1217,11 @@ class TraitMechanics {
     }
     if (mech('pyro') > 0) {
       final t = mech('pyro');
-      final asAdd = hasMech('pyro') ? 0.12 * t : 0.03 * t;
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asAdd)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      if (!jsonHas('pyro', (b) => b.attackSpeed)) {
+        final asAdd = hasMech('pyro') ? 0.12 * t : 0.03 * t;
+        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asAdd)).clamp(0.4, 3.8);
+        u.attackSpeed = u.baseAttackSpeed;
+      }
       if (hasMech('pyro')) {
         u.executeThreshold = max(u.executeThreshold, 0.10 + 0.03 * t);
       }
@@ -1041,56 +1229,64 @@ class TraitMechanics {
     if (mech('dark_star') > 0 && hasMech('dark_star')) {
       final t = mech('dark_star');
       u.executeThreshold = max(u.executeThreshold, 0.08 + 0.03 * t);
-      u.ad *= (1.0 + 0.15 * t);
+      if (!jsonHas('dark_star', (b) => b.ad)) u.ad *= (1.0 + 0.15 * t);
     }
     if (mech('supreme_cells') > 0 && hasMech('supreme_cells')) {
       final t = mech('supreme_cells');
-      u.damageAmp += 0.10 * t;
+      if (!jsonHas('supreme_cells', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
       u.executeThreshold = max(u.executeThreshold, 0.10);
     }
     if (mech('choreographer') > 0) {
       final t = mech('choreographer');
       if (isFrontRow) {
-        u.shield += 180.0 * t * u.healingShieldMult;
+        if (!jsonHas('choreographer', (b) => b.shield)) {
+          u.shield += 180.0 * t * u.healingShieldMult;
+        }
       } else {
-        u.damageAmp += 0.10 * t;
+        if (!jsonHas('choreographer', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
       }
     }
     if (mech('voyager') > 0) {
       final t = mech('voyager');
       if (isFrontRow) {
-        u.shield += 220.0 * t * u.healingShieldMult;
+        if (!jsonHas('voyager', (b) => b.shield)) {
+          u.shield += 220.0 * t * u.healingShieldMult;
+        }
       } else {
-        u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
-        u.attackSpeed = u.baseAttackSpeed;
+        if (!jsonHas('voyager', (b) => b.attackSpeed)) {
+          u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + 0.10 * t)).clamp(0.4, 3.8);
+          u.attackSpeed = u.baseAttackSpeed;
+        }
       }
     }
-    if (mech('prodigy') > 0) {
+    if (mech('prodigy') > 0 && !jsonHas('prodigy', (b) => b.manaPerSec)) {
       final t = mech('prodigy');
       u.manaPerSec += hasMech('prodigy') ? 3.0 * t : 1.0 * t;
     }
     if (mech('altruist') > 0) {
       final t = mech('altruist');
-      u.armor += 12.0 * t;
-      u.mr += 12.0 * t;
+      if (!jsonHas('altruist', (b) => b.armor)) u.armor += 12.0 * t;
+      if (!jsonHas('altruist', (b) => b.mr)) u.mr += 12.0 * t;
     }
-    if (mech('incantor') > 0) {
+    if (mech('incantor') > 0 && !jsonHas('incantor', (b) => b.ap)) {
       final t = mech('incantor');
       u.ap += hasMech('incantor') ? 18.0 * t : 8.0 * t;
     }
     if (mech('cruel') > 0 && hasMech('cruel')) {
-      u.damageAmp += 0.25;
-      u.ap += 30.0;
+      if (!jsonHas('cruel', (b) => b.damageAmp)) u.damageAmp += 0.25;
+      if (!jsonHas('cruel', (b) => b.ap)) u.ap += 30.0;
     }
-    if (mech('caretaker') > 0 && hasMech('caretaker')) {
+    if (mech('caretaker') > 0 &&
+        hasMech('caretaker') &&
+        !jsonHas('caretaker', (b) => b.attackSpeed)) {
       u.baseAttackSpeed = (u.baseAttackSpeed * 1.18).clamp(0.4, 3.8);
       u.attackSpeed = u.baseAttackSpeed;
     }
     if (mech('redeemed') > 0 && hasMech('redeemed')) {
       final t = mech('redeemed');
-      u.armor += 20.0 * t;
-      u.mr += 20.0 * t;
-      u.ap += 18.0 * t;
+      if (!jsonHas('redeemed', (b) => b.armor)) u.armor += 20.0 * t;
+      if (!jsonHas('redeemed', (b) => b.mr)) u.mr += 20.0 * t;
+      if (!jsonHas('redeemed', (b) => b.ap)) u.ap += 18.0 * t;
     }
     if (mech('street_demon') > 0 && u.onSpotlight) {
       final t = mech('street_demon');
@@ -1098,40 +1294,50 @@ class TraitMechanics {
       u.ad += 8.0 * t;
       u.ap += 10.0 * t;
     }
-    if (mech('tango') > 0 && hasMech('tango')) {
+    if (mech('tango') > 0 &&
+        hasMech('tango') &&
+        !jsonHas('tango', (b) => b.attackSpeed)) {
       u.baseAttackSpeed = (u.baseAttackSpeed * 1.15).clamp(0.4, 3.8);
       u.attackSpeed = u.baseAttackSpeed;
     }
-    if (mech('galaxy_hunter') > 0 && hasMech('galaxy_hunter')) {
+    if (mech('galaxy_hunter') > 0 &&
+        hasMech('galaxy_hunter') &&
+        !jsonHas('galaxy_hunter', (b) => b.ad)) {
       u.ad *= 1.25;
     }
     if (mech('meeple') > 0 && hasMech('meeple')) {
       final t = mech('meeple');
-      boostHp(100.0 * t);
-      u.ap += 18.0 * t;
+      if (!jsonHas('meeple', (b) => b.hp)) boostHp(100.0 * t);
+      if (!jsonHas('meeple', (b) => b.ap)) u.ap += 18.0 * t;
     }
-    if (mech('classical') > 0 && hasMech('classical')) {
+    if (mech('classical') > 0 &&
+        hasMech('classical') &&
+        !jsonHas('classical', (b) => b.damageAmp)) {
       u.damageAmp += 0.12 * mech('classical');
     }
-    if (mech('portal') > 0 && hasMech('portal')) {
+    if (mech('portal') > 0 &&
+        hasMech('portal') &&
+        !jsonHas('portal', (b) => b.shield)) {
       u.shield += 180.0 * mech('portal') * u.healingShieldMult;
     }
     if (mech('honeymancy') > 0 && hasMech('honeymancy')) {
       u.beeCount = max(u.beeCount, 2 + mech('honeymancy'));
     }
     if (mech('forecaster') > 0) {
-      u.manaPerSec += 1.5;
-      u.shield += 120.0 * u.healingShieldMult;
+      if (!jsonHas('forecaster', (b) => b.manaPerSec)) u.manaPerSec += 1.5;
+      if (!jsonHas('forecaster', (b) => b.shield)) {
+        u.shield += 120.0 * u.healingShieldMult;
+      }
     }
-    // v7.2.0: Starship (S3) +40 mana/s & CC immune
+    // Starship (S3) +40 mana/s & CC immune
     if (mech('starship') > 0 && hasMech('starship')) {
-      u.manaPerSec += 40.0;
+      if (!jsonHas('starship', (b) => b.manaPerSec)) u.manaPerSec += 40.0;
       u.ccImmuneTimer = max(u.ccImmuneTimer, 99.0);
     }
-    // v7.2.0: Wanderer (S9 Ryze) portal-infused AP & mana regen
+    // Wanderer (S9 Ryze) portal-infused AP & mana regen
     if (mech('wanderer') > 0 && hasMech('wanderer')) {
-      u.ap += 15.0;
-      u.manaPerSec += 3.0;
+      if (!jsonHas('wanderer', (b) => b.ap)) u.ap += 15.0;
+      if (!jsonHas('wanderer', (b) => b.manaPerSec)) u.manaPerSec += 3.0;
       if (activePortalId == 'reg_demacia' || activePortalId == 'reg_targon') {
         u.shield += 220.0 * u.healingShieldMult;
       } else if (activePortalId == 'reg_ionia' || activePortalId == 'reg_zaun') {
@@ -1141,7 +1347,7 @@ class TraitMechanics {
         u.damageAmp += 0.14;
       }
     }
-    // v7.2.0: S17 Dark Star execute + AD/AP scaling + giant empowerment at tier >= 3
+    // S17 Dark Star execute + AD/AP scaling + giant empowerment at tier >= 3
     final s17DsTier = mech('s17_dark_star');
     if (s17DsTier > 0 && hasMech('s17_dark_star')) {
       u.executeThreshold = max(u.executeThreshold, 0.08 + (s17DsTier - 1) * 0.04);
@@ -1151,14 +1357,14 @@ class TraitMechanics {
         3 => 0.75,
         _ => 1.20,
       };
-      u.ad *= (1.0 + statScale);
-      u.ap += statScale * 100.0;
+      if (!jsonHas('s17_dark_star', (b) => b.ad)) u.ad *= (1.0 + statScale);
+      if (!jsonHas('s17_dark_star', (b) => b.ap)) u.ap += statScale * 100.0;
       if (s17DsTier >= 3) {
         u.modelScale = max(u.modelScale, 1.25);
-        u.damageAmp += 0.20;
+        if (!jsonHas('s17_dark_star', (b) => b.damageAmp)) u.damageAmp += 0.20;
       }
     }
-    // v7.3.0: Waves 2–5 (Sets 5–19) start-of-combat trait stats
+    // Waves 2–5 (Sets 5–19) start-of-combat trait stats
     void addAs(double pct) {
       u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + pct)).clamp(0.4, 3.8);
       u.attackSpeed = u.baseAttackSpeed;
@@ -1169,191 +1375,229 @@ class TraitMechanics {
       u.displayHp = u.maxHp;
     }
     if (mech('s5_eternal') > 0 && hasMech('s5_eternal')) {
-      addAs(0.25);
-      u.shield += u.maxHp * 0.15 * u.healingShieldMult;
+      if (!jsonHas('s5_eternal', (b) => b.attackSpeed)) addAs(0.25);
+      if (!jsonHas('s5_eternal', (b) => b.shield)) {
+        u.shield += u.maxHp * 0.15 * u.healingShieldMult;
+      }
     }
-    if (mech('god_king') > 0 && hasMech('god_king')) {
+    if (mech('god_king') > 0 &&
+        hasMech('god_king') &&
+        !jsonHas('god_king', (b) => b.damageAmp)) {
       u.damageAmp += 0.22;
     }
-    if (mech('ironclad_s5') > 0) {
+    if (mech('ironclad_s5') > 0 && !jsonHas('ironclad_s5', (b) => b.armor)) {
       u.armor += 30.0 * mech('ironclad_s5');
     }
     if (mech('legionnaire') > 0 && hasMech('legionnaire')) {
       final t = mech('legionnaire');
-      addAs(0.18 * t);
-      u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
+      if (!jsonHas('legionnaire', (b) => b.attackSpeed)) addAs(0.18 * t);
+      if (!jsonHas('legionnaire', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
+      }
     }
     if (mech('arsenal') > 0 && hasMech('arsenal')) {
-      u.ad += 25.0;
-      u.damageAmp += 0.12;
+      if (!jsonHas('arsenal', (b) => b.ad)) u.ad += 25.0;
+      if (!jsonHas('arsenal', (b) => b.damageAmp)) u.damageAmp += 0.12;
     }
     if (mech('breakout') > 0 && hasMech('breakout')) {
-      addAs(0.20);
-      u.lifesteal = (u.lifesteal + 0.15).clamp(0.0, 0.65);
+      if (!jsonHas('breakout', (b) => b.attackSpeed)) addAs(0.20);
+      if (!jsonHas('breakout', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.15).clamp(0.0, 0.65);
+      }
     }
-    if (mech('maestro') > 0 && hasMech('maestro')) {
+    if (mech('maestro') > 0 &&
+        hasMech('maestro') &&
+        !jsonHas('maestro', (b) => b.ad)) {
       u.ad += 35.0;
     }
     if (mech('fated') > 0 && hasMech('fated')) {
       final t = mech('fated');
-      addHp(120.0 * t);
-      u.ap += 12.0 * t;
+      if (!jsonHas('fated', (b) => b.hp)) addHp(120.0 * t);
+      if (!jsonHas('fated', (b) => b.ap)) u.ap += 12.0 * t;
     }
     if (mech('mythic') > 0 && hasMech('mythic')) {
       final t = mech('mythic');
-      addHp(100.0 * t);
-      u.ad += 10.0 * t;
-      u.ap += 12.0 * t;
+      if (!jsonHas('mythic', (b) => b.hp)) addHp(100.0 * t);
+      if (!jsonHas('mythic', (b) => b.ad)) u.ad += 10.0 * t;
+      if (!jsonHas('mythic', (b) => b.ap)) u.ap += 12.0 * t;
     }
-    if (mech('warden') > 0 && hasMech('warden')) {
+    if (mech('warden') > 0 &&
+        hasMech('warden') &&
+        !jsonHas('warden', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.14 * mech('warden')).clamp(0.0, 0.72);
     }
     if (mech('arcana') > 0) {
       final t = mech('arcana');
-      u.damageAmp += 0.08 * t;
-      u.ap += 10.0 * t;
+      if (!jsonHas('arcana', (b) => b.damageAmp)) u.damageAmp += 0.08 * t;
+      if (!jsonHas('arcana', (b) => b.ap)) u.ap += 10.0 * t;
     }
     if (mech('druid') > 0 && hasMech('druid')) {
-      u.armor += 45.0;
-      u.mr += 45.0;
-      addHp(250.0);
+      if (!jsonHas('druid', (b) => b.armor)) u.armor += 45.0;
+      if (!jsonHas('druid', (b) => b.mr)) u.mr += 45.0;
+      if (!jsonHas('druid', (b) => b.hp)) addHp(250.0);
     }
-    if (mech('experiment') > 0 && hasMech('experiment')) {
+    if (mech('experiment') > 0 &&
+        hasMech('experiment') &&
+        !jsonHas('experiment', (b) => b.hp)) {
       addHp(150.0 * mech('experiment'));
     }
     if (mech('pit_fighter') > 0 && hasMech('pit_fighter')) {
       final t = mech('pit_fighter');
-      u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+      if (!jsonHas('pit_fighter', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.12 * t).clamp(0.0, 0.65);
+      }
       u.trueDamageRatio = (u.trueDamageRatio + 0.10 * t).clamp(0.0, 0.75);
     }
-    if (mech('watcher') > 0 && hasMech('watcher')) {
+    if (mech('watcher') > 0 &&
+        hasMech('watcher') &&
+        !jsonHas('watcher', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.15 * mech('watcher')).clamp(0.0, 0.72);
     }
     if (mech('amp_s14') > 0 && hasMech('amp_s14')) {
       final t = mech('amp_s14');
-      addHp(100.0 * t);
-      u.damageAmp += 0.10 * t;
+      if (!jsonHas('amp_s14', (b) => b.hp)) addHp(100.0 * t);
+      if (!jsonHas('amp_s14', (b) => b.damageAmp)) u.damageAmp += 0.10 * t;
     }
     if (mech('cyberboss') > 0 && hasMech('cyberboss')) {
       final t = mech('cyberboss');
-      addHp(u.maxHp * 0.18 * t);
-      u.ap += 22.0 * t;
+      if (!jsonHas('cyberboss', (b) => b.hp)) addHp(u.maxHp * 0.18 * t);
+      if (!jsonHas('cyberboss', (b) => b.ap)) u.ap += 22.0 * t;
     }
     if (mech('divinicorp') > 0) {
       final t = mech('divinicorp');
-      u.armor += 12.0 * t;
-      u.mr += 12.0 * t;
-      u.ap += 10.0 * t;
+      if (!jsonHas('divinicorp', (b) => b.armor)) u.armor += 12.0 * t;
+      if (!jsonHas('divinicorp', (b) => b.mr)) u.mr += 12.0 * t;
+      if (!jsonHas('divinicorp', (b) => b.ap)) u.ap += 10.0 * t;
     }
     if (mech('overlord') > 0 && hasMech('overlord')) {
-      addHp(350.0);
-      u.ad += 35.0;
+      if (!jsonHas('overlord', (b) => b.hp)) addHp(350.0);
+      if (!jsonHas('overlord', (b) => b.ad)) u.ad += 35.0;
     }
     if (mech('virus') > 0 && hasMech('virus')) {
-      addHp(300.0);
-      u.ap += 25.0;
+      if (!jsonHas('virus', (b) => b.hp)) addHp(300.0);
+      if (!jsonHas('virus', (b) => b.ap)) u.ap += 25.0;
     }
     if (mech('heavyweight') > 0 && hasMech('heavyweight')) {
       final t = mech('heavyweight');
-      addHp(200.0 * t);
+      if (!jsonHas('heavyweight', (b) => b.hp)) addHp(200.0 * t);
       u.ad += u.maxHp * 0.025 * t;
     }
     if (mech('rogue_captain') > 0 && hasMech('rogue_captain')) {
       u.trueDamageRatio = (u.trueDamageRatio + 0.15).clamp(0.0, 0.75);
     }
     if (mech('stance_master') > 0 && hasMech('stance_master')) {
-      addAs(0.25);
-      u.critChance = (u.critChance + 0.20).clamp(0.0, 1.0);
-      u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+      if (!jsonHas('stance_master', (b) => b.attackSpeed)) addAs(0.25);
+      if (!jsonHas('stance_master', (b) => b.critChance)) {
+        u.critChance = (u.critChance + 0.20).clamp(0.0, 1.0);
+      }
+      if (!jsonHas('stance_master', (b) => b.damageReduction)) {
+        u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+      }
     }
     if (mech('assimilator') > 0 && hasMech('assimilator')) {
       if (u.ad >= u.ap * 0.7) {
-        u.ad += 20.0;
+        if (!jsonHas('assimilator', (b) => b.ad)) u.ad += 20.0;
       } else {
-        u.ap += 25.0;
+        if (!jsonHas('assimilator', (b) => b.ap)) u.ap += 25.0;
       }
     }
     if (mech('chainbreaker') > 0 && hasMech('chainbreaker')) {
-      u.ap += 25.0;
-      u.damageAmp += 0.10;
+      if (!jsonHas('chainbreaker', (b) => b.ap)) u.ap += 25.0;
+      if (!jsonHas('chainbreaker', (b) => b.damageAmp)) u.damageAmp += 0.10;
     }
     if (mech('hexmech') > 0 && hasMech('hexmech')) {
-      addHp(280.0);
-      u.ad += 25.0;
-      u.shield += u.maxHp * 0.22 * u.healingShieldMult;
+      if (!jsonHas('hexmech', (b) => b.hp)) addHp(280.0);
+      if (!jsonHas('hexmech', (b) => b.ad)) u.ad += 25.0;
+      if (!jsonHas('hexmech', (b) => b.shield)) {
+        u.shield += u.maxHp * 0.22 * u.healingShieldMult;
+      }
     }
     if (mech('huntress') > 0 && hasMech('huntress')) {
       u.dodgeChance = max(u.dodgeChance, 0.18);
-      u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+      if (!jsonHas('huntress', (b) => b.damageReduction)) {
+        u.damageReduction = (u.damageReduction + 0.12).clamp(0.0, 0.72);
+      }
     }
     if (mech('ixtal') > 0 && hasMech('ixtal')) {
       final t = mech('ixtal');
-      addHp(140.0 * t);
-      u.damageAmp += 0.08 * t;
+      if (!jsonHas('ixtal', (b) => b.hp)) addHp(140.0 * t);
+      if (!jsonHas('ixtal', (b) => b.damageAmp)) u.damageAmp += 0.08 * t;
     }
     if (mech('rune_mage') > 0 && hasMech('rune_mage')) {
       u.ap += 12.0 * max(1, activeTraitCount);
     }
-    if (mech('arbiter') > 0) {
+    if (mech('arbiter') > 0 && !jsonHas('arbiter', (b) => b.damageAmp)) {
       u.damageAmp += 0.08 * mech('arbiter');
     }
     if (mech('gun_goddess') > 0 && hasMech('gun_goddess')) {
-      u.ad += 22.0;
-      u.ap += 22.0;
-      addAs(0.20);
+      if (!jsonHas('gun_goddess', (b) => b.ad)) u.ad += 22.0;
+      if (!jsonHas('gun_goddess', (b) => b.ap)) u.ap += 22.0;
+      if (!jsonHas('gun_goddess', (b) => b.attackSpeed)) addAs(0.20);
     }
-    if (mech('dark_lady') > 0) {
+    if (mech('dark_lady') > 0 && !jsonHas('dark_lady', (b) => b.damageReduction)) {
       u.damageReduction = (u.damageReduction + 0.08).clamp(0.0, 0.72);
     }
     if (mech('marauder') > 0) {
       final t = mech('marauder');
-      u.lifesteal = (u.lifesteal + 0.05).clamp(0.0, 0.65);
+      if (!jsonHas('marauder', (b) => b.lifesteal)) {
+        u.lifesteal = (u.lifesteal + 0.05).clamp(0.0, 0.65);
+      }
       if (hasMech('marauder')) {
-        u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
-        u.ad += 15.0 * t;
-        u.ap += 15.0 * t;
+        if (!jsonHas('marauder', (b) => b.lifesteal)) {
+          u.lifesteal = (u.lifesteal + 0.10 * t).clamp(0.0, 0.65);
+        }
+        if (!jsonHas('marauder', (b) => b.ad)) u.ad += 15.0 * t;
+        if (!jsonHas('marauder', (b) => b.ap)) u.ap += 15.0 * t;
       }
     }
-    if (mech('nova') > 0 && hasMech('nova')) {
+    if (mech('nova') > 0 &&
+        hasMech('nova') &&
+        !jsonHas('nova', (b) => b.shield)) {
       u.shield += u.maxHp * (0.14 + 0.06 * mech('nova')) * u.healingShieldMult;
     }
-    if (mech('redeemer') > 0) {
+    if (mech('redeemer') > 0 && !jsonHas('redeemer', (b) => b.attackSpeed)) {
       addAs((0.02 * max(1, activeTraitCount)).clamp(0.02, 0.25));
     }
     if (mech('adaptor') > 0 && hasMech('adaptor')) {
       final t = mech('adaptor');
       if (u.ad >= u.ap * 0.7) {
-        u.ad += 18.0 * t;
+        if (!jsonHas('adaptor', (b) => b.ad)) u.ad += 18.0 * t;
       } else {
-        u.ap += 22.0 * t;
+        if (!jsonHas('adaptor', (b) => b.ap)) u.ap += 22.0 * t;
       }
     }
     if (mech('greenfather') > 0 && hasMech('greenfather')) {
-      u.shield += 260.0 * u.healingShieldMult;
-      u.ap += 25.0;
+      if (!jsonHas('greenfather', (b) => b.shield)) {
+        u.shield += 260.0 * u.healingShieldMult;
+      }
+      if (!jsonHas('greenfather', (b) => b.ap)) u.ap += 25.0;
     }
     if (mech('monolith') > 0 && hasMech('monolith')) {
       final t = mech('monolith');
-      u.armor += 25.0 * t;
-      u.mr += 25.0 * t;
+      if (!jsonHas('monolith', (b) => b.armor)) u.armor += 25.0 * t;
+      if (!jsonHas('monolith', (b) => b.mr)) u.mr += 25.0 * t;
     }
     if (mech('primal') > 0 && hasMech('primal')) {
       final t = mech('primal');
-      addHp(120.0 * t);
-      addAs(0.12 * t);
+      if (!jsonHas('primal', (b) => b.hp)) addHp(120.0 * t);
+      if (!jsonHas('primal', (b) => b.attackSpeed)) addAs(0.12 * t);
     }
     if (mech('thornmaiden') > 0) {
-      u.damageReduction = (u.damageReduction + 0.09).clamp(0.0, 0.72);
-      if (hasMech('thornmaiden')) u.ap += 25.0;
+      if (!jsonHas('thornmaiden', (b) => b.damageReduction)) {
+        u.damageReduction = (u.damageReduction + 0.09).clamp(0.0, 0.72);
+      }
+      if (hasMech('thornmaiden') && !jsonHas('thornmaiden', (b) => b.ap)) {
+        u.ap += 25.0;
+      }
     }
     if (mech('melodic_heart') > 0 && hasMech('melodic_heart')) {
-      u.armor += 35.0;
-      u.mr += 35.0;
+      if (!jsonHas('melodic_heart', (b) => b.armor)) u.armor += 35.0;
+      if (!jsonHas('melodic_heart', (b) => b.mr)) u.mr += 35.0;
       u.untargetableTimer = max(u.untargetableTimer, 1.5);
     }
     if (mech('producer') > 0 && hasMech('producer')) {
-      u.ap += 30.0;
-      u.manaPerSec += 3.0;
+      if (!jsonHas('producer', (b) => b.ap)) u.ap += 30.0;
+      if (!jsonHas('producer', (b) => b.manaPerSec)) u.manaPerSec += 3.0;
     }
   }
 
@@ -1361,6 +1605,8 @@ class TraitMechanics {
   static void applyBoardStart({
     required List<CombatUnit> units,
     required Map<int, Map<String, int>> teamMechanics,
+    Map<int, List<ActiveTraitMechanic>> teamActiveSpecs = const {},
+    Map<int, Map<String, StatBonus>> teamJsonBonusByMech = const {},
     required int stage,
     int seasonNumber = 4,
     String? activePortalId,
@@ -1381,17 +1627,67 @@ class TraitMechanics {
     required List<VisualEffect> effects,
     required List<FloatingText> floatingTexts,
   }) {
+    bool hasMech(CombatUnit u, String mk) =>
+        unitHasMechanic(u, mk, mechTraitIds);
     for (final team in [0, 1]) {
       final mechs = teamMechanics[team] ?? const {};
+      final activeSpecs = teamActiveSpecs[team] ?? const [];
+      final jsonBonusByMech = teamJsonBonusByMech[team] ?? const {};
       final allies = units.where((u) => u.alive && u.team == team && !u.isSummon).toList();
       final enemies = units.where((u) => u.alive && u.team != team && !u.isSummon).toList();
       if (allies.isEmpty) continue;
 
+      final specHandledStart = <String>{};
+      for (final active in activeSpecs) {
+        final spec = active.spec;
+        if (spec.tierParams.isEmpty || spec.trigger != 'combatStart') continue;
+        final p = spec.paramsForTier(active.tierIndex);
+        if (p.isEmpty) continue;
+        final mk = active.trait.mechanicKey;
+        if (mk != null && mk.isNotEmpty) specHandledStart.add(mk);
+        final targets = switch (spec.scope) {
+          'team' => allies,
+          'enemy_team' => enemies,
+          _ => allies.where((x) => x.traits.contains(active.trait.id)).toList(),
+        };
+        for (final t in targets) {
+          final sh = (p['shield'] ?? 0) + t.maxHp * (p['shieldMaxHpPct'] ?? 0);
+          if (sh > 0) t.shield += sh * t.healingShieldMult;
+          if ((p['armor'] ?? 0) != 0) t.armor += p['armor']!;
+          if ((p['mr'] ?? 0) != 0) t.mr += p['mr']!;
+          if ((p['ad'] ?? 0) != 0) t.ad += p['ad']!;
+          if ((p['ap'] ?? 0) != 0) t.ap += p['ap']!;
+          if ((p['damageAmp'] ?? 0) != 0) t.damageAmp += p['damageAmp']!;
+          if ((p['damageReduction'] ?? 0) != 0) {
+            t.damageReduction =
+                (t.damageReduction + p['damageReduction']!).clamp(0.0, 0.72);
+          }
+          if ((p['lifesteal'] ?? 0) != 0) {
+            t.lifesteal = (t.lifesteal + p['lifesteal']!).clamp(0.0, 0.85);
+          }
+          if ((p['attackSpeed'] ?? 0) != 0) {
+            t.baseAttackSpeed =
+                (t.baseAttackSpeed * (1.0 + p['attackSpeed']!)).clamp(0.4, 3.8);
+            t.attackSpeed = t.baseAttackSpeed;
+          }
+          if ((p['ccImmuneSec'] ?? 0) > 0) {
+            t.ccImmuneTimer = max(t.ccImmuneTimer, p['ccImmuneSec']!);
+          }
+          if ((p['chillSec'] ?? 0) > 0) {
+            applyCc(t, CcType.chill, p['chillSec']!);
+          }
+          if ((p['stunSec'] ?? 0) > 0) {
+            applyCc(t, CcType.stun, p['stunSec']!);
+          }
+        }
+      }
+
       // 1. Exile (S1/S4): shield ONLY when starting combat with NO adjacent allies!
       // Authentic TFT: S1 (5-cost Yasuo) = 100% maxHp shield; S4 = 50% maxHp shield (+50% lifesteal at Exile 2).
-      if ((mechs['exile_lone'] ?? 0) > 0) {
+      if (!specHandledStart.contains('exile_lone') &&
+          (mechs['exile_lone'] ?? 0) > 0) {
         final shieldPct = seasonNumber == 1 ? 1.00 : 0.50;
-        for (final u in allies.where((x) => x.traits.contains('exile'))) {
+        for (final u in allies.where((x) => hasMech(x, 'exile_lone'))) {
           final hasAdjacentAlly = allies.any(
             (a) => a.uid != u.uid && HexGrid.hexDistance(u.row, u.col, a.row, a.col) == 1,
           );
@@ -1420,7 +1716,8 @@ class TraitMechanics {
       }
 
       // 1b. Adept (S4): slow all enemy attack speeds by 50% at combat start (2 / 3.5 / 6s)
-      final adeptTier = mechs['adept'] ?? 0;
+      final adeptTier =
+          specHandledStart.contains('adept') ? 0 : (mechs['adept'] ?? 0);
       if (adeptTier > 0 && enemies.isNotEmpty) {
         final dur = adeptTier >= 3 ? 6.0 : (adeptTier == 2 ? 3.5 : 2.0);
         for (final e in enemies) {
@@ -1429,8 +1726,10 @@ class TraitMechanics {
       }
 
       // 2. Guardian (S1): grant +45 Armor to ALL adjacent allies (STACKS per Guardian!)
-      if ((mechs['s1_guardian'] ?? 0) > 0) {
-        final guardians = allies.where((x) => x.traits.contains('guardian')).toList();
+      if (!specHandledStart.contains('s1_guardian') &&
+          (mechs['s1_guardian'] ?? 0) > 0) {
+        final guardians =
+            allies.where((x) => hasMech(x, 's1_guardian')).toList();
         for (final g in guardians) {
           for (final a in allies) {
             if (a.uid != g.uid && HexGrid.hexDistance(g.row, g.col, a.row, a.col) == 1) {
@@ -1448,11 +1747,13 @@ class TraitMechanics {
         }
       }
 
-      // 3. Keeper (S4): shield adjacent allies
-      final keepTier = mechs['keeper'] ?? 0;
-      if (keepTier > 0) {
-        for (final k in allies.where((x) => x.traits.contains('keeper'))) {
-          final sh = 140.0 * keepTier;
+      // 3. Keeper (S4): shield adjacent allies (skip hardcoded shield when JSON bonus already grants it)
+      final keepTier =
+          specHandledStart.contains('keeper') ? 0 : (mechs['keeper'] ?? 0);
+      final keeperJsonShield = jsonBonusByMech['keeper']?.shield ?? 0.0;
+      if (keepTier > 0 && keeperJsonShield <= 0.0) {
+        for (final k in allies.where((x) => hasMech(x, 'keeper'))) {
+          final sh = 140.0 * keepTier * k.healingShieldMult;
           for (final a in allies) {
             if (HexGrid.hexDistance(k.row, k.col, a.row, a.col) <= 1) {
               a.shield += sh;
@@ -1462,9 +1763,10 @@ class TraitMechanics {
       }
 
       // 4. Rebel (S3/S13): shield & damage amp per adjacent Rebel
-      final rebTier = mechs['rebel'] ?? 0;
+      final rebTier =
+          specHandledStart.contains('rebel') ? 0 : (mechs['rebel'] ?? 0);
       if (rebTier > 0) {
-        final rebels = allies.where((x) => x.traits.contains('rebel')).toList();
+        final rebels = allies.where((x) => hasMech(x, 'rebel')).toList();
         for (final r in rebels) {
           final adj = rebels
               .where((o) => o.uid != r.uid && HexGrid.hexDistance(r.row, r.col, o.row, o.col) <= 1)
@@ -1626,6 +1928,7 @@ class TraitMechanics {
         for (final a in allies) {
           a.maxHp += 150.0;
           a.hp += 150.0;
+          a.displayHp = a.maxHp;
           a.ap += 12.0;
           a.baseAttackSpeed = (a.baseAttackSpeed * 1.12).clamp(0.4, 3.8);
           a.attackSpeed = a.baseAttackSpeed;
@@ -2662,6 +2965,7 @@ class TraitMechanics {
     required List<CombatUnit> units,
     required Map<String, int> teamMechs,
     required Map<String, Set<String>> mechTraitIds,
+    List<ActiveTraitMechanic> activeSpecs = const [],
     required void Function(CombatUnit attacker, CombatUnit target, double dmg,
             {required bool isMagic, bool canCrit, bool isTrue})
         applyDamage,
@@ -2815,13 +3119,26 @@ class TraitMechanics {
         duration: 0.30,
       ));
     }
-    // v7.7.0: Set 4.5 Daredevil (Samira) every 2nd attack shield + extra rapid shot
+    // v8.0.0: Set 4.5 Daredevil (Samira) reads exact % maxHP shield & extra shot AD ratio from SSOT tierParams
     if ((teamMechs['daredevil'] ?? 0) > 0 &&
         hasMech('daredevil') &&
         attacker.attackCount % 2 == 0 &&
         target.alive) {
-      attacker.shield += attacker.maxHp * 0.10;
-      applyDamage(attacker, target, attacker.ad * 0.65, isMagic: false, canCrit: true);
+      double shieldPct = 0.10;
+      double shotAdRatio = 0.65;
+      for (final active in activeSpecs) {
+        if (active.trait.mechanicKey == 'daredevil' &&
+            active.spec.tierParams.isNotEmpty) {
+          final p = active.spec.paramsForTier(active.tierIndex);
+          shieldPct = p['shieldMaxHpPct'] ?? shieldPct;
+          shotAdRatio = p['extraShotAdRatio'] ?? shotAdRatio;
+        }
+      }
+      attacker.traitCounters['daredevil_style'] =
+          min(6, (attacker.traitCounters['daredevil_style'] ?? 0) + 1);
+      attacker.shield += attacker.maxHp * shieldPct * attacker.healingShieldMult;
+      applyDamage(attacker, target, attacker.ad * shotAdRatio,
+          isMagic: false, canCrit: true);
     }
   }
 

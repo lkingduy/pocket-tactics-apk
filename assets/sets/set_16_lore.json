@@ -1323,14 +1323,14 @@
     {
       "id": "star_forger",
       "name": "Ác Long",
-      "description": "Aurelion Sol nhận thêm 25/30/100% Bụi Sao với mỗi tướng Targon độc nhất được triển khai trong giao tranh. Thưởng Hiện Tại: %",
+      "description": "Aurelion Sol nhận thêm 25% / 30% / 100% Bụi Sao với mỗi tướng Targon độc nhất triển khai.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "+85 Máu, +6% ST",
+          "label": "+85 Máu, +6% ST & Bụi Sao theo Targon",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -2001,7 +2001,7 @@
       "ability": {
         "name": "Xúc Tu Tàn Phá",
         "type": "lineShot",
-        "description": "Hồi lại (MáuSMPT) Máu và dậm xúc tu xuống, gây 240 / 360 / 540 sát thương vật lý lên các kẻ địch trên đường thẳng.",
+        "description": "Hồi lại 240 / 360 / 540 Máu và dậm xúc tu xuống gây sát thương vật lý lên kẻ địch trên đường thẳng.",
         "power": 240,
         "isMagic": false,
         "radius": 1,
@@ -2018,6 +2018,12 @@
           240.0,
           360.0,
           540.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2089,7 +2095,7 @@
       "ability": {
         "name": "Lò Luyện Linh Hồn",
         "type": "shieldBuff",
-        "description": "Nội Tại: Tham gia hạ gục sẽ cho vĩnh viễn 20/50 Máu tối đa. (Tổng cộng: 265 / 410.8 / 636) Kích Hoạt: Nhận (MáuSMPT) Lá Chắn trong 4 giây. Khi lá chắn vỡ, gây (Máu) sát thương phép lên các kẻ địch liền kề.",
+        "description": "Nội Tại: Tham gia hạ gục tăng vĩnh viễn 20 / 50 Máu tối đa. Kích Hoạt: Nhận 265 / 410.8 / 636 Lá Chắn trong 4 giây; khi vỡ gây sát thương phép lên kẻ địch liền kề.",
         "power": 265,
         "isMagic": true,
         "radius": 1,
@@ -2479,7 +2485,8 @@
           195.0,
           292.5,
           438.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2551,7 +2558,7 @@
       "ability": {
         "name": "Phán Quyết",
         "type": "spinWhirlwind",
-        "description": "Xoay trong 3 giây, tăng 50/80% Chống Chịu và hồi lại (MáuSMPT) máu trong thời gian tác dụng. Mỗi giây, gây 296 / 444 / 666 sát thương vật lý lên các kẻ địch liền kề và giảm Giáp và Kháng Phép của chúng đi 5.",
+        "description": "Xoay trong 3 giây, tăng 50% / 80% Chống Chịu và hồi Máu. Mỗi giây gây 296 / 444 / 666 sát thương vật lý lên kẻ địch liền kề và giảm Giáp/KP của chúng.",
         "power": 296,
         "isMagic": false,
         "radius": 2,
@@ -2568,6 +2575,17 @@
           296.0,
           444.0,
           666.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          },
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.5,
+            "duration": 3.0
+          }
         ]
       }
     },
@@ -6206,7 +6224,7 @@
       "ability": {
         "name": "Suýt Quá Liều",
         "type": "singleNuke",
-        "description": "Tăng thể lực trong 5 giây. Khi đã tăng thể lực, hồi lại (MáuSMPT) Máu mỗi giây và các đòn đánh gây (MáuSMCK) sát thương vật lý.",
+        "description": "Tăng thể lực trong 5 giây, hồi lại 224 / 336 / 504 Máu mỗi giây và đòn đánh gây thêm sát thương vật lý.",
         "power": 224,
         "isMagic": false,
         "radius": 1,
@@ -6223,6 +6241,12 @@
           224,
           336,
           504
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.24
+          }
         ]
       }
     },

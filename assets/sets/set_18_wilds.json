@@ -4145,7 +4145,8 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {

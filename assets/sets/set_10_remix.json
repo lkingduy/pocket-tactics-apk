@@ -15,14 +15,14 @@
     {
       "id": "8bit",
       "name": "8-bit",
-      "description": "Tính điểm cho lượng sát thương đội của bạn gây ra. Với mỗi điểm cao bạn vượt qua, tướng 8-bit nhận Sức Mạnh Công Kích. 5% SMCK 5% SMCK và mở khóa điểm cao cuối cùng. Bạn sẽ nhận được một phần thưởng đặc biệt khi vượt qua điểm số này. Thưởng: % SMCK (/10)",
+      "description": "Tính điểm sát thương toàn đội gây ra. Vượt mỗi mốc điểm cao, tướng 8-bit nhận thêm 5% / 9% / 14% SMCK.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "5% SMCK",
+          "label": "+5% SMCK mỗi mốc điểm",
           "tier": "bronze",
           "bonus": {
             "ad": 5
@@ -30,7 +30,7 @@
         },
         {
           "count": 4,
-          "label": "9% SMCK",
+          "label": "+9% SMCK mỗi mốc điểm",
           "tier": "prismatic",
           "bonus": {
             "ad": 9
@@ -38,7 +38,7 @@
         },
         {
           "count": 6,
-          "label": "14% SMCK và mở khóa điểm cao cuối cùng. Bạn sẽ nhận được một phần thưởng đặc biệt khi vượt qua điểm số này.",
+          "label": "+14% SMCK & mở khóa Jackpot",
           "tier": "prismatic",
           "bonus": {
             "ad": 14
@@ -337,14 +337,14 @@
     {
       "id": "edm",
       "name": "EDM",
-      "description": "Sử dụng bộ chọn EDM để chọn một tướng EDM và xem tần số của mỗi tướng. Tại tần số của tướng được chọn, tướng EDM của bạn sẽ thi triển Kỹ Năng được chọn với hiệu quả được sửa đổi. 90% hiệu quả 90% hiệu quả, - giây",
+      "description": "Chọn 1 tướng EDM làm mẫu tần số. Định kỳ các tướng EDM cùng thi triển kỹ năng đó với hiệu quả tăng dần.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "90% hiệu quả",
+          "label": "90% hiệu quả kỹ năng",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -353,7 +353,7 @@
         },
         {
           "count": 3,
-          "label": "110% hiệu quả",
+          "label": "110% hiệu quả kỹ năng",
           "tier": "bronze",
           "bonus": {
             "hp": 170,
@@ -362,7 +362,7 @@
         },
         {
           "count": 4,
-          "label": "125% hiệu quả, -1 giây",
+          "label": "125% hiệu quả (-1s hồi)",
           "tier": "silver",
           "bonus": {
             "hp": 255,
@@ -371,7 +371,7 @@
         },
         {
           "count": 5,
-          "label": "145% hiệu quả, -1 giây",
+          "label": "145% hiệu quả (-1s hồi)",
           "tier": "prismatic",
           "bonus": {
             "hp": 340,
@@ -553,7 +553,7 @@
     {
       "id": "heartsteel",
       "name": "Heartsteel",
-      "description": "Thu thập Trái Tim khi tiêu diệt kẻ địch. Nhận nhiều hơn nữa khi thua giao tranh với người chơi. Sau mỗi 4 vòng giao tranh người chơi, chuyển đổi số Trái Tim thành những phần thưởng đầy uy lực! 1x Trái Tim 1x Trái Tim, Nhận phần thưởng mỗi vòng đấu và giữ % Trái Tim của bạn!",
+      "description": "Thu thập Trái Tim khi hạ gục & thua giao tranh; mỗi 4 vòng quy đổi thưởng lớn.",
       "color": "#F472B6",
       "isOrigin": true,
       "teamWide": false,
@@ -587,7 +587,7 @@
         },
         {
           "count": 10,
-          "label": "20x Trái Tim, Nhận phần thưởng mỗi vòng đấu và giữ 80% Trái Tim của bạn!",
+          "label": "20x Trái Tim & giữ 80% mỗi vòng",
           "tier": "prismatic",
           "bonus": {
             "hp": 320,
@@ -677,14 +677,14 @@
     {
       "id": "jazz",
       "name": "Jazz",
-      "description": "Với mỗi tộc/hệ đang kích hoạt (trừ những tộc hệ độc nhất), đội của bạn nhận thêm Máu và Khuếch Đại Sát Thương. 1.5% Máu, 1% Khuếch đại ST Máu Cộng Thêm: % Khuếch Đại Sát Thương: %",
+      "description": "Với mỗi tộc/hệ không độc nhất đang kích hoạt, toàn đội nhận thêm Máu và Khuếch Đại Sát Thương.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "1.5% Máu, 1% Khuếch đại ST",
+          "label": "+1.5% Máu, +1% ST mỗi tộc/hệ",
           "tier": "bronze",
           "bonus": {
             "hp": 11
@@ -692,7 +692,7 @@
         },
         {
           "count": 3,
-          "label": "2.5% Máu, 1.5% Khuếch đại ST",
+          "label": "+2.5% Máu, +1.5% ST mỗi tộc/hệ",
           "tier": "silver",
           "bonus": {
             "hp": 19
@@ -700,7 +700,7 @@
         },
         {
           "count": 4,
-          "label": "4% Máu, 2% Khuếch đại ST",
+          "label": "+4% Máu, +2% ST mỗi tộc/hệ",
           "tier": "prismatic",
           "bonus": {
             "hp": 30
@@ -924,7 +924,7 @@
     {
       "id": "punk",
       "name": "Punk",
-      "description": "Tướng Punk nhận thêm Máu và Sức Mạnh Công Kích, tăng thêm 1% mỗi khi bạn dùng vàng để làm mới Cửa Hàng. Sau khi tướng Punk tham gia giao tranh, nhận 1 Lượt Đổi trị giá 1 vàng cho vòng đấu đó. Lượt đổi đầu tiên mỗi vòng của bạn thưởng thêm 3%! 200 Máu và 20% SMCK Thưởng Hiện Tại: % Máu và % SMCK",
+      "description": "Punk nhận thêm Máu và SMCK, tăng 1% mỗi lần làm mới Cửa Hàng (lượt đổi đầu mỗi vòng +3%).",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -940,7 +940,7 @@
         },
         {
           "count": 4,
-          "label": "350 Máu và 35% SMCK",
+          "label": "+36 SMCK, +16% ST",
           "tier": "prismatic",
           "bonus": {
             "ad": 36,
@@ -1637,7 +1637,8 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2609,7 +2610,8 @@
           390.0,
           604.5,
           936.0
-        ]
+        ],
+        "signatureKey": "luxFinalSpark"
       }
     },
     {
@@ -3349,7 +3351,8 @@
             "targetMode": "self",
             "count": 1
           }
-        ]
+        ],
+        "signatureKey": "karthusRequiem"
       }
     },
     {

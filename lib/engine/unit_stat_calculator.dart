@@ -3,6 +3,7 @@ import '../data/anomalies_powerups_data.dart';
 import '../data/augments_data.dart';
 import '../data/encounters_data.dart';
 import '../data/items_data.dart';
+import '../models/augment.dart';
 import '../models/combat_state.dart';
 import '../models/player_state.dart';
 import '../models/set_definition.dart';
@@ -129,6 +130,7 @@ class UnitStatCalculator {
     int radiantBlueBuffCount = 0;
     int crownguardCount = 0;
     int radiantCrownguardCount = 0;
+    int exoChassisCount = 0;
     int snipersFocusCount = 0;
     bool hasSpellCrit = false;
     double adaptiveArMr = 0;
@@ -152,15 +154,17 @@ class UnitStatCalculator {
         case 'rad_warmogs':
           radWarmogsCount++;
         case 'bramble':
-          brambleCount++;
+          if (iid == 'bramble_vest' || iid == 'rad_bramble') brambleCount++;
         case 'dclaw':
-          dclawCount++;
+          if (iid == 'dragons_claw' || iid == 'rad_dragons_claw') dclawCount++;
         case 'blue_buff':
           blueBuffCount++;
           if (isRad) radiantBlueBuffCount++;
         case 'crownguard':
           crownguardCount++;
           if (isRad) radiantCrownguardCount++;
+        case 'exo_chassis':
+          exoChassisCount++;
         case 'artifact_snipers':
         case 'artifact_rfc':
         case 'artifact_fishbones':
@@ -280,29 +284,7 @@ class UnitStatCalculator {
         ? (player.traitStacks['unit_stack_${unit.id}_ap'] ?? 0).toDouble()
         : 0.0;
 
-    // 3★ prestige bonuses for 3g/4g/5g+ champions
-    double star3Res = 0;
-    double star3As = 0;
-    double star3Ls = 0;
-    double star3Dr = 0;
-    double star3StartMana = 0;
-    if (starLevel >= 3) {
-      if (champion.cost >= 5) {
-        star3Res = 35;
-        star3As = 0.25;
-        star3Ls = 0.25;
-        star3Dr = 0.20;
-      } else if (champion.cost == 4) {
-        star3Res = 18;
-        star3As = 0.14;
-        star3Ls = 0.12;
-        star3StartMana = 15;
-      } else if (champion.cost == 3) {
-        star3Res = 10;
-        star3As = 0.08;
-      }
-    }
-
+    // SSOT: no hidden 3★ resist/AS/lifesteal/DR/mana bonuses; 3★ scales via starHpMult, starAdMult, and starScaling.
     // Combine base + other (non-item) + item bonuses
     final baseHp = champion.hp * starHp;
     final otherHpFlat = synBonus.hp + augmentBonus.hp + hexBonus.hp + chosenHp + permHp;
@@ -328,17 +310,17 @@ class UnitStatCalculator {
 
     final baseAs = champion.attackSpeed;
     final itemAsDelta = baseAs * rawItemBonus.attackSpeed;
-    final otherAsDelta = baseAs * (synBonus.attackSpeed + augmentBonus.attackSpeed + hexBonus.attackSpeed + chosenAs + star3As + extraAsFlat);
+    final otherAsDelta = baseAs * (synBonus.attackSpeed + augmentBonus.attackSpeed + hexBonus.attackSpeed + chosenAs + extraAsFlat);
     final rawTotalAs = (baseAs + itemAsDelta + otherAsDelta).clamp(0.4, 3.8);
     final actualOtherAs = rawTotalAs - baseAs - itemAsDelta;
 
     final baseArmor = champion.armor.toDouble();
     final itemArmor = rawItemBonus.armor + (isFrontRow ? adaptiveArMr : 0);
-    final otherArmor = synBonus.armor + augmentBonus.armor + hexBonus.armor + star3Res + extraResFlat;
+    final otherArmor = synBonus.armor + augmentBonus.armor + hexBonus.armor + extraResFlat;
 
     final baseMr = champion.mr.toDouble();
     final itemMr = rawItemBonus.mr + (isFrontRow ? adaptiveArMr : 0);
-    final otherMr = synBonus.mr + augmentBonus.mr + hexBonus.mr + star3Res + extraResFlat;
+    final otherMr = synBonus.mr + augmentBonus.mr + hexBonus.mr + extraResFlat;
 
     final baseMaxMana = champion.maxMana.toDouble();
     final itemMaxManaDelta = radiantBlueBuffCount > 0
@@ -349,12 +331,8 @@ class UnitStatCalculator {
 
     final baseStartMana = champion.startMana.toDouble();
     final itemStartMana = rawItemBonus.startMana;
-    final otherStartManaRaw = synBonus.startMana + augmentBonus.startMana + hexBonus.startMana + star3StartMana;
-    final rawStartMana = baseStartMana + itemStartMana + otherStartManaRaw;
-    final effectiveStartMana = (starLevel >= 3 && champion.cost >= 5)
-        ? max(rawStartMana, targetMaxMana * 0.65)
-        : rawStartMana;
-    final clampedStartMana = effectiveStartMana.clamp(0.0, targetMaxMana);
+    final otherStartManaRaw = synBonus.startMana + augmentBonus.startMana + hexBonus.startMana;
+    final clampedStartMana = (baseStartMana + itemStartMana + otherStartManaRaw).clamp(0.0, targetMaxMana);
     final finalOtherStartMana = clampedStartMana - baseStartMana - itemStartMana;
 
     final baseCrit = 0.25;
@@ -366,7 +344,8 @@ class UnitStatCalculator {
 
     final crownguardShieldMult =
         (crownguardCount - radiantCrownguardCount) * 0.30 +
-            radiantCrownguardCount * 0.45;
+            radiantCrownguardCount * 0.45 +
+            exoChassisCount * 0.35;
     final itemShield = rawItemBonus.shield + totalHp * crownguardShieldMult;
     final otherShield = synBonus.shield + augmentBonus.shield + hexBonus.shield;
 
@@ -388,7 +367,7 @@ class UnitStatCalculator {
       omnivamp: StatValue(
         base: 0,
         itemBonus: rawItemBonus.lifesteal,
-        otherBonus: synBonus.lifesteal + augmentBonus.lifesteal + hexBonus.lifesteal + extraLs + star3Ls,
+        otherBonus: synBonus.lifesteal + augmentBonus.lifesteal + hexBonus.lifesteal + extraLs,
       ),
       damageAmp: StatValue(
         base: 0,
@@ -398,7 +377,7 @@ class UnitStatCalculator {
       damageReduction: StatValue(
         base: 0,
         itemBonus: rawItemBonus.damageReduction,
-        otherBonus: synBonus.damageReduction + augmentBonus.damageReduction + hexBonus.damageReduction + star3Dr,
+        otherBonus: synBonus.damageReduction + augmentBonus.damageReduction + hexBonus.damageReduction,
       ),
       startShield: StatValue(base: 0, itemBonus: itemShield, otherBonus: otherShield),
       manaPerSec: StatValue(
@@ -452,9 +431,9 @@ class UnitStatCalculator {
         case 'rad_warmogs':
           radWarmogsCount++;
         case 'bramble':
-          brambleCount++;
+          if (iid == 'bramble_vest' || iid == 'rad_bramble') brambleCount++;
         case 'dclaw':
-          dclawCount++;
+          if (iid == 'dragons_claw' || iid == 'rad_dragons_claw') dclawCount++;
         case 'blue_buff':
           blueBuffCount++;
           if (iid.startsWith('rad_')) radiantBlueBuffCount++;
@@ -511,24 +490,107 @@ class UnitStatCalculator {
     );
   }
 
-  /// Helper computing augments stat bonus for a player (reused by CombatEngine & UI).
+  /// Single canonical selector for single-unit Hero Augments shared by
+  /// [GameController], [UnitStatCalculator], and [CombatEngine].
+  static UnitInstance? selectHeroAugmentTarget(
+    List<UnitInstance> board,
+    SetDefinition set,
+    AugmentTargetScope scope, {
+    Set<String> excludeUnitIds = const {},
+  }) {
+    if (board.isEmpty || scope == AugmentTargetScope.team) return null;
+    final filtered = board.where((u) => !excludeUnitIds.contains(u.id)).toList();
+    final pool = filtered.isNotEmpty ? filtered : board;
+    final explicit = pool.where((u) => u.heroAugmentActive).firstOrNull;
+    final sorted = List<UnitInstance>.from(pool);
+    if (scope == AugmentTargetScope.tankiestFrontline) {
+      if (explicit != null) {
+        final c = set.getChampion(explicit.championId);
+        if ((c?.range ?? 1) <= 1) return explicit;
+      }
+      sorted.sort((a, b) {
+        final ca = set.getChampion(a.championId);
+        final cb = set.getChampion(b.championId);
+        final sa = ((ca?.range ?? 1) <= 1 ? 1000 : 0) +
+            (ca?.hp ?? 500) +
+            a.starLevel * 200;
+        final sb = ((cb?.range ?? 1) <= 1 ? 1000 : 0) +
+            (cb?.hp ?? 500) +
+            b.starLevel * 200;
+        return sb.compareTo(sa);
+      });
+      return sorted.first;
+    }
+    if (explicit != null) return explicit;
+    sorted.sort((a, b) {
+      final ca = set.getChampion(a.championId);
+      final cb = set.getChampion(b.championId);
+      final sa = (ca?.cost ?? 1) * 10 +
+          a.itemIds.length * 6 +
+          a.starLevel * 8 +
+          ((ca?.range ?? 1) > 1 ? 6 : 0);
+      final sb = (cb?.cost ?? 1) * 10 +
+          b.itemIds.length * 6 +
+          b.starLevel * 8 +
+          ((cb?.range ?? 1) > 1 ? 6 : 0);
+      return sb.compareTo(sa);
+    });
+    return sorted.first;
+  }
+
+  /// Resolves all active Hero Augments simultaneously so dual carry + tank
+  /// Hero Augments target independent units identically in UI, Combat, and GameController.
+  static Map<String, String> selectHeroAugmentTargets(
+    List<UnitInstance> board,
+    SetDefinition set,
+    Iterable<AugmentDefinition> heroAugments,
+  ) {
+    final result = <String, String>{};
+    if (board.isEmpty) return result;
+    final active = heroAugments
+        .where((a) => a.targetScope != AugmentTargetScope.team)
+        .toList();
+    if (active.isEmpty) return result;
+    final tankTargetIds = <String>{};
+    for (final a in active) {
+      if (a.targetScope == AugmentTargetScope.tankiestFrontline) {
+        final t = selectHeroAugmentTarget(board, set, a.targetScope);
+        if (t != null) {
+          result[a.id] = t.id;
+          tankTargetIds.add(t.id);
+        }
+      }
+    }
+    for (final a in active) {
+      if (a.targetScope == AugmentTargetScope.strongestCarry) {
+        final t = selectHeroAugmentTarget(
+          board,
+          set,
+          a.targetScope,
+          excludeUnitIds: tankTargetIds,
+        );
+        if (t != null) {
+          result[a.id] = t.id;
+        }
+      }
+    }
+    return result;
+  }
+
+  /// Helper computing team-wide augment stat bonuses unconditionally from
+  /// [AugmentDefinition.combatBonus] (single source of truth for UI & Combat).
   static StatBonus augmentBonusFor(PlayerState? p) {
     if (p == null) return const StatBonus();
     var b = const StatBonus();
     for (final aid in p.augmentIds) {
       final a = AugmentsData.byId(aid);
-      if (a == null) continue;
-      if (aid == 's8_hero_carry_blade' ||
-          aid == 's8_hero_carry_spell' ||
-          aid == 's8_hero_tank_titan') {
-        continue;
-      }
+      if (a == null || a.targetScope != AugmentTargetScope.team) continue;
       b = b + a.combatBonus;
     }
     return b;
   }
 
-  /// Computes augment stat bonus for a specific unit including S8 Hero Augments.
+  /// Computes augment stat bonus for a specific unit including single-unit Hero Augments.
   static StatBonus augmentBonusForUnit(
     PlayerState? p,
     UnitInstance? unit,
@@ -538,40 +600,16 @@ class UnitStatCalculator {
     if (p == null || unit == null) return b;
     final board = p.boardUnits;
     if (board.isEmpty) return b;
-    final byCarry = List<UnitInstance>.from(board)
-      ..sort((a, b2) {
-        final sa = (set.getChampion(a.championId)?.cost ?? 1) * 10 +
-            a.itemIds.length * 6 +
-            a.starLevel * 8;
-        final sb = (set.getChampion(b2.championId)?.cost ?? 1) * 10 +
-            b2.itemIds.length * 6 +
-            b2.starLevel * 8;
-        return sb.compareTo(sa);
-      });
-    final byTank = List<UnitInstance>.from(board)
-      ..sort((a, b2) {
-        final ca = set.getChampion(a.championId);
-        final cb = set.getChampion(b2.championId);
-        final sa = ((ca?.range ?? 1) <= 1 ? 1000 : 0) +
-            (ca?.hp ?? 500) +
-            a.starLevel * 200;
-        final sb = ((cb?.range ?? 1) <= 1 ? 1000 : 0) +
-            (cb?.hp ?? 500) +
-            b2.starLevel * 200;
-        return sb.compareTo(sa);
-      });
-    for (final aid in p.augmentIds) {
-      if (aid != 's8_hero_carry_blade' &&
-          aid != 's8_hero_carry_spell' &&
-          aid != 's8_hero_tank_titan') {
-        continue;
+    final activeHeroAugs = p.augmentIds
+        .map(AugmentsData.byId)
+        .whereType<AugmentDefinition>()
+        .where((a) => a.targetScope != AugmentTargetScope.team)
+        .toList();
+    final targets = selectHeroAugmentTargets(board, set, activeHeroAugs);
+    for (final a in activeHeroAugs) {
+      if (targets[a.id] == unit.id) {
+        b = b + a.combatBonus;
       }
-      final a = AugmentsData.byId(aid);
-      if (a == null) continue;
-      final isTarget = aid == 's8_hero_tank_titan'
-          ? unit.id == byTank.first.id
-          : unit.id == byCarry.first.id;
-      if (isTarget) b = b + a.combatBonus;
     }
     return b;
   }

@@ -100,6 +100,7 @@ class AugmentsData {
       tier: AugmentTier.silver,
       effectType: AugmentEffectType.goldNow,
       value: 10,
+      instantGold: 10,
     ),
     AugmentDefinition(
       id: 'silver_first_aid',
@@ -116,6 +117,7 @@ class AugmentsData {
       tier: AugmentTier.silver,
       effectType: AugmentEffectType.xpNow,
       value: 12,
+      instantXp: 12,
     ),
     AugmentDefinition(
       id: 'silver_blades',
@@ -132,6 +134,7 @@ class AugmentsData {
       tier: AugmentTier.silver,
       effectType: AugmentEffectType.freeRerollsPerRound,
       value: 1,
+      freeRerollsPerRound: 1,
     ),
     AugmentDefinition(
       id: 'silver_item',
@@ -140,6 +143,7 @@ class AugmentsData {
       tier: AugmentTier.silver,
       effectType: AugmentEffectType.bonusComponents,
       value: 1,
+      bonusComponents: 1,
     ),
     AugmentDefinition(
       id: 'silver_mana_battery',
@@ -166,6 +170,8 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.bonusInterestCap,
       value: 2,
+      instantGold: 16,
+      bonusInterestCap: 2,
     ),
     AugmentDefinition(
       id: 'gold_cybernetic',
@@ -190,6 +196,7 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.bonusComponents,
       value: 2,
+      bonusComponents: 2,
     ),
     AugmentDefinition(
       id: 'gold_level_up',
@@ -198,6 +205,7 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.xpNow,
       value: 24,
+      instantXp: 24,
     ),
     AugmentDefinition(
       id: 'gold_metabolic',
@@ -206,6 +214,7 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.hpRegenPlayer,
       value: 28,
+      instantPlayerHp: 28,
     ),
     AugmentDefinition(
       id: 'gold_crit_masters',
@@ -222,6 +231,7 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.freeRerollsPerRound,
       value: 2,
+      freeRerollsPerRound: 2,
     ),
 
     // --- 8 Prismatic Augments ---
@@ -232,6 +242,8 @@ class AugmentsData {
       tier: AugmentTier.prismatic,
       effectType: AugmentEffectType.extraMaxUnits,
       value: 1,
+      extraMaxUnits: 1,
+      instantGold: 12,
     ),
     AugmentDefinition(
       id: 'pris_windfall',
@@ -240,6 +252,7 @@ class AugmentsData {
       tier: AugmentTier.prismatic,
       effectType: AugmentEffectType.goldNow,
       value: 36,
+      instantGold: 36,
     ),
     AugmentDefinition(
       id: 'pris_ascension',
@@ -256,6 +269,7 @@ class AugmentsData {
       tier: AugmentTier.prismatic,
       effectType: AugmentEffectType.bonusComponents,
       value: 4,
+      bonusComponents: 4,
     ),
     AugmentDefinition(
       id: 'pris_mana_flow',
@@ -272,6 +286,7 @@ class AugmentsData {
       tier: AugmentTier.prismatic,
       effectType: AugmentEffectType.xpNow,
       value: 40,
+      instantXp: 40,
     ),
     AugmentDefinition(
       id: 'pris_titan_wall',
@@ -296,6 +311,8 @@ class AugmentsData {
       tier: AugmentTier.gold,
       effectType: AugmentEffectType.bonusFryingPan,
       value: 1,
+      bonusFryingPans: 1,
+      instantGold: 6,
     ),
     AugmentDefinition(
       id: 'pris_pan_spatula_duo',
@@ -304,6 +321,9 @@ class AugmentsData {
       tier: AugmentTier.prismatic,
       effectType: AugmentEffectType.bonusFryingPan,
       value: 2,
+      bonusFryingPans: 1,
+      bonusSpatulas: 1,
+      bonusReforgers: 1,
     ),
   ];
 

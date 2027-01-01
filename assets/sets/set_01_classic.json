@@ -1096,7 +1096,8 @@
           195,
           292,
           439
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1409,7 +1410,8 @@
           172.0,
           258.0,
           387.0
-        ]
+        ],
+        "signatureKey": "ahriBoomerang"
       }
     },
     {
@@ -1456,7 +1458,8 @@
           562.5
         ],
         "effects": [],
-        "customHandlerKey": "blitzcrank_hook"
+        "customHandlerKey": "blitzcrank_hook",
+        "signatureKey": "hookPull"
       }
     },
     {
@@ -1953,8 +1956,7 @@
           200.0,
           300.0,
           450.0
-        ],
-        "customHandlerKey": "zed_clone"
+        ]
       }
     },
     {
@@ -2043,7 +2045,8 @@
           224.0,
           336.0,
           504.0
-        ]
+        ],
+        "signatureKey": "asheCrystalArrow"
       }
     },
     {
@@ -2185,7 +2188,8 @@
           {
             "type": "burnWound"
           }
-        ]
+        ],
+        "signatureKey": "katarinaLotus"
       }
     },
     {
@@ -2450,7 +2454,8 @@
           350.0,
           525.0,
           787.5
-        ]
+        ],
+        "signatureKey": "veigarDarkStar"
       }
     },
     {
@@ -2634,7 +2639,8 @@
           296.0,
           444.0,
           666.0
-        ]
+        ],
+        "signatureKey": "dragonSweep"
       }
     },
     {
@@ -2678,7 +2684,8 @@
           296.0,
           444.0,
           666.0
-        ]
+        ],
+        "signatureKey": "brandBounce"
       }
     },
     {
@@ -2856,7 +2863,8 @@
           296,
           444,
           666
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -3123,7 +3131,8 @@
           390.0,
           585.0,
           877.5
-        ]
+        ],
+        "signatureKey": "karthusRequiem"
       }
     },
     {
@@ -3211,7 +3220,8 @@
           870.0,
           1305.0,
           1957.5
-        ]
+        ],
+        "signatureKey": "mfBulletTime"
       }
     },
     {
@@ -3354,7 +3364,8 @@
           350.0,
           543.0,
           840.0
-        ]
+        ],
+        "signatureKey": "yasuoTornado"
       }
     }
   ]

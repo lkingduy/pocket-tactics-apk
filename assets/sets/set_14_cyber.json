@@ -1210,7 +1210,7 @@
       "ability": {
         "name": "Phô Diễn Cơ Bắp",
         "type": "singleNuke",
-        "description": "Nội Tại: Nhận thêm 30% Máu tối đa từ mọi nguồn. (Máu Cộng Thêm: 127 / 190.5 / 285.8) Kích Hoạt: Khoe cơ bắp và hồi lại (MáuSMPT) Máu, sau đó gây (MáuSMCK) sát thương vật lý lên mục tiêu hiện tại.",
+        "description": "Nội Tại: +30% Máu tối đa từ mọi nguồn. Kích Hoạt: Hồi 127 / 190.5 / 285.8 Máu rồi gây sát thương vật lý lên mục tiêu hiện tại.",
         "power": 127,
         "isMagic": false,
         "radius": 1,
@@ -1227,6 +1227,12 @@
           127.0,
           190.5,
           285.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.2
+          }
         ]
       }
     },
@@ -2068,8 +2074,7 @@
             "type": "untargetable",
             "duration": 0.9
           }
-        ],
-        "customHandlerKey": "zed_clone"
+        ]
       }
     },
     {
@@ -2662,7 +2667,7 @@
       "ability": {
         "name": "Đại Tiệc Doanh Nhân",
         "type": "singleNuke",
-        "description": "Hồi lại (MáuSMPT) Máu, sau đó ném một thùng rượu vào nhóm kẻ địch đông nhất trong phạm vi 3 ô, gây 225 / 348.8 / 540 sát thương phép lên các kẻ địch trong phạm vi 1 ô.",
+        "description": "Hồi lại 225 / 348.8 / 540 Máu, sau đó ném thùng rượu vào nhóm kẻ địch đông nhất gây sát thương phép trong bán kính 1 ô.",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -2679,6 +2684,12 @@
           225.0,
           348.8,
           540.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.2
+          }
         ]
       }
     },
@@ -3711,7 +3722,7 @@
       "ability": {
         "name": "Mã Độc Nhân Bản",
         "type": "spinWhirlwind",
-        "description": "Nội Tại: Ở 10% Máu, tách thành 2 bản sao với 50/100% Máu. Kích Hoạt: Bật nảy 3 lần vào những kẻ địch gần bên. Mỗi lần nảy gây 390 / 604 / 936 sát thương phép, Làm Choáng trong 1 giây và hồi lại cho Zac 390 / 604.5 / 936 Máu.",
+        "description": "Nội Tại: Ở 10% Máu, tách thành 2 bản sao. Kích Hoạt: Bật nảy 3 lần gây 390 / 604 / 936 sát thương phép, Làm Choáng 1 giây và hồi Máu.",
         "power": 390,
         "isMagic": true,
         "radius": 2,
@@ -3728,6 +3739,12 @@
           390.0,
           604.0,
           936.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },

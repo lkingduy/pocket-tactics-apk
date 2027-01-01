@@ -15,56 +15,56 @@
     {
       "id": "guild",
       "name": "Bang Hội",
-      "description": "Cho những hiệu ứng riêng biệt cho đội hình; thành viên Bang Hội được nhận gấp đôi hiệu ứng.",
+      "description": "Mỗi tướng Bang Hội ban chỉ số cộng thêm cho toàn đội; tướng Bang Hội nhận gấp đôi hiệu ứng.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 1,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "100% hiệu ứng Bang Hội",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 2,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "110% hiệu ứng Bang Hội",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "120% hiệu ứng Bang Hội",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "130% hiệu ứng Bang Hội",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "140% hiệu ứng Bang Hội",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "155% hiệu ứng Bang Hội",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 7,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "175% hiệu ứng Bang Hội",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "% Hiệu Ứng Bang Hội",
+          "label": "250% hiệu ứng Bang Hội",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -133,32 +133,32 @@
     {
       "id": "ragewing",
       "name": "Cuồng Long",
-      "description": "Nội Tại: Năng Lượng được chuyển thành Nộ; đòn đánh sẽ cho 15 Nộ. Sau khi sử dụng Kỹ Năng, trở nên cuồng nộ trong 4 giây: Tăng 25% Tốc Độ Đánh nhưng không thể nhận thêm Nộ.",
+      "description": "Nội Tại: Đòn đánh cho 15 Nộ. Sau khi tung chiêu, cuồng nộ 4 giây nhận Tốc Độ Đánh và Hút Máu Toàn Phần.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "label": "+50% TĐ, +15% Hút máu TP",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "label": "+100% TĐ, +30% Hút máu TP",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "label": "+150% TĐ, +45% Hút máu TP",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "% Tốc Độ Đánh và % Hút Máu Toàn Phần (hồi máu theo sát thương gây ra)",
+          "label": "+250% TĐ, +75% Hút máu TP",
           "tier": "gold",
           "bonus": {}
         }
@@ -172,32 +172,32 @@
     {
       "id": "mirage",
       "name": "Huyễn Long",
-      "description": "Tướng Huyễn Long nhận hiệu ứng tộc ngẫu nhiên trong từng trận đấu.",
+      "description": "Tướng Huyễn Long nhận cường hóa chỉ số chiến đấu — tăng SMCK, SMPT, Tốc đánh hoặc sát thương theo đòn.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Mốc (2) kích hoạt hiệu ứng",
+          "label": "Huyễn Long bậc 1",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Mốc (4) kích hoạt hiệu ứng",
+          "label": "Huyễn Long bậc 2",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "Mốc (6) kích hoạt hiệu ứng",
+          "label": "Huyễn Long bậc 3",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "Mốc (8) kích hoạt hiệu ứng",
+          "label": "Huyễn Long bậc 4",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -490,14 +490,14 @@
     {
       "id": "monolith",
       "name": "Địa Long",
-      "description": "Địa Long Terra tạo ra 3 ô đặc biệt trên sân đấu. Bắt đầu giao chiến: Đơn vị đứng trên các ô này ở đầu giao tranh sẽ được giảm % sát thương.",
+      "description": "Terra tạo 3 ô Đá Nguyên Khối. Đồng minh đứng trên đó nhận +200 Máu và giảm 18% sát thương nhận vào.",
       "color": "#FB923C",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 3,
-          "label": "3 ô Monolith: đồng minh đứng trên giảm 18% ST nhận vào",
+          "label": "3 ô Monolith: +200 Máu & giảm 18% ST",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.18,
@@ -515,26 +515,26 @@
     {
       "id": "scalescorn",
       "name": "Đồ Long",
-      "description": "Đồ Long được giảm % sát thương nhận vào từ kẻ địch có nhiều hơn máu. Họ sẽ gây thêm sát thương phép tương đương với một phần sát thương gây ra. % sát thương phép",
+      "description": "Đồ Long nhận giảm 15% sát thương từ kẻ địch nhiều Máu hơn và gây thêm sát thương phép.",
       "color": "#F43F5E",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% sát thương phép",
+          "label": "+15% sát thương phép",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% sát thương phép",
+          "label": "+50% sát thương phép",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% sát thương phép",
+          "label": "+100% sát thương phép",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -675,20 +675,20 @@
     {
       "id": "shapeshifter",
       "name": "Hóa Hình",
-      "description": "Biến hình cho thêm Máu tối đa. % Máu cộng thêm",
+      "description": "Hóa Hình nhận thêm 60% / 150% Máu tối đa khi biến hình.",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "60% Máu cộng thêm",
+          "label": "+60% Máu tối đa",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "150% Máu cộng thêm",
+          "label": "+150% Máu tối đa",
           "tier": "gold",
           "bonus": {}
         }
@@ -701,32 +701,32 @@
     {
       "id": "guardian",
       "name": "Hộ Pháp",
-      "description": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Hộ Pháp tạo Lá Chắn theo Máu tối đa cho bản thân và đồng minh gần nhất (lá chắn cộng dồn).",
+      "description": "Lần đầu xuống dưới 50% Máu, Hộ Pháp tạo Lá chắn theo Máu tối đa cho bản thân và đồng minh gần nhất.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Lá chắn giá trị % máu",
+          "label": "Lá chắn 25% Máu tối đa",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Lá chắn giá trị % máu",
+          "label": "Lá chắn 40% Máu tối đa",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "Lá chắn giá trị % máu",
+          "label": "Lá chắn 70% Máu tối đa",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "Lá chắn giá trị % máu",
+          "label": "Lá chắn 150% Máu tối đa",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -801,14 +801,14 @@
     {
       "id": "bard",
       "name": "Nhạc Công",
-      "description": "Đồng đội sống sót sau trận đấu với người chơi sẽ có % tỉ lệ sinh ra một Nốt Nhạc. Bard luôn sinh ra một Nốt Nhạc khi ăn mừng thắng trận. Mỗi Nốt Nhạc thu thập được sẽ tăng tỉ lệ ra tướng cấp cao thêm 1%.",
+      "description": "Đồng minh sống sót có 10% tỉ lệ tạo Nốt Nhạc (Bard luôn tạo khi thắng), mỗi Nốt Nhạc tăng 1% tỉ lệ ra tướng bậc cao.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Kích hoạt Nhạc Công (1)",
+          "label": "Thu thập Nốt Nhạc tăng tỉ lệ tướng cao cấp",
           "tier": "gold",
           "bonus": {}
         }
@@ -821,26 +821,26 @@
     {
       "id": "cannoneer",
       "name": "Pháo Thủ",
-      "description": "Mỗi đòn đánh thứ 5 bắn ra một quả đại pháo phát nổ gây sát thương vật lý ra xung quanh mục tiêu. % Sức Mạnh Công Kích",
+      "description": "Mỗi đòn đánh thứ 5 bắn đại pháo nổ diện rộng gây 150% / 275% / 450% SMCK thành sát thương vật lý.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% Sức Mạnh Công Kích",
+          "label": "150% SMCK",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% Sức Mạnh Công Kích",
+          "label": "275% SMCK",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% Sức Mạnh Công Kích",
+          "label": "450% SMCK",
           "tier": "gold",
           "bonus": {}
         }
@@ -854,32 +854,32 @@
     {
       "id": "mage",
       "name": "Pháp Sư",
-      "description": "Pháp Sư sẽ tung kỹ năng hai lần, với tổng Sức Mạnh Phép Thuật được thay đổi. % Sức Mạnh Phép Thuật",
+      "description": "Pháp Sư tung kỹ năng hai lần liên tiếp với SMPT được điều chỉnh theo mốc.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "% Sức Mạnh Phép Thuật",
+          "label": "80% tổng SMPT",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "% Sức Mạnh Phép Thuật",
+          "label": "105% tổng SMPT",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 7,
-          "label": "% Sức Mạnh Phép Thuật",
+          "label": "135% tổng SMPT",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 9,
-          "label": "% Sức Mạnh Phép Thuật",
+          "label": "175% tổng SMPT",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -973,26 +973,26 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch khi giao tranh bắt đầu. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
+      "description": "Nội Tại: Nhảy ra hàng sau địch đầu giao tranh. Kỹ năng có thể chí mạng và nhận Tỉ Lệ & Sát Thương Chí Mạng.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+20% TLCM, +10% STCM",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+40% TLCM, +25% STCM",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+75% TLCM, +50% STCM",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -1079,14 +1079,14 @@
     {
       "id": "swiftshot",
       "name": "Xạ Tiễn",
-      "description": "Nội Tại: nhận thêm 2 ô Tầm Đánh. Xạ Tiễn nhận thêm Tốc Độ Đánh dựa trên khoảng cách giữa bản thân và mục tiêu tính theo ô. % Tốc Độ Đánh",
+      "description": "Nội Tại: +2 ô Tầm Đánh. Xạ Tiễn nhận thêm 10% / 15% / 25% / 40% Tốc Độ Đánh theo khoảng cách.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "10% Tốc Độ Đánh",
+          "label": "+10% Tốc đánh",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.1
@@ -1094,7 +1094,7 @@
         },
         {
           "count": 3,
-          "label": "15% Tốc Độ Đánh",
+          "label": "+15% Tốc đánh",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.15
@@ -1102,7 +1102,7 @@
         },
         {
           "count": 4,
-          "label": "25% Tốc Độ Đánh",
+          "label": "+25% Tốc đánh",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.25
@@ -1110,7 +1110,7 @@
         },
         {
           "count": 5,
-          "label": "40% Tốc Độ Đánh",
+          "label": "+40% Tốc đánh",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.4
@@ -1346,7 +1346,8 @@
           277.5,
           416.2
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "dealsDamage": false
       }
     },
     {
@@ -2065,7 +2066,8 @@
           410.0,
           525.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "signatureKey": "luxFinalSpark"
       }
     },
     {
@@ -2096,8 +2098,8 @@
         "power": 225,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "disarm",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2387,7 +2389,9 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "signatureKey": "dianaOrbs",
+        "dealsDamage": true
       }
     },
     {
@@ -2574,7 +2578,15 @@
           345.0,
           517.5
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "dealsDamage": false,
+        "effects": [
+          {
+            "type": "cc",
+            "ccType": "disarm",
+            "duration": 1.5
+          }
+        ]
       }
     },
     {
@@ -3209,7 +3221,8 @@
             "ratio": 0.15,
             "count": 2
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -3299,7 +3312,8 @@
           575.0,
           862.5,
           1293.8
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {

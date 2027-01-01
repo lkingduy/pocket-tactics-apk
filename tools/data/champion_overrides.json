@@ -2,6 +2,9 @@
   "s10:s10_garen": {
     "shieldPower": 0.0
   },
+  "s10:s10_karthus": {
+    "signatureKey": "karthusRequiem"
+  },
   "s10:s10_kennen": {
     "description": "Giải phóng 2 Tia Điện trong 2 giây. Mỗi Tia Điện gây 215 / 322.5 / 483.8 sát thương phép lên mục tiêu và làm choáng trong 1 giây."
   },
@@ -19,6 +22,12 @@
   },
   "s10:s10_lucian": {
     "type": "aoeBlast"
+  },
+  "s10:s10_lux": {
+    "signatureKey": "luxFinalSpark"
+  },
+  "s10:s10_olaf": {
+    "dealsDamage": false
   },
   "s10:s10_pantheon": {
     "shieldPower": 0.0,
@@ -53,15 +62,33 @@
   "s11:s11_annie": {
     "isMagic": true
   },
+  "s11:s11_caitlyn": {
+    "signatureKey": "sniperLock"
+  },
   "s11:s11_chogath": {
     "isMagic": true
   },
   "s11:s11_darius": {
     "type": "singleNuke"
   },
+  "s11:s11_illaoi": {
+    "effects": [
+      {
+        "type": "shield",
+        "ratio": 0.25
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
   "s11:s11_malphite": {
     "shieldPower": 0.0,
     "type": "aoeBlast"
+  },
+  "s11:s11_reksai": {
+    "description": "Tăng 75 Giáp và Kháng Phép trong 5 giây. Làm Choáng kẻ địch lân cận trong 1 giây và gây 127 / 190 / 286 sát thương phép."
   },
   "s11:s11_shen": {
     "shieldPower": 0.0,
@@ -78,8 +105,17 @@
   "s11:s11_teemo": {
     "type": "singleNuke"
   },
+  "s11:s11_volibear": {
+    "description": "Cường hóa 3 đòn đánh tiếp theo. Hai đòn đầu hồi 224 / 347.2 / 537.6 Máu và gây thêm sát thương phép. Đòn cuối gây sát thương phép theo Máu tối đa và Làm Choáng 1 giây."
+  },
   "s11:s11_yorick": {
     "shieldPower": 0.0
+  },
+  "s12:s12_blitzcrank": {
+    "dealsDamage": false
+  },
+  "s12:s12_elise": {
+    "description": "Hóa nhện và tung Độc Hóa Đá: Làm Choáng mục tiêu trong 1.5 giây, gây 220 / 341 / 528 sát thương phép và hồi lại 220 / 341 / 528 Máu."
   },
   "s12:s12_kalista": {
     "type": "singleNuke"
@@ -126,7 +162,8 @@
     "asBuff": 0.0
   },
   "s12:s12_warwick": {
-    "description": "Nội Tại: Vĩnh viễn nhận thêm 1% Tốc Độ Đánh và tốc độ di chuyển với mỗi tướng đã tiêu diệt."
+    "description": "Nội Tại: Vĩnh viễn nhận thêm 1% Tốc Độ Đánh và tốc độ di chuyển với mỗi tướng đã tiêu diệt.",
+    "dealsDamage": false
   },
   "s12:s12_xerath": {
     "type": "multiShot"
@@ -153,6 +190,11 @@
   },
   "s13:s13_jayce": {
     "effects": [
+      {
+        "type": "allyShield",
+        "ratio": 0.18,
+        "count": 3
+      },
       {
         "type": "allyHeal",
         "ratio": 0.15,
@@ -189,6 +231,9 @@
   "s13:s13_rumble": {
     "isMagic": true
   },
+  "s13:s13_sevika": {
+    "dealsDamage": false
+  },
   "s13:s13_silco": {
     "type": "singleNuke"
   },
@@ -222,11 +267,29 @@
   "s14:s14_darius": {
     "type": "singleNuke"
   },
+  "s14:s14_drmundo": {
+    "description": "Nội Tại: +30% Máu tối đa từ mọi nguồn. Kích Hoạt: Hồi 127 / 190.5 / 285.8 Máu rồi gây sát thương vật lý lên mục tiêu hiện tại.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.2
+      }
+    ]
+  },
   "s14:s14_ekko": {
     "type": "singleNuke"
   },
   "s14:s14_fiddlesticks": {
     "type": "singleNuke"
+  },
+  "s14:s14_gragas": {
+    "description": "Hồi lại 225 / 348.8 / 540 Máu, sau đó ném thùng rượu vào nhóm kẻ địch đông nhất gây sát thương phép trong bán kính 1 ô.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.2
+      }
+    ]
   },
   "s14:s14_leblanc": {
     "type": "multiShot"
@@ -253,6 +316,18 @@
   "s14:s14_xayah": {
     "type": "singleNuke"
   },
+  "s14:s14_zac": {
+    "description": "Nội Tại: Ở 10% Máu, tách thành 2 bản sao. Kích Hoạt: Bật nảy 3 lần gây 390 / 604 / 936 sát thương phép, Làm Choáng 1 giây và hồi Máu.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s14:s14_zed": {
+    "customHandlerKey": null
+  },
   "s15:s15_aatrox": {
     "type": "singleNuke"
   },
@@ -263,13 +338,32 @@
     "type": "singleNuke"
   },
   "s15:s15_garen": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "description": "Hồi lại 283 / 424 / 637 Máu và gây sát thương vật lý lên mục tiêu hiện tại.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.2
+      }
+    ]
   },
   "s15:s15_gwen": {
     "type": "aoeBlast"
   },
   "s15:s15_kaisa": {
     "type": "multiShot"
+  },
+  "s15:s15_kennen": {
+    "description": "Hồi lại 150 / 232.5 / 360 Máu, sau đó giật sét 2 kẻ địch gần nhất gây sát thương phép và Làm Choáng 1 giây.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s15:s15_leesin": {
+    "dealsDamage": false
   },
   "s15:s15_lucian": {
     "effects": [
@@ -279,13 +373,23 @@
       }
     ]
   },
+  "s15:s15_lulu": {
+    "dealsDamage": false
+  },
   "s15:s15_malphite": {
     "shieldPower": 0.0,
     "type": "aoeBlast"
   },
   "s15:s15_swain": {
     "shieldPower": 0.0,
-    "type": "aoeBlast"
+    "type": "aoeBlast",
+    "description": "Nhận 340 / 527 / 816 Máu tối đa và gây sát thương phép mỗi giây lên kẻ địch trong bán kính 2 ô. Các lần thi triển sau hồi Máu và tăng sát thương.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
   },
   "s15:s15_xayah": {
     "type": "singleNuke"
@@ -320,8 +424,43 @@
     "shieldPower": 0.0,
     "type": "singleNuke"
   },
+  "s16:s16_drmundo": {
+    "description": "Tăng thể lực trong 5 giây, hồi lại 224 / 336 / 504 Máu mỗi giây và đòn đánh gây thêm sát thương vật lý.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.24
+      }
+    ]
+  },
+  "s16:s16_garen": {
+    "description": "Xoay trong 3 giây, tăng 50% / 80% Chống Chịu và hồi Máu. Mỗi giây gây 296 / 444 / 666 sát thương vật lý lên kẻ địch liền kề và giảm Giáp/KP của chúng.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      },
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.5,
+        "duration": 3.0
+      }
+    ]
+  },
   "s16:s16_graves": {
     "type": "aoeBlast"
+  },
+  "s16:s16_illaoi": {
+    "description": "Hồi lại 240 / 360 / 540 Máu và dậm xúc tu xuống gây sát thương vật lý lên kẻ địch trên đường thẳng.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s16:s16_jarvan": {
+    "dealsDamage": false
   },
   "s16:s16_leblanc": {
     "effects": [
@@ -357,6 +496,9 @@
   "s16:s16_neeko": {
     "ccType": "chill",
     "ccDuration": 3.0
+  },
+  "s16:s16_sion": {
+    "description": "Nội Tại: Tham gia hạ gục tăng vĩnh viễn 20 / 50 Máu tối đa. Kích Hoạt: Nhận 265 / 410.8 / 636 Lá Chắn trong 4 giây; khi vỡ gây sát thương phép lên kẻ địch liền kề."
   },
   "s16:s16_teemo": {
     "type": "multiShot"
@@ -400,11 +542,23 @@
   "s17:s17_briar": {
     "type": "singleNuke"
   },
+  "s17:s17_chogath": {
+    "description": "Gây 283 / 424 / 637 sát thương phép lên kẻ địch thấp Máu nhất và tăng vĩnh viễn 18 / 33 Máu tối đa (40 / 70 nếu hạ gục)."
+  },
   "s17:s17_diana": {
     "effects": [
       {
         "type": "selfHeal",
         "ratio": 0.18
+      }
+    ]
+  },
+  "s17:s17_gragas": {
+    "description": "Hồi lại 384 / 595.2 / 921.6 Máu trong 2 giây, sau đó gây sát thương phép lên mục tiêu và kẻ địch liền kề kèm Tê Tái 30% trong 2 giây.",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.2
       }
     ]
   },
@@ -438,7 +592,25 @@
     "type": "aoeBlast"
   },
   "s17:s17_nasus": {
-    "shieldPower": 0.0
+    "shieldPower": 0.0,
+    "description": "Biến hình trong 6 giây, nhận tạm 400 / 600 Máu tối đa và gây 283 / 424 / 637 sát thương phép mỗi giây lên kẻ địch liền kề."
+  },
+  "s17:s17_pantheon": {
+    "description": "Nhận 300 / 450 / 675 Lá Chắn và 15% Chống Chịu trong 4 giây, gây 265 / 397.5 / 596.2 sát thương vật lý mỗi giây theo hình nón.",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.15,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s17:s17_poppy": {
+    "dealsDamage": false
+  },
+  "s17:s17_reksai": {
+    "description": "Hồi lại 220 / 341 / 528 Máu, sau đó hất tung kẻ địch liền kề và gây sát thương phép.",
+    "effects": null
   },
   "s17:s17_shen": {
     "isMagic": true
@@ -457,7 +629,8 @@
         "duration": 4.0
       }
     ],
-    "asBuff": 0.0
+    "asBuff": 0.0,
+    "dealsDamage": false
   },
   "s17:s17_twistedfate": {
     "isMagic": true
@@ -466,7 +639,8 @@
     "type": "singleNuke"
   },
   "s17:s17_zed": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "dealsDamage": false
   },
   "s18:s18_amumu": {
     "isMagic": true
@@ -519,6 +693,9 @@
   "s18:s18_teemo": {
     "type": "singleNuke"
   },
+  "s18:s18_vi": {
+    "dealsDamage": false
+  },
   "s18:s18_yunara": {
     "type": "multiShot"
   },
@@ -530,8 +707,17 @@
       }
     ]
   },
+  "s19:s19_ahri": {
+    "dealsDamage": false
+  },
   "s19:s19_ekko": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.22
+      }
+    ]
   },
   "s19:s19_elise": {
     "shieldPower": 0.0
@@ -545,6 +731,9 @@
   },
   "s19:s19_lillia": {
     "type": "aoeBlast"
+  },
+  "s19:s19_olaf": {
+    "dealsDamage": false
   },
   "s19:s19_rell": {
     "effects": [
@@ -563,6 +752,9 @@
   "s19:s19_swain": {
     "shieldPower": 0.0,
     "type": "singleNuke"
+  },
+  "s19:s19_tibbers": {
+    "dealsDamage": false
   },
   "s19:s19_tristana": {
     "type": "singleNuke"
@@ -589,12 +781,42 @@
     "description": "Chơi một bản solo hoành tráng, hồi 455 / 682.5 / 1023.8 Máu và tạo ra một khu vực gây 455 / 682.5 / 1023.8 sát thương phép trong 3 giây.",
     "shieldPower": 0.0
   },
+  "s1:s1_ahri": {
+    "signatureKey": "ahriBoomerang"
+  },
   "s1:s1_akali": {
     "type": "singleNuke"
+  },
+  "s1:s1_ashe": {
+    "signatureKey": "asheCrystalArrow"
+  },
+  "s1:s1_aurelion_sol": {
+    "signatureKey": "dragonSweep"
+  },
+  "s1:s1_blitzcrank": {
+    "signatureKey": "hookPull"
+  },
+  "s1:s1_brand": {
+    "signatureKey": "brandBounce"
   },
   "s1:s1_fiora": {
     "shieldPower": 0.0,
     "type": "singleNuke"
+  },
+  "s1:s1_jinx": {
+    "dealsDamage": false
+  },
+  "s1:s1_karthus": {
+    "signatureKey": "karthusRequiem"
+  },
+  "s1:s1_kassadin": {
+    "dealsDamage": false
+  },
+  "s1:s1_katarina": {
+    "signatureKey": "katarinaLotus"
+  },
+  "s1:s1_miss_fortune": {
+    "signatureKey": "mfBulletTime"
   },
   "s1:s1_poppy": {
     "shieldPower": 0.0
@@ -602,8 +824,26 @@
   "s1:s1_tristana": {
     "type": "aoeBlast"
   },
+  "s1:s1_veigar": {
+    "signatureKey": "veigarDarkStar"
+  },
+  "s1:s1_yasuo": {
+    "signatureKey": "yasuoTornado"
+  },
+  "s1:s1_zed": {
+    "customHandlerKey": null
+  },
   "s2:s2_amumu": {
     "shieldPower": 0.0
+  },
+  "s2:s2_brand": {
+    "signatureKey": "brandBounce"
+  },
+  "s2:s2_diana": {
+    "signatureKey": "dianaOrbs"
+  },
+  "s2:s2_karma": {
+    "dealsDamage": false
   },
   "s2:s2_khazix": {
     "effects": [
@@ -623,7 +863,8 @@
         "type": "selfHeal",
         "ratio": 0.18
       }
-    ]
+    ],
+    "signatureKey": "luxFinalSpark"
   },
   "s2:s2_malzahar": {
     "effects": [
@@ -635,11 +876,15 @@
   },
   "s2:s2_maokai": {
     "shieldPower": 0.0,
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "dealsDamage": false
   },
   "s2:s2_nasus": {
     "shieldPower": 0.0,
     "type": "aoeBlast"
+  },
+  "s2:s2_olaf": {
+    "dealsDamage": false
   },
   "s2:s2_ornn": {
     "shieldPower": 0.0
@@ -650,11 +895,20 @@
   "s2:s2_sion": {
     "shieldPower": 0.0
   },
+  "s2:s2_skarner": {
+    "dealsDamage": false
+  },
   "s2:s2_taric": {
     "shieldPower": 0.0
   },
+  "s2:s2_thresh": {
+    "dealsDamage": false
+  },
   "s2:s2_yorick": {
     "shieldPower": 0.0
+  },
+  "s2:s2_zed": {
+    "signatureKey": "zedShadow"
   },
   "s2:s2_zyra": {
     "effects": [
@@ -663,6 +917,18 @@
         "ratio": 0.18
       }
     ]
+  },
+  "s3:s3_ahri": {
+    "signatureKey": "ahriBoomerang"
+  },
+  "s3:s3_ashe": {
+    "signatureKey": "asheCrystalArrow"
+  },
+  "s3:s3_bard": {
+    "dealsDamage": false
+  },
+  "s3:s3_caitlyn": {
+    "signatureKey": "sniperLock"
   },
   "s3:s3_cassiopeia": {
     "effects": [
@@ -674,7 +940,11 @@
     ]
   },
   "s3:s3_darius": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "signatureKey": "dariusDunk"
+  },
+  "s3:s3_ekko": {
+    "signatureKey": "ekkoChrono"
   },
   "s3:s3_ezreal": {
     "type": "multiShot"
@@ -687,6 +957,10 @@
       }
     ]
   },
+  "s3:s3_graves": {
+    "ccType": "disarm",
+    "ccDuration": 2.0
+  },
   "s3:s3_janna": {
     "effects": [
       {
@@ -696,20 +970,35 @@
       }
     ]
   },
+  "s3:s3_jarvan": {
+    "dealsDamage": false
+  },
+  "s3:s3_karma": {
+    "dealsDamage": false
+  },
+  "s3:s3_malphite": {
+    "dealsDamage": false
+  },
   "s3:s3_masteryi": {
     "type": "singleNuke"
   },
   "s3:s3_shen": {
-    "shieldPower": 0.0
+    "shieldPower": 0.0,
+    "dealsDamage": false
   },
   "s3:s3_teemo": {
     "type": "aoeBlast"
   },
   "s3:s3_thresh": {
-    "shieldPower": 0.0
+    "shieldPower": 0.0,
+    "dealsDamage": false
+  },
+  "s3:s3_xayah": {
+    "dealsDamage": false
   },
   "s3:s3_zed": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "customHandlerKey": null
   },
   "s4:s4_aatrox": {
     "type": "aoeBlast",
@@ -765,7 +1054,11 @@
         "ratio": 0.7,
         "duration": 4.0
       }
-    ]
+    ],
+    "dealsDamage": false
+  },
+  "s4:s4_darius": {
+    "signatureKey": "dariusDunk"
   },
   "s4:s4_diana": {
     "type": "shieldBuff",
@@ -778,7 +1071,9 @@
         "type": "selfHeal",
         "ratio": 0.18
       }
-    ]
+    ],
+    "signatureKey": "dianaOrbs",
+    "dealsDamage": true
   },
   "s4:s4_elise": {
     "customHandlerKey": "elise_spider_form",
@@ -815,6 +1110,10 @@
       }
     ]
   },
+  "s4:s4_irelia": {
+    "ccType": "disarm",
+    "ccDuration": 2.5
+  },
   "s4:s4_janna": {
     "type": "shieldBuff",
     "isMagic": true,
@@ -828,7 +1127,8 @@
         "duration": 4.0,
         "statKey": "ad"
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s4:s4_katarina": {
     "effects": [
@@ -836,7 +1136,8 @@
         "type": "selfHeal",
         "ratio": 0.14
       }
-    ]
+    ],
+    "signatureKey": "katarinaLotus"
   },
   "s4:s4_kindred": {
     "effects": [
@@ -847,7 +1148,8 @@
     ]
   },
   "s4:s4_lee_sin": {
-    "customHandlerKey": "leesin_kick"
+    "customHandlerKey": "leesin_kick",
+    "signatureKey": "leeSinKick"
   },
   "s4:s4_lulu": {
     "type": "aoeBlast",
@@ -868,7 +1170,8 @@
         "count": 1,
         "duration": 6.0
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s4:s4_maokai": {
     "type": "aoeBlast",
@@ -921,7 +1224,8 @@
         "isMagic": true,
         "ccType": "chill"
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s4:s4_nautilus": {
     "type": "knockupSlam",
@@ -964,8 +1268,25 @@
   "s4:s4_pyke": {
     "customHandlerKey": "pyke_phantom_stun"
   },
+  "s4:s4_rakan": {
+    "dealsDamage": false,
+    "effects": [
+      {
+        "type": "cc",
+        "ccType": "disarm",
+        "duration": 2.0
+      }
+    ]
+  },
+  "s4:s4_samira": {
+    "customHandlerKey": "samira_inferno_trigger",
+    "dealsDamage": true
+  },
   "s4:s4_sett": {
     "customHandlerKey": "sett_showstopper"
+  },
+  "s4:s4_shen": {
+    "dealsDamage": false
   },
   "s4:s4_sivir": {
     "type": "empowerBuff",
@@ -980,7 +1301,8 @@
         "duration": 5.0,
         "statKey": "as"
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s4:s4_swain": {
     "type": "aoeBlast",
@@ -1026,7 +1348,8 @@
     "shieldPower": 0.0
   },
   "s4:s4_veigar": {
-    "customHandlerKey": "veigar_perm_ap"
+    "customHandlerKey": "veigar_perm_ap",
+    "signatureKey": "veigarDarkStar"
   },
   "s4:s4_vladimir": {
     "type": "singleNuke",
@@ -1060,7 +1383,7 @@
     "shieldPower": 0.0
   },
   "s4:s4_zed": {
-    "customHandlerKey": "zed_clone"
+    "customHandlerKey": null
   },
   "s4:s4_zilean": {
     "type": "healTeam",
@@ -1072,7 +1395,8 @@
         "type": "allyRevive",
         "count": 2
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s5:s5_aatrox": {
     "effects": [
@@ -1113,7 +1437,8 @@
     ]
   },
   "s5:s5_ivern": {
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "dealsDamage": false
   },
   "s5:s5_karma": {
     "effects": [
@@ -1146,7 +1471,11 @@
         "type": "selfHeal",
         "ratio": 0.18
       }
-    ]
+    ],
+    "dealsDamage": false
+  },
+  "s5:s5_rell": {
+    "dealsDamage": false
   },
   "s5:s5_sejuani": {
     "shieldPower": 0.0,
@@ -1196,6 +1525,12 @@
   "s5:s5_yasuo": {
     "type": "singleNuke"
   },
+  "s6:s6_ahri": {
+    "signatureKey": "ahriBoomerang"
+  },
+  "s6:s6_caitlyn": {
+    "signatureKey": "sniperLock"
+  },
   "s6:s6_darius": {
     "effects": [
       {
@@ -1212,6 +1547,9 @@
       }
     ]
   },
+  "s6:s6_jarvan": {
+    "dealsDamage": false
+  },
   "s6:s6_jayce": {
     "effects": [
       {
@@ -1227,7 +1565,8 @@
         "type": "selfHeal",
         "ratio": 0.14
       }
-    ]
+    ],
+    "signatureKey": "jinxRocket"
   },
   "s6:s6_kassadin": {
     "customHandlerKey": "kassadin_mana_steal"
@@ -1245,7 +1584,8 @@
         "duration": 4.0
       }
     ],
-    "type": "singleNuke"
+    "type": "singleNuke",
+    "dealsDamage": false
   },
   "s6:s6_lulu": {
     "effects": [
@@ -1266,6 +1606,10 @@
         "type": "burnWound"
       }
     ]
+  },
+  "s6:s6_quinn": {
+    "ccType": "disarm",
+    "ccDuration": 1.5
   },
   "s6:s6_sejuani": {
     "shieldPower": 0.0,
@@ -1310,6 +1654,20 @@
       }
     ]
   },
+  "s6:s6_zac": {
+    "effects": [
+      {
+        "type": "pull",
+        "count": 2,
+        "duration": 0.8
+      },
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.6,
+        "duration": 2.0
+      }
+    ]
+  },
   "s7:s7_bard": {
     "type": "singleNuke"
   },
@@ -1319,7 +1677,9 @@
         "type": "selfHeal",
         "ratio": 0.18
       }
-    ]
+    ],
+    "signatureKey": "dianaOrbs",
+    "dealsDamage": true
   },
   "s7:s7_idas": {
     "effects": [
@@ -1333,6 +1693,12 @@
   "s7:s7_leona": {
     "type": "singleNuke"
   },
+  "s7:s7_lux": {
+    "signatureKey": "luxFinalSpark"
+  },
+  "s7:s7_malphite": {
+    "dealsDamage": false
+  },
   "s7:s7_nasus": {
     "shieldPower": 0.0,
     "type": "singleNuke"
@@ -1343,6 +1709,20 @@
         "type": "permanentStack",
         "statKey": "ad",
         "value": 3
+      }
+    ]
+  },
+  "s7:s7_qiyana": {
+    "ccType": "disarm",
+    "ccDuration": 1.5
+  },
+  "s7:s7_rakan": {
+    "dealsDamage": false,
+    "effects": [
+      {
+        "type": "cc",
+        "ccType": "disarm",
+        "duration": 1.5
       }
     ]
   },
@@ -1367,7 +1747,8 @@
         "ratio": 0.15,
         "count": 2
       }
-    ]
+    ],
+    "dealsDamage": false
   },
   "s7:s7_sylas": {
     "effects": [
@@ -1394,6 +1775,9 @@
       }
     ]
   },
+  "s7:s7_zoe": {
+    "dealsDamage": false
+  },
   "s8:s8_aatrox": {
     "effects": [
       {
@@ -1409,6 +1793,10 @@
         "ratio": 0.18
       }
     ]
+  },
+  "s8:s8_camille": {
+    "ccType": "disarm",
+    "ccDuration": 1.5
   },
   "s8:s8_fiddlesticks": {
     "effects": [
@@ -1435,6 +1823,12 @@
     ],
     "type": "singleNuke"
   },
+  "s8:s8_gnar": {
+    "shred": false
+  },
+  "s8:s8_jinx": {
+    "signatureKey": "jinxRocket"
+  },
   "s8:s8_kayle": {
     "type": "singleNuke"
   },
@@ -1460,6 +1854,9 @@
   "s8:s8_shen": {
     "shieldPower": 0.0,
     "type": "singleNuke"
+  },
+  "s8:s8_sivir": {
+    "sunder": false
   },
   "s8:s8_sylas": {
     "effects": [
@@ -1514,6 +1911,9 @@
       }
     ]
   },
+  "s9:s9_chogath": {
+    "description": "Gây 270 / 370 / 500 sát thương phép cộng 12% Máu tối đa lên kẻ địch thấp Máu nhất. Nếu hạ gục, tăng vĩnh viễn 30 / 35 / 40 Máu tối đa."
+  },
   "s9:s9_darius": {
     "type": "singleNuke"
   },
@@ -1550,7 +1950,9 @@
     ]
   },
   "s9:s9_kassadin": {
-    "customHandlerKey": "kassadin_mana_steal"
+    "customHandlerKey": "kassadin_mana_steal",
+    "ccType": "disarm",
+    "ccDuration": 1.5
   },
   "s9:s9_katarina": {
     "effects": [
@@ -1596,6 +1998,15 @@
     ],
     "asBuff": 0.0
   },
+  "s9:s9_nautilus": {
+    "effects": [
+      {
+        "type": "pull",
+        "count": 2,
+        "duration": 0.6
+      }
+    ]
+  },
   "s9:s9_reksai": {
     "customHandlerKey": "reksai_burrow"
   },
@@ -1606,6 +2017,9 @@
         "ratio": 0.18
       }
     ]
+  },
+  "s9:s9_ryze": {
+    "dealsDamage": false
   },
   "s9:s9_silco": {
     "effects": [

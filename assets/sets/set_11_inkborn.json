@@ -318,26 +318,26 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Tướng Song Đấu nhận thêm Tốc Độ Đánh sau mỗi đòn đánh, cộng dồn tối đa 12 lần. 5% Tốc đánh 5% Tốc đánh; Tướng Song Đấu được giảm % sát thương nhận phải 5% Tốc đánh; Tướng Song Đấu giảm % sát thương gánh chịu",
+      "description": "Song Đấu cộng dồn Tốc Độ Đánh sau mỗi đòn đánh (tối đa 12 lần). Ở mốc 6/8 nhận thêm giảm sát thương.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "5% Tốc đánh",
+          "label": "+5% TĐ mỗi đòn",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "9% Tốc đánh",
+          "label": "+9% TĐ mỗi đòn",
           "tier": "silver",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "13% Tốc đánh; Tướng Song Đấu được giảm 12% sát thương nhận phải",
+          "label": "+13% TĐ & giảm 12% ST",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.12
@@ -345,7 +345,7 @@
         },
         {
           "count": 8,
-          "label": "18% Tốc đánh; Tướng Song Đấu giảm 18% sát thương gánh chịu",
+          "label": "+18% TĐ & giảm 18% ST",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.18
@@ -525,14 +525,14 @@
     {
       "id": "heavenly",
       "name": "Thiên Cung",
-      "description": "Tướng Thiên Cung ban chỉ số độc nhất cho toàn đội, tăng dần theo số tướng Thiên Cung ở trên bàn. Tướng Thiên Cung được tăng thêm 70% chỉ số. 100% tăng thêm. Kha'Zix - TLCM % Malphite - Giáp Kháng phép Neeko - Máu Qiyana - SMCK % Soraka - SMPT % Ngộ Không - Tốc đánh % Ấn - Hút Máu Toàn Phần %",
+      "description": "Mỗi tướng Thiên Cung ban chỉ số độc nhất cho toàn đội (TLCM, Giáp/KP, Máu, SMCK, SMPT, TĐ). Tướng Thiên Cung nhận tăng thêm theo mốc.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "100% tăng thêm.",
+          "label": "100% chỉ số cộng thêm",
           "tier": "bronze",
           "bonus": {
             "mr": 25,
@@ -541,7 +541,7 @@
         },
         {
           "count": 3,
-          "label": "110% tăng thêm.",
+          "label": "110% chỉ số cộng thêm",
           "tier": "silver",
           "bonus": {
             "mr": 50,
@@ -550,7 +550,7 @@
         },
         {
           "count": 4,
-          "label": "125% tăng thêm.",
+          "label": "125% chỉ số cộng thêm",
           "tier": "silver",
           "bonus": {
             "mr": 75,
@@ -559,7 +559,7 @@
         },
         {
           "count": 5,
-          "label": "145% tăng thêm.",
+          "label": "145% chỉ số cộng thêm",
           "tier": "silver",
           "bonus": {
             "mr": 100,
@@ -568,7 +568,7 @@
         },
         {
           "count": 6,
-          "label": "170% tăng thêm.",
+          "label": "170% chỉ số cộng thêm",
           "tier": "gold",
           "bonus": {
             "mr": 125,
@@ -577,7 +577,7 @@
         },
         {
           "count": 7,
-          "label": "200% tăng thêm.",
+          "label": "200% chỉ số cộng thêm",
           "tier": "gold",
           "bonus": {
             "mr": 150,
@@ -595,7 +595,7 @@
     {
       "id": "inkshadow",
       "name": "Mặc Ảnh",
-      "description": "Nhận các trang bị Mặc Ảnh độc nhất. Tướng Mặc Ảnh được tăng 5% sát thương gây ra và giảm sát thương nhận phải. và null% sát thương cộng thêm và kháng sát thương, và null% sát thương cộng thêm và kháng sát thương.",
+      "description": "Nhận các hình xăm Mặc Ảnh độc nhất. Tướng Mặc Ảnh nhận thêm Máu, sát thương và giảm sát thương nhận vào.",
       "color": "#FB7185",
       "isOrigin": true,
       "teamWide": false,
@@ -611,7 +611,7 @@
         },
         {
           "count": 5,
-          "label": "và 11% sát thương cộng thêm và kháng sát thương",
+          "label": "+170 Máu, +12% ST",
           "tier": "silver",
           "bonus": {
             "hp": 170,
@@ -620,7 +620,7 @@
         },
         {
           "count": 7,
-          "label": ", và 17% sát thương cộng thêm và kháng sát thương.",
+          "label": "+255 Máu, +18% ST",
           "tier": "gold",
           "bonus": {
             "hp": 255,
@@ -881,14 +881,14 @@
     {
       "id": "sniper",
       "name": "Bắn Tỉa",
-      "description": "Nội Tại: Tướng Bắn Tỉa được tăng 1 Tầm Đánh. Tướng Bắn Tỉa gây thêm sát thương lên những kẻ địch ở xa. 8% sát thương cộng thêm mỗi ô. 8% sát thương cộng thêm mỗi ô. Tướng Bắn Tỉa được tăng thêm null Tầm Đánh.",
+      "description": "Nội Tại: Bắn Tỉa nhận +1 ô Tầm Đánh và gây thêm sát thương mỗi ô khoảng cách tới mục tiêu.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "8% sát thương cộng thêm mỗi ô.",
+          "label": "+8% ST mỗi ô (+18 SMCK)",
           "tier": "bronze",
           "bonus": {
             "ad": 18,
@@ -897,7 +897,7 @@
         },
         {
           "count": 4,
-          "label": "17.9% sát thương cộng thêm mỗi ô.",
+          "label": "+18% ST mỗi ô (+36 SMCK)",
           "tier": "silver",
           "bonus": {
             "ad": 36,
@@ -906,7 +906,7 @@
         },
         {
           "count": 6,
-          "label": "34.7% sát thương cộng thêm mỗi ô. Tướng Bắn Tỉa được tăng thêm 2 Tầm Đánh.",
+          "label": "+35% ST mỗi ô (+54 SMCK, +2 Tầm)",
           "tier": "gold",
           "bonus": {
             "ad": 54,
@@ -1534,7 +1534,8 @@
           150.0,
           225.0,
           337.5
-        ]
+        ],
+        "signatureKey": "sniperLock"
       }
     },
     {
@@ -1809,6 +1810,16 @@
           224.0,
           347.2,
           537.6
+        ],
+        "effects": [
+          {
+            "type": "shield",
+            "ratio": 0.25
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3168,7 +3179,7 @@
       "ability": {
         "name": "Cú Nện Hắc Họa",
         "type": "knockupSlam",
-        "description": "Cường hóa 3 đòn đánh tiếp theo. Hai đòn đánh đầu hồi lại 224 / 347.2 / 537.6 Máu và gây thêm 224 / 347.2 / 537.6 sát thương phép. Đòn đánh cuối gây (MáuSMPT) sát thương phép và Làm Choáng mục tiêu trong 1 giây.",
+        "description": "Cường hóa 3 đòn đánh tiếp theo. Hai đòn đầu hồi 224 / 347.2 / 537.6 Máu và gây thêm sát thương phép. Đòn cuối gây sát thương phép theo Máu tối đa và Làm Choáng 1 giây.",
         "power": 224,
         "isMagic": true,
         "radius": 1,
@@ -3549,7 +3560,7 @@
       "ability": {
         "name": "Nhổ Rễ",
         "type": "spinWhirlwind",
-        "description": "Tăng 75 Giáp và Kháng Phép trong 5 giây. Làm Choáng các kẻ địch ở gần trong 1 giây và gây (MáuSMPT) sát thương phép.",
+        "description": "Tăng 75 Giáp và Kháng Phép trong 5 giây. Làm Choáng kẻ địch lân cận trong 1 giây và gây 127 / 190 / 286 sát thương phép.",
         "power": 127,
         "isMagic": true,
         "radius": 2,

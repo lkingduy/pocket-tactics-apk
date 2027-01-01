@@ -17,8 +17,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify SSOT sets, traits, emblems & items parity
-        run: python3 tools/build_and_verify_sets.py --check
+      - name: Verify SSOT sets, traits, emblems, items, augments & portals parity
+        run: |
+          python3 tools/build_and_verify_sets.py --check
+          python3 tools/audit_parity_matrix.py
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2

@@ -247,6 +247,8 @@ class CombatUnit {
   double chillTimer;
   String? tauntTargetId;
   double tauntTimer;
+  double disarmTimer;
+  double tempDodgeTimer;
   double untargetableTimer;
   double sunderTimer;
   double shredTimer;
@@ -278,7 +280,18 @@ class CombatUnit {
   bool hasEternalWinter;
   bool hasUnendingDespair;
   bool hasObsidianCleaver;
+  bool hasHullcrusher;
+  bool hasHorizonFocus;
+  bool hasProwlersClaw;
+  bool hasShadowGargoyle;
+  bool hasExoChassis;
+  bool hasUnstableChemtech;
+  bool hasMoonstone;
+  double shdGargoyleTimer;
+  double moonstoneTimer;
+  double innervatingLocketCd;
   int eternalWinterHits;
+  final Map<String, int> eternalWinterHitsByAttacker;
   double prevShieldAmount;
 
   // Trait combat fields
@@ -594,6 +607,8 @@ class CombatUnit {
     this.chillTimer = 0,
     this.tauntTargetId,
     this.tauntTimer = 0,
+    this.disarmTimer = 0,
+    this.tempDodgeTimer = 0,
     this.untargetableTimer = 0,
     this.sunderTimer = 0,
     this.shredTimer = 0,
@@ -625,7 +640,18 @@ class CombatUnit {
     this.hasEternalWinter = false,
     this.hasUnendingDespair = false,
     this.hasObsidianCleaver = false,
+    this.hasHullcrusher = false,
+    this.hasHorizonFocus = false,
+    this.hasProwlersClaw = false,
+    this.hasShadowGargoyle = false,
+    this.hasExoChassis = false,
+    this.hasUnstableChemtech = false,
+    this.hasMoonstone = false,
+    this.shdGargoyleTimer = 2.0,
+    this.moonstoneTimer = 4.0,
+    this.innervatingLocketCd = 0.0,
     this.eternalWinterHits = 0,
+    Map<String, int>? eternalWinterHitsByAttacker,
     this.prevShieldAmount = 0,
     this.castCount = 0,
     this.wildStacks = 0,
@@ -758,6 +784,8 @@ class CombatUnit {
         traits = traits ?? const [],
         traitTimers = traitTimers ?? <String, double>{},
         traitCounters = traitCounters ?? <String, int>{},
+        eternalWinterHitsByAttacker =
+            eternalWinterHitsByAttacker ?? <String, int>{},
         itemIds = List<String>.from(itemIds),
         thiefTempItems = thiefTempItems ?? [],
         combatProfile = combatProfile ??

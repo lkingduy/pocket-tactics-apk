@@ -107,7 +107,7 @@ enum ProjectileStyle {
   boomerang,
 }
 
-/// Iconic TFT signature abilities mapped by champion base name.
+/// Iconic TFT signature abilities mapped explicitly via `ability.signatureKey`.
 enum SignatureSkill {
   none,
   ahriBoomerang,
@@ -128,7 +128,15 @@ enum SignatureSkill {
   karthusRequiem,
   veigarDarkStar,
   dragonSweep,
-  dianaOrbs,
+  dianaOrbs;
+
+  static SignatureSkill fromString(String? raw) {
+    if (raw == null || raw.isEmpty) return SignatureSkill.none;
+    for (final v in SignatureSkill.values) {
+      if (v.name == raw) return v;
+    }
+    return SignatureSkill.none;
+  }
 }
 
 class ChampionCombatProfile {
@@ -162,7 +170,9 @@ class ChampionCombatProfile {
     return stripped.replaceAll(RegExp(r'[^a-z0-9]'), '');
   }
 
-  /// Resolves a rich combat profile for every champion (291/291), PvE unit, and summon.
+  /// Resolves a rich combat profile for every champion, PvE unit, and summon.
+  /// Visual styles use [_championBases], while gameplay [signature] strictly
+  /// honors explicit `ability.signatureKey` from the SSOT set definition.
   static ChampionCombatProfile resolve({
     required String name,
     required int range,
@@ -185,7 +195,7 @@ class ChampionCombatProfile {
       attackStyle = _fallbackAttackStyle(range, spriteArchetype);
     }
     final projStyle = base?.projectileStyle ?? _projectileForAttack(attackStyle, element);
-    final signature = _resolveSignature(key, ability.type);
+    final signature = SignatureSkill.fromString(ability.signatureKey);
     final castMotion = _resolveCastMotion(signature, ability.type, attackStyle);
 
     return ChampionCombatProfile(
@@ -287,67 +297,6 @@ class ChampionCombatProfile {
           element: VfxElement.sand,
           projectileStyle: ProjectileStyle.orb,
         ),
-    };
-  }
-
-  static SignatureSkill _resolveSignature(String key, AbilityType abType) {
-    return switch (key) {
-      'ahri' => SignatureSkill.ahriBoomerang,
-      'blitzcrank' when abType == AbilityType.assassinStrike => SignatureSkill.hookPull,
-      'thresh' when abType == AbilityType.knockupSlam => SignatureSkill.hookPull,
-      'leesin' when abType != AbilityType.shieldBuff && abType != AbilityType.spinWhirlwind =>
-        SignatureSkill.leeSinKick,
-      'yasuo' when abType == AbilityType.lineShot || abType == AbilityType.knockupSlam =>
-        SignatureSkill.yasuoTornado,
-      'yone' when abType == AbilityType.knockupSlam || abType == AbilityType.lineShot =>
-        SignatureSkill.yasuoTornado,
-      'darius' when abType != AbilityType.spinWhirlwind => SignatureSkill.dariusDunk,
-      'pyke' when abType == AbilityType.executeStrike => SignatureSkill.dariusDunk,
-      'lux' => SignatureSkill.luxFinalSpark,
-      'viktor' when abType == AbilityType.laserBeam => SignatureSkill.luxFinalSpark,
-      'velkoz' when abType == AbilityType.laserBeam => SignatureSkill.luxFinalSpark,
-      'caitlyn' => SignatureSkill.sniperLock,
-      'jhin' when abType != AbilityType.multiShot => SignatureSkill.sniperLock,
-      'jinx' when abType == AbilityType.aoeBlast ||
-              abType == AbilityType.meteorStrike ||
-              abType == AbilityType.multiShot =>
-        SignatureSkill.jinxRocket,
-      'ziggs' => SignatureSkill.jinxRocket,
-      'corki' => SignatureSkill.jinxRocket,
-      'missfortune' => SignatureSkill.mfBulletTime,
-      'lucian' when abType == AbilityType.multiShot || abType == AbilityType.dashStrike =>
-        SignatureSkill.mfBulletTime,
-      'samira' when abType == AbilityType.multiShot => SignatureSkill.mfBulletTime,
-      'ashe' when abType != AbilityType.empowerBuff && abType != AbilityType.multiShot =>
-        SignatureSkill.asheCrystalArrow,
-      'varus' when abType == AbilityType.lineShot => SignatureSkill.asheCrystalArrow,
-      'twistedfate' => SignatureSkill.tfThreeCards,
-      'brand' => SignatureSkill.brandBounce,
-      'aoshin' => SignatureSkill.brandBounce,
-      'ryze' when abType == AbilityType.chainLightning || abType == AbilityType.multiShot =>
-        SignatureSkill.brandBounce,
-      'katarina' when abType == AbilityType.spinWhirlwind => SignatureSkill.katarinaLotus,
-      'zed' => SignatureSkill.zedShadow,
-      'akali' when abType == AbilityType.assassinStrike ||
-              abType == AbilityType.executeStrike ||
-              abType == AbilityType.dashStrike =>
-        SignatureSkill.zedShadow,
-      'shaco' => SignatureSkill.zedShadow,
-      'khazix' => SignatureSkill.zedShadow,
-      'talon' => SignatureSkill.zedShadow,
-      'evelynn' when abType == AbilityType.assassinStrike || abType == AbilityType.executeStrike =>
-        SignatureSkill.zedShadow,
-      'ekko' => SignatureSkill.ekkoChrono,
-      'karthus' => SignatureSkill.karthusRequiem,
-      'gangplank' when abType == AbilityType.meteorStrike || abType == AbilityType.aoeBlast =>
-        SignatureSkill.karthusRequiem,
-      'veigar' => SignatureSkill.veigarDarkStar,
-      'aurelionsol' => SignatureSkill.dragonSweep,
-      'daeja' => SignatureSkill.dragonSweep,
-      'shyvana' when abType == AbilityType.meteorStrike || abType == AbilityType.laserBeam =>
-        SignatureSkill.dragonSweep,
-      'diana' when abType == AbilityType.shieldBuff => SignatureSkill.dianaOrbs,
-      _ => SignatureSkill.none,
     };
   }
 

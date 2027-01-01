@@ -98,14 +98,14 @@
     {
       "id": "forecaster",
       "name": "Dự Báo Thời Tiết",
-      "description": "Dựa theo thời tiết hiện tại, tướng Dự Báo Thời Tiết sẽ mang đến một hiệu ứng đặc biệt cho đồng minh xung quanh mình. Thời tiết sẽ thay đổi mỗi trận đấu.",
+      "description": "Janna mang lại hiệu ứng Thời Tiết đặc biệt (SMPT/Khiên/SMCK) cho đồng minh xung quanh mỗi trận đấu.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Buff thời tiết cho đồng minh gần kề",
           "tier": "gold",
           "bonus": {}
         }
@@ -119,14 +119,14 @@
     {
       "id": "threat",
       "name": "Hiểm Họa",
-      "description": "Đám quái vật Hiểm Họa không có hiệu ứng Tộc tăng thêm, chỉ số cơ bản và kỹ năng của chúng đã quá mạnh rồi.",
+      "description": "Tướng Hiểm Họa không kích hoạt cộng hưởng tộc nhưng sở hữu chỉ số cơ bản và kỹ năng vượt trội.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Tướng độc lập siêu mạnh",
           "tier": "bronze",
           "bonus": {}
         }
@@ -139,14 +139,14 @@
     {
       "id": "corrupted",
       "name": "Hắc Hóa",
-      "description": "Bắt đầu giao tranh: Tạm thời bất động và hấp thụ linh hồn của các đồng minh đã ngã xuống. Nhận Sức Mạnh Phép Thuật với mỗi linh hồn. Mỗi trận chiến khi xuống ngưỡng % Máu (hoặc khi cả đội đã bị hạ), sẽ sống dậy và chiến đấu.",
+      "description": "Fiddlesticks hấp thụ linh hồn đồng minh ngã xuống để nhận SMPT, và thức tỉnh khi xuống dưới 40% Máu.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Kích hoạt Hắc Hóa (1)",
+          "label": "Hấp thụ linh hồn đồng minh (+SMPT)",
           "tier": "gold",
           "bonus": {}
         }
@@ -265,14 +265,14 @@
     {
       "id": "supers",
       "name": "Siêu Nhân",
-      "description": "Bắt đầu giao tranh: Tạo một thế đứng khá ngầu, cho cả đội % sát thương cộng thêm, tăng lên % với mỗi tướng 3-sao có mặt trong đội hình. Sát thương cộng thêm: %",
+      "description": "Toàn đội nhận 18% sát thương cộng thêm, tăng thêm 3% cho mỗi tướng 3 sao trong đội hình.",
       "color": "#EF4444",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Kích hoạt Siêu Nhân (3)",
+          "label": "+18% ST (+3% mỗi tướng 3★)",
           "tier": "gold",
           "bonus": {}
         }
@@ -285,26 +285,26 @@
     {
       "id": "anima_squad",
       "name": "Siêu Thú",
-      "description": "Thành viên Biệt Đội Siêu Thú sẽ tạo dáng sau khi hạ gục tướng, giúp tăng danh tiếng cho chúng. Mỗi điểm danh tiếng sẽ tăng vĩnh viễn Máu cho mỗi thành viên Biệt Đội Siêu Thú. Đồng thời chúng nhận được: % Sức Mạnh Công Kích và Sức Mạnh Phép Thuật Tổng danh tiếng: Máu Cộng Thêm",
+      "description": "Biệt Đội Siêu Thú tạo dáng khi hạ gục để tích Danh Tiếng (tăng vĩnh viễn Máu) và nhận SMCK/SMPT.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+          "label": "+10% SMCK & SMPT",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+          "label": "+30% SMCK & SMPT",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 7,
-          "label": "% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+          "label": "+55% SMCK & SMPT",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -338,20 +338,20 @@
     {
       "id": "mecha_prime",
       "name": "Thần Giáp",
-      "description": "Sử dụng bộ chọn Thần Giáp để chọn ra một Chiến Thần Cơ Giáp. Khởi đầu giao tranh: Chiến Thần Cơ Giáp sẽ kết hợp với 2 bộ Thần Giáp gần nhất, hấp thụ % Máu cơ bản của chúng.",
+      "description": "Thần Giáp chủ lực hợp nhất với 2 Thần Giáp gần nhất đầu giao tranh, hấp thụ 90% Máu của chúng và nhận SMCK/SMPT.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Chiến Thần nhận Sức Mạnh Phép Thuật và % Sức Mạnh Công Kích",
+          "label": "+45 SMPT & +45% SMCK",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Chiến Thần nhận Sức Mạnh Phép Thuật và % Sức Mạnh Công Kích",
+          "label": "+70 SMPT & +70% SMCK",
           "tier": "gold",
           "bonus": {}
         }
@@ -364,20 +364,20 @@
     {
       "id": "gadgeteen",
       "name": "Thần Đồng",
-      "description": "Mỗi vòng, các Thần Đồng sẽ tạo ra các trang bị ngẫu nhiên được nâng cấp với các hiệu ứng mạnh mẽ nhưng chúng sẽ hỏng sau mỗi trận chiến. Tướng Thần Đồng cũng sẽ nhận thêm Sát Thương và Kháng Sát Thương với mỗi trang bị chúng đang mang. Tạo trang bị, % với mỗi trang bị.",
+      "description": "Mỗi vòng Thần Đồng chế tạo trang bị nâng cấp tạm thời. Tướng Thần Đồng tăng ST & Chống chịu theo số trang bị.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Tạo trang bị, % với mỗi trang bị.",
+          "label": "1 trang bị, +4% ST/Chống chịu mỗi đồ",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Tạo trang bị, % với mỗi trang bị.",
+          "label": "2 trang bị, +9% ST/Chống chịu mỗi đồ",
           "tier": "gold",
           "bonus": {}
         }
@@ -390,32 +390,32 @@
     {
       "id": "star_guardian",
       "name": "Vệ Binh Tinh Tú",
-      "description": "Vệ Binh Tinh Tú nhận thêm Năng Lượng trong giao tranh. % Năng Lượng",
+      "description": "Vệ Binh Tinh Tú nhận thêm năng lượng từ mọi nguồn trong giao tranh.",
       "color": "#2DD4BF",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% Năng Lượng",
+          "label": "+35% Năng lượng",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% Năng Lượng",
+          "label": "+60% Năng lượng",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% Năng Lượng",
+          "label": "+90% Năng lượng",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "% Năng Lượng",
+          "label": "+150% Năng lượng",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -470,20 +470,20 @@
     {
       "id": "ace",
       "name": "Chủ Lực",
-      "description": "Hệ này chỉ kích hoạt khi bạn có duy nhất 1 Chủ Lực, hoặc cả 4 Chủ Lực Kết liễu kẻ địch dưới % Máu",
+      "description": "Chỉ kích hoạt khi có đúng 1 hoặc cả 4 Chủ Lực. Kết liễu ngay kẻ địch dưới ngưỡng Máu tối đa.",
       "color": "#EAB308",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Kết liễu kẻ địch dưới % Máu",
+          "label": "Kết liễu dưới 15% Máu",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Kết liễu kẻ địch dưới % Máu",
+          "label": "Kết liễu dưới 30% Máu",
           "tier": "gold",
           "bonus": {}
         }
@@ -588,14 +588,14 @@
     {
       "id": "spellslinger",
       "name": "Ma Pháp Sư",
-      "description": "Mỗi giây, đòn tấn công tiếp theo của Pháp Sư sẽ phóng ra quả cầu ma thuật tới một mục tiêu ngẫu nhiên, khi phát nổ sẽ gây sát thương phép bằng % Sức Mạnh Phép Thuật. Tướng Ma Pháp Sư nhận: + Sức Mạnh Phép Thuật + Sức Mạnh Phép Thuật, và cầu ma thuật gây % Sức Mạnh Phép Thuật",
+      "description": "Ma Pháp Sư nhận thêm SMPT (+25 / +45 / +70 / +110) và mỗi 5 giây bắn cầu ma thuật nổ phép theo SMPT.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+25 Sức Mạnh Phép Thuật",
+          "label": "+25 SMPT",
           "tier": "bronze",
           "bonus": {
             "ap": 25.0
@@ -603,7 +603,7 @@
         },
         {
           "count": 4,
-          "label": "+45 Sức Mạnh Phép Thuật",
+          "label": "+45 SMPT",
           "tier": "gold",
           "bonus": {
             "ap": 45.0
@@ -611,7 +611,7 @@
         },
         {
           "count": 6,
-          "label": "+70 Sức Mạnh Phép Thuật",
+          "label": "+70 SMPT",
           "tier": "gold",
           "bonus": {
             "ap": 70.0
@@ -619,7 +619,7 @@
         },
         {
           "count": 8,
-          "label": "+110 Sức Mạnh Phép Thuật",
+          "label": "+110 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 110.0
@@ -635,26 +635,26 @@
     {
       "id": "renegade",
       "name": "Ngoại Đạo",
-      "description": "Tướng Ngoại Đạo gây thêm sát thương, và đơn vị cuối cùng sống sót gây thêm lượng lớn sát thương. % sát thương thêm, tăng % với kẻ cuối cùng sống sót",
+      "description": "Tướng Ngoại Đạo gây thêm sát thương, và tướng cuối cùng sống sót nhận thêm sát thương bùng nổ.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "% sát thương thêm, tăng % với kẻ cuối cùng sống sót",
+          "label": "+25% ST (+40% cuối cùng)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "% sát thương thêm, tăng % với kẻ cuối cùng sống sót",
+          "label": "+40% ST (+70% cuối cùng)",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 7,
-          "label": "% sát thương thêm, tăng % với kẻ cuối cùng sống sót",
+          "label": "+65% ST (+120% cuối cùng)",
           "tier": "gold",
           "bonus": {}
         }
@@ -668,26 +668,26 @@
     {
       "id": "quickdraw",
       "name": "Rút Súng Nhanh",
-      "description": "Sau mỗi 2 đường đạn kỹ năng gây sát thương, các tướng Rút Súng Nhanh bắn ra thêm một đường đạn kỹ năng. Đường đạn bắn thêm gây: % tổng sát thương.",
+      "description": "Sau mỗi 2 đường đạn kỹ năng, Rút Súng Nhanh bắn thêm 1 phát phụ gây 50% / 100% / 175% sát thương.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% tổng sát thương.",
+          "label": "Đạn phụ 50% sát thương",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "% tổng sát thương.",
+          "label": "Đạn phụ 100% sát thương",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% tổng sát thương.",
+          "label": "Đạn phụ 175% sát thương",
           "tier": "gold",
           "bonus": {}
         }
@@ -776,26 +776,26 @@
     {
       "id": "hacker",
       "name": "Tin Tặc",
-      "description": "Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi H4ckerr!m kéo 1 đồng minh ra hàng sau địch (không thể chọn làm mục tiêu trong 2 giây đầu).",
+      "description": "Tin Tặc nhận Hút Máu Toàn Phần và đưa 1 đồng minh ra hàng sau địch (không thể bị chọn 2 giây đầu).",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "+% Hút Máu Toàn Phần cho các Tin Tặc, +% cho tướng được chọn",
+          "label": "+20% HM TP (+10% tướng được chọn)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "+% Hút Máu Toàn Phần cho các Tin Tặc, +% cho tướng được chọn",
+          "label": "+40% HM TP (+20% tướng được chọn)",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "+% Hút Máu Toàn Phần cho các Tin Tặc, +% cho tướng được chọn",
+          "label": "+60% HM TP (+40% tướng được chọn)",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -934,25 +934,25 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+% Máu tối đa",
+          "label": "+20% Máu tối đa",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "+% Máu tối đa",
+          "label": "+45% Máu tối đa",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "+% Máu tối đa",
+          "label": "+70% Máu tối đa",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "+% Máu tối đa",
+          "label": "+100% Máu tối đa",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -1627,8 +1627,8 @@
         "power": 60,
         "isMagic": false,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "disarm",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1823,7 +1823,8 @@
           225.0,
           335.0,
           525.0
-        ]
+        ],
+        "signatureKey": "jinxRocket"
       }
     },
     {

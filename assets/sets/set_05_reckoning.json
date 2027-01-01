@@ -39,14 +39,14 @@
     {
       "id": "victorious",
       "name": "Chiến Thần",
-      "description": "Khi Garen tiêu diệt kẻ địch, đòn đánh tiếp theo được cường hóa, gây % Máu đã mất của mục tiêu thành sát thương phép cộng thêm.",
+      "description": "Khi Garen hạ gục kẻ địch, đòn đánh tiếp theo gây thêm 35% Máu đã mất của mục tiêu thành sát thương phép.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Đòn đánh sau khi hạ gục gây thêm 35% máu đã mất",
+          "label": "Hạ gục: đòn kế gây +35% Máu đã mất",
           "tier": "gold",
           "bonus": {
             "ad": 20,
@@ -140,14 +140,14 @@
     {
       "id": "cruel",
       "name": "Quỷ Vương",
-      "description": "Teemo rất thèm khát được đứng một mình với đúng 1 kẻ địch sót lại. Teemo chỉ có thể được mua bằng Máu Người Chơi, thay vì vàng. Có thể bán để nhận vàng, nhưng không được tăng lại Máu. Rất hân hạnh được thực hiện giao kèo này.",
+      "description": "Teemo được mua bằng Máu Linh Thú thay vì vàng và khát khao solo với kẻ địch cuối cùng.",
       "color": "#EAB308",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Mua bằng Máu Linh Thú",
           "tier": "gold",
           "bonus": {}
         }
@@ -455,32 +455,32 @@
     {
       "id": "hellion",
       "name": "Ác Quỷ",
-      "description": "Ác Quỷ nhận thêm Tốc Độ Đánh. Khi một Ác Quỷ bị hạ, một bản sao Ác Quỷ (thấp hơn một sao) sẽ nhảy ra từ cổng địa ngục và tiếp tục chiến đấu! % Tốc đánh",
+      "description": "Ác Quỷ tăng 15% / 40% / 80% / 140% Tốc Độ Đánh. Khi bị hạ gục, triệu hồi bản sao thấp hơn 1 sao tiếp tục chiến đấu.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "15% Tốc đánh",
+          "label": "+15% Tốc đánh & hồi bản sao",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "40% Tốc đánh",
+          "label": "+40% Tốc đánh & hồi bản sao",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "80% Tốc đánh",
+          "label": "+80% Tốc đánh & hồi bản sao",
           "tier": "prismatic",
           "bonus": {}
         },
         {
           "count": 8,
-          "label": "140% Tốc đánh",
+          "label": "+140% Tốc đánh & hồi bản sao",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -716,7 +716,7 @@
     {
       "id": "cannoneer",
       "name": "Pháo Thủ",
-      "description": "Mỗi đòn đánh thứ 5 của Pháo Thủ sẽ được thay thế bằng một quả đại pháo gây sát thương vật lý tương đương một phần sát thương của đòn đánh lên những mục tiêu xung quanh. % sát thương",
+      "description": "Mỗi đòn đánh thứ 5 của Pháo Thủ bắn đại pháo nổ diện rộng gây 225% / 475% / 1200% sát thương vật lý.",
       "color": "#8B5CF6",
       "isOrigin": false,
       "teamWide": false,
@@ -749,7 +749,7 @@
     {
       "id": "legionnaire",
       "name": "Quân Đoàn",
-      "description": "Tướng Quân Đoàn được tăng Tốc Độ Đánh và Hút Máu Toàn Phần. % Tốc đánh, % Hút máu TP",
+      "description": "Tướng Quân Đoàn nhận thêm 25% / 65% / 110% / 160% Tốc Độ Đánh và 15% / 25% / 30% / 40% Hút Máu Toàn Phần.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -796,26 +796,26 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nội Tại: Khi bắt đầu giao tranh, Sát Thủ nhảy ra hàng sau kẻ địch. Kỹ năng của Sát Thủ có thể chí mạng, và họ nhận được thêm Tỉ Lệ Chí Mạng cùng Sát Thương Chí Mạng. % TLCM, % STCM",
+      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch đầu giao tranh. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
       "color": "#60A5FA",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "20% TLCM, 15% STCM",
+          "label": "+20% TLCM, +15% STCM",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "40% TLCM, 25% STCM",
+          "label": "+40% TLCM, +25% STCM",
           "tier": "prismatic",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "75% TLCM, 40% STCM",
+          "label": "+75% TLCM, +40% STCM",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -1292,7 +1292,8 @@
             "type": "selfHeal",
             "ratio": 0.18
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2986,7 +2987,8 @@
           100.0,
           150.0,
           300.0
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -3172,7 +3174,8 @@
           450.0,
           675.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "dealsDamage": false
       }
     },
     {

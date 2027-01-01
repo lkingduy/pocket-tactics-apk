@@ -15,14 +15,14 @@
     {
       "id": "syndicate",
       "name": "Băng Đảng",
-      "description": "Một vài đồng minh nhất định sẽ được bóng tối bao phủ, nhận Giáp, Kháng Phép và % Hút Máu Toàn Phần (hồi máu dựa trên mọi loại sát thương gây ra.) Tướng Băng Đảng với tỉ lệ máu thấp nhất Tất cả tướng Băng Đảng Toàn bộ đội hình, đồng thời hiệu ứng được tăng lên %",
+      "description": "Đồng minh Băng Đảng được bóng tối bao phủ, nhận thêm 50 Giáp, 50 Kháng Phép và Hút Máu Toàn Phần.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Tướng Băng Đảng với tỉ lệ máu thấp nhất",
+          "label": "Băng Đảng thấp Máu nhất: +50 Giáp/KP",
           "tier": "bronze",
           "bonus": {
             "armor": 50.0,
@@ -31,7 +31,7 @@
         },
         {
           "count": 5,
-          "label": "Tướng Băng Đảng với tỉ lệ máu thấp nhất",
+          "label": "Tất cả Băng Đảng: +50 Giáp/KP",
           "tier": "gold",
           "bonus": {
             "armor": 50.0,
@@ -40,7 +40,7 @@
         },
         {
           "count": 7,
-          "label": "Tướng Băng Đảng với tỉ lệ máu thấp nhất",
+          "label": "Toàn đội: +50 Giáp/KP (+33% hiệu ứng)",
           "tier": "prismatic",
           "bonus": {
             "armor": 50.0,
@@ -190,26 +190,26 @@
     {
       "id": "clockwork",
       "name": "Máy Móc",
-      "description": "Đội của bạn được tăng Tốc Độ Đánh cơ bản và cộng thêm với mỗi Lõi Công Nghệ đã kích hoạt.",
+      "description": "Toàn đội nhận thêm Tốc Độ Đánh cơ bản, cộng thêm theo số Lõi Công Nghệ đã kích hoạt.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "% Tốc Độ Đánh + % mỗi nâng cấp",
+          "label": "+10% Tốc đánh (+5% mỗi Lõi)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% Tốc Độ Đánh + % mỗi nâng cấp",
+          "label": "+25% Tốc đánh (+8% mỗi Lõi)",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% Tốc Độ Đánh + % mỗi nâng cấp",
+          "label": "+50% Tốc đánh (+12% mỗi Lõi)",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -373,20 +373,20 @@
     {
       "id": "yordle",
       "name": "Yordle",
-      "description": "Sau mỗi trận chiến, một tướng Yordle ngẫu nhiên sẽ được thêm vào hàng chờ một cách miễn phí. Kỹ năng của Yordle tiêu hao ít hơn % năng lượng.",
+      "description": "Sau mỗi giao tranh, nhận 1 tướng Yordle ngẫu nhiên miễn phí vào hàng chờ. Mốc 6 giảm 25% năng lượng tiêu hao.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Sau mỗi trận chiến, một tướng Yordle ngẫu nhiên sẽ được thêm vào hàng chờ một cách miễn phí.",
+          "label": "Nhận 1 Yordle miễn phí/vòng",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "Sau mỗi trận chiến, một tướng Yordle ngẫu nhiên sẽ được thêm vào hàng chờ một cách miễn phí.",
+          "label": "Nhận 1 Yordle/vòng & -25% Mana",
           "tier": "gold",
           "bonus": {}
         }
@@ -427,26 +427,26 @@
     {
       "id": "mutant",
       "name": "Đột Biến",
-      "description": "Hiệu ứng Đột Biến thay đổi ngẫu nhiên ở từng trận đấu. Công Nghệ Cường Hóa cho tướng Đột Biến chỉ số cộng thêm khi có ít nhất một trang bị. Kẻ Ăn Tạp khiến tướng Đột Biến trở nên mạnh hơn khi đồng minh bị hạ gục.",
+      "description": "Tướng Đột Biến nhận sức mạnh cường hóa theo từng mốc kích hoạt (sát thương, chống chịu và tốc đánh).",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Mốc (3) kích hoạt hiệu ứng",
+          "label": "Đột Biến bậc 1 (+10% ST, +6% Chống chịu)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Mốc (5) kích hoạt hiệu ứng",
+          "label": "Đột Biến bậc 2 (+20% ST, +12% Chống chịu)",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 7,
-          "label": "Mốc (7) kích hoạt hiệu ứng",
+          "label": "Đột Biến bậc 3 (+30% ST, +18% Chống chịu)",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -484,14 +484,14 @@
     {
       "id": "transformer",
       "name": "Chuyển Dạng",
-      "description": "Jayce chuyển dạng búa cận chiến khi được xếp ở 2 hàng đầu, và chuyển dạng pháo đánh xa khi được xếp ở 2 hàng sau.",
+      "description": "Jayce chuyển dạng búa cận chiến ở 2 hàng đầu và dạng pháo đánh xa ở 2 hàng sau.",
       "color": "#FB923C",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Đổi dạng cận chiến / tầm xa theo hàng",
           "tier": "gold",
           "bonus": {}
         }
@@ -538,14 +538,14 @@
     {
       "id": "colossus",
       "name": "Khổng Lồ",
-      "description": "Nội Tại: Tướng Khổng Lồ to lớn và mạnh mẽ hơn. Họ đồng thời nhận Máu cộng thêm và được miễn nhiễm hiệu ứng khống chế. Dù vậy, các tướng Khổng Lồ sẽ chiếm 2 vị trí trong đội hình. Tướng Khổng Lồ được giảm % sát thương Tướng khổng lồ nhận thêm Máu cộng thêm.",
+      "description": "Tướng Khổng Lồ miễn nhiễm khống chế, giảm 25% sát thương nhận vào và nhận thêm Máu tối đa (chiếm 2 vị trí).",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Tướng Khổng Lồ được giảm 25% sát thương",
+          "label": "Miễn CC & giảm 25% sát thương",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.25
@@ -553,7 +553,7 @@
         },
         {
           "count": 3,
-          "label": "Tướng Khổng Lồ được giảm 25% sát thương",
+          "label": "Miễn CC, giảm 25% ST & +800 Máu",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.25
@@ -568,14 +568,14 @@
     {
       "id": "twinshot",
       "name": "Liên Xạ",
-      "description": "Tướng Liên Xạ nhận thêm Sức Mạnh Công Kích và có tỉ lệ tấn công liên tục hai lần khi tung đòn đánh hoặc Kỹ Năng. Sức Mạnh Công Kích, % tỉ lệ",
+      "description": "Liên Xạ nhận thêm SMCK và có tỉ lệ bắn đúp 2 lần khi tấn công hoặc tung kỹ năng.",
       "color": "#2DD4BF",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "10 Sức Mạnh Công Kích, % tỉ lệ",
+          "label": "+10 SMCK, 40% bắn đúp",
           "tier": "bronze",
           "bonus": {
             "ad": 10.0
@@ -583,7 +583,7 @@
         },
         {
           "count": 3,
-          "label": "25 Sức Mạnh Công Kích, % tỉ lệ",
+          "label": "+25 SMCK, 55% bắn đúp",
           "tier": "gold",
           "bonus": {
             "ad": 25.0
@@ -591,7 +591,7 @@
         },
         {
           "count": 4,
-          "label": "50 Sức Mạnh Công Kích, % tỉ lệ",
+          "label": "+50 SMCK, 70% bắn đúp",
           "tier": "gold",
           "bonus": {
             "ad": 50.0
@@ -599,7 +599,7 @@
         },
         {
           "count": 5,
-          "label": "80 Sức Mạnh Công Kích, % tỉ lệ",
+          "label": "+80 SMCK, 100% bắn đúp",
           "tier": "prismatic",
           "bonus": {
             "ad": 80.0
@@ -650,14 +650,14 @@
     {
       "id": "glutton",
       "name": "Phàm Ăn",
-      "description": "Một đồng minh từ hàng chờ có thể được cho Tahm Kench ăn một lần trong giai đoạn dàn trận mỗi vòng đấu, cho hắn thêm một trong các chỉ số gồm Sức Mạnh Phép Thuật, Máu, Giáp, hoặc Kháng Phép.",
+      "description": "Tahm Kench có thể nuốt 1 đồng minh mỗi vòng trong giai đoạn dàn trận để nhận vĩnh viễn SMPT, Máu, Giáp hoặc KP.",
       "color": "#06B6D4",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Mốc (1) kích hoạt hiệu ứng",
+          "label": "Nuốt đồng minh tăng chỉ số vĩnh viễn",
           "tier": "gold",
           "bonus": {}
         }
@@ -709,26 +709,26 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nội Tại: Khi giao tranh bắt đầu, Sát Thủ nhảy ra hàng sau kẻ địch. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
+      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch đầu giao tranh. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+15% TLCM, +20% STCM",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+30% TLCM, +40% STCM",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "+% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+          "label": "+50% TLCM, +60% STCM",
           "tier": "gold",
           "bonus": {}
         }
@@ -742,32 +742,32 @@
     {
       "id": "enchanter",
       "name": "Thuật Sư",
-      "description": "Đội của bạn nhận thêm Kháng Phép. Thuật Sư nhận thêm giá trị hồi máu và lá chắn. Kháng Phép; % hồi máu và lá chắn",
+      "description": "Toàn đội nhận thêm Kháng Phép. Thuật Sư được tăng thêm sức mạnh hồi máu và lá chắn.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "Kháng Phép; % hồi máu và lá chắn",
+          "label": "+25 KP; +25% hồi máu/khiên",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "Kháng Phép; % hồi máu và lá chắn",
+          "label": "+45 KP; +45% hồi máu/khiên",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Kháng Phép; % hồi máu và lá chắn",
+          "label": "+70 KP; +70% hồi máu/khiên",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Kháng Phép; % hồi máu và lá chắn",
+          "label": "+100 KP; +100% hồi máu/khiên",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -919,26 +919,26 @@
     {
       "id": "sniper",
       "name": "Xạ Thủ",
-      "description": "Nội Tại: Xạ Thủ được tăng ô Tầm Đánh. Xạ Thủ gây sát thương thêm dựa trên mỗi ô khoảng cách giữa bản thân và mục tiêu. % sát thương thêm",
+      "description": "Nội Tại: Xạ Thủ nhận thêm 1 ô Tầm Đánh và gây thêm sát thương cho mỗi ô khoảng cách tới mục tiêu.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "% sát thương thêm",
+          "label": "+8% sát thương mỗi ô",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "% sát thương thêm",
+          "label": "+16% sát thương mỗi ô",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "% sát thương thêm",
+          "label": "+30% sát thương mỗi ô",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -1084,7 +1084,8 @@
           1500.0,
           2250.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "signatureKey": "sniperLock"
       }
     },
     {
@@ -1317,7 +1318,8 @@
           185.0,
           277.5,
           416.2
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -1807,8 +1809,8 @@
         "power": 200,
         "isMagic": true,
         "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "disarm",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2436,7 +2438,8 @@
             "count": 2,
             "duration": 4.0
           }
-        ]
+        ],
+        "dealsDamage": false
       }
     },
     {
@@ -2800,7 +2803,19 @@
           450.0,
           700.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "effects": [
+          {
+            "type": "pull",
+            "count": 2,
+            "duration": 0.8
+          },
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.6,
+            "duration": 2.0
+          }
+        ]
       }
     },
     {
@@ -2844,7 +2859,8 @@
           140.0,
           210.0,
           500.0
-        ]
+        ],
+        "signatureKey": "ahriBoomerang"
       }
     },
     {
@@ -3490,7 +3506,8 @@
             "type": "selfHeal",
             "ratio": 0.14
           }
-        ]
+        ],
+        "signatureKey": "jinxRocket"
       }
     },
     {

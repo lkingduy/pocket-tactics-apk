@@ -62,13 +62,12 @@ void main() {
 
       final eng = CombatEngine(set: s4, player: p0, enemyPlayer: p1, seed: 42);
       final lee = eng.units.firstWhere((u) => u.championId == 's4_lee_sin');
-      expect(lee.ccImmuneTimer, greaterThanOrEqualTo(8.0));
-      expect(lee.mana, greaterThanOrEqualTo(lee.maxMana * 0.65 - 0.1));
-      expect(lee.lifesteal, greaterThanOrEqualTo(0.25));
-      expect(lee.damageReduction, greaterThanOrEqualTo(0.20));
+      expect(lee.ccImmuneTimer, equals(0.0));
+      expect(lee.lifesteal, equals(0.0));
+      expect(lee.damageReduction, equals(0.0));
 
       final res = eng.runToCompletion();
-      expect(res.winnerTeam, 0, reason: 'Set 4 Lee Sin 3★ (5-cost) must defeat a 2★ board');
+      expect(res.winnerTeam, 0, reason: 'Set 4 Lee Sin 3★ (5-cost) must defeat a 2★ board via authentic kick-off-board');
       expect(
         eng.floatingTexts.any((t) => t.text.contains('ĐÁ VĂNG')) || res.duration < 10.0,
         isTrue,
@@ -76,7 +75,7 @@ void main() {
       );
     });
 
-    test('Cost-aware star multipliers scale strongly for 4-cost and 5-cost+ at 3★', () {
+    test('Cost-aware star multipliers scale strongly for 4-cost and 5-cost+ at 3★ without hidden CC/radius/target buffs', () {
       expect(CombatEngine.starHpMult(3, 5), greaterThan(CombatEngine.starHpMult(3, 4)));
       expect(CombatEngine.starHpMult(3, 4), greaterThan(CombatEngine.starHpMult(3, 3)));
       expect(CombatEngine.starHpMult(3, 3), greaterThan(CombatEngine.starHpMult(3, 1)));
@@ -84,9 +83,9 @@ void main() {
       expect(CombatEngine.starSkillMult(3, 4, isMagic: true), greaterThanOrEqualTo(5.0));
       expect(CombatEngine.starSkillMult(3, 5, isMagic: false), greaterThanOrEqualTo(9.0));
       expect(CombatEngine.starShieldMult(3, 5), greaterThanOrEqualTo(6.0));
-      expect(CombatEngine.starCcMult(3, 5), greaterThanOrEqualTo(1.6));
-      expect(CombatEngine.starRadiusBonus(3, 5), 2);
-      expect(CombatEngine.starTargetBonus(3, 5), 6);
+      expect(CombatEngine.starCcMult(3, 5), equals(1.0));
+      expect(CombatEngine.starRadiusBonus(3, 5), equals(0));
+      expect(CombatEngine.starTargetBonus(3, 5), equals(0));
     });
 
     test('spinWhirlwind tick damage scales dramatically at 3★ vs 1★', () {
