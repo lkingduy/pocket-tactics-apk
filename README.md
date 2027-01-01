@@ -4,7 +4,7 @@ Game cờ nhân phẩm phong cách **Đấu Trường Chân Lý (TFT / TFT Mobil
 
 ## Tải file APK mới nhất (v8.0.0)
 
-Tải trực tiếp file [`releases/pocket-tactics-v8.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v8.0.0.apk) (phiên bản `v8.0.0`, đang build tự động trên CI).
+Tải trực tiếp file [`releases/pocket-tactics-v8.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v8.0.0.apk) (phiên bản `v8.0.0`, `87.9 MiB` / `92.2 MB`).
 
 > Mở link trên bằng trình duyệt điện thoại / máy chơi game Android → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**. *(Nếu bản APK được ký bằng khóa khác máy trước, vui lòng gỡ bản cũ trước khi cài đặt mới.)*
 
