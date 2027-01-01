@@ -665,7 +665,12 @@ void showItemDetailDialog(
   );
 }
 
-/// Interactive 9x9 Item Recipe Reference Modal with exact per-season Spatula emblems.
+String _shortSeasonLabel(SetDefinition s) {
+  final m = RegExp(r'Mùa\s+[\d.]+').firstMatch(s.name);
+  return m?.group(0) ?? 'Mùa ${s.seasonNumber}';
+}
+
+/// Interactive 10x10 Item Recipe, Season Emblems & Special Items Reference Modal.
 void showItemRecipesDialog(
   BuildContext context, {
   SetDefinition? set,
@@ -679,6 +684,8 @@ void showItemRecipesDialog(
     context: context,
     builder: (ctx) {
       String selectedId = comps.first.id;
+      int activeTab = 0; // 0 = Ghép 10x10, 1 = Ấn Mùa Này, 2 = Đồ Đặc Biệt
+      int specialFilter = 0; // 0 = Ánh Sáng, 1 = Tạo Tác, 2 = Hỗ Trợ, 3 = Theo Mùa, 4 = Tiêu Thụ
       SetDefinition? activeSet =
           set ?? (sets != null && sets.isNotEmpty ? sets.first : null);
       final screenH = MediaQuery.sizeOf(ctx).height;
@@ -690,8 +697,8 @@ void showItemRecipesDialog(
             elevation: 0,
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: 740,
-                maxHeight: screenH * 0.88 < 500 ? screenH * 0.88 : 500,
+                maxWidth: 780,
+                maxHeight: screenH * 0.90 < 540 ? screenH * 0.90 : 540,
               ),
               child: Container(
                 decoration: PixelTheme.raised25D(
@@ -714,7 +721,7 @@ void showItemRecipesDialog(
                           child: Text(
                             activeSet != null
                                 ? 'BẢNG GHÉP TRANG BỊ • ${activeSet!.name.toUpperCase()}'
-                                : 'BẢNG GHÉP TRANG BỊ (36 + XẺNG & CHẢO VÀNG)',
+                                : 'BẢNG GHÉP TRANG BỊ (185 ĐỒ • XẺNG & CHẢO)',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -757,7 +764,7 @@ void showItemRecipesDialog(
                                           )
                                         : PixelTheme.recessed25D(radius: 6),
                                     child: Text(
-                                      'Mùa ${s.seasonNumber}',
+                                      _shortSeasonLabel(s),
                                       style: TextStyle(
                                         color: activeSet?.id == s.id
                                             ? PixelTheme.cyan
@@ -774,205 +781,598 @@ void showItemRecipesDialog(
                       ),
                     ],
                     const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
+                    // 3 Mode Tabs
+                    Row(
                       children: [
-                        for (final c in comps)
-                          InkWell(
-                            onTap: () => setState(() => selectedId = c.id),
-                            borderRadius: BorderRadius.circular(6),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
-                              decoration: c.id == selectedId
-                                  ? PixelTheme.raised25D(
-                                      base: const Color(0xFF3A3013),
-                                      borderColor: PixelTheme.gold,
-                                      radius: 6,
-                                      borderWidth: 1.4,
-                                      depth: 2.2,
-                                    )
-                                  : PixelTheme.raised25D(
-                                      base: PixelTheme.panelLight,
-                                      borderColor: PixelTheme.border,
-                                      radius: 6,
-                                      borderWidth: 1.0,
-                                      depth: 1.8,
-                                    ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  PixelItemIcon(item: c, size: 18),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    c.shortName,
-                                    style: const TextStyle(
-                                      color: PixelTheme.textPrimary,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                        for (final entry in const [
+                          (0, 'Ghép 10×10', Icons.grid_view_rounded),
+                          (1, 'Ấn Mùa Này', Icons.shield_rounded),
+                          (2, 'Đồ Đặc Biệt', Icons.auto_awesome_rounded),
+                        ])
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: entry.$1 < 2 ? 6 : 0),
+                              child: InkWell(
+                                key: Key('recipe_tab_${entry.$1}'),
+                                onTap: () => setState(() => activeTab = entry.$1),
+                                borderRadius: BorderRadius.circular(7),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+                                  decoration: activeTab == entry.$1
+                                      ? PixelTheme.raised25D(
+                                          base: entry.$1 == 1
+                                              ? const Color(0xFF3A2B0D)
+                                              : const Color(0xFF16324A),
+                                          borderColor: entry.$1 == 1
+                                              ? PixelTheme.gold
+                                              : PixelTheme.cyan,
+                                          radius: 7,
+                                          borderWidth: 1.4,
+                                          depth: 2.0,
+                                        )
+                                      : PixelTheme.recessed25D(radius: 7),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        entry.$3,
+                                        size: 13.5,
+                                        color: activeTab == entry.$1
+                                            ? (entry.$1 == 1
+                                                ? PixelTheme.gold
+                                                : PixelTheme.cyan)
+                                            : PixelTheme.textMuted,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Flexible(
+                                        child: Text(
+                                          entry.$2,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: activeTab == entry.$1
+                                                ? (entry.$1 == 1
+                                                    ? PixelTheme.gold
+                                                    : PixelTheme.cyan)
+                                                : PixelTheme.textMuted,
+                                            fontSize: 10.6,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
                             ),
                           ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Expanded(
-                      child: ListView.separated(
-                        itemCount: comps.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 6),
-                        itemBuilder: (_, idx) {
-                          final other = comps[idx];
-                          final result =
-                              ItemsData.combineItems(sel.id, other.id);
-                          if (result == null) return const SizedBox.shrink();
-                          final emblemTrait =
-                              result.isEmblem && activeSet != null
-                                  ? activeSet!.emblemTraitFor(result.id)
-                                  : null;
-                          final resultName = activeSet != null
-                              ? ItemsData.displayNameFor(result.id, activeSet!)
-                              : result.name;
-                          final resultDesc = activeSet != null
-                              ? ItemsData.displayDescriptionFor(
-                                  result.id, activeSet!)
-                              : result.description;
-
-                          return InkWell(
-                            onTap: () => showItemDetailDialog(
-                              ctx,
-                              result,
-                              set: activeSet,
-                            ),
-                            borderRadius: BorderRadius.circular(7),
-                            child: Container(
-                              margin: const EdgeInsets.only(bottom: 1.5),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 9, vertical: 7),
-                              decoration: PixelTheme.raised25D(
-                                base: PixelTheme.panelLight,
-                                borderColor: emblemTrait != null
-                                    ? emblemTrait.color.withValues(alpha: 0.78)
-                                    : PixelTheme.border,
-                                radius: 7,
-                                borderWidth: 1.1,
-                                depth: 2.2,
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 2),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        PixelItemIcon(item: sel, size: 18),
-                                        const Text('+',
-                                            style: TextStyle(
-                                                color: Colors.white54,
-                                                fontSize: 11)),
-                                        PixelItemIcon(item: other, size: 18),
-                                        const Text(' → ',
-                                            style: TextStyle(
-                                                color: PixelTheme.gold,
-                                                fontSize: 11)),
-                                        PixelItemIcon(item: result, size: 22),
-                                        if (emblemTrait != null) ...[
-                                          const SizedBox(width: 3),
-                                          TraitIcon(
-                                            trait: emblemTrait,
-                                            size: 16,
-                                            showHexFrame: true,
-                                            frameFill: const Color(0xCC0A0E17),
-                                            frameColor: emblemTrait.color,
+                    if (activeTab == 0) ...[
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final c in comps)
+                            InkWell(
+                              onTap: () => setState(() => selectedId = c.id),
+                              borderRadius: BorderRadius.circular(6),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
+                                decoration: c.id == selectedId
+                                    ? PixelTheme.raised25D(
+                                        base: const Color(0xFF3A3013),
+                                        borderColor: PixelTheme.gold,
+                                        radius: 6,
+                                        borderWidth: 1.6,
+                                        depth: 2.2,
+                                      )
+                                    : (c.id == 'spatula' || c.id == 'frying_pan')
+                                        ? PixelTheme.raised25D(
+                                            base: const Color(0xFF2B210B),
+                                            borderColor: c.id == 'spatula'
+                                                ? const Color(0xFFFACC15)
+                                                : const Color(0xFFF59E0B),
+                                            radius: 6,
+                                            borderWidth: 1.3,
+                                            depth: 1.8,
+                                          )
+                                        : PixelTheme.raised25D(
+                                            base: PixelTheme.panelLight,
+                                            borderColor: PixelTheme.border,
+                                            radius: 6,
+                                            borderWidth: 1.0,
+                                            depth: 1.8,
                                           ),
-                                        ],
-                                      ],
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    PixelItemIcon(item: c, size: 18),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      c.shortName,
+                                      style: TextStyle(
+                                        color: c.id == 'spatula'
+                                            ? const Color(0xFFFEF08A)
+                                            : c.id == 'frying_pan'
+                                                ? const Color(0xFFFCD34D)
+                                                : PixelTheme.textPrimary,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                resultName,
-                                                softWrap: true,
-                                                style: TextStyle(
-                                                  color: emblemTrait?.color ??
-                                                      PixelTheme.gold,
-                                                  fontSize: 11.4,
-                                                  fontWeight: FontWeight.w900,
-                                                ),
-                                              ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: ListView.separated(
+                          itemCount: comps.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: 6),
+                          itemBuilder: (_, idx) {
+                            final other = comps[idx];
+                            final result =
+                                ItemsData.combineItems(sel.id, other.id);
+                            if (result == null) return const SizedBox.shrink();
+                            final emblemTrait =
+                                result.isEmblem && activeSet != null
+                                    ? activeSet!.emblemTraitFor(result.id)
+                                    : null;
+                            final resultName = activeSet != null
+                                ? ItemsData.displayNameFor(result.id, activeSet!)
+                                : result.name;
+                            final resultDesc = activeSet != null
+                                ? ItemsData.displayDescriptionFor(
+                                    result.id, activeSet!)
+                                : result.description;
+
+                            return InkWell(
+                              onTap: () => showItemDetailDialog(
+                                ctx,
+                                result,
+                                set: activeSet,
+                              ),
+                              borderRadius: BorderRadius.circular(7),
+                              child: Container(
+                                margin: const EdgeInsets.only(bottom: 1.5),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 9, vertical: 7),
+                                decoration: PixelTheme.raised25D(
+                                  base: PixelTheme.panelLight,
+                                  borderColor: emblemTrait != null
+                                      ? emblemTrait.color.withValues(alpha: 0.78)
+                                      : PixelTheme.border,
+                                  radius: 7,
+                                  borderWidth: 1.1,
+                                  depth: 2.2,
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 2),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          PixelItemIcon(item: sel, size: 18),
+                                          const Text('+',
+                                              style: TextStyle(
+                                                  color: Colors.white54,
+                                                  fontSize: 11)),
+                                          PixelItemIcon(item: other, size: 18),
+                                          const Text(' → ',
+                                              style: TextStyle(
+                                                  color: PixelTheme.gold,
+                                                  fontSize: 11)),
+                                          PixelItemIcon(item: result, size: 22),
+                                          if (emblemTrait != null) ...[
+                                            const SizedBox(width: 3),
+                                            TraitIcon(
+                                              trait: emblemTrait,
+                                              size: 16,
+                                              showHexFrame: true,
+                                              frameFill: const Color(0xCC0A0E17),
+                                              frameColor: emblemTrait.color,
                                             ),
-                                            if (result.isEmblem) ...[
-                                              const SizedBox(width: 5),
-                                              Container(
-                                                padding: const EdgeInsets.symmetric(
-                                                    horizontal: 4, vertical: 1),
-                                                decoration: BoxDecoration(
-                                                  color: result.isFryingPanEmblem
-                                                      ? const Color(0x44F59E0B)
-                                                      : const Color(0x44FACC15),
-                                                  borderRadius:
-                                                      BorderRadius.circular(4),
-                                                  border: Border.all(
-                                                    color: result.isFryingPanEmblem
-                                                        ? const Color(0xFFF59E0B)
-                                                        : const Color(0xFFFACC15),
-                                                    width: 0.7,
-                                                  ),
-                                                ),
+                                          ],
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Flexible(
                                                 child: Text(
-                                                  result.isFryingPanEmblem
-                                                      ? 'Ấn Chảo'
-                                                      : 'Ấn Xẻng',
+                                                  resultName,
+                                                  softWrap: true,
                                                   style: TextStyle(
-                                                    color: result.isFryingPanEmblem
-                                                        ? const Color(0xFFFCD34D)
-                                                        : const Color(0xFFFEF08A),
-                                                    fontSize: 8.2,
+                                                    color: emblemTrait?.color ??
+                                                        PixelTheme.gold,
+                                                    fontSize: 11.4,
                                                     fontWeight: FontWeight.w900,
                                                   ),
                                                 ),
                                               ),
+                                              if (result.isEmblem) ...[
+                                                const SizedBox(width: 5),
+                                                Container(
+                                                  padding: const EdgeInsets.symmetric(
+                                                      horizontal: 4, vertical: 1),
+                                                  decoration: BoxDecoration(
+                                                    color: result.isFryingPanEmblem
+                                                        ? const Color(0x44F59E0B)
+                                                        : const Color(0x44FACC15),
+                                                    borderRadius:
+                                                        BorderRadius.circular(4),
+                                                    border: Border.all(
+                                                      color: result.isFryingPanEmblem
+                                                          ? const Color(0xFFF59E0B)
+                                                          : const Color(0xFFFACC15),
+                                                      width: 0.7,
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    result.isFryingPanEmblem
+                                                        ? 'Ấn Chảo'
+                                                        : 'Ấn Xẻng',
+                                                    style: TextStyle(
+                                                      color: result.isFryingPanEmblem
+                                                          ? const Color(0xFFFCD34D)
+                                                          : const Color(0xFFFEF08A),
+                                                      fontSize: 8.2,
+                                                      fontWeight: FontWeight.w900,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ],
-                                          ],
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          resultDesc,
-                                          softWrap: true,
-                                          style: const TextStyle(
-                                            color: PixelTheme.textPrimary,
-                                            fontSize: 10.0,
-                                            height: 1.3,
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            resultDesc,
+                                            softWrap: true,
+                                            style: const TextStyle(
+                                              color: PixelTheme.textPrimary,
+                                              fontSize: 10.0,
+                                              height: 1.3,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ] else if (activeTab == 1) ...[
+                      Expanded(
+                        child: _buildSeasonEmblemsTab(ctx, activeSet),
+                      ),
+                    ] else ...[
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (final f in const [
+                              (0, 'Ánh Sáng (36)'),
+                              (1, 'Tạo Tác (22)'),
+                              (2, 'Hỗ Trợ (12)'),
+                              (3, 'Theo Mùa'),
+                              (4, 'Tiêu Thụ (6)'),
+                            ])
+                              Padding(
+                                padding: const EdgeInsets.only(right: 6),
+                                child: InkWell(
+                                  onTap: () => setState(() => specialFilter = f.$1),
+                                  borderRadius: BorderRadius.circular(6),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                    decoration: specialFilter == f.$1
+                                        ? PixelTheme.raised25D(
+                                            base: const Color(0xFF282040),
+                                            borderColor: PixelTheme.purple,
+                                            radius: 6,
+                                            borderWidth: 1.3,
+                                            depth: 1.8,
+                                          )
+                                        : PixelTheme.recessed25D(radius: 6),
+                                    child: Text(
+                                      f.$2,
+                                      style: TextStyle(
+                                        color: specialFilter == f.$1
+                                            ? Colors.white
+                                            : PixelTheme.textMuted,
+                                        fontSize: 10.2,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                     ),
                                   ),
-                                ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
+                          ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: _buildSpecialItemsTab(ctx, activeSet, specialFilter),
+                      ),
+                    ],
                   ],
                 ),
               ),
             ),
           );
         },
+      );
+    },
+  );
+}
+
+Widget _buildSeasonEmblemsTab(BuildContext ctx, SetDefinition? activeSet) {
+  if (activeSet == null) {
+    return const Center(
+      child: Text('Chọn mùa để xem Ấn Xẻng & Ấn Chảo.',
+          style: TextStyle(color: PixelTheme.textMuted, fontSize: 11.5)),
+    );
+  }
+  final spat = ItemsData.byId('spatula')!;
+  final pan = ItemsData.byId('frying_pan')!;
+  final stdComps = ItemsData.standardComponentIds;
+  final craftedTraitIds = <String>{};
+  final spatRows = <Widget>[];
+  final panRows = <Widget>[];
+
+  for (final cid in stdComps) {
+    final comp = ItemsData.byId(cid);
+    if (comp == null) continue;
+    final spatEm = ItemsData.byId('emblem_$cid');
+    if (spatEm != null) {
+      final t = activeSet.emblemTraitFor(spatEm.id);
+      if (t != null) {
+        craftedTraitIds.add(t.id);
+        spatRows.add(_buildEmblemRecipeRow(ctx, activeSet, spat, comp, spatEm, t, false));
+      }
+    }
+    final panEm = ItemsData.byId('emblem_pan_$cid');
+    if (panEm != null) {
+      final t = activeSet.emblemTraitFor(panEm.id);
+      if (t != null) {
+        craftedTraitIds.add(t.id);
+        panRows.add(_buildEmblemRecipeRow(ctx, activeSet, pan, comp, panEm, t, true));
+      }
+    }
+  }
+
+  final uncraftable = activeSet.traits
+      .where((t) =>
+          !craftedTraitIds.contains(t.id) &&
+          t.tiers.any((tier) => tier.count >= 2))
+      .toList();
+
+  return ListView(
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(bottom: 4),
+        child: Text(
+          'ẤN XẺNG VÀNG (8 CÔNG THỨC)',
+          style: TextStyle(color: Color(0xFFFACC15), fontSize: 10.6, fontWeight: FontWeight.w900),
+        ),
+      ),
+      ...spatRows,
+      const SizedBox(height: 8),
+      const Padding(
+        padding: EdgeInsets.only(bottom: 4),
+        child: Text(
+          'ẤN CHẢO VÀNG (8 CÔNG THỨC)',
+          style: TextStyle(color: Color(0xFFF59E0B), fontSize: 10.6, fontWeight: FontWeight.w900),
+        ),
+      ),
+      ...panRows,
+      if (uncraftable.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Text(
+          'ẤN KHÔNG GHÉP ĐƯỢC • QUA SÁCH CHỌN ẤN (${uncraftable.length})',
+          style: const TextStyle(color: PixelTheme.cyan, fontSize: 10.4, fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 4),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final t in uncraftable)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                decoration: PixelTheme.recessed25D(radius: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TraitIcon(trait: t, size: 13),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Ấn ${t.name}',
+                      style: TextStyle(
+                        color: t.color,
+                        fontSize: 9.8,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ],
+    ],
+  );
+}
+
+Widget _buildEmblemRecipeRow(
+  BuildContext ctx,
+  SetDefinition activeSet,
+  ItemDefinition base,
+  ItemDefinition comp,
+  ItemDefinition emblem,
+  TraitDefinition trait,
+  bool isPan,
+) {
+  final accent = isPan ? const Color(0xFFF59E0B) : const Color(0xFFFACC15);
+  return InkWell(
+    onTap: () => showItemDetailDialog(ctx, emblem, set: activeSet),
+    borderRadius: BorderRadius.circular(7),
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5.5),
+      decoration: PixelTheme.raised25D(
+        base: PixelTheme.panelLight,
+        borderColor: trait.color.withValues(alpha: 0.72),
+        radius: 7,
+        borderWidth: 1.0,
+        depth: 1.8,
+      ),
+      child: Row(
+        children: [
+          PixelItemIcon(item: base, size: 17),
+          const Text('+', style: TextStyle(color: Colors.white54, fontSize: 10.5)),
+          PixelItemIcon(item: comp, size: 17),
+          Text(' → ', style: TextStyle(color: accent, fontSize: 10.5, fontWeight: FontWeight.w900)),
+          PixelItemIcon(item: emblem, size: 20),
+          const SizedBox(width: 4),
+          TraitIcon(
+            trait: trait,
+            size: 16,
+            showHexFrame: true,
+            frameFill: const Color(0xCC0A0E17),
+            frameColor: trait.color,
+          ),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ItemsData.displayNameFor(emblem.id, activeSet),
+                  style: TextStyle(color: trait.color, fontSize: 10.8, fontWeight: FontWeight.w900),
+                ),
+                Text(
+                  ItemsData.displayDescriptionFor(emblem.id, activeSet),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: PixelTheme.textPrimary, fontSize: 9.4),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _buildSpecialItemsTab(
+  BuildContext ctx,
+  SetDefinition? activeSet,
+  int filter,
+) {
+  final List<ItemDefinition> list = switch (filter) {
+    0 => ItemsData.radiantItems,
+    1 => ItemsData.artifactItems,
+    2 => ItemsData.supportItems,
+    3 => ItemsData.allWithExtended
+        .where((i) => i.category == ItemCategory.seasonal)
+        .toList(),
+    _ => ItemsData.consumables,
+  };
+  return ListView.separated(
+    itemCount: list.length,
+    separatorBuilder: (_, _) => const SizedBox(height: 5),
+    itemBuilder: (_, idx) {
+      final item = list[idx];
+      final color = item.category.color;
+      return InkWell(
+        onTap: () => showItemDetailDialog(ctx, item, set: activeSet),
+        borderRadius: BorderRadius.circular(7),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6.5),
+          decoration: PixelTheme.raised25D(
+            base: PixelTheme.panelLight,
+            borderColor: color.withValues(alpha: 0.65),
+            radius: 7,
+            borderWidth: 1.0,
+            depth: 1.8,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PixelItemIcon(item: item, size: 24),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            activeSet != null
+                                ? ItemsData.displayNameFor(item.id, activeSet)
+                                : item.name,
+                            style: TextStyle(
+                              color: color,
+                              fontSize: 11.0,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                        if (item.seasonalGroup != null) ...[
+                          const SizedBox(width: 5),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                            decoration: BoxDecoration(
+                              color: const Color(0x3338BDF8),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Text(
+                              item.seasonalGroup!.toUpperCase(),
+                              style: const TextStyle(
+                                color: PixelTheme.cyan,
+                                fontSize: 7.8,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      activeSet != null
+                          ? ItemsData.displayDescriptionFor(item.id, activeSet)
+                          : item.description,
+                      style: const TextStyle(
+                        color: PixelTheme.textPrimary,
+                        fontSize: 9.6,
+                        height: 1.28,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     },
   );

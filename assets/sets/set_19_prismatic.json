@@ -45,7 +45,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "12% SMPT, 0% SMPT cho Pháp Sư",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -54,7 +54,7 @@
         },
         {
           "count": 4,
-          "label": "18% SMPT, 50% SMPT cho Pháp Sư",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -63,7 +63,7 @@
         },
         {
           "count": 6,
-          "label": "35% SMPT, 80% SMPT cho Pháp Sư",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "gold",
           "bonus": {
             "ap": 66,
@@ -153,7 +153,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "22 Giáp/KP",
+          "label": "+25 Giáp, +25 KP, +6% Chống chịu",
           "tier": "bronze",
           "bonus": {
             "mr": 25,
@@ -163,7 +163,7 @@
         },
         {
           "count": 4,
-          "label": "55 Giáp/KP",
+          "label": "+50 Giáp, +50 KP, +12% Chống chịu",
           "tier": "silver",
           "bonus": {
             "mr": 50,
@@ -173,7 +173,7 @@
         },
         {
           "count": 6,
-          "label": "105 Giáp/KP",
+          "label": "+75 Giáp, +75 KP, +18% Chống chịu",
           "tier": "gold",
           "bonus": {
             "mr": 75,
@@ -687,7 +687,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "0 Tai To Mặt Lớn, 20% SMCK",
+          "label": "+18 SMCK, +8% ST",
           "tier": "bronze",
           "bonus": {
             "ad": 18,
@@ -696,7 +696,7 @@
         },
         {
           "count": 4,
-          "label": "2 Tai To Mặt Lớn, 45% SMCK",
+          "label": "+36 SMCK, +16% ST",
           "tier": "gold",
           "bonus": {
             "ad": 36,
@@ -744,7 +744,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "100 Máu, 10% Tốc đánh",
+          "label": "+8 SMCK, +20% TĐ",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.2,
@@ -753,7 +753,7 @@
         },
         {
           "count": 3,
-          "label": "100 Máu, 10% Tốc đánh, 1.5x Phấn Khích",
+          "label": "+16 SMCK, +40% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.4,
@@ -762,7 +762,7 @@
         },
         {
           "count": 4,
-          "label": "200 Máu, 20% Tốc đánh, 2.5x Phấn Khích",
+          "label": "+24 SMCK, +60% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.6,
@@ -771,7 +771,7 @@
         },
         {
           "count": 5,
-          "label": "350 Máu, 33% Tốc đánh, 3x Phấn Khích",
+          "label": "+32 SMCK, +60% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.6,
@@ -837,7 +837,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -862,7 +862,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "100 Máu; Những lá thư giúp hồi 2% Máu và cho thêm 7% Tốc đánh",
+          "label": "+85 Máu, +6% ST",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -871,7 +871,7 @@
         },
         {
           "count": 5,
-          "label": "225 Máu; Những món quà được cá nhân hóa, cho 25% SMCK hoặc 25% SMPT",
+          "label": "+170 Máu, +12% ST",
           "tier": "silver",
           "bonus": {
             "hp": 170,
@@ -880,7 +880,7 @@
         },
         {
           "count": 7,
-          "label": "400 Máu; Sau mỗi 2 giao tranh người chơi, nhận vàng và 1 vật phẩm tiêu thụ!",
+          "label": "+255 Máu, +18% ST",
           "tier": "gold",
           "bonus": {
             "hp": 255,
@@ -1126,7 +1126,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -1348,7 +1348,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -1485,7 +1485,7 @@
         },
         {
           "count": 4,
-          "label": "35% Tốc đánh, 10% Hút máu",
+          "label": "+16 SMCK, +40% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.4,
@@ -1494,7 +1494,7 @@
         },
         {
           "count": 6,
-          "label": "55% Tốc đánh, 12% Hút máu",
+          "label": "+24 SMCK, +60% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.6,
@@ -1680,7 +1680,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -2506,7 +2506,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Quay Ngược Thời Gian",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Tua ngược sát thương gánh chịu trong 3 giây. Kích Hoạt: Hồi lại ngay lập tức toàn bộ lượng sát thương đã tua ngược + Máu. Sau đó, đập vào mục tiêu hiện tại, gây 345/517.5/776.2 sát thương phép.",
         "power": 345,
         "isMagic": true,
@@ -2561,7 +2561,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "lowestHp",
@@ -2832,7 +2832,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Hội Hâm Mộ Đi Quẩy",
-        "type": "shieldBuff",
+        "type": "healTeam",
         "description": "Trở nên phấn khích trong 3 giây, hồi máu mỗi giây và gây thêm 265/397.5/596.2 sát thương phép trên đòn đánh. Với mỗi đồng minh K/DA 3 sao, tăng cả hai hiệu ứng thêm. (Tổng Tăng: 265 / 410.8 / 636).",
         "power": 265,
         "isMagic": true,
@@ -2843,7 +2843,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 400.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -3169,7 +3169,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Boom Boom POW POW",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Bắn liên tục tên lửa vào những kẻ địch ở gần, mỗi quả gây 455/682.5/1023.8 sát thương vật lý.",
         "power": 455,
         "isMagic": false,
@@ -3686,7 +3686,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Chúng Tôi Yêu K/DA",
-        "type": "dashStrike",
+        "type": "aoeBlast",
         "description": "Hồi Máu và tấn công mục tiêu, gây 195/292.5/438.8 sát thương phép lên kẻ địch trong bán kính 1 ô và gây Suy Yếu % lên chúng trong 3 giây. Suy Yếu: giảm Khuếch Đại Sát Thương.",
         "power": 195,
         "isMagic": true,
@@ -4511,6 +4511,12 @@
           600.0,
           900.0,
           1350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -4537,7 +4543,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Biện Pháp Thù Địch",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Bắn 1 khuông nhạc vào mục tiêu, áp dụng cộng dồn Độc Tố. Các cộng dồn Độc Tố gây 265/397.5/596.2 sát thương phép trong 3 giây. Ngoài ra, áp dụng cộng dồn Độc Tố lên kẻ địch ở gần, ưu tiên những kẻ địch chưa bị trúng độc. Kẻ địch bị Mê.",
         "power": 265,
         "isMagic": true,
@@ -4717,7 +4723,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Livestream Nổi Bật",
-        "type": "spinWhirlwind",
+        "type": "lineShot",
         "description": "Indie: Tung ra luồng nốt nhạc về phía mục tiêu trong khi tạo dáng cho người hâm mộ, gây 265/397.5/596.2 sát thương phép trong 2,5 giây. Tân Binh: Tung thêm nốt nhạc vào những kẻ địch ở gần. Siêu Sao: Tung nốt cao vào mọi kẻ địch.",
         "power": 265,
         "isMagic": true,
@@ -4972,7 +4978,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Luận Án Của Ác Quỷ",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Tiến vào Dạng Quỷ, nhận Máu tối đa và gây 345/517.5/776.2 sát thương phép lên kẻ địch liền kề mỗi giây. Những lần tung chiêu tiếp theo hồi lại 345/517.5/776.2 Máu và tăng sát thương thêm.",
         "power": 345,
         "isMagic": true,
@@ -4983,7 +4989,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 431.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -5307,7 +5313,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Kẻ Lắc Lư",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Ném bom vào 3 kẻ địch ở gần và kích nổ chúng, mỗi quả gây 265/397.5/596.2 sát thương vật lý. Vụ nổ cuối cùng, thay vào đó gây sát thương.",
         "power": 265,
         "isMagic": false,
@@ -5355,7 +5361,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cortado Biến Số",
-        "type": "spinWhirlwind",
+        "type": "multiShot",
         "description": "Nội Tại: Khi bắt đầu giao tranh, rút 1 lá bài cho mỗi tướng trong cửa hàng. Nếu cửa hàng của bạn đã được làm mới trong vòng này, nhận báu vật dựa trên các lá bài đã rút! Đơn hoặc Đôi: Vàng Bộ Ba: Tướng ngẫu nhiên Tứ.",
         "power": 600,
         "isMagic": true,
@@ -5400,7 +5406,7 @@
       "ability": {
         "name": "Một Ngàn Mũi Tên",
         "type": "meteorStrike",
-        "description": "Bắn một cơn mưa tên, gây 195/292.5/438.8 sát thương vật lý lên mục tiêu và sát thương lên các kẻ địch liền kề. Làm Chậm chúng đi % trong 2.2 giây. Làm Chậm: Giảm Tốc Độ Đánh.",
+        "description": "Bắn một cơn mưa tên, gây 195 / 292.5 / 438.8 sát thương vật lý lên mục tiêu và sát thương lan lên kẻ địch xung quanh.",
         "power": 195,
         "isMagic": false,
         "radius": 2,
@@ -5510,6 +5516,13 @@
           600.0,
           900.0,
           1350.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       }
     },
@@ -5583,7 +5596,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bóng Ma Nhà Hát",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Nhận Hút Máu Toàn Phần. Những kẻ địch Chịu Hiệu Ứng Bất Lợi sẽ bị Mê Hoặc. Kích Hoạt: Gây sát thương phép lên kẻ địch gần nhất và Mê Hoặc chúng trong 2.5 giây. Mỗi lần tung chiêu thứ, thả 1 chiếc đèn chùm xuống.",
         "power": 600,
         "isMagic": true,
@@ -5831,7 +5844,7 @@
       "ability": {
         "name": "Vũ Khúc Tử Thần",
         "type": "aoeBlast",
-        "description": "Chơi một bản solo hoành tráng, hồi 455/682.5/1023.8 Máu và tạo ra một khu vực ô gây 455/682.5/1023.8 sát thương phép mỗi giây cho các kẻ địch. Nốt nhạc cuối cùng gây sát thương lên những kẻ địch bên trong và Làm Chậm chúng đi % trong 2.2 giây. Làm Chậm:.",
+        "description": "Chơi một bản solo hoành tráng, hồi 455 / 682.5 / 1023.8 Máu và tạo ra một khu vực gây 455 / 682.5 / 1023.8 sát thương phép trong 3 giây.",
         "power": 455,
         "isMagic": true,
         "radius": 1,
@@ -5841,7 +5854,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 569.0,
+        "shieldPower": 0.0,
         "asBuff": 0.5,
         "vfxStyle": "default",
         "starScaling": [

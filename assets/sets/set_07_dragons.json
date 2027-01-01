@@ -251,7 +251,7 @@
     {
       "id": "tempest",
       "name": "Lôi Long",
-      "description": "Sau giây, sấm sét sẽ giáng xuống chiến trường. Kẻ địch bị choáng trong giây và nhận sát thương chuẩn tương đương với một phần Máu tối đa. Sau đó, tướng Lôi Long sẽ được tăng sát thương gây ra. % sát thương tia sét, % sát thương tăng",
+      "description": "Sau 8 giây, sấm sét giáng xuống chiến trường làm choáng kẻ địch trong 1 giây, gây sát thương chuẩn theo Máu tối đa và tăng Tốc Độ Đánh cho tướng Lôi Long.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": true,
@@ -299,7 +299,7 @@
     {
       "id": "jade",
       "name": "Ngọc Long",
-      "description": "Triệu hồi các Tượng Ngọc có thể được đặt trên sân đấu, tăng dần sức mạnh. Mỗi giao tranh, các đồng minh bắt đầu trận chiến cạnh một tượng ngọc sẽ được hồi phục theo Máu tối đa mỗi giây và nhận thêm tốc độ đánh.",
+      "description": "Triệu hồi Tượng Ngọc trên sân. Đầu giao tranh, đồng minh đứng cạnh tượng được hồi Máu tối đa mỗi giây và nhận thêm Tốc Độ Đánh.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": true,
@@ -458,7 +458,7 @@
     {
       "id": "whispers",
       "name": "Ám Long",
-      "description": "Sát thương từ Ám Long nguyền rủa kẻ địch, giảm Giáp và Kháng Phép của chúng đi 40% trong giây. Khi gây sát thương lên kẻ địch bị ám, tướng Ám Long nhận thêm chỉ số cộng dồn: + Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+      "description": "Sát thương từ Ám Long giảm 40% Giáp và Kháng Phép kẻ địch trong 6 giây, đồng thời tích cộng dồn SMCK và SMPT cho tướng Ám Long.",
       "color": "#60A5FA",
       "isOrigin": true,
       "teamWide": false,
@@ -595,7 +595,7 @@
     {
       "id": "warrior",
       "name": "Chiến Binh",
-      "description": "Chiến Binh có % tỉ lệ được tăng sát thương cho đòn đánh tiếp theo. +% sát thương",
+      "description": "Chiến Binh có 50% tỉ lệ cường hóa đòn đánh kế tiếp gây thêm sát thương vật lý.",
       "color": "#EF4444",
       "isOrigin": false,
       "teamWide": false,
@@ -628,7 +628,7 @@
     {
       "id": "dragonmancer",
       "name": "Chiến Binh Rồng",
-      "description": "Sử dụng Thần Long Ban Phước để chọn ra một Đại Hiệp. Thần Long Đại Hiệp được tăng lượng lớn Máu và Sức Mạnh Phép Thuật, và được tăng thêm % với mỗi cấp sao của các Chiến Binh Rồng. + Máu, + Sức Mạnh Phép Thuật",
+      "description": "Chọn 1 Thần Long Đại Hiệp nhận lượng lớn Máu và SMPT, tăng thêm 10% với mỗi cấp sao của các Chiến Binh Rồng.",
       "color": "#06B6D4",
       "isOrigin": false,
       "teamWide": false,
@@ -701,7 +701,7 @@
     {
       "id": "guardian",
       "name": "Hộ Pháp",
-      "description": "Một lần mỗi giao tranh, khi xuống dưới % Máu, Hộ Pháp tạo một lá chắn theo Máu tối đa của bản thân cho mình và đồng minh gần nhất. Những lá chắn cộng dồn với nhau! Lá chắn giá trị % máu",
+      "description": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Hộ Pháp tạo Lá Chắn theo Máu tối đa cho bản thân và đồng minh gần nhất (lá chắn cộng dồn).",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -741,7 +741,7 @@
     {
       "id": "cavalier",
       "name": "Kỵ Sĩ",
-      "description": "Nội Tại: Lao nhanh đến kẻ địch khi di chuyển. Kỵ Sĩ được tăng Giáp và Kháng Phép. Ở đầu trận chiến và sau mỗi lần xung phong, chỉ số này được tăng thêm % trong giây. Giáp, Kháng Phép",
+      "description": "Nội Tại: Kỵ Sĩ lao nhanh đến kẻ địch, nhận thêm Giáp và Kháng Phép. Đầu giao tranh và sau mỗi lần xung phong, chỉ số này nhân đôi trong 4 giây.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
@@ -808,7 +808,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "Đồng đội sống sót sau trận đấu với người chơi sẽ có % tỉ lệ sinh ra một Nốt Nhạc. Bard luôn sinh ra một Nốt Nhạc khi...",
+          "label": "Kích hoạt Nhạc Công (1)",
           "tier": "gold",
           "bonus": {}
         }
@@ -930,7 +930,7 @@
         },
         {
           "count": 4,
-          "label": "+1 ô đội hình & +180 Máu",
+          "label": "+630 Máu, +25 Giáp, +25 KP, +12% ST",
           "tier": "gold",
           "bonus": {
             "hp": 630,
@@ -953,7 +953,7 @@
         },
         {
           "count": 6,
-          "label": "Thăng Hoa: +25% ST & +25% Tốc đánh",
+          "label": "+680 Máu, +45% TĐ, +30 Giáp, +30 KP, +37% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 680,
@@ -973,7 +973,7 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch khi giao tranh bắt đầu. Kỹ năng của Sát Thủ có thể chí mạng, và họ nhận được thêm Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng. +% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+      "description": "Nội Tại: Nhảy ra hàng sau kẻ địch khi giao tranh bắt đầu. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
       "color": "#A855F7",
       "isOrigin": false,
       "teamWide": false,
@@ -1046,7 +1046,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "Tinh Nữ đầu tiên sử dụng Kỹ Năng sẽ hồi (//) máu cho linh thú của bạn, phụ thuộc vào cấp sao. Hồi máu phụ trội sẽ...",
+          "label": "Kích hoạt Tinh Nữ (1)",
           "tier": "gold",
           "bonus": {}
         }
@@ -1283,7 +1283,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Khiên Mặt Trời",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Leona giương khiên, giảm tất cả sát thương lên bản thân đi trong 4 giây.",
         "power": 160,
         "isMagic": false,
@@ -1372,7 +1372,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bình Minh Thịnh Nộ",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Nasus bao phủ bản thân trong ánh sáng trong 6 giây, cho 225 / 350 / 650 máu tối đa và gây 70 / 100 / 205 sát thương phép lên kẻ địch kề bên mỗi giây.",
         "power": 70,
         "isMagic": true,
@@ -1383,7 +1383,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
@@ -1462,7 +1462,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Mùa Đông Thịnh Nộ",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Sejuani vung chùy, tấn công tất cả kẻ địch theo hình nón gây Máu sát thương phép ( Máu tối đa). Cô sau đó sẽ nhanh chóng tấn công lần nữa, gây lượng sát thương tương đương với mục tiêu của mình và những kẻ địch phía sau chúng, đồng thời làm choáng trong 1.5 / 1.8 / 2 giây.",
         "power": 100,
         "isMagic": true,
@@ -1473,7 +1473,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1570,7 +1570,8 @@
           50.0,
           60.0,
           80.0
-        ]
+        ],
+        "customHandlerKey": "sett_showstopper"
       }
     },
     {
@@ -1702,6 +1703,12 @@
           275.0,
           325.0,
           375.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2279,6 +2286,12 @@
           220.0,
           330.0,
           495.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2368,7 +2381,13 @@
           105.0,
           120.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -2502,6 +2521,13 @@
           220.0,
           230.0,
           240.0
+        ],
+        "effects": [
+          {
+            "type": "permanentStack",
+            "statKey": "ad",
+            "value": 3
+          }
         ]
       }
     },
@@ -2683,6 +2709,13 @@
           140.0,
           200.0,
           320.0
+        ],
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.0
+          }
         ]
       }
     },
@@ -3106,7 +3139,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Thiên Mệnh Khả Biến",
-        "type": "healTeam",
+        "type": "singleNuke",
         "description": "Bard ném một luồng đạn ma thuật về phía đám kẻ địch đông nhất, làm choáng chúng trong 1.2 / 2 / 15 giây và khiến chúng nhận thêm 0.2 / 0.2 / 100 sát thương trong khi bị choáng. Nếu quăng chiêu trúng ít nhất một kẻ địch, Bard sẽ nhảy để ăn mừng.",
         "power": 575,
         "isMagic": true,
@@ -3169,6 +3202,13 @@
           105.0,
           165.0,
           1000.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       }
     },
@@ -3444,6 +3484,13 @@
           150.0,
           225.0,
           337.5
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       },
       "slots": 2,
@@ -3772,6 +3819,11 @@
           80.0,
           150.0,
           1500.0
+        ],
+        "effects": [
+          {
+            "type": "transform"
+          }
         ]
       },
       "slots": 2,

@@ -164,7 +164,7 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Nhận 1 trứng hư không có thể di chuyển. Khi bắt đầu giao tranh, nó sẽ nở ra thành một quái vật kinh sợ và hất tung những kẻ địch liền kề. Tại mỗi cấp, sao Hư Không sẽ tăng Máu và Sức Mạnh Phép Thuật cho quái vật thêm %. Cá Hư Không Sứ Giả Khe Nứt Baron Nashor",
+      "description": "Nhận trứng Hư Không nở ra quái vật hất tung kẻ địch liền kề (Cá Hư Không / Sứ Giả Khe Nứt / Baron Nashor). Mỗi cấp sao Hư Không tăng 25% Máu và SMPT cho quái vật.",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": false,
@@ -222,7 +222,7 @@
     {
       "id": "ionia",
       "name": "Ionia",
-      "description": "Mỗi tướng Ionia có một hiệu ứng đặc biệt trong Kỹ Năng của mình. Sau mỗi giây, một vài tướng Ionia được thức tỉnh lên dạng linh hồn, nhận năng lượng và gấp đôi các chỉ số cộng thêm trong giây. % thưởng Ionia, tướng được thức tỉnh",
+      "description": "Mỗi tướng Ionia có hiệu ứng riêng. Sau mỗi 4 giây, các tướng Ionia được thức tỉnh lên dạng linh hồn, nhận Năng Lượng và gấp đôi chỉ số thưởng trong 4 giây.",
       "color": "#F43F5E",
       "isOrigin": true,
       "teamWide": false,
@@ -362,7 +362,7 @@
     {
       "id": "empress",
       "name": "Nữ Chúa",
-      "description": "Khi Bel'Veth kết liễu một kẻ địch, chúng sẽ để lại một San Hô Hư Không để ả hấp thụ. San Hô đầu tiên tăng Máu Tối Đa của ả thêm %, các San Hô tiếp theo hồi % Máu Tối Đa cho Bel'Veth.",
+      "description": "Khi Bel'Veth hạ gục kẻ địch, chúng để lại San Hô Hư Không. San Hô đầu tăng 50% Máu tối đa, các San Hô sau hồi 20% Máu tối đa.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -411,7 +411,7 @@
     {
       "id": "shurima",
       "name": "Shurima",
-      "description": "Mỗi giây, các tướng Shurima hồi lại % Máu tối đa. Sau giây, lựa chọn tướng Shurima Thăng Hoa để nhận thêm % Máu tối đa và % Tốc Độ Đánh. Tướng Shurima mạnh nhất được Thăng Hoa Tất cả tướng Shurima được Thăng Hoa.",
+      "description": "Mỗi 4 giây, tướng Shurima hồi 5% Máu tối đa. Sau 8 giây, tướng Shurima được Thăng Hoa nhận thêm 20% Máu tối đa và 35% Tốc Độ Đánh.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": false,
@@ -570,7 +570,7 @@
     {
       "id": "bastion",
       "name": "Can Trường",
-      "description": "Các tướng Can Trường nhận thêm Giáp và Kháng Phép. Hiệu ứng này được tăng thêm % trong giây đầu của giao tranh. + Giáp, + KP",
+      "description": "Can Trường nhận thêm Giáp và Kháng Phép. Hiệu ứng tăng thêm 100% trong 10 giây đầu giao tranh.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -692,7 +692,7 @@
     {
       "id": "invoker",
       "name": "Hiệu Triệu Nhân",
-      "description": "Sau mỗi giây, đội của bạn nhận thêm Năng Lượng. Mana cho toàn đội Cộng thêm cho các Hiệu Triệu Nhân Mana cho toàn đội, cộng thêm cho các Hiệu Triệu Nhân Mana cho toàn đội và bắt đầu với thêm Sức Mạnh Phép Thuật",
+      "description": "Mỗi 3 giây, đội của bạn nhận thêm Năng Lượng. Hiệu Triệu Nhân nhận thêm Năng Lượng cộng thêm.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": true,
@@ -810,7 +810,7 @@
     {
       "id": "strategist",
       "name": "Quân Sư",
-      "description": "Bắt đầu giao tranh: Các đồng minh ở 2 hàng đầu nhận một Lá Chắn trong giây. Các đồng minh ở 2 hàng sau nhận thêm Sức Mạnh Phép Thuật. Lá Chắn; SMPT",
+      "description": "Đầu giao tranh: Đồng minh ở 2 hàng đầu nhận Lá Chắn trong 15 giây; đồng minh ở 2 hàng sau nhận thêm Sức Mạnh Phép Thuật.",
       "color": "#F43F5E",
       "isOrigin": false,
       "teamWide": true,
@@ -858,14 +858,14 @@
     {
       "id": "challenger",
       "name": "Thách Đấu",
-      "description": "Tướng Thách Đấu nhận thêm Tốc Độ Đánh. Khi mục tiêu của họ hy sinh, tướng Thách Đấu lướt tới mục tiêu mới và tăng % lượng Tốc Độ Đánh cộng thêm trong giây. % Tốc đánh",
+      "description": "Thách Đấu nhận thêm Tốc Độ Đánh. Khi mục tiêu bị hạ gục, lướt tới mục tiêu mới và tăng 50% Tốc Độ Đánh cộng thêm trong 2.5 giây.",
       "color": "#8B5CF6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "30% Tốc đánh",
+          "label": "+25% TĐ",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.25
@@ -873,7 +873,7 @@
         },
         {
           "count": 4,
-          "label": "60% Tốc đánh",
+          "label": "+40% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.4
@@ -881,7 +881,7 @@
         },
         {
           "count": 6,
-          "label": "95% Tốc đánh",
+          "label": "+55% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.55
@@ -889,7 +889,7 @@
         },
         {
           "count": 8,
-          "label": "140% Tốc đánh",
+          "label": "+70% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.7
@@ -905,14 +905,14 @@
     {
       "id": "rogue",
       "name": "Vô Pháp",
-      "description": "Khi tướng Vô Pháp còn dưới % Máu, chúng trở nên không thể chỉ định trong thoáng chốc và lướt tới một kẻ địch trong phạm vi ô (ưu tiên những kẻ địch hàng sau). Sát thương từ tướng Vô Pháp khiến mục tiêu bị chảy máu, chịu thêm % sát thương phép trong giây.",
+      "description": "Khi còn dưới 50% Máu, Vô Pháp trở nên không thể chỉ định trong thoáng chốc và lướt tới hàng sau địch trong 4 ô, gây chảy máu sát thương phép trong 4 giây.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Khi tướng Vô Pháp còn dưới 35% Máu, chúng trở nên không thể chỉ định trong thoáng chốc và lướt tới một kẻ địch trong...",
+          "label": "+60% Chống chịu",
           "tier": "bronze",
           "bonus": {
             "damageReduction": 0.6
@@ -920,7 +920,7 @@
         },
         {
           "count": 4,
-          "label": "Khi tướng Vô Pháp còn dưới 50% Máu, chúng trở nên không thể chỉ định trong thoáng chốc và lướt tới một kẻ địch trong...",
+          "label": "+60% Chống chịu",
           "tier": "gold",
           "bonus": {
             "damageReduction": 0.6
@@ -935,7 +935,7 @@
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Đội của bạn được tăng Máu. Đấu Sĩ được nhận thêm Máu tối đa. +% Máu tối đa",
+      "description": "Toàn đội nhận 100 Máu tối đa. Đấu Sĩ nhận thêm lượng Máu tối đa lớn theo từng mốc.",
       "color": "#EAB308",
       "isOrigin": false,
       "teamWide": false,
@@ -967,7 +967,7 @@
     {
       "id": "slayer",
       "name": "Đồ Tể",
-      "description": "Tướng Đồ Tể nhận được % Hút Máu Toàn Phần. Tướng Đồ Tể gây thêm sát thương, gấp đôi khi tấn công kẻ địch còn dưới % Máu. +% sát thương tăng thêm",
+      "description": "Tướng Đồ Tể nhận thêm Hút Máu Toàn Phần và Khuếch Đại Sát Thương (nhân đôi khi mục tiêu còn dưới 66% Máu).",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
@@ -1049,6 +1049,12 @@
           170.0,
           255.0,
           385.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -1184,6 +1190,12 @@
           220.0,
           330.0,
           500.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1299,7 +1311,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thượng Nhân Cảnh Giới",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội tại: Kayle được hưởng hiệu ứng Nội Tại mới khi Linh Thú thăng cấp. Cấp 1: Các đòn đánh gây thêm sát thương phép. Cấp 6: Mỗi đòn đánh thứ ba phóng ra một đợt sóng ma thuật, gây sát thương phép và 20% Cào Xé kẻ địch trong 3 giây. Cấp 9: Mỗi đòn đánh phóng ra một đợt sóng ma thuật có phạm vi xa hơn. Cào Xé: Giảm Kháng Phép",
         "power": 160,
         "isMagic": true,
@@ -1387,7 +1399,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Hỏa Cước Siêu Cường!!!",
-        "type": "healTeam",
+        "type": "singleNuke",
         "description": "Sút một quả bóng về phía mục tiêu hiện tại, gây sát thương phép và Làm Choáng trong 1.5 giây. Quả bóng nảy về phía kẻ địch gần nhất đứng sau mục tiêu, gây sát thương phép khi va chạm và 90 / 140 / 200 sát thương phép lên những kẻ địch liền kề.",
         "power": 190,
         "isMagic": true,
@@ -1540,6 +1552,12 @@
           180.0,
           270.0,
           400.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1673,7 +1691,13 @@
           300.0,
           450.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -1762,7 +1786,8 @@
           200.0,
           300.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "customHandlerKey": "kassadin_mana_steal"
       }
     },
     {
@@ -1807,6 +1832,12 @@
           245.0,
           367.5,
           551.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1987,6 +2018,11 @@
           100.0,
           160.0,
           300.0
+        ],
+        "effects": [
+          {
+            "type": "transform"
+          }
         ]
       }
     },
@@ -2031,6 +2067,13 @@
           180.0,
           270.0,
           410.0
+        ],
+        "effects": [
+          {
+            "type": "push",
+            "radius": 1,
+            "duration": 0.8
+          }
         ]
       }
     },
@@ -2193,7 +2236,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Máy Chém Noxus",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây sát thương vật lý lên mục tiêu hiện tại. Nếu chúng bị gạ gục, lập tức tái kích hoạt kỹ năng này với 82 / 85 / 90% sát thương.",
         "power": 55,
         "isMagic": false,
@@ -2256,6 +2299,12 @@
           255.0,
           380.0,
           570.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2388,6 +2437,12 @@
           145.0,
           220.0,
           350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -2609,7 +2664,8 @@
           325.0,
           487.5,
           731.2
-        ]
+        ],
+        "customHandlerKey": "reksai_burrow"
       }
     },
     {
@@ -2788,6 +2844,12 @@
           430.0,
           645.0,
           967.5
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2814,7 +2876,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Trỗi Dậy!",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội tại: Mỗi đòn đánh thứ ba, một Binh Sĩ Cát sẽ gây sát thương phép lên mục tiêu. Kích hoạt: Triệu hồi 1 Binh Sĩ Cát để tấn công mục tiêu. Nếu Azir đã có 3 Binh Sĩ Cát thì thay vào đó chúng sẽ lập tức gây sát thương phép.",
         "power": 95,
         "isMagic": true,
@@ -2877,6 +2939,12 @@
           60.0,
           90.0,
           270.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3036,7 +3104,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Kẻ Nuốt Chửng Linh Hồn",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Đánh cắp 4 / 4 / 15% Máu Tối Đa, 8% Sức Mạnh Công Kích, 4 / 4 / 20 Giáp và 4 / 4 / 20 Kháng Phép từ 4 / 5 / 7 kẻ địch gần nhất trong 8 giây. Khi được cường hóa, mỗi đòn đánh thứ ba gây sát thương vật lý.",
         "power": 430,
         "isMagic": false,
@@ -3047,7 +3115,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 480.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
@@ -3055,7 +3123,14 @@
           645.0,
           967.5
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -3234,6 +3309,13 @@
           75.0,
           115.0,
           425.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       }
     },
@@ -3278,6 +3360,12 @@
           430.0,
           645.0,
           967.5
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3323,6 +3411,12 @@
           575.0,
           862.5,
           1293.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -3367,6 +3461,14 @@
           230.0,
           350.0,
           1888.0
+        ],
+        "effects": [
+          {
+            "type": "manaGrant",
+            "value": 15,
+            "targetMode": "self",
+            "count": 1
+          }
         ]
       }
     },
@@ -3529,7 +3631,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đòn Khô Máu",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Hồi (Máu) máu, sau đó đánh văng mục tiêu hiện tại về phía rìa của sàn đấu. Gây 250 / 400 / 1000 sát thương phép lên kẻ địch và Làm Choáng chúng trong 2 / 2.5 / 10 giây. Gây sát thương phép lên kẻ địch mà mục tiêu va chạm và Làm Choáng chúng trong 1 / 1.2 / 5 giây. Nếu mục tiêu không thể bị đẩy lùi thêm, đánh bay chúng ra khỏi sàn đấu. Nếu không, truy đuổi chúng.",
         "power": 250,
         "isMagic": true,
@@ -3540,7 +3642,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 620.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -3549,7 +3651,13 @@
           1000.0
         ],
         "targeting": "self",
-        "customHandlerKey": "ksante_knockout"
+        "customHandlerKey": "ksante_knockout",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -3637,6 +3745,11 @@
           575.0,
           862.5,
           1293.8
+        ],
+        "effects": [
+          {
+            "type": "revive"
+          }
         ]
       }
     }

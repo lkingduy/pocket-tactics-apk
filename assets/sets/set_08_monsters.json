@@ -15,28 +15,34 @@
     {
       "id": "admin",
       "name": "A.D.M.I.N",
-      "description": "A.D.M.I.N. cho phép người chơi chọn một chương trình riêng biệt cho bản thân trong mỗi trận đấu. [Khởi chạy nhân quả ADMIN] [Thêm một hệ quả cho hiệu ứng]. Tăng tất cả hiệu ứng thêm % Tăng hiệu ứng trước thêm %",
+      "description": "A.D.M.I.N. kích hoạt chương trình tăng chỉ số đặc biệt cho đội. Mốc cao khuếch đại toàn bộ hiệu ứng.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "[Khởi chạy nhân quả ADMIN]",
+          "label": "Kích hoạt chương trình A.D.M.I.N.",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "ap": 15.0
+          }
         },
         {
           "count": 4,
-          "label": "[Khởi chạy nhân quả ADMIN]",
+          "label": "Thêm hiệu quả & +30% sức mạnh",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "ap": 30.0
+          }
         },
         {
           "count": 6,
-          "label": "[Khởi chạy nhân quả ADMIN]",
+          "label": "Tăng thêm +180% toàn bộ hiệu ứng",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "ap": 60.0
+          }
         }
       ],
       "mechanicKey": "admin",
@@ -140,7 +146,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "Bắt đầu giao tranh: Tạm thời bất động và hấp thụ linh hồn của các đồng minh đã ngã xuống. Nhận Sức Mạnh Phép Thuật...",
+          "label": "Kích hoạt Hắc Hóa (1)",
           "tier": "gold",
           "bonus": {}
         }
@@ -178,28 +184,37 @@
     {
       "id": "ox_force",
       "name": "Ngưu Binh",
-      "description": "Tướng Ngưu Binh nhận thêm khả năng chống chịu. Một lần mỗi giao tranh, khi nhận phải sát thương đoạt mạng, họ sẽ giữ lại 1 máu và trở nên miễn nhiễm sát thương trong giây. Giáp và Kháng Phép",
+      "description": "Tướng Ngưu Binh nhận thêm Giáp và Kháng Phép. Lần đầu nhận sát thương chí mạng sẽ giữ lại 1 Máu và bất tử trong 1.5 giây.",
       "color": "#F43F5E",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Giáp và Kháng Phép",
+          "label": "+15 Giáp, +15 KP",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "armor": 15.0,
+            "mr": 15.0
+          }
         },
         {
           "count": 4,
-          "label": "Giáp và Kháng Phép",
+          "label": "+35 Giáp, +35 KP",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "armor": 35.0,
+            "mr": 35.0
+          }
         },
         {
           "count": 6,
-          "label": "Giáp và Kháng Phép",
+          "label": "+75 Giáp, +75 KP",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "armor": 75.0,
+            "mr": 75.0
+          }
         }
       ],
       "mechanicKey": "ox_force",
@@ -257,7 +272,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Bắt đầu giao tranh: Tạo một thế đứng khá ngầu, cho cả đội % sát thương cộng thêm, tăng lên % với mỗi tướng 3-sao có...",
+          "label": "Kích hoạt Siêu Nhân (3)",
           "tier": "gold",
           "bonus": {}
         }
@@ -533,28 +548,34 @@
     {
       "id": "mascot",
       "name": "Linh Vật",
-      "description": "Đội bạn được hồi một phần Máu tối đa mỗi giây, và Linh Vật được hồi gấp đôi lượng đó. Sau khi bị hạ, Linh Vật sẽ lùi về sau để cổ vũ cho đội của bạn. Hồi máu của đội bạn được tăng thêm % với mỗi Linh Vật đứng cổ vũ. % hồi máu",
+      "description": "Đội bạn hồi Máu tối đa mỗi 2 giây; Linh Vật được hồi gấp đôi. Khi bị hạ, Linh Vật cổ vũ tăng thêm hồi máu cho toàn đội.",
       "color": "#F97316",
       "isOrigin": false,
       "teamWide": true,
       "tiers": [
         {
           "count": 2,
-          "label": "% hồi máu",
+          "label": "Hồi 1.5% Máu mỗi 2s",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "hp": 80.0
+          }
         },
         {
           "count": 4,
-          "label": "% hồi máu",
+          "label": "Hồi 3.5% Máu mỗi 2s",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "hp": 180.0
+          }
         },
         {
           "count": 6,
-          "label": "% hồi máu",
-          "tier": "gold",
-          "bonus": {}
+          "label": "Hồi 6% Máu mỗi 2s",
+          "tier": "prismatic",
+          "bonus": {
+            "hp": 320.0
+          }
         }
       ],
       "mechanicKey": "mascot",
@@ -679,26 +700,26 @@
     {
       "id": "prankster",
       "name": "Siêu Lừa",
-      "description": "Một lần mỗi giao tranh khi xuống dưới % Máu, Siêu Lừa tạo ra một hình nhân thế mạng, sau đó dịch chuyển đến một vị trí an toàn và hồi lại Máu. Khi hình nhân của Siêu Lừa bị phá hủy, nó sẽ gây choáng kẻ địch vừa hạ nó trong giây.",
+      "description": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Siêu Lừa tạo hình nhân thế mạng, lướt tới vị trí an toàn và hồi Máu. Hình nhân vỡ sẽ làm choáng kẻ địch trong 1.5 giây.",
       "color": "#FB923C",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Siêu Lừa tạo ra một hình nhân thế mạng, sau đó dịch chuyển đến một vị...",
+          "label": "Tạo hình nhân & hồi 150 Máu",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 3,
-          "label": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Siêu Lừa tạo ra một hình nhân thế mạng, sau đó dịch chuyển đến một vị...",
+          "label": "Tạo hình nhân & hồi 250 Máu",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Siêu Lừa tạo ra một hình nhân thế mạng, sau đó dịch chuyển đến một vị...",
+          "label": "Tạo hình nhân & hồi 400 Máu",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -712,34 +733,38 @@
     {
       "id": "duelist",
       "name": "Song Đấu",
-      "description": "Nội Tại: Tăng tốc độ di chuyển. Đòn đánh của tướng Song Đấu nhận thêm Tốc Độ Đánh, tối đa cộng dồn. +% Tốc Độ Đánh mỗi cộng dồn +% Tốc Độ Đánh mỗi cộng dồn, tướng Song Đấu nhận % giảm sát thương +% Tốc Độ Đánh mỗi cộng dồn; tướng Song Đấu nhận % giảm sát thương",
+      "description": "Nội Tại: Tăng tốc độ di chuyển. Đòn đánh của tướng Song Đấu cộng dồn Tốc Độ Đánh tối đa 12 lần.",
       "color": "#8B5CF6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
+          "label": "+5% TĐ mỗi cộng dồn",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 4,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
+          "label": "+9% TĐ mỗi cộng dồn",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
-          "tier": "gold",
-          "bonus": {}
+          "label": "+15% TĐ & +10% Chống chịu",
+          "tier": "prismatic",
+          "bonus": {
+            "damageReduction": 0.1
+          }
         },
         {
           "count": 8,
-          "label": "+% Tốc Độ Đánh mỗi cộng dồn",
+          "label": "+24% TĐ & +20% Chống chịu",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "damageReduction": 0.2
+          }
         }
       ],
       "mechanicKey": "duelist",
@@ -751,7 +776,7 @@
     {
       "id": "hacker",
       "name": "Tin Tặc",
-      "description": "Tướng Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi 1 H4ckerr!m. Bất kỳ đơn vị nào được đặt vào ô kỵ sĩ sẽ được H4ckerr!m kéo ra tuyến sau đội hình địch và trở nên không thể bị chỉ định trong giây đầu tiên của giao tranh.",
+      "description": "Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi H4ckerr!m kéo 1 đồng minh ra hàng sau địch (không thể chọn làm mục tiêu trong 2 giây đầu).",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
@@ -855,7 +880,7 @@
     {
       "id": "sureshot",
       "name": "Xạ Kích",
-      "description": "Bắt đầu giao tranh: Xạ Kích nhận thêm Sức Mạnh Công Kích ngay lập tức và mỗi giây. +% Sức Mạnh Công Kích",
+      "description": "Bắt đầu giao tranh: Xạ Kích nhận thêm SMCK ngay lập tức và cộng dồn mỗi 4 giây.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": false,
@@ -902,7 +927,7 @@
     {
       "id": "brawler",
       "name": "Đấu Sĩ",
-      "description": "Đấu Sĩ nhận thêm Máu tối đa. +% Máu tối đa",
+      "description": "Đấu Sĩ nhận thêm Máu tối đa theo từng mốc kích hoạt.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -1052,7 +1077,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thử Lửa",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gangplank bắn một phát đạn lửa về phía mục tiêu. Viên đạn gây 230 / 345 / 515 sát thương phép và 33% hiệu ứng Vết Thương Sâu lên kẻ địch trong 8 giây. Vết Thương Sâu: giảm hồi máu nhận được",
         "power": 230,
         "isMagic": true,
@@ -1070,6 +1095,12 @@
           230.0,
           345.0,
           515.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -1096,7 +1127,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Kiếm Tinh Hỏa",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "3 đòn đánh tiếp theo của Kayle gây sát thương vật lý (155% Sức Mạnh Công Kích SMCK) lên mục tiêu chính, và sát thương phép lên kẻ địch trong vòng một ô với mục tiêu chính.",
         "power": 160,
         "isMagic": true,
@@ -1273,7 +1304,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Gõ Bonk Bonk!",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Nasus lấy gậy gõ đầu kẻ địch, gây sát thương vật lý (200% Sức Mạnh Công Kích SMCK + 60 / 90 / 135) và khiến chúng Tê Buốt 40% trong 3 giây. Tê Buốt: giảm Tốc Độ Đánh",
         "power": 60,
         "isMagic": false,
@@ -1284,7 +1315,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1470,6 +1501,12 @@
           150.0,
           225.0,
           337.5
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1736,6 +1773,12 @@
           250.0,
           250.0,
           260.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2299,7 +2342,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Ấn Ác Ý",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Leblanc ném 6 / 6 / 8 ấn chú ma thuật vào mục tiêu của ả, mỗi ấn chú gây 75 / 110 / 135 sát thương phép. Nếu mục tiêu bị hạ, ả sẽ ném số ấn còn lại vào mục tiêu gần nhất, ngoài ra còn ném thêm 1 ấn nữa.",
         "power": 75,
         "isMagic": true,
@@ -2404,6 +2447,13 @@
           90.0,
           135.0,
           225.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "count": 2,
+            "ratio": 0.15
+          }
         ]
       }
     },
@@ -2520,7 +2570,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Nhất Thống",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Shen kết nối bản thân với đồng minh đã gây nhiều sát thương nhất trong vòng này và giảm tất cả sát thương hắn nhận phải đi trong 3.5 / 4 / 5 giây. Khi kết nối đang kích hoạt, đồng minh của hắn sẽ bất tử và tất cả sát thương họ nhận phải được chuyển sang cho Shen.",
         "power": 325,
         "isMagic": false,
@@ -2531,7 +2581,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 380.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -2716,6 +2766,12 @@
           200.0,
           300.0,
           1200.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2759,6 +2815,12 @@
           155.0,
           230.0,
           450.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3162,7 +3224,13 @@
           800.0
         ],
         "targeting": "lowestHp",
-        "customHandlerKey": "viego_possess"
+        "customHandlerKey": "viego_possess",
+        "effects": [
+          {
+            "type": "untargetable",
+            "duration": 0.9
+          }
+        ]
       }
     },
     {
@@ -3297,7 +3365,13 @@
           135.0,
           800.0
         ],
-        "targeting": "densestCluster"
+        "targeting": "densestCluster",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
+        ]
       }
     },
     {
@@ -3431,7 +3505,8 @@
           630.0,
           5555.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "customHandlerKey": "mordekaiser_realm"
       }
     },
     {

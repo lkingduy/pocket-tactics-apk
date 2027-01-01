@@ -173,10 +173,10 @@ class UnitStatCalculator {
           if (iid == 'exo_pulse_stabilizer') hasSpellCrit = true;
         case 'adaptive_helm':
           if (isFrontRow) {
-            adaptiveArMr += 40;
+            adaptiveArMr += isRad ? 60 : 40;
           } else {
-            adaptiveAp += 20;
-            adaptiveMps += 5;
+            adaptiveAp += isRad ? 35 : 20;
+            adaptiveMps += isRad ? 8 : 5;
           }
       }
     }
@@ -459,11 +459,12 @@ class UnitStatCalculator {
           blueBuffCount++;
           if (iid.startsWith('rad_')) radiantBlueBuffCount++;
         case 'adaptive_helm':
+          final isRadHelm = iid.startsWith('rad_');
           if (isFrontRow) {
-            adaptiveArMr += 40;
+            adaptiveArMr += isRadHelm ? 60 : 40;
           } else {
-            adaptiveAp += 20;
-            adaptiveMps += 5;
+            adaptiveAp += isRadHelm ? 35 : 20;
+            adaptiveMps += isRadHelm ? 8 : 5;
           }
       }
     }

@@ -15,7 +15,7 @@
     {
       "id": "inanimate",
       "name": "Búp Bê",
-      "description": "Bắt đầu giao tranh: Gwen hiệu triệu Sương Lam Bất Bại trên các ô liền kề trong giây, ban cho tất cả đồng minh ở trong màn sương % Chống Chịu.",
+      "description": "Bắt đầu giao tranh: Gwen hiệu triệu Sương Lam Bất Bại trên các ô liền kề trong 8 giây, ban cho đồng minh bên trong 30% Chống Chịu.",
       "color": "#06B6D4",
       "isOrigin": true,
       "teamWide": false,
@@ -70,13 +70,13 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Kết thúc giao tranh: Nhận một trứng rồng trên hàng chờ. Trứng rồng càng lớn sẽ càng lâu nở, nhưng phần thưởng cũng...",
+          "label": "Kích hoạt Long Tộc (3)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Kết thúc giao tranh: Nhận một trứng rồng trên hàng chờ. Trứng rồng càng lớn sẽ càng lâu nở, nhưng phần thưởng cũng...",
+          "label": "+300 Máu",
           "tier": "prismatic",
           "bonus": {
             "hp": 300.0
@@ -93,7 +93,7 @@
     {
       "id": "nightbringer",
       "name": "Ma Sứ",
-      "description": "Tướng Ma Sứ nhận một lá chắn trong giây, tương đương với một phần Máu tối đa của họ khi lần đầu tiên họ tụt xuống dưới %. Khi kích hoạt hiệu ứng này, tướng Ma Sứ đó sẽ được nhận sát thương cộng thêm. % Shield, % Khuếch đại ST",
+      "description": "Khi lần đầu xuống dưới 50% Máu, tướng Ma Sứ nhận Lá Chắn trong 8 giây và được tăng sát thương cộng thêm.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": false,
@@ -160,7 +160,7 @@
     {
       "id": "forgotten",
       "name": "Suy Vong",
-      "description": "Tướng Suy Vong được nhận Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cộng thêm. Mỗi giao tranh chiến thắng sẽ cường hóa chỉ số này thêm %, cộng dồn tối đa lần. SMCK SMPT",
+      "description": "Tướng Suy Vong nhận SMCK và SMPT cộng thêm. Mỗi giao tranh chiến thắng cường hóa chỉ số thêm 10%, cộng dồn tối đa 5 lần.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -292,7 +292,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "900 Máu, 70% SMCK",
+          "label": "+90 Máu, +7 SMCK",
           "tier": "bronze",
           "bonus": {
             "hp": 90.0,
@@ -301,7 +301,7 @@
         },
         {
           "count": 4,
-          "label": "1500 Máu, 90% SMCK",
+          "label": "+150 Máu, +9 SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 150.0,
@@ -310,7 +310,7 @@
         },
         {
           "count": 5,
-          "label": "2000 Máu, 110% SMCK",
+          "label": "+200 Máu, +11 SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 200.0,
@@ -328,7 +328,7 @@
     {
       "id": "dawnbringer",
       "name": "Thần Sứ",
-      "description": "Một lần mỗi giao tranh khi còn % Máu, Thần Sứ sẽ hồi lại máu nhanh chóng. Khi hiệu ứng này kích hoạt, tất cả Thần Sứ đồng minh nhận % sát thương cộng thêm. % Máu tối đa",
+      "description": "Một lần mỗi giao tranh khi còn dưới 50% Máu, Thần Sứ hồi máu nhanh chóng và tất cả Thần Sứ đồng minh nhận thêm sát thương cộng thêm.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": false,
@@ -375,7 +375,7 @@
     {
       "id": "revenant",
       "name": "Tà Thần",
-      "description": "Tà Thần sẽ hồi sinh khi tử trận lần đầu mỗi giao tranh. Sau khi hồi sinh, nhận và gây thêm % sát thương. Hồi sinh với % Máu",
+      "description": "Tà Thần hồi sinh khi tử trận lần đầu mỗi giao tranh. Sau khi hồi sinh, nhận và gây thêm 25% sát thương.",
       "color": "#2DD4BF",
       "isOrigin": true,
       "teamWide": false,
@@ -542,41 +542,41 @@
     {
       "id": "skirmisher",
       "name": "Chiến Binh",
-      "description": "Bắt đầu giao tranh: Tướng Chiến Binh nhận một Lá Chắn và Sức Mạnh Công Kích cộng thêm mỗi giây. Lá Chắn % Máu tối đa và % SMCK",
+      "description": "Bắt đầu giao tranh: Tướng Chiến Binh nhận một Lá Chắn và tăng thêm Sức Mạnh Công Kích mỗi giây.",
       "color": "#FB923C",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "Lá Chắn 20% Máu tối đa và 4% SMCK",
+          "label": "Lá Chắn 20% Máu tối đa, +4 SMCK/s",
           "tier": "bronze",
           "bonus": {
-            "ad": 0.0
+            "ad": 4.0
           }
         },
         {
           "count": 6,
-          "label": "Lá Chắn 50% Máu tối đa và 8% SMCK",
+          "label": "Lá Chắn 40% Máu tối đa, +10 SMCK/s",
           "tier": "gold",
           "bonus": {
-            "ad": 0.1
+            "ad": 10.0
           }
         },
         {
           "count": 8,
-          "label": "Lá Chắn 70% Máu tối đa và 12% SMCK",
+          "label": "Lá Chắn 60% Máu tối đa, +18 SMCK/s",
           "tier": "prismatic",
           "bonus": {
-            "ad": 0.1
+            "ad": 18.0
           }
         },
         {
           "count": 10,
-          "label": "Lá Chắn 150% Máu tối đa và 30% SMCK",
+          "label": "Lá Chắn 100% Máu tối đa, +35 SMCK/s",
           "tier": "prismatic",
           "bonus": {
-            "ad": 0.3
+            "ad": 35.0
           }
         }
       ],
@@ -589,14 +589,14 @@
     {
       "id": "ranger",
       "name": "Cung Thủ",
-      "description": "Cung Thủ nhận được bùa lợi tăng Tốc Độ Đánh, bật tắt sau mỗi giây. Bùa lợi này áp dụng vào tổng Tốc Độ Đánh của Cung Thủ. % Tốc đánh",
+      "description": "Cung Thủ nhận bùa lợi tăng mạnh Tốc Độ Đánh, bật tắt mỗi 4 giây.",
       "color": "#84CC16",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "100% Tốc đánh",
+          "label": "+25% TĐ",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.25
@@ -604,7 +604,7 @@
         },
         {
           "count": 4,
-          "label": "200% Tốc đánh",
+          "label": "+45% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.45
@@ -612,7 +612,7 @@
         },
         {
           "count": 6,
-          "label": "500% Tốc đánh",
+          "label": "+65% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.65
@@ -662,7 +662,7 @@
     {
       "id": "cavalier",
       "name": "Kỵ Sĩ",
-      "description": "Nội Tại: Kỵ Sĩ lao nhanh đến kẻ địch khi họ di chuyển. Kỵ Sĩ được tăng Chống Chịu. Khi bắt đầu giao tranh và sau mỗi lần xung phong, hiệu ứng này được nhân đôi trong giây. % Chống chịu",
+      "description": "Nội Tại: Kỵ Sĩ lao nhanh đến kẻ địch khi di chuyển và được tăng Chống Chịu. Khi bắt đầu giao tranh và sau mỗi lần xung phong, hiệu ứng nhân đôi trong 4 giây.",
       "color": "#38BDF8",
       "isOrigin": false,
       "teamWide": false,
@@ -694,14 +694,14 @@
     {
       "id": "caretaker",
       "name": "Luyện Rồng",
-      "description": "Tướng Luyện Rồng triển khai 1 Rồng Bé Bỏng có thể được đặt ở bất kỳ đâu trên chiến trường. Rồng Bé Bỏng nhận % Tốc Độ Đánh của chủ nhân nó, và hồi lại Năng Lượng cho tướng Luyện Rồng khi bị hạ gục.",
+      "description": "Luyện Rồng triển khai 1 Rồng Bé Bỏng nhận 100% Tốc Độ Đánh của chủ nhân và hồi 40 Năng Lượng khi bị hạ gục.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Tướng Luyện Rồng triển khai 1 Rồng Bé Bỏng có thể được đặt ở bất kỳ đâu trên chiến trường. Rồng Bé Bỏng nhận 100%...",
+          "label": "+40% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.4
@@ -863,7 +863,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "20 SMPT, 3 SMPT cộng thêm",
+          "label": "+3 SMPT",
           "tier": "bronze",
           "bonus": {
             "ap": 3.0
@@ -871,7 +871,7 @@
         },
         {
           "count": 4,
-          "label": "40 SMPT, 6 SMPT cộng thêm",
+          "label": "+6 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 6.0
@@ -879,7 +879,7 @@
         },
         {
           "count": 6,
-          "label": "80 SMPT, 20 SMPT cộng thêm",
+          "label": "+20 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 20.0
@@ -895,7 +895,7 @@
     {
       "id": "renewer",
       "name": "Tái Tạo",
-      "description": "Tướng Tái Tạo hồi lại một phần Máu tối đa của họ mỗi giây. Nếu Máu đã đầy, thay vào đó hồi Năng Lượng. % Máu hoặc % Mana",
+      "description": "Tướng Tái Tạo hồi lại một phần Máu tối đa mỗi giây. Nếu Máu đầy, thay vào đó hồi Năng Lượng.",
       "color": "#EC4899",
       "isOrigin": false,
       "teamWide": false,
@@ -989,7 +989,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đường Kiếm Tuyệt Diệt",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây sát thương vật lý và hồi 250 / 300 / 375 máu.",
         "power": 250,
         "isMagic": false,
@@ -1007,6 +1007,12 @@
           250.0,
           300.0,
           375.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1185,7 +1191,13 @@
           80.0,
           110.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "untargetable",
+            "duration": 0.9
+          }
+        ]
       }
     },
     {
@@ -1274,6 +1286,12 @@
           185.0,
           277.5,
           416.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1479,7 +1497,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Truyền Máu",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây 250 / 375 / 600 sát thương phép lên mục tiêu hiện tại và hồi lại 200 / 250 / 325 Máu.",
         "power": 250,
         "isMagic": true,
@@ -1497,6 +1515,12 @@
           250.0,
           375.0,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1630,7 +1654,13 @@
           375.0,
           600.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -1836,7 +1866,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Mùa Đông Thịnh Nộ",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Làm Choáng mục tiêu hiện tại trong 2 / 3 / 4 giây và gây sát thương phép. Sau đó nhận Băng Giáp, cho bản thân 60 / 100 / 200 Giáp và Kháng Phép trong 4 giây.",
         "power": 300,
         "isMagic": true,
@@ -1847,7 +1877,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
@@ -1855,7 +1885,14 @@
           450.0,
           750.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -1899,7 +1936,8 @@
           245.0,
           367.5,
           551.2
-        ]
+        ],
+        "customHandlerKey": "sett_showstopper"
       }
     },
     {
@@ -1943,6 +1981,13 @@
           160.0,
           240.0,
           370.0
+        ],
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.0
+          }
         ]
       }
     },
@@ -2033,7 +2078,8 @@
           300.0,
           500.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "customHandlerKey": "thresh_lantern_pull"
       }
     },
     {
@@ -2433,6 +2479,12 @@
           300.0,
           450.0,
           690.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -2593,7 +2645,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Ma Hỏa Kiếm",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Tấn công mục tiêu, gây sát thương phép. Yasuo sau đó cường hóa lưỡi kiếm của mình, nhận 16 / 24 / 36 cộng dồn sát thương chuẩn trên đòn đánh cho đến hết giao tranh.",
         "power": 200,
         "isMagic": true,
@@ -2878,6 +2930,17 @@
           200.0,
           300.0,
           1500.0
+        ],
+        "effects": [
+          {
+            "type": "shield",
+            "ratio": 0.2,
+            "duration": 4.0
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2905,7 +2968,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Triệu Hồi Daisy!",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Triệu hồi Người Đá Daisy, nhận 100% lượng Sức Mạnh Phép Thuật của Ivern và lập tức thi triển Sóng Xung Kích. Nếu Daisy đã tồn tại trên chiến trường, tăng Sức Mạnh Phép Thuật của cô thêm 100 / 150 / 300 và ra lệnh cho cô thi triển Sóng Xung Kích lần nữa.",
         "power": 100,
         "isMagic": false,
@@ -3011,6 +3074,13 @@
           200.0,
           300.0,
           900.0
+        ],
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.5
+          }
         ]
       }
     },
@@ -3327,7 +3397,13 @@
           600.0,
           3333.0
         ],
-        "customHandlerKey": "heimer_turret_upgrade"
+        "customHandlerKey": "heimer_turret_upgrade",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
+        ]
       }
     },
     {
@@ -3506,6 +3582,13 @@
           200.0,
           300.0,
           5000.0
+        ],
+        "effects": [
+          {
+            "type": "shield",
+            "ratio": 0.2,
+            "duration": 4.0
+          }
         ]
       }
     }

@@ -759,6 +759,123 @@ class AbilityEffectPipeline {
               isTrue: eff.isTrueDamage,
             );
           }
+
+        case AbilityEffectType.dotDamage:
+          if (primaryTarget.alive && primaryTarget.team != caster.team) {
+            final dur = eff.duration > 0 ? eff.duration : 5.0;
+            final totalDmg = eff.starValues != null && eff.starValues!.isNotEmpty
+                ? eff.valueForStar(star, fallbackScale: 1.0 + (star - 1) * 0.5) *
+                    (eff.isMagic ? apScale : 1.0)
+                : (eff.value > 0 ? eff.value * (eff.isMagic ? apScale : 1.0) : power);
+            final newDps = totalDmg / dur;
+            primaryTarget.dotTimer = max(primaryTarget.dotTimer, dur);
+            primaryTarget.dotDps = max(primaryTarget.dotDps, newDps);
+            primaryTarget.dotIsMagic = eff.isMagic;
+            primaryTarget.dotSourceId = caster.uid;
+            if (eff.ccType != CcType.none) {
+              applyCc(primaryTarget, eff.ccType, dur);
+            }
+          }
+
+        case AbilityEffectType.damageReductionBuff:
+          final dr = eff.ratio > 0 ? eff.ratio.clamp(0.05, 0.85) : 0.35;
+          final dur = eff.duration > 0 ? eff.duration : 4.0;
+          caster.tempDrAmount = max(caster.tempDrAmount, dr);
+          caster.tempDrTimer = max(caster.tempDrTimer, dur);
+
+        case AbilityEffectType.allyShield:
+          if (caster.ability.type != AbilityType.shieldBuff) {
+            final allies = units
+                .where((a) => a.alive && a.team == caster.team)
+                .toList()
+              ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                  .compareTo(b.hp / max(1.0, b.maxHp)));
+            final baseAmt = eff.starValues != null && eff.starValues!.isNotEmpty
+                ? eff.valueForStar(star, fallbackScale: 1.0 + (star - 1) * 0.35) * apScale
+                : (eff.value > 0
+                    ? eff.value * (1.0 + (star - 1) * 0.35) * apScale
+                    : caster.maxHp * (eff.ratio > 0 ? eff.ratio : 0.18));
+            final cnt = max(1, eff.count);
+            for (final a in allies.take(cnt)) {
+              a.shield += max(60.0, baseAmt) * a.healingShieldMult;
+            }
+          }
+
+        case AbilityEffectType.allyMaxHpBuff:
+          final allies = units
+              .where((a) => a.alive && a.team == caster.team && !a.isSummon)
+              .toList()
+            ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                .compareTo(b.hp / max(1.0, b.maxHp)));
+          final hpBonus = eff.starValues != null && eff.starValues!.isNotEmpty
+              ? eff.valueForStar(star, fallbackScale: 1.0 + (star - 1) * 0.5) * apScale
+              : (eff.value > 0
+                  ? eff.value * (1.0 + (star - 1) * 0.5) * apScale
+                  : 350.0 * star);
+          for (final a in allies.take(max(1, eff.count))) {
+            a.maxHp += hpBonus;
+            a.hp = min(a.maxHp, a.hp + hpBonus);
+            a.displayHp = a.hp;
+            a.modelScale = max(a.modelScale, 1.24);
+          }
+
+        case AbilityEffectType.ccImmune:
+          final dur = eff.duration > 0 ? eff.duration : 5.0;
+          caster.ccImmuneTimer = max(caster.ccImmuneTimer, dur);
+          caster.stunTimer = 0;
+          caster.freezeTimer = 0;
+          caster.knockupTimer = 0;
+
+        case AbilityEffectType.invulnerableParry:
+          final dur = eff.duration > 0 ? eff.duration : 1.5;
+          caster.invulnTimer = max(caster.invulnTimer, dur);
+          caster.ccImmuneTimer = max(caster.ccImmuneTimer, dur);
+
+        case AbilityEffectType.allyRevive:
+          final allies = units
+              .where((a) =>
+                  a.alive &&
+                  a.team == caster.team &&
+                  !a.isSummon &&
+                  a.uid != caster.uid &&
+                  !a.hasRevive &&
+                  !a.reviveUsed)
+              .toList()
+            ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                .compareTo(b.hp / max(1.0, b.maxHp)));
+          final cnt = star >= 3 && caster.cost >= 5
+              ? allies.length
+              : max(1, eff.count + (star >= 2 ? 1 : 0));
+          for (final a in allies.take(cnt)) {
+            a.hasRevive = true;
+          }
+
+        case AbilityEffectType.allyBuffStats:
+          final allies = units
+              .where((a) => a.alive && a.team == caster.team && !a.isSummon)
+              .toList()
+            ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                .compareTo(b.hp / max(1.0, b.maxHp)));
+          final stat = eff.statKey ?? 'as';
+          final dur = eff.duration > 0 ? eff.duration : 4.0;
+          final cnt = max(1, eff.count);
+          for (final a in allies.take(cnt)) {
+            if (stat == 'ad') {
+              final bonusAd = eff.value > 0 ? eff.value : 20.0;
+              a.ad += bonusAd;
+            } else if (stat == 'ap') {
+              final bonusAp = eff.value > 0 ? eff.value : 20.0;
+              a.ap += bonusAp;
+            } else if (stat == 'armor') {
+              final bonusAr = eff.value > 0 ? eff.value : 25.0;
+              a.armor += bonusAr;
+              a.mr += bonusAr;
+            } else {
+              final amt = eff.ratio > 0 ? eff.ratio : 0.25;
+              a.asBuffAmount = max(a.asBuffAmount, amt);
+              a.asBuffTimer = max(a.asBuffTimer, dur);
+            }
+          }
       }
     }
   }

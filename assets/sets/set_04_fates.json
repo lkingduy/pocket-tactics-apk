@@ -15,14 +15,14 @@
     {
       "id": "warlord",
       "name": "Chiến Tướng",
-      "description": "Chiến Tướng nhận thêm Máu và SMPT. Mỗi lần thắng giao tranh người chơi sẽ cường hóa chỉ số này thêm %, cộng dồn tối đa lần. Máu và % SMPT Máu và % SMPT Bắt Đầu Giao Tranh: Đội quân của Chiến Tướng tham gia chiến đấu.",
+      "description": "Chiến Tướng nhận thêm Máu và SMPT. Mỗi lần thắng giao tranh sẽ cường hóa chỉ số này thêm 10%, cộng dồn tối đa 5 lần.",
       "color": "#EAB308",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 3,
-          "label": "300 Máu và 30% SMPT",
+          "label": "+250 Máu, +25 SMPT",
           "tier": "bronze",
           "bonus": {
             "hp": 250.0,
@@ -31,7 +31,7 @@
         },
         {
           "count": 6,
-          "label": "450 Máu và 45% SMPT",
+          "label": "+500 Máu, +50 SMPT",
           "tier": "gold",
           "bonus": {
             "hp": 500.0,
@@ -40,7 +40,7 @@
         },
         {
           "count": 9,
-          "label": "700 Máu và 70% SMPT",
+          "label": "+850 Máu, +85 SMPT",
           "tier": "prismatic",
           "bonus": {
             "hp": 850.0,
@@ -49,7 +49,7 @@
         },
         {
           "count": 11,
-          "label": "888 Máu và 88% SMPT",
+          "label": "+1400 Máu, +140 SMPT",
           "tier": "prismatic",
           "bonus": {
             "hp": 1400.0,
@@ -66,7 +66,7 @@
     {
       "id": "cultist",
       "name": "Cuồng Giáo",
-      "description": "Khi cả đội mất % tổng lượng Máu, Galio sẽ được hiệu triệu, giáng xuống vị trí có nhiều kẻ địch đang tụ tập nhất và Làm Choáng chúng. Sức mạnh của Galio sẽ gia tăng dựa theo tổng cấp sao của các Cuồng Giáo đang hiện diện.",
+      "description": "Khi cả đội mất 50% tổng lượng Máu, Galio sẽ được hiệu triệu giáng xuống nhóm đông kẻ địch nhất và Làm Choáng chúng. Sức mạnh của Galio tăng theo tổng cấp sao Cuồng Giáo.",
       "color": "#6366F1",
       "isOrigin": true,
       "teamWide": true,
@@ -189,7 +189,7 @@
         },
         {
           "count": 4,
-          "label": "25% Tốc đánh",
+          "label": "+30% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.3
@@ -197,7 +197,7 @@
         },
         {
           "count": 6,
-          "label": "40% Tốc đánh",
+          "label": "+50% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.5
@@ -272,14 +272,14 @@
     {
       "id": "ninja",
       "name": "Nhẫn Giả",
-      "description": "Nhẫn Giả nhận thêm SMCK và SMPT. Đặc tính này chỉ kích hoạt khi bạn có 1 hoặc 4 tướng Nhẫn Giả khác nhau. Nhẫn Giả nhận % SMCK và SMPT Tất cả Nhẫn Giả % SMCK và SMPT",
+      "description": "Nhẫn Giả nhận thêm SMCK và SMPT. Đặc tính này chỉ kích hoạt khi có đúng 1 hoặc 4 tướng Nhẫn Giả khác nhau.",
       "color": "#F59E0B",
       "isOrigin": true,
       "teamWide": false,
       "tiers": [
         {
           "count": 1,
-          "label": "Nhẫn Giả nhận 50% SMCK và 50 SMPT",
+          "label": "+45 SMCK, +45 SMPT",
           "tier": "bronze",
           "bonus": {
             "ad": 45.0,
@@ -288,7 +288,7 @@
         },
         {
           "count": 4,
-          "label": "Nhẫn Giả nhận 140% SMCK và 140 SMPT",
+          "label": "+120 SMCK, +120 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ad": 120.0,
@@ -308,7 +308,7 @@
     {
       "id": "divine",
       "name": "Thánh Thần",
-      "description": "Sau khi tấn công lần hoặc khi Máu xuống dưới %, tướng Thánh Thần loại bỏ tất cả hiệu ứng khống chế và thăng hoa, nhận Chống chịu Chống Chịu và gây thêm sát thương chuẩn trong giây. % Chống chịu và % sát thương chuẩn",
+      "description": "Sau 6 đòn đánh hoặc khi Máu xuống dưới 50%, tướng Thánh Thần loại bỏ khống chế và thăng hoa, nhận Chống Chịu và gây thêm sát thương chuẩn trong 4 giây.",
       "color": "#EC4899",
       "isOrigin": true,
       "teamWide": false,
@@ -347,7 +347,7 @@
     {
       "id": "elderwood",
       "name": "Thần Rừng",
-      "description": "Sau mỗi 2 giây, tất cả tướng Thần Rừng tăng kích cỡ và nhận thêm chỉ số. Hiệu ứng này cộng dồn tối đa 5 lần. Giáp KP, SMCK SMPT",
+      "description": "Sau mỗi 2 giây, tất cả tướng Thần Rừng tăng kích cỡ và nhận thêm chỉ số Giáp, Kháng Phép, SMCK và SMPT. Cộng dồn tối đa 5 lần.",
       "color": "#F43F5E",
       "isOrigin": true,
       "teamWide": false,
@@ -365,7 +365,7 @@
         },
         {
           "count": 6,
-          "label": "20 Giáp KP, 12 SMCK SMPT",
+          "label": "+18 SMCK, +18 SMPT, +30 Giáp, +30 KP",
           "tier": "gold",
           "bonus": {
             "armor": 30.0,
@@ -376,7 +376,7 @@
         },
         {
           "count": 9,
-          "label": "30 Giáp KP, 20 SMCK SMPT",
+          "label": "+35 SMCK, +35 SMPT, +55 Giáp, +55 KP",
           "tier": "prismatic",
           "bonus": {
             "armor": 55.0,
@@ -402,19 +402,19 @@
       "tiers": [
         {
           "count": 3,
-          "label": "Thắng giao tranh người chơi sẽ cho bạn thêm báu vật. Không nhận được báu vật trong thời gian càng lâu, phần thưởng...",
+          "label": "Kích hoạt Thần Tài (3)",
           "tier": "bronze",
           "bonus": {}
         },
         {
           "count": 6,
-          "label": "Thắng giao tranh người chơi sẽ cho bạn thêm báu vật. Không nhận được báu vật trong thời gian càng lâu, phần thưởng...",
+          "label": "Kích hoạt Thần Tài (6)",
           "tier": "prismatic",
           "bonus": {}
         },
         {
           "count": 10,
-          "label": "Thắng giao tranh người chơi sẽ cho bạn thêm báu vật. Không nhận được báu vật trong thời gian càng lâu, phần thưởng...",
+          "label": "Kích hoạt Thần Tài (10)",
           "tier": "prismatic",
           "bonus": {}
         }
@@ -452,7 +452,7 @@
     {
       "id": "boss",
       "name": "Đại Ca",
-      "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn sẽ rời khỏi giao tranh để gập bụng. Mỗi cú gập bụng sẽ hồi lại % Máu tối đa và cho hắn thêm % Tốc Độ Đánh và Tốc Độ Di Chuyển.",
+      "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn rời giao tranh để gập bụng. Mỗi cú gập bụng hồi 15% Máu tối đa và tăng 20% Tốc Độ Đánh.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -632,7 +632,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "80% SMPT",
+          "label": "+10 SMPT",
           "tier": "bronze",
           "bonus": {
             "ap": 10.0
@@ -640,7 +640,7 @@
         },
         {
           "count": 5,
-          "label": "105% SMPT",
+          "label": "+30 SMPT",
           "tier": "gold",
           "bonus": {
             "ap": 30.0
@@ -648,7 +648,7 @@
         },
         {
           "count": 7,
-          "label": "130% SMPT",
+          "label": "+60 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 60.0
@@ -656,7 +656,7 @@
         },
         {
           "count": 10,
-          "label": "190% SMPT",
+          "label": "+100 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 100.0
@@ -754,7 +754,7 @@
     {
       "id": "sharpshooter",
       "name": "Thiện Xạ",
-      "description": "Đòn đánh và kỹ năng của tướng Thiện Xạ sẽ nảy bật vào những mục tiêu cạnh đó, gây một phần sát thương. nảy bật lần, sát thương giảm đi %",
+      "description": "Đòn đánh và kỹ năng của tướng Thiện Xạ nảy bật vào những mục tiêu cạnh đó với sát thương giảm dần theo từng lần nảy.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
@@ -819,7 +819,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "125 Giáp và 20 KP",
+          "label": "+100 Giáp, +20 KP",
           "tier": "bronze",
           "bonus": {
             "armor": 100.0,
@@ -828,7 +828,7 @@
         },
         {
           "count": 4,
-          "label": "275 Giáp và 40 KP",
+          "label": "+220 Giáp, +40 KP",
           "tier": "gold",
           "bonus": {
             "armor": 220.0,
@@ -837,7 +837,7 @@
         },
         {
           "count": 6,
-          "label": "450 Giáp và 60 KP",
+          "label": "+400 Giáp, +65 KP",
           "tier": "prismatic",
           "bonus": {
             "armor": 400.0,
@@ -846,7 +846,7 @@
         },
         {
           "count": 8,
-          "label": "800 Giáp và 100 KP",
+          "label": "+700 Giáp, +100 KP",
           "tier": "prismatic",
           "bonus": {
             "armor": 700.0,
@@ -954,7 +954,7 @@
         },
         {
           "count": 4,
-          "label": "700 Máu và 20% SMCK",
+          "label": "+750 Máu, +22 SMCK",
           "tier": "gold",
           "bonus": {
             "hp": 750.0,
@@ -963,7 +963,7 @@
         },
         {
           "count": 6,
-          "label": "1000 Máu và 40% SMCK",
+          "label": "+1150 Máu, +45 SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 1150.0,
@@ -972,7 +972,7 @@
         },
         {
           "count": 8,
-          "label": "1400 Máu và 80% SMCK",
+          "label": "+1700 Máu, +80 SMCK",
           "tier": "prismatic",
           "bonus": {
             "hp": 1700.0,
@@ -1058,8 +1058,8 @@
         "power": 200,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "stun",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1071,7 +1071,8 @@
           200.0,
           350.0,
           550.0
-        ]
+        ],
+        "targeting": "highestHp"
       }
     },
     {
@@ -1116,7 +1117,13 @@
           85.0,
           90.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
+        ]
       }
     },
     {
@@ -1161,7 +1168,13 @@
           240.0,
           368.0
         ],
-        "customHandlerKey": "elise_spider_form"
+        "customHandlerKey": "elise_spider_form",
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.15
+          }
+        ]
       }
     },
     {
@@ -1187,13 +1200,13 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phản Đòn",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Tiến vào thế thủ trong 1.5 giây, trở nên miễn nhiễm với sát thương và hiệu ứng kĩ năng của đối thủ. Sau đó, gây 250 / 400 / 600 sát thương phép lên một kẻ địch ở gần và Làm Choáng chúng trong 1 / 1.5 / 2 giây.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.0,
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1205,6 +1218,12 @@
           250.0,
           400.0,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "invulnerableParry",
+            "duration": 1.5
+          }
         ]
       }
     },
@@ -1235,7 +1254,7 @@
         "description": "Xoay kiếm trong 4 giây, gây sát thương phép lên kẻ địch xung quanh và giảm sát thương phép gánh chịu đi 80 % trong thời gian hiệu lực.",
         "power": 350,
         "isMagic": true,
-        "radius": 2,
+        "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1249,6 +1268,13 @@
           350.0,
           550.0,
           900.0
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.45,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -1275,7 +1301,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Bụi Cây Công Kích",
-        "type": "executeStrike",
+        "type": "aoeBlast",
         "description": "Nện xuống mặt đất, tạo ra một đợt sóng về phía mục tiêu hiện tại gây 225 / 350 / 550 sát thương phép lên kẻ địch trúng chiêu và khiến chúng chịu Tê Tái trong 3 giây. Tê Tái: Giảm Tốc Độ Đánh đi 50%",
         "power": 225,
         "isMagic": true,
@@ -1319,18 +1345,18 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lão Hóa",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Lão hóa kẻ địch với phần trăm Máu cao nhất, gây 350 / 550 / 850 sát thương phép trong vòng 5 giây, làm chúng Tê Tái và giảm tốc độ di chuyển của chúng đi 50% trong thời gian tác dụng. Tê Tái: Giảm Tốc Độ Đánh đi 50%",
         "power": 350,
         "isMagic": true,
         "radius": 1,
         "ccType": "chill",
-        "ccDuration": 3.0,
+        "ccDuration": 5.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 350.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1338,7 +1364,20 @@
           550.0,
           850.0
         ],
-        "targeting": "highestHp"
+        "targeting": "highestHp",
+        "effects": [
+          {
+            "type": "dotDamage",
+            "starValues": [
+              350.0,
+              550.0,
+              850.0
+            ],
+            "duration": 5.0,
+            "isMagic": true,
+            "ccType": "chill"
+          }
+        ]
       }
     },
     {
@@ -1364,7 +1403,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phóng Lao",
-        "type": "multiShot",
+        "type": "singleNuke",
         "description": "Ném lao vào kẻ địch ở xa nhất, gây sát thương phép, cộng thêm 80% với mỗi ô nó bay được.",
         "power": 100,
         "isMagic": true,
@@ -1383,8 +1422,7 @@
           175.0,
           270.0
         ],
-        "targeting": "farthest",
-        "customHandlerKey": "nidalee_cougar_form"
+        "targeting": "farthest"
       }
     },
     {
@@ -1410,7 +1448,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Da Dày",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Giảm sát thương nhận vào từ mọi nguồn.",
         "power": 185,
         "isMagic": false,
@@ -1421,7 +1459,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1429,7 +1467,14 @@
           277.5,
           416.2
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.3,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -1499,7 +1544,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phi Bài",
-        "type": "dashStrike",
+        "type": "lineShot",
         "description": "Ném 3 lá bài theo hình nón gây sát thương phép lên kẻ địch chúng lướt qua.",
         "power": 180,
         "isMagic": true,
@@ -1548,8 +1593,8 @@
         "power": 185,
         "isMagic": false,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "stun",
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1631,7 +1676,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Khiên Lửa",
-        "type": "singleNuke",
+        "type": "shieldBuff",
         "description": "Chưởng lửa theo hình nón, gây 180 / 270 / 360 sát thương phép lên kẻ địch ở trước mặt, sau đó nhận Lá Chắn trong 8 giây.",
         "power": 180,
         "isMagic": true,
@@ -1649,7 +1694,8 @@
           180.0,
           270.0,
           360.0
-        ]
+        ],
+        "effects": []
       }
     },
     {
@@ -1675,7 +1721,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tối Kiên Cường",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Nhận 0.7 / 0.8 / 0.9 Chống Chịu theo hướng có đông kẻ địch nhất trong 4 giây.",
         "power": 245,
         "isMagic": false,
@@ -1686,7 +1732,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1694,7 +1740,14 @@
           367.5,
           551.2
         ],
-        "targeting": "densestCluster"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.7,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -1720,10 +1773,10 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Mắt Bão",
-        "type": "singleNuke",
+        "type": "shieldBuff",
         "description": "2 / 3 / 4 đồng minh thấp máu nhất nhận được 250 / 275 / 350 Lá Chắn trong 4 giây. Đồng minh nhận lá chắn cũng được tăng 15 / 20 / 25% Sức Mạnh Công Kích SMCK trong thời gian hiệu lực.",
         "power": 250,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1739,7 +1792,16 @@
           375.0,
           562.5
         ],
-        "targeting": "lowestHpAlly"
+        "targeting": "lowestHpAlly",
+        "effects": [
+          {
+            "type": "allyBuffStats",
+            "value": 20.0,
+            "count": 2,
+            "duration": 4.0,
+            "statKey": "ad"
+          }
+        ]
       }
     },
     {
@@ -1854,10 +1916,10 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Khổng Lồ Hóa",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Biến một đồng minh thấp Máu thành khổng lồ, Làm Choáng những kẻ địch ở gần trong 1 giây. Những đồng minh khổng lồ được tăng 400 / 600 / 950 Máu cộng thêm cho đến hết giao tranh.",
         "power": 400,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
         "ccDuration": 1.0,
@@ -1865,13 +1927,26 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 400.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
           400.0,
           600.0,
           950.0
+        ],
+        "targeting": "lowestHpAlly",
+        "effects": [
+          {
+            "type": "allyMaxHpBuff",
+            "starValues": [
+              400.0,
+              600.0,
+              950.0
+            ],
+            "count": 1,
+            "duration": 6.0
+          }
         ]
       }
     },
@@ -1904,7 +1979,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.4,
+        "ccDuration": 1.5,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1916,6 +1991,18 @@
           270.0,
           400.0,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.5,
+            "duration": 5.0
+          },
+          {
+            "type": "shield",
+            "ratio": 0.18,
+            "duration": 5.0
+          }
         ]
       }
     },
@@ -1962,7 +2049,8 @@
           225.0,
           325.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "customHandlerKey": "pyke_phantom_stun"
       }
     },
     {
@@ -2121,11 +2209,11 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Truyền Máu",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây 350 / 475 / 725 sát thương lên mục tiêu. Tất cả đồng minh trong phạm vi 2 ô được hồi máu bằng 50% sát thương gây ra.",
         "power": 350,
-        "isMagic": false,
-        "radius": 1,
+        "isMagic": true,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -2139,6 +2227,17 @@
           350.0,
           475.0,
           725.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "starValues": [
+              175.0,
+              240.0,
+              360.0
+            ],
+            "count": 3
+          }
         ]
       }
     },
@@ -2183,7 +2282,8 @@
           220.0,
           330.0,
           506.0
-        ]
+        ],
+        "customHandlerKey": "zed_clone"
       }
     },
     {
@@ -2405,6 +2505,12 @@
           650.0,
           1000.0,
           1500.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -2493,6 +2599,12 @@
           300.0,
           450.0,
           675.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -2651,7 +2763,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Săn Đuổi",
-        "type": "multiShot",
+        "type": "empowerBuff",
         "description": "Khích lệ các đồng minh trong phạm vi 2 ô, ban cho họ Tốc Độ Đánh trong 5 giây. Nhận thêm 100 / 150 / 200% Sức Mạnh Công Kích SMCK trong thời gian tác dụng.",
         "power": 160,
         "isMagic": false,
@@ -2663,12 +2775,21 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.5,
+        "asBuff": 0.45,
         "vfxStyle": "default",
         "starScaling": [
           160.0,
           250.0,
           410.0
+        ],
+        "effects": [
+          {
+            "type": "allyBuffStats",
+            "ratio": 0.35,
+            "count": 4,
+            "duration": 5.0,
+            "statKey": "as"
+          }
         ]
       }
     },
@@ -2786,13 +2907,13 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Xiềng Xích Địa Ngục",
-        "type": "singleNuke",
+        "type": "aoeBlast",
         "description": "Kéo lấy 2 / 2 / 5 kẻ địch ở xa nhất, sau đó dậm mạnh xuống trước mặt, gây 250 / 450 / 1500 sát thương phép trong bán kính 1 ô.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "knockup",
+        "ccDuration": 1.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2805,7 +2926,14 @@
           450.0,
           1500.0
         ],
-        "targeting": "farthest"
+        "targeting": "farthest",
+        "effects": [
+          {
+            "type": "pull",
+            "targetMode": "farthest",
+            "duration": 1.0
+          }
+        ]
       }
     },
     {
@@ -2964,15 +3092,15 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Vùng Đất Chết",
-        "type": "singleNuke",
+        "type": "aoeBlast",
         "description": "Làm ô uế vùng đất dưới chân một mục tiêu ngẫu nhiên, gây 300 / 475 / 2000 sát thương phép lên kẻ địch trên phạm vi 2,5 ô trong 5 giây và giảm Sức Mạnh Công Kích của chúng đi 40 / 40 / 50 %.",
         "power": 300,
         "isMagic": true,
-        "radius": 1,
+        "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
-        "shred": false,
+        "shred": true,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
@@ -2982,6 +3110,22 @@
           300.0,
           475.0,
           2000.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.15
+          },
+          {
+            "type": "dotDamage",
+            "starValues": [
+              300.0,
+              475.0,
+              2000.0
+            ],
+            "duration": 5.0,
+            "isMagic": true
+          }
         ]
       }
     },
@@ -3020,12 +3164,18 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.85,
+        "asBuff": 1.0,
         "vfxStyle": "default",
         "starScaling": [
           180.0,
           280.0,
           620.0
+        ],
+        "effects": [
+          {
+            "type": "ccImmune",
+            "duration": 6.0
+          }
         ]
       }
     },
@@ -3160,6 +3310,12 @@
           100.0,
           200.0,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "untargetable",
+            "duration": 0.9
+          }
         ]
       }
     },
@@ -3297,7 +3453,14 @@
           450.0,
           8888.0
         ],
-        "customHandlerKey": "azir_soldiers"
+        "customHandlerKey": "azir_soldiers",
+        "effects": [
+          {
+            "type": "push",
+            "radius": 1,
+            "duration": 0.8
+          }
+        ]
       }
     },
     {
@@ -3522,6 +3685,16 @@
           100.0,
           175.0,
           1000.0
+        ],
+        "effects": [
+          {
+            "type": "transform",
+            "value": 450.0
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.2
+          }
         ]
       }
     },
@@ -3548,15 +3721,15 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Đoạt Mệnh",
-        "type": "dashStrike",
+        "type": "lineShot",
         "description": "Xiên theo đường thẳng về phía mục tiêu hiện tại, gây 725 / 1050 / 15000 sát thương chia đều lên những kẻ địch trúng chiêu. Những kẻ địch trúng chiêu sẽ bị đánh dấu án tử và bị Phân Tách, Cào Xé 40 / 40 / 50 % trong 8 giây. Kỹ năng này trở thành \"Tử Trảm\" cho đến khi không còn kẻ địch nào bị đánh dấu án tử.",
         "power": 725,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
-        "sunder": false,
-        "shred": false,
+        "sunder": true,
+        "shred": true,
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
@@ -3593,7 +3766,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Đảo Ngược Số Phận",
-        "type": "aoeBlast",
+        "type": "healTeam",
         "description": "Đặt Cổ Ngữ Thời Gian lên 2 / 3 / 10 đồng minh thấp Máu nhất (trừ chính bản thân). Nếu bị hạ gục, họ sẽ hồi sinh sau 3 / 2 / 0.5 giây với Máu và loại bỏ tất cả hiệu ứng bất lợi. Sau khi hồi sinh, họ nhận thêm Tốc Độ Đánh cho đến hết giao tranh.",
         "power": 575,
         "isMagic": true,
@@ -3612,7 +3785,13 @@
           862.5,
           1293.8
         ],
-        "targeting": "lowestHpAlly"
+        "targeting": "lowestHpAlly",
+        "effects": [
+          {
+            "type": "allyRevive",
+            "count": 2
+          }
+        ]
       }
     }
   ],

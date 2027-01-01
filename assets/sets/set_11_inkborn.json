@@ -90,7 +90,7 @@
         },
         {
           "count": 8,
-          "label": "135 SMPT cho các Pháp Sư; 135 SMPT cho các tướng khác",
+          "label": "+115 SMPT",
           "tier": "gold",
           "bonus": {
             "ap": 115.0
@@ -114,7 +114,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -183,7 +183,7 @@
     {
       "id": "bruiser",
       "name": "Đấu Sĩ",
-      "description": "Đội của bạn nhận 100 máu tối đa. Tướng Đấu Sĩ nhận thêm máu tối đa. 20% Máu 20% Máu; Mỗi 3 giây, tướng Đấu Sĩ gây thêm % Máu sát thương vật lý trên đòn đánh tiếp theo của họ.",
+      "description": "Đội của bạn nhận 100 Máu tối đa. Tướng Đấu Sĩ nhận thêm Máu tối đa.",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": true,
@@ -508,7 +508,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -602,7 +602,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -704,7 +704,7 @@
     {
       "id": "mythic",
       "name": "Thần Thoại",
-      "description": "Tướng Thần Thoại được tăng Máu, Sức Mạnh Phép Thuật và Sức Mạnh Công Kích. Sau 4 vòng giao tranh với người chơi, chúng hóa thành Sử Thi, tăng các chỉ số thêm 50%. +8% Máu, 11% SMPTSMCK Hóa thành Sử Thi ngay lập tức. Tăng các chỉ số thêm %.",
+      "description": "Tướng Thần Thoại được tăng Máu, SMPT và SMCK. Sau 4 vòng đấu người chơi, chúng hóa thành Sử Thi và tăng chỉ số thêm 50%.",
       "color": "#94A3B8",
       "isOrigin": true,
       "teamWide": false,
@@ -930,7 +930,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -1150,7 +1150,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Kiếm Bóng Ma",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây 20% Cào Xé lên mục tiêu hiện tại trong 4 giây và gây 384 / 595.2 / 921.6 sát thương phép lên chúng. Hồi 384 / 595.2 / 921.6 Máu. Cào Xé: Giảm Kháng Phép.",
         "power": 384,
         "isMagic": true,
@@ -1292,7 +1292,7 @@
         "type": "summonUnit",
         "description": "Nội Tại: Hồi 296/444/666 Máu khi gây sát thương lên kẻ địch Bị Bỏng. Kích Hoạt: Ở lần thi triển đầu tiên, nhảy lên Tibbers, tăng 296/444/666 Máu tối đa và Làm Choáng kẻ địch trong phạm vi 2 ô trong 1.5 giây. Gây 296/444/666 sát thương phép, khiến kẻ địch trong phạm vi 2 ô bị Bỏng và Vết Thương Sâu trong 5 giây. Bỏng: Gây 1% Máu tối đa của mục tiêu thành sát thương chuẩn mỗi giây Vết Thương Sâu: Giảm 33% lượng hồi máu nhận được.",
         "power": 296,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "stun",
         "ccDuration": 1.5,
@@ -1563,7 +1563,7 @@
         "type": "shieldBuff",
         "description": "Nhận 280/350/420 Lá Chắn trong 4 giây và thổi ra lửa theo hình nón, gây 200/300/450 sát thương phép, khiến kẻ địch trúng chiêu bị Bỏng và Vết Thương Sâu trong 9 giây. Bỏng: Gây 1% Máu tối đa của mục tiêu thành sát thương chuẩn mỗi giây Vết Thương Sâu: Giảm 33% lượng hồi máu nhận được.",
         "power": 283,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1611,7 +1611,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tàn Sát",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây 283 / 438.7 / 679.2 sát thương phép lên những kẻ địch liền kề. Trong 4 giây tiếp theo, đòn đánh gây thêm 283 / 438.7 / 679.2 sát thương phép.",
         "power": 283,
         "isMagic": true,
@@ -2333,7 +2333,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lớp Da Bất Hoại",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Trong 8 giây, nhận 195 / 302.2 / 468 Giáp và đòn đánh gây (Giáp) sát thương phép lên kẻ địch trong phạm vi hình nón.",
         "power": 195,
         "isMagic": true,
@@ -2344,7 +2344,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -2658,7 +2658,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bảo Hộ Linh Hồn",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Trong 4 giây, giảm sát thương phải nhận đi 265 / 397.5 / 596.2 cho Shen và 265 / 397.5 / 596.2 cho các đồng minh liền kề. 3 Đòn đánh tiếp theo của Shen gây thêm (Giáp) sát thương chuẩn.",
         "power": 265,
         "isMagic": false,
@@ -2669,7 +2669,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": true,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -2677,6 +2677,13 @@
           265.0,
           397.5,
           596.2
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -2981,7 +2988,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Điểm Tâm Đến Đây",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Ném một đĩa đồ ăn thiu về phía kẻ địch gần nhất chưa dính độc, khiến chúng nhận 384 / 595.2 / 921.6 sát thương phép trong 8 giây.",
         "power": 384,
         "isMagic": true,
@@ -3362,7 +3369,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "void",
         "starScaling": [

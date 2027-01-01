@@ -563,6 +563,22 @@ class CombatEngine {
       int radiantBrambleCount = 0;
       int radiantNashorsCount = 0;
       int radiantRunaansCount = 0;
+      int radiantGiantSlayerCount = 0;
+      int radiantGunbladeCount = 0;
+      int radiantEdgeOfNightCount = 0;
+      int radiantSteraksCount = 0;
+      int radiantStatikkCount = 0;
+      int radiantIonicSparkCount = 0;
+      int radiantVowCount = 0;
+      int radiantAdaptiveHelmCount = 0;
+      int radiantHojCount = 0;
+      int radiantSteadfastCount = 0;
+      int radiantEvenshroudCount = 0;
+      int radiantQssCount = 0;
+      int radiantGuardbreakerCount = 0;
+      int radiantRedBuffCount = 0;
+      int radiantMorelloCount = 0;
+      int radiantLastWhisperCount = 0;
       double hojBonusAmp = 0;
       double hojBonusLs = 0;
 
@@ -577,12 +593,17 @@ class CombatEngine {
         }
         switch (item.passiveKey) {
           case 'red_buff':
+            hasBurn = true;
+            if (isRad) radiantRedBuffCount++;
           case 'morello':
+            hasBurn = true;
+            if (isRad) radiantMorelloCount++;
           case 'burn':
             hasBurn = true;
           case 'giantslayer':
           case 'giantSlayer':
             giantSlayerCount++;
+            if (isRad) radiantGiantSlayerCount++;
           case 'ie':
           case 'jg':
           case 'spellCrit':
@@ -590,6 +611,7 @@ class CombatEngine {
           case 'edge_of_night':
           case 'revive':
             hasEdgeOfNight = true;
+            if (isRad) radiantEdgeOfNightCount++;
           case 'guinsoo':
             guinsooCount++;
             if (isRad) radiantGuinsooCount++;
@@ -610,20 +632,25 @@ class CombatEngine {
             if (isRad) radiantNashorsCount++;
           case 'statikk':
             statikkCount++;
+            if (isRad) radiantStatikkCount++;
           case 'runaans':
             runaansCount++;
             if (isRad) radiantRunaansCount++;
           case 'last_whisper':
             hasLastWhisper = true;
+            if (isRad) radiantLastWhisperCount++;
           case 'gunblade':
             gunbladeCount++;
+            if (isRad) radiantGunbladeCount++;
           case 'bloodthirster':
             bloodthirsterCount++;
             if (isRad) radiantBloodthirsterCount++;
           case 'steraks':
             steraksCount++;
+            if (isRad) radiantSteraksCount++;
           case 'protectors_vow':
             vowCount++;
+            if (isRad) radiantVowCount++;
           case 'crownguard':
             crownguardCount++;
             if (isRad) radiantCrownguardCount++;
@@ -633,8 +660,10 @@ class CombatEngine {
             if (isRad) radiantSunfireCount++;
           case 'ionic_spark':
             hasIonicSpark = true;
+            if (isRad) radiantIonicSparkCount++;
           case 'evenshroud':
             evenshroudCount++;
+            if (isRad) radiantEvenshroudCount++;
           case 'bramble':
             brambleCount++;
             if (isRad) radiantBrambleCount++;
@@ -649,10 +678,15 @@ class CombatEngine {
             if (isRad) radiantRedemptionCount++;
           case 'qss':
             qssCount++;
+            if (isRad) radiantQssCount++;
           case 'steadfast':
             hasSteadfast = true;
+            if (isRad) radiantSteadfastCount++;
           case 'guardbreaker':
             guardbreakerCount++;
+            if (isRad) radiantGuardbreakerCount++;
+          case 'adaptive_helm':
+            if (isRad) radiantAdaptiveHelmCount++;
           case 'warmogs':
             warmogsCount++;
           case 'rad_warmogs':
@@ -719,10 +753,12 @@ class CombatEngine {
           case 'support_cleaver':
             hasObsidianCleaver = true;
           case 'hoj':
+            if (isRad) radiantHojCount++;
+            final hojAmt = isRad ? 0.35 : 0.18;
             if (_rng.nextBool()) {
-              hojBonusAmp += 0.18;
+              hojBonusAmp += hojAmt;
             } else {
-              hojBonusLs += 0.18;
+              hojBonusLs += hojAmt;
             }
         }
       }
@@ -911,9 +947,27 @@ class CombatEngine {
         radiantBrambleCount: radiantBrambleCount,
         radiantNashorsCount: radiantNashorsCount,
         radiantRunaansCount: radiantRunaansCount,
+        radiantGiantSlayerCount: radiantGiantSlayerCount,
+        radiantGunbladeCount: radiantGunbladeCount,
+        radiantEdgeOfNightCount: radiantEdgeOfNightCount,
+        radiantSteraksCount: radiantSteraksCount,
+        radiantStatikkCount: radiantStatikkCount,
+        radiantIonicSparkCount: radiantIonicSparkCount,
+        radiantVowCount: radiantVowCount,
+        radiantAdaptiveHelmCount: radiantAdaptiveHelmCount,
+        radiantHojCount: radiantHojCount,
+        radiantSteadfastCount: radiantSteadfastCount,
+        radiantEvenshroudCount: radiantEvenshroudCount,
+        radiantQssCount: radiantQssCount,
+        radiantGuardbreakerCount: radiantGuardbreakerCount,
+        radiantRedBuffCount: radiantRedBuffCount,
+        radiantMorelloCount: radiantMorelloCount,
+        radiantLastWhisperCount: radiantLastWhisperCount,
         ccImmuneTimer: max(
           star3CcImmune,
-          hasSilvermere ? 99.0 : (qssCount > 0 ? 14.0 : 0.0),
+          hasSilvermere
+              ? 99.0
+              : (radiantQssCount > 0 ? 30.0 : (qssCount > 0 ? 14.0 : 0.0)),
         ),
         glacialFreezeChance: isGlacial
             ? 15 + (syn.activeMechanics['glacial'] ?? 1) * 12
@@ -1429,6 +1483,22 @@ class CombatEngine {
     live.radiantBrambleCount = 0;
     live.radiantNashorsCount = 0;
     live.radiantRunaansCount = 0;
+    live.radiantGiantSlayerCount = 0;
+    live.radiantGunbladeCount = 0;
+    live.radiantEdgeOfNightCount = 0;
+    live.radiantSteraksCount = 0;
+    live.radiantStatikkCount = 0;
+    live.radiantIonicSparkCount = 0;
+    live.radiantVowCount = 0;
+    live.radiantAdaptiveHelmCount = 0;
+    live.radiantHojCount = 0;
+    live.radiantSteadfastCount = 0;
+    live.radiantEvenshroudCount = 0;
+    live.radiantQssCount = 0;
+    live.radiantGuardbreakerCount = 0;
+    live.radiantRedBuffCount = 0;
+    live.radiantMorelloCount = 0;
+    live.radiantLastWhisperCount = 0;
 
     for (final iid in allItems) {
       final item = ItemsData.byId(iid);
@@ -1441,12 +1511,17 @@ class CombatEngine {
       }
       switch (item.passiveKey) {
         case 'red_buff':
+          live.hasBurn = true;
+          if (isRad) live.radiantRedBuffCount++;
         case 'morello':
+          live.hasBurn = true;
+          if (isRad) live.radiantMorelloCount++;
         case 'burn':
           live.hasBurn = true;
         case 'giantslayer':
         case 'giantSlayer':
           live.giantSlayerCount++;
+          if (isRad) live.radiantGiantSlayerCount++;
         case 'ie':
         case 'jg':
         case 'spellCrit':
@@ -1454,6 +1529,7 @@ class CombatEngine {
         case 'edge_of_night':
         case 'revive':
           live.hasEdgeOfNight = true;
+          if (isRad) live.radiantEdgeOfNightCount++;
         case 'guinsoo':
           live.guinsooCount++;
           if (isRad) live.radiantGuinsooCount++;
@@ -1474,20 +1550,25 @@ class CombatEngine {
           if (isRad) live.radiantNashorsCount++;
         case 'statikk':
           live.statikkCount++;
+          if (isRad) live.radiantStatikkCount++;
         case 'runaans':
           live.runaansCount++;
           if (isRad) live.radiantRunaansCount++;
         case 'last_whisper':
           live.hasLastWhisper = true;
+          if (isRad) live.radiantLastWhisperCount++;
         case 'gunblade':
           live.gunbladeCount++;
+          if (isRad) live.radiantGunbladeCount++;
         case 'bloodthirster':
           live.bloodthirsterCount++;
           if (isRad) live.radiantBloodthirsterCount++;
         case 'steraks':
           live.steraksCount++;
+          if (isRad) live.radiantSteraksCount++;
         case 'protectors_vow':
           live.vowCount++;
+          if (isRad) live.radiantVowCount++;
         case 'crownguard':
           live.crownguardCount++;
           if (isRad) live.radiantCrownguardCount++;
@@ -1497,8 +1578,10 @@ class CombatEngine {
           if (isRad) live.radiantSunfireCount++;
         case 'ionic_spark':
           live.hasIonicSpark = true;
+          if (isRad) live.radiantIonicSparkCount++;
         case 'evenshroud':
           live.evenshroudCount++;
+          if (isRad) live.radiantEvenshroudCount++;
         case 'bramble':
           live.brambleCount++;
           if (isRad) live.radiantBrambleCount++;
@@ -1513,10 +1596,17 @@ class CombatEngine {
           if (isRad) live.radiantRedemptionCount++;
         case 'qss':
           live.qssCount++;
+          if (isRad) live.radiantQssCount++;
         case 'steadfast':
           live.hasSteadfast = true;
+          if (isRad) live.radiantSteadfastCount++;
         case 'guardbreaker':
           live.guardbreakerCount++;
+          if (isRad) live.radiantGuardbreakerCount++;
+        case 'adaptive_helm':
+          if (isRad) live.radiantAdaptiveHelmCount++;
+        case 'hoj':
+          if (isRad) live.radiantHojCount++;
         case 'warmogs':
           live.warmogsCount++;
         case 'rad_warmogs':
@@ -1568,14 +1658,16 @@ class CombatEngine {
     if (newSilver > oldSilver) {
       live.ccImmuneTimer = max(live.ccImmuneTimer, 99.0);
     } else if (newQss > oldQss) {
-      live.ccImmuneTimer = max(live.ccImmuneTimer, 14.0);
+      live.ccImmuneTimer =
+          max(live.ccImmuneTimer, live.radiantQssCount > 0 ? 30.0 : 14.0);
     }
     if (newEs > oldEs && live.evenshroudAppliedBonus == 0) {
-      final bonus = 25.0 * live.evenshroudCount;
+      final normEs = max(0, live.evenshroudCount - live.radiantEvenshroudCount);
+      final bonus = 25.0 * normEs + 45.0 * live.radiantEvenshroudCount;
       live.armor += bonus;
       live.mr += bonus;
       live.evenshroudAppliedBonus = bonus;
-      live.evenshroudBuffTimer = 10.0;
+      live.evenshroudBuffTimer = live.radiantEvenshroudCount > 0 ? 15.0 : 10.0;
     }
 
     effects.add(VisualEffect(
@@ -1728,13 +1820,14 @@ class CombatEngine {
           ally.ccImmuneTimer = max(ally.ccImmuneTimer, 16.0);
         }
       }
-      // Evenshroud: +25 Armor & MR per copy for the first 10s of combat
+      // Evenshroud: +25 Armor & MR (10s) / Radiant +45 (15s) per copy
       for (final holder in units.where((u) => u.alive && u.team == team && u.hasEvenshroud)) {
-        final bonus = 25.0 * holder.evenshroudCount;
+        final normEs = max(0, holder.evenshroudCount - holder.radiantEvenshroudCount);
+        final bonus = 25.0 * normEs + 45.0 * holder.radiantEvenshroudCount;
         holder.armor += bonus;
         holder.mr += bonus;
         holder.evenshroudAppliedBonus = bonus;
-        holder.evenshroudBuffTimer = 10.0;
+        holder.evenshroudBuffTimer = holder.radiantEvenshroudCount > 0 ? 15.0 : 10.0;
       }
       // Tactician's Shield: team-wide opening shield
       if (units.any((u) => u.alive && u.team == team && u.hasTacticiansShield)) {
@@ -2267,6 +2360,33 @@ class CombatEngine {
       if (u.crownguardTriggerAnim > 0) u.crownguardTriggerAnim = max(0, u.crownguardTriggerAnim - dt);
       if (u.sunfireArcTimer > 0) u.sunfireArcTimer = max(0, u.sunfireArcTimer - dt);
       if (u.invulnTimer > 0) u.invulnTimer = max(0, u.invulnTimer - dt);
+      if (u.tempDrTimer > 0) {
+        u.tempDrTimer = max(0, u.tempDrTimer - dt);
+        if (u.tempDrTimer <= 0) u.tempDrAmount = 0;
+      }
+      if (u.dotTimer > 0 && u.dotDps > 0 && u.alive) {
+        u.dotTimer = max(0, u.dotTimer - dt);
+        u.dotTickAcc += dt;
+        if (u.dotTickAcc >= 0.5 || u.dotTimer <= 0) {
+          final slice = u.dotTickAcc;
+          u.dotTickAcc = 0;
+          final src = u.dotSourceId != null
+              ? units.where((x) => x.uid == u.dotSourceId).firstOrNull
+              : null;
+          _applyDamage(
+            src,
+            u,
+            u.dotDps * slice,
+            isMagic: u.dotIsMagic,
+            canCrit: false,
+            isDot: true,
+          );
+        }
+        if (u.dotTimer <= 0) {
+          u.dotDps = 0;
+          u.dotSourceId = null;
+        }
+      }
       if (u.bastionActive && elapsed >= 10.0) {
         u.bastionActive = false;
         u.armor = max(0, u.armor - u.bastionBonusArmor);
@@ -2436,13 +2556,15 @@ class CombatEngine {
         }
       }
 
-      // QSS (+4% AS every 2s, stacked multiplicatively)
+      // QSS (+4% AS / Radiant +7% AS every 2s, stacked multiplicatively)
       if (u.hasQuicksilver) {
         u.qssTickTimer -= dt;
         if (u.qssTickTimer <= 0) {
           u.qssTickTimer = 2.0;
           u.qssStacks++;
-          u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * pow(1.04, u.qssCount));
+          final normQss = max(0, u.qssCount - u.radiantQssCount);
+          final mult = pow(1.04, normQss) * pow(1.07, u.radiantQssCount);
+          u.baseAttackSpeed = min(4.5, u.baseAttackSpeed * mult);
         }
       }
 
@@ -2996,10 +3118,19 @@ class CombatEngine {
       _spawnElementalHitSpark(target, elem, radius: 0.36);
     }
     if (attacker.hasBurn) {
-      target.burnTimer = 4.0;
-      target.woundTimer = 4.0;
+      final burnDur =
+          (attacker.radiantRedBuffCount > 0 || attacker.radiantMorelloCount > 0)
+              ? 5.0
+              : 4.0;
+      target.burnTimer = max(target.burnTimer, burnDur);
+      target.woundTimer = max(target.woundTimer, burnDur);
     }
-    if (attacker.hasLastWhisper) target.sunderTimer = 3.0;
+    if (attacker.hasLastWhisper) {
+      target.sunderTimer = max(
+        target.sunderTimer,
+        attacker.radiantLastWhisperCount > 0 ? 5.0 : 3.0,
+      );
+    }
 
     // Trait on-hit stacking & healing
     final wildTier = _teamMechanics[attacker.team]?['wild_fury'] ?? 0;
@@ -3132,8 +3263,10 @@ class CombatEngine {
             .toList()
           ..sort((a, b) => HexGrid.hexDistance(target.row, target.col, a.row, a.col)
               .compareTo(HexGrid.hexDistance(target.row, target.col, b.row, b.col)));
-        final zapDmg = 38.0 * max(1, attacker.statikkCount);
-        for (final e in targets.take(4)) {
+        final normSt = max(0, attacker.statikkCount - attacker.radiantStatikkCount);
+        final zapDmg = 38.0 * normSt + 62.0 * attacker.radiantStatikkCount;
+        final maxTargets = attacker.radiantStatikkCount > 0 ? 5 : 4;
+        for (final e in targets.take(maxTargets)) {
           e.shredTimer = 5.0;
           _applyDamage(attacker, e, zapDmg, isMagic: true, canCrit: false);
           effects.add(VisualEffect(
@@ -3583,8 +3716,10 @@ class CombatEngine {
         x.alive &&
         x.team != caster.team &&
         x.hasIonicSpark &&
-        HexGrid.hexDistance(x.row, x.col, caster.row, caster.col) <= 2)) {
-      _applyDamage(e, caster, caster.maxMana * 1.4, isMagic: true, canCrit: false);
+        HexGrid.hexDistance(x.row, x.col, caster.row, caster.col) <=
+            (x.radiantIonicSparkCount > 0 ? 3 : 2))) {
+      final sparkMult = e.radiantIonicSparkCount > 0 ? 2.0 : 1.4;
+      _applyDamage(e, caster, caster.maxMana * sparkMult, isMagic: true, canCrit: false);
       effects.add(VisualEffect(
         type: VfxType.lightningArc,
         row: caster.visualRow,
@@ -5299,6 +5434,11 @@ class CombatEngine {
 
     switch (caster.ability.type) {
       case AbilityType.singleNuke:
+        final hasDotEffect = caster.ability.effects
+            .any((e) => e.type == AbilityEffectType.dotDamage);
+        final descLow = caster.ability.description.toLowerCase();
+        final isNoDmgSupport =
+            !descLow.contains('sát thương') && !descLow.contains('gây ');
         projectiles.add(Projectile(
           id: 'p_${_projSerial++}',
           team: caster.team,
@@ -5314,10 +5454,12 @@ class CombatEngine {
           speed: 5.0,
           onImpact: () {
             if (!primaryTarget.alive) return;
-            _applyDamage(caster, primaryTarget, power,
-                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            if (!hasDotEffect && !isNoDmgSupport) {
+              _applyDamage(caster, primaryTarget, power,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+            }
             applyAbDebuffs(primaryTarget);
-            if (isHigh3) {
+            if (isHigh3 && !hasDotEffect && !isNoDmgSupport) {
               final splashRad = is5g3 ? 2 : 1;
               final splashMult = is5g3 ? 0.85 : 0.65;
               for (final e in units.where((x) =>
@@ -5344,14 +5486,25 @@ class CombatEngine {
         final isIce = elem == VfxElement.ice || caster.ability.vfxStyle == 'ice';
         final isFire =
             elem == VfxElement.fire || caster.ability.vfxStyle == 'fire';
+        final aoeDescLow = caster.ability.description.toLowerCase();
+        final aoeNoDmg = !aoeDescLow.contains('sát thương');
+        CombatUnit centerUnit = primaryTarget;
+        if (caster.ability.targeting == AbilityTargeting.lowestHpAlly) {
+          final allies = units
+              .where((a) => a.alive && a.team == caster.team && !a.isSummon)
+              .toList()
+            ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                .compareTo(b.hp / max(1.0, b.maxHp)));
+          if (allies.isNotEmpty) centerUnit = allies.first;
+        }
         effects.add(VisualEffect(
           type: isIce
               ? VfxType.iceNova
               : isFire
                   ? VfxType.groundScorch
                   : VfxType.ring,
-          row: primaryTarget.visualRow,
-          col: primaryTarget.visualCol,
+          row: centerUnit.visualRow,
+          col: centerUnit.visualCol,
           radiusHex: radius.toDouble() + 0.3,
           color: elem.primary,
           secondaryColor: elem.core,
@@ -5361,10 +5514,12 @@ class CombatEngine {
             x.alive &&
             x.team != caster.team &&
             HexGrid.hexDistance(
-                    primaryTarget.row, primaryTarget.col, x.row, x.col) <=
+                    centerUnit.row, centerUnit.col, x.row, x.col) <=
                 radius)) {
-          _applyDamage(caster, e, power,
-              isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          if (!aoeNoDmg) {
+            _applyDamage(caster, e, power,
+                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+          }
           applyAbDebuffs(e);
         }
 
@@ -5413,6 +5568,37 @@ class CombatEngine {
                 ? caster.ability.shieldPower * shieldMult * (caster.ap / 100.0)
                 : power * 0.85) *
             caster.healingShieldMult;
+        final shDescLow = caster.ability.description.toLowerCase();
+        final shNoDmg = !shDescLow.contains('sát thương');
+        if (caster.ability.targeting == AbilityTargeting.lowestHpAlly) {
+          final allies = units
+              .where((a) => a.alive && a.team == caster.team && !a.isSummon)
+              .toList()
+            ..sort((a, b) => (a.hp / max(1.0, a.maxHp))
+                .compareTo(b.hp / max(1.0, b.maxHp)));
+          final targetCnt = isHigh3
+              ? allies.length
+              : (caster.starLevel >= 3 ? 4 : (caster.starLevel == 2 ? 3 : 2));
+          for (final ally in allies.take(targetCnt)) {
+            ally.shield += shieldVal;
+            effects.add(VisualEffect(
+              type: VfxType.hexShield,
+              row: ally.visualRow,
+              col: ally.visualCol,
+              radiusHex: 0.92,
+              color: elem.primary,
+              secondaryColor: elem.core,
+              duration: 0.48,
+            ));
+            floatingTexts.add(FloatingText(
+              text: '+${shieldVal.round()} K',
+              row: ally.visualRow,
+              col: ally.visualCol,
+              color: const Color(0xFF7DD3FC),
+            ));
+          }
+          break;
+        }
         caster.shield += shieldVal;
         if (isHigh3) {
           for (final ally in units.where((a) =>
@@ -5440,28 +5626,55 @@ class CombatEngine {
           col: caster.visualCol,
           color: const Color(0xFF7DD3FC),
         ));
-        final shRadius = max(1, caster.ability.radius) + radBonus;
-        final dmgMult = isHigh3 ? 1.0 : 0.72;
-        final nearbyEnemies = units
-            .where((e) =>
-                e.alive &&
-                e.team != caster.team &&
-                HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <=
-                    shRadius)
-            .toList();
-        if (nearbyEnemies.isNotEmpty) {
-          for (final e in nearbyEnemies) {
-            _applyDamage(caster, e, power * dmgMult,
-                isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+        if (!shNoDmg) {
+          final shRadius = max(1, caster.ability.radius) + radBonus;
+          final dmgMult = isHigh3 ? 1.0 : 0.72;
+          final nearbyEnemies = units
+              .where((e) =>
+                  e.alive &&
+                  e.team != caster.team &&
+                  HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <=
+                      shRadius)
+              .toList();
+          if (nearbyEnemies.isNotEmpty) {
+            for (final e in nearbyEnemies) {
+              _applyDamage(caster, e, power * dmgMult,
+                  isMagic: isMagic, canCrit: caster.hasSpellCrit, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
+          } else {
+            _applyDamage(caster, primaryTarget, power * (isHigh3 ? 0.85 : 0.45),
+                isMagic: isMagic, canCrit: isHigh3 && caster.hasSpellCrit);
+            applyAbDebuffs(primaryTarget);
+          }
+        } else if (caster.ability.ccType != CcType.none) {
+          final ccRadius = max(1, caster.ability.radius) + radBonus;
+          for (final e in units.where((e) =>
+              e.alive &&
+              e.team != caster.team &&
+              HexGrid.hexDistance(caster.row, caster.col, e.row, e.col) <=
+                  ccRadius)) {
             applyAbDebuffs(e);
           }
-        } else {
-          _applyDamage(caster, primaryTarget, power * (isHigh3 ? 0.85 : 0.45),
-              isMagic: isMagic, canCrit: isHigh3 && caster.hasSpellCrit);
-          applyAbDebuffs(primaryTarget);
         }
 
       case AbilityType.healTeam:
+        final isReviveOnly = caster.ability.effects
+                .any((e) => e.type == AbilityEffectType.allyRevive) &&
+            !caster.ability.description.toLowerCase().contains('hồi máu') &&
+            !caster.ability.description.toLowerCase().contains('hồi phục');
+        if (isReviveOnly) {
+          effects.add(VisualEffect(
+            type: VfxType.runeCircle,
+            row: caster.visualRow,
+            col: caster.visualCol,
+            radiusHex: 1.25,
+            color: const Color(0xFFFDE047),
+            secondaryColor: elem.primary,
+            duration: 0.55,
+          ));
+          break;
+        }
         final allies = units
             .where((a) => a.alive && a.team == caster.team && !a.isSummon)
             .toList()
@@ -5871,15 +6084,23 @@ class CombatEngine {
         }
 
       case AbilityType.empowerBuff:
-        final baseAs = caster.ability.asBuff > 0 ? caster.ability.asBuff : 0.45;
-        caster.asBuffAmount = max(caster.asBuffAmount, baseAs * asStarMult);
-        caster.asBuffTimer = isHigh3 ? 6.0 : 5.0;
+        final empDescLow = caster.ability.description.toLowerCase();
+        final hasDrBuff = caster.ability.effects
+            .any((e) => e.type == AbilityEffectType.damageReductionBuff);
+        final empNoDmg = !empDescLow.contains('sát thương');
+        final baseAs = caster.ability.asBuff > 0
+            ? caster.ability.asBuff
+            : (hasDrBuff ? 0.0 : 0.45);
+        if (baseAs > 0) {
+          caster.asBuffAmount = max(caster.asBuffAmount, baseAs * asStarMult);
+          caster.asBuffTimer = isHigh3 ? 6.0 : 5.0;
+        }
         if (caster.ability.shieldPower > 0) {
           caster.shield += caster.ability.shieldPower *
               shieldMult *
               (caster.ap / 100.0) *
               caster.healingShieldMult;
-        } else if (isHigh3) {
+        } else if (isHigh3 && !hasDrBuff) {
           caster.shield += caster.maxHp * 0.25 * caster.healingShieldMult;
         }
         effects.add(VisualEffect(
@@ -5891,21 +6112,23 @@ class CombatEngine {
           secondaryColor: elem.primary,
           duration: 0.48,
         ));
-        _applyDamage(caster, primaryTarget, power,
-            isMagic: isMagic, canCrit: true, isTrue: isTrue);
-        applyAbDebuffs(primaryTarget);
-        if (isHigh3) {
-          final cleaveRad = is5g3 ? 2 : 1;
-          for (final e in units.where((x) =>
-              x.alive &&
-              x.team != caster.team &&
-              x.uid != primaryTarget.uid &&
-              HexGrid.hexDistance(
-                      primaryTarget.row, primaryTarget.col, x.row, x.col) <=
-                  cleaveRad)) {
-            _applyDamage(caster, e, power * 0.70,
-                isMagic: isMagic, canCrit: true, isTrue: isTrue);
-            applyAbDebuffs(e);
+        if (!empNoDmg) {
+          _applyDamage(caster, primaryTarget, power,
+              isMagic: isMagic, canCrit: true, isTrue: isTrue);
+          applyAbDebuffs(primaryTarget);
+          if (isHigh3) {
+            final cleaveRad = is5g3 ? 2 : 1;
+            for (final e in units.where((x) =>
+                x.alive &&
+                x.team != caster.team &&
+                x.uid != primaryTarget.uid &&
+                HexGrid.hexDistance(
+                        primaryTarget.row, primaryTarget.col, x.row, x.col) <=
+                    cleaveRad)) {
+              _applyDamage(caster, e, power * 0.70,
+                  isMagic: isMagic, canCrit: true, isTrue: isTrue);
+              applyAbDebuffs(e);
+            }
           }
         }
 
@@ -6025,7 +6248,9 @@ class CombatEngine {
       }
       double amp = attacker.damageAmp;
       if (attacker.guardbreakerTimer > 0) {
-        amp += 0.25 * max(1, attacker.guardbreakerCount);
+        final normGb =
+            max(0, attacker.guardbreakerCount - attacker.radiantGuardbreakerCount);
+        amp += normGb * 0.25 + attacker.radiantGuardbreakerCount * 0.40;
       }
       if (attacker.blueBuffAmpTimer > 0) {
         final normBb = max(0, attacker.blueBuffCount - attacker.radiantBlueBuffCount);
@@ -6053,7 +6278,9 @@ class CombatEngine {
       dmg *= (1.0 + amp);
       if (isOvertime) dmg *= 1.5;
       if (attacker.giantSlayerCount > 0 && target.maxHp >= 1600) {
-        dmg *= (1.0 + 0.25 * attacker.giantSlayerCount);
+        final normGs =
+            max(0, attacker.giantSlayerCount - attacker.radiantGiantSlayerCount);
+        dmg *= (1.0 + 0.25 * normGs + 0.40 * attacker.radiantGiantSlayerCount);
       }
     }
 
@@ -6083,7 +6310,16 @@ class CombatEngine {
           : (target.armor + target.bonusArmorTemp) * (target.sunderTimer > 0 ? 0.70 : 1.0);
       final mitigation = 100.0 / (100.0 + max(0.0, resist));
       double dr = target.damageReduction;
-      if (target.hasSteadfast) dr = (dr + (target.hp > target.maxHp * 0.5 ? 0.15 : 0.08)).clamp(0.0, 0.75);
+      if (target.tempDrTimer > 0 && target.tempDrAmount > 0) {
+        dr = (dr + target.tempDrAmount).clamp(0.0, 0.85);
+      }
+      if (target.hasSteadfast) {
+        final isHighHp = target.hp > target.maxHp * 0.5;
+        final sfDr = target.radiantSteadfastCount > 0
+            ? (isHighHp ? 0.22 : 0.12)
+            : (isHighHp ? 0.15 : 0.08);
+        dr = (dr + sfDr).clamp(0.0, 0.85);
+      }
       // Juggernaut / Warden: bonus DR scaling as HP drops
       final jugTier = _teamMechanics[target.team]?['juggernaut'] ?? 0;
       if (jugTier > 0 && TraitMechanics.unitHasMechanic(target, 'juggernaut', _mechTraitIds)) {
@@ -6386,10 +6622,11 @@ class CombatEngine {
     if (target.alive && hpPct <= 0.60 && !target.sterakTriggered && target.hasSteraks) {
       target.sterakTriggered = true;
       target.sterakTriggerAnim = 0.65;
-      final boost = target.maxHp * (0.25 * target.steraksCount);
+      final normSt = max(0, target.steraksCount - target.radiantSteraksCount);
+      final boost = target.maxHp * (0.25 * normSt + 0.40 * target.radiantSteraksCount);
       target.maxHp += boost;
       target.hp += boost;
-      target.ad *= (1.0 + 0.35 * target.steraksCount);
+      target.ad *= (1.0 + 0.35 * normSt + 0.55 * target.radiantSteraksCount);
       target.modelScale = max(target.modelScale, 1.18);
     }
     if (target.alive && hpPct <= 0.60 && !target.edgeOfNightTriggered && target.hasEdgeOfNight) {
@@ -6398,7 +6635,10 @@ class CombatEngine {
       target.stunTimer = 0;
       target.freezeTimer = 0;
       target.burnTimer = 0;
-      target.asBuffAmount = max(target.asBuffAmount, 0.15);
+      target.asBuffAmount = max(
+        target.asBuffAmount,
+        target.radiantEdgeOfNightCount > 0 ? 0.35 : 0.15,
+      );
       target.asBuffTimer = max(target.asBuffTimer, 5.0);
       for (final enemy in units.where((x) => x.targetId == target.uid)) {
         enemy.targetId = null;
@@ -6414,9 +6654,12 @@ class CombatEngine {
     if (target.alive && hpPct <= 0.40 && !target.vowTriggered && target.hasProtectorsVow) {
       target.vowTriggered = true;
       target.vowTriggerAnim = 0.65;
-      _addShield(target, target.maxHp * 0.25 * target.vowCount * target.healingShieldMult);
-      target.armor += 20 * target.vowCount;
-      target.mr += 20 * target.vowCount;
+      final normVow = max(0, target.vowCount - target.radiantVowCount);
+      final shPct = 0.25 * normVow + 0.45 * target.radiantVowCount;
+      final resBonus = 20 * normVow + 35 * target.radiantVowCount;
+      _addShield(target, target.maxHp * shPct * target.healingShieldMult);
+      target.armor += resBonus;
+      target.mr += resBonus;
     }
     if (!isDot && target.alive && target.hasMogulsMail && target.mogulsStacks < 35) {
       target.mogulsStacks++;
@@ -6457,7 +6700,9 @@ class CombatEngine {
         final lowAlly = units.where((a) => a.alive && a.team == attacker.team && a.uid != attacker.uid).toList()
           ..sort((a, b) => (a.hp / a.maxHp).compareTo(b.hp / b.maxHp));
         if (lowAlly.isNotEmpty) {
-          _healUnit(attacker, lowAlly.first, actualHpDamage * 0.20 * attacker.gunbladeCount);
+          final normGb = max(0, attacker.gunbladeCount - attacker.radiantGunbladeCount);
+          final gbRatio = 0.20 * normGb + 0.35 * attacker.radiantGunbladeCount;
+          _healUnit(attacker, lowAlly.first, actualHpDamage * gbRatio);
         }
       }
     }

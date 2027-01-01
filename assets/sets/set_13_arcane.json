@@ -301,7 +301,7 @@
         },
         {
           "count": 4,
-          "label": "20 hoặc 45; 60 Máu",
+          "label": "+440 Máu",
           "tier": "silver",
           "bonus": {
             "hp": 440
@@ -309,7 +309,7 @@
         },
         {
           "count": 5,
-          "label": "20 hoặc 55; 110 Máu",
+          "label": "+660 Máu",
           "tier": "prismatic",
           "bonus": {
             "hp": 660
@@ -317,7 +317,7 @@
         },
         {
           "count": 6,
-          "label": "25 hoặc 70; 160 Máu",
+          "label": "+880 Máu",
           "tier": "prismatic",
           "bonus": {
             "hp": 880
@@ -325,7 +325,7 @@
         },
         {
           "count": 7,
-          "label": "30 hoặc 100; 220 Máu",
+          "label": "+1092 Máu",
           "tier": "prismatic",
           "bonus": {
             "hp": 1092.5
@@ -717,7 +717,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -964,7 +964,7 @@
     {
       "id": "sniper",
       "name": "Bắn Tỉa",
-      "description": "Tướng Bắn Tỉa gây thêm sát thương lên những kẻ địch ở xa. 7% sát thương cộng thêm mỗi ô 7% sát thương cộng thêm mỗi ô và +None Tầm Đánh",
+      "description": "Tướng Bắn Tỉa gây thêm sát thương lên kẻ địch ở xa (+7% sát thương mỗi ô, mốc cao tăng thêm +1 Tầm Đánh).",
       "color": "#22C55E",
       "isOrigin": false,
       "teamWide": false,
@@ -1010,7 +1010,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "20 SMPT",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -1019,7 +1019,7 @@
         },
         {
           "count": 4,
-          "label": "50 SMPT",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -1028,7 +1028,7 @@
         },
         {
           "count": 6,
-          "label": "95 SMPT",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 66,
@@ -1037,7 +1037,7 @@
         },
         {
           "count": 8,
-          "label": "110 SMPT, các kỹ năng làm giảm sát thương của mục tiêu đi 25% trong 3 giây",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 88,
@@ -1241,7 +1241,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đột Biến Nguy Hiểm",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Nhận 210 / 315 / 472.5 Chống Chịu và ban cho đồng minh đã gây nhiều sát thương nhất trong vòng này 120/160% Tốc Độ Đánh, giảm dần trong 4 giây.",
         "power": 210,
         "isMagic": false,
@@ -1252,7 +1252,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.35,
         "vfxStyle": "default",
         "targeting": "self",
@@ -1260,6 +1260,13 @@
           210.0,
           315.0,
           472.5
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -1330,7 +1337,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Quái Vật Đóng Hộp",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Ném một hộp đạn vào mục tiêu, gây 296 / 458.8 / 710.4 sát thương phép lên chúng và giải phóng 4/8 quái vật. Quái vật tấn công 5 lần và gây 296 / 458.8 / 710.4 sát thương phép mỗi đòn đánh.",
         "power": 296,
         "isMagic": true,
@@ -1374,7 +1381,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đòn Thích Ứng",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Sút vào mục tiêu, gây 265 / 397.5 / 596.2 Sát Thương Thích Ứng. Hồi máu bằng 33% sát thương đã gây ra. Sát Thương Thích Ứng: Gây loại sát thương mà mục tiêu ít có sức chống chịu hơn.",
         "power": 265,
         "isMagic": false,
@@ -1614,7 +1621,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1710,6 +1717,12 @@
           660.0,
           990.0,
           1485.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2093,7 +2106,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Truyền Máu",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Hồi 210 / 325.5 / 504 Máu và gây 210 / 325.5 / 504 sát thương phép lên mục tiêu.",
         "power": 210,
         "isMagic": true,
@@ -2303,7 +2316,13 @@
           585.0,
           877.5
         ],
-        "effects": []
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
+        ]
       }
     },
     {
@@ -2427,7 +2446,7 @@
         "type": "meteorStrike",
         "description": "Gọi xuống một hàng 5 tên lửa tại vị trí mục tiêu, gây 450/675/4000 sát thương phép, Vết Thương Sâu và 1% Thiêu Đốt lên các tướng trúng đòn trong 5 giây. Với mỗi tên lửa không đánh trúng mục tiêu, hồi lại 20 Năng Lượng. Nếu chỉ còn lại 1 kẻ địch, bắn tất cả tên lửa thẳng vào chúng. Thiêu Đốt: Gây sát thương chuẩn tương đương một phần Máu tối đa của mục tiêu mỗi giây Vết Thương Sâu: Giảm hồi máu nhận được đi 33%.",
         "power": 750,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2587,6 +2606,12 @@
           325.0,
           487.5,
           731.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2751,7 +2776,7 @@
         "type": "aoeBlast",
         "description": "Thả một chú khỉ lao về phía khu vực đông kẻ địch nhất, phát nổ trong bán kính 2 ô khi va chạm. Kẻ địch trúng chiêu sẽ nhận 420/550/735 sát thương phép, giảm đi 25% với mỗi ô khoảng cách tính từ tâm vụ nổ. Gây Vết Thương Sâu và 1% Thiêu Đốt trong 5 giây lên tất cả kẻ địch trúng chiêu. Thiêu Đốt: Gây sát thương chuẩn tương đương một phần Máu tối đa của mục tiêu mỗi giây Vết Thương Sâu: Giảm hồi máu nhận được đi 33%.",
         "power": 283,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2982,7 +3007,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Nguồn Điện Di Động",
-        "type": "spinWhirlwind",
+        "type": "lineShot",
         "description": "Nội Tại: Mỗi đòn đánh thứ 3 sẽ được thay thế bằng một tia điện gây 265 / 397.5 / 596.2 sát thương vật lý lên mục tiêu và 265 / 397.5 / 596.2 sát thương vật lý lên 2 kẻ địch ở gần.",
         "power": 265,
         "isMagic": false,
@@ -3444,7 +3469,7 @@
       "ability": {
         "name": "Rễ Cây Trói Buộc",
         "type": "aoeBlast",
-        "description": "Phóng dây leo về phía mục tiêu hiện tại, Làm Choáng chúng trong 1 giây và gây 280/420/630 sát thương phép. Sau đó những dây leo nhỏ hơn sẽ lan sang 2 kẻ địch gần nhất và gây 95/140/215 sát thương phép lên chúng. Thưởng Thí Nghiệm: Sát thương kỹ năng sẽ khiến kẻ địch bị chảy máu, gây thêm % sát thương chuẩn trong 2 giây.",
+        "description": "Phóng dây leo về phía mục tiêu hiện tại, Làm Choáng chúng trong 1 giây và gây 280 / 420 / 630 sát thương phép.",
         "power": 283,
         "isMagic": true,
         "radius": 1,
@@ -3538,7 +3563,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Nhật Thực",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Vào thế thủ trong 3 giây, nhận 175 / 271.2 / 420 Chống Chịu. Sau đó gây 175 / 271.2 / 420 sát thương phép lên những kẻ địch liền kề.",
         "power": 175,
         "isMagic": true,
@@ -3549,7 +3574,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -3557,6 +3582,13 @@
           175.0,
           271.2,
           420.0
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -3768,7 +3800,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Linh Hồn Đọa Đày",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nguyền rủa kẻ địch gần nhất chưa bị dính lời nguyền, gây 283 / 438.7 / 679.2 sát thương phép trong vòng 10 giây và giảm hiệu lực của lá chắn chúng nhận được đi 50%.",
         "power": 283,
         "isMagic": true,
@@ -3864,7 +3896,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Hóa Quỷ",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Hồi lại 300 / 465 / 720 Máu và hóa thăng hoa trong 6 giây. Khi đang thăng hoa, hồi 300 / 465 / 720 Máu và gây 300 / 465 / 720 sát thương phép lên những kẻ địch liền kề mỗi giây. Khi tham gia hạ gục, thời gian thăng hoa được kéo dài thêm 2 giây.",
         "power": 300,
         "isMagic": true,
@@ -3875,7 +3907,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 431.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "self",
@@ -4052,7 +4084,7 @@
         "type": "knockupSlam",
         "description": "Nội Tại: Đòn đánh thường được thay thế bằng Tia Chết Chóc, gây 468 / 702 / 1053 sát thương phép và 25/90/1000 sát thương chuẩn theo đường thẳng dài 2 ô. Kích Hoạt: Triệu hồi một cơn bão điện từ bao trùm cả chiến trường, hất.",
         "power": 468,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 4,
         "ccType": "stun",
         "ccDuration": 2.0,

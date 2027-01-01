@@ -163,6 +163,22 @@ class CombatUnit {
   int radiantBrambleCount;
   int radiantNashorsCount;
   int radiantRunaansCount;
+  int radiantGiantSlayerCount;
+  int radiantGunbladeCount;
+  int radiantEdgeOfNightCount;
+  int radiantSteraksCount;
+  int radiantStatikkCount;
+  int radiantIonicSparkCount;
+  int radiantVowCount;
+  int radiantAdaptiveHelmCount;
+  int radiantHojCount;
+  int radiantSteadfastCount;
+  int radiantEvenshroudCount;
+  int radiantQssCount;
+  int radiantGuardbreakerCount;
+  int radiantRedBuffCount;
+  int radiantMorelloCount;
+  int radiantLastWhisperCount;
 
   // Special Artifact, Support, Shadow & Seasonal item flags/timers
   bool hasManazane;
@@ -245,6 +261,13 @@ class CombatUnit {
   double spinTimer;
   double spinTickAcc;
   double invulnTimer;
+  double tempDrAmount;
+  double tempDrTimer;
+  double dotDps;
+  double dotTimer;
+  double dotTickAcc;
+  bool dotIsMagic;
+  String? dotSourceId;
   bool hasRfc;
   bool hasWitsEnd;
   bool hasLichBane;
@@ -493,6 +516,22 @@ class CombatUnit {
     this.radiantBrambleCount = 0,
     this.radiantNashorsCount = 0,
     this.radiantRunaansCount = 0,
+    this.radiantGiantSlayerCount = 0,
+    this.radiantGunbladeCount = 0,
+    this.radiantEdgeOfNightCount = 0,
+    this.radiantSteraksCount = 0,
+    this.radiantStatikkCount = 0,
+    this.radiantIonicSparkCount = 0,
+    this.radiantVowCount = 0,
+    this.radiantAdaptiveHelmCount = 0,
+    this.radiantHojCount = 0,
+    this.radiantSteadfastCount = 0,
+    this.radiantEvenshroudCount = 0,
+    this.radiantQssCount = 0,
+    this.radiantGuardbreakerCount = 0,
+    this.radiantRedBuffCount = 0,
+    this.radiantMorelloCount = 0,
+    this.radiantLastWhisperCount = 0,
     this.hasManazane = false,
     this.manazaneTriggered = false,
     this.manazaneTimer = 0.0,
@@ -569,6 +608,13 @@ class CombatUnit {
     this.spinTimer = 0,
     this.spinTickAcc = 0,
     this.invulnTimer = 0,
+    this.tempDrAmount = 0,
+    this.tempDrTimer = 0,
+    this.dotDps = 0,
+    this.dotTimer = 0,
+    this.dotTickAcc = 0,
+    this.dotIsMagic = true,
+    this.dotSourceId,
     this.hasRfc = false,
     this.hasWitsEnd = false,
     this.hasLichBane = false,

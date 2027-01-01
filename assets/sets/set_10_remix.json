@@ -61,7 +61,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "10% SMCK, 40% sau khi thi triển kỹ năng",
+          "label": "+18 SMCK, +8% ST",
           "tier": "bronze",
           "bonus": {
             "ad": 18,
@@ -70,7 +70,7 @@
         },
         {
           "count": 4,
-          "label": "20% SMCK, 80% sau khi thi triển kỹ năng",
+          "label": "+36 SMCK, +16% ST",
           "tier": "prismatic",
           "bonus": {
             "ad": 36,
@@ -79,7 +79,7 @@
         },
         {
           "count": 6,
-          "label": "40% SMCK, 160% sau khi thi triển kỹ năng",
+          "label": "+54 SMCK, +24% ST",
           "tier": "prismatic",
           "bonus": {
             "ad": 54,
@@ -717,7 +717,7 @@
     {
       "id": "kda",
       "name": "K/DA",
-      "description": "Đội của bạn nhận Máu tối đa, Sức Mạnh Phép Thuật và Sức Mạnh Công Kích nếu họ đứng trên ô phát sáng. Tướng K/DA nhận được gấp đôi! 9% tối đa Máu, 9% SMPTSMCK 9% tối đa Máu, 9% SMPTSMCK, None năng lượng mỗi giây",
+      "description": "Đội của bạn nhận Máu tối đa, SMPT và SMCK khi đứng trên ô phát sáng. Tướng K/DA nhận gấp đôi!",
       "color": "#10B981",
       "isOrigin": true,
       "teamWide": true,
@@ -841,7 +841,7 @@
         },
         {
           "count": 6,
-          "label": "80% Tốc đánh, 20% Hút máu toàn phần",
+          "label": "+24 SMCK, +60% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.6,
@@ -850,7 +850,7 @@
         },
         {
           "count": 8,
-          "label": "135% Tốc đánh, 30% Hút máu toàn phần",
+          "label": "+32 SMCK, +69% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.69,
@@ -931,7 +931,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "200 Máu và 20% SMCK",
+          "label": "+18 SMCK, +8% ST",
           "tier": "bronze",
           "bonus": {
             "ad": 18,
@@ -949,7 +949,7 @@
         },
         {
           "count": 6,
-          "label": "420 Máu và 42% SMCK",
+          "label": "+54 SMCK, +24% ST",
           "tier": "prismatic",
           "bonus": {
             "ad": 54,
@@ -1426,7 +1426,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Chặn Lũ Ganh Ghét",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Chuyển sang thế thủ và nhận 225 / 337.5 / 506.2 Chống Chịu trong 2.5 giây. Sau đó, gây 225 / 337.5 / 506.2 sát thương vật lý lên mục tiêu hiện tại.",
         "power": 225,
         "isMagic": false,
@@ -1437,7 +1437,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -1445,6 +1445,13 @@
           225.0,
           337.5,
           506.2
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -1473,7 +1480,7 @@
       "ability": {
         "name": "Sóng Âm Kinh Hoàng",
         "type": "knockupSlam",
-        "description": "Giải phóng 2 Tia Điện trong 2 giây. Mỗi Tia Điện gây 215/322.5/483.8 sát thương phép lên một kẻ địch ngẫu nhiên trong phạm vi và Làm Choáng chúng trong 0.8 giây. Hiệu Ứng Hào Nhoáng: Phóng điện vào mục tiêu thứ hai để gây thêm %% sát thương và thời gian Làm Choáng.",
+        "description": "Giải phóng 2 Tia Điện trong 2 giây. Mỗi Tia Điện gây 215 / 322.5 / 483.8 sát thương phép lên mục tiêu và làm choáng trong 1 giây.",
         "power": 215,
         "isMagic": true,
         "radius": 1,
@@ -1656,7 +1663,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Da Sống",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Nội Tại: Sát thương nhận vào mỗi đợt giảm 283 / 438.7 / 679.2.",
         "power": 283,
         "isMagic": true,
@@ -1667,7 +1674,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -1941,7 +1948,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -2258,7 +2265,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Không Đau Vì Quá Trâu",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Nhận 250 / 375 / 562.5 Chống Chịu trong 3 giây. Sau đó, gây 250 / 375 / 562.5 sát thương vật lý lên 3 kẻ địch đã gây nhiều sát thương nhất lên Pantheon trong thời gian tác dụng.",
         "power": 250,
         "isMagic": false,
@@ -2269,7 +2276,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -2277,6 +2284,13 @@
           250.0,
           375.0,
           562.5
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -2984,7 +2998,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Chí Tử",
-        "type": "dashStrike",
+        "type": "aoeBlast",
         "description": "Nhận cộng dồn Tốc Độ Di Chuyển % Hút Máu Toàn Phần trong phần còn lại của giao tranh. Chém kiếm hai lần, mỗi lần gây 224/336/504 sát thương vật lý lên kẻ địch theo hình nón. Hút Máu Toàn Phần: Hồi máu bằng một phần sát thương gây ra.",
         "power": 224,
         "isMagic": false,
@@ -3781,7 +3795,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Hợp Âm",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Khai hỏa 3 phát bắn về phía kẻ địch xa nhất. Mỗi phát bắn phát nổ khi trúng kẻ địch đầu tiên, gây 600/900/1350 sát thương vật lý lên tất cả kẻ địch và giảm 3/5/20 Giáp của chúng cho đến khi kết thúc giao tranh. Nếu Hợp Âm kết thúc sớm, nhận Năng Lượng dựa trên số lượt bắn chưa sử dụng.",
         "power": 600,
         "isMagic": false,
@@ -3949,6 +3963,12 @@
           600.0,
           900.0,
           1350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },

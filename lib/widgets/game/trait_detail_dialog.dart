@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../data/items_data.dart';
 import '../../engine/synergy_calculator.dart';
 import '../../engine/trait_mechanics.dart';
 import '../../models/player_state.dart';
@@ -162,6 +163,10 @@ void showTraitDetailDialog({
                           height: 1.3,
                         ),
                       ),
+                      if (trait.emblemComponent != null ||
+                          trait.panEmblemComponent != null ||
+                          trait.tiers.any((t) => t.count >= 2))
+                        _buildTraitEmblemRecipeBadge(trait, set),
                       if (player != null)
                         Builder(builder: (_) {
                           final tracker = TraitMechanics.getTraitTrackerInfo(
@@ -419,6 +424,101 @@ Color _tierColor(String tier) => switch (tier) {
       'bronze' => const Color(0xFFD97706),
       _ => PixelTheme.textMuted,
     };
+
+Widget _buildTraitEmblemRecipeBadge(TraitDefinition trait, SetDefinition set) {
+  final spatCompId = trait.emblemComponent;
+  final panCompId = trait.panEmblemComponent;
+  final isPan = spatCompId == null && panCompId != null;
+  final compId = spatCompId ?? panCompId;
+  final baseId = isPan ? 'frying_pan' : 'spatula';
+  final baseItem = ItemsData.byId(baseId);
+  final compItem = compId != null ? ItemsData.byId(compId) : null;
+  final emblemItem = compId != null
+      ? ItemsData.byId(isPan ? 'emblem_pan_$compId' : 'emblem_$compId')
+      : null;
+
+  if (baseItem != null && compItem != null && emblemItem != null) {
+    final badgeColor =
+        isPan ? const Color(0xFFF59E0B) : const Color(0xFFFACC15);
+    return Container(
+      key: Key('trait_emblem_recipe_${trait.id}'),
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: Color.lerp(badgeColor, const Color(0xFF0B1120), 0.86),
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(color: badgeColor.withValues(alpha: 0.78), width: 1.1),
+      ),
+      child: Wrap(
+        spacing: 5,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            'Công thức ${ItemsData.displayNameFor(emblemItem.id, set)}:',
+            style: TextStyle(
+              color: badgeColor,
+              fontSize: 10.6,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          PixelItemIcon(item: baseItem, size: 17),
+          Text(
+            baseItem.shortName,
+            style: const TextStyle(
+              color: PixelTheme.textPrimary,
+              fontSize: 10.4,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const Text('+', style: TextStyle(color: Colors.white60, fontSize: 11)),
+          PixelItemIcon(item: compItem, size: 17),
+          Text(
+            compItem.shortName,
+            style: const TextStyle(
+              color: PixelTheme.textPrimary,
+              fontSize: 10.4,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text('→', style: TextStyle(color: badgeColor, fontSize: 11, fontWeight: FontWeight.w900)),
+          PixelItemIcon(item: emblemItem, size: 19),
+        ],
+      ),
+    );
+  }
+
+  final tome = ItemsData.byId('tome_of_traits');
+  return Container(
+    key: Key('trait_emblem_recipe_${trait.id}'),
+    margin: const EdgeInsets.only(top: 8),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+    decoration: BoxDecoration(
+      color: const Color(0xAA172033),
+      borderRadius: BorderRadius.circular(7),
+      border: Border.all(color: PixelTheme.border, width: 0.9),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (tome != null) ...[
+          PixelItemIcon(item: tome, size: 16),
+          const SizedBox(width: 5),
+        ],
+        Flexible(
+          child: Text(
+            'Ấn ${trait.name}: Không ghép từ Xẻng/Chảo • Nhận qua Sách Chọn Ấn',
+            style: const TextStyle(
+              color: PixelTheme.textMuted,
+              fontSize: 10.0,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
 class _TraitChampionTile extends StatelessWidget {
   final ChampionDefinition champion;

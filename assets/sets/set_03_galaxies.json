@@ -287,7 +287,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+30% SMCK, +350 Máu",
+          "label": "+18 SMCK, +8% ST",
           "tier": "bronze",
           "bonus": {
             "ad": 18,
@@ -296,7 +296,7 @@
         },
         {
           "count": 6,
-          "label": "+60% SMCK, +700 Máu",
+          "label": "+36 SMCK, +16% ST",
           "tier": "gold",
           "bonus": {
             "ad": 36,
@@ -319,7 +319,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+6% SMCK, +6 SMPT",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -328,7 +328,7 @@
         },
         {
           "count": 4,
-          "label": "+15% SMCK, +15 SMPT",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -337,7 +337,7 @@
         },
         {
           "count": 6,
-          "label": "+25% SMCK, +25 SMPT",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "gold",
           "bonus": {
             "ap": 66,
@@ -346,7 +346,7 @@
         },
         {
           "count": 8,
-          "label": "+45% SMCK, +45 SMPT",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 88,
@@ -535,7 +535,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -962,7 +962,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bẫy Vệ Tinh",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Giăng 3 cái bẫy xung quanh kẻ địch gần nhất. Khi một kẻ địch đến gần bẫy (hoặc sau 3 giây), bẫy này phát nổ và gây 296 / 444 / 666 sát thương lên những kẻ địch ở gần và giảm tốc độ di chuyển của chúng trong 3 giây.",
         "power": 296,
         "isMagic": false,
@@ -1096,7 +1096,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Người Được Chọn",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Trong 6 giây, tăng Tốc Độ Di Chuyển và đòn đánh gây thêm 345 / 517.5 / 776.2 sát thương chuẩn. Trong thời gian hiệu lực, hồi 345 / 517.5 / 776.2 Máu mỗi giây.",
         "power": 345,
         "isMagic": false,
@@ -1749,6 +1749,12 @@
           450.0,
           675.0,
           9001.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1775,7 +1781,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Máy Chém Không Gian",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Gây 384 / 595.2 / 921.6 sát thương phép. Nếu kỹ năng này hạ gục được mục tiêu, ngay lập tức thi triển một lần nữa. Mục tiêu dưới 50% Máu nhận gấp đôi sát thương.",
         "power": 384,
         "isMagic": true,
@@ -2010,7 +2016,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bom Điện Từ",
-        "type": "spinWhirlwind",
+        "type": "multiShot",
         "description": "Bắn một luồng năng lượng vào một kẻ địch ngẫu nhiên, gây 200/300/450 sát thương phép lên tất cả kẻ địch ở gần khi trúng mục tiêu và Phá Năng Lượng của chúng đi 20%. Phá Năng Lượng: Tăng Năng Lượng tối đa cho tới lần thi triển tiếp theo.",
         "power": 300,
         "isMagic": true,
@@ -2073,7 +2079,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
@@ -2161,7 +2167,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 750.0,
+        "shieldPower": 0.0,
         "asBuff": 0.3,
         "vfxStyle": "default",
         "starScaling": [
@@ -3207,6 +3213,13 @@
           240.0,
           360.0,
           580.0
+        ],
+        "effects": [
+          {
+            "type": "shield",
+            "ratio": 0.2,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -3301,6 +3314,13 @@
           600.0,
           930.0,
           1440.0
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       }
     },
@@ -3424,7 +3444,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Khinh Thường Kẻ Yếu",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Mỗi đòn đánh thứ ba, gây thêm 172 / 266.6 / 412.8 sát thương phép và đánh cắp 25/30% Sức Mạnh Công Kích của mục tiêu hiện tại.",
         "power": 172,
         "isMagic": true,

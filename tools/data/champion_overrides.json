@@ -1,0 +1,1650 @@
+{
+  "s10:s10_garen": {
+    "shieldPower": 0.0
+  },
+  "s10:s10_kennen": {
+    "description": "Giải phóng 2 Tia Điện trong 2 giây. Mỗi Tia Điện gây 215 / 322.5 / 483.8 sát thương phép lên mục tiêu và làm choáng trong 1 giây."
+  },
+  "s10:s10_ksante": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s10:s10_lucian": {
+    "type": "aoeBlast"
+  },
+  "s10:s10_pantheon": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s10:s10_tahm_kench": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s10:s10_yone": {
+    "type": "aoeBlast"
+  },
+  "s10:s10_yorick": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s11:s11_aatrox": {
+    "type": "singleNuke"
+  },
+  "s11:s11_annie": {
+    "isMagic": true
+  },
+  "s11:s11_chogath": {
+    "isMagic": true
+  },
+  "s11:s11_darius": {
+    "type": "singleNuke"
+  },
+  "s11:s11_malphite": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast"
+  },
+  "s11:s11_shen": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s11:s11_teemo": {
+    "type": "singleNuke"
+  },
+  "s11:s11_yorick": {
+    "shieldPower": 0.0
+  },
+  "s12:s12_kalista": {
+    "type": "singleNuke"
+  },
+  "s12:s12_lillia": {
+    "type": "aoeBlast"
+  },
+  "s12:s12_morgana": {
+    "isMagic": true
+  },
+  "s12:s12_nasus": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s12:s12_neeko": {
+    "shieldPower": 0.0,
+    "type": "healTeam"
+  },
+  "s12:s12_nomsy": {
+    "type": "singleNuke"
+  },
+  "s12:s12_nunu": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s12:s12_syndra": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s12:s12_taric": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s12:s12_warwick": {
+    "description": "Nội Tại: Vĩnh viễn nhận thêm 1% Tốc Độ Đánh và tốc độ di chuyển với mỗi tướng đã tiêu diệt."
+  },
+  "s12:s12_xerath": {
+    "type": "multiShot"
+  },
+  "s12:s12_ziggs": {
+    "type": "aoeBlast"
+  },
+  "s12:s12_zilean": {
+    "type": "singleNuke"
+  },
+  "s13:s13_amumu": {
+    "shieldPower": 0.0
+  },
+  "s13:s13_camille": {
+    "type": "singleNuke"
+  },
+  "s13:s13_drmundo": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s13:s13_jayce": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s13:s13_leona": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s13:s13_morgana": {
+    "type": "singleNuke"
+  },
+  "s13:s13_powder": {
+    "isMagic": true
+  },
+  "s13:s13_renni": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s13:s13_rumble": {
+    "isMagic": true
+  },
+  "s13:s13_silco": {
+    "type": "singleNuke"
+  },
+  "s13:s13_singed": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s13:s13_swain": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s13:s13_viktor": {
+    "isMagic": true
+  },
+  "s13:s13_vladimir": {
+    "type": "singleNuke"
+  },
+  "s13:s13_zeri": {
+    "type": "lineShot"
+  },
+  "s13:s13_zyra": {
+    "description": "Phóng dây leo về phía mục tiêu hiện tại, Làm Choáng chúng trong 1 giây và gây 280 / 420 / 630 sát thương phép."
+  },
+  "s14:s14_darius": {
+    "type": "singleNuke"
+  },
+  "s14:s14_ekko": {
+    "type": "singleNuke"
+  },
+  "s14:s14_fiddlesticks": {
+    "type": "singleNuke"
+  },
+  "s14:s14_leblanc": {
+    "type": "multiShot"
+  },
+  "s14:s14_morgana": {
+    "type": "singleNuke"
+  },
+  "s14:s14_neeko": {
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s14:s14_sylas": {
+    "type": "singleNuke"
+  },
+  "s14:s14_twistedfate": {
+    "isMagic": true
+  },
+  "s14:s14_veigar": {
+    "isMagic": true
+  },
+  "s14:s14_vex": {
+    "isMagic": true
+  },
+  "s14:s14_xayah": {
+    "type": "singleNuke"
+  },
+  "s15:s15_aatrox": {
+    "type": "singleNuke"
+  },
+  "s15:s15_darius": {
+    "type": "singleNuke"
+  },
+  "s15:s15_gangplank": {
+    "type": "singleNuke"
+  },
+  "s15:s15_garen": {
+    "type": "singleNuke"
+  },
+  "s15:s15_gwen": {
+    "type": "aoeBlast"
+  },
+  "s15:s15_kaisa": {
+    "type": "multiShot"
+  },
+  "s15:s15_lucian": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s15:s15_malphite": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast"
+  },
+  "s15:s15_swain": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast"
+  },
+  "s15:s15_xayah": {
+    "type": "singleNuke"
+  },
+  "s15:s15_xinzhao": {
+    "type": "aoeBlast"
+  },
+  "s15:s15_zyra": {
+    "effects": [
+      {
+        "type": "untargetable",
+        "duration": 0.9
+      },
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s16:s16_ahri": {
+    "type": "lineShot"
+  },
+  "s16:s16_anivia": {
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s16:s16_bard": {
+    "type": "singleNuke"
+  },
+  "s16:s16_blitzcrank": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s16:s16_graves": {
+    "type": "aoeBlast"
+  },
+  "s16:s16_leblanc": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s16:s16_luciansenna": {
+    "type": "multiShot"
+  },
+  "s16:s16_malzahar": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s16:s16_nasus": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s16:s16_neeko": {
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s16:s16_teemo": {
+    "type": "multiShot"
+  },
+  "s16:s16_thresh": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s16:s16_tryndamere": {
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s16:s16_viego": {
+    "type": "singleNuke"
+  },
+  "s16:s16_xerath": {
+    "type": "multiShot"
+  },
+  "s16:s16_yorick": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast",
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s16:s16_zoe": {
+    "type": "aoeBlast",
+    "ccType": "chill",
+    "ccDuration": 3.0
+  },
+  "s17:s17_aatrox": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s17:s17_aurora": {
+    "isMagic": true
+  },
+  "s17:s17_briar": {
+    "type": "singleNuke"
+  },
+  "s17:s17_diana": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s17:s17_graves": {
+    "type": "multiShot"
+  },
+  "s17:s17_jhin": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s17:s17_leblanc": {
+    "effects": [
+      {
+        "type": "clone",
+        "ratio": 0.65
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s17:s17_masteryi": {
+    "type": "aoeBlast"
+  },
+  "s17:s17_nami": {
+    "type": "aoeBlast"
+  },
+  "s17:s17_nasus": {
+    "shieldPower": 0.0
+  },
+  "s17:s17_shen": {
+    "isMagic": true
+  },
+  "s17:s17_themightymech": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      },
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s17:s17_twistedfate": {
+    "isMagic": true
+  },
+  "s17:s17_vex": {
+    "type": "singleNuke"
+  },
+  "s17:s17_zed": {
+    "type": "singleNuke"
+  },
+  "s18:s18_amumu": {
+    "isMagic": true
+  },
+  "s18:s18_cinderling": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s18:s18_elise": {
+    "shieldPower": 0.0
+  },
+  "s18:s18_fiddlesticks": {
+    "type": "singleNuke"
+  },
+  "s18:s18_ivern": {
+    "type": "singleNuke"
+  },
+  "s18:s18_krug": {
+    "shieldPower": 0.0
+  },
+  "s18:s18_leblanc": {
+    "type": "singleNuke"
+  },
+  "s18:s18_mamabeak": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s18:s18_maokai": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s18:s18_masteryi": {
+    "type": "singleNuke"
+  },
+  "s18:s18_sivir": {
+    "type": "multiShot"
+  },
+  "s18:s18_teemo": {
+    "type": "singleNuke"
+  },
+  "s18:s18_yunara": {
+    "type": "multiShot"
+  },
+  "s18:s18_zyra": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s19:s19_ekko": {
+    "type": "singleNuke"
+  },
+  "s19:s19_elise": {
+    "shieldPower": 0.0
+  },
+  "s19:s19_gragas": {
+    "shieldPower": 0.0,
+    "type": "healTeam"
+  },
+  "s19:s19_jinx": {
+    "type": "singleNuke"
+  },
+  "s19:s19_lillia": {
+    "type": "aoeBlast"
+  },
+  "s19:s19_rell": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s19:s19_renataglasc": {
+    "type": "singleNuke"
+  },
+  "s19:s19_seraphine": {
+    "type": "lineShot"
+  },
+  "s19:s19_swain": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s19:s19_tristana": {
+    "type": "singleNuke"
+  },
+  "s19:s19_twistedfate": {
+    "type": "multiShot"
+  },
+  "s19:s19_varus": {
+    "description": "Bắn một cơn mưa tên, gây 195 / 292.5 / 438.8 sát thương vật lý lên mục tiêu và sát thương lan lên kẻ địch xung quanh."
+  },
+  "s19:s19_vi": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s19:s19_vladimir": {
+    "type": "singleNuke"
+  },
+  "s19:s19_yorick": {
+    "description": "Chơi một bản solo hoành tráng, hồi 455 / 682.5 / 1023.8 Máu và tạo ra một khu vực gây 455 / 682.5 / 1023.8 sát thương phép trong 3 giây.",
+    "shieldPower": 0.0
+  },
+  "s1:s1_akali": {
+    "type": "singleNuke"
+  },
+  "s1:s1_fiora": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s1:s1_poppy": {
+    "shieldPower": 0.0
+  },
+  "s1:s1_tristana": {
+    "type": "aoeBlast"
+  },
+  "s2:s2_amumu": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_khazix": {
+    "effects": [
+      {
+        "type": "untargetable",
+        "duration": 0.9
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s2:s2_lux": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s2:s2_malzahar": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s2:s2_maokai": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s2:s2_nasus": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast"
+  },
+  "s2:s2_ornn": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_singed": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_sion": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_taric": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_yorick": {
+    "shieldPower": 0.0
+  },
+  "s2:s2_zyra": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s3:s3_cassiopeia": {
+    "effects": [
+      {
+        "type": "shield",
+        "ratio": 0.2,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s3:s3_darius": {
+    "type": "singleNuke"
+  },
+  "s3:s3_ezreal": {
+    "type": "multiShot"
+  },
+  "s3:s3_gangplank": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s3:s3_janna": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s3:s3_masteryi": {
+    "type": "singleNuke"
+  },
+  "s3:s3_shen": {
+    "shieldPower": 0.0
+  },
+  "s3:s3_teemo": {
+    "type": "aoeBlast"
+  },
+  "s3:s3_thresh": {
+    "shieldPower": 0.0
+  },
+  "s3:s3_zed": {
+    "type": "singleNuke"
+  },
+  "s4:s4_aatrox": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "targeting": "farthest",
+    "radius": 1,
+    "ccType": "knockup",
+    "ccDuration": 1.0,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "pull",
+        "targetMode": "farthest",
+        "duration": 1.0
+      }
+    ]
+  },
+  "s4:s4_annie": {
+    "type": "shieldBuff",
+    "isMagic": true,
+    "radius": 1,
+    "shieldPower": 400.0,
+    "effects": []
+  },
+  "s4:s4_azir": {
+    "customHandlerKey": "azir_soldiers",
+    "effects": [
+      {
+        "type": "push",
+        "radius": 1,
+        "duration": 0.8
+      }
+    ]
+  },
+  "s4:s4_brand": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "targeting": "highestHp",
+    "radius": 1,
+    "ccType": "stun",
+    "ccDuration": 1.5,
+    "shieldPower": 0.0
+  },
+  "s4:s4_braum": {
+    "type": "empowerBuff",
+    "isMagic": false,
+    "targeting": "self",
+    "shieldPower": 0.0,
+    "asBuff": 0.0,
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.7,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s4:s4_diana": {
+    "type": "shieldBuff",
+    "isMagic": true,
+    "targeting": "self",
+    "radius": 1,
+    "shieldPower": 200.0,
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s4:s4_elise": {
+    "customHandlerKey": "elise_spider_form",
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.15
+      }
+    ]
+  },
+  "s4:s4_fiora": {
+    "type": "singleNuke",
+    "isMagic": true,
+    "ccType": "stun",
+    "ccDuration": 1.5,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "invulnerableParry",
+        "duration": 1.5
+      }
+    ]
+  },
+  "s4:s4_garen": {
+    "type": "spinWhirlwind",
+    "isMagic": true,
+    "radius": 1,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.45,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s4:s4_janna": {
+    "type": "shieldBuff",
+    "isMagic": true,
+    "targeting": "lowestHpAlly",
+    "shieldPower": 250.0,
+    "effects": [
+      {
+        "type": "allyBuffStats",
+        "value": 20.0,
+        "count": 2,
+        "duration": 4.0,
+        "statKey": "ad"
+      }
+    ]
+  },
+  "s4:s4_katarina": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s4:s4_kindred": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s4:s4_lee_sin": {
+    "customHandlerKey": "leesin_kick"
+  },
+  "s4:s4_lulu": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "targeting": "lowestHpAlly",
+    "radius": 1,
+    "ccType": "knockup",
+    "ccDuration": 1.0,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "allyMaxHpBuff",
+        "starValues": [
+          400.0,
+          600.0,
+          950.0
+        ],
+        "count": 1,
+        "duration": 6.0
+      }
+    ]
+  },
+  "s4:s4_maokai": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "radius": 1,
+    "ccType": "chill",
+    "ccDuration": 3.0,
+    "shieldPower": 0.0
+  },
+  "s4:s4_morgana": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "radius": 2,
+    "shred": true,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.15
+      },
+      {
+        "type": "dotDamage",
+        "starValues": [
+          300.0,
+          475.0,
+          2000.0
+        ],
+        "duration": 5.0,
+        "isMagic": true
+      }
+    ]
+  },
+  "s4:s4_nasus": {
+    "type": "singleNuke",
+    "isMagic": true,
+    "targeting": "highestHp",
+    "ccType": "chill",
+    "ccDuration": 5.0,
+    "shieldPower": 0.0,
+    "asBuff": 0.0,
+    "effects": [
+      {
+        "type": "dotDamage",
+        "starValues": [
+          350.0,
+          550.0,
+          850.0
+        ],
+        "duration": 5.0,
+        "isMagic": true,
+        "ccType": "chill"
+      }
+    ]
+  },
+  "s4:s4_nautilus": {
+    "type": "knockupSlam",
+    "isMagic": true,
+    "ccType": "knockup",
+    "ccDuration": 1.5,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.5,
+        "duration": 5.0
+      },
+      {
+        "type": "shield",
+        "ratio": 0.18,
+        "duration": 5.0
+      }
+    ]
+  },
+  "s4:s4_nidalee": {
+    "type": "singleNuke",
+    "isMagic": true,
+    "targeting": "farthest",
+    "customHandlerKey": null,
+    "shieldPower": 0.0
+  },
+  "s4:s4_olaf": {
+    "type": "empowerBuff",
+    "isMagic": false,
+    "asBuff": 1.0,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "ccImmune",
+        "duration": 6.0
+      }
+    ]
+  },
+  "s4:s4_pyke": {
+    "customHandlerKey": "pyke_phantom_stun"
+  },
+  "s4:s4_sett": {
+    "customHandlerKey": "sett_showstopper"
+  },
+  "s4:s4_sivir": {
+    "type": "empowerBuff",
+    "isMagic": false,
+    "asBuff": 0.45,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "allyBuffStats",
+        "ratio": 0.35,
+        "count": 4,
+        "duration": 5.0,
+        "statKey": "as"
+      }
+    ]
+  },
+  "s4:s4_swain": {
+    "type": "aoeBlast",
+    "isMagic": true,
+    "radius": 2,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "transform",
+        "value": 450.0
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.2
+      }
+    ]
+  },
+  "s4:s4_tahm_kench": {
+    "type": "empowerBuff",
+    "isMagic": false,
+    "targeting": "self",
+    "shieldPower": 0.0,
+    "asBuff": 0.0,
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.3,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s4:s4_talon": {
+    "effects": [
+      {
+        "type": "untargetable",
+        "duration": 0.9
+      }
+    ]
+  },
+  "s4:s4_twisted_fate": {
+    "type": "lineShot",
+    "isMagic": true,
+    "shieldPower": 0.0
+  },
+  "s4:s4_veigar": {
+    "customHandlerKey": "veigar_perm_ap"
+  },
+  "s4:s4_vladimir": {
+    "type": "singleNuke",
+    "isMagic": true,
+    "radius": 2,
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "allyHeal",
+        "starValues": [
+          175.0,
+          240.0,
+          360.0
+        ],
+        "count": 3
+      }
+    ]
+  },
+  "s4:s4_wukong": {
+    "type": "singleNuke",
+    "isMagic": false,
+    "ccType": "stun",
+    "ccDuration": 1.5,
+    "shieldPower": 0.0
+  },
+  "s4:s4_yone": {
+    "type": "lineShot",
+    "isMagic": false,
+    "sunder": true,
+    "shred": true,
+    "shieldPower": 0.0
+  },
+  "s4:s4_zed": {
+    "customHandlerKey": "zed_clone"
+  },
+  "s4:s4_zilean": {
+    "type": "healTeam",
+    "isMagic": true,
+    "targeting": "lowestHpAlly",
+    "shieldPower": 0.0,
+    "effects": [
+      {
+        "type": "allyRevive",
+        "count": 2
+      }
+    ]
+  },
+  "s5:s5_aatrox": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ],
+    "type": "singleNuke"
+  },
+  "s5:s5_galio": {
+    "effects": [
+      {
+        "type": "shield",
+        "ratio": 0.2,
+        "duration": 4.0
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s5:s5_hecarim": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s5:s5_heimerdinger": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s5:s5_ivern": {
+    "type": "singleNuke"
+  },
+  "s5:s5_karma": {
+    "effects": [
+      {
+        "type": "manaDrain",
+        "value": 20,
+        "ratio": 0.5
+      }
+    ]
+  },
+  "s5:s5_kled": {
+    "effects": [
+      {
+        "type": "untargetable",
+        "duration": 0.9
+      }
+    ]
+  },
+  "s5:s5_nocturne": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s5:s5_olaf": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s5:s5_sejuani": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s5:s5_sett": {
+    "customHandlerKey": "sett_showstopper"
+  },
+  "s5:s5_soraka": {
+    "effects": [
+      {
+        "type": "manaDrain",
+        "value": 20,
+        "ratio": 0.0
+      }
+    ]
+  },
+  "s5:s5_thresh": {
+    "customHandlerKey": "thresh_lantern_pull"
+  },
+  "s5:s5_vladimir": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ],
+    "type": "singleNuke"
+  },
+  "s5:s5_volibear": {
+    "effects": [
+      {
+        "type": "shield",
+        "ratio": 0.2,
+        "duration": 4.0
+      }
+    ]
+  },
+  "s5:s5_yasuo": {
+    "type": "singleNuke"
+  },
+  "s6:s6_darius": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s6:s6_illaoi": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s6:s6_jayce": {
+    "effects": [
+      {
+        "type": "manaDrain",
+        "value": 20,
+        "ratio": 0.5
+      }
+    ]
+  },
+  "s6:s6_jinx": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s6:s6_kassadin": {
+    "customHandlerKey": "kassadin_mana_steal"
+  },
+  "s6:s6_leona": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      },
+      {
+        "type": "allyShield",
+        "ratio": 0.18,
+        "count": 2,
+        "duration": 4.0
+      }
+    ],
+    "type": "singleNuke"
+  },
+  "s6:s6_lulu": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s6:s6_miss_fortune": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      },
+      {
+        "type": "burnWound"
+      }
+    ]
+  },
+  "s6:s6_sejuani": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s6:s6_swain": {
+    "effects": [
+      {
+        "type": "manaGrant",
+        "value": 15,
+        "targetMode": "self",
+        "count": 1
+      },
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s6:s6_twitch": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s6:s6_vi": {
+    "effects": [
+      {
+        "type": "push",
+        "radius": 1,
+        "duration": 0.8
+      }
+    ]
+  },
+  "s7:s7_bard": {
+    "type": "singleNuke"
+  },
+  "s7:s7_diana": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s7:s7_idas": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s7:s7_leona": {
+    "type": "singleNuke"
+  },
+  "s7:s7_nasus": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s7:s7_olaf": {
+    "effects": [
+      {
+        "type": "permanentStack",
+        "statKey": "ad",
+        "value": 3
+      }
+    ]
+  },
+  "s7:s7_sejuani": {
+    "shieldPower": 0.0,
+    "type": "aoeBlast"
+  },
+  "s7:s7_sett": {
+    "customHandlerKey": "sett_showstopper"
+  },
+  "s7:s7_shyvana": {
+    "effects": [
+      {
+        "type": "transform"
+      }
+    ]
+  },
+  "s7:s7_soraka": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s7:s7_sylas": {
+    "effects": [
+      {
+        "type": "manaDrain",
+        "value": 20,
+        "ratio": 0.0
+      }
+    ]
+  },
+  "s7:s7_vladimir": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s7:s7_zac": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s8:s8_aatrox": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s8:s8_aurelion_sol": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s8:s8_fiddlesticks": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s8:s8_fiora": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s8:s8_gangplank": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ],
+    "type": "singleNuke"
+  },
+  "s8:s8_kayle": {
+    "type": "singleNuke"
+  },
+  "s8:s8_leblanc": {
+    "type": "singleNuke"
+  },
+  "s8:s8_mordekaiser": {
+    "customHandlerKey": "mordekaiser_realm"
+  },
+  "s8:s8_nasus": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s8:s8_nilah": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "count": 2,
+        "ratio": 0.15
+      }
+    ]
+  },
+  "s8:s8_shen": {
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s8:s8_sylas": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s8:s8_viego": {
+    "effects": [
+      {
+        "type": "untargetable",
+        "duration": 0.9
+      }
+    ]
+  },
+  "s9:s9_aatrox": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s9:s9_ahri": {
+    "effects": [
+      {
+        "type": "manaGrant",
+        "value": 15,
+        "targetMode": "self",
+        "count": 1
+      }
+    ]
+  },
+  "s9:s9_aphelios": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_azir": {
+    "type": "singleNuke"
+  },
+  "s9:s9_cassiopeia": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s9:s9_darius": {
+    "type": "singleNuke"
+  },
+  "s9:s9_ekko": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_fiora": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_galio": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_illaoi": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_kassadin": {
+    "customHandlerKey": "kassadin_mana_steal"
+  },
+  "s9:s9_katarina": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.14
+      }
+    ]
+  },
+  "s9:s9_kayle": {
+    "type": "singleNuke"
+  },
+  "s9:s9_ksante": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ],
+    "shieldPower": 0.0,
+    "type": "singleNuke"
+  },
+  "s9:s9_milio": {
+    "type": "singleNuke"
+  },
+  "s9:s9_naafiri": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_nasus": {
+    "shieldPower": 0.0,
+    "type": "empowerBuff",
+    "effects": [
+      {
+        "type": "damageReductionBuff",
+        "ratio": 0.35,
+        "duration": 4.0
+      }
+    ],
+    "asBuff": 0.0
+  },
+  "s9:s9_reksai": {
+    "customHandlerKey": "reksai_burrow"
+  },
+  "s9:s9_renekton": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  },
+  "s9:s9_silco": {
+    "effects": [
+      {
+        "type": "allyHeal",
+        "ratio": 0.15,
+        "count": 2
+      }
+    ]
+  },
+  "s9:s9_sion": {
+    "effects": [
+      {
+        "type": "revive"
+      }
+    ]
+  },
+  "s9:s9_swain": {
+    "effects": [
+      {
+        "type": "transform"
+      }
+    ]
+  },
+  "s9:s9_taliyah": {
+    "effects": [
+      {
+        "type": "push",
+        "radius": 1,
+        "duration": 0.8
+      }
+    ]
+  },
+  "s9:s9_xayah": {
+    "effects": [
+      {
+        "type": "selfHeal",
+        "ratio": 0.18
+      }
+    ]
+  }
+}

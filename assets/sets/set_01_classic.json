@@ -680,7 +680,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "+45 Giáp cho đồng minh liền kề (cộng dồn)",
+          "label": "+22 Giáp, +22 KP",
           "tier": "gold",
           "bonus": {
             "armor": 22,
@@ -942,7 +942,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phản Đòn",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Fiora thủ thế miễn nhiễm sát thương và kỹ năng trong 1.5 giây, sau đó phản đòn gây 127/190.5/285.8 sát thương phép và làm choáng mục tiêu gần nhất 1.5 giây.",
         "power": 127,
         "isMagic": true,
@@ -953,7 +953,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 220.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "light",
         "targeting": "self",
@@ -1258,7 +1258,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Gói Thuốc Nổ",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Tristana đặt một quả bom trên mục tiêu hiện tại, thứ sẽ kích nổ sau khi cô tấn công nó 3 lần hoặc sau 4 giây mà Tristana không tấn công nó. Khi quả bom phát nổ, nó gây 175/262.5/393.8 sát thương phép lên tất cả kẻ địch xung quanh,.",
         "power": 175,
         "isMagic": true,
@@ -2311,7 +2311,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 431.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
@@ -2572,7 +2572,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Phi Tiêu Năm Cánh",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Akali ném phi đao vào mục tiêu, gây 150 SMPT sát thương phép. Kỹ năng có 25% TLCM tỉ lệ chí mạng, gây 225 STCM sát thương phép.",
         "power": 296,
         "isMagic": true,

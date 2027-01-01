@@ -57,7 +57,7 @@
     {
       "id": "hextech",
       "name": "Công Nghệ",
-      "description": "Khi trận chiến bắt đầu và mỗi giây sau đó, Lõi Công Nghệ sẽ phát ra một xung điện, tạo cho các tướng Công Nghệ Đồng Minh một lá chắn trong giây (không cộng dồn). Khi lá chắn được kích hoạt, đòn đánh của chủ sở hữu gây thêm sát thương phép.",
+      "description": "Bắt đầu giao tranh và mỗi 4 giây sau đó, Lõi Công Nghệ phát xung điện tạo Lá Chắn trong 4 giây cho tướng Công Nghệ đồng minh; khi có khiên, đòn đánh gây thêm sát thương phép.",
       "color": "#C084FC",
       "isOrigin": true,
       "teamWide": false,
@@ -109,20 +109,20 @@
     {
       "id": "enforcer",
       "name": "Cảnh Binh",
-      "description": "Ở đầu trận đấu, tướng Cảnh Binh làm choáng kẻ địch có nhiều Máu nhất. Mục tiêu được thả tự do sau giây, hoặc sau khi mất % Máu tối đa. Cảnh Binh sẽ không cố bắt giữ những kẻ địch được miễn nhiễm khống chế.",
+      "description": "Đầu trận, Cảnh Binh làm choáng kẻ địch có nhiều Máu nhất trong 4 giây hoặc cho đến khi mục tiêu mất 40% Máu tối đa (không tác dụng lên mục tiêu miễn khống chế).",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": true,
       "tiers": [
         {
           "count": 3,
-          "label": "Ở đầu trận đấu, tướng Cảnh Binh làm choáng kẻ địch có nhiều Máu nhất. Mục tiêu được thả tự do sau giây, hoặc sau khi...",
+          "label": "Kích hoạt Cảnh Binh (3)",
           "tier": "gold",
           "bonus": {}
         },
         {
           "count": 5,
-          "label": "Ở đầu trận đấu, tướng Cảnh Binh làm choáng kẻ địch có nhiều Máu nhất. Mục tiêu được thả tự do sau giây, hoặc sau khi...",
+          "label": "+60% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.6
@@ -139,7 +139,7 @@
     {
       "id": "chemtech",
       "name": "Hóa Kỹ",
-      "description": "Sau khi xuống dưới ngưỡng % Máu, tướng Hóa Kỹ được bơm hóa chất, nhận thêm Tốc Độ Đánh, % giảm sát thương và hồi lại một phần Máu tối đa mỗi giây trong giây. % Tốc Độ Đánh, % Máu",
+      "description": "Khi xuống dưới 75% Máu, tướng Hóa Kỹ nhận thêm Tốc Độ Đánh, 20% Giảm Sát Thương và hồi Máu tối đa mỗi giây trong 8 giây.",
       "color": "#84CC16",
       "isOrigin": true,
       "teamWide": false,
@@ -190,7 +190,7 @@
     {
       "id": "clockwork",
       "name": "Máy Móc",
-      "description": "Đội của bạn được tăng Tốc Độ Đánh, nhận thêm với mỗi nâng cấp trong Lõi Công Nghệ. % Tốc Độ Đánh + % mỗi nâng cấp",
+      "description": "Đội của bạn được tăng Tốc Độ Đánh cơ bản và cộng thêm với mỗi Lõi Công Nghệ đã kích hoạt.",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": true,
@@ -299,7 +299,7 @@
     {
       "id": "socialite",
       "name": "Thần Tượng",
-      "description": "Thần Tượng tạo ra một hào quang trên sân đấu. Đơn vị đứng trên hào quang ở đầu trận đấu nhận thêm hiệu ứng. % sát thương thêm và Năng Lượng mỗi giây và hồi lại % lượng sát thương gây ra gấp đôi tất cả hiệu ứng trên",
+      "description": "Thần Tượng tạo 1 ô hào quang trên sân đấu. Đơn vị đứng trên ô này nhận thêm sát thương, Năng Lượng mỗi giây và Hút Máu Toàn Phần.",
       "color": "#F97316",
       "isOrigin": true,
       "teamWide": true,
@@ -401,7 +401,7 @@
     {
       "id": "rival",
       "name": "Đối Thủ",
-      "description": "Hệ này chỉ kích hoạt khi bạn có đúng duy nhất một Đối Thủ trong đội hình, bởi các Đối Thủ sẽ từ chối hợp tác cùng nhau. Vi được giảm năng lượng. Jinx nhận % Tốc Độ Đánh trong giây sau khi tham gia hạ gục.",
+      "description": "Chỉ kích hoạt khi có đúng 1 Đối Thủ trên sân. Vi được giảm năng lượng tối đa; Jinx nhận 40% Tốc Độ Đánh trong 3 giây sau khi tham gia hạ gục.",
       "color": "#38BDF8",
       "isOrigin": true,
       "teamWide": false,
@@ -504,7 +504,7 @@
     {
       "id": "scholar",
       "name": "Học Giả",
-      "description": "Đội bạn nhận thêm Năng Lượng mỗi giây. Năng Lượng",
+      "description": "Toàn đội nhận thêm Năng Lượng mỗi 2 giây.",
       "color": "#F43F5E",
       "isOrigin": false,
       "teamWide": true,
@@ -709,7 +709,7 @@
     {
       "id": "assassin",
       "name": "Sát Thủ",
-      "description": "Nội Tại: Khi giao tranh bắt đầu, Sát Thủ nhảy ra hàng sau kẻ địch. Kỹ năng của Sát Thủ có thể chí mạng, và họ nhận được thêm Tỉ Lệ Chí Mạng cùng Sát Thương Chí Mạng. +% Tỉ Lệ Chí Mạng và +% Sát Thương Chí Mạng",
+      "description": "Nội Tại: Khi giao tranh bắt đầu, Sát Thủ nhảy ra hàng sau kẻ địch. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng.",
       "color": "#F59E0B",
       "isOrigin": false,
       "teamWide": false,
@@ -782,7 +782,7 @@
     {
       "id": "challenger",
       "name": "Thách Đấu",
-      "description": "Tướng Thách Đấu nhận thêm Tốc Độ Đánh. Sau mỗi lần tham gia hạ gục, Tướng Thách Đấu lướt đến một mục tiêu mới và tăng gấp đôi lượng chỉ số này trong giây. % Tốc Độ Đánh",
+      "description": "Tướng Thách Đấu nhận thêm Tốc Độ Đánh. Khi tham gia hạ gục, lướt tới mục tiêu mới và nhân đôi Tốc Độ Đánh trong 2.5 giây.",
       "color": "#10B981",
       "isOrigin": false,
       "teamWide": false,
@@ -902,7 +902,7 @@
         },
         {
           "count": 8,
-          "label": "450 Giáp, 1800 Lá Chắn",
+          "label": "+400 Giáp, +1800 Khiên",
           "tier": "prismatic",
           "bonus": {
             "armor": 400.0,
@@ -1173,6 +1173,12 @@
           200.0,
           275.0,
           350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1261,6 +1267,12 @@
           250.0,
           375.0,
           650.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -1349,7 +1361,8 @@
           250.0,
           325.0,
           400.0
-        ]
+        ],
+        "customHandlerKey": "kassadin_mana_steal"
       }
     },
     {
@@ -1527,6 +1540,12 @@
           60.0,
           70.0,
           80.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1750,6 +1769,13 @@
           245.0,
           367.5,
           551.2
+        ],
+        "effects": [
+          {
+            "type": "allyHeal",
+            "ratio": 0.15,
+            "count": 2
+          }
         ]
       }
     },
@@ -1867,7 +1893,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Mùa Đông Thịnh Nộ",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Sejuani ra lệnh cho Bristle húc tới, gây sát thương phép và làm choáng mục tiêu trong 1.5 / 1.5 / 2 giây. Cô sau đó nhận Băng Giáp, cho bản thân 50 / 75 / 125 Giáp và Kháng Phép trong 4 giây.",
         "power": 300,
         "isMagic": true,
@@ -1878,7 +1904,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
@@ -1886,7 +1912,14 @@
           450.0,
           750.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -1930,6 +1963,18 @@
           250.0,
           350.0,
           500.0
+        ],
+        "effects": [
+          {
+            "type": "manaGrant",
+            "value": 15,
+            "targetMode": "self",
+            "count": 1
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },
@@ -2361,7 +2406,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Nhật Thực",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Leona triệu gọi ánh dương bao phủ cơ thể, cho cô 400 / 650 / 1000 Lá Chắn trong 5 / 5 / 8 giây. Leona và đồng minh trong vòng 2 ô nhận 30 / 50 / 80 Giáp và Kháng Phép trong thời gian hiệu lực. Thưởng VIP: Mỗi giây, Leona tự hồi cho bản thân 1.2% máu tối đa với mỗi kẻ địch tấn công cô.",
         "power": 400,
         "isMagic": false,
@@ -2379,6 +2424,18 @@
           400.0,
           650.0,
           1000.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          },
+          {
+            "type": "allyShield",
+            "ratio": 0.18,
+            "count": 2,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -2511,6 +2568,15 @@
           275.0,
           375.0,
           600.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          },
+          {
+            "type": "burnWound"
+          }
         ]
       }
     },
@@ -3267,7 +3333,14 @@
           250.0,
           600.0
         ],
-        "targeting": "self"
+        "targeting": "self",
+        "effects": [
+          {
+            "type": "push",
+            "radius": 1,
+            "duration": 0.8
+          }
+        ]
       }
     },
     {
@@ -3359,7 +3432,14 @@
           862.5,
           1293.8
         ],
-        "targeting": "densestCluster"
+        "targeting": "densestCluster",
+        "effects": [
+          {
+            "type": "manaDrain",
+            "value": 20,
+            "ratio": 0.5
+          }
+        ]
       }
     },
     {
@@ -3404,6 +3484,12 @@
           450.0,
           700.0,
           8888.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.14
+          }
         ]
       }
     },

@@ -22,7 +22,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "15% SMPT, 25% SMPT với tướng Pháp Sư",
+          "label": "+25 SMPT",
           "tier": "bronze",
           "bonus": {
             "ap": 25
@@ -30,7 +30,7 @@
         },
         {
           "count": 4,
-          "label": "20% SMPT, 50% SMPT với tướng Pháp Sư",
+          "label": "+50 SMPT",
           "tier": "silver",
           "bonus": {
             "ap": 50
@@ -38,7 +38,7 @@
         },
         {
           "count": 6,
-          "label": "35% SMPT, 70% SMPT với tướng Pháp Sư",
+          "label": "+70 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ap": 70
@@ -226,7 +226,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -251,7 +251,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -299,7 +299,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -520,7 +520,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -543,7 +543,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -757,7 +757,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+220 Máu",
+          "label": "+450 Máu",
           "tier": "gold",
           "bonus": {
             "hp": 450
@@ -1264,7 +1264,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "20% SMCK, 10% Hút máu toàn phần",
+          "label": "+15 SMCK, +10% HM",
           "tier": "bronze",
           "bonus": {
             "ad": 15,
@@ -1273,7 +1273,7 @@
         },
         {
           "count": 4,
-          "label": "30% SMCK, 16% Hút máu toàn phần",
+          "label": "+23 SMCK, +16% HM",
           "tier": "silver",
           "bonus": {
             "ad": 23,
@@ -1282,7 +1282,7 @@
         },
         {
           "count": 6,
-          "label": "40% SMCK, 20% Hút máu toàn phần",
+          "label": "+30 SMCK, +20% HM",
           "tier": "prismatic",
           "bonus": {
             "ad": 30,
@@ -1306,7 +1306,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -1330,7 +1330,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -1353,7 +1353,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -1376,7 +1376,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+220 Máu",
+          "label": "+337 Máu, +60% TĐ",
           "tier": "gold",
           "bonus": {
             "hp": 337,
@@ -1439,7 +1439,7 @@
     {
       "id": "void",
       "name": "Hư Không",
-      "description": "Nhận các Đột Biến mà chỉ tướng Hư Không mới có thể sử dụng. Tướng Hư Không nhận Tốc Độ Đánh. 1 Đột Biến, 8% Tốc đánh Các Đột Biến tích tụ năng lượng, tăng sức mạnh của chúng thêm %. 8% Tốc đánh Mỗi tướng chỉ có thể có 1 Đột Biến tại một thời điểm. Đặt tướng lên hàng dự bị sẽ xóa bỏ Đột Biến của họ.",
+      "description": "Nhận các Đột Biến độc quyền cho tướng Hư Không và tăng Tốc Độ Đánh.",
       "color": "#A855F7",
       "isOrigin": true,
       "teamWide": false,
@@ -1776,7 +1776,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Phi Tiêu Độc",
-        "type": "dashStrike",
+        "type": "multiShot",
         "description": "Bắn phi tiêu vào kẻ địch gần nhất chưa bị trúng độc, gây 200 / 310 / 480 sát thương phép và đầu độc chúng trong 8 giây. Các kẻ địch trúng độc nhận 200 / 310 / 480 sát thương phép mỗi giây.",
         "power": 200,
         "isMagic": true,
@@ -2274,13 +2274,13 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bong Bóng Rắc Rối",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Nội Tại: Gây sát thương lên một tướng địch áp dụng 30% hiệu ứng Cào Xé trong 6 giây. Kích Hoạt: Đá 2 bong bóng về phía các kẻ địch xung quanh, gây 330/500/1000 sát thương phép và áp dụng 30% hiệu ứng Tê Tái lên chúng trong 2 giây. Cào Xé Tê Tái.",
         "power": 500,
         "isMagic": true,
         "radius": 2,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": true,
         "wound": false,
@@ -2644,8 +2644,8 @@
         "power": 283,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2867,8 +2867,8 @@
         "power": 172,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3130,7 +3130,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lửa Hồ Li",
-        "type": "spinWhirlwind",
+        "type": "lineShot",
         "description": "Phóng ra 3 tia lửa vào mục tiêu, mỗi tia gây 224 / 347.2 / 537.6 sát thương phép. Mỗi lần thi triển thứ ba, phóng ra 9 tia lửa chia đều giữa mục tiêu và tối đa 2 kẻ địch ở gần. Nếu có kẻ địch ở gần, lướt ra xa.",
         "power": 224,
         "isMagic": true,
@@ -3289,6 +3289,12 @@
           345.0,
           534.8,
           828.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -4958,8 +4964,8 @@
         "power": 172,
         "isMagic": false,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -5100,7 +5106,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tên Bay Đạn Lạc",
-        "type": "dashStrike",
+        "type": "aoeBlast",
         "description": "Nội Tại: Đòn đánh bắn theo hình nón về phía mục tiêu, gây 45% sát thương lên các kẻ địch trúng đòn. Kích Hoạt: Bắn một quả đạn nổ vào mục tiêu, gây 270/405/607.5 sát thương vật lý chia cho các kẻ địch trong phạm vi hình tròn 1 ô. Anh Em Chí Cốt: Khi bạn triển khai Graves và Twisted Fate, cả hai sẽ được nhận thưởng chỉ số.",
         "power": 270,
         "isMagic": false,
@@ -5333,7 +5339,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cơn Thịnh Nộ Sa Mạc",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Đánh cắp 660 / 1023 / 1584 Máu chia đều từ 4/8 kẻ địch gần nhất. Trong 8 giây, nhận 30 Giáp và Kháng Phép, đồng thời gây (Máu) sát thương phép lên các kẻ địch liền kề mỗi giây.",
         "power": 660,
         "isMagic": true,
@@ -5344,7 +5350,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 569.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -5352,6 +5358,13 @@
           660.0,
           1023.0,
           1584.0
+        ],
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
         ]
       }
     },
@@ -5378,7 +5391,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thăng Hoa Chi Nhãn",
-        "type": "dashStrike",
+        "type": "multiShot",
         "description": "Bắn ra 10/99 vụ nổ ma thuật nhắm ngẫu nhiên vào 4/10 kẻ địch gần nhất, mỗi vụ nổ gây 650 / 975 / 1462.5 sát thương phép.",
         "power": 650,
         "isMagic": true,
@@ -5422,7 +5435,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Địa Ngục",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Nội Tại: Mỗi giây, gây 390/585/877.5 sát thương phép lên tất cả các kẻ địch trong phạm vi 2 ô. Hồi máu bằng 75% sát thương gây ra bởi hiệu ứng này. Kích Hoạt: Tạo ra một ngục giam trong phạm vi 2 ô, tồn tại trong 5/60 giây. Khi kích hoạt, sát thương của Nội Tại được nhân đôi. Khi một kẻ địch chạm vào tường ngục, chúng nhận 390/585/877.5 sát thương phép. Nếu có ít hơn 2 kẻ địch bên trong Địa Ngục bất cứ lúc nào, kéo 1 kẻ địch vào trong.",
         "power": 390,
         "isMagic": true,
@@ -5433,7 +5446,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 750.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -5590,6 +5603,12 @@
           300.0,
           450.0,
           800.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -5616,7 +5635,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lưỡi Gươm Suy Vong",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Nhận % Tốc Độ Đánh. Kích Hoạt: Gây 127 / 196.8 / 304.8 sát thương vật lý lên mục tiêu. Trong thời gian còn lại của giao tranh, đòn tấn công của Viego gây thêm 127 / 196.8 / 304.8 sát thương phép có cộng dồn.",
         "power": 127,
         "isMagic": true,
@@ -5704,7 +5723,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thế Giới Mầu Nhiệm",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Phóng ra 6 Tinh Linh Chuông vào các kẻ địch ở gần, gây 185 / 286.8 / 444 sát thương phép. Bổ sung thêm 1 Tinh Linh Chuông với mỗi tướng 3 sao trên sân đấu. (Tổng Số Tinh Linh Chuông: 185 / 286.8 / 444).",
         "power": 185,
         "isMagic": true,
@@ -5942,18 +5961,18 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Màn Sương Than Khóc",
-        "type": "shieldBuff",
+        "type": "aoeBlast",
         "description": "Hồi lại 172/258/387 Máu. Ném ra một đám sương đen về phía kẻ địch đã gây nhiều sát thương nhất trong giao tranh này, ưu tiên các mục tiêu độc lập. Đám sương áp dụng 20% hiệu ứng Tê Tái lên chúng trong 4 giây và tăng năng lượng tiêu hao của lần thi triển tiếp theo thêm 20. Sau đó, đám sương gây 172/258/387 sát thương phép trong bán kính 1 ô. Tê Tái.",
         "power": 172,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "self",
@@ -6141,7 +6160,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Trường Điện Từ",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Nhận 195 / 302.2 / 468 Giáp trong 4 giây và gây (KP) sát thương phép lên mọi kẻ địch trong phạm vi 1 ô.",
         "power": 195,
         "isMagic": true,
@@ -6152,7 +6171,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 480.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -6284,7 +6303,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thanh Trừng",
-        "type": "spinWhirlwind",
+        "type": "multiShot",
         "description": "Bắn ra (Tốc đánh) phát đạn về phía mục tiêu. Mỗi phát bắn phát nổ khi trúng kẻ địch đầu tiên, gây 390 / 585 / 877.5 sát thương vật lý lên tất cả kẻ địch ở gần.",
         "power": 390,
         "isMagic": false,

@@ -1,0 +1,2782 @@
+{
+  "s10:big_shot": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+18 SMCK, +8% ST",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 18,
+          "damageAmp": 0.08
+        }
+      },
+      {
+        "count": 4,
+        "label": "+36 SMCK, +16% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 36,
+          "damageAmp": 0.16
+        }
+      },
+      {
+        "count": 6,
+        "label": "+54 SMCK, +24% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 54,
+          "damageAmp": 0.24
+        }
+      }
+    ]
+  },
+  "s10:kda": {
+    "description": "Đội của bạn nhận Máu tối đa, SMPT và SMCK khi đứng trên ô phát sáng. Tướng K/DA nhận gấp đôi!"
+  },
+  "s10:mosher": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "20% Tốc đánh, 10% Hút máu toàn phần",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.2,
+          "ad": 8
+        }
+      },
+      {
+        "count": 4,
+        "label": "40% Tốc đánh, 15% Hút máu toàn phần",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.4,
+          "ad": 16
+        }
+      },
+      {
+        "count": 6,
+        "label": "+24 SMCK, +60% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 24
+        }
+      },
+      {
+        "count": 8,
+        "label": "+32 SMCK, +69% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.69,
+          "ad": 32
+        }
+      }
+    ]
+  },
+  "s10:punk": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+18 SMCK, +8% ST",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 18,
+          "damageAmp": 0.08
+        }
+      },
+      {
+        "count": 4,
+        "label": "350 Máu và 35% SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 36,
+          "damageAmp": 0.16
+        }
+      },
+      {
+        "count": 6,
+        "label": "+54 SMCK, +24% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 54,
+          "damageAmp": 0.24
+        }
+      }
+    ]
+  },
+  "s11:arcanist": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "20 SMPT cho tất cả đồng minh.",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 20
+        }
+      },
+      {
+        "count": 4,
+        "label": "50 SMPT cho các Pháp Sư; 20 SMPT cho các tướng khác",
+        "tier": "silver",
+        "bonus": {
+          "ap": 50
+        }
+      },
+      {
+        "count": 6,
+        "label": "90 SMPT cho các Pháp Sư; 50 SMPT cho các tướng khác",
+        "tier": "gold",
+        "bonus": {
+          "ap": 90
+        }
+      },
+      {
+        "count": 8,
+        "label": "+115 SMPT",
+        "tier": "gold",
+        "bonus": {
+          "ap": 115.0
+        }
+      }
+    ]
+  },
+  "s11:artist": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s11:bruiser": {
+    "description": "Đội của bạn nhận 100 Máu tối đa. Tướng Đấu Sĩ nhận thêm Máu tối đa."
+  },
+  "s11:great": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s11:inkshadow": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+85 Máu, +6% ST",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "và 11% sát thương cộng thêm và kháng sát thương",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": ", và 17% sát thương cộng thêm và kháng sát thương.",
+        "tier": "gold",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      }
+    ]
+  },
+  "s11:mythic": {
+    "description": "Tướng Thần Thoại được tăng Máu, SMPT và SMCK. Sau 4 vòng đấu người chơi, chúng hóa thành Sử Thi và tăng chỉ số thêm 50%."
+  },
+  "s11:spirit_walker": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s12:dragon": {
+    "description": "Đòn đánh và kỹ năng của Rồng gây 1% Thiêu Đốt và Vết Thương Sâu trong 5 giây. Sức mạnh tình bạn nâng cấp kỹ năng Rồng!"
+  },
+  "s12:frost": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 5,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 7,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 9,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s12:hunter": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+35 SMCK",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 35
+        }
+      },
+      {
+        "count": 4,
+        "label": "+70 SMCK",
+        "tier": "silver",
+        "bonus": {
+          "ad": 70
+        }
+      },
+      {
+        "count": 6,
+        "label": "+85 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 85
+        }
+      }
+    ]
+  },
+  "s12:mage": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 5,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 7,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 10,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s12:pyro": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+8 SMCK, +20% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.2,
+          "ad": 8
+        }
+      },
+      {
+        "count": 3,
+        "label": "+16 SMCK, +40% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.4,
+          "ad": 16
+        }
+      },
+      {
+        "count": 4,
+        "label": "+24 SMCK, +60% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 24
+        }
+      },
+      {
+        "count": 5,
+        "label": "+32 SMCK, +60% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 32
+        }
+      }
+    ]
+  },
+  "s12:sugarcraft": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "3 đường, 22 SMCK/SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22.0,
+          "manaPerSec": 1.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "4 đường, 33 SMCK/SMPT",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44.0,
+          "manaPerSec": 2.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+150 Máu, +72 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 72.0,
+          "manaPerSec": 3.0,
+          "hp": 150.0
+        }
+      },
+      {
+        "count": 8,
+        "label": "10 đường, 50 SMCK/SMPT, cả đội được tăng 500 Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 110.0,
+          "manaPerSec": 4.0,
+          "hp": 500.0
+        }
+      }
+    ]
+  },
+  "s12:warrior": {
+    "description": "Chiến Binh được tăng Hút Máu Toàn Phần và Khuếch Đại Sát Thương. Khi còn dưới 70% Máu, nhận gấp đôi Khuếch Đại Sát Thương."
+  },
+  "s13:chem_baron": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "15 hoặc 35; 20 Máu",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 220
+        }
+      },
+      {
+        "count": 4,
+        "label": "+440 Máu",
+        "tier": "silver",
+        "bonus": {
+          "hp": 440
+        }
+      },
+      {
+        "count": 5,
+        "label": "+660 Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 660
+        }
+      },
+      {
+        "count": 6,
+        "label": "+880 Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 880
+        }
+      },
+      {
+        "count": 7,
+        "label": "+1092 Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 1092.5
+        }
+      }
+    ]
+  },
+  "s13:junker_king": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s13:sniper": {
+    "description": "Tướng Bắn Tỉa gây thêm sát thương lên kẻ địch ở xa (+7% sát thương mỗi ô, mốc cao tăng thêm +1 Tầm Đánh)."
+  },
+  "s13:sorcerer": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 4,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 6,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 8,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s14:cyberboss": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 3,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 4,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      }
+    ]
+  },
+  "s14:cypher": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+23 SMCK, +30 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 23,
+          "ap": 30
+        }
+      },
+      {
+        "count": 4,
+        "label": "+38 SMCK, +50 SMPT",
+        "tier": "silver",
+        "bonus": {
+          "ad": 38,
+          "ap": 50
+        }
+      },
+      {
+        "count": 5,
+        "label": "+52 SMCK, +70 SMPT",
+        "tier": "silver",
+        "bonus": {
+          "ad": 52,
+          "ap": 70
+        }
+      },
+      {
+        "count": 6,
+        "label": "+67 SMCK, +90 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 67,
+          "ap": 90
+        }
+      }
+    ]
+  },
+  "s14:dynamo": {
+    "description": "Sau mỗi 3 giây, đội của bạn nhận thêm Năng Lượng. Tướng Cơ Điện nhận gấp đôi."
+  },
+  "s14:god_of_the_net": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s14:marksman": {
+    "description": "Xạ Thủ nhận thêm SMCK. Sau 8 giây giao tranh, lượng chỉ số cộng thêm tăng gấp đôi.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+14 SMCK",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 14
+        }
+      },
+      {
+        "count": 4,
+        "label": "+26 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 26
+        }
+      }
+    ]
+  },
+  "s14:nitro": {
+    "description": "Mỗi vòng đấu, tướng Chiến Đội độc nhất trao Hợp Kim cho R-080T theo cấp sao (mỗi Hợp Kim cho 14 Máu và 1 SMPT). Đạt 200 Hợp Kim nâng cấp thành T-43X bắn tia laser khổng lồ!"
+  },
+  "s14:slayer": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+11 SMCK",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 11
+        }
+      },
+      {
+        "count": 4,
+        "label": "+30 SMCK",
+        "tier": "silver",
+        "bonus": {
+          "ad": 30
+        }
+      },
+      {
+        "count": 6,
+        "label": "+52 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 52
+        }
+      }
+    ]
+  },
+  "s14:street_demon": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 5,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 7,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 10,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s14:techie": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "20 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 20,
+          "damageAmp": 0.1
+        }
+      },
+      {
+        "count": 4,
+        "label": "50 SMPT",
+        "tier": "silver",
+        "bonus": {
+          "ap": 50,
+          "damageAmp": 0.1
+        }
+      },
+      {
+        "count": 6,
+        "label": "95 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 95,
+          "damageAmp": 0.1
+        }
+      },
+      {
+        "count": 8,
+        "label": "+115 SMPT, +10% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 115.0,
+          "damageAmp": 0.1
+        }
+      }
+    ]
+  },
+  "s15:crystal_gambit": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "mỗi mạng hạ gục; mỗi trận thua",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "VÀ mỗi mạng hạ gục, nhận phần thưởng và đổi sang số đếm mạng hạ gục mới. (Mạng hạ gục: )",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": "+255 Máu, +18% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      },
+      {
+        "count": 10,
+        "label": "+340 Máu, +24% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 340,
+          "damageAmp": 0.24
+        }
+      }
+    ]
+  },
+  "s15:duelist": {
+    "description": "Song Đấu nhận thêm Tốc Độ Đánh sau mỗi đòn đánh, cộng dồn tối đa 12 lần."
+  },
+  "s15:monster_trainer": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s15:the_champ": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:arcanist": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+25 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 25
+        }
+      },
+      {
+        "count": 4,
+        "label": "+50 SMPT",
+        "tier": "silver",
+        "bonus": {
+          "ap": 50
+        }
+      },
+      {
+        "count": 6,
+        "label": "+70 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 70
+        }
+      }
+    ]
+  },
+  "s16:caretaker": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:chainbreaker": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:dark_child": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:emperor": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:eternal": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:immortal": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+450 Máu",
+        "tier": "gold",
+        "bonus": {
+          "hp": 450
+        }
+      }
+    ]
+  },
+  "s16:slayer": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+15 SMCK, +10% HM",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 15,
+          "lifesteal": 0.1
+        }
+      },
+      {
+        "count": 4,
+        "label": "+23 SMCK, +16% HM",
+        "tier": "silver",
+        "bonus": {
+          "ad": 23,
+          "lifesteal": 0.16
+        }
+      },
+      {
+        "count": 6,
+        "label": "+30 SMCK, +20% HM",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 30,
+          "lifesteal": 0.2
+        }
+      }
+    ]
+  },
+  "s16:soulbound": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:star_forger": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:targon": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s16:the_boss": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+337 Máu, +60% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "hp": 337,
+          "attackSpeed": 0.6
+        }
+      }
+    ]
+  },
+  "s16:void": {
+    "description": "Nhận các Đột Biến độc quyền cho tướng Hư Không và tăng Tốc Độ Đánh."
+  },
+  "s17:dark_star": {
+    "description": "Hắc Tinh triệu hồi hố đen nuốt chửng kẻ địch khi còn dưới ngưỡng Máu tối đa và nhận thêm SMCK/SMPT."
+  },
+  "s17:factory_new": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s17:galaxy_hunter": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+30 SMCK",
+        "tier": "gold",
+        "bonus": {
+          "ad": 30
+        }
+      }
+    ]
+  },
+  "s17:oracle": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s17:stargazer": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+85 Máu, +6% ST",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "+170 Máu, +12% ST",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": "+255 Máu, +18% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      },
+      {
+        "count": 8,
+        "label": "+340 Máu, +24% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 340,
+          "damageAmp": 0.24
+        }
+      },
+      {
+        "count": 9,
+        "label": "+500 Máu, +40 SMCK, +50 SMPT, +30% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 500,
+          "ad": 40,
+          "ap": 50,
+          "damageAmp": 0.3
+        }
+      },
+      {
+        "count": 10,
+        "label": "+600 Máu, +48 SMCK, +60 SMPT, +36% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 600,
+          "ad": 48,
+          "ap": 60,
+          "damageAmp": 0.36
+        }
+      }
+    ]
+  },
+  "s18:apex_predator": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s18:avatar": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s18:blackthorn": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+85 Máu, +6% ST",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 4,
+        "label": "+170 Máu, +12% ST",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 6,
+        "label": "+255 Máu, +18% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      }
+    ]
+  },
+  "s18:blossom": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Tinh Linh được nâng cấp, +12% SMCK/SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 220,
+          "ad": 12,
+          "ap": 12
+        }
+      },
+      {
+        "count": 5,
+        "label": "Tinh Linh luôn xuất hiện trong cửa hàng, +30% SMCK/SMPT",
+        "tier": "silver",
+        "bonus": {
+          "hp": 440,
+          "ad": 30,
+          "ap": 30
+        }
+      },
+      {
+        "count": 7,
+        "label": "Nhận 4 vàng sau khi mua Tinh Linh, +55% SMCK/SMPT",
+        "tier": "gold",
+        "bonus": {
+          "hp": 660,
+          "ad": 55,
+          "ap": 55
+        }
+      },
+      {
+        "count": 9,
+        "label": "Bạn có thể mua 2 Tinh Linh mỗi vòng, +65% SMCK/SMPT",
+        "tier": "gold",
+        "bonus": {
+          "hp": 880,
+          "ad": 65,
+          "ap": 65
+        }
+      },
+      {
+        "count": 11,
+        "label": "+1092 Máu, +98 SMCK, +100 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 1092.5,
+          "ad": 97.75,
+          "ap": 100
+        }
+      }
+    ]
+  },
+  "s18:bounty_seeker": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s18:elderwood": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "1 Cây Vỏ Đá và 1 Hoa Sinh Mệnh",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "+170 Máu, +12% ST",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": "và Hộ Vệ Rừng",
+        "tier": "gold",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      },
+      {
+        "count": 9,
+        "label": "Các cây trở thành 2 sao",
+        "tier": "gold",
+        "bonus": {
+          "hp": 340,
+          "damageAmp": 0.24
+        }
+      },
+      {
+        "count": 11,
+        "label": "Các cây trở thành 3 sao và khu rừng được hình thành",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 500,
+          "ad": 40,
+          "ap": 50,
+          "damageAmp": 0.3
+        }
+      }
+    ]
+  },
+  "s18:emerald_aspect": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s18:greenfather": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s18:hunter": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+8 SMCK, +20% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.2,
+          "ad": 8.0
+        }
+      },
+      {
+        "count": 3,
+        "label": "+16 SMCK, +40% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.4,
+          "ad": 16.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+24 SMCK, +60% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 24.0
+        }
+      },
+      {
+        "count": 5,
+        "label": "+32 SMCK, +75% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.75,
+          "ad": 32.0
+        }
+      }
+    ]
+  },
+  "s18:lunar": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 3,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 4,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 5,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "gold",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s18:riftbeast": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Sử Dụng Dấu Ấn Đầu Đàn để trao Bùa Lợi độc nhất cho một tướng Quái Rừng",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "Mỗi 3 giao tranh, cửa hàng tiếp theo của bạn sẽ tràn ngập tướng Quái Rừng.",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": "+255 Máu, +18% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      },
+      {
+        "count": 10,
+        "label": "+2 số lượng tướng tối đa",
+        "tier": "gold",
+        "bonus": {
+          "hp": 340,
+          "damageAmp": 0.24
+        }
+      }
+    ]
+  },
+  "s18:spellweaver": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 4,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 6,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "gold",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      }
+    ]
+  },
+  "s19:arcanist": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 4,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 6,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "gold",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      }
+    ]
+  },
+  "s19:bodyguard": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+25 Giáp, +25 KP, +6% Chống chịu",
+        "tier": "bronze",
+        "bonus": {
+          "mr": 25,
+          "damageReduction": 0.06,
+          "armor": 25
+        }
+      },
+      {
+        "count": 4,
+        "label": "+50 Giáp, +50 KP, +12% Chống chịu",
+        "tier": "silver",
+        "bonus": {
+          "mr": 50,
+          "damageReduction": 0.12,
+          "armor": 50
+        }
+      },
+      {
+        "count": 6,
+        "label": "+75 Giáp, +75 KP, +18% Chống chịu",
+        "tier": "gold",
+        "bonus": {
+          "mr": 75,
+          "damageReduction": 0.18,
+          "armor": 75
+        }
+      }
+    ]
+  },
+  "s19:hitmaker": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+18 SMCK, +8% ST",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 18,
+          "damageAmp": 0.08
+        }
+      },
+      {
+        "count": 4,
+        "label": "+36 SMCK, +16% ST",
+        "tier": "gold",
+        "bonus": {
+          "ad": 36,
+          "damageAmp": 0.16
+        }
+      }
+    ]
+  },
+  "s19:hyperpop": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+8 SMCK, +20% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.2,
+          "ad": 8
+        }
+      },
+      {
+        "count": 3,
+        "label": "+16 SMCK, +40% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.4,
+          "ad": 16
+        }
+      },
+      {
+        "count": 4,
+        "label": "+24 SMCK, +60% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 24
+        }
+      },
+      {
+        "count": 5,
+        "label": "+32 SMCK, +60% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 32
+        }
+      }
+    ]
+  },
+  "s19:indie": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s19:ionic_spark": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+85 Máu, +6% ST",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      },
+      {
+        "count": 5,
+        "label": "+170 Máu, +12% ST",
+        "tier": "silver",
+        "bonus": {
+          "hp": 170,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 7,
+        "label": "+255 Máu, +18% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 255,
+          "damageAmp": 0.18
+        }
+      },
+      {
+        "count": 10,
+        "label": "Người hâm mộ tràn lên sân khấu!",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 340,
+          "damageAmp": 0.24
+        }
+      }
+    ]
+  },
+  "s19:mariachi": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s19:record_mogul": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s19:slayer": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "20% Tốc đánh, 8% Hút máu",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.2,
+          "ad": 8
+        }
+      },
+      {
+        "count": 4,
+        "label": "+16 SMCK, +40% TĐ",
+        "tier": "silver",
+        "bonus": {
+          "attackSpeed": 0.4,
+          "ad": 16
+        }
+      },
+      {
+        "count": 6,
+        "label": "+24 SMCK, +60% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.6,
+          "ad": 24
+        }
+      }
+    ]
+  },
+  "s19:windblessed": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s1:guardian": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 Giáp, +22 KP",
+        "tier": "gold",
+        "bonus": {
+          "armor": 22,
+          "mr": 22
+        }
+      }
+    ]
+  },
+  "s2:berserker": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "45% chém lan hình nón",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 15,
+          "lifesteal": 0.1
+        }
+      },
+      {
+        "count": 6,
+        "label": "+45 SMCK, +20% HM",
+        "tier": "gold",
+        "bonus": {
+          "ad": 45,
+          "lifesteal": 0.2
+        }
+      }
+    ]
+  },
+  "s2:druid": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+120 Máu, +15% HM",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 120,
+          "lifesteal": 0.15
+        }
+      }
+    ]
+  },
+  "s2:light": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+18% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.18
+        }
+      },
+      {
+        "count": 6,
+        "label": "+35% TĐ & hồi 20% Máu",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.35
+        }
+      },
+      {
+        "count": 9,
+        "label": "+55% TĐ & hồi 20% Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.55
+        }
+      }
+    ]
+  },
+  "s2:mage": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "50% tung chiêu kép",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 15
+        }
+      },
+      {
+        "count": 6,
+        "label": "+45 SMPT",
+        "tier": "gold",
+        "bonus": {
+          "ap": 45
+        }
+      }
+    ]
+  },
+  "s3:cybernetic": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+18 SMCK, +8% ST",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 18,
+          "damageAmp": 0.08
+        }
+      },
+      {
+        "count": 6,
+        "label": "+36 SMCK, +16% ST",
+        "tier": "gold",
+        "bonus": {
+          "ad": 36,
+          "damageAmp": 0.16
+        }
+      }
+    ]
+  },
+  "s3:dark_star": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+22 SMPT, +1 Mana/s",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 22,
+          "manaPerSec": 1
+        }
+      },
+      {
+        "count": 4,
+        "label": "+44 SMPT, +2 Mana/s",
+        "tier": "silver",
+        "bonus": {
+          "ap": 44,
+          "manaPerSec": 2
+        }
+      },
+      {
+        "count": 6,
+        "label": "+66 SMPT, +3 Mana/s",
+        "tier": "gold",
+        "bonus": {
+          "ap": 66,
+          "manaPerSec": 3
+        }
+      },
+      {
+        "count": 8,
+        "label": "+88 SMPT, +4 Mana/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 88,
+          "manaPerSec": 4
+        }
+      }
+    ]
+  },
+  "s3:paragon": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+85 Máu, +6% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 85,
+          "damageAmp": 0.06
+        }
+      }
+    ]
+  },
+  "s4:boss": {
+    "description": "Khi Sett lần đầu xuống dưới 40% Máu, hắn rời giao tranh để gập bụng. Mỗi cú gập bụng hồi 15% Máu tối đa và tăng 20% Tốc Độ Đánh."
+  },
+  "s4:brawler": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "400 Máu và 10% SMCK",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 400.0,
+          "ad": 10.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+750 Máu, +22 SMCK",
+        "tier": "gold",
+        "bonus": {
+          "hp": 750.0,
+          "ad": 22.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+1150 Máu, +45 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 1150.0,
+          "ad": 45.0
+        }
+      },
+      {
+        "count": 8,
+        "label": "+1700 Máu, +80 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 1700.0,
+          "ad": 80.0
+        }
+      }
+    ]
+  },
+  "s4:cultist": {
+    "description": "Khi cả đội mất 50% tổng lượng Máu, Galio sẽ được hiệu triệu giáng xuống nhóm đông kẻ địch nhất và Làm Choáng chúng. Sức mạnh của Galio tăng theo tổng cấp sao Cuồng Giáo."
+  },
+  "s4:divine": {
+    "description": "Sau 6 đòn đánh hoặc khi Máu xuống dưới 50%, tướng Thánh Thần loại bỏ khống chế và thăng hoa, nhận Chống Chịu và gây thêm sát thương chuẩn trong 4 giây."
+  },
+  "s4:elderwood": {
+    "description": "Sau mỗi 2 giây, tất cả tướng Thần Rừng tăng kích cỡ và nhận thêm chỉ số Giáp, Kháng Phép, SMCK và SMPT. Cộng dồn tối đa 5 lần.",
+    "tiers": [
+      {
+        "count": 3,
+        "label": "15 Giáp KP, 8 SMCK SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "armor": 15.0,
+          "mr": 15.0,
+          "ad": 8.0,
+          "ap": 8.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+18 SMCK, +18 SMPT, +30 Giáp, +30 KP",
+        "tier": "gold",
+        "bonus": {
+          "armor": 30.0,
+          "mr": 30.0,
+          "ad": 18.0,
+          "ap": 18.0
+        }
+      },
+      {
+        "count": 9,
+        "label": "+35 SMCK, +35 SMPT, +55 Giáp, +55 KP",
+        "tier": "prismatic",
+        "bonus": {
+          "armor": 55.0,
+          "mr": 55.0,
+          "ad": 35.0,
+          "ap": 35.0
+        }
+      }
+    ]
+  },
+  "s4:fortune": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Kích hoạt Thần Tài (3)",
+        "tier": "bronze",
+        "bonus": {}
+      },
+      {
+        "count": 6,
+        "label": "Kích hoạt Thần Tài (6)",
+        "tier": "prismatic",
+        "bonus": {}
+      },
+      {
+        "count": 10,
+        "label": "Kích hoạt Thần Tài (10)",
+        "tier": "prismatic",
+        "bonus": {}
+      }
+    ]
+  },
+  "s4:mage": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+10 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 10.0
+        }
+      },
+      {
+        "count": 5,
+        "label": "+30 SMPT",
+        "tier": "gold",
+        "bonus": {
+          "ap": 30.0
+        }
+      },
+      {
+        "count": 7,
+        "label": "+60 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 60.0
+        }
+      },
+      {
+        "count": 10,
+        "label": "+100 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 100.0
+        }
+      }
+    ]
+  },
+  "s4:ninja": {
+    "description": "Nhẫn Giả nhận thêm SMCK và SMPT. Đặc tính này chỉ kích hoạt khi có đúng 1 hoặc 4 tướng Nhẫn Giả khác nhau.",
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+45 SMCK, +45 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 45.0,
+          "ap": 45.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+120 SMCK, +120 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 120.0,
+          "ap": 120.0
+        }
+      }
+    ]
+  },
+  "s4:sharpshooter": {
+    "description": "Đòn đánh và kỹ năng của tướng Thiện Xạ nảy bật vào những mục tiêu cạnh đó với sát thương giảm dần theo từng lần nảy."
+  },
+  "s4:spirit": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "15% Tốc đánh",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.15
+        }
+      },
+      {
+        "count": 4,
+        "label": "+30% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.3
+        }
+      },
+      {
+        "count": 6,
+        "label": "+50% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.5
+        }
+      }
+    ]
+  },
+  "s4:vanguard": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+100 Giáp, +20 KP",
+        "tier": "bronze",
+        "bonus": {
+          "armor": 100.0,
+          "mr": 20.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+220 Giáp, +40 KP",
+        "tier": "gold",
+        "bonus": {
+          "armor": 220.0,
+          "mr": 40.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+400 Giáp, +65 KP",
+        "tier": "prismatic",
+        "bonus": {
+          "armor": 400.0,
+          "mr": 65.0
+        }
+      },
+      {
+        "count": 8,
+        "label": "+700 Giáp, +100 KP",
+        "tier": "prismatic",
+        "bonus": {
+          "armor": 700.0,
+          "mr": 100.0
+        }
+      }
+    ]
+  },
+  "s4:warlord": {
+    "description": "Chiến Tướng nhận thêm Máu và SMPT. Mỗi lần thắng giao tranh sẽ cường hóa chỉ số này thêm 10%, cộng dồn tối đa 5 lần.",
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+250 Máu, +25 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 250.0,
+          "ap": 25.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+500 Máu, +50 SMPT",
+        "tier": "gold",
+        "bonus": {
+          "hp": 500.0,
+          "ap": 50.0
+        }
+      },
+      {
+        "count": 9,
+        "label": "+850 Máu, +85 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 850.0,
+          "ap": 85.0
+        }
+      },
+      {
+        "count": 11,
+        "label": "+1400 Máu, +140 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 1400.0,
+          "ap": 140.0
+        }
+      }
+    ]
+  },
+  "s5:abomination": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "+90 Máu, +7 SMCK",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 90.0,
+          "ad": 7.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+150 Máu, +9 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 150.0,
+          "ad": 9.0
+        }
+      },
+      {
+        "count": 5,
+        "label": "+200 Máu, +11 SMCK",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 200.0,
+          "ad": 11.0
+        }
+      }
+    ]
+  },
+  "s5:caretaker": {
+    "description": "Luyện Rồng triển khai 1 Rồng Bé Bỏng nhận 100% Tốc Độ Đánh của chủ nhân và hồi 40 Năng Lượng khi bị hạ gục.",
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+40% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.4
+        }
+      }
+    ]
+  },
+  "s5:cavalier": {
+    "description": "Nội Tại: Kỵ Sĩ lao nhanh đến kẻ địch khi di chuyển và được tăng Chống Chịu. Khi bắt đầu giao tranh và sau mỗi lần xung phong, hiệu ứng nhân đôi trong 4 giây."
+  },
+  "s5:dawnbringer": {
+    "description": "Một lần mỗi giao tranh khi còn dưới 50% Máu, Thần Sứ hồi máu nhanh chóng và tất cả Thần Sứ đồng minh nhận thêm sát thương cộng thêm."
+  },
+  "s5:draconic": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Kích hoạt Long Tộc (3)",
+        "tier": "bronze",
+        "bonus": {}
+      },
+      {
+        "count": 5,
+        "label": "+300 Máu",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 300.0
+        }
+      }
+    ]
+  },
+  "s5:forgotten": {
+    "description": "Tướng Suy Vong nhận SMCK và SMPT cộng thêm. Mỗi giao tranh chiến thắng cường hóa chỉ số thêm 10%, cộng dồn tối đa 5 lần."
+  },
+  "s5:inanimate": {
+    "description": "Bắt đầu giao tranh: Gwen hiệu triệu Sương Lam Bất Bại trên các ô liền kề trong 8 giây, ban cho đồng minh bên trong 30% Chống Chịu."
+  },
+  "s5:nightbringer": {
+    "description": "Khi lần đầu xuống dưới 50% Máu, tướng Ma Sứ nhận Lá Chắn trong 8 giây và được tăng sát thương cộng thêm."
+  },
+  "s5:ranger": {
+    "description": "Cung Thủ nhận bùa lợi tăng mạnh Tốc Độ Đánh, bật tắt mỗi 4 giây.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+25% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.25
+        }
+      },
+      {
+        "count": 4,
+        "label": "+45% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.45
+        }
+      },
+      {
+        "count": 6,
+        "label": "+65% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.65
+        }
+      }
+    ]
+  },
+  "s5:renewer": {
+    "description": "Tướng Tái Tạo hồi lại một phần Máu tối đa mỗi giây. Nếu Máu đầy, thay vào đó hồi Năng Lượng."
+  },
+  "s5:revenant": {
+    "description": "Tà Thần hồi sinh khi tử trận lần đầu mỗi giao tranh. Sau khi hồi sinh, nhận và gây thêm 25% sát thương."
+  },
+  "s5:skirmisher": {
+    "description": "Bắt đầu giao tranh: Tướng Chiến Binh nhận một Lá Chắn và tăng thêm Sức Mạnh Công Kích mỗi giây.",
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Lá Chắn 20% Máu tối đa, +4 SMCK/s",
+        "tier": "bronze",
+        "bonus": {
+          "ad": 4.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "Lá Chắn 40% Máu tối đa, +10 SMCK/s",
+        "tier": "gold",
+        "bonus": {
+          "ad": 10.0
+        }
+      },
+      {
+        "count": 8,
+        "label": "Lá Chắn 60% Máu tối đa, +18 SMCK/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 18.0
+        }
+      },
+      {
+        "count": 10,
+        "label": "Lá Chắn 100% Máu tối đa, +35 SMCK/s",
+        "tier": "prismatic",
+        "bonus": {
+          "ad": 35.0
+        }
+      }
+    ]
+  },
+  "s5:spellweaver": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+3 SMPT",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 3.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+6 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 6.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+20 SMPT",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 20.0
+        }
+      }
+    ]
+  },
+  "s6:assassin": {
+    "description": "Nội Tại: Khi giao tranh bắt đầu, Sát Thủ nhảy ra hàng sau kẻ địch. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng."
+  },
+  "s6:bodyguard": {
+    "tiers": [
+      {
+        "count": 2,
+        "label": "80 Giáp, 200 Lá Chắn",
+        "tier": "bronze",
+        "bonus": {
+          "armor": 80.0,
+          "shield": 200.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "160 Giáp, 400 Lá Chắn",
+        "tier": "gold",
+        "bonus": {
+          "armor": 160.0,
+          "shield": 400.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "250 Giáp, 800 Lá Chắn",
+        "tier": "gold",
+        "bonus": {
+          "armor": 250.0,
+          "shield": 800.0
+        }
+      },
+      {
+        "count": 8,
+        "label": "+400 Giáp, +1800 Khiên",
+        "tier": "prismatic",
+        "bonus": {
+          "armor": 400.0,
+          "shield": 1800.0
+        }
+      }
+    ]
+  },
+  "s6:challenger": {
+    "description": "Tướng Thách Đấu nhận thêm Tốc Độ Đánh. Khi tham gia hạ gục, lướt tới mục tiêu mới và nhân đôi Tốc Độ Đánh trong 2.5 giây."
+  },
+  "s6:chemtech": {
+    "description": "Khi xuống dưới 75% Máu, tướng Hóa Kỹ nhận thêm Tốc Độ Đánh, 20% Giảm Sát Thương và hồi Máu tối đa mỗi giây trong 8 giây."
+  },
+  "s6:clockwork": {
+    "description": "Đội của bạn được tăng Tốc Độ Đánh cơ bản và cộng thêm với mỗi Lõi Công Nghệ đã kích hoạt."
+  },
+  "s6:enforcer": {
+    "description": "Đầu trận, Cảnh Binh làm choáng kẻ địch có nhiều Máu nhất trong 4 giây hoặc cho đến khi mục tiêu mất 40% Máu tối đa (không tác dụng lên mục tiêu miễn khống chế).",
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Kích hoạt Cảnh Binh (3)",
+        "tier": "gold",
+        "bonus": {}
+      },
+      {
+        "count": 5,
+        "label": "+60% TĐ",
+        "tier": "prismatic",
+        "bonus": {
+          "attackSpeed": 0.6
+        }
+      }
+    ]
+  },
+  "s6:hextech": {
+    "description": "Bắt đầu giao tranh và mỗi 4 giây sau đó, Lõi Công Nghệ phát xung điện tạo Lá Chắn trong 4 giây cho tướng Công Nghệ đồng minh; khi có khiên, đòn đánh gây thêm sát thương phép."
+  },
+  "s6:rival": {
+    "description": "Chỉ kích hoạt khi có đúng 1 Đối Thủ trên sân. Vi được giảm năng lượng tối đa; Jinx nhận 40% Tốc Độ Đánh trong 3 giây sau khi tham gia hạ gục."
+  },
+  "s6:scholar": {
+    "description": "Toàn đội nhận thêm Năng Lượng mỗi 2 giây."
+  },
+  "s6:socialite": {
+    "description": "Thần Tượng tạo 1 ô hào quang trên sân đấu. Đơn vị đứng trên ô này nhận thêm sát thương, Năng Lượng mỗi giây và Hút Máu Toàn Phần."
+  },
+  "s7:assassin": {
+    "description": "Nội Tại: Nhảy ra hàng sau kẻ địch khi giao tranh bắt đầu. Kỹ năng có thể chí mạng và nhận thêm Tỉ Lệ & Sát Thương Chí Mạng."
+  },
+  "s7:bard": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "Kích hoạt Nhạc Công (1)",
+        "tier": "gold",
+        "bonus": {}
+      }
+    ]
+  },
+  "s7:cavalier": {
+    "description": "Nội Tại: Kỵ Sĩ lao nhanh đến kẻ địch, nhận thêm Giáp và Kháng Phép. Đầu giao tranh và sau mỗi lần xung phong, chỉ số này nhân đôi trong 4 giây."
+  },
+  "s7:dragon": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "+450 Máu cho Rồng",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 450
+        }
+      },
+      {
+        "count": 2,
+        "label": "+25 Giáp & Kháng phép cho Rồng",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 450,
+          "armor": 25,
+          "mr": 25
+        }
+      },
+      {
+        "count": 3,
+        "label": "+12% Khuếch đại ST cho Rồng",
+        "tier": "silver",
+        "bonus": {
+          "hp": 450,
+          "armor": 25,
+          "mr": 25,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 4,
+        "label": "+630 Máu, +25 Giáp, +25 KP, +12% ST",
+        "tier": "gold",
+        "bonus": {
+          "hp": 630,
+          "armor": 25,
+          "mr": 25,
+          "damageAmp": 0.12
+        }
+      },
+      {
+        "count": 5,
+        "label": "+20% Tốc đánh cho Rồng",
+        "tier": "gold",
+        "bonus": {
+          "hp": 630,
+          "armor": 25,
+          "mr": 25,
+          "damageAmp": 0.12,
+          "attackSpeed": 0.2
+        }
+      },
+      {
+        "count": 6,
+        "label": "+680 Máu, +45% TĐ, +30 Giáp, +30 KP, +37% ST",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 680,
+          "armor": 30,
+          "mr": 30,
+          "damageAmp": 0.37,
+          "attackSpeed": 0.45
+        }
+      }
+    ]
+  },
+  "s7:dragonmancer": {
+    "description": "Chọn 1 Thần Long Đại Hiệp nhận lượng lớn Máu và SMPT, tăng thêm 10% với mỗi cấp sao của các Chiến Binh Rồng."
+  },
+  "s7:guardian": {
+    "description": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Hộ Pháp tạo Lá Chắn theo Máu tối đa cho bản thân và đồng minh gần nhất (lá chắn cộng dồn)."
+  },
+  "s7:jade": {
+    "description": "Triệu hồi Tượng Ngọc trên sân. Đầu giao tranh, đồng minh đứng cạnh tượng được hồi Máu tối đa mỗi giây và nhận thêm Tốc Độ Đánh."
+  },
+  "s7:starcaller": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "Kích hoạt Tinh Nữ (1)",
+        "tier": "gold",
+        "bonus": {}
+      }
+    ]
+  },
+  "s7:tempest": {
+    "description": "Sau 8 giây, sấm sét giáng xuống chiến trường làm choáng kẻ địch trong 1 giây, gây sát thương chuẩn theo Máu tối đa và tăng Tốc Độ Đánh cho tướng Lôi Long."
+  },
+  "s7:warrior": {
+    "description": "Chiến Binh có 50% tỉ lệ cường hóa đòn đánh kế tiếp gây thêm sát thương vật lý."
+  },
+  "s7:whispers": {
+    "description": "Sát thương từ Ám Long giảm 40% Giáp và Kháng Phép kẻ địch trong 6 giây, đồng thời tích cộng dồn SMCK và SMPT cho tướng Ám Long."
+  },
+  "s8:admin": {
+    "description": "A.D.M.I.N. kích hoạt chương trình tăng chỉ số đặc biệt cho đội. Mốc cao khuếch đại toàn bộ hiệu ứng.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "Kích hoạt chương trình A.D.M.I.N.",
+        "tier": "bronze",
+        "bonus": {
+          "ap": 15.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "Thêm hiệu quả & +30% sức mạnh",
+        "tier": "gold",
+        "bonus": {
+          "ap": 30.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "Tăng thêm +180% toàn bộ hiệu ứng",
+        "tier": "prismatic",
+        "bonus": {
+          "ap": 60.0
+        }
+      }
+    ]
+  },
+  "s8:brawler": {
+    "description": "Đấu Sĩ nhận thêm Máu tối đa theo từng mốc kích hoạt."
+  },
+  "s8:corrupted": {
+    "tiers": [
+      {
+        "count": 1,
+        "label": "Kích hoạt Hắc Hóa (1)",
+        "tier": "gold",
+        "bonus": {}
+      }
+    ]
+  },
+  "s8:duelist": {
+    "description": "Nội Tại: Tăng tốc độ di chuyển. Đòn đánh của tướng Song Đấu cộng dồn Tốc Độ Đánh tối đa 12 lần.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+5% TĐ mỗi cộng dồn",
+        "tier": "bronze",
+        "bonus": {}
+      },
+      {
+        "count": 4,
+        "label": "+9% TĐ mỗi cộng dồn",
+        "tier": "gold",
+        "bonus": {}
+      },
+      {
+        "count": 6,
+        "label": "+15% TĐ & +10% Chống chịu",
+        "tier": "prismatic",
+        "bonus": {
+          "damageReduction": 0.1
+        }
+      },
+      {
+        "count": 8,
+        "label": "+24% TĐ & +20% Chống chịu",
+        "tier": "prismatic",
+        "bonus": {
+          "damageReduction": 0.2
+        }
+      }
+    ]
+  },
+  "s8:hacker": {
+    "description": "Tin Tặc nhận Hút Máu Toàn Phần và triệu hồi H4ckerr!m kéo 1 đồng minh ra hàng sau địch (không thể chọn làm mục tiêu trong 2 giây đầu)."
+  },
+  "s8:mascot": {
+    "description": "Đội bạn hồi Máu tối đa mỗi 2 giây; Linh Vật được hồi gấp đôi. Khi bị hạ, Linh Vật cổ vũ tăng thêm hồi máu cho toàn đội.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "Hồi 1.5% Máu mỗi 2s",
+        "tier": "bronze",
+        "bonus": {
+          "hp": 80.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "Hồi 3.5% Máu mỗi 2s",
+        "tier": "gold",
+        "bonus": {
+          "hp": 180.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "Hồi 6% Máu mỗi 2s",
+        "tier": "prismatic",
+        "bonus": {
+          "hp": 320.0
+        }
+      }
+    ]
+  },
+  "s8:ox_force": {
+    "description": "Tướng Ngưu Binh nhận thêm Giáp và Kháng Phép. Lần đầu nhận sát thương chí mạng sẽ giữ lại 1 Máu và bất tử trong 1.5 giây.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+15 Giáp, +15 KP",
+        "tier": "bronze",
+        "bonus": {
+          "armor": 15.0,
+          "mr": 15.0
+        }
+      },
+      {
+        "count": 4,
+        "label": "+35 Giáp, +35 KP",
+        "tier": "gold",
+        "bonus": {
+          "armor": 35.0,
+          "mr": 35.0
+        }
+      },
+      {
+        "count": 6,
+        "label": "+75 Giáp, +75 KP",
+        "tier": "prismatic",
+        "bonus": {
+          "armor": 75.0,
+          "mr": 75.0
+        }
+      }
+    ]
+  },
+  "s8:prankster": {
+    "description": "Một lần mỗi giao tranh khi xuống dưới 50% Máu, Siêu Lừa tạo hình nhân thế mạng, lướt tới vị trí an toàn và hồi Máu. Hình nhân vỡ sẽ làm choáng kẻ địch trong 1.5 giây.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "Tạo hình nhân & hồi 150 Máu",
+        "tier": "bronze",
+        "bonus": {}
+      },
+      {
+        "count": 3,
+        "label": "Tạo hình nhân & hồi 250 Máu",
+        "tier": "gold",
+        "bonus": {}
+      },
+      {
+        "count": 4,
+        "label": "Tạo hình nhân & hồi 400 Máu",
+        "tier": "prismatic",
+        "bonus": {}
+      }
+    ]
+  },
+  "s8:supers": {
+    "tiers": [
+      {
+        "count": 3,
+        "label": "Kích hoạt Siêu Nhân (3)",
+        "tier": "gold",
+        "bonus": {}
+      }
+    ]
+  },
+  "s8:sureshot": {
+    "description": "Bắt đầu giao tranh: Xạ Kích nhận thêm SMCK ngay lập tức và cộng dồn mỗi 4 giây."
+  },
+  "s9:bastion": {
+    "description": "Can Trường nhận thêm Giáp và Kháng Phép. Hiệu ứng tăng thêm 100% trong 10 giây đầu giao tranh."
+  },
+  "s9:bruiser": {
+    "description": "Toàn đội nhận 100 Máu tối đa. Đấu Sĩ nhận thêm lượng Máu tối đa lớn theo từng mốc."
+  },
+  "s9:challenger": {
+    "description": "Thách Đấu nhận thêm Tốc Độ Đánh. Khi mục tiêu bị hạ gục, lướt tới mục tiêu mới và tăng 50% Tốc Độ Đánh cộng thêm trong 2.5 giây.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+25% TĐ",
+        "tier": "bronze",
+        "bonus": {
+          "attackSpeed": 0.25
+        }
+      },
+      {
+        "count": 4,
+        "label": "+40% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.4
+        }
+      },
+      {
+        "count": 6,
+        "label": "+55% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.55
+        }
+      },
+      {
+        "count": 8,
+        "label": "+70% TĐ",
+        "tier": "gold",
+        "bonus": {
+          "attackSpeed": 0.7
+        }
+      }
+    ]
+  },
+  "s9:empress": {
+    "description": "Khi Bel'Veth hạ gục kẻ địch, chúng để lại San Hô Hư Không. San Hô đầu tăng 50% Máu tối đa, các San Hô sau hồi 20% Máu tối đa."
+  },
+  "s9:invoker": {
+    "description": "Mỗi 3 giây, đội của bạn nhận thêm Năng Lượng. Hiệu Triệu Nhân nhận thêm Năng Lượng cộng thêm."
+  },
+  "s9:ionia": {
+    "description": "Mỗi tướng Ionia có hiệu ứng riêng. Sau mỗi 4 giây, các tướng Ionia được thức tỉnh lên dạng linh hồn, nhận Năng Lượng và gấp đôi chỉ số thưởng trong 4 giây."
+  },
+  "s9:rogue": {
+    "description": "Khi còn dưới 50% Máu, Vô Pháp trở nên không thể chỉ định trong thoáng chốc và lướt tới hàng sau địch trong 4 ô, gây chảy máu sát thương phép trong 4 giây.",
+    "tiers": [
+      {
+        "count": 2,
+        "label": "+60% Chống chịu",
+        "tier": "bronze",
+        "bonus": {
+          "damageReduction": 0.6
+        }
+      },
+      {
+        "count": 4,
+        "label": "+60% Chống chịu",
+        "tier": "gold",
+        "bonus": {
+          "damageReduction": 0.6
+        }
+      }
+    ]
+  },
+  "s9:shurima": {
+    "description": "Mỗi 4 giây, tướng Shurima hồi 5% Máu tối đa. Sau 8 giây, tướng Shurima được Thăng Hoa nhận thêm 20% Máu tối đa và 35% Tốc Độ Đánh."
+  },
+  "s9:slayer": {
+    "description": "Tướng Đồ Tể nhận thêm Hút Máu Toàn Phần và Khuếch Đại Sát Thương (nhân đôi khi mục tiêu còn dưới 66% Máu)."
+  },
+  "s9:strategist": {
+    "description": "Đầu giao tranh: Đồng minh ở 2 hàng đầu nhận Lá Chắn trong 15 giây; đồng minh ở 2 hàng sau nhận thêm Sức Mạnh Phép Thuật."
+  },
+  "s9:void": {
+    "description": "Nhận trứng Hư Không nở ra quái vật hất tung kẻ địch liền kề (Cá Hư Không / Sứ Giả Khe Nứt / Baron Nashor). Mỗi cấp sao Hư Không tăng 25% Máu và SMPT cho quái vật."
+  }
+}

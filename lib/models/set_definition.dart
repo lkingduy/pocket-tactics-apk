@@ -353,7 +353,15 @@ enum AbilityEffectType {
   buffAs,
   buffStats,
   debuffResists,
-  burnWound;
+  burnWound,
+  dotDamage,
+  damageReductionBuff,
+  allyShield,
+  allyMaxHpBuff,
+  ccImmune,
+  invulnerableParry,
+  allyRevive,
+  allyBuffStats;
 
   static AbilityEffectType fromString(String value) {
     return switch (value) {
@@ -381,6 +389,14 @@ enum AbilityEffectType {
       'buffStats' => AbilityEffectType.buffStats,
       'debuffResists' => AbilityEffectType.debuffResists,
       'burnWound' => AbilityEffectType.burnWound,
+      'dotDamage' => AbilityEffectType.dotDamage,
+      'damageReductionBuff' => AbilityEffectType.damageReductionBuff,
+      'allyShield' => AbilityEffectType.allyShield,
+      'allyMaxHpBuff' => AbilityEffectType.allyMaxHpBuff,
+      'ccImmune' => AbilityEffectType.ccImmune,
+      'invulnerableParry' => AbilityEffectType.invulnerableParry,
+      'allyRevive' => AbilityEffectType.allyRevive,
+      'allyBuffStats' => AbilityEffectType.allyBuffStats,
       _ => AbilityEffectType.damage,
     };
   }

@@ -63,7 +63,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -110,7 +110,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -133,7 +133,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "175 Máu",
+          "label": "+85 Máu, +6% ST",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -142,7 +142,7 @@
         },
         {
           "count": 4,
-          "label": "350 Máu; Hiệu ứng sẽ mạnh hơn 1.3",
+          "label": "+170 Máu, +12% ST",
           "tier": "silver",
           "bonus": {
             "hp": 170,
@@ -151,7 +151,7 @@
         },
         {
           "count": 6,
-          "label": "600 Máu; Hiệu ứng sẽ mạnh hơn 1.5",
+          "label": "+255 Máu, +18% ST",
           "tier": "gold",
           "bonus": {
             "hp": 255,
@@ -215,7 +215,7 @@
         },
         {
           "count": 11,
-          "label": "Tinh Linh tràn ngập sức mạnh, +100% SMCK/SMPT",
+          "label": "+1092 Máu, +98 SMCK, +100 SMPT",
           "tier": "prismatic",
           "bonus": {
             "hp": 1092.5,
@@ -240,7 +240,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -430,7 +430,7 @@
         },
         {
           "count": 5,
-          "label": "Có thêm Cây Vỏ Đá thứ hai và các Cây Vỏ Đá nhận 125 Máu",
+          "label": "+170 Máu, +12% ST",
           "tier": "silver",
           "bonus": {
             "hp": 170,
@@ -484,7 +484,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -615,7 +615,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 85,
@@ -638,7 +638,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "20% SMCK",
+          "label": "+8 SMCK, +20% TĐ",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.2,
@@ -647,7 +647,7 @@
         },
         {
           "count": 3,
-          "label": "30% SMCK",
+          "label": "+16 SMCK, +40% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.4,
@@ -656,7 +656,7 @@
         },
         {
           "count": 4,
-          "label": "45% SMCK",
+          "label": "+24 SMCK, +60% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.6,
@@ -665,7 +665,7 @@
         },
         {
           "count": 5,
-          "label": "60% SMCK",
+          "label": "+32 SMCK, +75% TĐ",
           "tier": "gold",
           "bonus": {
             "attackSpeed": 0.75,
@@ -837,7 +837,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "1.1 Tốc đánh, 7% SMPT",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -846,7 +846,7 @@
         },
         {
           "count": 3,
-          "label": "1.1 Tốc đánh, 12% SMPT",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -855,7 +855,7 @@
         },
         {
           "count": 4,
-          "label": "1.1 Tốc đánh, 16% SMPT",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 66,
@@ -864,7 +864,7 @@
         },
         {
           "count": 5,
-          "label": "1.2 Tốc đánh, 20% SMPT",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "gold",
           "bonus": {
             "ap": 88,
@@ -1068,7 +1068,7 @@
         },
         {
           "count": 7,
-          "label": "Khi bắt đầu giao tranh và mỗi 5 giây, tướng Quái Rừng tăng trưởng và nhận 4% SMCK 4% SMPT 1.1 Tốc đánh +5 Giáp +5 Kháng phép +50 Máu +1",
+          "label": "+255 Máu, +18% ST",
           "tier": "gold",
           "bonus": {
             "hp": 255,
@@ -1162,7 +1162,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "10% SMPT, +1% SMPT mỗi lần thi triển",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -1171,7 +1171,7 @@
         },
         {
           "count": 4,
-          "label": "30% SMPT, +1% SMPT mỗi lần thi triển",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -1180,7 +1180,7 @@
         },
         {
           "count": 6,
-          "label": "55% SMPT, +2% SMPT mỗi lần thi triển",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "gold",
           "bonus": {
             "ap": 66,
@@ -1543,7 +1543,7 @@
         "type": "knockupSlam",
         "description": "Nội Tại: Mỗi giây, hồi lại 455/682.5/1023.8 Máu và gây 455/682.5/1023.8 sát thương phép lên kẻ địch trong phạm vi 3 ô.\r\\n\r\\nKích Hoạt: Gây 455/682.5/1023.8 sát thương phép lên kẻ địch trong phạm vi 3 ô và Làm Choáng chúng trong 3 giây, tăng thành giây nếu mục tiêu đang bị Thiêu Đốt.\r\\n\r\\nThiêu Đốt: Gây sát thương chuẩn mỗi giây theo Máu tối đa của mục tiêu.",
         "power": 455,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "stun",
         "ccDuration": 1.25,
@@ -1928,6 +1928,12 @@
           195.0,
           292.5,
           438.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -1974,6 +1980,12 @@
           345.0,
           517.5,
           776.2
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2150,7 +2162,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.35,
         "vfxStyle": "default",
         "starScaling": [
@@ -2236,7 +2248,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thu Hoạch",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Giảm Kháng Phép của 3 kẻ địch gần nhất đi. Sau đó hút sinh lực từ chúng trong 3 giây, hồi 345/517.5/776.2 Máu và gây 345/517.5/776.2 sát thương phép lên mỗi mục tiêu trong suốt thời gian hiệu lực.",
         "power": 345,
         "isMagic": true,
@@ -2430,7 +2442,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Hạt Hư Hỏng",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Lá chắn từ Kỹ Năng này có thể chí mạng với Chuẩn Xác.\r\\n\r\\nKích Hoạt: Trao cho 660/990/1485 đồng minh 660/990/1485 Lá Chắn và 600/900/1350 Khuếch Đại Sát Thương trong 660/990/1485 giây. Sau đó gây 600/900/1350 sát thương phép lên kẻ địch liền kề họ. Sau khi thi triển lần, cũng sẽ cho mục tiêu cộng dồn Tốc Độ Đánh.",
         "power": 600,
         "isMagic": true,
@@ -2758,7 +2770,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 431.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
@@ -2791,7 +2803,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Ảo Ảnh",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Sau giao tranh người chơi, LeBlanc mạnh nhất của bạn có 30 cơ hội tạo ra 1 bản sao của một đồng minh trên bàn của bạn, tăng thêm 30 cho mỗi lần hạ gục.\r\\n\r\\nKích Hoạt: Phóng 1 ảo ảnh vào mục tiêu hiện tại, gây 265/397.5/596.2 sát thương phép và 265/397.5/596.2 sát thương lên những kẻ địch liền kề.",
         "power": 265,
         "isMagic": true,
@@ -3046,6 +3058,12 @@
           600.0,
           900.0,
           1350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3072,7 +3090,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Võ Thuật Wuju",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội Tại: Mỗi đòn đánh thứ 3 là một cú Chém Đôi. Tham gia hạ gục sẽ tăng tốc độ di chuyển.\r\\n\r\\nThích Ứng: Cú Chém Đôi cho Tốc Độ Đánh cộng dồn.\r\\n\r\\nThích Ứng: Cú Chém Đôi gây sát thương cộng thêm và hồi máu.",
         "power": 345,
         "isMagic": false,
@@ -3792,7 +3810,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Gươm Boomerang",
-        "type": "spinWhirlwind",
+        "type": "multiShot",
         "description": "Ném một phi tiêu chữ thập lớn gây 455/682.5/1023.8 sát thương vật lý lên mục tiêu hiện tại và nảy 3 lần giữa các kẻ địch ở gần, gây 455/682.5/1023.8 sát thương vật lý mỗi lần nảy. Khi kỹ năng này hạ gục một kẻ địch, nảy thêm lần nữa.",
         "power": 455,
         "isMagic": false,
@@ -3926,7 +3944,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Nấm Nhỏ Nấm To",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Ném 2 cụm nấm gây 265/397.5/596.2 sát thương phép lên 3 kẻ địch gần nhất. Sau đó ném 1 cây nấm khổng lồ gây 265/397.5/596.2 sát thương phép lên mục tiêu.\r\\n\r\\nMỗi lần thi triển có 30 cơ hội tìm thêm một cây nấm có thể thu thập để nhận hiệu ứng thưởng.\r\\n\r\\nĐỏ: Lượt Đổi \\nXanh Lá: 265/397.5/596.2 Máu Linh Thú \\nVàng: XP.",
         "power": 265,
         "isMagic": true,
@@ -4295,7 +4313,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Kết Linh Thành Châu",
-        "type": "spinWhirlwind",
+        "type": "multiShot",
         "description": "Lướt và phóng một quả cầu vào mục tiêu hiện tại, gây 265/397.5/596.2 sát thương vật lý và tách ra, gây 265/397.5/596.2 sát thương vật lý lên 3 kẻ địch ở gần.",
         "power": 265,
         "isMagic": false,
@@ -4358,6 +4376,12 @@
           455.0,
           682.5,
           1023.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     }

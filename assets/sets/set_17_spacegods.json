@@ -354,7 +354,7 @@
     {
       "id": "dark_star",
       "name": "Hắc Tinh",
-      "description": "Tướng Hắc Tinh triệu hồi một hố đen nuốt chửng kẻ địch khi chúng còn % 8% máu tối đa. VÀ họ nhận được 45% SMCK/SMPT. VÀ tướng Hắc Tinh mạnh nhất hóa siêu khổng lồ, nhận thêm 70% hiệu ứng từ Hắc Tinh, đồng thời tạo ra 2 Hố Đen Vũ Trụ nhỏ. Tất cả tướng Hắc Tinh sẽ hóa siêu khổng lồ. Ở cấp 10, NUỐT CHỬNG TẤT CẢ.",
+      "description": "Hắc Tinh triệu hồi hố đen nuốt chửng kẻ địch khi còn dưới ngưỡng Máu tối đa và nhận thêm SMCK/SMPT.",
       "color": "#9333EA",
       "isOrigin": true,
       "teamWide": false,
@@ -478,7 +478,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -533,7 +533,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+40 SMCK",
+          "label": "+30 SMCK",
           "tier": "gold",
           "bonus": {
             "ad": 30
@@ -739,7 +739,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -1101,7 +1101,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "bronze",
           "bonus": {
             "hp": 85,
@@ -1110,7 +1110,7 @@
         },
         {
           "count": 5,
-          "label": "+200 Máu, +16 SMCK, +20 SMPT, +12% ST",
+          "label": "+170 Máu, +12% ST",
           "tier": "silver",
           "bonus": {
             "hp": 170,
@@ -1119,7 +1119,7 @@
         },
         {
           "count": 7,
-          "label": "+300 Máu, +24 SMCK, +30 SMPT, +18% ST",
+          "label": "+255 Máu, +18% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 255,
@@ -1128,7 +1128,7 @@
         },
         {
           "count": 8,
-          "label": "+400 Máu, +32 SMCK, +40 SMPT, +24% ST",
+          "label": "+340 Máu, +24% ST",
           "tier": "prismatic",
           "bonus": {
             "hp": 340,
@@ -1331,7 +1331,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cá Càn Quét",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội tại: Với mỗi 1% Máu đã mất, nhận % 180 / 270 / 405 Tốc Độ Đánh Kích hoạt: Gây 180 / 270 / 405 sát thương vật lý lên mục tiêu, tăng thêm 50% nếu chúng là tướng Đỡ Đòn.",
         "power": 180,
         "isMagic": false,
@@ -1648,7 +1648,7 @@
         "type": "aoeBlast",
         "description": "Mở một khe nứt 2 ô gồm cả mục tiêu, Hack các kẻ địch bên trong trong 4 giây và gây 80/120/190 sát thương phép lên từng kẻ địch, cộng thêm 400/600/960 sát thương phép chia đều cho tất cả kẻ địch trúng phải. Kẻ địch bị hack sẽ tích trữ 10% tổng sát thương chúng nhận vào. Khi Hack kết thúc, chúng sẽ chịu sát thương chuẩn bằng với lượng sát thương đã tích trữ. Hack sẽ kết thúc sớm nếu nó hạ gục mục tiêu.",
         "power": 500,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2020,6 +2020,12 @@
           283.0,
           424.5,
           636.8
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2294,6 +2300,12 @@
           600.0,
           900.0,
           1350.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2411,7 +2423,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Ma Trận Trọng Lực",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Vào thế phòng thủ trong 4 giây, nhận 20/60% Chống Chịu. Khi ở tư thế phòng thủ, hút đường đạn của kẻ địch gần đó và hồi lại 660 / 990 / 1485 Máu trong suốt thời gian hiệu lực. Khi hiệu ứng này kết thúc, giải phóng một sóng.",
         "power": 660,
         "isMagic": false,
@@ -2422,7 +2434,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 569.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "targeting": "self",
@@ -2435,6 +2447,11 @@
           {
             "type": "selfHeal",
             "ratio": 0.18
+          },
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
           }
         ]
       }
@@ -2559,7 +2576,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tâm Kích",
-        "type": "dashStrike",
+        "type": "aoeBlast",
         "description": "Nội tại: Mỗi đòn đánh thứ ba là một cú chém kép gây thêm 70/105/550 sát thương vật lý. Kích hoạt: Sau khi thiền định trong chốc lát, bước vào trạng thái Tâm Linh trong 5 giây, nhận 10% Hút Máu Toàn Phần, 70% Tốc Độ Đánh, và tăng tốc độ di chuyển. Hai lần mỗi giây, bắn một ảo ảnh tâm linh vào kẻ địch ngẫu nhiên gần đó, gây 296/444/666 sát thương vật lý.",
         "power": 296,
         "isMagic": false,
@@ -2708,7 +2725,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 244.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "effects": [
@@ -2880,7 +2897,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bong Bóng Nổ",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Ném một bong bóng disco vào mục tiêu, gây 460/690/5000, chia đều cho những kẻ địch trong bán kính 1 ô. Vụ nổ phóng 3 khối cầu về phía các kẻ địch gần đó, gây 125/185/1000 sát thương phép. Khi tung chiêu, Nami vào trạng thái Nhảy Múa trong 3 giây.",
         "power": 660,
         "isMagic": true,
@@ -3018,7 +3035,7 @@
         "type": "executeStrike",
         "description": "Rút một lá bài có giá trị từ 1 đến 9 bằng cơ hội May Mắn, sau đó ném nó vào mục tiêu. Dựa trên lá bài rút được, gây từ 30/45/70 đến 680/1020/1550 sát thương phép. Sát thương kết liễu vượt trội sẽ được chuyển sang kẻ địch gần nhất. Nếu ném ra số 9, tạo ra 1 vàng. Nếu ném ra số 1, chịu sát thương chuẩn bằng 15% máu tối đa. May Mắn: Tính toán hai lần, lấy kết quả tốt hơn.",
         "power": 283,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -3238,7 +3255,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Giúp Ta Một Tay, Bóng Đen!",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nội tại: Mỗi khi Vex tấn công, Bóng Đen sẽ ra đòn vào một kẻ địch ở gần, gây 27/40/250 sát thương phép. Mỗi khi kẻ địch bị Bóng Đen đánh trúng 5 lần, Bóng Đen sẽ ra đòn lên chúng thêm một lần nữa. Kích hoạt: Bóng Đen tung ra 3 đòn đánh cường hóa, gây 130/195/1000 sát thương phép.",
         "power": 390,
         "isMagic": true,
@@ -3331,7 +3348,7 @@
         "type": "shieldBuff",
         "description": "Nội Tại: Khi tung chiêu, đòn đánh nhận thêm 600/900/1350 sát thương phép cộng dồn. Bắt đầu từ lần tung chiêu thứ ba, thay vào đó nhận sát thương chuẩn. Kích Hoạt: Nhận 250/375/562.5 Lá Chắn trong 3 giây, sau đó xé mở một khe nứt tại nơi nhiều tướng nhất, gây sát thương cộng thêm của Nội Tại lên tất cả kẻ địch bên trong. Kẻ địch bị giảm 50/99% Tốc Độ Đánh trong khi đồng minh bên trong nhận thêm 80/999% Tốc Độ Đánh, cả hai hiệu ứng đều giảm dần nhanh chóng trong 3 giây. Shen liên tục nhận toàn bộ cường hóa từ khe nứt trong thời gian này.",
         "power": 600,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "chill",
         "ccDuration": 3.0,
@@ -3569,6 +3586,12 @@
           224.0,
           336.0,
           504.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -3619,6 +3642,10 @@
           {
             "type": "clone",
             "ratio": 0.65
+          },
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
           }
         ]
       }
@@ -3737,7 +3764,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Phân Thân Lượng Tử",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Tạo một phân thân phía sau mục tiêu với Máu tối đa giảm 35/40% và tiêu hao Năng Lượng tăng 30. Phân thân sẽ kế thừa các trang bị, chỉ số và Máu hiện tại của bản thể tạo ra nó, và có thể tung chiêu Phân Thân Lượng Tử.",
         "power": 600,
         "isMagic": false,
@@ -3930,7 +3957,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đạn Nổ Thần Công",
-        "type": "dashStrike",
+        "type": "multiShot",
         "description": "Nội tại: Đòn đánh thường bắn ra 5 đường đạn theo hình nón, mỗi đường đạn gây 585/877.5/1316.2 sát thương vật lý. Kích hoạt: Bắn ra một quả đạn nổ gây 390/585/5555 sát thương vật lý lên mục tiêu, và 585/877.5/1316.2 sát thương vật lý lên những kẻ địch liền kề.",
         "power": 585,
         "isMagic": false,

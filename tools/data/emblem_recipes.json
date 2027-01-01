@@ -1,0 +1,420 @@
+{
+  "1": {
+    "spatula": {
+      "belt": "glacial",
+      "tear": "demon",
+      "glove": "yordle",
+      "vest": "knight",
+      "rod": "sorcerer",
+      "sword": "assassin",
+      "bow": "blademaster",
+      "cloak": "shapeshifter"
+    },
+    "pan": {
+      "cloak": "noble",
+      "glove": "imperial",
+      "tear": "wild",
+      "sword": "ranger",
+      "belt": "brawler",
+      "rod": "elementalist",
+      "vest": "guardian",
+      "bow": "gunslinger"
+    }
+  },
+  "2": {
+    "spatula": {
+      "sword": "inferno",
+      "rod": "ocean",
+      "tear": "glacial",
+      "bow": "light",
+      "glove": "mage",
+      "cloak": "ranger",
+      "vest": "warden",
+      "belt": "blademaster"
+    },
+    "pan": {
+      "vest": "cloud",
+      "rod": "electric",
+      "sword": "woodland",
+      "bow": "steel",
+      "tear": "crystal",
+      "glove": "assassin",
+      "belt": "berserker",
+      "cloak": "summoner"
+    }
+  },
+  "3": {
+    "spatula": {
+      "sword": "battlecast",
+      "cloak": "blademaster",
+      "vest": "chrono",
+      "bow": "dark_star",
+      "rod": "rebel",
+      "belt": "sorcerer",
+      "tear": "star_guardian",
+      "glove": "vanguard"
+    },
+    "pan": {
+      "belt": "blaster",
+      "cloak": "brawler",
+      "rod": "celestial",
+      "bow": "infiltrator",
+      "glove": "mana_reaver",
+      "vest": "mystic",
+      "sword": "protector",
+      "tear": "sniper"
+    }
+  },
+  "4": {
+    "spatula": {
+      "belt": "warlord",
+      "rod": "dragonsoul",
+      "sword": "divine",
+      "cloak": "elderwood",
+      "tear": "mage",
+      "bow": "duelist",
+      "glove": "assassin",
+      "vest": "vanguard"
+    },
+    "pan": {
+      "belt": "cultist",
+      "tear": "enlightened",
+      "rod": "spirit",
+      "cloak": "mystic",
+      "bow": "sharpshooter",
+      "glove": "executioner",
+      "vest": "brawler",
+      "sword": "slayer"
+    }
+  },
+  "5": {
+    "spatula": {
+      "tear": "nightbringer",
+      "sword": "redeemed",
+      "rod": "dawnbringer",
+      "bow": "hellion",
+      "belt": "mystic",
+      "vest": "skirmisher",
+      "glove": "knight",
+      "cloak": "legionnaire"
+    },
+    "pan": {
+      "glove": "forgotten",
+      "belt": "sentinel",
+      "tear": "ranger",
+      "bow": "cannoneer",
+      "cloak": "assassin",
+      "sword": "spellweaver",
+      "rod": "renewer",
+      "vest": "brawler"
+    }
+  },
+  "6": {
+    "spatula": {
+      "tear": "syndicate",
+      "sword": "hextech",
+      "bow": "chemtech",
+      "rod": "socialite",
+      "cloak": "arcanist",
+      "belt": "challenger",
+      "glove": "bodyguard",
+      "vest": "bruiser"
+    },
+    "pan": {
+      "glove": "mercenary",
+      "tear": "scholar",
+      "cloak": "twinshot",
+      "sword": "innovator",
+      "vest": "assassin",
+      "belt": "enchanter",
+      "bow": "striker",
+      "rod": "sniper"
+    }
+  },
+  "7": {
+    "spatula": {
+      "sword": "guild",
+      "rod": "ragewing",
+      "tear": "jade",
+      "bow": "lagoon",
+      "glove": "dragonmancer",
+      "vest": "guardian",
+      "cloak": "cavalier",
+      "belt": "mage"
+    },
+    "pan": {
+      "glove": "shimmerscale",
+      "cloak": "mystic",
+      "tear": "warrior",
+      "bow": "cannoneer",
+      "rod": "assassin",
+      "belt": "evoker",
+      "vest": "swiftshot",
+      "sword": "bruiser"
+    }
+  },
+  "8": {
+    "spatula": {
+      "bow": "lasercorps",
+      "tear": "anima_squad",
+      "sword": "star_guardian",
+      "rod": "underground",
+      "glove": "aegis",
+      "belt": "spellslinger",
+      "cloak": "duelist",
+      "vest": "brawler"
+    },
+    "pan": {
+      "glove": "admin",
+      "cloak": "infiniteam",
+      "belt": "ox_force",
+      "bow": "mascot",
+      "sword": "renegade",
+      "vest": "prankster",
+      "rod": "hacker",
+      "tear": "sureshot"
+    }
+  },
+  "9": {
+    "spatula": {
+      "tear": "bilgewater",
+      "sword": "demacia",
+      "bow": "noxus",
+      "rod": "shurima",
+      "vest": "bastion",
+      "belt": "invoker",
+      "cloak": "sorcerer",
+      "glove": "challenger"
+    },
+    "pan": {
+      "vest": "void",
+      "tear": "ionia",
+      "belt": "piltover",
+      "glove": "targon",
+      "cloak": "zaun",
+      "bow": "gunner",
+      "sword": "vanquisher",
+      "rod": "strategist"
+    }
+  },
+  "10": {
+    "spatula": {
+      "bow": "8bit",
+      "tear": "emo",
+      "belt": "heartsteel",
+      "cloak": "jazz",
+      "rod": "kda",
+      "vest": "pentakill",
+      "glove": "punk",
+      "sword": "true_damage"
+    },
+    "pan": {
+      "belt": "crowd_diver",
+      "cloak": "dazzler",
+      "tear": "edgelord",
+      "rod": "mosher",
+      "vest": "rapidfire",
+      "bow": "sentinel",
+      "sword": "spellweaver",
+      "glove": "superfan"
+    }
+  },
+  "11": {
+    "spatula": {
+      "vest": "arcanist",
+      "cloak": "behemoth",
+      "belt": "bruiser",
+      "glove": "duelist",
+      "rod": "fated",
+      "sword": "heavenly",
+      "bow": "mythic",
+      "tear": "storyweaver"
+    },
+    "pan": {
+      "vest": "altruist",
+      "rod": "dryad",
+      "glove": "fortune",
+      "belt": "ghostly",
+      "tear": "sage",
+      "bow": "sniper",
+      "cloak": "umbral",
+      "sword": "warden"
+    }
+  },
+  "12": {
+    "spatula": {
+      "cloak": "bastion",
+      "bow": "eldritch",
+      "rod": "faerie",
+      "tear": "frost",
+      "belt": "mage",
+      "glove": "multistriker",
+      "sword": "portal",
+      "vest": "shapeshifter"
+    },
+    "pan": {
+      "tear": "chrono",
+      "glove": "honeymancy",
+      "rod": "hunter",
+      "vest": "preserver",
+      "bow": "scholar",
+      "cloak": "sugarcraft",
+      "sword": "warrior",
+      "belt": "witchcraft"
+    }
+  },
+  "13": {
+    "spatula": {
+      "cloak": "ambusher",
+      "glove": "bruiser",
+      "bow": "chem_baron",
+      "sword": "enforcer",
+      "rod": "rebel",
+      "tear": "scrap",
+      "belt": "sentinel",
+      "vest": "sorcerer"
+    },
+    "pan": {
+      "sword": "artillerist",
+      "glove": "automata",
+      "cloak": "black_rose",
+      "rod": "conqueror",
+      "belt": "experiment",
+      "tear": "pit_fighter",
+      "bow": "sniper",
+      "vest": "visionary"
+    }
+  },
+  "14": {
+    "spatula": {
+      "bow": "anima_squad",
+      "glove": "bastion",
+      "sword": "divinicorp",
+      "cloak": "executioner",
+      "tear": "exotech",
+      "belt": "strategist",
+      "rod": "street_demon",
+      "vest": "techie"
+    },
+    "pan": {
+      "tear": "boombot",
+      "belt": "bruiser",
+      "rod": "cypher",
+      "glove": "marksman",
+      "sword": "rapidfire",
+      "vest": "slayer",
+      "bow": "syndicate",
+      "cloak": "vanguard"
+    }
+  },
+  "15": {
+    "spatula": {
+      "rod": "battle_academia",
+      "tear": "crystal_gambit",
+      "cloak": "executioner",
+      "belt": "prodigy",
+      "vest": "sniper",
+      "bow": "soul_fighter",
+      "sword": "star_guardian",
+      "glove": "strategist"
+    },
+    "pan": {
+      "belt": "bastion",
+      "tear": "duelist",
+      "cloak": "edgelord",
+      "rod": "heavyweight",
+      "bow": "juggernaut",
+      "glove": "mighty_mech",
+      "sword": "protector",
+      "vest": "sorcerer"
+    }
+  },
+  "16": {
+    "spatula": {
+      "rod": "bilgewater",
+      "tear": "demacia",
+      "bow": "ionia",
+      "vest": "longshot",
+      "cloak": "quickstriker",
+      "glove": "vanquisher",
+      "belt": "warden",
+      "sword": "yordle"
+    },
+    "pan": {
+      "glove": "bruiser",
+      "tear": "darkin",
+      "belt": "defender",
+      "rod": "ixtal",
+      "cloak": "juggernaut",
+      "sword": "noxus",
+      "vest": "slayer",
+      "bow": "void"
+    }
+  },
+  "17": {
+    "spatula": {
+      "glove": "brawler",
+      "belt": "challenger",
+      "vest": "conduit",
+      "tear": "meeple",
+      "cloak": "rogue",
+      "bow": "space_groove",
+      "sword": "stargazer",
+      "rod": "voyager"
+    },
+    "pan": {
+      "cloak": "bastion",
+      "sword": "dark_star",
+      "tear": "marauder",
+      "rod": "mecha",
+      "glove": "nova",
+      "bow": "shepherd",
+      "belt": "sniper",
+      "vest": "vanguard"
+    }
+  },
+  "18": {
+    "spatula": {
+      "bow": "blossom",
+      "tear": "coven",
+      "sword": "elderwood",
+      "vest": "hunter",
+      "cloak": "invoker",
+      "glove": "juggernaut",
+      "belt": "rapidfire",
+      "rod": "riftbeast"
+    },
+    "pan": {
+      "rod": "blackthorn",
+      "glove": "defender",
+      "sword": "inferno",
+      "tear": "lunar",
+      "vest": "primal",
+      "belt": "ravager",
+      "bow": "sprykin",
+      "cloak": "vanguard"
+    }
+  },
+  "19": {
+    "spatula": {
+      "vest": "choreographer",
+      "rod": "heartsteel",
+      "bow": "ionic_spark",
+      "sword": "kda",
+      "belt": "prodigy",
+      "glove": "renegade",
+      "tear": "rock",
+      "cloak": "swiftstriker"
+    },
+    "pan": {
+      "tear": "arcanist",
+      "rod": "bodyguard",
+      "bow": "collab",
+      "belt": "frontman",
+      "cloak": "juggernaut",
+      "sword": "manager",
+      "vest": "slayer",
+      "glove": "trickshot"
+    }
+  }
+}

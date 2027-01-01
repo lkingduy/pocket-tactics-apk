@@ -277,7 +277,7 @@
     {
       "id": "dragon",
       "name": "Rồng",
-      "description": "Đòn Đánh và Kỹ Năng của Rồng gây 1% Thiêu Đốt và Vết Thương Sâu lên kẻ địch trong 5 giây. Sức mạnh tình bạn sẽ nâng cấp tất cả các Kỹ Năng của rồng! Thiêu Đốt: Gây sát thương chuẩn mỗi giây theo Máu tối đa của mục tiêu",
+      "description": "Đòn đánh và kỹ năng của Rồng gây 1% Thiêu Đốt và Vết Thương Sâu trong 5 giây. Sức mạnh tình bạn nâng cấp kỹ năng Rồng!",
       "color": "#14B8A6",
       "isOrigin": true,
       "teamWide": false,
@@ -442,7 +442,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "16 SMPTSMCK, 1 chiến binh",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -451,7 +451,7 @@
         },
         {
           "count": 5,
-          "label": "40 SMPTSMCK, 2 chiến binh",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -460,7 +460,7 @@
         },
         {
           "count": 7,
-          "label": "55 SMPTSMCK, 3 chiến binh, các chiến binh phát nổ khi hy sinh",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 66,
@@ -469,7 +469,7 @@
         },
         {
           "count": 9,
-          "label": "90 SMPTSMCK, 4 chiến binh, gấp đôi sức mạnh vụ nổ",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 88,
@@ -534,7 +534,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "15% SMCK, 35% sau khi tham gia hạ gục",
+          "label": "+35 SMCK",
           "tier": "bronze",
           "bonus": {
             "ad": 35
@@ -542,7 +542,7 @@
         },
         {
           "count": 4,
-          "label": "40% SMCK, 70% sau khi tham gia hạ gục",
+          "label": "+70 SMCK",
           "tier": "silver",
           "bonus": {
             "ad": 70
@@ -550,7 +550,7 @@
         },
         {
           "count": 6,
-          "label": "65% SMCK, 100% sau khi tham gia hạ gục. Đồng thời nhận thêm 20% Tốc đánh.",
+          "label": "+85 SMCK",
           "tier": "prismatic",
           "bonus": {
             "ad": 85
@@ -606,7 +606,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "85% SMPT",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -615,7 +615,7 @@
         },
         {
           "count": 5,
-          "label": "95% SMPT",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -624,7 +624,7 @@
         },
         {
           "count": 7,
-          "label": "110% SMPT",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 66,
@@ -633,7 +633,7 @@
         },
         {
           "count": 10,
-          "label": "200% SMPT, các Pháp Sư sẽ tung chiêu thường xuyên hơn RẤT NHIỀU",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 88,
@@ -802,7 +802,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "5% Tốc đánh",
+          "label": "+8 SMCK, +20% TĐ",
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.2,
@@ -811,7 +811,7 @@
         },
         {
           "count": 3,
-          "label": "25% Tốc đánh",
+          "label": "+16 SMCK, +40% TĐ",
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.4,
@@ -820,7 +820,7 @@
         },
         {
           "count": 4,
-          "label": "50% Tốc đánh",
+          "label": "+24 SMCK, +60% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.6,
@@ -829,7 +829,7 @@
         },
         {
           "count": 5,
-          "label": "65% Tốc đánh và hành quyết tướng còn dưới 15% Máu",
+          "label": "+32 SMCK, +60% TĐ",
           "tier": "prismatic",
           "bonus": {
             "attackSpeed": 0.6,
@@ -996,7 +996,7 @@
         },
         {
           "count": 6,
-          "label": "6 đường, 36 SMCK/SMPT, cả đội được tăng 100 Máu",
+          "label": "+150 Máu, +72 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 72.0,
@@ -1067,7 +1067,7 @@
     {
       "id": "warrior",
       "name": "Chiến Binh",
-      "description": "Tướng Chiến Binh được tăng Hút máu toàn phần Hút Máu Toàn Phần và Khuếch đại ST Khuếch Đại Sát Thương. Khi Chiến Binh còn dưới 70% máu, họ nhận được gấp đôi Khuếch đại ST. 10% Hút máu toàn phần, 10% Khuếch đại ST 10% Hút máu toàn phần, 10% Khuếch đại ST, đồng thời nhận thêm % Chống chịu Chống Chịu",
+      "description": "Chiến Binh được tăng Hút Máu Toàn Phần và Khuếch Đại Sát Thương. Khi còn dưới 70% Máu, nhận gấp đôi Khuếch Đại Sát Thương.",
       "color": "#14B8A6",
       "isOrigin": false,
       "teamWide": false,
@@ -1184,7 +1184,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bom Hẹn Giờ",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Đặt 1 quả bom vào mục tiêu, gây 220/330/495 sát thương phép và Làm Choáng chúng trong 1 giây. Khi thời gian choáng kết thúc hoặc khi mục tiêu bị tiêu diệt, gây 220/330/495 sát thương phép lên mục tiêu và 160/240/360 sát thương phép lên những kẻ địch liền kề.",
         "power": 330,
         "isMagic": true,
@@ -1273,7 +1273,7 @@
       "ability": {
         "name": "Thợ Săn Tham Lam",
         "type": "empowerBuff",
-        "description": "Nội Tại: Vĩnh viễn nhận thêm % Tốc Độ Đánh và tốc độ di chuyển với mỗi tướng đã tiêu diệt. Đòn đánh hồi lại 195/292.5/438.8 Máu và gây thêm 195/292.5/438.8 sát thương vật lý. Tăng gấp đôi lượng hồi máu và sát thương vật lý với những mục tiêu còn dưới 25% Máu. (Cường Hóa Hiện Tại: +% Tốc Độ Đánh và tốc độ di chuyển).",
+        "description": "Nội Tại: Vĩnh viễn nhận thêm 1% Tốc Độ Đánh và tốc độ di chuyển với mỗi tướng đã tiêu diệt.",
         "power": 195,
         "isMagic": false,
         "radius": 1,
@@ -2119,6 +2119,12 @@
           125.0,
           185.0,
           280.0
+        ],
+        "effects": [
+          {
+            "type": "selfHeal",
+            "ratio": 0.18
+          }
         ]
       }
     },
@@ -2145,7 +2151,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cắn Siêu Dính",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Cắn vào mục tiêu, hồi lại 300 / 465 / 720 Máu, gây 300 / 465 / 720 sát thương phép, đồng thời khiến chúng Tê Tái trong 3 giây. Tê Tái: Giảm Tốc Độ Đánh đi 20%.",
         "power": 300,
         "isMagic": true,
@@ -2156,7 +2162,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 331.0,
+        "shieldPower": 0.0,
         "asBuff": 0.35,
         "vfxStyle": "default",
         "targeting": "self",
@@ -2292,7 +2298,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Bất Ngờ Chưa!!!",
-        "type": "shieldBuff",
+        "type": "healTeam",
         "description": "Biến hình thành Cua trong 2 giây. Trong thời gian tác dụng, hồi lại 224/336/504 Máu và bắn ra năng lượng cua vào 3 đồng minh ở gần và 3 kẻ địch ở gần. Đồng minh trúng chiêu được hồi 224/336/504 Máu, kẻ địch trúng chiêu nhận 100/150/240 sát thương phép và bị Làm Choáng trong 1.2 giây.",
         "power": 224,
         "isMagic": true,
@@ -2303,7 +2309,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 380.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -2524,7 +2530,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Giấc Mơ Bùng Nổ",
-        "type": "dashStrike",
+        "type": "aoeBlast",
         "description": "Hồi lại 255 / 395.2 / 612 Máu, sau đó gây 255 / 395.2 / 612 sát thương phép lên những kẻ địch liền kề.",
         "power": 255,
         "isMagic": true,
@@ -2798,7 +2804,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Giày Vò",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Nội Tại: Đòn đánh sẽ găm một mũi giáo vào mục tiêu. Sau mỗi 3/1 đòn đánh, găm thêm giáo vào 2/3 kẻ địch ở gần. Kích Hoạt: Gây 455/682.5/1023.8 sát thương vật lý lên mỗi kẻ địch với mỗi mũi giáo đang găm trên chúng. Nếu có vị trí an toàn ở gần, nhảy tới đó.",
         "power": 455,
         "isMagic": false,
@@ -2983,7 +2989,7 @@
         "type": "shieldBuff",
         "description": "Nhận 525/787.5/1181.2 Lá Chắn trong 4 giây và triệu hồi một bầy 8/30 con dơi. Chúng sẽ lao tới 4 kẻ địch gần nhất trong phạm vi 3 ô và mỗi con dơi gây 150/225/2000 sát thương phép. Dơi sẽ gây 390/585/877.5 sát thương chuẩn lên những kẻ địch còn dưới 25% Máu.",
         "power": 390,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 2,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -3031,7 +3037,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Con Mắt Phù Thủy",
-        "type": "dashStrike",
+        "type": "multiShot",
         "description": "Bắn ra 10/99 vụ nổ ma thuật nhắm ngẫu nhiên vào 5 kẻ địch gần nhất, mỗi vụ nổ gây 444 / 688.2 / 1065.6 sát thương phép.",
         "power": 444,
         "isMagic": true,
@@ -3164,7 +3170,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Hắt Xì Long Hỏa",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Hắt xì ra lửa vào mục tiêu, gây 195/292.5/438.8 sát thương vật lý. 50% lượng sát thương vượt trội khi tiêu diệt kẻ địch sẽ được gây lên 2 mục tiêu gần nhất. Nâng Cấp Rồng: Gây 195/292.5/438.8 sát thương vật lý. Sát thương vượt trội sẽ gây lên 4 mục tiêu khác.",
         "power": 195,
         "isMagic": false,
@@ -3253,7 +3259,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Chó Săn Địa Ngục",
-        "type": "shieldBuff",
+        "type": "singleNuke",
         "description": "Đánh cắp 500/5000 Máu chia đều lên 4/10 kẻ địch gần nhất. Mỗi lần tung chiêu sau đó sẽ hồi lại 500 / 750 / 1125 Máu và gây (Máu) sát thương vật lý lên chúng.",
         "power": 500,
         "isMagic": false,
@@ -3264,7 +3270,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 569.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -3349,7 +3355,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Trọng Tâm Thu Hút",
-        "type": "shieldBuff",
+        "type": "empowerBuff",
         "description": "Nhận 455 / 705.2 / 1092 Chống Chịu trong 4 giây và thu hút đường đạn của kẻ địch ở gần. Khi kết thúc, tỏa ra 1 vụ nổ năng lượng gây (KP) sát thương phép trong phạm vi 2/3 ô.",
         "power": 455,
         "isMagic": true,
@@ -3360,7 +3366,7 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 569.0,
+        "shieldPower": 0.0,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "targeting": "self",
@@ -3369,7 +3375,13 @@
           705.2,
           1092.0
         ],
-        "effects": []
+        "effects": [
+          {
+            "type": "damageReductionBuff",
+            "ratio": 0.35,
+            "duration": 4.0
+          }
+        ]
       }
     },
     {
@@ -3626,7 +3638,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Ong Nảy",
-        "type": "spinWhirlwind",
+        "type": "aoeBlast",
         "description": "Ném 1 quả bom nảy vào kẻ địch ở xa nhất. Quả bom sẽ phát nổ khi trúng kẻ địch đầu tiên, gây 283 / 438.7 / 679.2 sát thương phép lên mục tiêu và 283 / 438.7 / 679.2 sát thương lên tất cả kẻ địch xung quanh.",
         "power": 283,
         "isMagic": true,

@@ -250,7 +250,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "25% Máu, 20 SMPT",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -259,7 +259,7 @@
         },
         {
           "count": 3,
-          "label": "33% Máu, 30 SMPT",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -268,7 +268,7 @@
         },
         {
           "count": 4,
-          "label": "Nâng cấp tất cả Trùm Giả Lập. Tướng Trùm Giả Lập mạnh nhất của bạn nhận 40% Máu và 40 SMPT.",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 66,
@@ -291,7 +291,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "1x Thông Tin, 30% SMCK/SMPT",
+          "label": "+23 SMCK, +30 SMPT",
           "tier": "bronze",
           "bonus": {
             "ad": 23,
@@ -300,7 +300,7 @@
         },
         {
           "count": 4,
-          "label": "1.5x Thông Tin, 50% SMCK/SMPT",
+          "label": "+38 SMCK, +50 SMPT",
           "tier": "silver",
           "bonus": {
             "ad": 38,
@@ -309,7 +309,7 @@
         },
         {
           "count": 5,
-          "label": "2x Thông Tin, 70% SMCK/SMPT",
+          "label": "+52 SMCK, +70 SMPT",
           "tier": "silver",
           "bonus": {
             "ad": 52,
@@ -318,7 +318,7 @@
         },
         {
           "count": 6,
-          "label": "2.5x Thông Tin, 90% SMCK/SMPT",
+          "label": "+67 SMCK, +90 SMPT",
           "tier": "prismatic",
           "bonus": {
             "ad": 67,
@@ -416,7 +416,7 @@
     {
       "id": "dynamo",
       "name": "Cơ Điện",
-      "description": "Sau mỗi 3 giây, đội của bạn nhận thêm % Năng Lượng. Tướng Cơ Điện nhận thêm 100%. 4 Mana",
+      "description": "Sau mỗi 3 giây, đội của bạn nhận thêm Năng Lượng. Tướng Cơ Điện nhận gấp đôi.",
       "color": "#6366F1",
       "isOrigin": false,
       "teamWide": true,
@@ -565,7 +565,7 @@
       "tiers": [
         {
           "count": 1,
-          "label": "+100 Máu, +8 SMCK, +10 SMPT, +6% ST",
+          "label": "+85 Máu, +6% ST",
           "tier": "gold",
           "bonus": {
             "hp": 85,
@@ -623,14 +623,14 @@
     {
       "id": "marksman",
       "name": "Xạ Thủ",
-      "description": "Tướng Xạ Thủ nhận Sức Mạnh Công Kích. Sau 8 giây giao tranh, họ tăng thưởng chỉ số thêm 100%. 18% SMCK 18% SMCK. Sau 8 giây, nhận % SMCK mỗi None giây.",
+      "description": "Xạ Thủ nhận thêm SMCK. Sau 8 giây giao tranh, lượng chỉ số cộng thêm tăng gấp đôi.",
       "color": "#FB7185",
       "isOrigin": false,
       "teamWide": false,
       "tiers": [
         {
           "count": 2,
-          "label": "18% SMCK",
+          "label": "+14 SMCK",
           "tier": "bronze",
           "bonus": {
             "ad": 14
@@ -638,7 +638,7 @@
         },
         {
           "count": 4,
-          "label": "35% SMCK. Sau 8 giây, nhận 25% SMCK mỗi 6 giây.",
+          "label": "+26 SMCK",
           "tier": "prismatic",
           "bonus": {
             "ad": 26
@@ -655,7 +655,7 @@
     {
       "id": "nitro",
       "name": "Chiến Đội",
-      "description": "Mỗi vòng đấu, tướng Chiến Đội độc nhất trao Hợp Kim cho R-080T, dựa trên cấp sao của họ. Mỗi Hợp Kim cho 14 Máu và 1 Sức Mạnh Phép Thuật. Khi có 200 Hợp Kim, nó được nâng cấp thành T-43X! Triệu hồi R-080T! Bắn tia laser khổng lồ! Hợp Kim với mỗi cấp sao: None/None/None/None",
+      "description": "Mỗi vòng đấu, tướng Chiến Đội độc nhất trao Hợp Kim cho R-080T theo cấp sao (mỗi Hợp Kim cho 14 Máu và 1 SMPT). Đạt 200 Hợp Kim nâng cấp thành T-43X bắn tia laser khổng lồ!",
       "color": "#FBBF24",
       "isOrigin": true,
       "teamWide": false,
@@ -752,7 +752,7 @@
       "tiers": [
         {
           "count": 2,
-          "label": "15% SMCK, 15% Hút máu toàn phần",
+          "label": "+11 SMCK",
           "tier": "bronze",
           "bonus": {
             "ad": 11
@@ -760,7 +760,7 @@
         },
         {
           "count": 4,
-          "label": "40% SMCK, 15% Hút máu toàn phần",
+          "label": "+30 SMCK",
           "tier": "silver",
           "bonus": {
             "ad": 30
@@ -768,7 +768,7 @@
         },
         {
           "count": 6,
-          "label": "70% SMCK, 20% Hút máu toàn phần",
+          "label": "+52 SMCK",
           "tier": "prismatic",
           "bonus": {
             "ad": 52
@@ -891,7 +891,7 @@
       "tiers": [
         {
           "count": 3,
-          "label": "+6% Máu, 6 SMPT, 6% SMCK",
+          "label": "+22 SMPT, +1 Mana/s",
           "tier": "bronze",
           "bonus": {
             "ap": 22,
@@ -900,7 +900,7 @@
         },
         {
           "count": 5,
-          "label": "+10% Máu, 10 SMPT, 10% SMCK",
+          "label": "+44 SMPT, +2 Mana/s",
           "tier": "silver",
           "bonus": {
             "ap": 44,
@@ -909,7 +909,7 @@
         },
         {
           "count": 7,
-          "label": "+16% Máu, 16 SMPT, 16% SMCK",
+          "label": "+66 SMPT, +3 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 66,
@@ -918,7 +918,7 @@
         },
         {
           "count": 10,
-          "label": "+45% Máu, 45 SMPT, 45% SMCK Nhuộm màu thành phố!",
+          "label": "+88 SMPT, +4 Mana/s",
           "tier": "prismatic",
           "bonus": {
             "ap": 88,
@@ -1010,7 +1010,7 @@
         },
         {
           "count": 8,
-          "label": "140 SMPT Kẻ địch trúng đòn bị giảm 18% sát thương gây ra.",
+          "label": "+115 SMPT, +10% ST",
           "tier": "prismatic",
           "bonus": {
             "ap": 115.0,
@@ -1158,7 +1158,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đòn Đầu Gối",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Hồi lại 220/330/495 Máu, sau đó gây 220/330/495 sát thương vật lý và 20% Phân Tách lên các kẻ địch trong phạm vi 1 ô trong 6 giây. Thưởng Trùm Sò: Tăng phạm vi của Kỹ Năng lên 24 ô. Sát thương giảm đi 10% với mỗi ô khoảng cách. Hồi lại 220/330/495 Máu với mỗi kẻ địch trúng đòn. Phân Tách.",
         "power": 220,
         "isMagic": false,
@@ -1297,7 +1297,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "3RR0R",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Trong 3 giây, tạo liên kết đến 3 kẻ địch gần nhất, gây 285 / 441.8 / 684 sát thương phép mỗi giây chia đều giữa chúng. Liên kết gây 20% Cào Xé và hồi máu cho Fiddlesticks tương đương 15% sát thương gây ra.",
         "power": 285,
         "isMagic": true,
@@ -1449,7 +1449,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đột Biến Dữ Liệu",
-        "type": "dashStrike",
+        "type": "multiShot",
         "description": "Bắn ra ấn, chuyển qua lại giữa mục tiêu hiện tại và kẻ địch tiếp theo gần nhất, mỗi ấn gây 172 / 266.6 / 412.8 sát thương phép. Mỗi lần thi triển, bắn ra thêm 1 ấn.",
         "power": 172,
         "isMagic": true,
@@ -1537,7 +1537,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Đoản Mạch",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Xâm nhập vào mục tiêu và kẻ địch gần nhất chưa bị xâm nhập, gây 283 / 438.7 / 679.2 sát thương phép trong 16 giây.",
         "power": 283,
         "isMagic": true,
@@ -1586,8 +1586,8 @@
         "power": 296,
         "isMagic": true,
         "radius": 1,
-        "ccType": "none",
-        "ccDuration": 0.0,
+        "ccType": "chill",
+        "ccDuration": 3.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1863,7 +1863,7 @@
         "type": "aoeBlast",
         "description": "Nội Tại: Nhận 1.5 Sức Mạnh Phép Thuật mỗi Đòn Đánh. Kích Hoạt: Ném một lá bài vào mục tiêu hiện tại và mục tiêu kế tiếp gần nhất, gây 330/495/742.5 sát thương phép. Thưởng Trùm Sò: Ném 1 lá bài đặc biệt ngẫu nhiên vào mục tiêu hiện tại, gây 330/495/742.5 sát thương phép.Ném 2 lá bài đặc biệt vào 2 mục tiêu, gây 330/495/742.5 sát thương phép: 1 bài Đỏ và 1 bài Xanh. Bài đỏ đánh trúng các kẻ địch trong phạm vi 1 ô. Bài xanh gây 50% sát thương dưới dạng sát thương chuẩn. Thi thoảng, ném lá bài Vàng sẽ trao cho vàng.",
         "power": 330,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1952,7 +1952,7 @@
         "type": "aoeBlast",
         "description": "Gây 320/420/560 sát thương phép lên mục tiêu hiện tại và 384/576/864 sát thương phép lên các kẻ địch liền kề. Nếu Veigar có cùng cấp sao với mục tiêu, gây 25% sát thương chuẩn. Nếu Veigar có cấp sao cao hơn, gây 40% sát thương chuẩn.",
         "power": 384,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -1996,7 +1996,7 @@
         "type": "dashStrike",
         "description": "Nội Tại: Nhận 15% Hút Máu Toàn Phần. 150% lượng hồi máu vượt trội từ Báo Oán được chuyển thành sát thương chuẩn cộng thêm lên mục tiêu chính. Kích Hoạt: Phóng ra một cái bóng tới vị trí mục tiêu, gây 100/150/600 sát thương phép lên mọi kẻ địch nó lướt qua. Sau đó cái bóng phát nổ, gây 180/270/1100 sát thương phép lên mục tiêu đó và 100/150/600 lên các kẻ địch trong phạm vi 1 ô.",
         "power": 296,
-        "isMagic": false,
+        "isMagic": true,
         "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
@@ -2521,7 +2521,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lông Vũ Tầm Nhiệt",
-        "type": "spinWhirlwind",
+        "type": "singleNuke",
         "description": "Đâm 6 lông vũ vào mục tiêu hiện tại, mỗi lông vũ gây 455 / 682.5 / 1023.8 sát thương vật lý. Khi mục tiêu hy sinh, lông vũ tỏa sang những kẻ địch ở gần trong phạm vi 2 ô, mỗi lông vũ gây 455 / 682.5 / 1023.8 sát thương vật lý.",
         "power": 455,
         "isMagic": false,
@@ -3121,7 +3121,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Liên Hoàn Xích",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Nhận 200 / 310 / 480 Máu tối đa và gây 200 / 310 / 480 sát thương phép lên mục tiêu hiện tại. Nếu mục tiêu bị hạ gục, nhận thêm 100/125 Máu.",
         "power": 200,
         "isMagic": true,
@@ -3798,7 +3798,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Sơn Phủ",
-        "type": "dashStrike",
+        "type": "singleNuke",
         "description": "Hồi lại 270 / 418.5 / 648 Máu và gây 270 / 418.5 / 648 sát thương phép lên mục tiêu hiện tại.",
         "power": 270,
         "isMagic": true,
