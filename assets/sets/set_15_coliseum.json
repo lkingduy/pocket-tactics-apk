@@ -52,7 +52,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "battle_academia",
@@ -100,12 +101,12 @@
         }
       ],
       "mechanicKey": "academy",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "on_cast_stack_ap",
         "scope": "team",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "crystal_gambit",
@@ -153,12 +154,12 @@
         }
       ],
       "mechanicKey": "econ_crystal_gambit",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "duelist",
@@ -193,7 +194,8 @@
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "edgelord",
@@ -235,7 +237,8 @@
       "mechanicSpec": {
         "atom": "on_kill_immortal_stack",
         "trigger": "onKill"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "executioner",
@@ -279,10 +282,10 @@
         }
       ],
       "mechanicKey": "executioner",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "heavyweight",
@@ -320,7 +323,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "heavyweight"
+      "mechanicKey": "heavyweight",
+      "panEmblemComponent": "rod"
     },
     {
       "id": "juggernaut",
@@ -361,7 +365,8 @@
       "mechanicKey": "juggernaut",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "luchador",
@@ -473,7 +478,8 @@
         "atom": "summon_mecha",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "monster_trainer",
@@ -541,12 +547,12 @@
           }
         }
       ],
-      "emblemComponent": "belt",
       "mechanicKey": "prodigy",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "protector",
@@ -588,7 +594,8 @@
       "mechanicSpec": {
         "atom": "on_cast_as_dr",
         "trigger": "onCast"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "rogue_captain",
@@ -682,10 +689,10 @@
         }
       ],
       "mechanicKey": "sniper",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "sorcerer",
@@ -724,7 +731,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "soul_fighter",
@@ -780,12 +788,12 @@
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicKey": "stack_soul_fighter",
       "mechanicSpec": {
         "atom": "periodic_stat_ramp",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "stance_master",
@@ -901,11 +909,11 @@
         }
       ],
       "mechanicKey": "star_guardian",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "on_cast_mana_share",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "strategist",
@@ -949,11 +957,11 @@
         }
       ],
       "mechanicKey": "strategist",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "supreme_cells",
@@ -2084,7 +2092,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,

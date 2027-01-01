@@ -118,7 +118,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "brawler",
@@ -154,10 +155,10 @@
         }
       ],
       "mechanicKey": "brawler",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "bulwark",
@@ -225,11 +226,11 @@
         }
       ],
       "mechanicKey": "challenger",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "on_kill_immortal_stack",
         "trigger": "onKill"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "choose_trait",
@@ -320,12 +321,12 @@
         }
       ],
       "mechanicKey": "ocean",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "periodic_mana_team",
         "scope": "team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "dark_lady",
@@ -394,7 +395,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "s17_dark_star"
+      "mechanicKey": "s17_dark_star",
+      "panEmblemComponent": "sword"
     },
     {
       "id": "divine_duelist",
@@ -511,7 +513,8 @@
           "label": "Nhận 20% Tỉ Lệ Chí Mạng và 20% Sát Thương Chí Mạng. Đòn chí mạng cũng trở nên May Mắn.",
           "tier": "prismatic",
           "bonus": {
-            "critChance": 0.2
+            "critChance": 0.35,
+            "damageAmp": 0.22
           }
         }
       ],
@@ -602,7 +605,8 @@
         "atom": "stat_team",
         "scope": "team"
       },
-      "mechanicKey": "marauder"
+      "mechanicKey": "marauder",
+      "panEmblemComponent": "tear"
     },
     {
       "id": "mecha",
@@ -644,7 +648,8 @@
       "mechanicKey": "mecha_prime",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "meeple",
@@ -687,11 +692,11 @@
           }
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "meeple",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "nova",
@@ -721,7 +726,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "nova"
+      "mechanicKey": "nova",
+      "panEmblemComponent": "glove"
     },
     {
       "id": "oracle",
@@ -938,10 +944,10 @@
         }
       ],
       "mechanicKey": "assassin",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "shepherd",
@@ -984,7 +990,8 @@
         "atom": "summon_relic",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "sniper",
@@ -1025,7 +1032,8 @@
       "mechanicKey": "sniper",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "space_groove",
@@ -1076,12 +1084,12 @@
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicKey": "space_groove",
       "mechanicSpec": {
         "atom": "periodic_space_groove",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "stargazer",
@@ -1151,12 +1159,12 @@
         }
       ],
       "mechanicKey": "stargazer",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "start_spotlight_buff",
         "scope": "spotlight",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "timebreaker",
@@ -1237,7 +1245,8 @@
       "mechanicKey": "vanguard",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "voyager",
@@ -1288,13 +1297,13 @@
           }
         }
       ],
-      "emblemComponent": "rod",
       "mechanicKey": "voyager",
       "mechanicSpec": {
         "atom": "start_shield_front_back",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "rod"
     }
   ],
   "champions": [
@@ -1999,7 +2008,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.4,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2788,7 +2797,7 @@
         "isMagic": false,
         "radius": 2,
         "ccType": "knockup",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3101,7 +3110,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3458,7 +3467,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.75,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3787,7 +3796,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 2.25,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,

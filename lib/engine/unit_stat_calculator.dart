@@ -162,6 +162,8 @@ class UnitStatCalculator {
           crownguardCount++;
           if (isRad) radiantCrownguardCount++;
         case 'artifact_snipers':
+        case 'artifact_rfc':
+        case 'artifact_fishbones':
           snipersFocusCount++;
         case 'ie':
         case 'jg':

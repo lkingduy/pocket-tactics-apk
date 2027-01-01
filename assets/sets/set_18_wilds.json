@@ -162,7 +162,8 @@
       "mechanicKey": "thorn_reflect",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "blossom",
@@ -223,11 +224,11 @@
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicKey": "stack_blossom",
       "mechanicSpec": {
         "atom": "stat_scaling_hp"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "bounty_seeker",
@@ -360,12 +361,12 @@
         }
       ],
       "mechanicKey": "coven",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "on_cast_mana_share",
         "scope": "strongest",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "defender",
@@ -407,7 +408,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "elderwood",
@@ -466,11 +468,11 @@
         }
       ],
       "mechanicKey": "elderwood",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "periodic_stat_ramp",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "emerald_aspect",
@@ -640,7 +642,7 @@
           "tier": "bronze",
           "bonus": {
             "attackSpeed": 0.2,
-            "ad": 8
+            "ad": 8.0
           }
         },
         {
@@ -649,7 +651,7 @@
           "tier": "silver",
           "bonus": {
             "attackSpeed": 0.4,
-            "ad": 16
+            "ad": 16.0
           }
         },
         {
@@ -657,7 +659,8 @@
           "label": "45% SMCK",
           "tier": "silver",
           "bonus": {
-            "ad": 24
+            "attackSpeed": 0.6,
+            "ad": 24.0
           }
         },
         {
@@ -665,16 +668,17 @@
           "label": "60% SMCK",
           "tier": "gold",
           "bonus": {
-            "ad": 32
+            "attackSpeed": 0.75,
+            "ad": 32.0
           }
         }
       ],
       "mechanicKey": "ranger",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "periodic_as_team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "inferno",
@@ -724,7 +728,8 @@
       "mechanicKey": "inferno",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "invoker",
@@ -772,12 +777,12 @@
         }
       ],
       "mechanicKey": "ocean",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "periodic_mana_team",
         "scope": "team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "juggernaut",
@@ -816,11 +821,11 @@
         }
       ],
       "mechanicKey": "juggernaut",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "lunar",
@@ -872,7 +877,8 @@
         "atom": "start_spotlight_buff",
         "scope": "adjacent",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "monolith",
@@ -949,7 +955,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "primal"
+      "mechanicKey": "primal",
+      "panEmblemComponent": "vest"
     },
     {
       "id": "rapidfire",
@@ -985,11 +992,11 @@
         }
       ],
       "mechanicKey": "duelist",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "ravager",
@@ -1030,7 +1037,8 @@
       "mechanicKey": "slayer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "riftbeast",
@@ -1078,12 +1086,12 @@
         }
       ],
       "mechanicKey": "riftbeast",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "summon_golem",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "rival",
@@ -1225,7 +1233,8 @@
       "mechanicKey": "yordle_dodge",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "summoner",
@@ -1324,7 +1333,8 @@
       "mechanicKey": "vanguard",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     }
   ],
   "champions": [
@@ -2832,7 +2842,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3399,7 +3409,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,

@@ -107,12 +107,12 @@
           }
         }
       ],
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
       },
-      "mechanicKey": "anima_squad_s14"
+      "mechanicKey": "anima_squad_s14",
+      "emblemComponent": "bow"
     },
     {
       "id": "bastion",
@@ -151,11 +151,11 @@
         }
       ],
       "mechanicKey": "bastion",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "boombot",
@@ -197,7 +197,8 @@
       "mechanicSpec": {
         "atom": "on_attack_boombot",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "bruiser",
@@ -236,7 +237,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "cyberboss",
@@ -329,7 +331,8 @@
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "divinicorp",
@@ -403,12 +406,12 @@
           "label": "+110 KP, +28% Giảm ST"
         }
       ],
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
       },
-      "mechanicKey": "divinicorp"
+      "mechanicKey": "divinicorp",
+      "emblemComponent": "sword"
     },
     {
       "id": "dynamo",
@@ -499,10 +502,10 @@
         }
       ],
       "mechanicKey": "executioner",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "exotech",
@@ -545,12 +548,12 @@
           }
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "grant_exotech",
       "mechanicSpec": {
         "atom": "econ_item_grant",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "god_of_the_net",
@@ -646,7 +649,8 @@
       "mechanicSpec": {
         "atom": "periodic_stat_ramp",
         "trigger": "periodic"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "nitro",
@@ -735,7 +739,8 @@
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "slayer",
@@ -773,7 +778,8 @@
       "mechanicKey": "slayer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "sniper",
@@ -869,11 +875,11 @@
         }
       ],
       "mechanicKey": "strategist",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "street_demon",
@@ -920,13 +926,13 @@
           }
         }
       ],
-      "emblemComponent": "rod",
       "mechanicKey": "street_demon",
       "mechanicSpec": {
         "atom": "start_spotlight_buff",
         "scope": "spotlight",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "syndicate",
@@ -964,7 +970,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "syndicate"
+      "mechanicKey": "syndicate",
+      "panEmblemComponent": "bow"
     },
     {
       "id": "techie",
@@ -1011,11 +1018,11 @@
           }
         }
       ],
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "techie"
+      "mechanicKey": "techie",
+      "emblemComponent": "vest"
     },
     {
       "id": "vanguard",
@@ -1056,7 +1063,8 @@
       "mechanicKey": "vanguard",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "virus",
@@ -1345,7 +1353,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3342,7 +3350,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3388,7 +3396,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3614,7 +3622,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.75,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,

@@ -167,6 +167,7 @@ class SeasonFeatures {
       hasFryingPan: seasonNumber >= 12,
       seasonalItemGroup: switch (seasonNumber) {
         7 => 'shimmerscale',
+        9 => 'zaun',
         11 => 'inkshadow',
         13 => 'chembaron',
         14 => 'exotech',
@@ -661,6 +662,7 @@ class TraitDefinition {
   final bool teamWide;
   final String? mechanicKey;
   final String? emblemComponent;
+  final String? panEmblemComponent;
   final TraitMechanicSpec? mechanicSpec;
   final List<TraitTier> tiers;
 
@@ -673,6 +675,7 @@ class TraitDefinition {
     this.teamWide = false,
     this.mechanicKey,
     this.emblemComponent,
+    this.panEmblemComponent,
     this.mechanicSpec,
     required this.tiers,
   });
@@ -695,6 +698,7 @@ class TraitDefinition {
       teamWide: (json['teamWide'] as bool?) ?? false,
       mechanicKey: json['mechanicKey'] as String?,
       emblemComponent: json['emblemComponent'] as String?,
+      panEmblemComponent: json['panEmblemComponent'] as String?,
       mechanicSpec: specRaw != null ? TraitMechanicSpec.fromJson(specRaw) : null,
       tiers: tiers,
     );
@@ -709,6 +713,7 @@ class TraitDefinition {
         if (teamWide) 'teamWide': teamWide,
         if (mechanicKey != null) 'mechanicKey': mechanicKey,
         if (emblemComponent != null) 'emblemComponent': emblemComponent,
+        if (panEmblemComponent != null) 'panEmblemComponent': panEmblemComponent,
         if (mechanicSpec != null) 'mechanicSpec': mechanicSpec!.toJson(),
         'tiers': tiers.map((t) => t.toJson()).toList(),
       };
@@ -1017,15 +1022,22 @@ class SetDefinition {
   ChampionDefinition? getChampion(String id) => championsById[id];
   TraitDefinition? getTrait(String id) => traitsById[id];
 
-  /// Maps a generic Spatula or Frying Pan emblem item ID to this season's Trait.
+  /// Maps a Spatula, Frying Pan, or uncraftable Trait emblem item ID to this season's Trait.
   TraitDefinition? emblemTraitFor(String itemId) {
+    if (itemId.startsWith('emblem_trait_')) {
+      final tid = itemId.substring('emblem_trait_'.length);
+      return traitsById[tid];
+    }
+    bool isMultiTier(TraitDefinition t) =>
+        t.tiers.any((tier) => tier.count >= 2);
     if (itemId.startsWith('emblem_pan_')) {
       final comp = itemId.substring('emblem_pan_'.length);
-      final classes = traits.where((t) => !t.isOrigin).toList();
-      for (final t in classes) {
-        if (t.emblemComponent == comp) return t;
+      // 1. Explicit Frying Pan emblem component declared in JSON.
+      for (final t in traits) {
+        if (t.panEmblemComponent == comp) return t;
       }
-      final spatulaClaimedIds = <String>{};
+      // 2. Fallback for custom sets without panEmblemComponent:
+      //    never duplicate a Spatula emblem and never pick a 1-unit unique trait.
       const order = [
         'sword',
         'bow',
@@ -1036,33 +1048,40 @@ class SetDefinition {
         'belt',
         'glove',
       ];
-      for (final c in order) {
-        for (final t in traits) {
-          if (t.emblemComponent == c) {
-            spatulaClaimedIds.add(t.id);
-            break;
-          }
-        }
-      }
+      final spatulaClaimedIds = <String>{
+        for (final t in traits)
+          if (t.emblemComponent != null && order.contains(t.emblemComponent))
+            t.id,
+      };
+      final multiClasses =
+          traits.where((t) => !t.isOrigin && isMultiTier(t)).toList();
+      final multiOrigins =
+          traits.where((t) => t.isOrigin && isMultiTier(t)).toList();
       final candidates = <TraitDefinition>[
-        ...classes.where((t) => !spatulaClaimedIds.contains(t.id)),
-        ...classes.where((t) => spatulaClaimedIds.contains(t.id)),
-        ...traits.where((t) => t.isOrigin && !spatulaClaimedIds.contains(t.id)),
-        ...traits.where((t) => t.isOrigin && spatulaClaimedIds.contains(t.id)),
+        ...multiClasses.where((t) => !spatulaClaimedIds.contains(t.id)),
+        ...multiOrigins.where((t) => !spatulaClaimedIds.contains(t.id)),
+        ...multiClasses.where((t) => spatulaClaimedIds.contains(t.id)),
+        ...multiOrigins.where((t) => spatulaClaimedIds.contains(t.id)),
       ];
       if (candidates.isNotEmpty) {
         final idx = order.indexOf(comp);
         final safeIdx = idx >= 0 ? idx : 0;
         return candidates[safeIdx % candidates.length];
       }
-      return traits.isNotEmpty ? traits.first : null;
+      final fallback = traits.where(isMultiTier).toList();
+      return fallback.isNotEmpty
+          ? fallback.first
+          : (traits.isNotEmpty ? traits.first : null);
     }
     if (!itemId.startsWith('emblem_')) return null;
     final comp = itemId.substring('emblem_'.length);
     for (final t in traits) {
       if (t.emblemComponent == comp) return t;
     }
-    return traits.isNotEmpty ? traits.first : null;
+    final multi = traits.where(isMultiTier).toList();
+    return multi.isNotEmpty
+        ? multi.first
+        : (traits.isNotEmpty ? traits.first : null);
   }
 
   factory SetDefinition.fromJson(Map<String, dynamic> json,

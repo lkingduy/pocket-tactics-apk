@@ -28,7 +28,10 @@ class BotAI {
     'art_silvermere_dawn',
     'art_prowlers_claw',
     'art_snipers_focus',
+    'art_rapid_firecannon',
+    'art_fishbones',
     'shim_dravens_axe',
+    'zaun_robotic_arm',
     'exo_holobow',
     'exo_flux_capacitor',
     'chem_executioners_chainblade',
@@ -47,6 +50,11 @@ class BotAI {
     'art_ludens',
     'art_zhonyas',
     'art_horizon_focus',
+    'art_lich_bane',
+    'art_blighting_jewel',
+    'shim_goldmancers_staff',
+    'shim_philosophers_stone',
+    'zaun_virulent_bioware',
     'chem_shimmer_bloom',
     'ink_toxin',
   };
@@ -64,11 +72,18 @@ class BotAI {
     'steadfast_heart',
     'art_hullcrusher',
     'art_moguls_mail',
+    'art_eternal_winter',
+    'art_unending_despair',
+    'art_innervating_locket',
     'shim_moguls_mail',
     'shim_determined_investor',
+    'shim_diamond_hands',
     'art_talisman_ascension',
+    'zaun_hextech_exoskeleton',
+    'zaun_unstable_chemtech',
     'exo_chassis',
     'exo_cybercoil',
+    'exo_repulsor_lantern',
     'chem_pill_armor',
     'ink_protection',
     'ink_vitality',
@@ -1057,6 +1072,7 @@ class BotAI {
       set,
       rankTier,
       rng,
+      match: match,
       stage: match.stage,
       coreTraits: coreTraits,
       strategy: strategy,
@@ -1166,6 +1182,7 @@ class BotAI {
       set,
       rankTier,
       rng,
+      match: match,
       stage: match.stage,
       coreTraits: coreTraits,
       strategy: strategy,
@@ -2731,6 +2748,247 @@ class BotAI {
     }
   }
 
+  /// Dynamically repositions [bot]'s deployed board units right before combat
+  /// to counter or avoid [opponent]'s primary carry, Assassins, Hooks, and AoE.
+  ///
+  /// Remember mirroring: enemy `(r, c)` spawns at `(7 - r, 6 - c)` in combat, so
+  /// bot column `mirroredCol = 6 - oppCol` directly faces opponent column `oppCol`.
+  static void repositionAgainstOpponent(
+    MatchState match,
+    PlayerState bot,
+    PlayerState? opponent,
+    SetDefinition set,
+  ) {
+    final board = bot.boardUnits;
+    if (board.isEmpty || opponent == null || opponent.boardUnits.isEmpty) return;
+
+    final tier = match.rankTier;
+    if (tier == RankTier.bronze || tier == RankTier.silver) return;
+
+    final isPlatPlus = tier.index >= RankTier.platinum.index;
+    final isDiamondPlus = tier.index >= RankTier.diamond.index;
+
+    // 1. Analyze opponent threats
+    final oppBoard = opponent.boardUnits;
+    final oppCarry = _primaryCarry(opponent, set);
+    final oppCarryCol = oppCarry?.boardCol ?? 3;
+    final oppCarryMirroredCol =
+        (HexGrid.cols - 1 - oppCarryCol).clamp(0, HexGrid.cols - 1);
+
+    bool isAssassinUnit(UnitInstance u) {
+      final c = set.getChampion(u.championId);
+      if (c == null) return false;
+      final traits = SynergyCalculator.effectiveTraitsOf(u, set);
+      return traits.contains('assassin') ||
+          traits.contains('shade') ||
+          traits.contains('infiltrator') ||
+          traits.contains('crowd_diver') ||
+          (c.ability.type == AbilityType.assassinStrike && c.range <= 2);
+    }
+
+    bool isHookUnit(UnitInstance u) {
+      final c = set.getChampion(u.championId);
+      if (c == null) return false;
+      final k = c.ability.customHandlerKey;
+      return k == 'blitzcrank_hook' ||
+          k == 'thresh_lantern_pull' ||
+          c.ability.effects.any((e) => e.type == AbilityEffectType.pull);
+    }
+
+    bool isAoeThreat(UnitInstance u) {
+      final c = set.getChampion(u.championId);
+      if (c == null) return false;
+      return c.ability.radius >= 2 ||
+          c.ability.type == AbilityType.aoeBlast ||
+          c.ability.type == AbilityType.lineShot ||
+          c.ability.type == AbilityType.laserBeam ||
+          c.ability.type == AbilityType.chainLightning;
+    }
+
+    final oppHasAssassins = oppBoard.any(isAssassinUnit);
+    final oppHasHooks = oppBoard.any(isHookUnit);
+    final oppAoeCount = oppBoard.where(isAoeThreat).length;
+
+    // Diagonal safe back corner away from opponent's primary carry
+    final safeCornerCol = oppCarryMirroredCol <= 3 ? HexGrid.cols - 1 : 0;
+    final dangerCornerCol = safeCornerCol == 0 ? HexGrid.cols - 1 : 0;
+
+    // 2. Partition bot board units
+    final placed = <HexCoord>{};
+    final assigned = <UnitInstance>{};
+
+    bool placeAt(UnitInstance u, int row, int col) {
+      final coord = HexCoord(row, col);
+      if (!HexGrid.isPlayerSide(row) ||
+          !HexGrid.inBounds(row, col) ||
+          placed.contains(coord)) {
+        return false;
+      }
+      u.boardRow = row;
+      u.boardCol = col;
+      placed.add(coord);
+      assigned.add(u);
+      return true;
+    }
+
+    bool placeNearest(UnitInstance u, int prefRow, int prefCol) {
+      if (placeAt(u, prefRow, prefCol)) return true;
+      for (int dist = 1; dist < 8; dist++) {
+        for (int r = HexGrid.playerMinRow; r <= HexGrid.playerMaxRow; r++) {
+          for (int c = 0; c < HexGrid.cols; c++) {
+            if (HexGrid.hexDistance(prefRow, prefCol, r, c) == dist &&
+                placeAt(u, r, c)) {
+              return true;
+            }
+          }
+        }
+      }
+      return false;
+    }
+
+    // Helper: Exile units want zero adjacent allies
+    final exiles = board.where((u) {
+      final t = SynergyCalculator.effectiveTraitsOf(u, set);
+      return t.contains('exile');
+    }).toList();
+
+    final assassins = board.where((u) => isAssassinUnit(u)).toList();
+    final tanks = board.where((u) {
+      if (assigned.contains(u) || isAssassinUnit(u)) return false;
+      final c = set.getChampion(u.championId);
+      return (c?.range ?? 1) <= 1;
+    }).toList()
+      ..sort((a, b) {
+        final ga = a.itemIds.any((id) =>
+                id.contains('gargoyle') ||
+                id.contains('bramble') ||
+                id.contains('dragons_claw'))
+            ? 1
+            : 0;
+        final gb = b.itemIds.any((id) =>
+                id.contains('gargoyle') ||
+                id.contains('bramble') ||
+                id.contains('dragons_claw'))
+            ? 1
+            : 0;
+        if (ga != gb) return gb.compareTo(ga);
+        final ca = set.getChampion(a.championId);
+        final cb = set.getChampion(b.championId);
+        final sa = (ca?.hp ?? 500) + a.starLevel * 220 + a.itemIds.length * 140;
+        final sb = (cb?.hp ?? 500) + b.starLevel * 220 + b.itemIds.length * 140;
+        return sb.compareTo(sa);
+      });
+
+    final ranged = board.where((u) {
+      if (isAssassinUnit(u)) return false;
+      return (set.getChampion(u.championId)?.range ?? 1) > 1;
+    }).toList()
+      ..sort((a, b) => _carryPriorityScore(b, set).compareTo(_carryPriorityScore(a, set)));
+
+    // 3. Respect Exiles first: isolate on far frontline flank
+    for (final ex in exiles) {
+      if (assigned.contains(ex)) continue;
+      final exCol = safeCornerCol == 0 ? HexGrid.cols - 1 : 0;
+      if (!placeAt(ex, HexGrid.playerMinRow, exCol)) {
+        placeNearest(ex, HexGrid.playerMinRow, exCol);
+      }
+    }
+
+    // 4. Diamond+: active counters! Place Shroud/Zephyr/Hook holders & Assassins directly on oppCarryMirroredCol
+    if (isDiamondPlus) {
+      for (final a in assassins) {
+        if (assigned.contains(a)) continue;
+        if (!placeAt(a, HexGrid.playerMinRow + 2, oppCarryMirroredCol)) {
+          placeNearest(a, HexGrid.playerMinRow + 2, oppCarryMirroredCol);
+        }
+      }
+      for (final u in board) {
+        if (assigned.contains(u)) continue;
+        final hasControlItem = u.itemIds.any((id) =>
+            id == 'sup_shroud' || id == 'sup_zephyr');
+        if (hasControlItem || isHookUnit(u)) {
+          final prefRow = (set.getChampion(u.championId)?.range ?? 1) <= 1
+              ? HexGrid.playerMinRow
+              : HexGrid.playerMaxRow;
+          placeNearest(u, prefRow, oppCarryMirroredCol);
+        }
+      }
+    }
+
+    // 5. Gold+: place bot's primary ranged carry in diagonal safe corner away from enemy carry
+    if (ranged.isNotEmpty) {
+      final mainCarry = ranged.first;
+      if (!assigned.contains(mainCarry)) {
+        // Keep carry tucked in the safe corner behind an adjacent bodyguard when flanked.
+        placeNearest(mainCarry, HexGrid.playerMaxRow, safeCornerCol);
+      }
+
+      // Anti-Assassin bodyguard (Gold+): tuck weakest frontline tank next to carry!
+      if (oppHasAssassins && tanks.length >= 2 && !assigned.contains(tanks.last)) {
+        final guard = tanks.last;
+        final adjCol = safeCornerCol == 0 ? 1 : HexGrid.cols - 2;
+        placeNearest(guard, HexGrid.playerMaxRow, adjCol);
+      }
+
+      // Anti-Hook bait (Platinum+): sacrifice lowest-value ranged unit in the opposite corner
+      if (isPlatPlus && oppHasHooks && ranged.length >= 2) {
+        final bait = ranged.last;
+        if (!assigned.contains(bait)) {
+          placeNearest(bait, HexGrid.playerMaxRow, dangerCornerCol);
+        }
+      }
+    }
+
+    // 6. Place main tank directly facing opponent's primary carry (Diamond+) or center
+    final mainTankCol = isDiamondPlus ? oppCarryMirroredCol : 3;
+    final frontCols = [
+      mainTankCol,
+      ...[3, 2, 4, 1, 5, 0, 6].where((c) => c != mainTankCol),
+    ];
+    int fIdx = 0;
+    for (final t in tanks) {
+      if (assigned.contains(t)) continue;
+      // Avoid placing next to an Exile if possible
+      bool done = false;
+      for (int attempt = 0; attempt < frontCols.length && !done; attempt++) {
+        final c = frontCols[(fIdx + attempt) % frontCols.length];
+        final r = HexGrid.playerMinRow;
+        final adjExile = exiles.any((ex) =>
+            ex.boardRow != null &&
+            ex.boardCol != null &&
+            HexGrid.hexDistance(r, c, ex.boardRow!, ex.boardCol!) == 1);
+        if (!adjExile && placeAt(t, r, c)) {
+          fIdx = (fIdx + attempt + 1) % frontCols.length;
+          done = true;
+        }
+      }
+      if (!done) {
+        placeNearest(t, HexGrid.playerMinRow, frontCols[fIdx % frontCols.length]);
+        fIdx++;
+      }
+    }
+
+    // 7. Place remaining assassins (if Plat/Gold) & remaining ranged backliners
+    final spreadBackCols = oppAoeCount >= 2 && isPlatPlus
+        ? (safeCornerCol == 0
+            ? const [0, 3, 6, 2, 4, 1, 5]
+            : const [6, 3, 0, 4, 2, 5, 1])
+        : (safeCornerCol == 0
+            ? const [0, 1, 2, 3, 4, 5, 6]
+            : const [6, 5, 4, 3, 2, 1, 0]);
+    int bIdx = 0;
+    for (final u in board) {
+      if (assigned.contains(u)) continue;
+      if (isAssassinUnit(u)) {
+        placeNearest(u, HexGrid.playerMaxRow - 1, oppCarryMirroredCol);
+      } else {
+        final col = spreadBackCols[bIdx % spreadBackCols.length];
+        bIdx++;
+        placeNearest(u, HexGrid.playerMaxRow, col);
+      }
+    }
+  }
+
   static double _carryPriorityScore(
     UnitInstance u,
     SetDefinition set, {
@@ -3241,6 +3499,7 @@ class BotAI {
     SetDefinition set,
     RankTier rankTier,
     Random rng, {
+    MatchState? match,
     int stage = 3,
     Set<String> coreTraits = const {},
     BotStyle strategy = BotStyle.flex,
@@ -3759,6 +4018,103 @@ class BotAI {
           }
           break;
         }
+      }
+    }
+
+    // 4b. Use Masterwork Upgrade, Lesser Duplicator, and Tome of Traits smartly.
+    while (bot.itemBag.contains('masterwork_upgrade')) {
+      final carry = _primaryCarry(bot, set);
+      final candidates = List<UnitInstance>.from(bot.boardUnits)
+        ..sort((a, b) {
+          if (carry != null) {
+            if (a.id == carry.id) return -1;
+            if (b.id == carry.id) return 1;
+          }
+          return _carryPriorityScore(
+            b,
+            set,
+            coreTraits: coreTraits,
+            activeTraits: activeTraits,
+            strategy: strategy,
+          ).compareTo(
+            _carryPriorityScore(
+              a,
+              set,
+              coreTraits: coreTraits,
+              activeTraits: activeTraits,
+              strategy: strategy,
+            ),
+          );
+        });
+      UnitInstance? target;
+      for (final u in candidates) {
+        if (u.itemIds.any((id) => ItemsData.radiantUpgradeFor(id) != null)) {
+          target = u;
+          break;
+        }
+      }
+      if (target == null) break;
+      if (ShopManager.useMasterworkUpgrade(bot, target) == null) break;
+    }
+
+    if (match != null) {
+      while (bot.itemBag.contains('lesser_duplicator')) {
+        final eligible = bot.boardUnits.where((u) {
+          final c = set.getChampion(u.championId);
+          return c != null && c.cost <= 3 && u.starLevel < 3;
+        }).toList();
+        if (eligible.isEmpty) break;
+        eligible.sort((a, b) {
+          int score(UnitInstance u) {
+            final c = set.getChampion(u.championId);
+            final copies2 = ShopManager.countCopies(bot, u.championId, 2);
+            final copies1 = ShopManager.countCopies(bot, u.championId, 1);
+            int s = (c?.cost ?? 1) * 10;
+            if (copies2 >= 2) s += 100;
+            if (copies1 >= 2) s += 80;
+            if (u.starLevel == 2) s += 40;
+            return s;
+          }
+          return score(b).compareTo(score(a));
+        });
+        bool used = false;
+        for (final target in eligible) {
+          final canMerge =
+              ShopManager.countCopies(bot, target.championId, 1) >= 2;
+          if (!canMerge && bot.benchUnits.length >= 7) continue;
+          if (ShopManager.useLesserDuplicator(match, bot, target, set)) {
+            used = true;
+            break;
+          }
+        }
+        if (!used) break;
+      }
+    }
+
+    while (bot.itemBag.contains('tome_of_traits')) {
+      final tomeIdx = bot.itemBag.indexOf('tome_of_traits');
+      if (tomeIdx == -1) break;
+      final multiTraits = set.traits
+          .where((t) => t.tiers.any((tier) => tier.count >= 2))
+          .toList();
+      if (multiTraits.isEmpty) break;
+      final activeMulti = multiTraits
+          .where((t) =>
+              activeTraits.contains(t.id) || coreTraits.contains(t.id))
+          .toList();
+      final pool = activeMulti.isNotEmpty ? activeMulti : multiTraits;
+      final pick = pool[rng.nextInt(pool.length)];
+      final craftedMap = <String, String>{};
+      for (final em in ItemsData.emblems) {
+        final t = set.emblemTraitFor(em.id);
+        if (t != null) craftedMap[t.id] = em.id;
+      }
+      final emblemId = craftedMap[pick.id] ?? 'emblem_trait_${pick.id}';
+      bot.itemBag.removeAt(tomeIdx);
+      bot.itemBag.add(emblemId);
+      final target = bestUnitForEmblem(emblemId, allowMainCarry: true);
+      if (target != null && canAcceptItem(target, emblemId)) {
+        ShopManager.equipItemOnUnit(bot, target, emblemId, fromBag: true);
       }
     }
 

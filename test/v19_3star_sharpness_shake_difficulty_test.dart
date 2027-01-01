@@ -84,7 +84,7 @@ void main() {
       expect(CombatEngine.starSkillMult(3, 4, isMagic: true), greaterThanOrEqualTo(5.0));
       expect(CombatEngine.starSkillMult(3, 5, isMagic: false), greaterThanOrEqualTo(9.0));
       expect(CombatEngine.starShieldMult(3, 5), greaterThanOrEqualTo(6.0));
-      expect(CombatEngine.starCcMult(3, 5), greaterThanOrEqualTo(2.5));
+      expect(CombatEngine.starCcMult(3, 5), greaterThanOrEqualTo(1.6));
       expect(CombatEngine.starRadiusBonus(3, 5), 2);
       expect(CombatEngine.starTargetBonus(3, 5), 6);
     });

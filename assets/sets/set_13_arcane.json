@@ -103,10 +103,10 @@
         }
       ],
       "mechanicKey": "executioner",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "artillerist",
@@ -145,7 +145,8 @@
       "mechanicSpec": {
         "atom": "on_attack_orb_proc",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "automata",
@@ -186,7 +187,8 @@
       "mechanicKey": "knight",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "black_rose",
@@ -238,7 +240,8 @@
         "atom": "summon_golem",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "bruiser",
@@ -274,11 +277,11 @@
         }
       ],
       "mechanicKey": "bruiser",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "chem_baron",
@@ -330,12 +333,12 @@
         }
       ],
       "mechanicKey": "econ_chem_baron",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "conqueror",
@@ -387,7 +390,8 @@
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "dominator",
@@ -520,12 +524,12 @@
         }
       ],
       "mechanicKey": "enforcer",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "start_detain_enemy",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "experiment",
@@ -563,7 +567,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "experiment"
+      "mechanicKey": "experiment",
+      "panEmblemComponent": "belt"
     },
     {
       "id": "family",
@@ -775,7 +780,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "pit_fighter"
+      "mechanicKey": "pit_fighter",
+      "panEmblemComponent": "tear"
     },
     {
       "id": "quickstriker",
@@ -854,11 +860,11 @@
         }
       ],
       "mechanicKey": "rebel",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "periodic_rebel_delay",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "scrap",
@@ -873,7 +879,7 @@
           "label": "1 trang bị thành phần, 25 Lá Chắn",
           "tier": "bronze",
           "bonus": {
-            "hp": 85,
+            "hp": 85.0,
             "damageAmp": 0.06
           }
         },
@@ -882,7 +888,7 @@
           "label": "3 trang bị thành phần, 35 Lá Chắn",
           "tier": "silver",
           "bonus": {
-            "hp": 170,
+            "hp": 170.0,
             "damageAmp": 0.12
           }
         },
@@ -891,7 +897,9 @@
           "label": "Tất cả trang bị thành phần và trang bị hoàn chỉnh trở nên may mắn! 50 Lá Chắn",
           "tier": "prismatic",
           "bonus": {
-            "shield": 45
+            "hp": 280.0,
+            "damageAmp": 0.18,
+            "shield": 180.0
           }
         },
         {
@@ -899,17 +907,19 @@
           "label": "tạo các trang bị Ánh Sáng! 60 Lá Chắn",
           "tier": "prismatic",
           "bonus": {
-            "shield": 60
+            "hp": 450.0,
+            "damageAmp": 0.28,
+            "shield": 360.0
           }
         }
       ],
       "mechanicKey": "scrap",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "start_shield_team",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "sentinel",
@@ -945,11 +955,11 @@
         }
       ],
       "mechanicKey": "defender",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "sniper",
@@ -987,7 +997,8 @@
       "mechanicKey": "sniper",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "sorcerer",
@@ -1035,11 +1046,11 @@
         }
       ],
       "mechanicKey": "arcanist",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "visionary",
@@ -1054,8 +1065,8 @@
           "label": "25% Mana",
           "tier": "bronze",
           "bonus": {
-            "manaPerSec": 2,
-            "ap": 10
+            "manaPerSec": 2.0,
+            "ap": 10.0
           }
         },
         {
@@ -1063,8 +1074,8 @@
           "label": "50% Mana",
           "tier": "silver",
           "bonus": {
-            "manaPerSec": 4,
-            "ap": 20
+            "manaPerSec": 4.0,
+            "ap": 20.0
           }
         },
         {
@@ -1072,8 +1083,8 @@
           "label": "80% Mana",
           "tier": "prismatic",
           "bonus": {
-            "manaPerSec": 6,
-            "ap": 30
+            "manaPerSec": 6.0,
+            "ap": 30.0
           }
         },
         {
@@ -1081,7 +1092,8 @@
           "label": "100% Mana, các Kỹ Năng sẽ hồi máu cho một đồng minh bằng 20% sát thương đã gây ra",
           "tier": "prismatic",
           "bonus": {
-            "manaPerSec": 6
+            "manaPerSec": 8.0,
+            "ap": 50.0
           }
         }
       ],
@@ -1089,7 +1101,8 @@
       "mechanicSpec": {
         "atom": "on_cast_visionary_mana",
         "trigger": "onCast"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "watcher",
@@ -1817,7 +1830,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3019,7 +3032,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.4,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,

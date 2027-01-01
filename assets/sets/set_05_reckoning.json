@@ -193,7 +193,8 @@
       "mechanicKey": "stack_forgotten",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "redeemed",
@@ -448,7 +449,8 @@
       "mechanicSpec": {
         "atom": "start_shield_team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "hellion",
@@ -620,7 +622,8 @@
       "mechanicKey": "ranger",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "knight",
@@ -740,7 +743,8 @@
       "mechanicKey": "cannoneer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "legionnaire",
@@ -819,7 +823,8 @@
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_crit_spell"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "invoker",
@@ -884,7 +889,8 @@
       "mechanicKey": "arcanist",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "renewer",
@@ -916,7 +922,8 @@
       "mechanicKey": "renewer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "brawler",
@@ -954,7 +961,8 @@
       "mechanicKey": "brawler",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     }
   ],
   "champions": [
@@ -1025,7 +1033,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Say Quá Hóa Cuồng",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Uống bình rượu, nhận 40 / 45 / 55 Chống chịu trong 4 giây. Đòn đánh tiếp theo gây thêm sát thương phép.",
         "power": 200,
         "isMagic": true,
@@ -1248,7 +1256,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cuồng Nộ",
-        "type": "knockupSlam",
+        "type": "empowerBuff",
         "description": "Nội Tại: Đòn đánh giúp hồi 20 / 30 / 40 máu. Với mỗi 1% Máu đã mất, nhận 2 / 3 / 4% Tốc Độ Đánh.",
         "power": 185,
         "isMagic": false,
@@ -1343,7 +1351,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1649,7 +1657,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Vũ Điệu Thách Thức",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Trong 4 giây, nhận 30 / 40 / 50% Chống Chịu, tăng thêm 10% với mỗi đòn đánh, lên tối đa 80%. Sau đó, tấn công mục tiêu hiện tại gây sát thương phép.",
         "power": 250,
         "isMagic": true,
@@ -1699,7 +1707,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1744,7 +1752,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1788,7 +1796,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1834,7 +1842,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1873,7 +1881,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cuồng Thú Quyền",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Sau một thoáng vận sức, đấm theo hình nón về phía trước, giảm Giáp của kẻ địch đi trong 10 giây và gây SMCK sát thương vật lý.",
         "power": 245,
         "isMagic": false,
@@ -1967,7 +1975,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2012,7 +2020,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2361,7 +2369,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lốt Báo",
-        "type": "knockupSlam",
+        "type": "lineShot",
         "description": "Hóa thành dạng báo, nhận 30 / 50 / 75 Giáp và 30 / 50 / 75% Tốc Độ Đánh, sau đó nhảy ra phía sau kẻ địch thấp Máu nhất. Mỗi đòn đánh thứ 4 gây thêm 200 / 300 / 600 sát thương phép.",
         "power": 200,
         "isMagic": true,
@@ -2941,7 +2949,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Vận Sức",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Giáng mạnh vào mục tiêu hiện tại gây sát thương vật lý và nhận cộng dồn Tốc Độ Đánh cho đến hết giao tranh. Nhảy tới kẻ địch gần nhất nếu không có mục tiêu trong Tầm Đánh.",
         "power": 430,
         "isMagic": false,

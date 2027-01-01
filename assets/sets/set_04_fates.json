@@ -24,32 +24,44 @@
           "count": 3,
           "label": "300 Máu và 30% SMPT",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "hp": 250.0,
+            "ap": 25.0
+          }
         },
         {
           "count": 6,
           "label": "450 Máu và 45% SMPT",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "hp": 500.0,
+            "ap": 50.0
+          }
         },
         {
           "count": 9,
           "label": "700 Máu và 70% SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "hp": 850.0,
+            "ap": 85.0
+          }
         },
         {
           "count": 11,
           "label": "888 Máu và 88% SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "hp": 1400.0,
+            "ap": 140.0
+          }
         }
       ],
       "mechanicKey": "warlord",
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "bow"
+      "emblemComponent": "belt"
     },
     {
       "id": "cultist",
@@ -90,7 +102,7 @@
         "scope": "team",
         "trigger": "combatStart"
       },
-      "emblemComponent": "sword"
+      "panEmblemComponent": "belt"
     },
     {
       "id": "emperor",
@@ -124,32 +136,40 @@
           "count": 2,
           "label": "Nhiều hơn 50% Năng lượng",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "manaPerSec": 2.0
+          }
         },
         {
           "count": 4,
           "label": "Nhiều hơn 100% Năng lượng",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "manaPerSec": 4.0
+          }
         },
         {
           "count": 6,
           "label": "Nhiều hơn 150% Năng lượng",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "manaPerSec": 7.0
+          }
         },
         {
           "count": 8,
           "label": "Nhiều hơn 250% Năng lượng",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "manaPerSec": 11.0
+          }
         }
       ],
       "mechanicKey": "enlightened",
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "tear"
+      "panEmblemComponent": "tear"
     },
     {
       "id": "spirit",
@@ -163,26 +183,33 @@
           "count": 2,
           "label": "15% Tốc đánh",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "attackSpeed": 0.15
+          }
         },
         {
           "count": 4,
           "label": "25% Tốc đánh",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "attackSpeed": 0.3
+          }
         },
         {
           "count": 6,
           "label": "40% Tốc đánh",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "attackSpeed": 0.5
+          }
         }
       ],
       "mechanicKey": "spirit",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "daredevil",
@@ -220,35 +247,27 @@
           "count": 3,
           "label": "1 đồng minh Long Tộc: +40% TĐ, +40 SMPT & Lửa Rồng",
           "tier": "bronze",
-          "bonus": {
-            "attackSpeed": 0.35,
-            "ap": 40
-          }
+          "bonus": {}
         },
         {
           "count": 6,
           "label": "3 đồng minh Long Tộc: +80% TĐ, +80 SMPT & Lửa Rồng",
           "tier": "gold",
-          "bonus": {
-            "attackSpeed": 0.55,
-            "ap": 80
-          }
+          "bonus": {}
         },
         {
           "count": 9,
           "label": "6 đồng minh Long Tộc: +140% TĐ, +140 SMPT & Lửa Rồng",
           "tier": "prismatic",
-          "bonus": {
-            "attackSpeed": 0.7,
-            "ap": 140
-          }
+          "bonus": {}
         }
       ],
       "mechanicKey": "dragonsoul",
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "ninja",
@@ -262,13 +281,19 @@
           "count": 1,
           "label": "Nhẫn Giả nhận 50% SMCK và 50 SMPT",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "ad": 45.0,
+            "ap": 45.0
+          }
         },
         {
           "count": 4,
           "label": "Nhẫn Giả nhận 140% SMCK và 140 SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "ad": 120.0,
+            "ap": 120.0
+          }
         }
       ],
       "mechanicKey": "ninja",
@@ -317,7 +342,7 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "rod"
+      "emblemComponent": "sword"
     },
     {
       "id": "elderwood",
@@ -331,25 +356,41 @@
           "count": 3,
           "label": "15 Giáp KP, 8 SMCK SMPT",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "armor": 15.0,
+            "mr": 15.0,
+            "ad": 8.0,
+            "ap": 8.0
+          }
         },
         {
           "count": 6,
           "label": "20 Giáp KP, 12 SMCK SMPT",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "armor": 30.0,
+            "mr": 30.0,
+            "ad": 18.0,
+            "ap": 18.0
+          }
         },
         {
           "count": 9,
           "label": "30 Giáp KP, 20 SMCK SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "armor": 55.0,
+            "mr": 55.0,
+            "ad": 35.0,
+            "ap": 35.0
+          }
         }
       ],
       "mechanicKey": "elderwood",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "fortune",
@@ -499,7 +540,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "syphoner",
@@ -592,25 +634,33 @@
           "count": 3,
           "label": "80% SMPT",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "ap": 10.0
+          }
         },
         {
           "count": 5,
           "label": "105% SMPT",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "ap": 30.0
+          }
         },
         {
           "count": 7,
           "label": "130% SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "ap": 60.0
+          }
         },
         {
           "count": 10,
           "label": "190% SMPT",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "ap": 100.0
+          }
         }
       ],
       "mechanicKey": "mage",
@@ -618,7 +668,7 @@
         "atom": "on_cast_double_cast",
         "trigger": "onCast"
       },
-      "emblemComponent": "glove"
+      "emblemComponent": "tear"
     },
     {
       "id": "duelist",
@@ -657,7 +707,7 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "belt"
+      "emblemComponent": "bow"
     },
     {
       "id": "assassin",
@@ -671,25 +721,35 @@
           "count": 2,
           "label": "10% TLCM và 25% STCM",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.15,
+            "damageAmp": 0.1
+          }
         },
         {
           "count": 4,
           "label": "30% TLCM và 55% STCM",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.3,
+            "damageAmp": 0.25
+          }
         },
         {
           "count": 6,
           "label": "50% TLCM và 90% STCM",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.55,
+            "damageAmp": 0.45
+          }
         }
       ],
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_crit_spell"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "sharpshooter",
@@ -721,7 +781,8 @@
       "mechanicKey": "sharpshooter",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "blacksmith",
@@ -761,7 +822,7 @@
           "label": "125 Giáp và 20 KP",
           "tier": "bronze",
           "bonus": {
-            "armor": 125.0,
+            "armor": 100.0,
             "mr": 20.0
           }
         },
@@ -770,6 +831,7 @@
           "label": "275 Giáp và 40 KP",
           "tier": "gold",
           "bonus": {
+            "armor": 220.0,
             "mr": 40.0
           }
         },
@@ -778,7 +840,8 @@
           "label": "450 Giáp và 60 KP",
           "tier": "prismatic",
           "bonus": {
-            "mr": 60.0
+            "armor": 400.0,
+            "mr": 65.0
           }
         },
         {
@@ -786,6 +849,7 @@
           "label": "800 Giáp và 100 KP",
           "tier": "prismatic",
           "bonus": {
+            "armor": 700.0,
             "mr": 100.0
           }
         }
@@ -794,7 +858,7 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "cloak"
+      "emblemComponent": "vest"
     },
     {
       "id": "executioner",
@@ -808,25 +872,35 @@
           "count": 2,
           "label": "dưới 33% máu",
           "tier": "bronze",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.2,
+            "damageAmp": 0.12
+          }
         },
         {
           "count": 3,
           "label": "dưới 66% máu",
           "tier": "gold",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.35,
+            "damageAmp": 0.22
+          }
         },
         {
           "count": 4,
           "label": "dưới 99% máu",
           "tier": "prismatic",
-          "bonus": {}
+          "bonus": {
+            "critChance": 0.55,
+            "damageAmp": 0.35
+          }
         }
       ],
       "mechanicKey": "executioner",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "adept",
@@ -883,8 +957,8 @@
           "label": "700 Máu và 20% SMCK",
           "tier": "gold",
           "bonus": {
-            "hp": 700.0,
-            "ad": 20.0
+            "hp": 750.0,
+            "ad": 22.0
           }
         },
         {
@@ -892,8 +966,8 @@
           "label": "1000 Máu và 40% SMCK",
           "tier": "prismatic",
           "bonus": {
-            "hp": 1000.0,
-            "ad": 40.0
+            "hp": 1150.0,
+            "ad": 45.0
           }
         },
         {
@@ -901,7 +975,7 @@
           "label": "1400 Máu và 80% SMCK",
           "tier": "prismatic",
           "bonus": {
-            "hp": 1400.0,
+            "hp": 1700.0,
             "ad": 80.0
           }
         }
@@ -910,7 +984,7 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "emblemComponent": "vest"
+      "panEmblemComponent": "vest"
     },
     {
       "id": "slayer",
@@ -951,7 +1025,8 @@
       "mechanicKey": "slayer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "sword"
     }
   ],
   "champions": [
@@ -983,8 +1058,8 @@
         "power": 200,
         "isMagic": true,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccType": "none",
+        "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1118,7 +1193,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1158,7 +1233,7 @@
         "name": "Phán Quyết",
         "type": "spinWhirlwind",
         "description": "Xoay kiếm trong 4 giây, gây sát thương phép lên kẻ địch xung quanh và giảm sát thương phép gánh chịu đi 80 % trong thời gian hiệu lực.",
-        "power": 50,
+        "power": 350,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -1171,9 +1246,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          50.0,
-          75.0,
-          130.0
+          350.0,
+          550.0,
+          900.0
         ]
       }
     },
@@ -1373,18 +1448,18 @@
       "armor": 20,
       "mr": 20,
       "startMana": 0,
-      "maxMana": 40,
+      "maxMana": 65,
       "spriteArchetype": "archer",
       "primaryColor": "#F472B6",
       "secondaryColor": "#1E293B",
       "accentColor": "#FACC15",
       "ability": {
         "name": "Khạc Lửa Liên Thanh",
-        "type": "multiShot",
-        "description": "Nhận 60 / 65 / 70% Tốc Độ Đánh và đòn đánh sẽ gây thêm 40 / 60 / 80 sát thương phép trong 3 giây.",
-        "power": 160,
+        "type": "empowerBuff",
+        "description": "Nhận 40% Tốc Độ Đánh và bắn thêm sát thương phép trong 3 giây.",
+        "power": 35,
         "isMagic": true,
-        "radius": 2,
+        "radius": 1,
         "ccType": "none",
         "ccDuration": 0.0,
         "sunder": false,
@@ -1392,12 +1467,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.6,
+        "asBuff": 0.35,
         "vfxStyle": "fire",
         "starScaling": [
-          160.0,
-          240.0,
-          368.0
+          35.0,
+          55.0,
+          80.0
         ]
       }
     },
@@ -1473,8 +1548,8 @@
         "power": 185,
         "isMagic": false,
         "radius": 1,
-        "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccType": "none",
+        "ccDuration": 0.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1696,7 +1771,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.0,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1741,7 +1816,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1779,18 +1854,18 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Khổng Lồ Hóa",
-        "type": "multiShot",
+        "type": "shieldBuff",
         "description": "Biến một đồng minh thấp Máu thành khổng lồ, Làm Choáng những kẻ địch ở gần trong 1 giây. Những đồng minh khổng lồ được tăng 400 / 600 / 950 Máu cộng thêm cho đến hết giao tranh.",
         "power": 400,
         "isMagic": false,
-        "radius": 2,
-        "ccType": "stun",
-        "ccDuration": 1.5,
+        "radius": 1,
+        "ccType": "knockup",
+        "ccDuration": 1.0,
         "sunder": false,
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 0.0,
+        "shieldPower": 400.0,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
@@ -1829,7 +1904,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1874,7 +1949,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2002,7 +2077,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Cú Đấm Xuyên Thấu",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Gây 225 / 375 / 575 sát thương phép lên tất cả kẻ địch trong phạm vi hình nón về phía mục tiêu hiện tại và Phân Tách chúng 20 / 30 / 50% trong 8 giây. Phân Tách: Giảm Giáp",
         "power": 225,
         "isMagic": true,
@@ -2178,7 +2253,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Máy Chém Tân Sửu",
-        "type": "knockupSlam",
+        "type": "executeStrike",
         "description": "Bổ vào mục tiêu hiện tại gây 450 / 650 / 950 sát thương phép. Không Thể Cản Phá khi đang bổ. Nếu mục tiêu bị tiêu diệt, lập tức thi triển lần nữa nhưng sát thương giảm đi 25 / 20 / 15 %.",
         "power": 450,
         "isMagic": true,
@@ -2225,7 +2300,7 @@
         "name": "Thánh Kiếm Vũ",
         "type": "spinWhirlwind",
         "description": "Phóng ra một cơn bão kiếm theo đường thẳng vào mục tiêu hiện tại, gây 150 / 200 / 250 sát thương phép và Tước Vũ Khí kẻ địch trong 2.5 / 3 / 5 giây. Tước Vũ Khí: Mục tiêu không thể tung đòn đánh",
-        "power": 150,
+        "power": 200,
         "isMagic": true,
         "radius": 2,
         "ccType": "none",
@@ -2238,9 +2313,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          150.0,
           200.0,
-          250.0
+          320.0,
+          520.0
         ]
       }
     },
@@ -2298,13 +2373,13 @@
         "fortune",
         "assassin"
       ],
-      "hp": 500,
+      "hp": 650,
       "ad": 65,
       "attackSpeed": 0.65,
       "range": 1,
       "armor": 40,
       "mr": 40,
-      "startMana": 0,
+      "startMana": 45,
       "maxMana": 90,
       "spriteArchetype": "assassin",
       "primaryColor": "#EF4444",
@@ -2569,7 +2644,7 @@
       "armor": 25,
       "mr": 25,
       "startMana": 0,
-      "maxMana": 70,
+      "maxMana": 60,
       "spriteArchetype": "archer",
       "primaryColor": "#F472B6",
       "secondaryColor": "#1E293B",
@@ -2578,7 +2653,7 @@
         "name": "Săn Đuổi",
         "type": "multiShot",
         "description": "Khích lệ các đồng minh trong phạm vi 2 ô, ban cho họ Tốc Độ Đánh trong 5 giây. Nhận thêm 100 / 150 / 200% Sức Mạnh Công Kích SMCK trong thời gian tác dụng.",
-        "power": 100,
+        "power": 160,
         "isMagic": false,
         "radius": 2,
         "ccType": "none",
@@ -2588,12 +2663,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.4,
+        "asBuff": 0.5,
         "vfxStyle": "default",
         "starScaling": [
-          100.0,
-          150.0,
-          200.0
+          160.0,
+          250.0,
+          410.0
         ]
       }
     },
@@ -2845,9 +2920,9 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thượng Nhân Thăng Hoa",
-        "type": "knockupSlam",
+        "type": "lineShot",
         "description": "Đột phá, khiến những đòn đánh phóng ra sóng lửa, gây thêm sát thương phép.",
-        "power": 75,
+        "power": 220,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -2857,12 +2932,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 0.0,
+        "asBuff": 0.35,
         "vfxStyle": "fire",
         "starScaling": [
-          75.0,
-          100.0,
-          230.0
+          220.0,
+          340.0,
+          750.0
         ]
       }
     },
@@ -2933,9 +3008,9 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tận Thế Ragnarok",
-        "type": "knockupSlam",
+        "type": "empowerBuff",
         "description": "Nhận thêm 150 / 175 / 350% Tốc Độ Đánh, trở nên Không Thể Cản Phá và đòn đánh lan ra theo hình nón gây 0.5 sát thương vật lý cho đến hết giao tranh.",
-        "power": 150,
+        "power": 180,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -2945,12 +3020,12 @@
         "wound": false,
         "isTrueDamage": false,
         "shieldPower": 0.0,
-        "asBuff": 1.5,
+        "asBuff": 0.85,
         "vfxStyle": "default",
         "starScaling": [
-          150.0,
-          175.0,
-          350.0
+          180.0,
+          280.0,
+          620.0
         ]
       }
     },
@@ -3342,7 +3417,7 @@
         "name": "Hỏa Ngục Liên Xạ",
         "type": "dashStrike",
         "description": "Lướt đi khỏi mục tiêu hiện tại và trở nên Không Thể Cản Phá, nhận 100% né đòn và bắn 3 / 3 / 10 phát đạn mỗi giây vào 3 / 3 / 9 kẻ địch trong phạm vi 2,5 ô trong vòng 2 giây. Mỗi phát đạn gây sát thương vật lý.",
-        "power": 100,
+        "power": 180,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -3355,9 +3430,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          100.0,
-          200.0,
-          300.0
+          180.0,
+          300.0,
+          750.0
         ]
       }
     },
@@ -3384,7 +3459,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Hủy Diệt Đấu Trường",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Tóm cổ mục tiêu và quật chúng về phía trước, gây 0.2 / 0.3 / 4 Máu tối đa của mục tiêu thành sát thương phép và 0.1 / 0.2 / 2 Máu tối đa của mục tiêu thành sát thương phép lên tất cả kẻ địch khác trong phạm vi 3 ô.",
         "power": 575,
         "isMagic": true,

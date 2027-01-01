@@ -37,7 +37,14 @@ void main() {
 
   group('TFT 32x32 pixel item icons', () {
     test('all 50 legacy TFT item PNGs are 32x32 and promoted Frying Pan items are 64x64', () {
-      const hdCoreIds = {'frying_pan', 'tacticians_cape', 'tacticians_shield'};
+      const hdCoreIds = {
+        'frying_pan',
+        'tacticians_cape',
+        'tacticians_shield',
+        'lesser_duplicator',
+        'tome_of_traits',
+        'masterwork_upgrade',
+      };
       final expectedIds = <String>{
         for (final item in ItemsData.allItems)
           if (!hdCoreIds.contains(item.id))

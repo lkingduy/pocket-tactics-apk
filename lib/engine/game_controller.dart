@@ -530,6 +530,9 @@ class GameController extends ChangeNotifier {
     int? bagIndex,
   }) {
     if (itemId == 'duplicator') return useDuplicatorOn(unit);
+    if (itemId == 'lesser_duplicator') return useLesserDuplicatorOn(unit);
+    if (itemId == 'masterwork_upgrade') return useMasterworkUpgradeOn(unit);
+    if (itemId == 'tome_of_traits') return useTomeOfTraits();
     if (itemId == 'reforger') return useReforgerOn(unit);
     if (itemId == 'remover') return useRemoverOn(unit);
     return equipItemOnUnit(unit, itemId, bagIndex: bagIndex);
@@ -569,6 +572,10 @@ class GameController extends ChangeNotifier {
   }
 
   void selectItem(String? itemId) {
+    if (itemId == 'tome_of_traits' && match.phase == MatchPhase.planning) {
+      useTomeOfTraits();
+      return;
+    }
     selectedItemId = selectedItemId == itemId ? null : itemId;
     if (selectedItemId != null) {
       selectedUnitId = null;
@@ -603,6 +610,85 @@ class GameController extends ChangeNotifier {
         ? 'Đã nhân bản ${set.getChampion(unit.championId)?.name ?? ''}!'
         : 'Hàng chờ đầy hoặc hết Máy Nhân Bản!');
     return ok;
+  }
+
+  bool useLesserDuplicatorOn(UnitInstance unit) {
+    final ok = ShopManager.useLesserDuplicator(
+      match,
+      human,
+      unit,
+      set,
+      onMerged: _spawnMergeVfx,
+    );
+    if (ok) _spawnUtilityVfx(unit, const Color(0xFF7DD3FC));
+    final cost = set.getChampion(unit.championId)?.cost ?? 1;
+    showToast(ok
+        ? 'Đã nhân bản ${set.getChampion(unit.championId)?.name ?? ''}!'
+        : (cost > 3
+            ? 'Máy Nhân Bản Cỡ Nhỏ chỉ dùng cho tướng 1-3 vàng!'
+            : 'Hàng chờ đầy hoặc hết Máy Nhân Bản Cỡ Nhỏ!'));
+    return ok;
+  }
+
+  bool useMasterworkUpgradeOn(UnitInstance unit) {
+    final radId = ShopManager.useMasterworkUpgrade(human, unit);
+    if (radId != null) {
+      _spawnUtilityVfx(unit, const Color(0xFFFEF08A));
+      showToast(
+          'Nâng cấp tuyệt tác: ${ItemsData.displayNameFor(radId, set)}!');
+      return true;
+    }
+    showToast('Tướng cần cầm ít nhất 1 đồ lớn cơ bản để nâng cấp Ánh Sáng!');
+    return false;
+  }
+
+  bool useTomeOfTraits() {
+    if (match.phase != MatchPhase.planning) return false;
+    final idx = human.itemBag.indexOf('tome_of_traits');
+    if (idx == -1) return false;
+    human.itemBag.removeAt(idx);
+    selectedItemId = null;
+    final activeTraitIds = <String>{
+      for (final u in human.boardUnits)
+        ...(set.getChampion(u.championId)?.traits ?? const []),
+    };
+    final multiTraits = set.traits
+        .where((t) => t.tiers.any((tier) => tier.count >= 2))
+        .toList();
+    final craftedMap = <String, String>{};
+    for (final em in ItemsData.emblems) {
+      final t = set.emblemTraitFor(em.id);
+      if (t != null) craftedMap[t.id] = em.id;
+    }
+    String emblemIdFor(TraitDefinition t) =>
+        craftedMap[t.id] ?? 'emblem_trait_${t.id}';
+
+    final tailored = multiTraits
+        .where((t) => activeTraitIds.contains(t.id))
+        .toList()
+      ..shuffle(_rng);
+    final others = multiTraits
+        .where((t) => !activeTraitIds.contains(t.id))
+        .toList()
+      ..shuffle(_rng);
+    final pickedIds = <String>[
+      for (final t in tailored.take(2)) emblemIdFor(t),
+      for (final t in others) emblemIdFor(t),
+    ];
+    final unique = <String>[];
+    for (final id in pickedIds) {
+      if (!unique.contains(id)) unique.add(id);
+      if (unique.length >= 4) break;
+    }
+    if (unique.isEmpty) {
+      human.itemBag.add('tome_of_traits');
+      return false;
+    }
+    match.armoryTitle = 'SÁCH CHỌN ẤN (CHỌN 1 ẤN)';
+    match.armoryItemOptions = unique;
+    match.phase = MatchPhase.armorySelect;
+    notifyListeners();
+    return true;
   }
 
   bool useRemoverOn(UnitInstance unit) {
@@ -1895,6 +1981,9 @@ class GameController extends ChangeNotifier {
       );
     } else {
       final opponent = _getCurrentOpponent();
+      if (opponent != null && match.rankTier.index >= RankTier.gold.index) {
+        BotAI.repositionAgainstOpponent(match, opponent, human, set);
+      }
       activeCombat = CombatEngine(
         set: set,
         player: human,
@@ -2371,6 +2460,7 @@ class GameController extends ChangeNotifier {
           spotlightHexes: match.spotlightHexes,
           activePortalId: match.activePortalId,
           collabChampionIds: match.collabChampionIds,
+          headless: true,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
@@ -2417,6 +2507,7 @@ class GameController extends ChangeNotifier {
           collabChampionIds: match.collabChampionIds,
           rankTier: match.rankTier,
           rankDivision: match.rankDivision,
+          headless: true,
           seed: _rng.nextInt(1 << 20),
         );
         final simRes = sim.runToCompletion();
@@ -2497,6 +2588,7 @@ class GameController extends ChangeNotifier {
             collabChampionIds: match.collabChampionIds,
             rankTier: match.rankTier,
             rankDivision: match.rankDivision,
+            headless: true,
             seed: _rng.nextInt(1 << 20),
           );
           final simRes = sim.runToCompletion();
@@ -2617,7 +2709,7 @@ class GameController extends ChangeNotifier {
       if (match.activeGalaxyId == 'superdense' && match.stage == 3 && match.round == 1) {
         p.bonusMaxUnits += 1;
       }
-      // v7.7.0: Set 4.5 Lucky Lantern at Stage 3-1!
+      // v7.7.0 / v7.8.0: Set 4.5 Lucky Lantern at Stage 3-1!
       if (set.seasonNumber == 4 &&
           match.stage == 3 &&
           match.round == 1 &&
@@ -2626,9 +2718,35 @@ class GameController extends ChangeNotifier {
         p.gold += 6;
         p.itemBag.add(ItemsData.standardComponentIds[
             _rng.nextInt(ItemsData.standardComponentIds.length)]);
-        p.itemBag.add(_rng.nextBool() ? 'duplicator' : 'reforger');
+        const lanternTools = ['duplicator', 'lesser_duplicator', 'reforger', 'tome_of_traits'];
+        p.itemBag.add(lanternTools[_rng.nextInt(lanternTools.length)]);
         if (p.isHuman) {
           showToast('🏮 LỒNG ĐÈN MAY MẮN (Mùa 4.5): +6g, +1 Mảnh đồ & +1 Công cụ!');
+        }
+      }
+      // v7.8.0: Fair Stage 4-1 Tome of Traits / Masterwork Upgrade drop
+      if (enteredNewStage &&
+          match.stage == 4 &&
+          (p.traitStacks['s4_tome_claimed'] ?? 0) == 0) {
+        p.traitStacks['s4_tome_claimed'] = 1;
+        if (p.isHuman) {
+          p.itemBag.add('tome_of_traits');
+          showToast('📖 Nhận 1 Sách Chọn Ấn! Chạm vào Sách trên kệ đồ để chọn Ấn.');
+        } else {
+          final multi = set.traits.where((t) => t.tiers.any((x) => x.count >= 2)).toList();
+          if (multi.isNotEmpty) {
+            final pick = multi[_rng.nextInt(multi.length)];
+            p.itemBag.add('emblem_trait_${pick.id}');
+          }
+        }
+      }
+      if (enteredNewStage &&
+          match.stage == 5 &&
+          (p.traitStacks['s5_mw_claimed'] ?? 0) == 0) {
+        p.traitStacks['s5_mw_claimed'] = 1;
+        p.itemBag.add('masterwork_upgrade');
+        if (p.isHuman) {
+          showToast('✨ Nhận 1 Nâng Cấp Tuyệt Tác! Kéo lên tướng để nâng 1 đồ lên Ánh Sáng.');
         }
       }
       // v7.7.0: Set 7.5 Dragon (4) authentic +1 Team Size slot sync

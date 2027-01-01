@@ -22,8 +22,11 @@ class ItemsData {
 
   static const List<String> consumableIds = [
     'duplicator',
+    'lesser_duplicator',
     'reforger',
     'remover',
+    'tome_of_traits',
+    'masterwork_upgrade',
   ];
 
   static const List<ItemDefinition> allItems = [
@@ -981,7 +984,88 @@ class ItemsData {
       iconKey: 'remover',
       stats: StatBonus(),
     ),
+    ItemDefinition(
+      id: 'lesser_duplicator',
+      name: 'Máy Nhân Bản Cỡ Nhỏ',
+      shortName: 'NB Nhỏ',
+      description:
+          'Kéo lên tướng 1-3 vàng để tạo thêm 1 bản sao 1★ (tự gộp 2★/3★).',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#7DD3FC',
+      accentHex: '#38BDF8',
+      iconKey: 'lesser_duplicator',
+      stats: StatBonus(),
+    ),
+    ItemDefinition(
+      id: 'tome_of_traits',
+      name: 'Sách Chọn Ấn',
+      shortName: 'Sách Ấn',
+      description:
+          'Chạm để mở Kho Ấn và chọn 1 trong 4 Ấn Tộc/Hệ (bao gồm cả Ấn không ghép được)!',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#FBBF24',
+      accentHex: '#A855F7',
+      iconKey: 'tome_of_traits',
+      stats: StatBonus(),
+    ),
+    ItemDefinition(
+      id: 'masterwork_upgrade',
+      name: 'Nâng Cấp Tuyệt Tác',
+      shortName: 'Tuyệt Tác',
+      description:
+          'Kéo lên tướng đang cầm đồ lớn cơ bản để nâng cấp 1 món lên bậc Ánh Sáng!',
+      isComponent: false,
+      isConsumable: true,
+      colorHex: '#FEF08A',
+      accentHex: '#F97316',
+      iconKey: 'masterwork_upgrade',
+      stats: StatBonus(),
+    ),
   ];
+
+  /// Complete 36/36 mapping from standard combined item ID to Radiant counterpart ID.
+  static const Map<String, String> radiantUpgradeMap = {
+    'deathblade': 'rad_deathblade',
+    'giantslayer': 'rad_giantslayer',
+    'hextech_gunblade': 'rad_gunblade',
+    'spear_shojin': 'rad_spear_shojin',
+    'edge_of_night': 'rad_edge_of_night',
+    'bloodthirster': 'rad_bloodthirster',
+    'steraks_gage': 'rad_steraks_gage',
+    'infinity_edge': 'rad_infinity_edge',
+    'red_buff': 'rad_red_buff',
+    'guinsoo': 'rad_guinsoo',
+    'statikk_shiv': 'rad_statikk_shiv',
+    'titans_resolve': 'rad_titans',
+    'runaans': 'rad_runaans',
+    'nashors': 'rad_nashors',
+    'last_whisper': 'rad_last_whisper',
+    'rabadons': 'rad_rabadons',
+    'archangels': 'rad_archangels',
+    'crownguard': 'rad_crownguard',
+    'ionic_spark': 'rad_ionic_spark',
+    'morellonomicon': 'rad_morellonomicon',
+    'jeweled_gauntlet': 'rad_jeweled_gauntlet',
+    'blue_buff': 'rad_blue_buff',
+    'protectors_vow': 'rad_protectors_vow',
+    'adaptive_helm': 'rad_adaptive_helm',
+    'redemption': 'rad_redemption',
+    'hand_of_justice': 'rad_hand_of_justice',
+    'bramble_vest': 'rad_bramble',
+    'gargoyle': 'rad_gargoyle',
+    'sunfire': 'rad_sunfire',
+    'steadfast_heart': 'rad_steadfast_heart',
+    'dragons_claw': 'rad_dragons_claw',
+    'evenshroud': 'rad_evenshroud',
+    'quicksilver': 'rad_quicksilver',
+    'warmogs': 'rad_warmogs',
+    'guardbreaker': 'rad_guardbreaker',
+    'thiefs_gloves': 'rad_thiefs_gloves',
+  };
+
+  static String? radiantUpgradeFor(String baseId) => radiantUpgradeMap[baseId];
 
   static final Map<String, ItemDefinition> _byId = {
     for (final item in allItems) item.id: item,
@@ -997,7 +1081,26 @@ class ItemsData {
   static String _pairKey(String a, String b) =>
       a.compareTo(b) <= 0 ? '$a+$b' : '$b+$a';
 
-  static ItemDefinition? byId(String id) => _byId[id];
+  static ItemDefinition? byId(String id) {
+    final direct = _byId[id];
+    if (direct != null) return direct;
+    if (id.startsWith('emblem_trait_') && id.length > 'emblem_trait_'.length) {
+      return ItemDefinition(
+        id: id,
+        name: 'Ấn Tộc/Hệ',
+        shortName: 'Ấn TH',
+        description: 'Cấp thêm +1 Tộc/Hệ tương ứng & +150 Máu.',
+        isComponent: false,
+        isEmblem: true,
+        colorHex: '#FBBF24',
+        accentHex: '#FEF08A',
+        iconKey: 'emblem_gold',
+        stats: const StatBonus(hp: 150),
+        explicitCategory: ItemCategory.emblem,
+      );
+    }
+    return null;
+  }
 
   static bool isConsumable(String id) => byId(id)?.isConsumable ?? false;
 

@@ -49,10 +49,10 @@
         }
       ],
       "mechanicKey": "inferno",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "ocean",
@@ -88,12 +88,12 @@
         }
       ],
       "mechanicKey": "ocean",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "periodic_mana_team",
         "scope": "team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "cloud",
@@ -135,7 +135,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "mountain",
@@ -192,11 +193,11 @@
         }
       ],
       "mechanicKey": "glacial",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "on_attack_freeze",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "desert",
@@ -294,11 +295,11 @@
         }
       ],
       "mechanicKey": "light",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "on_death_team_buff",
         "trigger": "onDeath"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "electric",
@@ -336,7 +337,8 @@
       "mechanicKey": "electric",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "woodland",
@@ -368,7 +370,8 @@
         "atom": "summon_clone",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "poison",
@@ -431,7 +434,8 @@
       "mechanicSpec": {
         "atom": "low_hp_threshold_buff",
         "trigger": "onLowHp"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "crystal",
@@ -463,7 +467,8 @@
       "mechanicKey": "crystal_cap",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "lunar",
@@ -536,11 +541,11 @@
         }
       ],
       "mechanicKey": "mage",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "on_cast_double_cast",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "ranger",
@@ -570,11 +575,11 @@
         }
       ],
       "mechanicKey": "ranger",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "periodic_as_team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "assassin",
@@ -606,7 +611,8 @@
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "berserker",
@@ -638,7 +644,8 @@
       "mechanicKey": "skirmisher",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "warden",
@@ -674,10 +681,10 @@
         }
       ],
       "mechanicKey": "juggernaut",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "mystic",
@@ -742,7 +749,8 @@
         "atom": "summon_pet",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "blademaster",
@@ -778,11 +786,11 @@
         }
       ],
       "mechanicKey": "blademaster_extra",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "predator",
@@ -1278,7 +1286,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1416,7 +1424,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1551,7 +1559,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1596,7 +1604,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2366,7 +2374,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 3.0,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2461,7 +2469,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.5,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2505,7 +2513,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "knockup",
-        "ccDuration": 2.0,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,

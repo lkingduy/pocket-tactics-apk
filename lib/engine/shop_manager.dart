@@ -528,6 +528,61 @@ class ShopManager {
     return true;
   }
 
+  /// Uses a Lesser Duplicator on a 1–3 cost unit to create a 1★ copy.
+  static bool useLesserDuplicator(
+    MatchState match,
+    PlayerState player,
+    UnitInstance target,
+    SetDefinition set, {
+    void Function(UnitInstance mergedUnit, int newStar)? onMerged,
+  }) {
+    final idx = player.itemBag.indexOf('lesser_duplicator');
+    if (idx == -1) return false;
+    final champ = set.getChampion(target.championId);
+    if (champ == null || champ.cost > 3) return false;
+    final benchSlot = player.firstEmptyBenchSlot();
+    final canAutoMerge = countCopies(player, target.championId, 1) >= 2;
+    if (benchSlot == null && !canAutoMerge) return false;
+
+    player.itemBag.removeAt(idx);
+    player.units.add(UnitInstance(
+      id: match.allocateUnitId(),
+      championId: target.championId,
+      starLevel: 1,
+      benchIndex: benchSlot,
+    ));
+    final (mergedStar, keeper) =
+        tryAutoCombineWithKeeper(player, target.championId);
+    if (mergedStar >= 2 && keeper != null) {
+      onMerged?.call(keeper, mergedStar);
+    }
+    return true;
+  }
+
+  /// Uses a Masterwork Upgrade on a unit holding a standard combined item to
+  /// upgrade one of its standard combined items into its exact Radiant counterpart.
+  static String? useMasterworkUpgrade(
+    PlayerState player,
+    UnitInstance target,
+  ) {
+    final bagIdx = player.itemBag.indexOf('masterwork_upgrade');
+    if (bagIdx == -1) return null;
+    int upgradeSlot = -1;
+    String? radiantId;
+    for (int i = 0; i < target.itemIds.length; i++) {
+      final cand = ItemsData.radiantUpgradeFor(target.itemIds[i]);
+      if (cand != null && ItemsData.byId(cand) != null) {
+        upgradeSlot = i;
+        radiantId = cand;
+        break;
+      }
+    }
+    if (upgradeSlot == -1 || radiantId == null) return null;
+    player.itemBag.removeAt(bagIdx);
+    target.itemIds[upgradeSlot] = radiantId;
+    return radiantId;
+  }
+
   static bool useRemover(PlayerState player, UnitInstance target) {
     if (player.removerCount <= 0 || target.itemIds.isEmpty) return false;
     _consumeUtility(
@@ -541,8 +596,81 @@ class ShopManager {
     return true;
   }
 
-  /// Uses a Reforger to pop all non-Crown items off [target] and reroll them into
-  /// different items of the same tier (component -> component, completed -> completed).
+  static String _reforgeReplacementFor(
+    String id,
+    ItemDefinition def,
+    Random rng,
+  ) {
+    final stdComps = ItemsData.standardComponentIds;
+    final combined = ItemsData.combinedItems.map((i) => i.id).toList();
+    const crownPool = ['tacticians_crown', 'tacticians_cape', 'tacticians_shield'];
+    if (id == 'spatula') return 'frying_pan';
+    if (id == 'frying_pan') return 'spatula';
+    if (def.isCrown) {
+      final pool = crownPool.where((c) => c != id).toList();
+      return pool[rng.nextInt(pool.length)];
+    }
+    if (def.isComponent) {
+      final pool = stdComps.where((c) => c != id).toList();
+      return pool[rng.nextInt(pool.length)];
+    }
+    if (def.isEmblem) {
+      final pool = ItemsData.emblems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      return pool[rng.nextInt(pool.length)];
+    }
+    if (def.category == ItemCategory.radiant) {
+      final pool = ItemsData.radiantItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      return pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    }
+    if (def.category == ItemCategory.artifact) {
+      final pool = ItemsData.artifactItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      return pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    }
+    if (def.category == ItemCategory.shadow) {
+      final pool = ItemsData.shadowItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      return pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    }
+    if (def.category == ItemCategory.support) {
+      final pool = ItemsData.supportItems
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      return pool.isNotEmpty
+          ? pool[rng.nextInt(pool.length)]
+          : combined[rng.nextInt(combined.length)];
+    }
+    if (def.category == ItemCategory.seasonal && def.seasonalGroup != null) {
+      final pool = ItemsData.seasonalItemsFor(def.seasonalGroup!)
+          .map((e) => e.id)
+          .where((e) => e != id)
+          .toList();
+      if (pool.isNotEmpty) return pool[rng.nextInt(pool.length)];
+    }
+    final pool = combined.where((c) => c != id).toList();
+    return pool[rng.nextInt(pool.length)];
+  }
+
+  /// Uses a Reforger to pop all items off [target] and reroll them into
+  /// different items of the exact same tier (Radiant, Artifact, Support,
+  /// Shadow, Seasonal, Emblem, Crown, Component, or Completed).
   static bool useReforger(
     PlayerState player,
     UnitInstance target,
@@ -555,32 +683,12 @@ class ShopManager {
       () => player.reforgers,
       () => player.reforgers--,
     );
-    final stdComps = ItemsData.standardComponentIds;
-    final combined = ItemsData.combinedItems.map((i) => i.id).toList();
-    const crownPool = ['tacticians_crown', 'tacticians_cape', 'tacticians_shield'];
     for (final id in List<String>.from(target.itemIds)) {
       final def = ItemsData.byId(id);
       if (def == null) {
         player.itemBag.add(id);
-      } else if (id == 'spatula') {
-        player.itemBag.add('frying_pan');
-      } else if (id == 'frying_pan') {
-        player.itemBag.add('spatula');
-      } else if (def.isCrown) {
-        final pool = crownPool.where((c) => c != id).toList();
-        player.itemBag.add(pool[rng.nextInt(pool.length)]);
-      } else if (def.isComponent) {
-        final pool = stdComps.where((c) => c != id).toList();
-        player.itemBag.add(pool[rng.nextInt(pool.length)]);
-      } else if (def.isEmblem) {
-        final pool = ItemsData.emblems
-            .map((e) => e.id)
-            .where((e) => e != id)
-            .toList();
-        player.itemBag.add(pool[rng.nextInt(pool.length)]);
       } else {
-        final pool = combined.where((c) => c != id).toList();
-        player.itemBag.add(pool[rng.nextInt(pool.length)]);
+        player.itemBag.add(_reforgeReplacementFor(id, def, rng));
       }
     }
     target.itemIds.clear();
@@ -612,63 +720,7 @@ class ShopManager {
       return false;
     }
 
-    final stdComps = ItemsData.standardComponentIds;
-    final combined = ItemsData.combinedItems.map((i) => i.id).toList();
-    const crownPool = ['tacticians_crown', 'tacticians_cape', 'tacticians_shield'];
-    String replacement;
-    if (id == 'spatula') {
-      replacement = 'frying_pan';
-    } else if (id == 'frying_pan') {
-      replacement = 'spatula';
-    } else if (def.isCrown) {
-      final pool = crownPool.where((c) => c != id).toList();
-      replacement = pool[rng.nextInt(pool.length)];
-    } else if (def.isComponent) {
-      final pool = stdComps.where((c) => c != id).toList();
-      replacement = pool[rng.nextInt(pool.length)];
-    } else if (def.isEmblem) {
-      final pool = ItemsData.emblems
-          .map((e) => e.id)
-          .where((e) => e != id)
-          .toList();
-      replacement = pool[rng.nextInt(pool.length)];
-    } else if (def.category == ItemCategory.radiant) {
-      final pool = ItemsData.radiantItems
-          .map((e) => e.id)
-          .where((e) => e != id)
-          .toList();
-      replacement = pool.isNotEmpty
-          ? pool[rng.nextInt(pool.length)]
-          : combined[rng.nextInt(combined.length)];
-    } else if (def.category == ItemCategory.artifact) {
-      final pool = ItemsData.artifactItems
-          .map((e) => e.id)
-          .where((e) => e != id)
-          .toList();
-      replacement = pool.isNotEmpty
-          ? pool[rng.nextInt(pool.length)]
-          : combined[rng.nextInt(combined.length)];
-    } else if (def.category == ItemCategory.shadow) {
-      final pool = ItemsData.shadowItems
-          .map((e) => e.id)
-          .where((e) => e != id)
-          .toList();
-      replacement = pool.isNotEmpty
-          ? pool[rng.nextInt(pool.length)]
-          : combined[rng.nextInt(combined.length)];
-    } else if (def.category == ItemCategory.support) {
-      final pool = ItemsData.supportItems
-          .map((e) => e.id)
-          .where((e) => e != id)
-          .toList();
-      replacement = pool.isNotEmpty
-          ? pool[rng.nextInt(pool.length)]
-          : combined[rng.nextInt(combined.length)];
-    } else {
-      final pool = combined.where((c) => c != id).toList();
-      replacement = pool[rng.nextInt(pool.length)];
-    }
-    player.itemBag[adjustedIdx] = replacement;
+    player.itemBag[adjustedIdx] = _reforgeReplacementFor(id, def, rng);
     return true;
   }
 

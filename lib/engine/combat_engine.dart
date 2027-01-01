@@ -30,6 +30,7 @@ class CombatEngine {
   final String? activePortalId;
   final String? elementalHexType;
   final List<String> collabChampionIds;
+  final bool headless;
   late final Map<String, Set<String>> _mechTraitIds =
       TraitMechanics.buildMechanicTraitMap(set);
   final List<CombatUnit> units = [];
@@ -119,9 +120,9 @@ class CombatEngine {
       };
 
   static double starCcMult(int starLevel, int cost) => switch (starLevel) {
-        2 => 1.15,
-        3 => cost >= 5 ? 2.60 : (cost == 4 ? 1.85 : (cost == 3 ? 1.35 : 1.20)),
-        >= 4 => cost >= 5 ? 3.20 : (cost == 4 ? 2.20 : 1.60),
+        2 => 1.10,
+        3 => cost >= 5 ? 1.65 : (cost == 4 ? 1.35 : 1.18),
+        >= 4 => 1.85,
         _ => 1.0,
       };
 
@@ -141,10 +142,12 @@ class CombatEngine {
   }
 
   void addShake(double amount) {
+    if (headless) return;
     shakeTrauma = (shakeTrauma + amount).clamp(0.0, 0.50);
   }
 
   void triggerFlash(Color color, double intensity) {
+    if (headless) return;
     if (intensity >= screenFlash) {
       screenFlashColor = color;
     }
@@ -152,6 +155,7 @@ class CombatEngine {
   }
 
   void _addParticle(CombatParticle p) {
+    if (headless) return;
     if (particles.length >= maxParticles) {
       particles.removeAt(0);
     }
@@ -176,6 +180,7 @@ class CombatEngine {
     bool additive = true,
     bool bounceOnGround = false,
   }) {
+    if (headless) return;
     for (int i = 0; i < count; i++) {
       final a = (i / max(1, count)) * 2 * pi + (_rng.nextDouble() - 0.5) * 0.5;
       final sp = speed * (0.45 + _rng.nextDouble() * 0.85);
@@ -265,6 +270,7 @@ class CombatEngine {
     this.activePortalId,
     this.elementalHexType,
     this.collabChampionIds = const [],
+    this.headless = false,
     int seed = 0,
   }) : _rng = seed == 0 ? Random() : Random(seed) {
     _spawnTeam(player, team: 0, mirror: false);
@@ -278,6 +284,11 @@ class CombatEngine {
     _checkTacticiansTrifecta(player, team: 0);
     if (enemyPlayer != null) {
       _checkTacticiansTrifecta(enemyPlayer, team: 1);
+    }
+    if (headless) {
+      effects.clear();
+      floatingTexts.clear();
+      particles.clear();
     }
   }
 
@@ -361,6 +372,12 @@ class CombatEngine {
             b = b + const StatBonus(ap: 25, manaPerSec: 2);
           } else if (iid == 'sup_randuins') {
             b = b + const StatBonus(armor: 35, mr: 35, damageReduction: 0.10);
+          } else if (iid == 'sup_aegis') {
+            b = b + const StatBonus(armor: 25, mr: 25, attackSpeed: 0.15);
+          } else if (iid == 'sup_moonstone') {
+            b = b + const StatBonus(shield: 180);
+          } else if (iid == 'sup_knights_vow') {
+            b = b + const StatBonus(hp: 150, lifesteal: 0.10);
           } else {
             b = b + const StatBonus(hp: 60, attackSpeed: 0.06, armor: 8, mr: 8);
           }
@@ -446,18 +463,26 @@ class CombatEngine {
         collabChampionIds: collabChampionIds,
       );
 
-      // Build combat item list (Thief's Gloves & Shadow TG roll 2 temp completed items!)
+      // Build combat item list (Thief's Gloves rolls 2 completed; Radiant TG rolls 2 Radiant!)
       final effectiveItemIds = <String>[];
       final thiefTemps = <String>[];
       bool hasTG = false;
+      bool hasRadiantTG = false;
       for (final itemId in u.itemIds) {
         effectiveItemIds.add(itemId);
-        if (ItemsData.byId(itemId)?.passiveKey == 'thiefs_gloves') hasTG = true;
+        if (ItemsData.byId(itemId)?.passiveKey == 'thiefs_gloves') {
+          hasTG = true;
+          if (itemId == 'rad_thiefs_gloves') hasRadiantTG = true;
+        }
       }
       if (hasTG) {
-        final pool = List.of(ItemsData.combinedItems)
-          ..removeWhere((i) => i.passiveKey == 'thiefs_gloves')
-          ..shuffle(_rng);
+        final pool = hasRadiantTG
+            ? (List.of(ItemsData.radiantItems)
+              ..removeWhere((i) => i.passiveKey == 'thiefs_gloves')
+              ..shuffle(_rng))
+            : (List.of(ItemsData.combinedItems)
+              ..removeWhere((i) => i.passiveKey == 'thiefs_gloves')
+              ..shuffle(_rng));
         for (int i = 0; i < 2 && i < pool.length; i++) {
           thiefTemps.add(pool[i].id);
         }
@@ -515,6 +540,15 @@ class CombatEngine {
       bool hasExecute15 = false;
       bool hasInkFury = false;
       bool hasBanshees = false;
+      bool hasRfc = false;
+      bool hasWitsEnd = false;
+      bool hasLichBane = false;
+      bool hasFishbones = false;
+      bool hasBlightingJewel = false;
+      bool hasInnervatingLocket = false;
+      bool hasEternalWinter = false;
+      bool hasUnendingDespair = false;
+      bool hasObsidianCleaver = false;
       int radiantGuinsooCount = 0;
       int radiantArchangelsCount = 0;
       int radiantShojinCount = 0;
@@ -664,6 +698,26 @@ class CombatEngine {
             _teamShroudCols[team]!.add(coord.col);
           case 'support_banshees':
             hasBanshees = true;
+          case 'artifact_rfc':
+            hasRfc = true;
+            snipersFocusCount++;
+          case 'artifact_wits_end':
+            hasWitsEnd = true;
+          case 'artifact_lich_bane':
+            hasLichBane = true;
+          case 'artifact_fishbones':
+            hasFishbones = true;
+            snipersFocusCount++;
+          case 'artifact_blighting':
+            hasBlightingJewel = true;
+          case 'artifact_innervating':
+            hasInnervatingLocket = true;
+          case 'artifact_eternal_winter':
+            hasEternalWinter = true;
+          case 'artifact_unending_despair':
+            hasUnendingDespair = true;
+          case 'support_cleaver':
+            hasObsidianCleaver = true;
           case 'hoj':
             if (_rng.nextBool()) {
               hojBonusAmp += 0.18;
@@ -833,6 +887,16 @@ class CombatEngine {
         hasExecute15: hasExecute15,
         hasInkFury: hasInkFury,
         hasBanshees: hasBanshees,
+        hasRfc: hasRfc,
+        wildUndodgeable: hasRfc,
+        hasWitsEnd: hasWitsEnd,
+        hasLichBane: hasLichBane,
+        hasFishbones: hasFishbones,
+        hasBlightingJewel: hasBlightingJewel,
+        hasInnervatingLocket: hasInnervatingLocket,
+        hasEternalWinter: hasEternalWinter,
+        hasUnendingDespair: hasUnendingDespair,
+        hasObsidianCleaver: hasObsidianCleaver,
         radiantGuinsooCount: radiantGuinsooCount,
         radiantArchangelsCount: radiantArchangelsCount,
         radiantShojinCount: radiantShojinCount,
@@ -1539,21 +1603,36 @@ class CombatEngine {
       if (isAss && !u.jumped && !u.isSummon) {
         final targetRow = u.team == 0 ? 0 : HexGrid.rows - 1;
         final occ = _occupiedSet(exclude: u);
+        HexCoord? dest;
         if (!occ.contains(HexCoord(targetRow, u.col))) {
+          dest = HexCoord(targetRow, u.col);
+        } else {
+          // Search target backline row first for nearest open hex, then adjacent row
+          final sameRowFree = [
+            for (int c = 0; c < HexGrid.cols; c++)
+              if (!occ.contains(HexCoord(targetRow, c))) HexCoord(targetRow, c),
+          ]..sort((a, b) => (a.col - u.col).abs().compareTo((b.col - u.col).abs()));
+          dest = sameRowFree.isNotEmpty
+              ? sameRowFree.first
+              : _findNearestEmptyAdjacent(targetRow, u.col, exclude: u);
+        }
+        if (dest != null) {
           effects.add(VisualEffect(
             type: VfxType.dashTrail,
             row: u.row.toDouble(),
             col: u.col.toDouble(),
             fromRow: u.row.toDouble(),
             fromCol: u.col.toDouble(),
-            toRow: targetRow.toDouble(),
-            toCol: u.col.toDouble(),
+            toRow: dest.row.toDouble(),
+            toCol: dest.col.toDouble(),
             radiusHex: 0.6,
             color: u.accentColor,
             duration: 0.4,
           ));
-          u.row = targetRow;
-          u.visualRow = targetRow.toDouble();
+          u.row = dest.row;
+          u.col = dest.col;
+          u.visualRow = dest.row.toDouble();
+          u.visualCol = dest.col.toDouble();
         }
         u.jumped = true;
       }
@@ -1685,14 +1764,17 @@ class CombatEngine {
 
   void _applyCc(CombatUnit target, CcType cc, double dur) {
     if (cc == CcType.none || dur <= 0) return;
+    final isHardCc = cc == CcType.stun || cc == CcType.knockup || cc == CcType.freeze;
     if (target.ccImmuneTimer > 0 && cc != CcType.chill) return;
+    if (isHardCc && target.ccGraceTimer > 0 && dur < 3.9) return;
+    final capped = (isHardCc && dur < 3.9) ? min(dur, 3.0) : dur;
     switch (cc) {
       case CcType.stun:
-        target.stunTimer = max(target.stunTimer, dur);
+        target.stunTimer = max(target.stunTimer, capped);
       case CcType.knockup:
-        target.knockupTimer = max(target.knockupTimer, dur);
+        target.knockupTimer = max(target.knockupTimer, capped);
       case CcType.freeze:
-        target.freezeTimer = max(target.freezeTimer, dur);
+        target.freezeTimer = max(target.freezeTimer, capped);
       case CcType.chill:
         target.chillTimer = max(target.chillTimer, dur);
       case CcType.taunt:
@@ -1713,37 +1795,39 @@ class CombatEngine {
 
   void tick(double dt) {
     // Always decay camera shake & flash and step particles even right after finish!
-    shakeTrauma = max(0, shakeTrauma - dt * 3.2);
-    screenFlash = max(0, screenFlash - dt * 4.5);
-    if (particles.isNotEmpty) {
-      for (final p in particles) {
-        p.age += dt;
-        final dFactor = exp(-p.drag * dt);
-        p.vRow *= dFactor;
-        p.vCol *= dFactor;
-        p.row += p.vRow * dt;
-        p.col += p.vCol * dt;
-        p.vz -= p.gravity * dt;
-        final nextZ = p.z + p.vz * dt;
-        if (nextZ <= 0.0) {
-          if (p.bounceOnGround && p.vz < -18.0) {
-            p.z = 0.0;
-            p.vz = -p.vz * 0.42;
-            p.vRow *= 0.68;
-            p.vCol *= 0.68;
+    if (!headless) {
+      shakeTrauma = max(0, shakeTrauma - dt * 3.2);
+      screenFlash = max(0, screenFlash - dt * 4.5);
+      if (particles.isNotEmpty) {
+        for (final p in particles) {
+          p.age += dt;
+          final dFactor = exp(-p.drag * dt);
+          p.vRow *= dFactor;
+          p.vCol *= dFactor;
+          p.row += p.vRow * dt;
+          p.col += p.vCol * dt;
+          p.vz -= p.gravity * dt;
+          final nextZ = p.z + p.vz * dt;
+          if (nextZ <= 0.0) {
+            if (p.bounceOnGround && p.vz < -18.0) {
+              p.z = 0.0;
+              p.vz = -p.vz * 0.42;
+              p.vRow *= 0.68;
+              p.vCol *= 0.68;
+            } else {
+              p.z = 0.0;
+              if (p.vz < 0) p.vz = 0.0;
+            }
           } else {
-            p.z = 0.0;
-            if (p.vz < 0) p.vz = 0.0;
+            p.z = nextZ;
           }
-        } else {
-          p.z = nextZ;
+          p.rotation += p.vRot * dt;
         }
-        p.rotation += p.vRot * dt;
+        particles.removeWhere((p) => p.done);
       }
-      particles.removeWhere((p) => p.done);
     }
 
-    if (!finished && hitStopTimer > 0) {
+    if (!headless && !finished && hitStopTimer > 0) {
       hitStopTimer = max(0.0, hitStopTimer - dt);
       for (final fx in effects) {
         fx.age += dt;
@@ -2120,7 +2204,9 @@ class CombatEngine {
         u.animState = UnitAnimState.idle;
       }
 
-      // Decrement status timers
+      // Decrement status timers & grant post-CC resilience to prevent infinite stun locks
+      final wasHardCc = u.isStunned;
+      if (u.ccGraceTimer > 0) u.ccGraceTimer = max(0, u.ccGraceTimer - dt);
       if (u.stunTimer > 0) u.stunTimer = max(0, u.stunTimer - dt);
       if (u.freezeTimer > 0) u.freezeTimer = max(0, u.freezeTimer - dt);
       if (u.knockupTimer > 0) {
@@ -2128,6 +2214,9 @@ class CombatEngine {
         u.knockupHeight = u.knockupTimer > 0 ? sin(u.knockupTimer * 6).abs() * 18.0 + 8.0 : 0.0;
       } else {
         u.knockupHeight = 0.0;
+      }
+      if (wasHardCc && !u.isStunned) {
+        u.ccGraceTimer = max(u.ccGraceTimer, 0.55);
       }
       if (u.chillTimer > 0) u.chillTimer = max(0, u.chillTimer - dt);
       if (u.tauntTimer > 0) {
@@ -2569,7 +2658,7 @@ class CombatEngine {
                 isMagic: isMag,
                 canCrit: u.hasSpellCrit || !isMag,
                 isTrue: u.ability.isTrueDamage);
-            if (u.ability.ccType != CcType.none) {
+            if (u.ability.ccType != CcType.none && !u.spinCcApplied) {
               _applyCc(
                 e,
                 u.ability.ccType,
@@ -2579,6 +2668,9 @@ class CombatEngine {
             if (u.ability.sunder) e.sunderTimer = 4.0;
             if (u.ability.shred) e.shredTimer = 4.0;
             if (u.ability.wound || u.hasBurn) e.woundTimer = 4.0;
+          }
+          if (u.ability.ccType != CcType.none) {
+            u.spinCcApplied = true;
           }
         }
       }
@@ -2606,8 +2698,9 @@ class CombatEngine {
           u.mana >= u.maxMana &&
           (globalCast || dist <= max(u.range + 1, 2))) {
         u.mana = 0;
-        u.manaLockTimer = 0.85;
+        u.manaLockTimer = 0.45;
         _castAbility(u, target);
+        if (u.hasLichBane) u.lichBaneReady = true;
         if (u.hasBlueBuff) {
           final bbRefund = u.radiantBlueBuffCount > 0 ? 20.0 : 10.0;
           u.mana = min(u.maxMana, u.mana + bbRefund);
@@ -2617,12 +2710,13 @@ class CombatEngine {
           u.manazaneTimer = 5.0;
         }
         if (u.hasNashors) u.nashorTimer = 5.0;
-        u.attackCooldown = max(u.attackCooldown, 0.32 / speedMult);
+        u.attackCooldown = max(u.attackCooldown, 0.20 / speedMult);
         continue;
       }
 
+      // Always cool down attacks even while walking so units strike immediately on arrival.
+      u.attackCooldown = max(0.0, u.attackCooldown - dt * speedMult);
       if (dist <= u.range) {
-        u.attackCooldown -= dt * speedMult;
         if (u.attackCooldown <= 0) {
           _performAttack(u, target);
           u.attackCooldown = 1.0 / u.effectiveAttackSpeed;
@@ -2641,7 +2735,7 @@ class CombatEngine {
             u.row = next.row;
             u.col = next.col;
           }
-          u.moveCooldown = 0.40;
+          u.moveCooldown = 0.28;
         }
       }
     }
@@ -2713,6 +2807,11 @@ class CombatEngine {
         totalDeaths: totalDeaths,
       );
       _captureDamageSnapshot();
+    }
+    if (headless) {
+      effects.clear();
+      floatingTexts.clear();
+      particles.clear();
     }
   }
 
@@ -3163,6 +3262,14 @@ class CombatEngine {
   }
 
   void _performAttack(CombatUnit attacker, CombatUnit target) {
+    if (attacker.hasFishbones) {
+      final enemies = units
+          .where((e) => e.alive && e.team != attacker.team && !e.isUntargetable)
+          .toList();
+      if (enemies.isNotEmpty) {
+        target = enemies[_rng.nextInt(enemies.length)];
+      }
+    }
     attacker.attackCount++;
     attacker.attackSide = -attacker.attackSide;
     attacker.attackTargetRow = target.visualRow;
@@ -4815,6 +4922,7 @@ class CombatEngine {
         final lotusRad = 2 + radBonus;
         final maxHits = 4 + tgtBonus;
         caster.spinTimer = is3Star ? 1.9 : 1.4;
+        caster.spinCcApplied = false;
         caster.spinTickAcc = 0.45;
         for (int wave = 0; wave < waves; wave++) {
           _schedule(wave * 0.28, () {
@@ -5480,6 +5588,7 @@ class CombatEngine {
       case AbilityType.spinWhirlwind:
         final spinRad = max(1, caster.ability.radius) + radBonus;
         caster.spinTimer = isHigh3 ? 2.0 : 1.6;
+        caster.spinCcApplied = false;
         caster.spinTickAcc = 0.45;
         if (caster.ability.shieldPower > 0) {
           caster.shield += caster.ability.shieldPower *
@@ -6470,9 +6579,9 @@ class CombatEngine {
 
       // Dramatic soul burst + elemental shatter + micro hit-stop on big kills!
       final isBigUnit = target.starLevel >= 3 || target.cost >= 4 || target.isPvE;
-      if (isBigUnit) {
+      if (isBigUnit && !headless) {
         addShake(0.10);
-        hitStopTimer = max(hitStopTimer, 0.036);
+        hitStopTimer = max(hitStopTimer, 0.016);
       }
       final deathElem = target.combatProfile.element.primary;
       effects.add(VisualEffect(

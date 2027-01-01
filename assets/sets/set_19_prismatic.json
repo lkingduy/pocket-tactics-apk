@@ -75,7 +75,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "beach_pop",
@@ -185,7 +186,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "boy_band",
@@ -255,12 +257,12 @@
         }
       ],
       "mechanicKey": "choreographer",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "start_shield_front_back",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "classical",
@@ -335,7 +337,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "composer",
@@ -554,7 +557,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "goth",
@@ -666,12 +670,12 @@
         }
       ],
       "mechanicKey": "heartsteel",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "hitmaker",
@@ -894,10 +898,10 @@
         }
       ],
       "mechanicKey": "ionic_spark",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "jazz",
@@ -980,7 +984,8 @@
       "mechanicKey": "juggernaut",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "kda",
@@ -1061,11 +1066,11 @@
         }
       ],
       "mechanicKey": "kda",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "manager",
@@ -1108,7 +1113,8 @@
         "atom": "start_spotlight_buff",
         "scope": "spotlight",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "mariachi",
@@ -1268,12 +1274,12 @@
         }
       ],
       "mechanicKey": "ocean",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "periodic_mana_team",
         "scope": "team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "producer",
@@ -1403,10 +1409,10 @@
         }
       ],
       "mechanicKey": "renegade",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "rock",
@@ -1453,12 +1459,12 @@
           }
         }
       ],
-      "emblemComponent": "tear",
       "mechanicKey": "rock",
       "mechanicSpec": {
         "atom": "low_hp_rock_surge",
         "trigger": "onLowHp"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "slayer",
@@ -1499,7 +1505,8 @@
       "mechanicKey": "slayer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "swiftstriker",
@@ -1535,11 +1542,11 @@
         }
       ],
       "mechanicKey": "duelist",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "synthwave",
@@ -1628,7 +1635,8 @@
       "mechanicSpec": {
         "atom": "on_attack_orb_proc",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "true_damage",

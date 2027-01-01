@@ -378,12 +378,25 @@ class AbilityEffectPipeline {
         return true;
 
       case 'nidalee_cougar_form':
-        healUnit(caster, caster, power * 0.75);
-        if (!caster.formTransformed) {
-          caster.formTransformed = true;
-          caster.asBuffAmount = max(caster.asBuffAmount, 0.40);
-          caster.asBuffTimer = max(caster.asBuffTimer, 6.0);
-          caster.modelScale = max(caster.modelScale, 1.18);
+        if (caster.range >= 3) {
+          final target = resolvePrimaryTarget(
+            caster: caster,
+            fallback: primaryTarget,
+            units: units,
+            targeting: AbilityTargeting.farthest,
+          );
+          final dist = HexGrid.hexDistance(caster.row, caster.col, target.row, target.col);
+          final spearDmg = power * (1.0 + dist * 0.20);
+          applyDamage(caster, target, spearDmg, isMagic: true, canCrit: caster.hasSpellCrit);
+          debuff(target);
+        } else {
+          healUnit(caster, caster, power * 0.75);
+          if (!caster.formTransformed) {
+            caster.formTransformed = true;
+            caster.asBuffAmount = max(caster.asBuffAmount, 0.40);
+            caster.asBuffTimer = max(caster.asBuffTimer, 6.0);
+            caster.modelScale = max(caster.modelScale, 1.18);
+          }
         }
         return true;
 

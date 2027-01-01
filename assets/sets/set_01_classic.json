@@ -36,7 +36,8 @@
       "mechanicKey": "s1_noble",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "void",
@@ -98,11 +99,11 @@
         }
       ],
       "mechanicKey": "glacial",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "on_attack_freeze",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "demon",
@@ -140,11 +141,11 @@
         }
       ],
       "mechanicKey": "demon",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "on_attack_mana_burn",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "imperial",
@@ -176,7 +177,8 @@
       "mechanicKey": "s1_imperial",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "wild",
@@ -203,7 +205,8 @@
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "yordle",
@@ -233,10 +236,10 @@
         }
       ],
       "mechanicKey": "yordle_dodge",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "phantom",
@@ -439,11 +442,11 @@
         }
       ],
       "mechanicKey": "knight",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "sorcerer",
@@ -482,11 +485,11 @@
         }
       ],
       "mechanicKey": "arcanist",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "assassin",
@@ -523,10 +526,10 @@
         }
       ],
       "mechanicKey": "assassin",
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "ranger",
@@ -559,7 +562,8 @@
       "mechanicSpec": {
         "atom": "periodic_as_team",
         "trigger": "periodic"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "brawler",
@@ -597,7 +601,8 @@
       "mechanicKey": "brawler",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "blademaster",
@@ -633,11 +638,11 @@
         }
       ],
       "mechanicKey": "blademaster_extra",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "elementalist",
@@ -662,7 +667,8 @@
         "atom": "summon_golem",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "guardian",
@@ -687,7 +693,8 @@
         "atom": "start_shield_front_back",
         "scope": "adjacent",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "gunslinger",
@@ -729,7 +736,8 @@
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "shapeshifter",
@@ -757,11 +765,11 @@
         }
       ],
       "mechanicKey": "shapeshifter_transform",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "on_cast_dragonborn_form",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "cloak"
     }
   ],
   "champions": [
@@ -794,7 +802,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -940,7 +948,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1344,7 +1352,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1433,7 +1441,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 2.25,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1525,7 +1533,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1576,7 +1584,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "freeze",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1708,7 +1716,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1844,7 +1852,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2254,7 +2262,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2298,7 +2306,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 2.0,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2474,7 +2482,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 2.0,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,

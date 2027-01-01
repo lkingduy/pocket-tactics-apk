@@ -240,9 +240,23 @@ class CombatUnit {
   double asBuffTimer;
   double asBuffAmount;
   double ccImmuneTimer;
+  double ccGraceTimer;
+  bool spinCcApplied;
   double spinTimer;
   double spinTickAcc;
   double invulnTimer;
+  bool hasRfc;
+  bool hasWitsEnd;
+  bool hasLichBane;
+  bool lichBaneReady;
+  bool hasFishbones;
+  bool hasBlightingJewel;
+  bool hasInnervatingLocket;
+  bool hasEternalWinter;
+  bool hasUnendingDespair;
+  bool hasObsidianCleaver;
+  int eternalWinterHits;
+  double prevShieldAmount;
 
   // Trait combat fields
   int castCount;
@@ -550,9 +564,23 @@ class CombatUnit {
     this.asBuffTimer = 0,
     this.asBuffAmount = 0,
     this.ccImmuneTimer = 0,
+    this.ccGraceTimer = 0,
+    this.spinCcApplied = false,
     this.spinTimer = 0,
     this.spinTickAcc = 0,
     this.invulnTimer = 0,
+    this.hasRfc = false,
+    this.hasWitsEnd = false,
+    this.hasLichBane = false,
+    this.lichBaneReady = false,
+    this.hasFishbones = false,
+    this.hasBlightingJewel = false,
+    this.hasInnervatingLocket = false,
+    this.hasEternalWinter = false,
+    this.hasUnendingDespair = false,
+    this.hasObsidianCleaver = false,
+    this.eternalWinterHits = 0,
+    this.prevShieldAmount = 0,
     this.castCount = 0,
     this.wildStacks = 0,
     this.wildUndodgeable = false,

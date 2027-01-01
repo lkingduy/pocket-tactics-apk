@@ -42,7 +42,8 @@
       "mechanicKey": "admin",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "infiniteam",
@@ -85,7 +86,8 @@
         "atom": "summon_clone",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "forecaster",
@@ -203,7 +205,8 @@
       "mechanicKey": "ox_force",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "lasercorps",
@@ -558,7 +561,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "spellslinger",
@@ -637,7 +641,8 @@
       "mechanicKey": "renegade",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "quickdraw",
@@ -701,7 +706,8 @@
       "mechanicKey": "prankster",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "duelist",
@@ -772,7 +778,8 @@
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_crit_spell"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "heart",
@@ -889,7 +896,8 @@
       "mechanicKey": "sureshot",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "brawler",
@@ -1316,7 +1324,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1400,7 +1408,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Thần Cá Sấu Máy",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Renekton cường hóa bản thân trong 8 giây, nhận 200 / 250 / 300 Máu tối đa, và khiến đòn đánh gây thêm (6% Máu tối đa Máu) sát thương phép.",
         "power": 200,
         "isMagic": true,
@@ -1760,7 +1768,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1894,7 +1902,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2074,7 +2082,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2202,7 +2210,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Tấn Công Thích Nghi",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "NỘI TẠI: Jax nhảy vào mục tiêu và gây 80 / 125 / 210 sát thương phép cộng thêm với mỗi 3 đòn đánh. Lượng sát thương cộng thêm sẽ tăng 20 / 30 / 50 với mỗi 3 đòn đánh, và cộng dồn tối đa 7 lần. Sát Thương trên đòn đánh hiện tại",
         "power": 80,
         "isMagic": true,
@@ -2690,7 +2698,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Nghiền Nát Linh Hồn",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Aatrox hút linh hồn của những kẻ địch gần bên, gây 200 / 300 / 1200 sát thương phép và nhận được Máu tối đa (30 / 30 / 66% Máu tối đa của hắn Máu). Sau đó hắn hóa quỷ cho đến khi kết thúc giao tranh, thay thế kỹ năng của mình thành Quỷ Kiếm Darkin. Quỷ Kiếm Darkin: Aatrox nhảy lên và bổ mạnh quỷ kiếm của mình xuống mục tiêu, gây sát thương phép lên tất cả kẻ địch trong phạm vi và hồi 300 / 350 / 800 Máu cho bản thân.",
         "power": 200,
         "isMagic": true,
@@ -3181,7 +3189,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Cào & Cắt",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "NỘI TẠI: Warwick nhận 0.2 / 0.2 / 0.5 Hút Máu Toàn Phần. Sau khi tham gia hạ gục kẻ địch lần đầu tiên, hắn hóa ĐỒ SÁT 2.0, tăng cho bản thân 60% Tốc Độ Đánh và khiến hắn nhảy vào những mục tiêu mới cho đến khi kết thúc giao tranh. KÍCH HOẠT: Warwick tấn công mục tiêu của mình 6 lần, gây tổng cộng sát thương vật lý (460 / 480 / 1200% Sức Mạnh Công Kích).",
         "power": 430,
         "isMagic": false,

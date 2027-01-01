@@ -80,11 +80,11 @@
           }
         }
       ],
-      "emblemComponent": "sword",
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "battlecast"
+      "mechanicKey": "battlecast",
+      "emblemComponent": "sword"
     },
     {
       "id": "blademaster",
@@ -123,11 +123,11 @@
         }
       ],
       "mechanicKey": "blademaster_extra",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "blaster",
@@ -160,7 +160,8 @@
       "mechanicSpec": {
         "atom": "on_attack_extra_strike",
         "trigger": "onAttack"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "brawler",
@@ -190,7 +191,8 @@
       "mechanicKey": "brawler",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "celestial",
@@ -231,7 +233,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "chrono",
@@ -267,12 +270,12 @@
         }
       ],
       "mechanicKey": "chrono",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "periodic_as_team",
         "scope": "team",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "cybernetic",
@@ -352,11 +355,11 @@
         }
       ],
       "mechanicKey": "dark_star",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "execute_threshold",
         "trigger": "onKill"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "demolitionist",
@@ -417,7 +420,8 @@
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "mana_reaver",
@@ -440,7 +444,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "mana_reaver"
+      "mechanicKey": "mana_reaver",
+      "panEmblemComponent": "glove"
     },
     {
       "id": "mech_pilot",
@@ -517,7 +522,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "paragon",
@@ -555,8 +561,8 @@
           "label": "30% tối đa Máu",
           "tier": "bronze",
           "bonus": {
-            "armor": 22,
-            "mr": 22
+            "armor": 22.0,
+            "mr": 22.0
           }
         },
         {
@@ -564,7 +570,9 @@
           "label": "40% tối đa Máu",
           "tier": "gold",
           "bonus": {
-            "shield": 40
+            "armor": 42.0,
+            "mr": 42.0,
+            "shield": 120.0
           }
         },
         {
@@ -572,7 +580,9 @@
           "label": "50% tối đa Máu",
           "tier": "gold",
           "bonus": {
-            "shield": 50
+            "armor": 70.0,
+            "mr": 70.0,
+            "shield": 240.0
           }
         }
       ],
@@ -580,7 +590,8 @@
       "mechanicSpec": {
         "atom": "on_cast_as_dr",
         "trigger": "onCast"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "rebel",
@@ -619,11 +630,11 @@
         }
       ],
       "mechanicKey": "rebel",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "periodic_rebel_delay",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "sniper",
@@ -655,7 +666,8 @@
       "mechanicKey": "sniper",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "sorcerer",
@@ -691,11 +703,11 @@
         }
       ],
       "mechanicKey": "arcanist",
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "emblemComponent": "belt"
     },
     {
       "id": "space_pirate",
@@ -768,11 +780,11 @@
         }
       ],
       "mechanicKey": "star_guardian",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "on_cast_mana_share",
         "trigger": "onCast"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "starship",
@@ -832,10 +844,10 @@
         }
       ],
       "mechanicKey": "vanguard",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "glove"
     }
   ],
   "champions": [
@@ -1362,7 +1374,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1406,7 +1418,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1680,7 +1692,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.75,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2417,7 +2429,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2728,7 +2740,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2773,7 +2785,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3051,7 +3063,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.0,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3139,7 +3151,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.25,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,

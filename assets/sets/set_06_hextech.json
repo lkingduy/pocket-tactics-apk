@@ -252,7 +252,8 @@
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "debonair",
@@ -531,7 +532,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "colossus",
@@ -607,7 +609,8 @@
       "mechanicKey": "sharpshooter",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "innovator",
@@ -641,7 +644,8 @@
         "atom": "summon_golem",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "glutton",
@@ -732,7 +736,8 @@
       "mechanicKey": "assassin",
       "mechanicSpec": {
         "atom": "stat_crit_spell"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "enchanter",
@@ -771,7 +776,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "challenger",
@@ -856,7 +862,8 @@
       "mechanicKey": "striker",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "bodyguard",
@@ -898,6 +905,7 @@
           "label": "450 Giáp, 1800 Lá Chắn",
           "tier": "prismatic",
           "bonus": {
+            "armor": 400.0,
             "shield": 1800.0
           }
         }
@@ -938,7 +946,8 @@
       "mechanicKey": "sniper",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "bruiser",
@@ -1018,7 +1027,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1234,7 +1243,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Lời Răn Khắc Nghiệt",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Illaoi tấn công mục tiêu, đồng thời liên kết linh hồn của cô với mục tiêu đó trong 5 giây và gây sát thương phép. Khi liên kết, Illaoi sẽ được hồi máu tương đương 30 / 35 / 45% lượng sát thương kẻ địch nhận vào.",
         "power": 250,
         "isMagic": true,
@@ -1372,7 +1381,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1461,7 +1470,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1639,7 +1648,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1729,7 +1738,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1864,7 +1873,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1953,7 +1962,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2036,7 +2045,7 @@
       "accentColor": "#FDE047",
       "ability": {
         "name": "Cơn Đói Vĩnh Cửu",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Nội Tại: Đòn đánh của Warwick gây thêm sát thương phép tương đương 0.1 / 0.1 / 0.1 máu hiện tại của mục tiêu, và hồi cho hắn 30 / 40 / 50 Máu.",
         "power": 220,
         "isMagic": true,
@@ -2087,7 +2096,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2131,7 +2140,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,

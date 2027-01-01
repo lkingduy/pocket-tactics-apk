@@ -86,14 +86,15 @@ void main() {
       expect(ItemsData.combineItems('spatula', 'frying_pan')?.id, 'tacticians_cape');
       expect(ItemsData.combineItems('frying_pan', 'frying_pan')?.id, 'tacticians_shield');
       expect(ItemsData.combineItems('frying_pan', 'sword')?.id, 'emblem_pan_sword');
-      expect(ItemsData.radiantItems.length, 18);
+      expect(ItemsData.radiantItems.length, 36);
       expect(ItemsData.shadowItems.length, 10);
-      expect(ItemsData.artifactItems.length, 14);
-      expect(ItemsData.supportItems.length, 8);
-      expect(ItemsData.seasonalItemsFor('shimmerscale').length, 6);
+      expect(ItemsData.artifactItems.length, 22);
+      expect(ItemsData.supportItems.length, 12);
+      expect(ItemsData.seasonalItemsFor('shimmerscale').length, 9);
       expect(ItemsData.seasonalItemsFor('inkshadow').length, 6);
       expect(ItemsData.seasonalItemsFor('chembaron').length, 6);
-      expect(ItemsData.seasonalItemsFor('exotech').length, 6);
+      expect(ItemsData.seasonalItemsFor('zaun').length, 6);
+      expect(ItemsData.seasonalItemsFor('exotech').length, 7);
     });
 
     test('Seasonal exclusive augments, Galaxies, Legends, Encounters, Charms, Wisps, Anomalies, PowerUps, Hacks, Space Gods', () {

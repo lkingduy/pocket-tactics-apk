@@ -145,12 +145,12 @@
         }
       ],
       "mechanicKey": "econ_bilgewater",
-      "emblemComponent": "rod",
       "mechanicSpec": {
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "rod"
     },
     {
       "id": "blacksmith",
@@ -213,7 +213,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "caretaker",
@@ -354,7 +355,8 @@
         "atom": "on_death_darkin_possess",
         "scope": "adjacent",
         "trigger": "onDeath"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "defender",
@@ -393,7 +395,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "demacia",
@@ -445,12 +448,12 @@
         }
       ],
       "mechanicKey": "demacia",
-      "emblemComponent": "tear",
       "mechanicSpec": {
         "atom": "start_gadget_items",
         "scope": "strongest",
         "trigger": "combatStart"
-      }
+      },
+      "emblemComponent": "tear"
     },
     {
       "id": "disruptor",
@@ -632,7 +635,8 @@
           "label": "22% SMCK, 100 sát thương cộng thêm",
           "tier": "bronze",
           "bonus": {
-            "damageAmp": 1.0
+            "ad": 22.0,
+            "damageAmp": 0.1
           }
         },
         {
@@ -640,7 +644,8 @@
           "label": "44% SMCK, 200 sát thương cộng thêm",
           "tier": "prismatic",
           "bonus": {
-            "ad": 44
+            "ad": 44.0,
+            "damageAmp": 0.22
           }
         }
       ],
@@ -843,11 +848,11 @@
         }
       ],
       "mechanicKey": "ionia",
-      "emblemComponent": "bow",
       "mechanicSpec": {
         "atom": "periodic_ionia_spirit",
         "trigger": "periodic"
-      }
+      },
+      "emblemComponent": "bow"
     },
     {
       "id": "ixtal",
@@ -888,7 +893,8 @@
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "ixtal"
+      "mechanicKey": "ixtal",
+      "panEmblemComponent": "rod"
     },
     {
       "id": "juggernaut",
@@ -929,7 +935,8 @@
       "mechanicKey": "juggernaut",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "longshot",
@@ -973,10 +980,10 @@
         }
       ],
       "mechanicKey": "sniper",
-      "emblemComponent": "vest",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "vest"
     },
     {
       "id": "noxus",
@@ -1026,7 +1033,8 @@
       "mechanicKey": "noxus",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "piltover",
@@ -1105,11 +1113,11 @@
         }
       ],
       "mechanicKey": "duelist",
-      "emblemComponent": "cloak",
       "mechanicSpec": {
         "atom": "on_attack_stack_ad",
         "trigger": "onAttack"
-      }
+      },
+      "emblemComponent": "cloak"
     },
     {
       "id": "riftscourge",
@@ -1285,7 +1293,8 @@
       "mechanicKey": "slayer",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "soulbound",
@@ -1422,10 +1431,10 @@
         }
       ],
       "mechanicKey": "executioner",
-      "emblemComponent": "glove",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "emblemComponent": "glove"
     },
     {
       "id": "void",
@@ -1473,7 +1482,8 @@
         "atom": "summon_void",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "warden",
@@ -1516,11 +1526,11 @@
           "label": "+700 Khiên"
         }
       ],
-      "emblemComponent": "belt",
       "mechanicSpec": {
         "atom": "stat_bonus"
       },
-      "mechanicKey": "warden"
+      "mechanicKey": "warden",
+      "emblemComponent": "belt"
     },
     {
       "id": "world_ender",
@@ -1594,13 +1604,13 @@
           "label": "+520 Máu"
         }
       ],
-      "emblemComponent": "sword",
       "mechanicKey": "yordle_free_unit",
       "mechanicSpec": {
         "atom": "econ_reroll_round",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "emblemComponent": "sword"
     },
     {
       "id": "zaun",
@@ -3357,7 +3367,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -3880,7 +3890,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -4555,7 +4565,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 2.25,
+        "ccDuration": 1.6,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -5888,7 +5898,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,

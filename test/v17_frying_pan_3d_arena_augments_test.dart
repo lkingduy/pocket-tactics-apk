@@ -47,10 +47,10 @@ void main() {
       });
       expect(ItemsData.emblems.length, 16);
 
-      // Total combined catalog remains exactly 142 with 0 duplicate IDs
+      // Total combined catalog is 185 with 0 duplicate IDs
       final all = [...ItemsData.allItems, ...SeasonalItemsData.allExtended];
-      expect(all.length, 142);
-      expect(all.map((i) => i.id).toSet().length, 142);
+      expect(all.length, 185);
+      expect(all.map((i) => i.id).toSet().length, 185);
 
       // Verify all 10 Frying Pan recipes work bidirectionally
       expect(ItemsData.combineItems('frying_pan', 'spatula')?.id, 'tacticians_cape');

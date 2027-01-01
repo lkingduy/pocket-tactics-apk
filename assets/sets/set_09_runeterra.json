@@ -193,7 +193,8 @@
         "atom": "summon_void",
         "scope": "team",
         "trigger": "combatStart"
-      }
+      },
+      "panEmblemComponent": "vest"
     },
     {
       "id": "reaver_king",
@@ -248,7 +249,8 @@
       "mechanicKey": "ionia",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "tear"
     },
     {
       "id": "ixtal",
@@ -403,7 +405,8 @@
         "atom": "econ_cashout",
         "scope": "team",
         "trigger": "postRound"
-      }
+      },
+      "panEmblemComponent": "belt"
     },
     {
       "id": "shurima",
@@ -475,7 +478,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "glove"
     },
     {
       "id": "technogenius",
@@ -527,7 +531,8 @@
       "mechanicKey": "zaun",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "cloak"
     },
     {
       "id": "gunner",
@@ -559,7 +564,8 @@
       "mechanicKey": "stack_gunner_ad",
       "mechanicSpec": {
         "atom": "stat_bonus"
-      }
+      },
+      "panEmblemComponent": "bow"
     },
     {
       "id": "bastion",
@@ -648,7 +654,8 @@
       "mechanicKey": "vanquisher",
       "mechanicSpec": {
         "atom": "stat_crit_spell"
-      }
+      },
+      "panEmblemComponent": "sword"
     },
     {
       "id": "juggernaut",
@@ -845,7 +852,8 @@
       "mechanicSpec": {
         "atom": "stat_team",
         "scope": "team"
-      }
+      },
+      "panEmblemComponent": "rod"
     },
     {
       "id": "challenger",
@@ -1158,7 +1166,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Lời Răn Khắc Nghiệt",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Gây sát thương phép lên mục tiêu hiện tại và liên kết linh hồn trong 5 giây. Khi liên kết, hồi máu tương đương 25 / 30 / 40% tổng sát thương nhận vào của mục tiêu.",
         "power": 220,
         "isMagic": true,
@@ -1385,7 +1393,7 @@
         "isMagic": true,
         "radius": 2,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.2,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1514,7 +1522,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Vũ Điệu Cá Sấu",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Gây 180 / 270 / 400 sát thương phép lên các kẻ địch liền kề. Hồi 220 / 270 / 320 Máu với kẻ địch đầu tiên trúng chiêu và 30 Máu với mỗi kẻ địch sau đó.",
         "power": 180,
         "isMagic": true,
@@ -1832,7 +1840,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -1876,7 +1884,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2011,7 +2019,7 @@
         "isMagic": true,
         "radius": 1,
         "ccType": "knockup",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2145,7 +2153,7 @@
         "isMagic": false,
         "radius": 1,
         "ccType": "stun",
-        "ccDuration": 1.5,
+        "ccDuration": 1.4,
         "sunder": false,
         "shred": false,
         "wound": false,
@@ -2851,7 +2859,7 @@
       "accentColor": "#FACC15",
       "ability": {
         "name": "Điệu Van Tử Thần",
-        "type": "knockupSlam",
+        "type": "singleNuke",
         "description": "Trở nên không thể bị chỉ định và ra đòn lên mục tiêu hiện tại 4 lần. Mỗi đòn đánh gây sát thương vật lý và sát thương chuẩn. Hồi máu tương đương 20% tổng lượng sát thương gây ra. Nếu mục tiêu bị hạ gục, đổi mục tiêu sang kẻ địch gần nhất.",
         "power": 60,
         "isMagic": false,
@@ -3632,5 +3640,8 @@
         ]
       }
     }
-  ]
+  ],
+  "features": {
+    "seasonalItemGroup": "zaun"
+  }
 }

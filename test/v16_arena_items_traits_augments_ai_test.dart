@@ -118,7 +118,7 @@ void main() {
   group('v6.1.0 All 142 item icons exist & are 100% unique', () {
     test('every item across core & seasonal catalogs has a distinct PNG icon (0 duplicates)', () {
       final items = [...ItemsData.allItems, ...SeasonalItemsData.allExtended];
-      expect(items.length, 142);
+      expect(items.length, 185);
       final signatures = <String, String>{};
       for (final item in items) {
         final f = File('assets/items/${item.id}.png');
@@ -133,7 +133,7 @@ void main() {
         );
         signatures[sig] = item.id;
       }
-      expect(signatures.length, 142);
+      expect(signatures.length, 185);
     });
   });
 

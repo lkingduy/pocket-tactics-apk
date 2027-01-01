@@ -856,33 +856,17 @@ class TraitMechanics {
         u.attackSpeed = u.baseAttackSpeed;
       }
     }
-    // v7.7.0: Set 4.5 mid-set traits
+    // v7.8.0: Set 4.5 mid-set traits (static flat stats come from JSON tiers[].bonus — NO double-dipping!)
     if (mech('fabled') > 0 && hasMech('fabled')) {
-      u.ap += 35.0;
-      u.damageAmp += 0.20;
       if (u.range <= 2) {
         u.damageReduction = (u.damageReduction + 0.18).clamp(0.0, 0.65);
       }
     }
-    if (mech('dragonsoul') > 0 && hasMech('dragonsoul')) {
-      final t = mech('dragonsoul');
-      final asBonus = t >= 3 ? 1.40 : (t == 2 ? 0.80 : 0.40);
-      final apBonus = t >= 3 ? 140.0 : (t == 2 ? 80.0 : 40.0);
-      u.baseAttackSpeed = (u.baseAttackSpeed * (1.0 + asBonus)).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
-      u.ap += apBonus;
-    }
-    if (mech('syphoner') > 0) {
+    if (mech('syphoner') > 0 && hasMech('syphoner')) {
+      // JSON already grants team vamp (0.10 / 0.25); add ONLY the Syphoner-specific extra vamp.
       final t = mech('syphoner');
-      final vamp = hasMech('syphoner')
-          ? (t >= 2 ? 0.65 : 0.35)
-          : (t >= 2 ? 0.25 : 0.10);
-      u.lifesteal = (u.lifesteal + vamp).clamp(0.0, 0.65);
-    }
-    if (mech('daredevil') > 0 && hasMech('daredevil')) {
-      u.ad += 25.0;
-      u.baseAttackSpeed = (u.baseAttackSpeed * 1.25).clamp(0.4, 3.8);
-      u.attackSpeed = u.baseAttackSpeed;
+      final extraVamp = t >= 2 ? 0.40 : 0.25;
+      u.lifesteal = (u.lifesteal + extraVamp).clamp(0.0, 0.65);
     }
     // v7.7.0: Set 5.5 mid-set traits
     if (mech('sentinel_s5') > 0 && hasMech('sentinel_s5')) {
@@ -1645,6 +1629,27 @@ class TraitMechanics {
           a.ap += 12.0;
           a.baseAttackSpeed = (a.baseAttackSpeed * 1.12).clamp(0.4, 3.8);
           a.attackSpeed = a.baseAttackSpeed;
+        }
+      }
+      // v7.8.0: Set 4.5 Dragonsoul Blessing starts on 1 / 3 / 6 Dragonsoul allies (transfers on death)
+      final dsTier = mechs['dragonsoul'] ?? 0;
+      if (dsTier > 0) {
+        final dsAllies = allies
+            .where((u) => unitHasMechanic(u, 'dragonsoul', mechTraitIds))
+            .toList()
+          ..sort((a, b) {
+            final sa = a.itemIds.length * 10 + a.starLevel * 5 + a.cost;
+            final sb = b.itemIds.length * 10 + b.starLevel * 5 + b.cost;
+            return sb.compareTo(sa);
+          });
+        final count = dsTier >= 3 ? 6 : (dsTier == 2 ? 3 : 1);
+        final asMult = dsTier >= 3 ? 1.45 : (dsTier == 2 ? 1.25 : 1.15);
+        final apAdd = dsTier >= 3 ? 75.0 : (dsTier == 2 ? 40.0 : 22.0);
+        for (final u in dsAllies.take(count)) {
+          u.traitCounters['dragonsoul_blessed'] = 1;
+          u.baseAttackSpeed = (u.baseAttackSpeed * asMult).clamp(0.4, 3.8);
+          u.attackSpeed = u.baseAttackSpeed;
+          u.ap += apAdd;
         }
       }
       // v7.7.0: Set 5.5 Sentinel shield on strongest Sentinel
@@ -2790,11 +2795,15 @@ class TraitMechanics {
       healUnit(attacker, attacker, 35.0);
       applyDamage(attacker, target, 45.0, isMagic: true);
     }
-    // v7.7.0: Set 4.5 Dragonsoul every 5th attack fires Dragon Breath (% max HP magic damage)
+    // v7.8.0: Set 4.5 Dragonsoul every 5th attack fires Dragon Breath (% max HP magic damage) only for blessed allies
     final dsoulTier = teamMechs['dragonsoul'] ?? 0;
-    if (dsoulTier > 0 && hasMech('dragonsoul') && attacker.attackCount % 5 == 0 && target.alive) {
-      final pct = dsoulTier >= 3 ? 0.50 : (dsoulTier == 2 ? 0.35 : 0.25);
-      final cap = dsoulTier >= 3 ? 1100.0 : (dsoulTier == 2 ? 700.0 : 450.0);
+    if (dsoulTier > 0 &&
+        hasMech('dragonsoul') &&
+        (attacker.traitCounters['dragonsoul_blessed'] ?? 0) > 0 &&
+        attacker.attackCount % 5 == 0 &&
+        target.alive) {
+      final pct = dsoulTier >= 3 ? 0.30 : (dsoulTier == 2 ? 0.20 : 0.14);
+      final cap = dsoulTier >= 3 ? 700.0 : (dsoulTier == 2 ? 380.0 : 240.0);
       final breathDmg = min(cap, target.maxHp * pct);
       applyDamage(attacker, target, breathDmg, isMagic: true);
       effects.add(VisualEffect(
@@ -3236,6 +3245,28 @@ class TraitMechanics {
     if ((teamMechs['honeymancy'] ?? 0) > 0 && deadUnit.beeCount > 0 && allies.isNotEmpty) {
       final target = allies.first;
       target.beeCount += deadUnit.beeCount;
+    }
+    // v7.8.0: Set 4.5 Dragonsoul passes Blessing to nearest unblessed Dragonsoul ally on death
+    if ((teamMechs['dragonsoul'] ?? 0) > 0 &&
+        (deadUnit.traitCounters['dragonsoul_blessed'] ?? 0) > 0) {
+      deadUnit.traitCounters['dragonsoul_blessed'] = 0;
+      final candidates = allies
+          .where((a) =>
+              unitHasMechanic(a, 'dragonsoul', mechTraitIds) &&
+              (a.traitCounters['dragonsoul_blessed'] ?? 0) == 0)
+          .toList()
+        ..sort((a, b) => HexGrid.hexDistance(deadUnit.row, deadUnit.col, a.row, a.col)
+            .compareTo(HexGrid.hexDistance(deadUnit.row, deadUnit.col, b.row, b.col)));
+      if (candidates.isNotEmpty) {
+        final target = candidates.first;
+        target.traitCounters['dragonsoul_blessed'] = 1;
+        final dsTier = teamMechs['dragonsoul'] ?? 0;
+        final asMult = dsTier >= 3 ? 1.45 : (dsTier == 2 ? 1.25 : 1.15);
+        final apAdd = dsTier >= 3 ? 75.0 : (dsTier == 2 ? 40.0 : 22.0);
+        target.baseAttackSpeed = (target.baseAttackSpeed * asMult).clamp(0.4, 3.8);
+        target.attackSpeed = target.baseAttackSpeed;
+        target.ap += apAdd;
+      }
     }
     // v7.3.0: Behemoth (S11) on death transfers +30*tier Armor & MR to nearest alive Behemoth ally
     final behTier = teamMechs['behemoth'] ?? 0;

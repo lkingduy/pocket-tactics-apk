@@ -59,7 +59,7 @@ void main() {
   group('Consumables as TFT items & legacy migration', () {
     test('duplicator, reforger, remover exist as consumable items and keep 36 combined items', () {
       expect(ItemsData.combinedItems.length, 36);
-      expect(ItemsData.consumables.length, 3);
+      expect(ItemsData.consumables.length, 6);
       for (final id in const ['duplicator', 'reforger', 'remover']) {
         final def = ItemsData.byId(id);
         expect(def, isNotNull, reason: 'Missing $id');
