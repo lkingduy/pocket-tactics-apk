@@ -439,6 +439,45 @@ def check_sets(errors: list[str]) -> tuple[int, int]:
             if BROKEN_AB_RE.search(desc):
                 errors.append(f"{cid}: broken placeholder in desc: {desc[:80]!r}")
 
+            # 4. v8.1.0 SSOT integer & damage-triplet parity guard
+            ss = ab.get('starScaling') or []
+            if len(ss) < 3:
+                errors.append(f"{cid}: starScaling missing or < 3 entries: {ss!r}")
+            else:
+                if any(float(x) != int(float(x)) for x in ss):
+                    errors.append(f"{cid}: non-integer value in starScaling: {ss!r}")
+            pwr = float(ab.get('power', 0))
+            if pwr != int(pwr):
+                errors.append(f"{cid}: non-integer power: {ab.get('power')!r}")
+            sh = float(ab.get('shieldPower', 0) or 0)
+            if sh != int(sh):
+                errors.append(f"{cid}: non-integer shieldPower: {ab.get('shieldPower')!r}")
+
+            dec_dsh_re = re.compile(
+                r'(\d+\.\d+)(?:\s*/\s*\d+(?:\.\d+)?){0,2}\s*(?:tổng\s+)?(?:sát thương|st\b|damage|lá chắn|khiên|shield|máu|hp\b)'
+                r'|(?:\d+(?:\.\d+)?\s*/\s*){1,2}(\d+\.\d+)\s*(?:tổng\s+)?(?:sát thương|st\b|damage|lá chắn|khiên|shield|máu|hp\b)',
+                re.IGNORECASE,
+            )
+            m_dec = dec_dsh_re.search(desc)
+            if m_dec:
+                errors.append(f"{cid}: decimal damage/shield/heal in desc: {m_dec.group(0)!r}")
+
+            if ab.get('dealsDamage') is not False and ab.get('type') != 'healTeam' and len(ss) >= 3:
+                dmg_trip_re = re.compile(
+                    r'(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)\s*(%?)\s*(?:tổng\s+)?(?:sát thương|st\b|damage)',
+                    re.IGNORECASE,
+                )
+                s1, s2, s3 = int(float(ss[0])), int(float(ss[1])), int(float(ss[2]))
+                for m_dt in dmg_trip_re.finditer(desc):
+                    if m_dt.group(4):
+                        continue
+                    a, b, v3 = float(m_dt.group(1)), float(m_dt.group(2)), float(m_dt.group(3))
+                    if abs(a - s1) <= 1.5 and abs(b - s2) <= 1.5:
+                        if int(round(a)) != s1 or int(round(b)) != s2 or int(round(v3)) != s3:
+                            errors.append(
+                                f"{cid}: desc damage triplet {m_dt.group(0)!r} != starScaling [{s1}, {s2}, {s3}]"
+                            )
+
     print(f'  Checked {total_champs} champions & {total_traits} traits across 19 sets')
     return total_champs, total_traits
 

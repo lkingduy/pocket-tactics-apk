@@ -912,7 +912,7 @@
       "ability": {
         "name": "Thác Bạc",
         "type": "shieldBuff",
-        "description": "Diana tạo 150/225/337.5 Lá Chắn trong 3 giây và gọi 3/4/5 quả cầu lửa xoay quanh thân. Mỗi quả cầu phát nổ khi chạm kẻ địch gây 127/190.5/285.8 sát thương phép.",
+        "description": "Diana tạo 150/225/338 Lá Chắn trong 3 giây và gọi 3/4/5 quả cầu lửa xoay quanh thân. Mỗi quả cầu phát nổ khi chạm kẻ địch gây 127/191/286 sát thương phép.",
         "power": 127,
         "isMagic": true,
         "radius": 1,
@@ -922,14 +922,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 150.0,
+        "shieldPower": 150,
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "targeting": "self",
         "starScaling": [
-          127.0,
-          190.5,
-          285.8
+          127,
+          191,
+          286
         ],
         "signatureKey": "dianaOrbs"
       }
@@ -959,7 +959,7 @@
         "name": "Hạt Hư Hỏng",
         "type": "shieldBuff",
         "description": "Ivern ban 200/300/450 Lá Chắn trong 5 giây cho đồng minh thấp Máu nhất, hấp thụ sát thương nhận vào.",
-        "power": 195,
+        "power": 200,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -968,14 +968,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 200.0,
+        "shieldPower": 200,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "targeting": "lowestHpAlly",
         "starScaling": [
-          200.0,
-          300.0,
-          450.0
+          200,
+          300,
+          450
         ]
       }
     },
@@ -1003,7 +1003,7 @@
       "ability": {
         "name": "Pháo Sinh Học",
         "type": "aoeBlast",
-        "description": "Kog'Maw bắn đạn axit lên một kẻ địch ngẫu nhiên, sau thoáng chốc phát nổ gây 150/225/337.5 sát thương phép lên mục tiêu.",
+        "description": "Kog'Maw bắn đạn axit lên một kẻ địch ngẫu nhiên, sau thoáng chốc phát nổ gây 150/225/338 sát thương phép lên mục tiêu.",
         "power": 150,
         "isMagic": true,
         "radius": 1,
@@ -1017,9 +1017,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          150.0,
-          225.0,
-          337.5
+          150,
+          225,
+          338
         ]
       }
     },
@@ -1048,7 +1048,7 @@
         "name": "Khiên Mặt Trời",
         "type": "shieldBuff",
         "description": "Leona giương khiên trong 5 giây, nhận 240/360/540 Lá Chắn và giảm mạnh mọi sát thương nhận vào.",
-        "power": 195,
+        "power": 240,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -1057,14 +1057,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 240,
         "asBuff": 0.0,
         "vfxStyle": "light",
         "targeting": "self",
         "starScaling": [
-          240.0,
-          360.0,
-          540.0
+          240,
+          360,
+          540
         ]
       }
     },
@@ -1092,7 +1092,7 @@
       "ability": {
         "name": "Nội Tại Ma Pháp",
         "type": "singleNuke",
-        "description": "Nội tại: Sau khi bị trúng kỹ năng, đòn đánh tiếp theo của Maokai hồi 127/190.5/285.8 Máu cho bản thân.",
+        "description": "Nội tại: Sau khi bị trúng kỹ năng, đòn đánh tiếp theo của Maokai hồi 127/191/286 Máu cho bản thân.",
         "power": 127,
         "isMagic": true,
         "radius": 1,
@@ -1107,9 +1107,9 @@
         "vfxStyle": "nature",
         "targeting": "self",
         "starScaling": [
-          127.0,
-          190.5,
-          285.8
+          127,
+          191,
+          286
         ],
         "effects": [
           {
@@ -1144,7 +1144,7 @@
       "ability": {
         "name": "Cơn Thịnh Nộ Sa Mạc",
         "type": "aoeBlast",
-        "description": "Nasus hóa thân trong 7 giây, nhận thêm Máu tối đa và gây 250/375/562.5 sát thương phép mỗi giây lên kẻ địch xung quanh.",
+        "description": "Nasus hóa thân trong 7 giây, nhận thêm Máu tối đa và gây 250/375/563 sát thương phép mỗi giây lên kẻ địch xung quanh.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -1159,9 +1159,9 @@
         "vfxStyle": "sand",
         "targeting": "self",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          250,
+          375,
+          563
         ]
       }
     },
@@ -1189,7 +1189,7 @@
       "ability": {
         "name": "Lôi Dương Hiệu Triệu",
         "type": "aoeBlast",
-        "description": "Ornn phun tia sét hình nón gây 127/190.5/285.8 sát thương phép và tăng tỉ lệ chí mạng lên kẻ địch trúng chiêu trong 4 giây.",
+        "description": "Ornn phun tia sét hình nón gây 127/191/286 sát thương phép và tăng tỉ lệ chí mạng lên kẻ địch trúng chiêu trong 4 giây.",
         "power": 127,
         "isMagic": true,
         "radius": 2,
@@ -1203,9 +1203,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          127.0,
-          190.5,
-          285.8
+          127,
+          191,
+          286
         ]
       }
     },
@@ -1233,7 +1233,7 @@
       "ability": {
         "name": "Vũ Điệu Cá Sấu",
         "type": "spinWhirlwind",
-        "description": "Renekton xoay lưỡi đao gây 150/225/337.5 sát thương phép lên kẻ địch xung quanh và hồi Máu với mỗi kẻ địch trúng đòn.",
+        "description": "Renekton xoay lưỡi đao gây 150/225/338 sát thương phép lên kẻ địch xung quanh và hồi Máu với mỗi kẻ địch trúng đòn.",
         "power": 150,
         "isMagic": true,
         "radius": 1,
@@ -1247,9 +1247,9 @@
         "asBuff": 0.0,
         "vfxStyle": "sand",
         "starScaling": [
-          150.0,
-          225.0,
-          337.5
+          150,
+          225,
+          338
         ],
         "effects": [
           {
@@ -1283,7 +1283,7 @@
       "ability": {
         "name": "Phi Thạch",
         "type": "aoeBlast",
-        "description": "Taliyah làm mặt đất bùng nổ dưới chân kẻ địch ngẫu nhiên, gây 150/225/337.5 sát thương phép và làm choáng chúng 2 giây.",
+        "description": "Taliyah làm mặt đất bùng nổ dưới chân kẻ địch ngẫu nhiên, gây 150/225/338 sát thương phép và làm choáng chúng 2 giây.",
         "power": 150,
         "isMagic": true,
         "radius": 1,
@@ -1297,9 +1297,9 @@
         "asBuff": 0.0,
         "vfxStyle": "sand",
         "starScaling": [
-          150.0,
-          225.0,
-          337.5
+          150,
+          225,
+          338
         ]
       }
     },
@@ -1327,7 +1327,7 @@
       "ability": {
         "name": "Mũi Tên Bạc",
         "type": "singleNuke",
-        "description": "Nội tại: Mỗi đòn đánh thứ 3 lên cùng một mục tiêu, Vayne gây thêm 195/292.5/438.8 sát thương chuẩn theo Máu tối đa mục tiêu.",
+        "description": "Nội tại: Mỗi đòn đánh thứ 3 lên cùng một mục tiêu, Vayne gây thêm 195/293/439 sát thương chuẩn theo Máu tối đa mục tiêu.",
         "power": 195,
         "isMagic": false,
         "radius": 2,
@@ -1341,9 +1341,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          195.0,
-          292.5,
-          438.8
+          195,
+          293,
+          439
         ]
       }
     },
@@ -1385,9 +1385,9 @@
         "asBuff": 0.0,
         "vfxStyle": "blood",
         "starScaling": [
-          200.0,
-          300.0,
-          450.0
+          200,
+          300,
+          450
         ],
         "effects": [
           {
@@ -1435,9 +1435,9 @@
         "asBuff": 0.0,
         "vfxStyle": "blood",
         "starScaling": [
-          200.0,
-          300.0,
-          450.0
+          200,
+          300,
+          450
         ],
         "customHandlerKey": "warwick_hunt"
       }
@@ -1466,7 +1466,7 @@
       "ability": {
         "name": "Rễ Cây Trói Buộc",
         "type": "summonUnit",
-        "description": "Zyra triệu hồi 2/3/4 Bụi Gai Phun Lửa ở rìa đấu trường, tấn công kẻ địch gần nhất gây 195/292.5/438.8 sát thương phép mỗi đòn trong 4 giây.",
+        "description": "Zyra triệu hồi 2/3/4 Bụi Gai Phun Lửa ở rìa đấu trường, tấn công kẻ địch gần nhất gây 195/293/439 sát thương phép mỗi đòn trong 4 giây.",
         "power": 195,
         "isMagic": true,
         "radius": 1,
@@ -1481,9 +1481,9 @@
         "vfxStyle": "fire",
         "summonId": "jade_statue",
         "starScaling": [
-          195.0,
-          292.5,
-          438.8
+          195,
+          293,
+          439
         ],
         "effects": [
           {
@@ -1518,7 +1518,7 @@
         "name": "Tối Kiên Cường",
         "type": "shieldBuff",
         "description": "Braum giương khiên trong 4 giây, nhận 260/390/585 Lá Chắn, chặn đạn bay tới và giảm mạnh sát thương nhận vào.",
-        "power": 265,
+        "power": 260,
         "isMagic": true,
         "radius": 1,
         "ccType": "none",
@@ -1527,14 +1527,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 260.0,
+        "shieldPower": 260,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "targeting": "self",
         "starScaling": [
-          260.0,
-          390.0,
-          585.0
+          260,
+          390,
+          585
         ]
       }
     },
@@ -1576,9 +1576,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
+          172,
+          258,
+          387
         ]
       }
     },
@@ -1607,7 +1607,7 @@
       "ability": {
         "name": "Ấn Ác Ý",
         "type": "chainLightning",
-        "description": "LeBlanc phóng sợi xích hư ảo vào kẻ địch ngẫu nhiên, gây 225/337.5/506.2 sát thương phép và làm choáng sau thoáng chốc.",
+        "description": "LeBlanc phóng sợi xích hư ảo vào kẻ địch ngẫu nhiên, gây 225/338/506 sát thương phép và làm choáng sau thoáng chốc.",
         "power": 225,
         "isMagic": true,
         "radius": 1,
@@ -1621,9 +1621,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          225.0,
-          337.5,
-          506.2
+          225,
+          338,
+          506
         ]
       }
     },
@@ -1651,7 +1651,7 @@
       "ability": {
         "name": "Bầy Bọ Hư Không",
         "type": "summonUnit",
-        "description": "Malzahar mở cổng Hư Không triệu hồi 2/3/4 Bọ Hư Không chiến đấu cùng đội, mỗi đòn cắn gây 265/397.5/596.2 sát thương phép.",
+        "description": "Malzahar mở cổng Hư Không triệu hồi 2/3/4 Bọ Hư Không chiến đấu cùng đội, mỗi đòn cắn gây 265/398/596 sát thương phép.",
         "power": 265,
         "isMagic": true,
         "radius": 1,
@@ -1666,9 +1666,9 @@
         "vfxStyle": "void",
         "summonId": "ghoul",
         "starScaling": [
-          265.0,
-          397.5,
-          596.2
+          265,
+          398,
+          596
         ],
         "effects": [
           {
@@ -1716,9 +1716,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
+          172,
+          258,
+          387
         ]
       }
     },
@@ -1746,7 +1746,7 @@
       "ability": {
         "name": "Ngồm Ngoàm Ngấu Nghiến",
         "type": "executeStrike",
-        "description": "Rek'Sai cắn mạnh mục tiêu hiện tại, gây 250/375/562.5 sát thương chuẩn xuyên Giáp và Kháng phép.",
+        "description": "Rek'Sai cắn mạnh mục tiêu hiện tại, gây 250/375/563 sát thương chuẩn xuyên Giáp và Kháng phép.",
         "power": 250,
         "isMagic": false,
         "radius": 1,
@@ -1760,9 +1760,9 @@
         "asBuff": 0.0,
         "vfxStyle": "void",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          250,
+          375,
+          563
         ],
         "customHandlerKey": "reksai_burrow"
       }
@@ -1791,7 +1791,7 @@
       "ability": {
         "name": "Trói Buộc",
         "type": "laserBeam",
-        "description": "Senna bắn tia sáng xuyên qua đồng minh xa nhất, gây 265/397.5/596.2 sát thương phép lên kẻ địch trúng tia và cường hóa đòn đánh của đồng minh.",
+        "description": "Senna bắn tia sáng xuyên qua đồng minh xa nhất, gây 265/398/596 sát thương phép lên kẻ địch trúng tia và cường hóa đòn đánh của đồng minh.",
         "power": 265,
         "isMagic": true,
         "radius": 1,
@@ -1805,9 +1805,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          265.0,
-          397.5,
-          596.2
+          265,
+          398,
+          596
         ]
       }
     },
@@ -1845,14 +1845,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 260.0,
+        "shieldPower": 260,
         "asBuff": 0.5,
         "vfxStyle": "hextech",
         "targeting": "self",
         "starScaling": [
-          260.0,
-          390.0,
-          585.0
+          260,
+          390,
+          585
         ],
         "dealsDamage": false
       }
@@ -1881,7 +1881,7 @@
       "ability": {
         "name": "Ý Lực Hiệu Triệu",
         "type": "aoeBlast",
-        "description": "Syndra tạo quả cầu nước nổ tung quanh kẻ địch ngẫu nhiên, gây 175/262.5/393.8 sát thương phép lên toàn bộ kẻ địch trúng chiêu.",
+        "description": "Syndra tạo quả cầu nước nổ tung quanh kẻ địch ngẫu nhiên, gây 175/263/394 sát thương phép lên toàn bộ kẻ địch trúng chiêu.",
         "power": 175,
         "isMagic": true,
         "radius": 2,
@@ -1895,9 +1895,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          175.0,
-          262.5,
-          393.8
+          175,
+          263,
+          394
         ]
       }
     },
@@ -1925,7 +1925,7 @@
       "ability": {
         "name": "Án Tử",
         "type": "shieldBuff",
-        "description": "Thresh ném lồng đèn cho đồng minh thấp Máu nhất, tạo 250/375/562.5 Lá Chắn cho đồng minh đó và các đồng minh lân cận trong 5 giây.",
+        "description": "Thresh ném lồng đèn cho đồng minh thấp Máu nhất, tạo 250/375/563 Lá Chắn cho đồng minh đó và các đồng minh lân cận trong 5 giây.",
         "power": 265,
         "isMagic": true,
         "radius": 2,
@@ -1935,14 +1935,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "targeting": "lowestHpAlly",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          250,
+          375,
+          563
         ],
         "dealsDamage": false
       }
@@ -2030,9 +2030,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          200.0,
-          300.0,
-          450.0
+          200,
+          300,
+          450
         ]
       }
     },
@@ -2074,9 +2074,9 @@
         "asBuff": 0.0,
         "vfxStyle": "wind",
         "starScaling": [
-          172.0,
-          258.0,
-          387.0
+          172,
+          258,
+          387
         ]
       }
     },
@@ -2118,9 +2118,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          300.0,
-          450.0,
-          675.0
+          300,
+          450,
+          675
         ]
       }
     },
@@ -2163,9 +2163,9 @@
         "vfxStyle": "sand",
         "summonId": "sand_soldier",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          224,
+          336,
+          504
         ],
         "customHandlerKey": "azir_soldiers"
       }
@@ -2194,7 +2194,7 @@
       "ability": {
         "name": "Suýt Quá Liều",
         "type": "spinWhirlwind",
-        "description": "Dr. Mundo tỏa đám mây độc quanh thân trong 8 giây, mỗi giây gây 345/517.5/776.2 sát thương phép lên kẻ địch lân cận và hồi Máu bằng lượng sát thương gây ra.",
+        "description": "Dr. Mundo tỏa đám mây độc quanh thân trong 8 giây, mỗi giây gây 345/518/776 sát thương phép lên kẻ địch lân cận và hồi Máu bằng lượng sát thương gây ra.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -2208,9 +2208,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          345.0,
-          517.5,
-          776.2
+          345,
+          518,
+          776
         ],
         "effects": [
           {
@@ -2244,7 +2244,7 @@
       "ability": {
         "name": "Phát Bắn Thần Bí",
         "type": "singleNuke",
-        "description": "Ezreal bắn mảnh băng vào kẻ địch thấp Máu nhất, gây 225/337.5/506.2 sát thương phép và kích hoạt hiệu ứng đòn đánh.",
+        "description": "Ezreal bắn mảnh băng vào kẻ địch thấp Máu nhất, gây 225/338/506 sát thương phép và kích hoạt hiệu ứng đòn đánh.",
         "power": 225,
         "isMagic": true,
         "radius": 2,
@@ -2259,9 +2259,9 @@
         "vfxStyle": "ice",
         "targeting": "lowestHp",
         "starScaling": [
-          225.0,
-          337.5,
-          506.2
+          225,
+          338,
+          506
         ]
       }
     },
@@ -2289,7 +2289,7 @@
       "ability": {
         "name": "Linh Giáp",
         "type": "shieldBuff",
-        "description": "Karma gắn kết với đồng minh gần nhất. Khi tung chiêu, cô ban 250/375/562.5 Lá Chắn trong 5 giây và tăng 40/60/80% Tốc đánh cho đồng minh đó.",
+        "description": "Karma gắn kết với đồng minh gần nhất. Khi tung chiêu, cô ban 250/375/563 Lá Chắn trong 5 giây và tăng 40/60/80% Tốc đánh cho đồng minh đó.",
         "power": 345,
         "isMagic": true,
         "radius": 1,
@@ -2299,14 +2299,14 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.4,
         "vfxStyle": "light",
         "targeting": "self",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          250,
+          375,
+          563
         ],
         "dealsDamage": false
       }
@@ -2350,9 +2350,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          224,
+          336,
+          504
         ],
         "effects": [
           {
@@ -2401,9 +2401,9 @@
         "vfxStyle": "ice",
         "targeting": "farthest",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          224,
+          336,
+          504
         ]
       }
     },
@@ -2431,7 +2431,7 @@
       "ability": {
         "name": "Lưỡi Dao Bóng Tối",
         "type": "spinWhirlwind",
-        "description": "Nội tại: Mỗi đòn đánh thứ 3 của Nocturne chém lan toàn bộ kẻ địch kề bên gây 345/517.5/776.2 sát thương vật lý, kèm hiệu ứng đòn đánh và hồi Máu.",
+        "description": "Nội tại: Mỗi đòn đánh thứ 3 của Nocturne chém lan toàn bộ kẻ địch kề bên gây 345/518/776 sát thương vật lý, kèm hiệu ứng đòn đánh và hồi Máu.",
         "power": 345,
         "isMagic": false,
         "radius": 1,
@@ -2445,9 +2445,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          345.0,
-          517.5,
-          776.2
+          345,
+          518,
+          776
         ],
         "effects": [
           {
@@ -2495,9 +2495,9 @@
         "asBuff": 0.0,
         "vfxStyle": "wind",
         "starScaling": [
-          300.0,
-          450.0,
-          675.0
+          300,
+          450,
+          675
         ]
       }
     },
@@ -2539,9 +2539,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          224,
+          336,
+          504
         ]
       }
     },
@@ -2569,7 +2569,7 @@
       "ability": {
         "name": "Gươm Boomerang",
         "type": "chainLightning",
-        "description": "Trong 5 giây tiếp theo, đòn đánh của Sivir nảy sang tối đa 5/7/9 kẻ địch, gây 345/517.5/776.2 sát thương vật lý và áp dụng hiệu ứng đòn đánh.",
+        "description": "Trong 5 giây tiếp theo, đòn đánh của Sivir nảy sang tối đa 5/7/9 kẻ địch, gây 345/518/776 sát thương vật lý và áp dụng hiệu ứng đòn đánh.",
         "power": 345,
         "isMagic": false,
         "radius": 5,
@@ -2583,9 +2583,9 @@
         "asBuff": 0.0,
         "vfxStyle": "sand",
         "starScaling": [
-          345.0,
-          517.5,
-          776.2
+          345,
+          518,
+          776
         ]
       }
     },
@@ -2627,9 +2627,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          224.0,
-          336.0,
-          504.0
+          224,
+          336,
+          504
         ],
         "effects": [
           {
@@ -2663,7 +2663,7 @@
       "ability": {
         "name": "Vụ Nổ Vũ Trụ",
         "type": "executeStrike",
-        "description": "Veigar phóng năng lượng bóng tối gây 325/487.5/731.2 sát thương phép. Nếu Veigar có cấp sao cao hơn mục tiêu, mục tiêu bị hạ gục ngay lập tức.",
+        "description": "Veigar phóng năng lượng bóng tối gây 325/488/731 sát thương phép. Nếu Veigar có cấp sao cao hơn mục tiêu, mục tiêu bị hạ gục ngay lập tức.",
         "power": 325,
         "isMagic": true,
         "radius": 1,
@@ -2677,9 +2677,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ]
       }
     },
@@ -2707,7 +2707,7 @@
       "ability": {
         "name": "Triệu Hồi: Tibbers",
         "type": "summonUnit",
-        "description": "Annie triệu hồi Gấu Tibbers cạnh mục tiêu, gây 296/444/666 sát thương phép lên kẻ địch kề bên. Tibbers chiến đấu đến hết giao tranh.",
+        "description": "Annie triệu hồi Gấu Tibbers cạnh mục tiêu, gây 296/444/1539 sát thương phép lên kẻ địch kề bên. Tibbers chiến đấu đến hết giao tranh.",
         "power": 296,
         "isMagic": true,
         "radius": 1,
@@ -2722,9 +2722,9 @@
         "vfxStyle": "fire",
         "summonId": "mech_bear",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          296,
+          444,
+          1539
         ]
       }
     },
@@ -2752,7 +2752,7 @@
       "ability": {
         "name": "Chú Tâm Tiễn",
         "type": "empowerBuff",
-        "description": "Ashe nhận 50/75/100% Tốc đánh trong 5 giây và mỗi đòn đánh bắn ra loạt tên gây tổng cộng 455/682.5/1023.8 sát thương vật lý.",
+        "description": "Ashe nhận 50/75/100% Tốc đánh trong 5 giây và mỗi đòn đánh bắn ra loạt tên gây tổng cộng 455/683/2093 sát thương vật lý.",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -2766,9 +2766,9 @@
         "asBuff": 0.5,
         "vfxStyle": "ice",
         "starScaling": [
-          455.0,
-          682.5,
-          1023.8
+          455,
+          683,
+          2093
         ]
       }
     },
@@ -2796,7 +2796,7 @@
       "ability": {
         "name": "Bão Lửa",
         "type": "chainLightning",
-        "description": "Brand ném cầu lửa nảy giữa tối đa 5/7/20 kẻ địch lân cận, mỗi lần va chạm gây 296/444/666 sát thương phép.",
+        "description": "Brand ném cầu lửa nảy giữa tối đa 5/7/20 kẻ địch lân cận, mỗi lần va chạm gây 296/444/1539 sát thương phép.",
         "power": 296,
         "isMagic": true,
         "radius": 5,
@@ -2810,9 +2810,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          296,
+          444,
+          1539
         ],
         "signatureKey": "brandBounce"
       }
@@ -2841,7 +2841,7 @@
       "ability": {
         "name": "Gió Mùa",
         "type": "healTeam",
-        "description": "Janna tạo bão gió bảo hộ trong 3 giây, hồi 455/682.5/1023.8 Máu tối đa cho toàn bộ đồng minh trong vùng và làm choáng kẻ địch kề bên 1.5 giây.",
+        "description": "Janna tạo bão gió bảo hộ trong 3 giây, hồi 455/683/2366 Máu tối đa cho toàn bộ đồng minh trong vùng và làm choáng kẻ địch kề bên 1.5 giây.",
         "power": 455,
         "isMagic": true,
         "radius": 2,
@@ -2856,9 +2856,9 @@
         "vfxStyle": "wind",
         "targeting": "lowestHpAlly",
         "starScaling": [
-          455.0,
-          682.5,
-          1023.8
+          455,
+          683,
+          2366
         ]
       }
     },
@@ -2886,7 +2886,7 @@
       "ability": {
         "name": "Đột Kích Hư Không",
         "type": "assassinStrike",
-        "description": "Kha'Zix tàng hình rồi nhảy chém chí mạng kẻ địch thấp Máu nhất gây 296/444/666 sát thương vật lý và hồi 5/10/15 Mana.",
+        "description": "Kha'Zix tàng hình rồi nhảy chém chí mạng kẻ địch thấp Máu nhất gây 296/444/1362 sát thương vật lý và hồi 5/10/15 Mana.",
         "power": 296,
         "isMagic": false,
         "radius": 1,
@@ -2901,9 +2901,9 @@
         "vfxStyle": "void",
         "targeting": "lowestHp",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          296,
+          444,
+          1362
         ],
         "effects": [
           {
@@ -2941,7 +2941,7 @@
       "ability": {
         "name": "Thanh Trừng",
         "type": "lineShot",
-        "description": "Lucian xả 12 phát đạn liên tiếp theo đường thẳng trong 4 giây, mỗi phát gây 455/682.5/1023.8 sát thương vật lý kèm hiệu ứng đòn đánh.",
+        "description": "Lucian xả 12 phát đạn liên tiếp theo đường thẳng trong 4 giây, mỗi phát gây 455/683/2093 sát thương vật lý kèm hiệu ứng đòn đánh.",
         "power": 455,
         "isMagic": false,
         "radius": 2,
@@ -2955,9 +2955,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          455.0,
-          682.5,
-          1023.8
+          455,
+          683,
+          2093
         ]
       }
     },
@@ -2985,7 +2985,7 @@
       "ability": {
         "name": "Không Thể Cản Phá",
         "type": "knockupSlam",
-        "description": "Malphite lao tới kẻ địch ngẫu nhiên, hất tung làm choáng toàn bộ kẻ địch xung quanh 2.5 giây và gây 296/444/666 sát thương phép.",
+        "description": "Malphite lao tới kẻ địch ngẫu nhiên, hất tung làm choáng toàn bộ kẻ địch xung quanh 2.5 giây và gây 296/444/1539 sát thương phép.",
         "power": 296,
         "isMagic": true,
         "radius": 2,
@@ -2999,9 +2999,9 @@
         "asBuff": 0.0,
         "vfxStyle": "sand",
         "starScaling": [
-          296.0,
-          444.0,
-          666.0
+          296,
+          444,
+          1539
         ]
       }
     },
@@ -3043,9 +3043,9 @@
         "asBuff": 1.25,
         "vfxStyle": "ice",
         "starScaling": [
-          125.0,
-          150.0,
-          450.0
+          125,
+          150,
+          2093
         ],
         "effects": [
           {
@@ -3080,7 +3080,7 @@
       "ability": {
         "name": "Nhắm Mắt Bắn Bừa",
         "type": "lineShot",
-        "description": "Twitch nhận tầm đánh vô hạn trong 8 giây, mỗi phát bắn xuyên suốt sàn đấu gây 455/682.5/1023.8 sát thương vật lý kèm hiệu ứng đòn đánh.",
+        "description": "Twitch nhận tầm đánh vô hạn trong 8 giây, mỗi phát bắn xuyên suốt sàn đấu gây 455/683/2093 sát thương vật lý kèm hiệu ứng đòn đánh.",
         "power": 455,
         "isMagic": false,
         "radius": 3,
@@ -3094,9 +3094,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          455.0,
-          682.5,
-          1023.8
+          455,
+          683,
+          2093
         ]
       }
     },
@@ -3124,7 +3124,7 @@
       "ability": {
         "name": "Khúc Nhạc Hắc Ám",
         "type": "summonUnit",
-        "description": "Yorick ban phước cho 2/3/12 đồng minh thấp Máu nhất. Khi ngã xuống, họ sống lại thành Ma Sương chiến đấu với 500/750/1125 sức mạnh.",
+        "description": "Yorick ban phước cho 2/3/12 đồng minh thấp Máu nhất. Khi ngã xuống, họ sống lại thành Ma Sương chiến đấu với 500/750/2600 sức mạnh.",
         "power": 500,
         "isMagic": true,
         "radius": 2,
@@ -3140,9 +3140,9 @@
         "summonId": "ghoul",
         "targeting": "lowestHpAlly",
         "starScaling": [
-          500.0,
-          750.0,
-          1125.0
+          500,
+          750,
+          2600
         ]
       }
     },
@@ -3170,7 +3170,7 @@
       "ability": {
         "name": "Lời Nguyền Xác Ướp",
         "type": "knockupSlam",
-        "description": "Amumu bộc phát ngọn lửa giận dữ trong bán kính 3 ô, gây 390/585/877.5 sát thương phép và làm choáng toàn bộ kẻ địch trúng chiêu 2 giây.",
+        "description": "Amumu bộc phát ngọn lửa giận dữ trong bán kính 3 ô, gây 390/585/4095 sát thương phép và làm choáng toàn bộ kẻ địch trúng chiêu 2 giây.",
         "power": 390,
         "isMagic": true,
         "radius": 3,
@@ -3184,9 +3184,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          390.0,
-          585.0,
-          877.5
+          390,
+          585,
+          4095
         ]
       }
     },
@@ -3231,7 +3231,7 @@
         "starScaling": [
           600,
           900,
-          1350
+          6300
         ]
       }
     },
@@ -3259,7 +3259,7 @@
       "ability": {
         "name": "Đại Hồng Thủy",
         "type": "lineShot",
-        "description": "Nami gọi con sóng thần khổng lồ càn quét sàn đấu, gây 390/585/877.5 sát thương phép, hất tung làm choáng 1.5 giây và cường hóa đòn đánh đồng minh trúng sóng.",
+        "description": "Nami gọi con sóng thần khổng lồ càn quét sàn đấu, gây 390/585/4095 sát thương phép, hất tung làm choáng 1.5 giây và cường hóa đòn đánh đồng minh trúng sóng.",
         "power": 390,
         "isMagic": true,
         "radius": 2,
@@ -3273,9 +3273,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          390.0,
-          585.0,
-          877.5
+          390,
+          585,
+          4095
         ]
       }
     },
@@ -3303,7 +3303,7 @@
       "ability": {
         "name": "Phun Khói Độc",
         "type": "spinWhirlwind",
-        "description": "Nội tại: Singed không ngừng di chuyển quanh sân để lại đám mây độc, đầu độc kẻ địch bước vào gây 390/585/877.5 sát thương phép trong 4 giây.",
+        "description": "Nội tại: Singed không ngừng di chuyển quanh sân để lại đám mây độc, đầu độc kẻ địch bước vào gây 390/585/4095 sát thương phép trong 4 giây.",
         "power": 390,
         "isMagic": true,
         "radius": 2,
@@ -3317,9 +3317,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          390.0,
-          585.0,
-          877.5
+          390,
+          585,
+          4095
         ],
         "customHandlerKey": "singed_fling"
       }
@@ -3348,7 +3348,7 @@
       "ability": {
         "name": "Vũ Trụ Rạng Ngời",
         "type": "healTeam",
-        "description": "Sau 1.5 giây trễ, Taric tỏa ánh sáng vũ trụ giúp đồng minh trong bán kính 2/3/4 ô bất tử trong 2.5/3/5 giây và hồi 600/900/1350 Máu.",
+        "description": "Sau 1.5 giây trễ, Taric tỏa ánh sáng vũ trụ giúp đồng minh trong bán kính 2/3/4 ô bất tử trong 2.5/3/5 giây và hồi 600/900/6300 Máu.",
         "power": 600,
         "isMagic": true,
         "radius": 2,
@@ -3363,9 +3363,9 @@
         "vfxStyle": "light",
         "targeting": "lowestHpAlly",
         "starScaling": [
-          600.0,
-          900.0,
-          1350.0
+          600,
+          900,
+          6300
         ]
       }
     },
@@ -3394,7 +3394,7 @@
       "ability": {
         "name": "Phân Thân Bóng Tối",
         "type": "summonUnit",
-        "description": "Zed tạo một phân thân bóng tối sau lưng mục tiêu mang theo toàn bộ trang bị, chỉ số và có thể tiếp tục phân thân gây 600/900/1350 sát thương.",
+        "description": "Zed tạo một phân thân bóng tối sau lưng mục tiêu mang theo toàn bộ trang bị, chỉ số và có thể tiếp tục phân thân gây 600/900/5400 sát thương.",
         "power": 600,
         "isMagic": false,
         "radius": 1,
@@ -3409,9 +3409,9 @@
         "vfxStyle": "shadow",
         "summonId": "ghoul",
         "starScaling": [
-          600.0,
-          900.0,
-          1350.0
+          600,
+          900,
+          5400
         ],
         "effects": [],
         "customHandlerKey": "zed_clone",
@@ -3441,7 +3441,7 @@
       "ability": {
         "name": "Cầu Vồng Tối Thượng",
         "type": "laserBeam",
-        "description": "Lux bắn chùm tia nguyên tố xuyên suốt đường thẳng gây 550/825/1237.5 sát thương phép. Nếu hạ gục mục tiêu, Lux hồi lại 50 Mana.",
+        "description": "Lux bắn chùm tia nguyên tố xuyên suốt đường thẳng gây 550/825/5775 sát thương phép. Nếu hạ gục mục tiêu, Lux hồi lại 50 Mana.",
         "power": 550,
         "isMagic": true,
         "radius": 2,
@@ -3455,9 +3455,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          550.0,
-          825.0,
-          1237.5
+          550,
+          825,
+          5775
         ],
         "effects": [
           {

@@ -181,8 +181,8 @@ void main() {
       ));
       await tester.tap(find.text('OPEN2'));
       await tester.pump(const Duration(milliseconds: 120));
-      expect(find.textContaining('★★★★'), findsNothing);
-      expect(find.textContaining('★ '), findsWidgets);
+      expect(find.textContaining('★★★★', findRichText: true), findsNothing);
+      expect(find.textContaining('★ ', findRichText: true), findsWidgets);
       Navigator.of(tester.element(find.text('OPEN2'))).pop();
       await tester.pump(const Duration(milliseconds: 120));
 
@@ -204,7 +204,7 @@ void main() {
       ));
       await tester.tap(find.text('OPEN4'));
       await tester.pump(const Duration(milliseconds: 120));
-      expect(find.textContaining('★★★★'), findsWidgets);
+      expect(find.textContaining('★★★★', findRichText: true), findsWidgets);
     });
   });
 

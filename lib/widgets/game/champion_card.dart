@@ -637,9 +637,15 @@ void showChampionDetailDialog({
                               height: 1.3,
                             ),
                           ),
-                          if (ab.power > 0 || ab.shieldPower > 0 || ab.asBuff > 0) ...[
+                          if ((ab.power > 0 &&
+                                  (ab.type == AbilityType.healTeam ||
+                                      ab.dealsDamage != false)) ||
+                              ab.shieldPower > 0 ||
+                              ab.asBuff > 0) ...[
                             const SizedBox(height: 6),
-                            if (ab.power > 0)
+                            if (ab.power > 0 &&
+                                (ab.type == AbilityType.healTeam ||
+                                    ab.dealsDamage != false))
                               _starScalingRow(
                                 label: ab.type == AbilityType.healTeam
                                     ? 'Hồi máu'
@@ -667,6 +673,27 @@ void showChampionDetailDialog({
                                                   0.002);
                                   return '${(baseP * mult).round()}';
                                 },
+                                bonusForStar: (s) {
+                                  final baseP = ab.effectivePowerForStar(
+                                    s,
+                                    CombatEngine.starSkillMult(
+                                      s,
+                                      champion.cost,
+                                      isMagic: ab.isMagic,
+                                    ),
+                                    cost: champion.cost,
+                                  );
+                                  final mult = ab.isMagic
+                                      ? apRatio
+                                      : adRatio *
+                                          (1.0 +
+                                              max(0.0, breakdown.ap.total - 100.0) *
+                                                  0.002);
+                                  final bonus =
+                                      (baseP * mult).round() - baseP.round();
+                                  if (bonus == 0) return null;
+                                  return bonus > 0 ? '+$bonus' : '$bonus';
+                                },
                               ),
                             if (ab.shieldPower > 0) ...[
                               const SizedBox(height: 3),
@@ -677,6 +704,20 @@ void showChampionDetailDialog({
                                 color: const Color(0xFFE2E8F0),
                                 valueForStar: (s) =>
                                     '${(ab.shieldPower * CombatEngine.starShieldMult(s, champion.cost) * apRatio).round()}',
+                                bonusForStar: (s) {
+                                  final baseVal = (ab.shieldPower *
+                                          CombatEngine.starShieldMult(
+                                              s, champion.cost))
+                                      .round();
+                                  final totalVal = (ab.shieldPower *
+                                          CombatEngine.starShieldMult(
+                                              s, champion.cost) *
+                                          apRatio)
+                                      .round();
+                                  final bonus = totalVal - baseVal;
+                                  if (bonus == 0) return null;
+                                  return bonus > 0 ? '+$bonus' : '$bonus';
+                                },
                               ),
                             ],
                             if (ab.asBuff > 0) ...[
@@ -1283,6 +1324,7 @@ Widget _starScalingRow({
   required int currentStar,
   required Color color,
   required String Function(int star) valueForStar,
+  String? Function(int star)? bonusForStar,
 }) {
   return Wrap(
     spacing: 5,
@@ -1298,26 +1340,60 @@ Widget _starScalingRow({
         ),
       ),
       for (final s in stars)
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-          decoration: BoxDecoration(
-            color: s == currentStar
-                ? _starBadgeColor(s).withValues(alpha: 0.24)
-                : const Color(0xFF131B2A),
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(
-              color: s == currentStar ? _starBadgeColor(s) : PixelTheme.border,
-              width: s == currentStar ? 1.4 : 0.8,
-            ),
-          ),
-          child: Text(
-            '${'★' * s} ${valueForStar(s)}',
-            style: TextStyle(
-              color: s == currentStar ? color : PixelTheme.textMuted,
-              fontSize: 9.8,
-              fontWeight: s == currentStar ? FontWeight.w900 : FontWeight.w700,
-            ),
-          ),
+        Builder(
+          builder: (_) {
+            final bonusText = bonusForStar?.call(s);
+            final isNegative = bonusText != null && bonusText.startsWith('-');
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+              decoration: BoxDecoration(
+                color: s == currentStar
+                    ? _starBadgeColor(s).withValues(alpha: 0.24)
+                    : const Color(0xFF131B2A),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(
+                  color: s == currentStar
+                      ? _starBadgeColor(s)
+                      : (bonusText != null
+                          ? (isNegative
+                                  ? const Color(0xFFF87171)
+                                  : const Color(0xFF34D399))
+                              .withValues(alpha: 0.55)
+                          : PixelTheme.border),
+                  width: s == currentStar ? 1.4 : 0.8,
+                ),
+              ),
+              child: RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${'★' * s} ${valueForStar(s)}',
+                      style: TextStyle(
+                        color: s == currentStar ? color : PixelTheme.textMuted,
+                        fontSize: 9.8,
+                        fontWeight: s == currentStar
+                            ? FontWeight.w900
+                            : FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    if (bonusText != null)
+                      TextSpan(
+                        text: ' ($bonusText)',
+                        style: TextStyle(
+                          color: isNegative
+                              ? const Color(0xFFF87171)
+                              : const Color(0xFF34D399),
+                          fontSize: 9.2,
+                          fontWeight: FontWeight.w900,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
     ],
   );

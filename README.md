@@ -1,14 +1,28 @@
-# Pocket Tactics v8.0.0
+# Pocket Tactics v8.1.0
 
 Game cờ nhân phẩm phong cách **Đấu Trường Chân Lý (TFT / TFT Mobile)** 19 mùa, chạy **100% offline**, hỗ trợ cảm ứng và tay cầm Android.
 
-## Tải file APK mới nhất (v8.0.0)
+## Tải file APK mới nhất (v8.1.0)
 
-Tải trực tiếp file [`releases/pocket-tactics-v8.0.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v8.0.0.apk) (phiên bản `v8.0.0`, `87.9 MiB` / `92.2 MB`).
+Tải trực tiếp file [`releases/pocket-tactics-v8.1.0.apk`](https://github.com/lkingduy/pocket-tactics-apk/raw/main/releases/pocket-tactics-v8.1.0.apk) (phiên bản `v8.1.0`, đang build tự động trên CI).
 
 > Mở link trên bằng trình duyệt điện thoại / máy chơi game Android → tải về → **Cài đặt đè lên bản cũ (hoặc cài mới)**. *(Nếu bản APK được ký bằng khóa khác máy trước, vui lòng gỡ bản cũ trước khi cài đặt mới.)*
 
-## Thay đổi mới nhất (v8.0.0 — SSOT Parity Overhaul Giai đoạn 1–5)
+## Thay đổi mới nhất (v8.1.0 — Đồng bộ Sát Thương Mô Tả ↔ 1/2/3★ & Làm Tròn Số Tự Nhiên)
+
+- **Đồng bộ nguồn sự thật duy nhất (SSOT) cho sát thương `1★ / 2★ / 3★`**:
+  - Giữ nguyên sát thương thực chiến mạnh chuẩn TFT cho tướng 4–5 tiền ở mốc `3★` (ví dụ Yasuo Mùa 1: `350 / 543 / 3675`, Draven Mùa 1: `455 / 683 / 2093`), ghi thẳng giá trị chuẩn vào `starScaling` trên cả 19 mùa và bỏ ghi đè ngầm ở `3★` trong [`AbilityDefinition.effectivePowerForStar`](lib/models/set_definition.dart).
+  - Đồng bộ toàn bộ cụm sát thương (và hồi máu) khớp 100% với `starScaling` trong mô tả kỹ năng (bao gồm cả các tướng lặp lại nhiều cụm sát thương trong mô tả).
+  - Tách bạch `starScaling` sát thương và `shieldPower` cho 9 tướng vừa tạo khiên vừa gây sát thương (`s5_udyr`, `s6_morgana`, `s7_seraphine`, `s11_chogath`, `s11_ornn`, `s11_udyr`, `s11_yasuo`, `s16_sylas`, `s17_urgot`); sửa các tỉ lệ thiếu `%` và mô tả lệch số (`s4_irelia`, `s9_milio`, `s4_olaf`, `s9_quinn`, `s7_bard`, `s9_nilah`, `s11_yasuo`, `s10_viego`, `s13_urgot`, v.v.).
+- **Làm tròn số tự nhiên cho sát thương, lá chắn & hồi máu**:
+  - Làm tròn toàn bộ `starScaling`, `power`, `shieldPower` và mọi số sát thương/lá chắn/hồi máu thập phân trong mô tả trên cả 19 mùa bằng `ROUND_HALF_UP` khớp 100% với `.round()` của Dart (giữ nguyên số thập phân hợp lệ của thời gian `s`/`giây` như `1.25s`, `1.5/2.5 giây` và tốc độ đánh).
+- **Cải thiện thẻ chi tiết tướng ([`champion_card.dart`](lib/widgets/game/champion_card.dart))**:
+  - Giữ nguyên phần mô tả ở giá trị gốc; khi tướng có trang bị hoặc tộc/hệ thay đổi SMPT/SMCK, hiển thị rõ phần cộng/trừ thêm `(+X)` / `(-X)` ngay trong từng ô `★ / ★★ / ★★★` (cả hàng Sát thương/Hồi máu lẫn Tạo khiên).
+  - Ẩn hàng `Sát thương (...)` ảo đối với các kỹ năng không gây sát thương (`dealsDamage == false`).
+- **Chốt chặn kiểm định tự động (CI Parity Guard & Tests)**:
+  - Bổ sung script chuẩn hóa [`tools/sync_damage_and_rounding_v81.py`](tools/sync_damage_and_rounding_v81.py), siết kiểm tra số nguyên & khớp cụm sát thương trong [`tools/build_and_verify_sets.py`](tools/build_and_verify_sets.py) (`--check` = **0 violations** trên 19 mùa / 1.210 tướng), đồng bộ [`tools/data/champion_overrides.json`](tools/data/champion_overrides.json), và thêm bộ test [`test/damage_parity_and_rounding_test.dart`](test/damage_parity_and_rounding_test.dart).
+
+## Lịch sử phiên bản trước (v8.0.0 — SSOT Parity Overhaul Giai đoạn 1–5)
 
 - **Giai đoạn 1 — Nền tảng Single Source of Truth (SSOT)**:
   - Bổ sung `signatureKey`, `dealsDamage`, `castMode` trên `AbilityDefinition`; ngắt hoàn toàn việc chiếm quyền `SignatureSkill` theo tên xuyên mùa (`s1/s3/s4/s14_zed` không còn clone sai; chỉ `s2_zed` / `s10_zed` / `s17_zed` đúng gốc).

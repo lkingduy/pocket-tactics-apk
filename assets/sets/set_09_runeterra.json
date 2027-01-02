@@ -1046,9 +1046,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          170.0,
-          255.0,
-          385.0
+          170,
+          255,
+          385
         ],
         "effects": [
           {
@@ -1096,9 +1096,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          270.0,
-          370.0,
-          500.0
+          270,
+          370,
+          500
         ],
         "targeting": "lowestHp",
         "customHandlerKey": "chogath_feast_hp"
@@ -1143,9 +1143,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          185.0,
-          277.5,
-          416.2
+          185,
+          278,
+          416
         ]
       }
     },
@@ -1187,9 +1187,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          220.0,
-          330.0,
-          500.0
+          220,
+          330,
+          500
         ],
         "effects": [
           {
@@ -1233,13 +1233,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 350.0,
+        "shieldPower": 350,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          70.0,
-          100.0,
-          150.0
+          70,
+          100,
+          150
         ],
         "targeting": "self"
       }
@@ -1282,9 +1282,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          90.0,
-          135.0
+          60,
+          90,
+          135
         ]
       }
     },
@@ -1326,9 +1326,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          160.0,
-          240.0,
-          368.0
+          160,
+          240,
+          368
         ]
       }
     },
@@ -1370,9 +1370,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          220.0,
-          330.0,
-          500.0
+          220,
+          330,
+          500
         ]
       }
     },
@@ -1400,7 +1400,7 @@
       "ability": {
         "name": "Hỏa Cước Siêu Cường!!!",
         "type": "singleNuke",
-        "description": "Sút một quả bóng về phía mục tiêu hiện tại, gây sát thương phép và Làm Choáng trong 1.5 giây. Quả bóng nảy về phía kẻ địch gần nhất đứng sau mục tiêu, gây sát thương phép khi va chạm và 90 / 140 / 200 sát thương phép lên những kẻ địch liền kề.",
+        "description": "Sút một quả bóng về phía mục tiêu hiện tại, gây 190 / 285 / 425 sát thương phép và Làm Choáng trong 1.5 giây. Quả bóng nảy về phía kẻ địch gần nhất đứng sau mục tiêu, gây sát thương phép khi va chạm và 90 / 140 / 200 sát thương phép lên những kẻ địch liền kề.",
         "power": 190,
         "isMagic": true,
         "radius": 2,
@@ -1414,9 +1414,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          190.0,
-          285.0,
-          425.0
+          190,
+          285,
+          425
         ],
         "targeting": "lowestHpAlly"
       }
@@ -1455,13 +1455,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 225.0,
+        "shieldPower": 225,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          260.0,
-          390.0,
-          585.0
+          260,
+          390,
+          585
         ],
         "targeting": "lowestHpAlly"
       }
@@ -1500,13 +1500,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          140.0,
-          210.0,
-          315.0
+          140,
+          210,
+          315
         ],
         "targeting": "self"
       }
@@ -1549,9 +1549,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          180.0,
-          270.0,
-          400.0
+          180,
+          270,
+          400
         ],
         "effects": [
           {
@@ -1599,9 +1599,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          185.0,
-          277.5,
-          416.2
+          185,
+          278,
+          416
         ]
       }
     },
@@ -1643,9 +1643,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          245.0,
-          367.5,
-          551.2
+          245,
+          368,
+          551
         ]
       }
     },
@@ -1683,13 +1683,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          450.0
+          200,
+          300,
+          450
         ],
         "targeting": "self",
         "effects": [
@@ -1738,9 +1738,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          245.0,
-          367.5,
-          551.2
+          245,
+          368,
+          551
         ]
       }
     },
@@ -1778,13 +1778,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          135.0,
-          200.0,
-          300.0
+          135,
+          200,
+          300
         ],
         "targeting": "self",
         "customHandlerKey": "kassadin_mana_steal"
@@ -1829,9 +1829,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          245.0,
-          367.5,
-          551.2
+          245,
+          368,
+          551
         ],
         "effects": [
           {
@@ -1880,9 +1880,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          220.0,
-          330.0,
-          506.0
+          220,
+          330,
+          506
         ]
       }
     },
@@ -1924,9 +1924,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          180.0,
-          270.0,
-          420.0
+          180,
+          270,
+          420
         ],
         "customHandlerKey": "sett_showstopper"
       }
@@ -1969,9 +1969,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          115.0,
-          165.0,
-          260.0
+          115,
+          165,
+          260
         ],
         "targeting": "lowestHpAlly"
       }
@@ -2015,9 +2015,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          100.0,
-          160.0,
-          300.0
+          100,
+          160,
+          300
         ],
         "effects": [
           {
@@ -2064,9 +2064,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          180.0,
-          270.0,
-          410.0
+          180,
+          270,
+          410
         ],
         "effects": [
           {
@@ -2115,9 +2115,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          165.0,
-          250.0,
-          375.0
+          165,
+          250,
+          375
         ]
       }
     },
@@ -2155,13 +2155,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 350.0,
+        "shieldPower": 350,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          350.0,
-          400.0,
-          450.0
+          350,
+          400,
+          450
         ],
         "targeting": "self"
       }
@@ -2205,9 +2205,9 @@
         "asBuff": 1.0,
         "vfxStyle": "default",
         "starScaling": [
-          220.0,
-          330.0,
-          506.0
+          220,
+          330,
+          506
         ],
         "customHandlerKey": "warwick_hunt"
       }
@@ -2251,9 +2251,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          55.0,
-          80.0,
-          110.0
+          55,
+          80,
+          110
         ]
       }
     },
@@ -2296,9 +2296,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          255.0,
-          380.0,
-          570.0
+          255,
+          380,
+          570
         ],
         "effects": [
           {
@@ -2346,9 +2346,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ]
       }
     },
@@ -2390,9 +2390,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          170.0,
-          255.0,
-          420.0
+          170,
+          255,
+          420
         ]
       }
     },
@@ -2434,9 +2434,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          145.0,
-          220.0,
-          350.0
+          145,
+          220,
+          350
         ],
         "effects": [
           {
@@ -2484,9 +2484,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          225.0,
-          340.0,
-          550.0
+          225,
+          340,
+          550
         ]
       }
     },
@@ -2528,9 +2528,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          150.0,
-          225.0,
-          360.0
+          150,
+          225,
+          360
         ],
         "effects": [
           {
@@ -2575,13 +2575,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          300.0,
-          450.0,
-          700.0
+          300,
+          450,
+          700
         ]
       }
     },
@@ -2609,7 +2609,7 @@
       "ability": {
         "name": "Oanh Tạc",
         "type": "meteorStrike",
-        "description": "Phóng Valor theo hàng dọc hoặc ngang nơi có nhiều kẻ địch nhất, đánh dấu chúng để tăng 0.1 sát thương nhận vào trong 4 giây. Sau đó trút mưa tên xuống, gây sát thương vật lý chia đều cho tất cả kẻ địch bị đánh dấu.",
+        "description": "Phóng Valor theo hàng dọc hoặc ngang nơi có nhiều kẻ địch nhất, đánh dấu chúng để tăng 10% sát thương nhận vào trong 4 giây. Sau đó trút mưa tên xuống, gây sát thương vật lý chia đều cho tất cả kẻ địch bị đánh dấu.",
         "power": 325,
         "isMagic": false,
         "radius": 2,
@@ -2623,9 +2623,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ]
       }
     },
@@ -2668,9 +2668,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ],
         "customHandlerKey": "reksai_burrow"
       }
@@ -2713,9 +2713,9 @@
         "asBuff": 0.35,
         "vfxStyle": "ice",
         "starScaling": [
-          105.0,
-          155.0,
-          255.0
+          105,
+          155,
+          255
         ]
       }
     },
@@ -2754,13 +2754,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 500.0,
+        "shieldPower": 500,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          500.0,
-          580.0,
-          680.0
+          500,
+          580,
+          680
         ],
         "targeting": "self"
       }
@@ -2804,9 +2804,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          245.0,
-          365.0,
-          600.0
+          245,
+          365,
+          600
         ]
       }
     },
@@ -2848,9 +2848,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ],
         "effects": [
           {
@@ -2898,9 +2898,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          95.0,
-          140.0,
-          500.0
+          95,
+          140,
+          500
         ],
         "customHandlerKey": "azir_soldiers"
       }
@@ -2943,9 +2943,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          90.0,
-          270.0
+          60,
+          90,
+          276
         ],
         "effects": [
           {
@@ -2993,9 +2993,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          140.0,
-          210.0,
-          800.0
+          140,
+          210,
+          800
         ]
       }
     },
@@ -3037,9 +3037,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          75.0,
-          111.0,
-          240.0
+          75,
+          111,
+          390
         ]
       }
     },
@@ -3077,13 +3077,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 480.0,
+        "shieldPower": 480,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          100.0,
-          150.0,
-          375.0
+          100,
+          150,
+          520
         ],
         "targeting": "self"
       }
@@ -3126,9 +3126,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ],
         "targeting": "self",
         "effects": [
@@ -3164,7 +3164,7 @@
       "ability": {
         "name": "Thủy Kiếm Vô Dạng",
         "type": "dashStrike",
-        "description": "Nội Tại: Tấn công theo hình nón, gây 0.6 / 0.6 / 1 sát thương vật lý lên tối đa 2 kẻ địch. Mỗi đòn đánh thứ ba sẽ tấn công theo đường thẳng, gây sát thương vật lý và tăng 20 / 20 / 40% Tốc Độ Đánh cộng dồn. Kích Hoạt: Nhận Lá Chắn trong 3 giây và lướt đến vị trí an toàn.",
+        "description": "Nội Tại: Tấn công theo hình nón, gây 60 / 60 / 100% sát thương vật lý lên tối đa 2 kẻ địch. Mỗi đòn đánh thứ ba sẽ tấn công theo đường thẳng, gây sát thương vật lý và tăng 20 / 20 / 40% Tốc Độ Đánh cộng dồn. Kích Hoạt: Nhận Lá Chắn trong 3 giây và lướt đến vị trí an toàn.",
         "power": 250,
         "isMagic": false,
         "radius": 1,
@@ -3174,13 +3174,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 250.0,
+        "shieldPower": 250,
         "asBuff": 0.2,
         "vfxStyle": "ice",
         "starScaling": [
-          250.0,
-          375.0,
-          562.5
+          250,
+          375,
+          1150
         ]
       }
     },
@@ -3218,13 +3218,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": true,
-        "shieldPower": 600.0,
+        "shieldPower": 600,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          160.0,
-          240.0,
-          1200.0
+          160,
+          240,
+          1200
         ],
         "targeting": "self"
       }
@@ -3264,13 +3264,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 480.0,
+        "shieldPower": 480,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          240.0,
-          360.0,
-          2500.0
+          240,
+          360,
+          2500
         ],
         "targeting": "lowestHpAlly"
       }
@@ -3313,9 +3313,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          75.0,
-          115.0,
-          425.0
+          75,
+          115,
+          425
         ],
         "effects": [
           {
@@ -3364,9 +3364,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ],
         "effects": [
           {
@@ -3415,9 +3415,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          5175
         ],
         "effects": [
           {
@@ -3451,7 +3451,7 @@
       "ability": {
         "name": "Hút Hồn",
         "type": "aoeBlast",
-        "description": "Đoạt hồn từ các kẻ địch xung quanh mục tiêu hiện tại, gây 90 / 135 / 1000 sát thương phép và 20% Phá Năng Lượng của chúng. Sau mỗi lần thi triển, thay vào đó, giải phóng một đợt sóng ma thuật, gây 230 / 350 / 1888 sát thương phép lên tất cả kẻ địch trúng đòn. Đợt sóng này gây thêm 33% sát thương lên các kẻ địch đã bị đoạt hồn.",
+        "description": "Đoạt hồn từ các kẻ địch xung quanh mục tiêu hiện tại, gây 90 / 135 / 1000 sát thương phép và 20% Phá Năng Lượng của chúng. Sau mỗi lần thi triển, thay vào đó, giải phóng một đợt sóng ma thuật, gây 230 / 350 / 2415 sát thương phép lên tất cả kẻ địch trúng đòn. Đợt sóng này gây thêm 33% sát thương lên các kẻ địch đã bị đoạt hồn.",
         "power": 230,
         "isMagic": true,
         "radius": 2,
@@ -3465,9 +3465,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          230.0,
-          350.0,
-          1888.0
+          230,
+          350,
+          2415
         ],
         "effects": [
           {
@@ -3517,9 +3517,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          5175
         ],
         "targeting": "lowestHp"
       }
@@ -3563,9 +3563,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          450.0,
-          675.0,
-          9001.0
+          450,
+          675,
+          9001
         ]
       }
     },
@@ -3607,9 +3607,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          150.0,
-          225.0,
-          3141.0
+          150,
+          225,
+          3141
         ],
         "targeting": "densestCluster",
         "customHandlerKey": "heimer_turret_upgrade"
@@ -3639,7 +3639,7 @@
       "ability": {
         "name": "Đòn Khô Máu",
         "type": "singleNuke",
-        "description": "Hồi (Máu) máu, sau đó đánh văng mục tiêu hiện tại về phía rìa của sàn đấu. Gây 250 / 400 / 1000 sát thương phép lên kẻ địch và Làm Choáng chúng trong 2 / 2.5 / 10 giây. Gây sát thương phép lên kẻ địch mà mục tiêu va chạm và Làm Choáng chúng trong 1 / 1.2 / 5 giây. Nếu mục tiêu không thể bị đẩy lùi thêm, đánh bay chúng ra khỏi sàn đấu. Nếu không, truy đuổi chúng.",
+        "description": "Hồi (Máu) máu, sau đó đánh văng mục tiêu hiện tại về phía rìa của sàn đấu. Gây 250 / 400 / 2625 sát thương phép lên kẻ địch và Làm Choáng chúng trong 2 / 2.5 / 10 giây. Gây sát thương phép lên kẻ địch mà mục tiêu va chạm và Làm Choáng chúng trong 1 / 1.2 / 5 giây. Nếu mục tiêu không thể bị đẩy lùi thêm, đánh bay chúng ra khỏi sàn đấu. Nếu không, truy đuổi chúng.",
         "power": 250,
         "isMagic": true,
         "radius": 1,
@@ -3653,9 +3653,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          400.0,
-          1000.0
+          250,
+          400,
+          2625
         ],
         "targeting": "self",
         "customHandlerKey": "ksante_knockout",
@@ -3705,9 +3705,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          6038
         ],
         "dealsDamage": false
       }
@@ -3750,9 +3750,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          5175
         ],
         "effects": [
           {

@@ -1003,9 +1003,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          185.0,
-          277.5,
-          416.2
+          185,
+          278,
+          416
         ]
       }
     },
@@ -1043,13 +1043,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 240,
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          185.0,
-          277.5,
-          416.2
+          185,
+          278,
+          416
         ],
         "targeting": "self"
       }
@@ -1092,9 +1092,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          230.0,
-          345.0,
-          515.0
+          230,
+          345,
+          515
         ],
         "effects": [
           {
@@ -1142,9 +1142,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          160.0,
-          240.0,
-          368.0
+          160,
+          240,
+          368
         ]
       }
     },
@@ -1187,9 +1187,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          45.0,
-          70.0,
-          105.0
+          45,
+          70,
+          105
         ]
       }
     },
@@ -1231,9 +1231,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          270.0,
-          405.0,
-          605.0
+          270,
+          405,
+          605
         ]
       }
     },
@@ -1275,9 +1275,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          220.0,
-          330.0,
-          500.0
+          220,
+          330,
+          500
         ]
       }
     },
@@ -1319,9 +1319,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          90.0,
-          135.0
+          60,
+          90,
+          135
         ],
         "targeting": "self"
       }
@@ -1360,13 +1360,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 200.0,
+        "shieldPower": 200,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          300.0,
-          450.0,
-          675.0
+          300,
+          450,
+          675
         ],
         "targeting": "self"
       }
@@ -1405,13 +1405,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          160.0,
-          240.0,
-          320.0
+          160,
+          240,
+          320
         ],
         "targeting": "farthest"
       }
@@ -1454,9 +1454,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          250.0,
-          300.0
+          200,
+          250,
+          300
         ]
       }
     },
@@ -1498,9 +1498,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          150.0,
-          225.0,
-          337.5
+          150,
+          225,
+          338
         ],
         "effects": [
           {
@@ -1548,9 +1548,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          140.0,
-          210.0,
-          315.0
+          140,
+          210,
+          315
         ]
       }
     },
@@ -1589,13 +1589,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          140.0,
-          210.0,
-          325.0
+          140,
+          210,
+          325
         ]
       }
     },
@@ -1637,9 +1637,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          75.0,
-          100.0
+          60,
+          75,
+          100
         ]
       }
     },
@@ -1681,9 +1681,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          95.0,
-          145.0
+          60,
+          95,
+          145
         ]
       }
     },
@@ -1726,9 +1726,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          460.0
+          200,
+          300,
+          460
         ]
       }
     },
@@ -1770,9 +1770,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          250.0,
-          260.0
+          250,
+          250,
+          260
         ],
         "effects": [
           {
@@ -1820,9 +1820,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          225.0,
-          335.0,
-          525.0
+          225,
+          335,
+          525
         ],
         "signatureKey": "jinxRocket"
       }
@@ -1862,13 +1862,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 180.0,
+        "shieldPower": 180,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          180.0,
-          220.0,
-          270.0
+          180,
+          220,
+          270
         ],
         "targeting": "self"
       }
@@ -1911,9 +1911,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          150.0,
-          225.0,
-          350.0
+          150,
+          225,
+          350
         ]
       }
     },
@@ -1955,9 +1955,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          70.0,
-          105.0,
-          165.0
+          70,
+          105,
+          165
         ],
         "targeting": "farthest"
       }
@@ -1996,13 +1996,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          140.0,
-          210.0,
-          325.0
+          140,
+          210,
+          325
         ],
         "targeting": "lowestHpAlly"
       }
@@ -2045,9 +2045,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          170.0,
-          170.0,
-          180.0
+          170,
+          170,
+          180
         ]
       }
     },
@@ -2086,13 +2086,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 270.0,
+        "shieldPower": 270,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          270.0,
-          330.0,
-          400.0
+          270,
+          330,
+          400
         ],
         "targeting": "self"
       }
@@ -2135,9 +2135,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          210.0,
-          315.0,
-          485.0
+          210,
+          315,
+          485
         ]
       }
     },
@@ -2180,9 +2180,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          140.0,
-          210.0,
-          350.0
+          140,
+          210,
+          350
         ],
         "targeting": "lowestHpAlly"
       }
@@ -2225,9 +2225,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ]
       }
     },
@@ -2269,9 +2269,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          80.0,
-          125.0,
-          210.0
+          80,
+          125,
+          210
         ]
       }
     },
@@ -2313,9 +2313,9 @@
         "asBuff": 0.75,
         "vfxStyle": "lightning",
         "starScaling": [
-          150.0,
-          225.0,
-          375.0
+          150,
+          225,
+          375
         ]
       }
     },
@@ -2358,9 +2358,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          75.0,
-          110.0,
-          135.0
+          75,
+          110,
+          135
         ]
       }
     },
@@ -2401,9 +2401,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          215.0,
-          325.0,
-          535.0
+          215,
+          325,
+          535
         ]
       }
     },
@@ -2445,9 +2445,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          90.0,
-          135.0,
-          225.0
+          90,
+          135,
+          225
         ],
         "effects": [
           {
@@ -2495,9 +2495,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          300.0,
-          450.0,
-          690.0
+          300,
+          450,
+          690
         ]
       }
     },
@@ -2536,13 +2536,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 325.0,
+        "shieldPower": 325,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          90.0,
-          135.0,
-          225.0
+          90,
+          135,
+          225
         ],
         "targeting": "self"
       }
@@ -2586,9 +2586,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ],
         "targeting": "self"
       }
@@ -2632,9 +2632,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          190.0,
-          285.0,
-          470.0
+          190,
+          285,
+          470
         ],
         "targeting": "lowestHpAlly"
       }
@@ -2677,9 +2677,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          300.0,
-          450.0,
-          690.0
+          300,
+          450,
+          690
         ]
       }
     },
@@ -2721,9 +2721,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          230.0,
-          345.0,
-          570.0
+          230,
+          345,
+          570
         ]
       }
     },
@@ -2764,9 +2764,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          200.0,
-          300.0,
-          1200.0
+          200,
+          300,
+          1200
         ],
         "effects": [
           {
@@ -2799,7 +2799,7 @@
       "ability": {
         "name": "Mưa Thiên Thạch",
         "type": "meteorStrike",
-        "description": "Aurelion Sol triệu hồi 4 / 4 / 6 Thiên Thạch rơi xuống các kẻ địch ngẫu nhiên. Thiên Thạch gây 155 / 230 / 450 sát thương phép, sau đó Thiêu Đốt 10% Máu và gây 33% Vết Thương Sâu lên kẻ địch trong 10 giây. Thiêu Đốt: gây sát thương chuẩn theo Máu tối đa của mục tiêu Vết Thương Sâu: giảm hồi phục của mục tiêu",
+        "description": "Aurelion Sol triệu hồi 4 / 4 / 6 Thiên Thạch rơi xuống các kẻ địch ngẫu nhiên. Thiên Thạch gây 155 / 230 / 806 sát thương phép, sau đó Thiêu Đốt 10% Máu và gây 33% Vết Thương Sâu lên kẻ địch trong 10 giây. Thiêu Đốt: gây sát thương chuẩn theo Máu tối đa của mục tiêu Vết Thương Sâu: giảm hồi phục của mục tiêu",
         "power": 155,
         "isMagic": true,
         "radius": 2,
@@ -2813,9 +2813,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          155.0,
-          230.0,
-          450.0
+          155,
+          230,
+          806
         ],
         "effects": [
           {
@@ -2862,9 +2862,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          400.0,
-          600.0,
-          920.0
+          400,
+          600,
+          1840
         ]
       }
     },
@@ -2903,13 +2903,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 550.0,
+        "shieldPower": 550,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          100.0,
-          150.0,
-          1500.0
+          100,
+          150,
+          1500
         ]
       }
     },
@@ -2951,9 +2951,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          90.0,
-          200.0
+          60,
+          90,
+          276
         ]
       }
     },
@@ -2995,9 +2995,9 @@
         "asBuff": 0.8,
         "vfxStyle": "ice",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ],
         "targeting": "lowestHp"
       }
@@ -3041,9 +3041,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          400.0,
-          600.0,
-          920.0
+          400,
+          600,
+          2080
         ]
       }
     },
@@ -3071,7 +3071,7 @@
       "ability": {
         "name": "Ếch Hoa",
         "type": "aoeBlast",
-        "description": "Tinh linh ếch của Neeko nhảy 3 lần lên những kẻ địch khác nhau, mỗi lần gây 75 / 110 / 300 sát thương phép lên một phạm vi nhỏ xung quanh. Lần nhảy cuối sẽ được cường hóa và gây 150 / 225 / 700 sát thương trong một phạm vi rộng hơn.",
+        "description": "Tinh linh ếch của Neeko nhảy 3 lần lên những kẻ địch khác nhau, mỗi lần gây 75 / 110 / 390 sát thương phép lên một phạm vi nhỏ xung quanh. Lần nhảy cuối sẽ được cường hóa và gây 150 / 225 / 700 sát thương trong một phạm vi rộng hơn.",
         "power": 75,
         "isMagic": true,
         "radius": 2,
@@ -3085,9 +3085,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          75.0,
-          110.0,
-          300.0
+          75,
+          110,
+          390
         ]
       }
     },
@@ -3130,9 +3130,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          66.0,
-          99.0,
-          366.0
+          66,
+          99,
+          366
         ]
       }
     },
@@ -3161,7 +3161,7 @@
       "ability": {
         "name": "Đấu Tay Đôi Nào!",
         "type": "aoeBlast",
-        "description": "Twisted Fate rút 6 / 6 / 12 lá bài và bắt đầu rút thêm một lá sau mỗi đòn tấn công cơ bản. Sau 2.5 giây, Twisted Fate ném ra tất cả số bài đã rút, mỗi lá gây 55 / 85 / 250 sát thương phép. Lá bài cuối cùng được ném ra là bài đỏ, gây 190 / 285 / 800 sát thương phép lên những kẻ địch gần đó.",
+        "description": "Twisted Fate rút 6 / 6 / 12 lá bài và bắt đầu rút thêm một lá sau mỗi đòn tấn công cơ bản. Sau 2.5 giây, Twisted Fate ném ra tất cả số bài đã rút, mỗi lá gây 55 / 85 / 286 sát thương phép. Lá bài cuối cùng được ném ra là bài đỏ, gây 190 / 285 / 800 sát thương phép lên những kẻ địch gần đó.",
         "power": 55,
         "isMagic": true,
         "radius": 2,
@@ -3175,9 +3175,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          55.0,
-          85.0,
-          250.0
+          55,
+          85,
+          286
         ]
       }
     },
@@ -3206,7 +3206,7 @@
       "ability": {
         "name": "Tuyệt Mệnh",
         "type": "aoeBlast",
-        "description": "Viego trở nên không thể chỉ định, nhảy vào giữa đám kẻ địch đang chụm lại đông nhất và đâm kiếm xuống kẻ địch thấp máu nhất, gây 240 / 360 / 800 sát thương phép lên mục tiêu chính và 120 / 180 / 400 sát thương phép lên mục tiêu xung quanh. Nếu Viego hạ được một kẻ địch, hắn có thể tung kỹ năng tiếp nhưng bị giảm 18 / 18 / 1% sát thương.",
+        "description": "Viego trở nên không thể chỉ định, nhảy vào giữa đám kẻ địch đang chụm lại đông nhất và đâm kiếm xuống kẻ địch thấp máu nhất, gây 240 / 360 / 1248 sát thương phép lên mục tiêu chính và 120 / 180 / 400 sát thương phép lên mục tiêu xung quanh. Nếu Viego hạ được một kẻ địch, hắn có thể tung kỹ năng tiếp nhưng bị giảm 18 / 18 / 1% sát thương.",
         "power": 240,
         "isMagic": true,
         "radius": 2,
@@ -3220,9 +3220,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          240.0,
-          360.0,
-          800.0
+          240,
+          360,
+          1248
         ],
         "targeting": "lowestHp",
         "customHandlerKey": "viego_possess",
@@ -3273,9 +3273,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ]
       }
     },
@@ -3318,9 +3318,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          540.0,
-          810.0,
-          1242.0
+          540,
+          810,
+          4860
         ]
       }
     },
@@ -3348,7 +3348,7 @@
       "ability": {
         "name": "Bão Hắc Ám",
         "type": "aoeBlast",
-        "description": "Fiddlesticks dịch chuyển đến đám đông kẻ địch nhất và khiến chúng hoảng sợ trong 1 / 1 / 5 giây. Trong 5 / 5 / 30 giây tiếp theo, Fiddlesticks sẽ hút sinh lực từ kẻ địch xung quanh, gây 90 / 135 / 800 sát thương phép mỗi giây và hồi máu cho bản thân một lượng tương đương với 20% sát thương gây ra.",
+        "description": "Fiddlesticks dịch chuyển đến đám đông kẻ địch nhất và khiến chúng hoảng sợ trong 1 / 1 / 5 giây. Trong 5 / 5 / 30 giây tiếp theo, Fiddlesticks sẽ hút sinh lực từ kẻ địch xung quanh, gây 90 / 135 / 945 sát thương phép mỗi giây và hồi máu cho bản thân một lượng tương đương với 20% sát thương gây ra.",
         "power": 90,
         "isMagic": true,
         "radius": 2,
@@ -3362,9 +3362,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          90.0,
-          135.0,
-          800.0
+          90,
+          135,
+          945
         ],
         "targeting": "densestCluster",
         "effects": [
@@ -3413,9 +3413,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          450.0,
-          675.0,
-          6000.0
+          450,
+          675,
+          6000
         ]
       }
     },
@@ -3444,7 +3444,7 @@
       "ability": {
         "name": "Khải Huyền Máy Móc",
         "type": "meteorStrike",
-        "description": "Leona khóa mục tiêu của mình và hiệu triệu một loạt tia laze từ vệ tinh giáng xuống. Loạt tia laze gây 350 / 525 / 5000 sát thương chuẩn mỗi giây lên mục tiêu cho đến khi mục tiêu bị hạ, và 320 / 480 / 2000 sát thương phép lên các kẻ địch xung quanh.",
+        "description": "Leona khóa mục tiêu của mình và hiệu triệu một loạt tia laze từ vệ tinh giáng xuống. Loạt tia laze gây 350 / 525 / 5000 sát thương chuẩn mỗi giây lên mục tiêu cho đến khi mục tiêu bị hạ, và 320 / 480 / 3360 sát thương phép lên các kẻ địch xung quanh.",
         "power": 320,
         "isMagic": true,
         "radius": 2,
@@ -3458,9 +3458,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          320.0,
-          480.0,
-          2000.0
+          320,
+          480,
+          3360
         ]
       }
     },
@@ -3502,9 +3502,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          420.0,
-          630.0,
-          5555.0
+          420,
+          630,
+          5555
         ],
         "targeting": "self",
         "customHandlerKey": "mordekaiser_realm"
@@ -3548,9 +3548,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          120.0,
-          180.0,
-          2000.0
+          120,
+          180,
+          2000
         ],
         "targeting": "farthest"
       }
@@ -3579,7 +3579,7 @@
       "ability": {
         "name": "Ý Lực Hiệu Triệu",
         "type": "aoeBlast",
-        "description": "Syndra tạo 200 / 600 / 4000 Lá Chắn cho một đồng minh ngẫu nhiên trên hàng chờ, sau đó ném họ vào trận chiến tại vị trí kẻ địch gần cô nhất. Cú ném gây 250 / 375 / 2500 sát thương phép lên kẻ địch trúng chiêu. Tộc/Hệ của tướng được ném vào sân đấu sẽ không kích hoạt, ngoại trừ Hắc Hóa.",
+        "description": "Syndra tạo 200 / 600 / 4000 Lá Chắn cho một đồng minh ngẫu nhiên trên hàng chờ, sau đó ném họ vào trận chiến tại vị trí kẻ địch gần cô nhất. Cú ném gây 250 / 375 / 2625 sát thương phép lên kẻ địch trúng chiêu. Tộc/Hệ của tướng được ném vào sân đấu sẽ không kích hoạt, ngoại trừ Hắc Hóa.",
         "power": 250,
         "isMagic": true,
         "radius": 2,
@@ -3589,13 +3589,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 200.0,
+        "shieldPower": 200,
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          250.0,
-          375.0,
-          2500.0
+          250,
+          375,
+          2625
         ]
       }
     },
@@ -3636,9 +3636,9 @@
         "asBuff": 0.0,
         "vfxStyle": "light",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          6038
         ],
         "customHandlerKey": "urgot_grind"
       }

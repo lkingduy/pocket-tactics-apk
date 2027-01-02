@@ -790,29 +790,27 @@ class AbilityDefinition {
 
   /// Returns authentic `[1★, 2★, 3★]` scaled power when available, extrapolating
   /// 4★ cleanly, or falling back to [fallbackScale] × [power].
-  /// For 4g+ champions at 3★/4★, preserves prestige floor against [fallbackScale].
+  /// Values are rounded to whole numbers so combat and UI share exact integers.
   double effectivePowerForStar(
     int starLevel,
     double fallbackScale, {
     int cost = 1,
   }) {
-    final fallbackVal = power * fallbackScale;
+    final fallbackVal = fallbackScale * power;
     final s = starScaling;
     if (s != null && s.isNotEmpty) {
-      if (starLevel <= 1) return s[0];
-      if (starLevel == 2) return s.length >= 2 ? s[1] : s[0] * 1.55;
-      final scaled3 = s.length >= 3 ? s[2] : s.last * 1.6;
-      if (starLevel == 3) {
-        return cost >= 4
-            ? (scaled3 > fallbackVal ? scaled3 : fallbackVal)
-            : scaled3;
+      if (starLevel <= 1) return s[0].roundToDouble();
+      if (starLevel == 2) {
+        return (s.length >= 2 ? s[1] : s[0] * 1.55).roundToDouble();
       }
-      final scaled4 = scaled3 * 1.65;
+      final scaled3 = (s.length >= 3 ? s[2] : s.last * 1.6).roundToDouble();
+      if (starLevel == 3) return scaled3;
+      final scaled4 = (scaled3 * 1.65).roundToDouble();
       return cost >= 4
-          ? (scaled4 > fallbackVal ? scaled4 : fallbackVal)
+          ? (scaled4 > fallbackVal ? scaled4 : fallbackVal.roundToDouble())
           : scaled4;
     }
-    return fallbackVal;
+    return fallbackVal.roundToDouble();
   }
 
   factory AbilityDefinition.fromJson(Map<String, dynamic> json) {

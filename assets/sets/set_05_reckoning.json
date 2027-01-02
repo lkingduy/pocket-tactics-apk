@@ -1004,9 +1004,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          300.0,
-          375.0
+          250,
+          300,
+          375
         ],
         "effects": [
           {
@@ -1054,9 +1054,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          500.0
+          200,
+          300,
+          500
         ]
       }
     },
@@ -1098,9 +1098,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          350.0,
-          600.0,
-          900.0
+          350,
+          600,
+          900
         ],
         "targeting": "farthest"
       }
@@ -1143,9 +1143,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          560.0
+          250,
+          375,
+          560
         ]
       }
     },
@@ -1173,7 +1173,7 @@
       "ability": {
         "name": "Khuynh Hướng Bạo Lực",
         "type": "shieldBuff",
-        "description": "Nội Tại: Mỗi đòn đánh thứ 4 sẽ gây sát thương vật lý. Bắt đầu giao tranh trên lưng Skaarl và nhận Lá Chắn bằng 0.8 Máu tối đa. Khi lá chắn bị phá hủy, nhảy xuống và trở nên Không Thể Bị Chỉ Định trong thoáng chốc, nhận thêm 70 / 80 / 110% Tốc Độ Đánh.",
+        "description": "Nội Tại: Mỗi đòn đánh thứ 4 sẽ gây sát thương vật lý. Bắt đầu giao tranh trên lưng Skaarl và nhận Lá Chắn bằng 80% Máu tối đa. Khi lá chắn bị phá hủy, nhảy xuống và trở nên Không Thể Bị Chỉ Định trong thoáng chốc, nhận thêm 70 / 80 / 110% Tốc Độ Đánh.",
         "power": 70,
         "isMagic": false,
         "radius": 1,
@@ -1183,13 +1183,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 240,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          70.0,
-          80.0,
-          110.0
+          70,
+          80,
+          110
         ],
         "targeting": "self",
         "effects": [
@@ -1234,13 +1234,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 240.0,
+        "shieldPower": 240,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          160.0,
-          240.0,
-          368.0
+          160,
+          240,
+          368
         ],
         "targeting": "self"
       }
@@ -1283,9 +1283,9 @@
         "asBuff": 0.02,
         "vfxStyle": "default",
         "starScaling": [
-          185.0,
-          277.5,
-          416.2
+          185,
+          278,
+          416
         ],
         "effects": [
           {
@@ -1330,13 +1330,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          160.0,
-          240.0,
-          360.0
+          160,
+          240,
+          360
         ],
         "targeting": "farthest"
       }
@@ -1379,9 +1379,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          220.0,
-          330.0,
-          510.0
+          220,
+          330,
+          510
         ],
         "targeting": "farthest"
       }
@@ -1411,7 +1411,7 @@
         "name": "Bản Năng Hoang Dã",
         "type": "shieldBuff",
         "description": "Chuyển đổi giữa Võ Hổ và Võ Rùa mỗi lần dùng kỹ năng, nhận các hiệu ứng sau: Rùa: Nhận 300 / 350 / 450 Lá Chắn trong 4 giây. Hổ: Tấn công nhanh 3 lần khi tung đòn đánh tiếp theo, gây 150 / 150 / 165 sát thương vật lý mỗi lần.",
-        "power": 300,
+        "power": 150,
         "isMagic": false,
         "radius": 1,
         "ccType": "none",
@@ -1420,13 +1420,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          300.0,
-          350.0,
-          450.0
+          150,
+          150,
+          165
         ],
         "targeting": "self"
       }
@@ -1469,9 +1469,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          90.0,
-          135.0,
-          205.0
+          90,
+          135,
+          205
         ]
       }
     },
@@ -1513,9 +1513,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          600.0
+          250,
+          375,
+          600
         ],
         "effects": [
           {
@@ -1563,9 +1563,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          550.0
+          250,
+          375,
+          550
         ]
       }
     },
@@ -1607,9 +1607,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          550.0,
-          825.0,
-          1500.0
+          550,
+          825,
+          1500
         ]
       }
     },
@@ -1651,9 +1651,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          600.0
+          250,
+          375,
+          600
         ],
         "targeting": "self",
         "effects": [
@@ -1703,9 +1703,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          400.0,
-          650.0
+          250,
+          400,
+          650
         ]
       }
     },
@@ -1747,9 +1747,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          150.0,
-          225.0,
-          350.0
+          150,
+          225,
+          350
         ],
         "targeting": "farthest"
       }
@@ -1792,9 +1792,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          750.0
+          200,
+          300,
+          750
         ]
       }
     },
@@ -1836,9 +1836,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          150.0,
-          225.0,
-          325.0
+          150,
+          225,
+          325
         ],
         "targeting": "farthest"
       }
@@ -1882,9 +1882,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          300.0,
-          450.0,
-          750.0
+          300,
+          450,
+          750
         ],
         "targeting": "self",
         "effects": [
@@ -1934,9 +1934,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          245.0,
-          367.5,
-          551.2
+          245,
+          368,
+          551
         ],
         "customHandlerKey": "sett_showstopper"
       }
@@ -1979,9 +1979,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          160.0,
-          240.0,
-          370.0
+          160,
+          240,
+          370
         ],
         "effects": [
           {
@@ -2030,9 +2030,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          600.0
+          250,
+          375,
+          600
         ],
         "targeting": "farthest"
       }
@@ -2075,9 +2075,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          500.0
+          200,
+          300,
+          500
         ],
         "targeting": "farthest",
         "customHandlerKey": "thresh_lantern_pull"
@@ -2121,9 +2121,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          245.0,
-          367.5,
-          551.2
+          245,
+          368,
+          551
         ]
       }
     },
@@ -2165,9 +2165,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          220.0,
-          330.0,
-          506.0
+          220,
+          330,
+          506
         ]
       }
     },
@@ -2209,9 +2209,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          300.0,
-          450.0,
-          750.0
+          300,
+          450,
+          750
         ],
         "targeting": "farthest"
       }
@@ -2254,9 +2254,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          520.0
+          250,
+          375,
+          520
         ]
       }
     },
@@ -2298,9 +2298,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          325.0,
-          487.5,
-          731.2
+          325,
+          488,
+          731
         ]
       }
     },
@@ -2338,13 +2338,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 120.0,
+        "shieldPower": 120,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          400.0,
-          600.0,
-          1000.0
+          400,
+          600,
+          1000
         ],
         "targeting": "farthest"
       }
@@ -2387,9 +2387,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          250.0,
-          375.0,
-          600.0
+          250,
+          375,
+          600
         ]
       }
     },
@@ -2431,9 +2431,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          200.0,
-          300.0,
-          600.0
+          200,
+          300,
+          600
         ],
         "targeting": "lowestHp",
         "customHandlerKey": "nidalee_cougar_form"
@@ -2477,9 +2477,9 @@
         "asBuff": 0.6,
         "vfxStyle": "shadow",
         "starScaling": [
-          300.0,
-          450.0,
-          690.0
+          300,
+          450,
+          690
         ],
         "effects": [
           {
@@ -2527,9 +2527,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          450.0,
-          675.0,
-          1100.0
+          450,
+          675,
+          1100
         ],
         "targeting": "self"
       }
@@ -2572,9 +2572,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          350.0,
-          500.0,
-          800.0
+          350,
+          500,
+          800
         ],
         "targeting": "lowestHpAlly"
       }
@@ -2617,9 +2617,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          120.0,
-          180.0,
-          300.0
+          120,
+          180,
+          300
         ]
       }
     },
@@ -2661,9 +2661,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          200.0,
-          300.0,
-          480.0
+          200,
+          300,
+          480
         ]
       }
     },
@@ -2705,9 +2705,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          220.0,
-          330.0,
-          560.0
+          220,
+          330,
+          560
         ],
         "targeting": "farthest"
       }
@@ -2750,9 +2750,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          150.0,
-          200.0,
-          500.0
+          150,
+          200,
+          690
         ]
       }
     },
@@ -2794,9 +2794,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          280.0,
-          420.0,
-          1600.0
+          280,
+          420,
+          1600
         ]
       }
     },
@@ -2824,7 +2824,7 @@
       "ability": {
         "name": "Rìu Xoay",
         "type": "spinWhirlwind",
-        "description": "Nội Tại: Bỏ qua 50% Giáp của mục tiêu hiện tại. Kích Hoạt: Xoay rìu, cường hóa đòn đánh tiếp theo, gây thêm 50 / 75 / 225 sát thương vật lý. Rìu sẽ nảy trở lại vị trí ban đầu của Draven sau khi đánh trúng mục tiêu. Nếu Draven bắt được rìu, đòn đánh tiếp theo của hắn sẽ lại được cường hóa. Draven có thể xoay tối đa 2 chiếc rìu một lúc.",
+        "description": "Nội Tại: Bỏ qua 50% Giáp của mục tiêu hiện tại. Kích Hoạt: Xoay rìu, cường hóa đòn đánh tiếp theo, gây thêm 50 / 75 / 230 sát thương vật lý. Rìu sẽ nảy trở lại vị trí ban đầu của Draven sau khi đánh trúng mục tiêu. Nếu Draven bắt được rìu, đòn đánh tiếp theo của hắn sẽ lại được cường hóa. Draven có thể xoay tối đa 2 chiếc rìu một lúc.",
         "power": 50,
         "isMagic": false,
         "radius": 2,
@@ -2838,9 +2838,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          50.0,
-          75.0,
-          225.0
+          50,
+          75,
+          230
         ]
       }
     },
@@ -2869,7 +2869,7 @@
       "ability": {
         "name": "Bão Quạ",
         "type": "aoeBlast",
-        "description": "Sau một khoảng trễ ngắn, dịch chuyển ra sau mục tiêu và triệu hồi một bầy quạ có bán kính 3 ô trong 5 giây, gây 150 / 225 / 750 sát thương phép mỗi giây lên tất cả kẻ địch bên trong. Mỗi kẻ địch bỏ mạng trong bão quạ sẽ kéo dài thời gian của nó thêm 1 giây và hồi cho Fiddlesticks 25% Máu tối đa của chúng.",
+        "description": "Sau một khoảng trễ ngắn, dịch chuyển ra sau mục tiêu và triệu hồi một bầy quạ có bán kính 3 ô trong 5 giây, gây 150 / 225 / 780 sát thương phép mỗi giây lên tất cả kẻ địch bên trong. Mỗi kẻ địch bỏ mạng trong bão quạ sẽ kéo dài thời gian của nó thêm 1 giây và hồi cho Fiddlesticks 25% Máu tối đa của chúng.",
         "power": 150,
         "isMagic": true,
         "radius": 1,
@@ -2883,9 +2883,9 @@
         "asBuff": 0.0,
         "vfxStyle": "lightning",
         "starScaling": [
-          150.0,
-          225.0,
-          750.0
+          150,
+          225,
+          780
         ]
       }
     },
@@ -2928,9 +2928,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          1500.0
+          200,
+          300,
+          1500
         ],
         "effects": [
           {
@@ -2984,9 +2984,9 @@
         "asBuff": 0.0,
         "vfxStyle": "ice",
         "starScaling": [
-          100.0,
-          150.0,
-          300.0
+          100,
+          150,
+          460
         ],
         "dealsDamage": false
       }
@@ -3029,9 +3029,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          1978
         ]
       }
     },
@@ -3073,9 +3073,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          200.0,
-          300.0,
-          900.0
+          200,
+          300,
+          1040
         ],
         "effects": [
           {
@@ -3124,9 +3124,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          45.0,
-          70.0,
-          210.0
+          45,
+          70,
+          234
         ],
         "targeting": "farthest"
       }
@@ -3166,13 +3166,13 @@
         "shred": false,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 300.0,
+        "shieldPower": 300,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          300.0,
-          450.0,
-          675.0
+          300,
+          450,
+          1380
         ],
         "targeting": "farthest",
         "dealsDamage": false
@@ -3216,9 +3216,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          430.0,
-          645.0,
-          967.5
+          430,
+          645,
+          2236
         ]
       }
     },
@@ -3260,9 +3260,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          60.0,
-          70.0,
-          400.0
+          60,
+          70,
+          540
         ],
         "targeting": "farthest"
       }
@@ -3292,7 +3292,7 @@
       "ability": {
         "name": "Sư Vương Phán Quyết",
         "type": "shieldBuff",
-        "description": "Gọi một thanh kiếm giáng xuống 3 ô quanh mục tiêu hiện tại, gây sát thương phép bằng 0.2 / 0.3 / 4 Máu tối đa của mục tiêu và Cào Xé chúng trong 8 giây. Nhận Lá Chắn bằng 0.3 / 0.3 / 2 (SMPTMáu) Máu tối đa của hắn trong 5 giây. Cào Xé: Giảm Kháng Phép đi 50%",
+        "description": "Gọi một thanh kiếm giáng xuống 3 ô quanh mục tiêu hiện tại, gây sát thương phép bằng 20 / 30 / 400% Máu tối đa của mục tiêu và Cào Xé chúng trong 8 giây. Nhận Lá Chắn bằng 30 / 30 / 200% Máu tối đa của hắn trong 5 giây. Cào Xé: Giảm Kháng Phép đi 50%",
         "power": 575,
         "isMagic": true,
         "radius": 1,
@@ -3302,13 +3302,13 @@
         "shred": true,
         "wound": false,
         "isTrueDamage": false,
-        "shieldPower": 620.0,
+        "shieldPower": 620,
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          575.0,
-          862.5,
-          1293.8
+          575,
+          863,
+          6038
         ],
         "targeting": "self"
       }
@@ -3351,9 +3351,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          120.0,
-          180.0,
-          2222.0
+          120,
+          180,
+          2222
         ]
       }
     },
@@ -3382,7 +3382,7 @@
       "ability": {
         "name": "Nâng Cấp!!!",
         "type": "multiShot",
-        "description": "Cường hóa Rồng Bé Bỏng bắn ra 3 quả cầu lửa lên khắp chiến trường, gây 400 / 600 / 3333 sát thương phép, thiêu đốt kẻ địch gây sát thương chuẩn bằng 18% Máu tối đa của chúng và đặt 50% Vết Thương Sâu lên chúng trong 6 giây. Nếu Heimerdinger không có Rồng Bé Bỏng, Kỹ Năng này sẽ thay vào đó triệu hồi nó. Vết Thương Sâu: Giảm hồi máu nhận được",
+        "description": "Cường hóa Rồng Bé Bỏng bắn ra 3 quả cầu lửa lên khắp chiến trường, gây 400 / 600 / 4200 sát thương phép, thiêu đốt kẻ địch gây sát thương chuẩn bằng 18% Máu tối đa của chúng và đặt 50% Vết Thương Sâu lên chúng trong 6 giây. Nếu Heimerdinger không có Rồng Bé Bỏng, Kỹ Năng này sẽ thay vào đó triệu hồi nó. Vết Thương Sâu: Giảm hồi máu nhận được",
         "power": 400,
         "isMagic": true,
         "radius": 1,
@@ -3396,9 +3396,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          400.0,
-          600.0,
-          3333.0
+          400,
+          600,
+          4200
         ],
         "customHandlerKey": "heimer_turret_upgrade",
         "effects": [
@@ -3447,9 +3447,9 @@
         "asBuff": 0.0,
         "vfxStyle": "nature",
         "starScaling": [
-          90.0,
-          150.0,
-          4000.0
+          90,
+          150,
+          4000
         ]
       }
     },
@@ -3478,7 +3478,7 @@
       "ability": {
         "name": "Chúa Tể Teemo",
         "type": "aoeBlast",
-        "description": "Rải 5 / 6 / 42 Linh Hồn Hỏa Ngục xung quanh 1 kẻ địch ngẫu nhiên. Khi một kẻ địch đến gần Linh Hồn Hỏa Ngục (hoặc sau 3 giây), nó sẽ phát nổ gây 120 / 160 / 666 sát thương phép lên những kẻ địch ở gần và đặt 50% Tê Tái lên chúng trong 3 giây. Tê Tái: Giảm Tốc Độ Đánh",
+        "description": "Rải 5 / 6 / 42 Linh Hồn Hỏa Ngục xung quanh 1 kẻ địch ngẫu nhiên. Khi một kẻ địch đến gần Linh Hồn Hỏa Ngục (hoặc sau 3 giây), nó sẽ phát nổ gây 120 / 160 / 1260 sát thương phép lên những kẻ địch ở gần và đặt 50% Tê Tái lên chúng trong 3 giây. Tê Tái: Giảm Tốc Độ Đánh",
         "power": 120,
         "isMagic": true,
         "radius": 2,
@@ -3492,9 +3492,9 @@
         "asBuff": 0.0,
         "vfxStyle": "fire",
         "starScaling": [
-          120.0,
-          160.0,
-          666.0
+          120,
+          160,
+          1260
         ]
       }
     },
@@ -3523,7 +3523,7 @@
       "ability": {
         "name": "Thống Trị Tối Cao",
         "type": "assassinStrike",
-        "description": "Làm tha hóa linh hồn của mục tiêu trong 5 giây, Làm Choáng chúng và gây 150 / 250 / 1500 sát thương phép, tăng thêm 50% mỗi giây. Đồng minh sẽ không ưu tiên nhắm vào mục tiêu này trong thời gian tha hóa. Vận sức sẽ ngắt nếu Viego bị làm choáng. Nếu mục tiêu bị tiêu diệt, chúng sẽ hồi sinh với đầy Máu để chiến đấu cùng hắn, nhưng sẽ mất đi 10 / 5 / 0% Máu tối đa mỗi giây.",
+        "description": "Làm tha hóa linh hồn của mục tiêu trong 5 giây, Làm Choáng chúng và gây 150 / 250 / 1575 sát thương phép, tăng thêm 50% mỗi giây. Đồng minh sẽ không ưu tiên nhắm vào mục tiêu này trong thời gian tha hóa. Vận sức sẽ ngắt nếu Viego bị làm choáng. Nếu mục tiêu bị tiêu diệt, chúng sẽ hồi sinh với đầy Máu để chiến đấu cùng hắn, nhưng sẽ mất đi 10 / 5 / 0% Máu tối đa mỗi giây.",
         "power": 150,
         "isMagic": true,
         "radius": 1,
@@ -3537,9 +3537,9 @@
         "asBuff": 0.0,
         "vfxStyle": "shadow",
         "starScaling": [
-          150.0,
-          250.0,
-          1500.0
+          150,
+          250,
+          1575
         ],
         "customHandlerKey": "viego_possess"
       }
@@ -3582,9 +3582,9 @@
         "asBuff": 0.0,
         "vfxStyle": "default",
         "starScaling": [
-          200.0,
-          300.0,
-          5000.0
+          200,
+          300,
+          5000
         ],
         "effects": [
           {
